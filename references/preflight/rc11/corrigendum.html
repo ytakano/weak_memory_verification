@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Corrigendum for “Repairing Sequential Consistency in C/C++11”</title>
+
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.45;
+      max-width: 850px;
+      margin: 2.5em auto;
+      padding: 0 1.5em;
+      color: #000;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 0.5em;
+    }
+
+    h2 {
+      font-size: 1.25em;
+      margin-top: 2em;
+      margin-bottom: 0.6em;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.2em;
+    }
+
+    p {
+      margin: 0.8em 0;
+    }
+
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95em;
+      line-height: 1.35;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      padding: 0.8em;
+      margin: 1em 0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.95em;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #aaa;
+      margin: 2em 0;
+    }
+
+    a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    .meta {
+      font-size: 0.95em;
+      margin-bottom: 2em;
+    }
+
+    @media print {
+      body {
+        margin: 1.5cm;
+        max-width: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Corrigendum</h1>
+
+<p class="meta">
+<b>For:</b><br>
+Ori Lahav, Viktor Vafeiadis, Jeehoon Kang, Chung-Kil Hur, and Derek Dreyer.
+2017.
+<i>Repairing sequential consistency in C/C++11.</i>
+In Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design
+and Implementation (PLDI 2017).
+Association for Computing Machinery, New York, NY, USA, 618–632.<br>
+<a href="https://doi.org/10.1145/3062341.3062352">
+https://doi.org/10.1145/3062341.3062352
+</a>
+</p>
+
+<p class="meta">
+December 2025.<br>
+Written by Ori Lahav.
+</p>
+
+<hr>
+
+<p>
+A mistake was identified by Ariel Ben-Yehuda in December 2024
+(see
+<a href="https://github.com/rust-lang/unsafe-code-guidelines/issues/548#issuecomment-2549734323">
+https://github.com/rust-lang/unsafe-code-guidelines/issues/548#issuecomment-2549734323
+</a>).
+We summarize the issue and its fix below. 
+</p>
+
+<h2>Summary of the Issue</h2>
+
+<p>
+The paper claims that register promotion is sound. This claim is incorrect as
+stated.
+</p>
+
+<h2>Counterexample (Variant of Figure 4)</h2>
+
+<p>
+Consider the following program, together with the annotated outcome
+(<code>a = 2 &amp;&amp; b = 0 &amp;&amp; c = 0</code>):
+</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+  <tr>
+    <th style="text-align:left; padding:0.2em;">Thread 1</th>
+    <th style="text-align:left; padding:0.2em;">Thread 2</th>
+    <th style="text-align:left; padding:0.2em;">Thread 3</th>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e1: a := x_acq // 2
+e2: b := y_sc  // 0
+</pre>
+    </td>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e3: x :=_sc 1
+e4: unused := z_na
+e5: x :=_sc 2
+</pre>
+    </td>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e6: y :=_sc 1
+e7: c := x_sc  // 0
+</pre>
+    </td>
+  </tr>
+</table>
+
+
+<p>
+In the model as given in the paper, this outcome is disallowed, since it can only
+be justified by a PSC cycle:
+</p>
+
+<pre>
+e2 -> e6 (via rb)
+e6 -> e7 (via sb)
+e7 -> e3 (via rb)
+e3 -> e2 (via sb|!=loc from e3 to e4,
+          hb from e4 to e1,
+          and sb|!=loc from e1 to e2)
+</pre>
+
+<p>
+Together these edges form a PSC cycle, which is forbidden by the PSC acyclicity
+requirement.
+</p>
+
+<h2>Why This Contradicts Register Promotion</h2>
+
+<p>
+However, since <code>z</code> is accessed by only one thread, it should be
+possible to promote it into a register (say <code>d</code>), yielding the
+program:
+</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+  <tr>
+    <th style="text-align:left; padding:0.2em;">Thread 1</th>
+    <th style="text-align:left; padding:0.2em;">Thread 2</th>
+    <th style="text-align:left; padding:0.2em;">Thread 3</th>
+  </tr>
+  <tr>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e1: a := x_acq // 2
+e2: b := y_sc  // 0
+</pre>
+    </td>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e3: x :=_sc 1
+unused := d
+e5: x :=_sc 2
+</pre>
+    </td>
+    <td style="vertical-align:top; padding:0.4em;">
+<pre>
+e6: y :=_sc 1
+e7: c := x_sc  // 0
+</pre>
+    </td>
+  </tr>
+</table>
+
+
+<p>
+In this transformed program, the annotated behavior becomes allowed. In
+particular, the PSC edge from <code>e3</code> to <code>e2</code> can no longer be
+derived, since the first <code>sb|!=loc</code> relation used in the original
+argument is no longer present.
+</p>
+
+<p>
+This is a real issue: compilers do perform such promotions and related
+transformations for local (non-atomic) reads.
+</p>
+
+<h2>Where the Proof Goes Wrong</h2>
+
+<p>
+In the full version of the paper, the issue can be traced to Lemma I.12, whose
+proof states that the result “easily follows from our definitions”.
+</p>
+
+<h2>Possible Repair</h2>
+
+<p>
+Our suggested repair is to give up elimination of SC accesses
+(see Section 2.1.1) and to remove the <code>sb|!=loc</code> restriction from PSC,
+i.e., to use:
+</p>
+
+<pre>
+(sb \ rmw) ; hb ; (sb \ rmw)
+</pre>
+
+<p>
+instead of:
+</p>
+
+<pre>
+sb|!=loc ; hb ; sb|!=loc
+</pre>
+
+<p>
+Removing <code>rmw</code> edges is needed since the formal model in the paper
+(starting from Section 3) represents RMWs using two events (see Z6.U in Figure 7).
+</p>
+
+<p>
+This change means that the model no longer supports elimination of repeated SC
+accesses, e.g.:
+</p>
+
+<pre>
+x :=_sc 1 ; x :=_sc 2  ~>  x :=_sc 2
+a := x_sc ; b := x_sc  ~>  a := x_sc ; b := a
+</pre>
+
+<p>
+To the best of our knowledge, such transformations are not performed by
+mainstream compilers. Moreover, the C/C++ committee was not favorable toward
+<code>sb|!=loc</code>, and the solution adopted in the C++20 standard already uses
+<code>sb</code> rather than <code>sb|!=loc</code> in the corresponding constraints
+(see
+<a href="https://en.cppreference.com/w/cpp/atomic/memory_order.html">
+https://en.cppreference.com/w/cpp/atomic/memory_order.html
+</a>).
+</p>
+
+<p>
+With <code>sb \ rmw</code> instead of <code>sb|!=loc</code>, Lemma I.12 should hold
+and register promotion is sound again. A mechanized proof would, of course, be
+beneficial.
+</p>
+
+<h2>Side Note</h2>
+
+<p>
+While the C++ committee largely followed the approach proposed in this paper,
+the C++20 memory model still exhibits issues at the time of writing this
+correction. These stem from additional simplifications made
+relative to the paper’s model. In particular, the standard appears to rely on
+<code>PSC_strong</code> as described in Remark 4; however, that remark already
+notes that this choice breaks the standard mapping to x86. This issue is known to
+Hans Boehm, and work is ongoing to align the standard with the paper’s model 
+(see
+<a href="https://cplusplus.github.io/LWG/issue3941">
+https://cplusplus.github.io/LWG/issue3941
+</a>).
+
+</p>
+
+</body>
+</html>
