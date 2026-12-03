@@ -144,6 +144,8 @@ RustからLLVM IRを生成する経路、抽出したC等のモデルを入力�
 | AMC / VSync | 待機ループの終了性、必要なordering | [vsyncer](https://github.com/open-s4c/vsyncer)、[VSync論文](https://doi.org/10.1145/3445814.3446748) |
 | RELINCHE | 呼び出し回数を制限した抽象仕様とのrefinement | [論文](https://doi.org/10.1145/3704906)、[著者artifact](https://zenodo.org/records/13992580) |
 | Rocq＋Iris/iRC11 | 所有権、不変条件、量化した範囲での証明 | [Iris](https://iris-project.org/)、[RustBelt relaxed memory](https://plv.mpi-sws.org/rustbelt/rbrlx/) |
+| 直接SMT（Z3等） | エージェントが弱メモリの制約を直接記述する場合の構築費用と妥当性 | [CAV 2013の半順序符号化](references/preflight/smt/partial-orders-cav2013.pdf)、[DartagnanのSMT符号化](references/preflight/dartagnan/leveraging-compiler-optimizations-tacas2021.pdf) |
+| SPIN／Promela | 同期プロトコルの状態遷移と、計装または意味論の変換を介した弱メモリの検証 | [SPIN公式マニュアル](references/preflight/spin/manual.html)、[TSO／PSOのモデル化](references/preflight/spin/weak-memory-library-jip2018.pdf)、[RC20の観測ロバスト性](references/preflight/spin/observational-robustness-popl2021.pdf) |
 | 静的解析から重点検証へ進む構成 | 候補選別の費用削減と見逃し | 本計画の追加実験X7 |
 
 VSyncの公開実装はGenMCやDartagnanをバックエンドとして使用する。VSync、GenMC、Dartagnanの結果を照合する際は、実際に共有するエンジンとメモリモデルを明示する。[R09]
@@ -574,6 +576,8 @@ E0の準備やE1の資産作成に失敗した試行も残し、同じ試行で�
 | X11 | Skillの部分除去 | 意味論確認、harness受入、根拠整理等を一部除く | どの手順が効果・費用へ寄与するか |
 | X12 | 新しい対象・新しいskill版 | 開発・本評価に未使用の構成要素 | 手順の転移と改訂版の効果 |
 | X13 | 構成の規模を段階的に変更 | 事前指定した構成要素とproperty | スレッド数・操作数・再利用数による探索と費用の変化 |
+| X14 | エージェントによる直接SMT符号化とA3の比較 | 公開のlitmusで受入確認後、事前指定したMCS Lock等の有限ケース | 式の構築・修正費用、モデル化の誤り、検出と安全性確認の達成度 |
+| X15 | SPIN／Promelaによる同期プロトコル検証 | MCS Lockのenqueueとunlockの競合、ノードの引継ぎ | プロトコルの検証範囲、モデル化費用、弱メモリを明示した場合に検査できる性質 |
 
 X7の初期方策は、総推論予算の前半3分の1を静的解析、残りを指定ツールによる重点検証に割り当てる。検証へ進む条件は公開ケースで決め、本評価前に固定する。選別されなかったバグも全体検出率の分母に残す。
 
@@ -582,6 +586,10 @@ X4では、有限回の探索結果と非終了の主張を分ける。AMCの適
 X9は共通資産の作成・選定を本評価結果から独立させる。X10では内容・長さ・取得可能な一次資料を明記し、対照が何をそろえるかを固定する。Skillの自動選択・発火の精度を評価する場合は、主実験の明示的読込とは別の試験にする。
 
 X13の初期候補はthreads 2/3/4、各threadの操作数1/2/4、span数2/4/8とし、構成要素のAPI契約に適合する組を選ぶ。原則として一つのパラメータを変更し、他を固定する。主評価前に選定した代表ケースを使い、増加させた境界のoracle・予算・反復数は追加実験として登録する。
+
+X14では、A3と同じケース、property、参照メモリモデル、境界を指定し、可能な範囲で同じソルバーと版を用いる。エージェントは実行イベント、reads-from等の関係、メモリモデルの制約と違反条件を自ら定式化する。構築・修正費とソルバー実行時間を計測し、SATの実行候補は独立に検査する。UNSATを指定範囲の安全性確認に計上するには、符号化が関連する参照実行を網羅する根拠を求める。[R20, R21]
+
+X15では、最初にPromelaの抽象プロトコル上で排他性と引継ぎを検査する。待機終了を扱う場合は公平性と解放の前提を明示する。弱メモリを扱う場合は、採用するモデルと、その挙動を取り込む計装または変換を記録する。既存のTSO／PSO向けライブラリの結果と、RC20の観測ロバスト性の結果は、それぞれのモデルとpropertyに対して報告する。主評価の参照範囲と同じ性質の検出として計上するには、意味論・property・実装の対応根拠を求める。[R22, R23, R24]
 
 ## 13. 結果の分類と評価指標
 
@@ -1093,6 +1101,30 @@ Skill評価を前面に置く場合の題名候補：**弱メモリ検証にお�
 - [公式評価ガイド](https://agentskills.io/skill-creation/evaluating-skills)
 - 用途：同一課題でのskill有無比較、clean context、snapshot、token・時間・採点結果の保存。
 - ガイドを参考にした反復改良は公開の開発段階で実施し、本評価の採点基準とskillを事前に固定する。
+
+### R20. 半順序による弱メモリの有界モデル検査
+
+- Jade Alglave, Daniel Kroening, Michael Tautschnig. “Partial Orders for Efficient Bounded Model Checking of Concurrent Software.” CAV 2013.
+- [著者公開PDF](https://www.kroening.com/papers/cav2013-wpo.pdf)・[取得済みPDF](references/preflight/smt/partial-orders-cav2013.pdf)
+
+### R21. DartagnanのSMT符号化
+
+- Hernán Ponce-de-León, Thomas Haas, Roland Meyer. “Dartagnan: Leveraging Compiler Optimizations and the Price of Precision.” TACAS 2021.
+- [著者公開PDF](https://hernanponcedeleon.github.io/pdfs/svcomp2021.pdf)・[取得済みPDF](references/preflight/dartagnan/leveraging-compiler-optimizations-tacas2021.pdf)
+
+### R22. SPINでのTSO／PSO検査
+
+- “Improvement of a Library for Model Checking under Weakly Ordered Memory Model with SPIN.” Journal of Information Processing 26, 2018.
+- [出版社ページ](https://www.jstage.jst.go.jp/article/ipsjjip/26/0/26_314/_article/-char/en)・[取得済みPDF](references/preflight/spin/weak-memory-library-jip2018.pdf)
+
+### R23. SPINによるC11系モデルの観測ロバスト性検査
+
+- Roy Margalit and Ori Lahav. “Verifying Observational Robustness against a C11-Style Memory Model.” POPL 2021.
+- [著者公開拡張版](https://www.cs.tau.ac.il/research/roy.margalit/papers/popl21full.pdf)・[取得済みPDF](references/preflight/spin/observational-robustness-popl2021.pdf)
+
+### R24. SPIN公式マニュアル
+
+- [公式ページ](https://spinroot.com/spin/Man/Manual.html)・[取得済みHTML](references/preflight/spin/manual.html)
 
 ## 付録A. エージェントへの共通指示テンプレート
 
