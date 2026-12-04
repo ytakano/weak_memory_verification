@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset=utf-8 />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scalloc</title>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+    <script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="css/main.css" />
+
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-38880672-2', 'auto');
+      ga('send', 'pageview');
+
+    </script>
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-default navbar-fixed-top navbar-inverse" role="navigation">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="http://scalloc.cs.uni-salzburg.at">scalloc</a>
+        </div><!-- /.navbar-header -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+          <ul class="nav navbar-nav">
+            <li class="active"><a href="#"><span class="glyphicon glyphicon-home"></span> Home</a></li>
+            <li><a href="https://github.com/cksystemsgroup/scalloc"><span class="fa fa-github"></span> Code</a></li>
+          </ul>
+          <ul class="nav navbar-nav navbar-right">
+            <li>
+<a href="http://www.google.com/recaptcha/mailhide/d?k=018m0N8EmHL0zltboDLrXNIg==&amp;c=dGYuz_NkvwxvrFNLXl_dVbhitnuc-OdcUpm2WIW3HGw=" onclick="window.open('http://www.google.com/recaptcha/mailhide/d?k\075018m0N8EmHL0zltboDLrXNIg\75\75\46c\75dGYuz_NkvwxvrFNLXl_dVbhitnuc-OdcUpm2WIW3HGw\075', '', 'toolbar=0,scrollbars=0,location=0,statusbar=0,menubar=0,resizable=0,width=500,height=300'); return false;" title="Reveal this e-mail address">Contact Us</a>
+            </li>
+            <li><a href="http://cs.uni-salzburg.at/~ck">Computational Systems Group</a></li>
+	        </ul>
+        </div><!-- /.navbar-collapse -->
+      </div><!-- /.container -->
+    </nav>
+
+    <div class="container">
+
+      <div class="page-header">
+        <div class="row">
+          <div class="col-md-1 aec-badge-parent">
+            <img class="aec-badge" src="img/aec-badge.png" alt="OOPSLA AEC Badge" />
+          </div>
+          <div class="col-md-11 title">
+            <h1>scalloc <br> <small>A Fast, Multicore-Scalable, Low-Memory-Overhead Allocator</small></h1>
+          </div>
+        </div>
+      </div><!-- /.page-header -->
+
+      <div class="row">
+        <div class="col-md-12" id="people-list-container">
+          <ul id="people-list">
+            <li><a href="http://cs.uni-salzburg.at/~maigner/">Martin Aigner</a></li>
+            <li><a href="http://cs.uni-salzburg.at/~ck/">Christoph Kirsch</a></li>
+            <li><a href="http://cs.uni-salzburg.at/~mlippautz/">Michael Lippautz</a></li>
+            <li><a href="http://cs.uni-salzburg.at/~anas/">Ana Sokolova</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <p style="text-align: justify;">
+We demonstrate that general-purpose memory allocation involving many threads on many cores can be done with high performance, multicore scalability, and low memory consumption.
+For this purpose, we have designed and implemented scalloc, a concurrent allocator that generally performs and scales in our experiments better than
+other allocators while using less memory, and is still competitive otherwise. The main ideas behind the design of scalloc are: uniform treatment of
+small and big objects through so-called virtual spans, efficiently and
+effectively reclaiming free memory through fast and scalable global data
+structures, and constant-time (modulo synchronization) allocation and
+deallocation operations that trade off memory reuse and spatial locality without being subject to false sharing.
+          </p>
+        </div><!-- /.col-md-12 -->
+      </div><!-- /.row -->  
+
+      <div class="row">
+        <div class="col-md-12">
+          <h2 id="papers">Publications</h2>
+
+<p><a name="OOPSLA15-scalloc"></a>
+M.&nbsp;Aigner, C.M. Kirsch, M.&nbsp;Lippautz, and A.&nbsp;Sokolova.
+ Fast, multicore-scalable, low-fragmentation memory allocation through
+  large virtual memory and global data structures.
+ In <em>Proc. International Conference on Object-Oriented Programming
+  Systems, Languages, and Applications (OOPSLA)</em>. ACM, 2015.
+[&nbsp;<a href="http://dx.doi.org/10.1145/2814270.2814294">DOI</a>&nbsp;| 
+<a href="http://www.cs.uni-salzburg.at/~ck/content/publications/conferences/OOPSLA15-Scalloc.pdf">PDF</a>&nbsp;]
+</p>
+
+<p><a name="ARXIV-scalloc"></a>
+M.&nbsp;Aigner, C.M. Kirsch, M.&nbsp;Lippautz, and A.&nbsp;Sokolova.
+ Fast, multicore-scalable, low-fragmentation memory allocation through
+  large virtual memory and global data structures.
+ <em>CoRR</em>, abs/1503.09006, 2015.
+[&nbsp;<a href="http://arxiv.org/abs/1503.09006">arXiv</a>&nbsp;]
+</p>
+
+        </div><!-- /.col-md-12 -->
+      </div><!-- /.row -->
+
+
+      <div class="row">
+        <div class="col-md-12">
+          <h2 id="code">
+            Code
+            <a href="https://travis-ci.org/cksystemsgroup/scalloc">
+              <img src="https://travis-ci.org/cksystemsgroup/scalloc.svg?branch=master" />
+            </a>
+          </h2>
+          <p>
+            All code is released under a
+            <a href="https://github.com/cksystemsgroup/scalloc/blob/master/LICENSE">
+            BSD style license</a> and can be found on
+            <a href="https://github.com/cksystemsgroup/scalloc">GitHub</a>.
+            Consult the
+            <a href="https://github.com/cksystemsgroup/scalloc/blob/master/README.md">
+              README</a> file for instructions on how to build and integrate
+              scalloc.
+          </p>
+        </div><!-- /.col-md-12 -->
+      </div><!-- /.row -->
+
+
+      <footer>
+        <p> &copy;
+          <a href="http://cs.uni-salzburg.at/~ck">Computational Systems
+          Group</a> 2015.
+          Website built with
+          <a href="http://getbootstrap.com/" target="_blank">Bootstrap</a>,
+          <a href="http://jquery.com/">jQuery</a>, and
+          <a href="http://fortawesome.github.io/">Font Awesome</a>.
+        </p>
+      </footer>
+
+
+    </div> <!-- /container -->
+
+  </body>
+</html>

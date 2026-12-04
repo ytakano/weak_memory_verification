@@ -251,6 +251,18 @@ Rustの標準atomic操作には一般のwait-free保証がない。wf_allocの�
 
 ### 6.2. 集合の構成
 
+以下の件数は本来の対象（wf_alloc・awkernel_sync）への適用評価Aに用いる。別系列への一般化を測る評価Bでは、[対象候補一覧](weak_memory_top_conference_target.md)と[テスト指針](training.md)に沿って外部実装を次の順で扱う。
+
+| 段階 | 対象と検査する性質 |
+|---|---|
+| 部品抽出の予備実験 | ShflLockの引継ぎ、snmallocのenqueue/reset、scallocのremote list回収について、実装から検査入力までの対応と作業量を記録する。 |
+| 仕様と表現の拡張 | RLUのコピー公開・回収、Arcticの128-bit CASによる更新を扱う。PLDI 2025 RCUでは証明の前提と検査する性質を対応付ける。 |
+| 系列単位の外部評価候補 | Hyaline・Crystallineの回収、IntervalVMのRCU、TCLocksの完了通知、Silo・Masstreeのversion検査、SynCordのpolicy変更、wCQのhelpingを候補とする。Cxlallocはcoherenceと回復モデルを定義できた段階で扱う。 |
+
+評価Bでは実行前に系列をTrain・Development・Testに割り当てる。原版、変更版、修正版、ハーネス、反復は同じ系列に置く。HyalineとCrystalline、ShflLockとSynCord内の共通部品、SiloとMasstreeの共有部分を照合し、既存対象とのコード・protocolの重複も記録する。予備実験に用いた系列はTrainまたはDevelopmentに属する。
+
+Trainの成功・失敗から手順を抽出し、Developmentで停止条件とSKILL.mdの採用版を選ぶ。Testを開く前に系列表、skillのhash、課題、独立oracle、採点規則を固定する。同一ケース・モデル・ツール・予算でskill有無を比較し、評価AとBの結果を個別に報告する。外部対象では原言語、移植箇所、同期操作の仮定を記録し、全対象に対する検査到達率と到達後の検出率を併記する。
+
 | 集合 | 初期規模 | 用途 |
 |---|---:|---|
 | メモリモデル確認セット | 12の小テスト | ツールの設定と挙動の確認 |
