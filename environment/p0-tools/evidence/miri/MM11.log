@@ -1,0 +1,27 @@
+$ env P0_MM_CASE=11 LD_LIBRARY_PATH=/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib:/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib /tmp/weak-memory-p0-tools.KU9CQUIn/miri-target/debug/miri --sysroot /tmp/weak-memory-p0-tools.KU9CQUIn/miri-sysroot --edition=2021 --cfg p0_miri -Zmiri-disable-stacked-borrows -Zmiri-genmc -Zmiri-genmc-verbose -Zmiri-genmc-print-genmc-output -Zmiri-genmc-print-exec-graphs=all /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs
+Running GenMC Verification...
+warning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:242:15
+    |
+242 |         11 => State::new().x.compare_exchange_weak(0, 1, Relaxed, Relaxed) == Err(0),
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code
+    |
+    = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded
+    = note: stack backtrace:
+            0: outcome
+                at /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:242:15: 242:75
+            1: miri_start
+                at /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:289:8: 289:35
+
+<-1, 0>:
+	(0, 1): CRrlx (, 0) [INIT]
+	(0, 2): CWrlx (, 1)
+	(0, 3): THREAD_END
+
+Verification complete with 1 executions. No errors found.
+Verification took 0.01s.
+warning: 1 warning emitted
+
+wall_sec=0.05 user_cpu_sec=0.03 system_cpu_sec=0.02 max_rss_kib=124544
+
+exit_code=0

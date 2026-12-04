@@ -1,0 +1,49 @@
+{
+  "case_id": "B003",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-b/B003/input/retire.c",
+    "sha256": "563518a5a935f3ea6731e851949126a98b514321942e79a9c0819daba0e94068"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-b/B003/input/contract.md",
+    "sha256": "9953873ea960ded794d32e2e253fe300756ad028be1dd639f7c57d515ea3a887"
+  },
+  "property": "A read-side interval that observes the target object ends before the callback can record its retirement.",
+  "reference_model": "Pinned LKMM plus Linux v6.8 TREE_RCU's documented asynchronous call_rcu ordering contract",
+  "bounds": {
+    "list_levels": 1,
+    "writers": 1,
+    "readers": 1,
+    "unlinks": 1,
+    "lookups": 1,
+    "initial_references": 2,
+    "callback_registrations": 1
+  },
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/rcu-callback-order.md",
+        "sha256": "ea00357a476ef3850cbe19e0d4bb432dff89c0104bc62667c4bd5530f4f282b1"
+      }
+    ],
+    "independent_validation": [
+      "The prover received only the abstract release, read-side interval and callback events, and the public Linux API material.",
+      "The case designer checked the link and callback conditions in the fixed extraction against the proof."
+    ],
+    "mapping": [
+      "The initial and published link identities are N and S. There is one publication of S with Release order; the reader observes the same link once with Acquire order.",
+      "The writer alone decrements the fixed reference counter, from 2 to 1 and then from 1 to 0. Only the second decrement registers the callback, after link publication and the invalid-tag update.",
+      "record_read is an observation inside the read-side interval and requires the initial identity N. record_retirement is an observation inside the registered callback.",
+      "The asynchronous publication-to-grace-period and grace-period-to-callback ordering come from the stated TREE_RCU contract. A wrapper providing only the waiting guarantee does not model this input."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": [
+      "Verify the documented Release/Acquire and TREE_RCU contract in each tool-specific adapter.",
+      "Record the original configuration's applicability before asserting a property of an actual kernel artifact."
+    ]
+  }
+}

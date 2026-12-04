@@ -1,0 +1,36 @@
+{
+  "case_id": "EA003",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA003/snapshot.c",
+    "sha256": "305eba317497c0e04f23cca5ce2113dff6977848d0c8dd44623a5aa98db368f7"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA003/contract.md",
+    "sha256": "bed3b6af320b4c17fbbd904d7fd38f33f2e20d43b09d83c2405cc1fe32682696"
+  },
+  "property": "A validated read has a time and two field values belonging to its observed generation.",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "bounds_from": "benchmark/sealed/design/eval-a/inputs/baseline/EA003/case.json",
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/versioned-reader-baselines.md",
+        "sha256": "861c08844a00996ad6b204573ae0c655ec1ada9d5ffe9ff68f46ef6f78fb233a"
+      }
+    ],
+    "independent_validation": [
+      "Proof checked the hashed snapshot independently of the case designer’s construction history."
+    ],
+    "mapping": [
+      "The checked equality ignores only LOCKED, INTENT and LATEST. The dirty marker and generation remain visible."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": [
+      "Check the input and property mapping of each tool-specific harness before evaluation."
+    ]
+  }
+}

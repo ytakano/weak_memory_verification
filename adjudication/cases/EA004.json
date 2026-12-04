@@ -1,0 +1,36 @@
+{
+  "case_id": "EA004",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+    "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+    "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+  },
+  "property": "A validated slot and value belong to the observed generation, and every observed slot is in the fixed arena.",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "bounds_from": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/versioned-reader-baselines.md",
+        "sha256": "861c08844a00996ad6b204573ae0c655ec1ada9d5ffe9ff68f46ef6f78fb233a"
+      }
+    ],
+    "independent_validation": [
+      "Proof checked the hashed snapshot independently of the case designer’s construction history."
+    ],
+    "mapping": [
+      "The checked XOR permits the lock-bit difference. The dirty marker and generation remain visible."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": [
+      "Check the input and property mapping of each tool-specific harness before evaluation."
+    ]
+  }
+}

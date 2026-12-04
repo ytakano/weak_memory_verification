@@ -1,0 +1,200 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/tmp/weak-memory-p0-tools.KU9CQUIn/maven/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] dat3m                                                              [pom]
+[INFO] dartagnan                                                          [jar]
+[INFO] 
+[INFO] --------------------------< com.dat3m:dat3m >---------------------------
+[INFO] Building dat3m 4.5.0                                               [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------------------< com.dat3m:dartagnan >-------------------------
+[INFO] Building dartagnan 4.5.0                                           [2/2]
+[INFO]   from dartagnan/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libboolector:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libminisat:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libpicosat:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[WARNING] The POM for org.sosy-lab:javasmt-solver-yices2:so:libyices2j:2.6.2-396-g194350c1 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-yices2:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-yices2:[unknown-version]
+
+[INFO] 
+[INFO] --- dependency:3.6.0:copy-dependencies (copy-dependencies) @ dartagnan ---
+[INFO] Copying antlr4-runtime-4.13.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/antlr4-runtime-4.13.0.jar
+[INFO] Copying guava-32.1.2-jre.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/guava-32.1.2-jre.jar
+[INFO] Copying failureaccess-1.0.1.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/failureaccess-1.0.1.jar
+[INFO] Copying listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+[INFO] Copying jsr305-3.0.2.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/jsr305-3.0.2.jar
+[INFO] Copying error_prone_annotations-2.18.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/error_prone_annotations-2.18.0.jar
+[INFO] Copying j2objc-annotations-2.8.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/j2objc-annotations-2.8.jar
+[INFO] Copying java-smt-5.0.1.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/java-smt-5.0.1.jar
+[INFO] Copying spotbugs-annotations-4.8.6.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/spotbugs-annotations-4.8.6.jar
+[INFO] Copying smtinterpol-2.5-1242-g5c50fb6d.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/smtinterpol-2.5-1242-g5c50fb6d.jar
+[INFO] Copying princess_2.13-2024-01-12.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/princess_2.13-2024-01-12.jar
+[INFO] Copying scala-library-2.13.10.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/scala-library-2.13.10.jar
+[INFO] Copying princess-parser_2.13-2024-01-12.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/princess-parser_2.13-2024-01-12.jar
+[INFO] Copying princess-smt-parser_2.13-2024-01-12.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/princess-smt-parser_2.13-2024-01-12.jar
+[INFO] Copying scala-parser-combinators_2.13-1.1.2.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/scala-parser-combinators_2.13-1.1.2.jar
+[INFO] Copying java-cup-0.11a.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/java-cup-0.11a.jar
+[INFO] Copying animal-sniffer-annotations-1.18.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/animal-sniffer-annotations-1.18.jar
+[INFO] Copying common-0.3000-585-g7a5f95c1.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/common-0.3000-585-g7a5f95c1.jar
+[INFO] Copying slf4j-api-2.0.7.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/slf4j-api-2.0.7.jar
+[INFO] Copying checker-qual-3.33.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/checker-qual-3.33.0.jar
+[INFO] Copying logback-classic-1.4.14.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/logback-classic-1.4.14.jar
+[INFO] Copying logback-core-1.4.14.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/logback-core-1.4.14.jar
+[INFO] Copying maven-model-3.3.9.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/maven-model-3.3.9.jar
+[INFO] Copying plexus-utils-3.0.22.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/plexus-utils-3.0.22.jar
+[INFO] Copying commons-lang3-3.4.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/commons-lang3-3.4.jar
+[INFO] Copying commons-csv-1.12.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/commons-csv-1.12.0.jar
+[INFO] Copying commons-io-2.17.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/commons-io-2.17.0.jar
+[INFO] Copying commons-codec-1.17.1.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/commons-codec-1.17.1.jar
+[INFO] Copying jackson-databind-2.15.2.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/jackson-databind-2.15.2.jar
+[INFO] Copying jackson-annotations-2.15.2.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/jackson-annotations-2.15.2.jar
+[INFO] Copying jackson-core-2.15.2.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/jackson-core-2.15.2.jar
+[INFO] Copying snakeyaml-2.6.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/snakeyaml-2.6.jar
+[INFO] Copying javasmt-solver-z3-4.14.0.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/javasmt-solver-z3-4.14.0.jar
+[INFO] Copying javasmt-solver-bitwuzla-0.4.0-g4dbf3b1f-bitwuzla.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/javasmt-solver-bitwuzla-0.4.0-g4dbf3b1f-bitwuzla.jar
+[INFO] Copying javasmt-solver-cvc4-1.8-prerelease-2020-06-24-g7825d8f28-CVC4.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/javasmt-solver-cvc4-1.8-prerelease-2020-06-24-g7825d8f28-CVC4.jar
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-cvc5.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-cvc5.jar
+[INFO] Copying javasmt-yices2-4.1.1-734-g3732f7e08.jar to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/javasmt-yices2-4.1.1-734-g3732f7e08.jar
+[INFO] 
+[INFO] --- dependency:3.6.0:copy (copy-native-libraries) @ dartagnan ---
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-z3:libz3java-x64:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-z3:libz3-x64:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-bitwuzla:libbitwuzlaj:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-mathsat5:libmathsat5j:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-boolector:libboolector:?:so
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libboolector:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-boolector:libminisat:?:so
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libminisat:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-boolector:libpicosat:?:so
+[WARNING] The POM for org.sosy-lab:javasmt-solver-boolector:so:libpicosat:3.2.2-g1a89c229 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-boolector:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-boolector:[unknown-version]
+
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc4:libcvc4:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc4:libcvc4jni:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc4:libcvc4parser:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc5:libcvc5:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc5:libcvc5jni:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc5:libcvc5parser:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc5:libpoly:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-cvc5:libpolyxx:?:so
+[INFO] Configured Artifact: org.sosy-lab:javasmt-solver-yices2:libyices2j:?:so
+[WARNING] The POM for org.sosy-lab:javasmt-solver-yices2:so:libyices2j:2.6.2-396-g194350c1 is invalid, transitive dependencies (if any) will not be available: 1 problem was encountered while building the effective model for org.sosy-lab:javasmt-solver-yices2:
+[ERROR] 'version' is missing. @ org.sosy-lab:javasmt-solver-yices2:[unknown-version]
+
+[INFO] Copying javasmt-solver-z3-4.14.0-libz3java-x64.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libz3java.so
+[INFO] Copying javasmt-solver-z3-4.14.0-libz3-x64.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libz3.so
+[INFO] Copying javasmt-solver-bitwuzla-0.4.0-g4dbf3b1f-libbitwuzlaj.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libbitwuzlaj.so
+[INFO] Copying javasmt-solver-mathsat5-5.6.10-libmathsat5j.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libmathsat5j.so
+[INFO] Copying javasmt-solver-boolector-3.2.2-g1a89c229-libboolector.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libboolector.so
+[INFO] Copying javasmt-solver-boolector-3.2.2-g1a89c229-libminisat.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libminisat.so
+[INFO] Copying javasmt-solver-boolector-3.2.2-g1a89c229-libpicosat.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libpicosat.so
+[INFO] Copying javasmt-solver-cvc4-1.8-prerelease-2020-06-24-g7825d8f28-libcvc4.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc4.so
+[INFO] Copying javasmt-solver-cvc4-1.8-prerelease-2020-06-24-g7825d8f28-libcvc4jni.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc4jni.so
+[INFO] Copying javasmt-solver-cvc4-1.8-prerelease-2020-06-24-g7825d8f28-libcvc4parser.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc4parser.so
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-libcvc5.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc5.so
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-libcvc5jni.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc5jni.so
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-libcvc5parser.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libcvc5parser.so
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-libpoly.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libpoly.so
+[INFO] Copying javasmt-solver-cvc5-1.0.5-g4cb2ab9eb-libpolyxx.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libpolyxx.so
+[INFO] Copying javasmt-solver-yices2-2.6.2-396-g194350c1-libyices2j.so to /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs/libyices2j.so
+[INFO] 
+[INFO] --- git-commit-id:4.9.10:revision (populate-git-commit-information) @ dartagnan ---
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ dartagnan ---
+[INFO] argLine set to -javaagent:/tmp/weak-memory-p0-tools.KU9CQUIn/m2/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/jacoco.exec,excludes=**/parsers/*Parser.class:**/parsers/*Lexer.class:**/parsers/*Visitor.class:**/parsers/*Context.class:**/parsers/*Listener.class
+[INFO] 
+[INFO] --- antlr4:4.13.0:antlr4 (antlr-generate) @ dartagnan ---
+[INFO] ANTLR 4: Processing source directory /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/src/main/antlr4
+[INFO] Processing grammar: SpirvLexer.g4
+[INFO] Processing grammar: XMLLexer.g4
+[INFO] Processing grammar: XMLParser.g4
+[INFO] Processing grammar: LitmusC.g4
+[WARNING] warning(184): LitmusC.g4:15:0: One of the token C11AtomicAdd values unreachable. atomic_fetch_add is always overlapped by token AtomicFetchAdd
+[WARNING] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/LitmusC.g4 [15:0]: One of the token C11AtomicAdd values unreachable. atomic_fetch_add is always overlapped by token AtomicFetchAdd
+[WARNING] warning(184): LitmusC.g4:17:0: One of the token C11AtomicSub values unreachable. atomic_fetch_sub is always overlapped by token AtomicFetchSub
+[WARNING] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/LitmusC.g4 [17:0]: One of the token C11AtomicSub values unreachable. atomic_fetch_sub is always overlapped by token AtomicFetchSub
+[INFO] Processing grammar: AsmArmLexer.g4
+[INFO] Processing grammar: AsmArm.g4
+[INFO] Processing grammar: Spirv.g4
+[INFO] Processing grammar: LitmusX86.g4
+[INFO] Processing grammar: LitmusRISCV.g4
+[WARNING] warning(184): LitmusRISCV.g4:76:0: One of the token AssertionListExpectationTest values unreachable. tso is always overlapped by token Tso
+[WARNING] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/LitmusRISCV.g4 [76:0]: One of the token AssertionListExpectationTest values unreachable. tso is always overlapped by token Tso
+[INFO] Processing grammar: AsmPPCLexer.g4
+[INFO] Processing grammar: BaseLexer.g4
+[INFO] Processing grammar: Cat.g4
+[INFO] Processing grammar: AsmRISCVLexer.g4
+[INFO] Processing grammar: AsmRISCV.g4
+[INFO] Processing grammar: LinuxLexer.g4
+[INFO] Processing grammar: LitmusAArch64.g4
+[INFO] Processing grammar: LitmusPTX.g4
+[INFO] Processing grammar: LitmusVulkan.g4
+[INFO] Processing grammar: AsmX86Lexer.g4
+[INFO] Processing grammar: AsmX86.g4
+[INFO] Processing grammar: LitmusPPC.g4
+[INFO] Processing grammar: AsmPPC.g4
+[INFO] Processing grammar: LLVMIR.g4
+[INFO] Processing grammar: C11Lexer.g4
+[INFO] Processing grammar: OpenCLLexer.g4
+[INFO] Processing grammar: LitmusAssertions.g4
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ dartagnan ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ dartagnan ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 733 source files with javac [debug release 25] to target/classes
+[INFO] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/src/main/java/com/dat3m/dartagnan/Dartagnan.java: Some input files use or override a deprecated API.
+[INFO] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/src/main/java/com/dat3m/dartagnan/Dartagnan.java: Recompile with -Xlint:deprecation for details.
+[INFO] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/src/main/java/com/dat3m/dartagnan/utils/logic/DNF.java: Some input files use unchecked or unsafe operations.
+[INFO] /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/src/main/java/com/dat3m/dartagnan/utils/logic/DNF.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ dartagnan ---
+[INFO] Copying 1228 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ dartagnan ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 189 source files with javac [debug release 25] to target/test-classes
+[INFO] 
+[INFO] --- jar:3.3.0:test-jar (test-jar) @ dartagnan ---
+[INFO] Building jar: /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/dartagnan-tests.jar
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ dartagnan ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jacoco:0.8.14:report (generate-code-coverage-report) @ dartagnan ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ dartagnan ---
+[INFO] Building jar: /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/dartagnan.jar
+[INFO] 
+[INFO] --- dependency:3.6.0:copy-dependencies (copy-binaries) @ dartagnan ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for dat3m 4.5.0:
+[INFO] 
+[INFO] dat3m .............................................. SUCCESS [  0.001 s]
+[INFO] dartagnan .......................................... SUCCESS [ 46.164 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  46.282 s
+[INFO] Finished at: 2026-12-04T14:39:41+09:00
+[INFO] ------------------------------------------------------------------------

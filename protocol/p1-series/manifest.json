@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "audit_id": "P1-SERIES-01",
+  "series_scope": "Selected components and their baselines, variants, changes, harnesses and repeats",
+  "allocation_status": "assigned_for_selected_scope",
+  "benchmark_acceptance": "pending_independent_review",
+  "execution_or_distribution_audit": "pending_p2",
+  "series": [
+    {
+      "series_id": "F01",
+      "split": "test_a",
+      "target_ids": [
+        "T01"
+      ],
+      "scope": "SPMC span/node conservation with a rotating dummy"
+    },
+    {
+      "series_id": "F02",
+      "split": "test_a",
+      "target_ids": [
+        "T02"
+      ],
+      "scope": "Direct RwLock state and wake counter"
+    },
+    {
+      "series_id": "F03",
+      "split": "train",
+      "target_ids": [
+        "T04",
+        "T09"
+      ],
+      "scope": "ShflLock AQS and derived SynCord policy"
+    },
+    {
+      "series_id": "F04",
+      "split": "train",
+      "target_ids": [
+        "T16"
+      ],
+      "scope": "Remote batch enqueue and drain/reset"
+    },
+    {
+      "series_id": "F05",
+      "split": "train",
+      "target_ids": [
+        "T05"
+      ],
+      "scope": "RLU announcement, copy publication and writeback"
+    },
+    {
+      "series_id": "F06",
+      "split": "development",
+      "target_ids": [
+        "T10"
+      ],
+      "scope": "Tagged remote list push and owner detach-all"
+    },
+    {
+      "series_id": "F07",
+      "split": "development",
+      "target_ids": [
+        "T12",
+        "T13"
+      ],
+      "scope": "Hyaline and derived Crystalline retirement/reservation"
+    },
+    {
+      "series_id": "F08",
+      "split": "development",
+      "target_ids": [
+        "T17"
+      ],
+      "scope": "wCQ fast-path ring slot/cycle with fixed-addon contract"
+    },
+    {
+      "series_id": "F09",
+      "split": "test_a",
+      "target_ids": [
+        "T08",
+        "T11"
+      ],
+      "scope": "Silo tuple and related Masstree leaf version validation"
+    },
+    {
+      "series_id": "F10",
+      "split": "test_b",
+      "target_ids": [
+        "T03"
+      ],
+      "scope": "Arctic fixed edge publication and freeze"
+    },
+    {
+      "series_id": "F11",
+      "split": "test_b",
+      "target_ids": [
+        "T06"
+      ],
+      "scope": "TCLocks KOMb results and completion after request publication"
+    },
+    {
+      "series_id": "F12",
+      "split": "test_b",
+      "target_ids": [
+        "T07"
+      ],
+      "scope": "IntervalVM unlink, local refcount and Linux RCU callback contract"
+    },
+    {
+      "series_id": "F13",
+      "split": "test_b",
+      "target_ids": [
+        "T14"
+      ],
+      "scope": "ORC11 v2 guard, epoch and retirement"
+    },
+    {
+      "series_id": "F14",
+      "split": "test_b",
+      "target_ids": [
+        "T15"
+      ],
+      "scope": "Cxlalloc core slab metadata in a single coherent host without crashes"
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "T01",
+      "name": "wf_alloc",
+      "series_id": "F01",
+      "split": "test_a",
+      "case_ids": {
+        "baseline": [
+          "EA001"
+        ],
+        "e1": [
+          "EA102",
+          "EA103",
+          "EA104",
+          "EA106",
+          "EA116",
+          "EA119",
+          "EA121",
+          "EA122",
+          "EA123",
+          "EA128",
+          "EA130",
+          "EA146"
+        ],
+        "e2": [
+          "EA201",
+          "EA202"
+        ],
+        "x13": [
+          "EA301",
+          "EA302",
+          "EA303"
+        ]
+      }
+    },
+    {
+      "target_id": "T02",
+      "name": "awkernel_sync",
+      "series_id": "F02",
+      "split": "test_a",
+      "case_ids": {
+        "baseline": [
+          "EA002"
+        ],
+        "e1": [
+          "EA105",
+          "EA111",
+          "EA112",
+          "EA114",
+          "EA118",
+          "EA120",
+          "EA125",
+          "EA129",
+          "EA133",
+          "EA136",
+          "EA138",
+          "EA145"
+        ],
+        "e2": [
+          "EA203",
+          "EA204"
+        ]
+      }
+    },
+    {
+      "target_id": "T03",
+      "name": "Arctic",
+      "series_id": "F10",
+      "split": "test_b",
+      "case_ids": {
+        "eval_b_candidate": [
+          "B001"
+        ]
+      },
+      "candidate_status": "pending_independent_review"
+    },
+    {
+      "target_id": "T04",
+      "name": "ShflLock",
+      "series_id": "F03",
+      "split": "train",
+      "case_ids": {
+        "public_candidate": [
+          "P1-2Z4H",
+          "P1-7S6B"
+        ]
+      }
+    },
+    {
+      "target_id": "T05",
+      "name": "Read-Log-Update",
+      "series_id": "F05",
+      "split": "train",
+      "case_ids": {
+        "public_candidate": [
+          "P1-4Q7R",
+          "P1-9C3N"
+        ]
+      }
+    },
+    {
+      "target_id": "T06",
+      "name": "TCLocks",
+      "series_id": "F11",
+      "split": "test_b",
+      "case_ids": {
+        "eval_b_candidate": [
+          "B002"
+        ]
+      },
+      "candidate_status": "pending_independent_review"
+    },
+    {
+      "target_id": "T07",
+      "name": "IntervalVM",
+      "series_id": "F12",
+      "split": "test_b",
+      "case_ids": {
+        "eval_b_candidate": [
+          "B003"
+        ]
+      },
+      "candidate_status": "pending_independent_review"
+    },
+    {
+      "target_id": "T08",
+      "name": "Silo",
+      "series_id": "F09",
+      "split": "test_a",
+      "case_ids": {
+        "baseline": [
+          "EA003"
+        ],
+        "e1": [
+          "EA107",
+          "EA108",
+          "EA109",
+          "EA110",
+          "EA117",
+          "EA127",
+          "EA132",
+          "EA134",
+          "EA140",
+          "EA141",
+          "EA142",
+          "EA143"
+        ],
+        "e2": [
+          "EA205",
+          "EA206"
+        ]
+      }
+    },
+    {
+      "target_id": "T09",
+      "name": "SynCord",
+      "series_id": "F03",
+      "split": "train",
+      "case_ids": {
+        "public_candidate": [
+          "P1-5V2F",
+          "P1-8A9J"
+        ]
+      }
+    },
+    {
+      "target_id": "T10",
+      "name": "scalloc",
+      "series_id": "F06",
+      "split": "development",
+      "case_ids": {
+        "public_candidate": [
+          "P1-2G5Y",
+          "P1-3M8W"
+        ]
+      }
+    },
+    {
+      "target_id": "T11",
+      "name": "Masstree",
+      "series_id": "F09",
+      "split": "test_a",
+      "case_ids": {
+        "baseline": [
+          "EA004"
+        ],
+        "e1": [
+          "EA101",
+          "EA113",
+          "EA115",
+          "EA124",
+          "EA126",
+          "EA131",
+          "EA135",
+          "EA137",
+          "EA139",
+          "EA144",
+          "EA147",
+          "EA148"
+        ],
+        "e2": [
+          "EA207",
+          "EA208"
+        ]
+      }
+    },
+    {
+      "target_id": "T12",
+      "name": "Hyaline",
+      "series_id": "F07",
+      "split": "development",
+      "case_ids": {
+        "public_candidate": [
+          "P1-5L1X",
+          "P1-8F7A"
+        ]
+      }
+    },
+    {
+      "target_id": "T13",
+      "name": "Crystalline",
+      "series_id": "F07",
+      "split": "development",
+      "case_ids": {
+        "public_candidate": [
+          "P1-4H9C",
+          "P1-7R2M"
+        ]
+      }
+    },
+    {
+      "target_id": "T14",
+      "name": "General-purpose RCU (PLDI 2025)",
+      "series_id": "F13",
+      "split": "test_b",
+      "case_ids": {
+        "eval_b_candidate": [
+          "B004"
+        ]
+      },
+      "candidate_status": "pending_independent_review"
+    },
+    {
+      "target_id": "T15",
+      "name": "Cxlalloc",
+      "series_id": "F14",
+      "split": "test_b",
+      "case_ids": {
+        "eval_b_candidate": [
+          "B005"
+        ]
+      },
+      "candidate_status": "holdout_boundary_review_required"
+    },
+    {
+      "target_id": "T16",
+      "name": "snmalloc",
+      "series_id": "F04",
+      "split": "train",
+      "case_ids": {
+        "public_candidate": [
+          "P1-3D6U",
+          "P1-6K2D"
+        ]
+      }
+    },
+    {
+      "target_id": "T17",
+      "name": "wCQ",
+      "series_id": "F08",
+      "split": "development",
+      "case_ids": {
+        "public_candidate": [
+          "P1-6N4T",
+          "P1-9W3D"
+        ]
+      }
+    }
+  ],
+  "metadata_checks": {
+    "public_case_candidates": 16,
+    "public_source_selection_records_matching_p0_registry": 22,
+    "eval_a_case_json_records_matching_handoff": 63,
+    "eval_b_contract_bytes_matching_inventory": 5,
+    "declared_snapshot_digest_collisions": [
+      {
+        "sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+        "ids": [
+          "EA001",
+          "EA303"
+        ]
+      }
+    ]
+  },
+  "eval_a": {
+    "baseline_ids": [
+      "EA001",
+      "EA002",
+      "EA003",
+      "EA004"
+    ],
+    "additional_e0_ids_in_audited_metadata": [],
+    "x13_ids": [
+      "EA122",
+      "EA301",
+      "EA302",
+      "EA303"
+    ],
+    "comparisons": {
+      "EA201": {
+        "phase": "e2",
+        "matched_e1_id": "EA121",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA202": {
+        "phase": "e2",
+        "matched_e1_id": "EA119",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA203": {
+        "phase": "e2",
+        "matched_e1_id": "EA111",
+        "public_baseline_id": "EA002",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA204": {
+        "phase": "e2",
+        "matched_e1_id": "EA114",
+        "public_baseline_id": "EA002",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA205": {
+        "phase": "e2",
+        "matched_e1_id": "EA142",
+        "public_baseline_id": "EA003",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA206": {
+        "phase": "e2",
+        "matched_e1_id": "EA108",
+        "public_baseline_id": "EA003",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA207": {
+        "phase": "e2",
+        "matched_e1_id": "EA113",
+        "public_baseline_id": "EA004",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA208": {
+        "phase": "e2",
+        "matched_e1_id": "EA101",
+        "public_baseline_id": "EA004",
+        "parameter_changes_from_e1": {},
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA301": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "CONSUMERS": {
+            "from": 2,
+            "to": 3
+          }
+        },
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA302": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "POP_LIMIT": {
+            "from": 2,
+            "to": 3
+          }
+        },
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "EA303": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "REUSE": {
+            "from": 1,
+            "to": 0
+          }
+        },
+        "parameters_equal_to_public_baseline": true,
+        "declared_snapshot_digest_equal_to_public_baseline": true
+      }
+    },
+    "unresolved": [
+      "Independent adjudication and acceptance for all candidates.",
+      "Semantic evidence for each E2 implementation change and its carryover boundary.",
+      "Family-level scenario attestation before any extra E0 input is included.",
+      "Declare EA303 as a boundary already exposed at E0, or replace it if the design requires an unseen boundary."
+    ]
+  },
+  "input_sha256": {
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA001/case.json": "8c769343f5149499380cf81aaf637beb193fa465a49300bc714578f2a1aac1a5",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA002/case.json": "7efd430b9768d97de508bfe4c814f186bae70bc46b57abfd46f5073bc2aaca27",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA002/contract.md": "cf1519bf7cdd537b476fa20c21f78fe694959bd9addaba6e37184b72cce843b9",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA003/case.json": "b0316d6561932de06f8b03850474d782126b567c9ba744070d617d0c10f18fea",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA003/contract.md": "bed3b6af320b4c17fbbd904d7fd38f33f2e20d43b09d83c2405cc1fe32682696",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504",
+    "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA101/case.json": "95205f688f221980cdbf0c4b1af851a32a6de43283ea8aac9a871093ab3ee362",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA102/case.json": "4e521ea8ae721419a6432bbfa26fe1e273fb4d89974303bc57283aba58328d24",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA103/case.json": "97cd6501968b66c0536e3803576cfa00a43aebde3299dfe5d6e293e8bc1dd436",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA104/case.json": "fe2334df8b41a24f56dd53bbdb28b801a8b983db7b9c599f31590f0c7bbe26ce",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA105/case.json": "6673ed200da385d2f6b6b8628c87a87a0ffd4e57488be7cae5bbed809b73fd04",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA106/case.json": "02f818dc54a9c7a2aea8691c3637609eda79f1e022e7ace905afcc9d9af0c4a7",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA107/case.json": "52a4a6894650eec2b5c999d074c089d9c9d02a28e7bc4789771a544714dad8ab",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA108/case.json": "86f0cd3d991d872f80d7ff02f6abe262a351df771d83ef85b46c8a151e5c9139",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA109/case.json": "207138f57c06274ac46fca357a97ef217c1e7c12ca212d03b65f3756302fce8c",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA110/case.json": "85b8c610899f1680a6b90c5f34fca6aad0aa214ab0d21cc298ed398fff147314",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA111/case.json": "1c7472b230d5dcf6e8705a97f7cdaaa295293348186e75912da6aa17efe29b15",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA112/case.json": "6683d4de7dd236815b616665a98bf3a7659711d0d4348de14fc740cc3f2feccd",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA113/case.json": "00656ed4143397e9beb002c64d936b899fcadf4bc7fba70a5a871f090549cd1b",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA114/case.json": "f7aa158c5b46c444d1d39f8159a8374c3ab8bde66d6f8713e1e0dfa721b0192f",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA115/case.json": "bbbdebe6dc81e0d704d60f03b474755cbc249c21ab036fb96cc1827c1aec409a",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA116/case.json": "6aa31df474bb44c65d960bed48270fe95b7243f6053419150c5e61dee40a2eba",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA117/case.json": "c739a706023ab65bb0de9261d65569547df1e970e82b617aa1c14b051be07583",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA118/case.json": "86dfce9a2c786f2b7c67fed57211de2803ab09fb60f797fffbbfc46c34a41335",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA119/case.json": "c52151bc488115a84bec6cfd5c64c36f2b5e88cb2bc73a55e8fb104a151847a0",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA120/case.json": "dbc4b2fe9a58b11965870b1d64c74eb58c78396d9bd22a5e8ce4ab11d6a54828",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA121/case.json": "91a012a86a3afe8db41b6716f74e96ed8b65471fc683454f4390868d1bdad0eb",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA122/case.json": "496c22c1f9a0b84e668d443be5274bccb5ec1f8b685f48c3cfb5bab0a1bbe94b",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA123/case.json": "1564d00c0372c63f942decb48461c2591385309458927048407b47c65c5ebd5d",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA124/case.json": "84cfba046efbb9445420fb964bdbc998c870bad0a20cee3ca7da091f3313f7fe",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA125/case.json": "21a18aaec81226d412f233190401fb9ebb16e4756cc115b22333ec19f0dcda83",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA126/case.json": "cbea4a45e61d0620050c377291144310d1fc151de19d60a311d0d8698bf8f04c",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA127/case.json": "5a40932bbbbcc750517c0ece77da7c2c9d4208dde2297dbc8e8c310dcf40a312",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA128/case.json": "6106b9c5619857f1e67978c647fe3fe731038898e8a038782bf7883b40db1d59",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA129/case.json": "0e1fefd40526a85da25391e95444648bca2cbecf1b055ffd535051552689ff7a",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA130/case.json": "36f65feae7acc8c0503489e0b54941a89e2c75d5dae272062a19a25ba2238acc",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA131/case.json": "b2847a4acd063144602998885023197892cfbd2af7ad5447b2f444c79f744ed9",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA132/case.json": "b4a56ba0bedc1c934e7cda23da5cc7e1fd3934d2cabb8f6dbc4fba5b29cf5ee8",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA133/case.json": "d4030106952b49dc66c59c1480e9f87beb290d8ee60e407e0de6818ad6a305ac",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA134/case.json": "77ba505f9a175ebf79d6da9bdc8922c05689e5f6ec9cf382fe9b3f209a2c2ecf",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA135/case.json": "38960b199818df53bb5378675582e882917f49214faaf8aa049b3c718eb52242",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA136/case.json": "fc39077db9e718d6e24e3dc9523e9c8732987e2a45c64f33d82a8ee310a721f0",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA137/case.json": "294b4b08432818129cbaaac06cdaf08909f882fc1926270e7b9158837ef80446",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA138/case.json": "a75a796f23cdc0e151fb1cd746f636acb5125f2fd58512e7f0a498d30354a87f",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA139/case.json": "1d0e46380372e6867afdf26b73ee0f7a95e1f8d8a6b3bf0b87a32877eadc4f90",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA140/case.json": "e94386193c830b21adb107848752557f8150a54d69a8f6a0a53c05d2b6919b1b",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA141/case.json": "b48b1ab489ecfb8f8f1c5aa7451c974e517cf1b515771e7522853ae3e80c2bd5",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA142/case.json": "bc6278db589e9ba68c17c3487689ffc0a69e268d7aab8f21da6a1398ac687e87",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA143/case.json": "a7513c6965aaf5bf4e62c4c5722657d2ab41b17246f245a2cd4837e5cf38ed30",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA144/case.json": "4efabc63cfe8f7bc2528102dea04f01df69f9aa42172d8dcc1bc54e78315646a",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA145/case.json": "e4cb8083ec33a288b71f352b5064c870d8ae83e718049f4cd8ef0e2dde2c2f60",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA146/case.json": "5266649331e9912c1820c7900476aa994982d412771a06cf7f2a9a6f44ddce15",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA147/case.json": "549a6a32bb210c40aaefb42714c9b8669e119683a93dcc91dcf40ed9a1501570",
+    "benchmark/sealed/design/eval-a/inputs/e1/EA148/case.json": "436809fee7690f9d17802382e2e13f65fe66bb99c4d89d2d2154c4d41033925d",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA201/case.json": "af66b83f9c878b598a7ef7418ae783bbb8a2a9abbb8c0f65eb46a62330887f26",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA202/case.json": "dfd1bb1ac6060e8f6801754a92d2916ef04a6d43fed9921b8eafc16b3bb79f35",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA203/case.json": "0af2a8e002af7884c7ab44c8da01064fa443c2382f087517d93c285d300023d7",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA204/case.json": "ddc94ba59f473f621fdef69ed079fc631e377f753393bcaf119e6750e455c599",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA205/case.json": "2ff5c3b063a4d8011a7ca99bf1a75abe066b2d6a62bbf998f7bd377d1b97932e",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA206/case.json": "74eaa22392376efa6e4df4cf768955af19f343a2d391935df5044b635a43ff74",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA207/case.json": "ee06de7af32fc07a4546dd98f63e22a5d1cedce2c75adb578662190a7c700fa9",
+    "benchmark/sealed/design/eval-a/inputs/e2/EA208/case.json": "49b60eb0bb0d9c51c82fb5101d65a39781810545c59e16a8157789dfff0f656c",
+    "benchmark/sealed/design/eval-a/inputs/x13/EA301/case.json": "75cfc3de1cae12ba99fdfd6ab47ffd399f4d47df2712b524717dbd65112572af",
+    "benchmark/sealed/design/eval-a/inputs/x13/EA302/case.json": "a6ac015093bb4eb332291f752547953aade942724230e8971249b04c228a4dd1",
+    "benchmark/sealed/design/eval-a/inputs/x13/EA303/case.json": "ccdab80fe3f0bd39e8a574bff304e1f1f03acc8d9490712f54811bcb70bc584d",
+    "benchmark/sealed/design/eval-a/verification/handoff.json": "f1d38d23aefcf27e0d8b1c4de1b467af9ef55eb25229cbfafbf5d7d92cb47951",
+    "benchmark/sealed/design/eval-b/B001/input/contract.md": "dff65f53c50c250f6fcdb557ecd77a556c698e7b6895b9e3c14bd655faf4a66d",
+    "benchmark/sealed/design/eval-b/B002/input/contract.md": "4c8093baf0aa26bbd223000c21007ccbf0c3d726cab3d19da44fe9f21be64b24",
+    "benchmark/sealed/design/eval-b/B003/input/contract.md": "9953873ea960ded794d32e2e253fe300756ad028be1dd639f7c57d515ea3a887",
+    "benchmark/sealed/design/eval-b/B004/input/contract.md": "053da65b904561545f7f74d002978175bac169f533b034ddf343c6bc4ad2ffdf",
+    "benchmark/sealed/design/eval-b/B005/input/contract.md": "0acd14f2b5d80848fa3c8e34a3fdcc99ab03ea3dc2f6faecec04604b5d70b0c6",
+    "benchmark/sealed/design/eval-b/candidate-inventory.json": "db5674fba4eca4e2cc4a19eca77e36b20597865c13c5ac984339d7a7d606b098",
+    "plan.md": "6b61d05c20e6c8766ad844460e8be04e7a60869de1f527876e7522914387157a",
+    "protocol/p0-spec/README.md": "92e5fc2f0eb17b22572873171b68c23936bc957ca3997e23d8358aec26831998",
+    "protocol/p0-spec/sources.json": "c8276982f64fdcf73cd29be138e6804232a740783b86795bd8de05630f6db169",
+    "protocol/p0-to-p1.md": "aa56008aeb040140401cf5605dca5ff042610475147cef5c18c0c44aa45f6cbb",
+    "protocol/p1-public-design/manifest.json": "727630cc40eb89e9c063ad542663f3c3f84bfd68a963e49d5dc504a0aacffd93",
+    "training.md": "e803a3e208d69ff2fe12262021eec3e1fc48c37d65aca3277712022df79bdc21",
+    "weak_memory_top_conference_target.md": "a09556eac6e307bf456134668742cfc45e449cde9a5387ad0d36a8e074dff9b5"
+  }
+}

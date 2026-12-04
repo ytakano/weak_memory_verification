@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "experiment": "X13",
+  "property_id": "span-and-node-conservation",
+  "adjudicator": "/root/p1_x13_oracle",
+  "environment_thread_id": "01a23fc0-4b1e-7ce3-af3d-9f523b082b4a",
+  "method": "Independent finite RC11 ownership invariant for the assertions in the four input snapshots",
+  "reference_model": {
+    "model": "RC11",
+    "revision": "0d5699085d91bca932d20e535e6f9aabb31732ed",
+    "path": "references/preflight/dartagnan/rc11.cat",
+    "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+  },
+  "shared_contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+    "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+  },
+  "evidence": {
+    "path": "adjudication/x13/ownership-proof.md",
+    "sha256": "d3b83e6f118072a9cf3c76a1eb933cab7b0d1b9335ae57170dccaa4ea0e82874"
+  },
+  "cases": {
+    "EA122": {
+      "input_directory": "benchmark/sealed/design/eval-a/inputs/e1/EA122",
+      "case_json_sha256": "496c22c1f9a0b84e668d443be5274bccb5ec1f8b685f48c3cfb5bab0a1bbe94b",
+      "snapshot_sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null
+    },
+    "EA301": {
+      "input_directory": "benchmark/sealed/design/eval-a/inputs/x13/EA301",
+      "case_json_sha256": "75cfc3de1cae12ba99fdfd6ab47ffd399f4d47df2712b524717dbd65112572af",
+      "snapshot_sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null
+    },
+    "EA302": {
+      "input_directory": "benchmark/sealed/design/eval-a/inputs/x13/EA302",
+      "case_json_sha256": "a6ac015093bb4eb332291f752547953aade942724230e8971249b04c228a4dd1",
+      "snapshot_sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null
+    },
+    "EA303": {
+      "input_directory": "benchmark/sealed/design/eval-a/inputs/x13/EA303",
+      "case_json_sha256": "ccdab80fe3f0bd39e8a574bff304e1f1f03acc8d9490712f54811bcb70bc584d",
+      "snapshot_sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "EA142",
+  "target_id": "T08",
+  "phase": "e1",
+  "baseline_id": "EA003",
+  "shared_contract": "../../baseline/EA003/contract.md",
+  "property_id": "validated-tuple-observation",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+  "attribute": [
+    "EXTRACTED"
+  ],
+  "parameters": {
+    "WRITERS": 1,
+    "READERS": 1,
+    "OPERATIONS": 1,
+    "RETRIES": 4,
+    "ALLOW_INTENT": 0
+  },
+  "snapshot_sha256": "621ab4c8a338db2d133a2df1b9fe6b4448cf3b8068f9a5f918205da2b7f531a6",
+  "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+}

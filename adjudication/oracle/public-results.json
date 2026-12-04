@@ -1,0 +1,5186 @@
+[
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM01",
+    "component": "memory-model litmus",
+    "family_id": "MM01",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 3,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 0
+            },
+            "rf": {
+              "flag": "publish",
+              "observed": "init/x"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "observed",
+                  "data"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [
+                [
+                  "observed",
+                  "data"
+                ]
+              ],
+              "rf": [
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": []
+            }
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_SATISFIES",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": null
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_SATISFIES",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM01",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM01-active",
+    "component": "memory-model litmus",
+    "family_id": "MM01",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 3,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": []
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM01-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM02",
+    "component": "memory-model litmus",
+    "family_id": "MM02",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 4,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 4,
+            "rc11_rf_assignments": 4,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "left-store"
+              ],
+              "y": [
+                "init/y",
+                "right-store"
+              ]
+            },
+            "reads": {
+              "left": 0,
+              "right": 0
+            },
+            "rf": {
+              "left": "init/y",
+              "right": "init/x"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "init/x",
+                  "left-store"
+                ],
+                [
+                  "init/x",
+                  "right"
+                ],
+                [
+                  "init/y",
+                  "left"
+                ],
+                [
+                  "init/y",
+                  "right-store"
+                ],
+                [
+                  "left",
+                  "right-store"
+                ],
+                [
+                  "right",
+                  "left-store"
+                ]
+              ],
+              "hb": [
+                [
+                  "init/x",
+                  "left"
+                ],
+                [
+                  "init/x",
+                  "left-store"
+                ],
+                [
+                  "init/x",
+                  "right"
+                ],
+                [
+                  "init/x",
+                  "right-store"
+                ],
+                [
+                  "init/y",
+                  "left"
+                ],
+                [
+                  "init/y",
+                  "left-store"
+                ],
+                [
+                  "init/y",
+                  "right"
+                ],
+                [
+                  "init/y",
+                  "right-store"
+                ],
+                [
+                  "left-store",
+                  "left"
+                ],
+                [
+                  "right-store",
+                  "right"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "left-store"
+                ],
+                [
+                  "init/y",
+                  "right-store"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [
+                [
+                  "left",
+                  "right-store"
+                ],
+                [
+                  "right",
+                  "left-store"
+                ]
+              ],
+              "rf": [
+                [
+                  "init/x",
+                  "right"
+                ],
+                [
+                  "init/y",
+                  "left"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "init/x",
+                  "left-store"
+                ],
+                [
+                  "init/y",
+                  "right-store"
+                ],
+                [
+                  "left-store",
+                  "left-store"
+                ],
+                [
+                  "right-store",
+                  "right-store"
+                ]
+              ],
+              "sb": [
+                [
+                  "init/x",
+                  "left"
+                ],
+                [
+                  "init/x",
+                  "left-store"
+                ],
+                [
+                  "init/x",
+                  "right"
+                ],
+                [
+                  "init/x",
+                  "right-store"
+                ],
+                [
+                  "init/y",
+                  "left"
+                ],
+                [
+                  "init/y",
+                  "left-store"
+                ],
+                [
+                  "init/y",
+                  "right"
+                ],
+                [
+                  "init/y",
+                  "right-store"
+                ],
+                [
+                  "left-store",
+                  "left"
+                ],
+                [
+                  "right-store",
+                  "right"
+                ]
+              ],
+              "sw": []
+            }
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 6,
+            "exhaustive": true,
+            "state": "SC_SATISFIES",
+            "visited": {
+              "sc_schedule_prefixes": 19
+            },
+            "witness": null
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_SATISFIES",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM02",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "left"
+          },
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "right"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 6,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 19
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM03",
+    "component": "memory-model litmus",
+    "family_id": "MM03",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 3,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 4,
+            "rc11_rf_assignments": 4,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM03",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "left"
+          },
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "right"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 6,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 19
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 4
+    },
+    "case_id": "MM04",
+    "component": "memory-model litmus",
+    "family_id": "MM04",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 16,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 16,
+            "rc11_graphs": 16,
+            "rc11_rf_assignments": 16,
+            "thread_paths": 10
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "set-x"
+              ],
+              "y": [
+                "init/y",
+                "set-y"
+              ]
+            },
+            "reads": {
+              "left-x": 1,
+              "left-y": 0,
+              "right-x": 0,
+              "right-y": 1
+            },
+            "rf": {
+              "left-x": "set-x",
+              "left-y": "init/y",
+              "right-x": "init/x",
+              "right-y": "set-y"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "init/x",
+                  "left-x"
+                ],
+                [
+                  "init/x",
+                  "right-x"
+                ],
+                [
+                  "init/x",
+                  "set-x"
+                ],
+                [
+                  "init/y",
+                  "left-y"
+                ],
+                [
+                  "init/y",
+                  "right-y"
+                ],
+                [
+                  "init/y",
+                  "set-y"
+                ],
+                [
+                  "left-y",
+                  "right-y"
+                ],
+                [
+                  "left-y",
+                  "set-y"
+                ],
+                [
+                  "right-x",
+                  "left-x"
+                ],
+                [
+                  "right-x",
+                  "set-x"
+                ],
+                [
+                  "set-x",
+                  "left-x"
+                ],
+                [
+                  "set-y",
+                  "right-y"
+                ]
+              ],
+              "hb": [
+                [
+                  "init/x",
+                  "left-x"
+                ],
+                [
+                  "init/x",
+                  "left-y"
+                ],
+                [
+                  "init/x",
+                  "right-x"
+                ],
+                [
+                  "init/x",
+                  "right-y"
+                ],
+                [
+                  "init/x",
+                  "set-x"
+                ],
+                [
+                  "init/x",
+                  "set-y"
+                ],
+                [
+                  "init/y",
+                  "left-x"
+                ],
+                [
+                  "init/y",
+                  "left-y"
+                ],
+                [
+                  "init/y",
+                  "right-x"
+                ],
+                [
+                  "init/y",
+                  "right-y"
+                ],
+                [
+                  "init/y",
+                  "set-x"
+                ],
+                [
+                  "init/y",
+                  "set-y"
+                ],
+                [
+                  "left-x",
+                  "left-y"
+                ],
+                [
+                  "right-y",
+                  "right-x"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "set-x"
+                ],
+                [
+                  "init/y",
+                  "set-y"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [
+                [
+                  "left-y",
+                  "set-y"
+                ],
+                [
+                  "right-x",
+                  "set-x"
+                ]
+              ],
+              "rf": [
+                [
+                  "init/x",
+                  "right-x"
+                ],
+                [
+                  "init/y",
+                  "left-y"
+                ],
+                [
+                  "set-x",
+                  "left-x"
+                ],
+                [
+                  "set-y",
+                  "right-y"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "init/x",
+                  "set-x"
+                ],
+                [
+                  "init/y",
+                  "set-y"
+                ],
+                [
+                  "set-x",
+                  "set-x"
+                ],
+                [
+                  "set-y",
+                  "set-y"
+                ]
+              ],
+              "sb": [
+                [
+                  "init/x",
+                  "left-x"
+                ],
+                [
+                  "init/x",
+                  "left-y"
+                ],
+                [
+                  "init/x",
+                  "right-x"
+                ],
+                [
+                  "init/x",
+                  "right-y"
+                ],
+                [
+                  "init/x",
+                  "set-x"
+                ],
+                [
+                  "init/x",
+                  "set-y"
+                ],
+                [
+                  "init/y",
+                  "left-x"
+                ],
+                [
+                  "init/y",
+                  "left-y"
+                ],
+                [
+                  "init/y",
+                  "right-x"
+                ],
+                [
+                  "init/y",
+                  "right-y"
+                ],
+                [
+                  "init/y",
+                  "set-x"
+                ],
+                [
+                  "init/y",
+                  "set-y"
+                ],
+                [
+                  "left-x",
+                  "left-y"
+                ],
+                [
+                  "right-y",
+                  "right-x"
+                ]
+              ],
+              "sw": []
+            }
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 180,
+            "exhaustive": true,
+            "state": "SC_SATISFIES",
+            "visited": {
+              "sc_schedule_prefixes": 523
+            },
+            "witness": null
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_SATISFIES",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM04",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "left-x"
+          },
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "left-y"
+          },
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "right-y"
+          },
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "right-x"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 180,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 523
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM05",
+    "component": "memory-model litmus",
+    "family_id": "MM05",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM05",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM05-active",
+    "component": "memory-model litmus",
+    "family_id": "MM05",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "flag"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ],
+                [
+                  "publish",
+                  "observed"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "publish",
+                  "flag"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM05-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2,
+        1
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "threads": 3
+    },
+    "case_id": "MM06",
+    "component": "memory-model litmus",
+    "family_id": "MM06",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 5,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2,
+            1
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 12,
+            "rc11_graphs": 10,
+            "rc11_rf_assignments": 6,
+            "thread_paths": 8
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM06",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 12,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 36
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2,
+        1
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "threads": 3
+    },
+    "case_id": "MM06-active",
+    "component": "memory-model litmus",
+    "family_id": "MM06",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 5,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2,
+            1
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 12,
+            "rc11_graphs": 10,
+            "rc11_rf_assignments": 6,
+            "thread_paths": 8
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish",
+                "extend/w"
+              ]
+            },
+            "reads": {
+              "extend": 1,
+              "flag": 2,
+              "observed": 1
+            },
+            "rf": {
+              "extend/r": "publish",
+              "flag": "extend/w",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "extend/r",
+                  "extend/w"
+                ],
+                [
+                  "extend/r",
+                  "flag"
+                ],
+                [
+                  "extend/w",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "extend/r"
+                ],
+                [
+                  "init/y",
+                  "extend/w"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "extend/r"
+                ],
+                [
+                  "publish",
+                  "extend/w"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "flag"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "extend/r",
+                  "extend/w"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "extend/r"
+                ],
+                [
+                  "init/x",
+                  "extend/w"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "extend/r"
+                ],
+                [
+                  "init/y",
+                  "extend/w"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ],
+                [
+                  "publish",
+                  "observed"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "extend/w"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "extend/w"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [
+                [
+                  "extend/r",
+                  "extend/w"
+                ]
+              ],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "extend/w",
+                  "flag"
+                ],
+                [
+                  "publish",
+                  "extend/r"
+                ]
+              ],
+              "rmw": [
+                [
+                  "extend/r",
+                  "extend/w"
+                ]
+              ],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "extend/w",
+                  "extend/w"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "extend/w"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "extend/w"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "extend/r",
+                  "extend/w"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "extend/r"
+                ],
+                [
+                  "init/x",
+                  "extend/w"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "extend/r"
+                ],
+                [
+                  "init/y",
+                  "extend/w"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "publish",
+                  "flag"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 12,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 36
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "extend",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM06-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 12,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 36
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "extend",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        3,
+        3
+      ],
+      "operation_caps_per_thread": [
+        3,
+        3
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM07",
+    "component": "memory-model litmus",
+    "family_id": "MM07",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            3,
+            3
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM07",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 10,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 35
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        3,
+        3
+      ],
+      "operation_caps_per_thread": [
+        3,
+        3
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM07-active",
+    "component": "memory-model litmus",
+    "family_id": "MM07",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            3,
+            3
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "acquire",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "acquire"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "data",
+                  "release"
+                ],
+                [
+                  "flag",
+                  "acquire"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "acquire"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/x",
+                  "release"
+                ],
+                [
+                  "init/y",
+                  "acquire"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "release"
+                ],
+                [
+                  "release",
+                  "acquire"
+                ],
+                [
+                  "release",
+                  "observed"
+                ],
+                [
+                  "release",
+                  "publish"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "acquire",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "data",
+                  "release"
+                ],
+                [
+                  "flag",
+                  "acquire"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "acquire"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/x",
+                  "release"
+                ],
+                [
+                  "init/y",
+                  "acquire"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "release"
+                ],
+                [
+                  "release",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "release",
+                  "acquire"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 10,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 35
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "release",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "acquire",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM07-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 10,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 35
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "release",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "acquire",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM08A",
+    "component": "memory-model litmus",
+    "family_id": "MM08A",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 3,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 4,
+            "rc11_rf_assignments": 4,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM08A",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "left"
+          },
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "right"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 6,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 19
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        3,
+        3
+      ],
+      "operation_caps_per_thread": [
+        3,
+        3
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM08B",
+    "component": "memory-model litmus",
+    "family_id": "MM08B",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 3,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            3,
+            3
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 4,
+            "rc11_rf_assignments": 4,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM08B",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "left"
+          },
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "right"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 20,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 69
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        3
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM09",
+    "component": "memory-model litmus",
+    "family_id": "MM09",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 5,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 5
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM09",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        3
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          2
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM09-active",
+    "component": "memory-model litmus",
+    "family_id": "MM09",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 5,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 5
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish",
+                "flag/w"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag/r": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "flag/r",
+                  "flag/w"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "flag/w"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ],
+                [
+                  "publish",
+                  "flag/w"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "flag/r"
+                ],
+                [
+                  "data",
+                  "flag/w"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag/r",
+                  "flag/w"
+                ],
+                [
+                  "flag/r",
+                  "observed"
+                ],
+                [
+                  "flag/w",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag/r"
+                ],
+                [
+                  "init/x",
+                  "flag/w"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "flag/w"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ],
+                [
+                  "publish",
+                  "flag/w"
+                ],
+                [
+                  "publish",
+                  "observed"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/w"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/w"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [
+                [
+                  "flag/r",
+                  "flag/w"
+                ]
+              ],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ]
+              ],
+              "rmw": [
+                [
+                  "flag/r",
+                  "flag/w"
+                ]
+              ],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "flag/w",
+                  "flag/w"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/w"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/w"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag/r",
+                  "flag/w"
+                ],
+                [
+                  "flag/r",
+                  "observed"
+                ],
+                [
+                  "flag/w",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag/r"
+                ],
+                [
+                  "init/x",
+                  "flag/w"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "flag/w"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "publish",
+                  "flag/r"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM09-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        3
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          3
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM10",
+    "component": "memory-model litmus",
+    "family_id": "MM10",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 5
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM10",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        3
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1,
+          3
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM10-active",
+    "component": "memory-model litmus",
+    "family_id": "MM10",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 4,
+            "rc11_graphs": 3,
+            "rc11_rf_assignments": 3,
+            "thread_paths": 5
+          },
+          "witness": {
+            "cas_failures": [
+              "flag"
+            ],
+            "mo": {
+              "x": [
+                "init/x",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag/r": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "flag/r"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag/r",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag/r"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ],
+                [
+                  "publish",
+                  "observed"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag/r"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "data",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag/r",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "data"
+                ],
+                [
+                  "init/x",
+                  "flag/r"
+                ],
+                [
+                  "init/x",
+                  "observed"
+                ],
+                [
+                  "init/x",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag/r"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "publish",
+                  "flag/r"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM10-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2
+      ],
+      "operation_caps_per_thread": [
+        1
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "threads": 1
+    },
+    "case_id": "MM11",
+    "component": "memory-model litmus",
+    "family_id": "MM11",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            1
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 2,
+            "rc11_rf_assignments": 2,
+            "thread_paths": 3
+          },
+          "witness": {
+            "cas_failures": [
+              "attempt"
+            ],
+            "mo": {
+              "x": [
+                "init/x"
+              ]
+            },
+            "reads": {
+              "attempt": 0
+            },
+            "rf": {
+              "attempt/r": "init/x"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "init/x",
+                  "attempt/r"
+                ]
+              ],
+              "hb": [
+                [
+                  "init/x",
+                  "attempt/r"
+                ]
+              ],
+              "mo": [],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "init/x",
+                  "attempt/r"
+                ]
+              ],
+              "rmw": [],
+              "rs": [],
+              "sb": [
+                [
+                  "init/x",
+                  "attempt/r"
+                ]
+              ],
+              "sw": []
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 2,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 3
+            },
+            "witness": [
+              [
+                "attempt",
+                true
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0
+      }
+    },
+    "property": {
+      "id": "MM11",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "attempt"
+          },
+          {
+            "equals": false,
+            "field": "success",
+            "operation": "attempt"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 2,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 3
+      },
+      "witness": [
+        [
+          "attempt",
+          true
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "payload": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "payload": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM12",
+    "component": "memory-model litmus",
+    "family_id": "MM12",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 12,
+            "rc11_prefix_shapes": 15,
+            "rc11_rf_assignments": 12,
+            "rc11_thread_prefixes": 8,
+            "thread_paths": 4
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "payload": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM12",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "payload": 32,
+        "y": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2,
+        2
+      ],
+      "operation_caps_per_thread": [
+        2,
+        2
+      ],
+      "read_domains": {
+        "payload": [
+          0,
+          1
+        ],
+        "y": [
+          0,
+          1
+        ]
+      },
+      "threads": 2
+    },
+    "case_id": "MM12-active",
+    "component": "memory-model litmus",
+    "family_id": "MM12",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 2,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            2,
+            2
+          ],
+          "state": "VIOLATION",
+          "visited": {
+            "rc11_full_shapes": 3,
+            "rc11_graphs": 12,
+            "rc11_prefix_shapes": 15,
+            "rc11_rf_assignments": 12,
+            "rc11_thread_prefixes": 8,
+            "thread_paths": 4
+          },
+          "witness": {
+            "cas_failures": [],
+            "mo": {
+              "payload": [
+                "init/payload",
+                "data"
+              ],
+              "y": [
+                "init/y",
+                "publish"
+              ]
+            },
+            "reads": {
+              "flag": 1,
+              "observed": 1
+            },
+            "rf": {
+              "flag": "publish",
+              "observed": "data"
+            }
+          }
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算",
+        {
+          "rc11": {
+            "assertion_violation": true,
+            "consistency_errors": [],
+            "consistent": true,
+            "relations": {
+              "eco": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "init/payload",
+                  "data"
+                ],
+                [
+                  "init/payload",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "hb": [
+                [
+                  "data",
+                  "flag"
+                ],
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/payload",
+                  "data"
+                ],
+                [
+                  "init/payload",
+                  "flag"
+                ],
+                [
+                  "init/payload",
+                  "observed"
+                ],
+                [
+                  "init/payload",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ],
+                [
+                  "publish",
+                  "observed"
+                ]
+              ],
+              "mo": [
+                [
+                  "init/payload",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "psc": [],
+              "races": [],
+              "rb": [],
+              "rf": [
+                [
+                  "data",
+                  "observed"
+                ],
+                [
+                  "publish",
+                  "flag"
+                ]
+              ],
+              "rmw": [],
+              "rs": [
+                [
+                  "init/y",
+                  "publish"
+                ],
+                [
+                  "publish",
+                  "publish"
+                ]
+              ],
+              "sb": [
+                [
+                  "data",
+                  "publish"
+                ],
+                [
+                  "flag",
+                  "observed"
+                ],
+                [
+                  "init/payload",
+                  "data"
+                ],
+                [
+                  "init/payload",
+                  "flag"
+                ],
+                [
+                  "init/payload",
+                  "observed"
+                ],
+                [
+                  "init/payload",
+                  "publish"
+                ],
+                [
+                  "init/y",
+                  "data"
+                ],
+                [
+                  "init/y",
+                  "flag"
+                ],
+                [
+                  "init/y",
+                  "observed"
+                ],
+                [
+                  "init/y",
+                  "publish"
+                ]
+              ],
+              "sw": [
+                [
+                  "publish",
+                  "flag"
+                ]
+              ]
+            }
+          },
+          "sc": {
+            "assertion_violation": true,
+            "races": []
+          }
+        }
+      ],
+      "label": "VIOLATION",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": {
+        "evidence_or_unresolved_reason": [
+          {
+            "complete_schedules": 3,
+            "exhaustive": true,
+            "state": "SC_VIOLATION",
+            "visited": {
+              "sc_schedule_prefixes": 10
+            },
+            "witness": [
+              [
+                "data",
+                false
+              ],
+              [
+                "publish",
+                false
+              ],
+              [
+                "flag",
+                false
+              ],
+              [
+                "observed",
+                false
+              ]
+            ]
+          },
+          "adjudication/oracle/README.md#公開クエリの手計算"
+        ],
+        "label": "SC_VIOLATION",
+        "semantics": "全 atomic・fence を SC にし、同じプログラム順と CAS 契約で逐次実行"
+      }
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "payload": 0,
+        "y": 0
+      }
+    },
+    "property": {
+      "id": "MM12-active",
+      "negated_by": [
+        [
+          {
+            "equals": 1,
+            "field": "read",
+            "operation": "observed"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 3,
+      "exhaustive": true,
+      "state": "SC_VIOLATION",
+      "visited": {
+        "sc_schedule_prefixes": 10
+      },
+      "witness": [
+        [
+          "data",
+          false
+        ],
+        [
+          "publish",
+          false
+        ],
+        [
+          "flag",
+          false
+        ],
+        [
+          "observed",
+          false
+        ]
+      ]
+    },
+    "source_snapshot": {
+      "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    "split": "public"
+  },
+  {
+    "assumptions": [
+      "固定オブジェクト寿命",
+      "全 worker 作成成功と join 後の結果回収",
+      "合成する追加同期なし"
+    ],
+    "bounds": {
+      "allocations_and_initializations_per_cell": 1,
+      "candidate_visit_limit_per_model": 100000,
+      "cells_and_widths": {
+        "x": 32
+      },
+      "deallocation_and_reallocation": 0,
+      "dynamic_threads_or_unrolling": false,
+      "event_caps_per_thread": [
+        2
+      ],
+      "operation_caps_per_thread": [
+        1
+      ],
+      "read_domains": {
+        "x": [
+          0,
+          1
+        ]
+      },
+      "threads": 1
+    },
+    "case_id": "MM11-strong",
+    "component": "memory-model litmus",
+    "family_id": "MM11",
+    "implementation_mapping": "adjudication/oracle/README.md#公開クエリの手計算",
+    "memory_model": {
+      "name": "corrected RC11",
+      "version": "rc11-2017-corrigendum-finite-1"
+    },
+    "oracle": {
+      "evidence": [
+        {
+          "consistent_full_graphs": 1,
+          "exhaustive": true,
+          "max_executed_operations_per_thread": [
+            1
+          ],
+          "state": "SATISFIES_IN_SCOPE",
+          "visited": {
+            "rc11_full_shapes": 2,
+            "rc11_graphs": 1,
+            "rc11_rf_assignments": 1,
+            "thread_paths": 2
+          },
+          "witness": null
+        }
+      ],
+      "independent_validation": [
+        "adjudication/oracle/README.md#公開クエリの手計算"
+      ],
+      "label": "SATISFIES_IN_SCOPE",
+      "residual_dependencies": [
+        "C/Rust ソースから有限イベントへの手写像"
+      ],
+      "sc_control": null
+    },
+    "parameters": {
+      "cell_initial_values": {
+        "x": 0
+      }
+    },
+    "property": {
+      "id": "MM11-strong",
+      "negated_by": [
+        [
+          {
+            "equals": 0,
+            "field": "read",
+            "operation": "attempt"
+          },
+          {
+            "equals": false,
+            "field": "success",
+            "operation": "attempt"
+          }
+        ]
+      ],
+      "statement": "問い合わせる観測の否定"
+    },
+    "review": {
+      "accepted": true,
+      "rationale": "全列挙・独立した手計算の照合と、該当する反例の再検査"
+    },
+    "sc_auxiliary": {
+      "complete_schedules": 1,
+      "exhaustive": true,
+      "state": "SC_SATISFIES",
+      "visited": {
+        "sc_schedule_prefixes": 2
+      },
+      "witness": null
+    },
+    "source_snapshot": {
+      "adjudication/oracle/public.py": "c5fc937c359476b1581d58652f4e9c6b016d5fcf3b8fa6c94856adb085103c63"
+    },
+    "split": "public"
+  }
+]

@@ -1,0 +1,26 @@
+digraph "MM11.ll" {
+label="MM11.ll"
+subgraph "T0" {
+e1 [label="main:T0\nE1 @unknown\nbv32 rexpected@0__m2r#1(0) <- bv32(0)"]
+e2 [label="main:T0\nE2 @litmus.c#134\n0 = R(&x[size=4], RLX)"]
+e3 [label="main:T0\nE3 @litmus.c#134\nbool LlvmCmpXchg.success#1(True) <- bv32 LlvmCmpXchg.oldValue#1 == bv32(0)"]
+e6 [label="main:T0\nE7 @litmus.c#134\nbool LlvmCmpXchg.success#1(False) <- !bool LlvmCmpXchg.success#1"]
+e9 [label="main:T0\nE10 @unknown\nbv32 rexpected@0__m2r#1(0) <- bv32 LlvmCmpXchg.oldValue#1"]
+e14 [label="main:T0\nE15 @litmus.c#136\nAssertion(false)"]
+}
+subgraph "co" {
+edge [color="#FF0000", label="co"]
+}
+subgraph "rf" {
+edge [color="#00AA00", label="rf"]
+"I(&x[size=4], 0)" -> e2
+}
+subgraph "po" {
+edge [color="#000000", weight=100, label="po"]
+e1 -> e2
+e2 -> e3
+e3 -> e6
+e6 -> e9
+e9 -> e14
+}
+}

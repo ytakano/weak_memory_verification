@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "EA112",
+  "target_id": "T02",
+  "phase": "e1",
+  "baseline_id": "EA002",
+  "shared_contract": "../../baseline/EA002/contract.md",
+  "property_id": "guarded-value-consistency-and-accounting",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+  "attribute": [
+    "EXTRACTED"
+  ],
+  "parameters": {
+    "WORKERS": 3,
+    "READERS": 2,
+    "OPERATIONS": 1,
+    "RETRIES": 4,
+    "WAIT_POLLS": 3
+  },
+  "snapshot_sha256": "300aeb94992165872665bc3c554ba8e6e413cf1fb27d46ed0226c3f47adc3a5e",
+  "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+}

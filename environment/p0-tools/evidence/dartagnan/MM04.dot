@@ -1,0 +1,149 @@
+digraph "MM04.ll" {
+label="MM04.ll"
+subgraph "T0" {
+e2 [label="main:T0\nE2 @litmus.c#158\nW(&__com_write_x#1[size=1], 3, REL)"]
+e6 [label="main:T0\nE6 @litmus.c#159\nW(&__com_write_y#2[size=1], 3, REL)"]
+e10 [label="main:T0\nE10 @litmus.c#160\nW(&__com_read_xy#3[size=1], 3, REL)"]
+e14 [label="main:T0\nE14 @litmus.c#161\nW(&__com_read_yx#4[size=1], 3, REL)"]
+e18 [label="main:T0\nE18 @litmus.c#170\nbv8 __joinStatus#0(3) <- bv8(3)"]
+e19 [label="main:T0\nE19 @litmus.c#170\n2 = R(&__com_write_x#1[size=1], ACQ)"]
+e20 [label="main:T0\nE20 @litmus.c#170\nW(&__com_write_x#1[size=1], 0, RLX)"]
+e24 [label="main:T0\nE24 @litmus.c#170\nbv8 __joinStatus#0(0) <- bv8(0)"]
+e27 [label="main:T0\nE27 @litmus.c#170\nAssertion(true)"]
+e30 [label="main:T0\nE30 @litmus.c#171\nbv8 __joinStatus#1(3) <- bv8(3)"]
+e31 [label="main:T0\nE31 @litmus.c#171\n2 = R(&__com_write_y#2[size=1], ACQ)"]
+e32 [label="main:T0\nE32 @litmus.c#171\nW(&__com_write_y#2[size=1], 0, RLX)"]
+e36 [label="main:T0\nE36 @litmus.c#171\nbv8 __joinStatus#1(0) <- bv8(0)"]
+e39 [label="main:T0\nE39 @litmus.c#171\nAssertion(true)"]
+e42 [label="main:T0\nE42 @litmus.c#173\nbv8 __joinStatus#2(3) <- bv8(3)"]
+e43 [label="main:T0\nE43 @litmus.c#173\n2 = R(&__com_read_xy#3[size=1], ACQ)"]
+e44 [label="main:T0\nE44 @litmus.c#173\nW(&__com_read_xy#3[size=1], 0, RLX)"]
+e48 [label="main:T0\nE48 @litmus.c#173\nbv8 __joinStatus#2(0) <- bv8(0)"]
+e51 [label="main:T0\nE51 @litmus.c#173\nAssertion(true)"]
+e54 [label="main:T0\nE54 @litmus.c#176\nbv8 __joinStatus#3(3) <- bv8(3)"]
+e55 [label="main:T0\nE55 @litmus.c#176\n2 = R(&__com_read_yx#4[size=1], ACQ)"]
+e56 [label="main:T0\nE56 @litmus.c#176\nW(&__com_read_yx#4[size=1], 0, RLX)"]
+e60 [label="main:T0\nE60 @litmus.c#176\nbv8 __joinStatus#3(0) <- bv8(0)"]
+e63 [label="main:T0\nE63 @litmus.c#176\nAssertion(true)"]
+e65 [label="main:T0\nE65 @litmus.c#184\n1 = R(&result[size=16])"]
+e67 [label="main:T0\nE67 @litmus.c#184\n1 = R(&result[size=16] + 4)"]
+e70 [label="main:T0\nE70 @litmus.c#184\nAssertion(false)"]
+}
+subgraph "T1" {
+e74 [label="write_x:T1\nE76 @unknown\n3 = R(&__com_write_x#1[size=1], ACQ)"]
+e77 [label="write_x:T1\nE79 @litmus.c#110\nW(&x[size=4], 1, RLX)"]
+e78 [label="write_x:T1\nE80 @unknown\n3 = R(&__com_write_x#1[size=1], RLX)"]
+e79 [label="write_x:T1\nE81 @unknown\nW(&__com_write_x#1[size=1], 2, REL)"]
+}
+subgraph "T2" {
+e83 [label="write_y:T2\nE85 @unknown\n3 = R(&__com_write_y#2[size=1], ACQ)"]
+e86 [label="write_y:T2\nE88 @litmus.c#114\nW(&y[size=4], 1, RLX)"]
+e87 [label="write_y:T2\nE89 @unknown\n3 = R(&__com_write_y#2[size=1], RLX)"]
+e88 [label="write_y:T2\nE90 @unknown\nW(&__com_write_y#2[size=1], 2, REL)"]
+}
+subgraph "T3" {
+e92 [label="read_xy:T3\nE94 @unknown\n3 = R(&__com_read_xy#3[size=1], ACQ)"]
+e95 [label="read_xy:T3\nE97 @litmus.c#118\n1 = R(&x[size=4], RLX)"]
+e96 [label="read_xy:T3\nE98 @litmus.c#119\n0 = R(&y[size=4], RLX)"]
+e99 [label="read_xy:T3\nE103 @unknown\nbv1 r6(1) <- (bv32 r2 == bv32(0)) ? bv1(1) : bv1(0)"]
+e101 [label="read_xy:T3\nE105 @litmus.c#120\nW(&result[size=16], 1)"]
+e102 [label="read_xy:T3\nE106 @unknown\n3 = R(&__com_read_xy#3[size=1], RLX)"]
+e103 [label="read_xy:T3\nE107 @unknown\nW(&__com_read_xy#3[size=1], 2, REL)"]
+}
+subgraph "T4" {
+e107 [label="read_yx:T4\nE111 @unknown\n3 = R(&__com_read_yx#4[size=1], ACQ)"]
+e110 [label="read_yx:T4\nE114 @litmus.c#124\n1 = R(&y[size=4], RLX)"]
+e111 [label="read_yx:T4\nE115 @litmus.c#125\n0 = R(&x[size=4], RLX)"]
+e114 [label="read_yx:T4\nE120 @unknown\nbv1 r6(1) <- (bv32 r2 == bv32(0)) ? bv1(1) : bv1(0)"]
+e116 [label="read_yx:T4\nE122 @litmus.c#126\nW(&result[size=16] + 4, 1)"]
+e117 [label="read_yx:T4\nE123 @unknown\n3 = R(&__com_read_yx#4[size=1], RLX)"]
+e118 [label="read_yx:T4\nE124 @unknown\nW(&__com_read_yx#4[size=1], 2, REL)"]
+}
+subgraph "co" {
+edge [color="#FF0000", label="co"]
+"I(&result[size=16], 0)" -> e101
+"I(&__com_read_yx#4[size=1], 0)" -> e14
+e14 -> e118
+e118 -> e56
+"I(&__com_write_y#2[size=1], 0)" -> e6
+e6 -> e88
+e88 -> e32
+"I(&x[size=4], 0)" -> e77
+"I(&result[size=16] + 4, 0)" -> e116
+"I(&__com_read_xy#3[size=1], 0)" -> e10
+e10 -> e103
+e103 -> e44
+"I(&__com_write_x#1[size=1], 0)" -> e2
+e2 -> e79
+e79 -> e20
+"I(&y[size=4], 0)" -> e86
+}
+subgraph "rf" {
+edge [color="#00AA00", label="rf"]
+e103 -> e43
+e79 -> e19
+e2 -> e78
+e2 -> e74
+e101 -> e65
+"I(&x[size=4], 0)" -> e111
+e116 -> e67
+"I(&y[size=4], 0)" -> e96
+e88 -> e31
+e14 -> e107
+e14 -> e117
+e77 -> e95
+e6 -> e87
+e6 -> e83
+e86 -> e110
+e10 -> e92
+e10 -> e102
+e118 -> e55
+}
+subgraph "po" {
+edge [color="#000000", weight=100, label="po"]
+e2 -> e6
+e6 -> e10
+e10 -> e14
+e14 -> e18
+e18 -> e19
+e19 -> e20
+e20 -> e24
+e24 -> e27
+e27 -> e30
+e30 -> e31
+e31 -> e32
+e32 -> e36
+e36 -> e39
+e39 -> e42
+e42 -> e43
+e43 -> e44
+e44 -> e48
+e48 -> e51
+e51 -> e54
+e54 -> e55
+e55 -> e56
+e56 -> e60
+e60 -> e63
+e63 -> e65
+e65 -> e67
+e67 -> e70
+e74 -> e77
+e77 -> e78
+e78 -> e79
+e83 -> e86
+e86 -> e87
+e87 -> e88
+e92 -> e95
+e95 -> e96
+e96 -> e99
+e99 -> e101
+e101 -> e102
+e102 -> e103
+e107 -> e110
+e110 -> e111
+e111 -> e114
+e114 -> e116
+e116 -> e117
+e117 -> e118
+}
+}

@@ -1,0 +1,535 @@
+{
+  "retrieved_utc": "2026-12-04T05:54:52.716683+00:00",
+  "sources": [
+    {
+      "id": "T01",
+      "url": "https://github.com/ytakano/wf_alloc.git",
+      "ref": "fe8fb923af5c0dc1eda6dfe9b77454a04f54bed2",
+      "commit": "fe8fb923af5c0dc1eda6dfe9b77454a04f54bed2",
+      "meta": [
+        "fe8fb923af5c0dc1eda6dfe9b77454a04f54bed2",
+        "2026-06-15T04:10:56+09:00",
+        "2026-06-15T04:10:56+09:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "references/preflight/manifest.json fixed commit. It differs from tag 0.1.2 (ff07fcd61f9480772e63ff19b372847f6fa69d88) by one documentation HTML file and the tracked source matches.",
+      "source_url": "https://github.com/ytakano/wf_alloc/tree/fe8fb923af5c0dc1eda6dfe9b77454a04f54bed2",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "Cargo.toml": "07503801f5294dd6d1482a198bb65a13627503f9ff1fa420ef146d658f52cb7d",
+        "README.md": "8ebf2dc6260a460c546ef4025100630c701e8ec597fe6d8c9d45ed9748465c1b",
+        "docs/invariants.md": "d1979a1bd777b7566f0bfa1ad6efedd1b5344f7b647226bd0fc5942baf7998d5",
+        "docs/progress.md": "0593c456b7d3ff44f25978649cca17b9f00c6e3755b6bad732688c5ce00979be",
+        "src/acquire.rs": "9e344b528c7f599d32d5002de76073828a68ee26acee43f73ba26c245304f635",
+        "src/atomic_backend.rs": "36eed973925f14cdcd5cf6307625fdb3c13bbb31768995fd49196668b40ed489",
+        "src/remote_mpsc.rs": "fe93c3fc0339831d9a5feb1a8750517e1731949fe9b35613f4ce700cc9cde955",
+        "src/spmc_span_list.rs": "d5e843689407a72b4c299c9af8497049658086b284cf972c19fa59f31f59ba21",
+        "src/tagged.rs": "7d65879125ed7c23af754265bfc197bb7d1fa63863d0a83b3505472fc335cbe5"
+      }
+    },
+    {
+      "id": "T02",
+      "url": "https://github.com/tier4/awkernel_sync.git",
+      "ref": "26a56a84a227ecd565372e6c142c5727c9047402",
+      "commit": "26a56a84a227ecd565372e6c142c5727c9047402",
+      "meta": [
+        "26a56a84a227ecd565372e6c142c5727c9047402",
+        "2026-11-30T19:02:11+09:00",
+        "2026-11-30T19:02:11+09:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "references/preflight/manifest.json fixed commit, Cargo package version 0.1.4.",
+      "source_url": "https://github.com/tier4/awkernel_sync/tree/26a56a84a227ecd565372e6c142c5727c9047402",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "Cargo.toml": "f4412858b63525a2ab44b3e0021a13774e3e91f0dac95e6fce36bc66e02f8810",
+        "README.md": "064bb1735b69945377f81fc118075cc9db1246141530af207f6a459c81c9450f",
+        "src/interrupt_guard.rs": "3c4306958f4a9330ac74af5c05187999e4d9ee4f99c3fba64730fb8552aeff9b",
+        "src/interrupt_guard/std_common.rs": "3c9a95e644ecd4316eaa7d1d5b42eefd05240ac929266b5644a210c574900d99",
+        "src/mcs.rs": "3daf039cf01becf92873a99de9c77a7db79397bc4df2e5e0e3ae1281285c7dc1",
+        "src/mutex.rs": "215cdbabfdc5f04e229e5404c1dc59bf2ac23aad508b5dd22a71d926f47939ce",
+        "src/mwait.rs": "1aa354b9aa8232a1b31ab2925687031a11fb222f59873963571a00a4d7795098",
+        "src/rwlock.rs": "066bc4b8132b7250ed1059abeb324fc1056525aaa820737ad50a98927318838d"
+      }
+    },
+    {
+      "id": "T03",
+      "url": "https://github.com/nwtnni/arctic.git",
+      "ref": "HEAD",
+      "commit": "00e054f01d82746c50e07f218b3f001a714602b9",
+      "meta": [
+        "00e054f01d82746c50e07f218b3f001a714602b9",
+        "2026-12-03T14:48:24-06:00",
+        "2026-12-03T14:48:24-06:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official repository HEAD resolved at retrieval, Cargo package version 0.1.4. The paper-to-commit equality was not established.",
+      "source_url": "https://github.com/nwtnni/arctic/tree/00e054f01d82746c50e07f218b3f001a714602b9",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "Cargo.toml": "5b4298a36dd90e7846880b63e806a712e4593b40b7cb5b5c83ef1d1e529571af",
+        "Cargo.lock": "d2b31a9dc276ec7bc7c1cff2e7155e29c453509c746946db7fdf33408b4214fa",
+        "README.md": "9f7282800ba6a44880443237f106ca58e24d6cb44ea68f354574f580ad45a392",
+        "src/concurrent/map.rs": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62",
+        "src/concurrent/smr.rs": "50a561835e00de227bc6dfc8c811b56b4ec1f4a50b580fdfea50f7dad34e4b08",
+        "src/raw/edge.rs": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958",
+        "src/raw/node.rs": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f",
+        "src/sync.rs": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+      }
+    },
+    {
+      "id": "T04",
+      "url": "https://github.com/sslab-gatech/shfllock.git",
+      "ref": "HEAD",
+      "commit": "0f3273ecfb4311ef9722fbd4e0881c00740e9e66",
+      "meta": [
+        "0f3273ecfb4311ef9722fbd4e0881c00740e9e66",
+        "2021-11-15T12:54:42+09:00",
+        "2021-11-15T12:54:42+09:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official SOSP 2019 implementation repository HEAD resolved at retrieval. The paper-to-commit equality was not established.",
+      "source_url": "https://github.com/sslab-gatech/shfllock/tree/0f3273ecfb4311ef9722fbd4e0881c00740e9e66",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "f59a0cac95a577088e735d3041f8dcf80f8b0418ae8a7473323c1595556ca6f9",
+        "ulocks/include/aqs.h": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281",
+        "ulocks/src/aqs.c": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a",
+        "ulocks/src/mcs.c": "258fcda40d95fd787cae712ea91b2f2e7a6b0a2b7876f5f5a52264d47f92db31"
+      }
+    },
+    {
+      "id": "T05",
+      "url": "https://github.com/rlu-sync/rlu.git",
+      "ref": "HEAD",
+      "commit": "ae47f5b7d13f31909209f2c20bf1187055794934",
+      "meta": [
+        "ae47f5b7d13f31909209f2c20bf1187055794934",
+        "2015-08-31T00:08:28-04:00",
+        "2015-08-31T00:08:28-04:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official RLU repository HEAD resolved at retrieval. README-RLU.md names RLU v1.0, 2015-08-23.",
+      "source_url": "https://github.com/rlu-sync/rlu/tree/ae47f5b7d13f31909209f2c20bf1187055794934",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README-RLU.md": "0ea564878418f32ef1ba3013e37e6fc65b4a8ad93aa1f9f537002231f0392bb7",
+        "rlu.c": "14fcc66ca9006670140ced6927bb8e90bfa753f8dca54dfc49ebed2ad4590bfc",
+        "rlu.h": "5ae988e8f06b279e472b1b98beade9ce0d0e395171598f8d03a05fd296a5b80c"
+      }
+    },
+    {
+      "id": "T06",
+      "url": "https://github.com/rs3lab/TCLocks.git",
+      "ref": "HEAD",
+      "commit": "bbfb9f00a12af51dff6ca291cb9829a82960c2ef",
+      "meta": [
+        "bbfb9f00a12af51dff6ca291cb9829a82960c2ef",
+        "2023-05-20T21:30:40+02:00",
+        "2023-05-20T21:30:40+02:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official OSDI 2023 artifact repository HEAD resolved at retrieval. Selected userspace LITL/KOMb, independent of the vendored Linux code.",
+      "source_url": "https://github.com/rs3lab/TCLocks/tree/bbfb9f00a12af51dff6ca291cb9829a82960c2ef",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "600e69815f963718a5f125dca680fbdec0b7323ff693a306e12cfacb3dee3f68",
+        "src/userspace/litl/README.md": "d9a0edd37f7555017f954c9900e5a8d0758af38ba21cfe6aeb100df25c75e62f",
+        "src/userspace/litl/include/aqs.h": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281",
+        "src/userspace/litl/include/komb.h": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa",
+        "src/userspace/litl/src/aqs.c": "6d5b007c3dee3d9149b26d3a7d65d635eebb96c2f4279021957c873f0a6a509c",
+        "src/userspace/litl/src/komb.c": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+      }
+    },
+    {
+      "id": "T07",
+      "url": "https://github.com/kaist-cp/interval-vm.git",
+      "ref": "HEAD",
+      "commit": "b520264ccfba29745250384e519eec8d8d509887",
+      "meta": [
+        "b520264ccfba29745250384e519eec8d8d509887",
+        "2025-11-30T11:13:02+00:00",
+        "2025-11-30T18:29:52+00:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official SOSP 2025 artifact repository HEAD resolved at retrieval. Selected kernel implementation is separately fixed by T07-linux.",
+      "source_url": "https://github.com/kaist-cp/interval-vm/tree/b520264ccfba29745250384e519eec8d8d509887",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "3cbb423fbec8b5093c001d09309f3396ba2e0f5a213596e69c368e90d2978505",
+        "scripts/install-linux-ivm.sh": "06309455e35748b9a5520e48f182fa74cb5fb3e8cf4871ed3ebe882ca3bb0410"
+      }
+    },
+    {
+      "id": "T07-linux",
+      "url": "https://github.com/travis1829/linux.git",
+      "ref": "refs/heads/v6.8-interval_vm",
+      "commit": "5d8367899b229502628db00d76b65e490481dd89",
+      "selection_evidence": "Official kernel link in T07 README. Raw files at the resolved ref compared byte for byte with the embedded multipart archive for the five paths recorded below.",
+      "source_url": "https://github.com/travis1829/linux/tree/5d8367899b229502628db00d76b65e490481dd89",
+      "verification": "remote_ref_plus_raw_byte_comparison_against_artifact",
+      "files_sha256": {
+        "include/linux/interval_skiplist_rev.h": "9d056541d2b7790471b1e8f7fbd213a3ded0a57faeae6186f31348db2da583c4",
+        "lib/interval_skiplist_rev.c": "5c49f5de597f0b44da468571d54b9bb447fc75411630b66890d67bf30b078047",
+        "lib/interval_skiplist_state.c": "ca507196887d179c5c3a262885d6f9a32e7d0c202ac9d00266b0e6ff741ff253",
+        "tools/memory-model/linux-kernel.cat": "7a4dd2a8646d7ede296d9e6ef156a5b99e9d1176f35bddafa822086eb5be68e8",
+        "tools/memory-model/linux-kernel.cfg": "02b56963156fdbf6698e9474bc5fdfabf4dfe0107657196aae6ee03ec3d3c80d"
+      }
+    },
+    {
+      "id": "T08",
+      "url": "https://github.com/stephentu/silo.git",
+      "ref": "HEAD",
+      "commit": "cc11ca1ea949ef266ee12a9b1c310392519d9e3b",
+      "meta": [
+        "cc11ca1ea949ef266ee12a9b1c310392519d9e3b",
+        "2015-03-22T18:44:27-07:00",
+        "2015-03-22T18:44:27-07:00"
+      ],
+      "gitlinks": [
+        "160000 commit 1150824e6a10a0384ba4bfed6b916ce62f96315f\tmasstree"
+      ],
+      "selection_evidence": "Official SOSP 2013 source repository HEAD resolved at retrieval. The paper-to-commit equality was not established. vendored masstree gitlink was fetched separately.",
+      "source_url": "https://github.com/stephentu/silo/tree/cc11ca1ea949ef266ee12a9b1c310392519d9e3b",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        ".gitmodules": "5920fa6a8813226092811431348f012bf235ff8847beb845f2adec157acb7447",
+        "Makefile": "d7d1786898dbab99b69ceb264bba20ecb70dda84e69638701684785757df39a2",
+        "README.md": "df2d9e940680e51f2335984d5b63a3c0ec0b225e50c6ceb428fc96742e6c6434",
+        "rcu.h": "3420b1955f49c575314d78680ec97a40b775bae04f68754caeb78672828dea9c",
+        "tuple.h": "dba3be68693896556bc57970c62b76f0bb3a19777115138856830eba3b7f537d",
+        "txn_impl.h": "892e2aa70367bc38760c8a9f97e1584287e3cc324d52767908b1bde37c7f29a7",
+        "txn_proto2_impl.h": "c390bb7697d0cc47422fd08f870521efcd771a5ebcf73ff4856d3adfd5840f97"
+      },
+      "comparison_gitlink_checkout": {
+        "commit": "1150824e6a10a0384ba4bfed6b916ce62f96315f",
+        "source_url": "https://github.com/kohler/masstree-beta/tree/1150824e6a10a0384ba4bfed6b916ce62f96315f",
+        "files_sha256": {
+          "compiler.hh": "ec05d3f69733fba5c84bcd02e946b7ca058b3fdf3ef1501c4b929679adebbd0e",
+          "masstree_get.hh": "074fc3eebf79c30faf7aaf0eb87df9e00011f55ba68c5f3c2d69bd2514ffc64f",
+          "nodeversion.hh": "35489e3386fef407b3aa20c1e1ac2f15381940f575d55813b37d13cd640d5f77"
+        }
+      }
+    },
+    {
+      "id": "T09",
+      "url": "https://github.com/rs3lab/SynCord.git",
+      "ref": "HEAD",
+      "commit": "a2641f3cc403514c16b24e29035736f538952e99",
+      "meta": [
+        "a2641f3cc403514c16b24e29035736f538952e99",
+        "2022-05-14T19:41:46+00:00",
+        "2022-05-14T19:41:46+00:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official framework repository HEAD resolved at retrieval. Selected kernel implementation and baseline pinned separately.",
+      "source_url": "https://github.com/rs3lab/SynCord/tree/a2641f3cc403514c16b24e29035736f538952e99",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "43ad331aafd53a6346af54afa7d942945d29263826726b0e0f6f214aec0dedc8",
+        "src/concord/list_APIs.h": "f7b4e2446fd7db6b7cec37aa78bbb866da03a88dc63e71e467e569a143c014b3",
+        "src/concord/patches/numa-grouping.patch": "4d0fe68d881cb6eb759d121e2ccb2bdf143021100715f568fc3864df9a6b04b7",
+        "src/concord/policy/numa-grouping/numa-grouping.pfile": "7b7405c83fca6d40bc85d54062282f9f44f9e341f1eebe5ceb75867925ebfd50"
+      }
+    },
+    {
+      "id": "T09-linux",
+      "url": "https://github.com/rs3lab/SynCord-linux.git",
+      "ref": "refs/heads/shfllock-syncord",
+      "commit": "0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532",
+      "selection_evidence": "The published artifact guide specifies the shfllock-syncord branch. Selected qspinlock.c retrieved at its pinned commit.",
+      "source_url": "https://github.com/rs3lab/SynCord-linux/tree/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532",
+      "verification": "remote_ref_plus_raw_file_fetch",
+      "files_sha256": {
+        "kernel/locking/qspinlock.c": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+      }
+    },
+    {
+      "id": "T09-base",
+      "url": "https://github.com/rs3lab/SynCord-linux.git",
+      "ref": "refs/heads/shfllock",
+      "commit": "f10a5fdf10c0094cfcd975628eec8f7082f4b48e",
+      "selection_evidence": "The published artifact guide specifies the shfllock branch as the static baseline. Selected qspinlock.c retrieved at its pinned commit.",
+      "source_url": "https://github.com/rs3lab/SynCord-linux/tree/f10a5fdf10c0094cfcd975628eec8f7082f4b48e",
+      "verification": "remote_ref_plus_raw_file_fetch",
+      "files_sha256": {
+        "kernel/locking/qspinlock.c": "394dff5737f4860cec5d266e0154364171344b0a93c3cc118a304679954a8721"
+      }
+    },
+    {
+      "id": "T10",
+      "url": "https://github.com/cksystemsgroup/scalloc.git",
+      "ref": "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+      "commit": "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+      "meta": [
+        "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+        "2025-06-23T15:27:34+02:00",
+        "2025-06-23T15:27:34+02:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Commit stated in weak_memory_top_conference_target.md §3.1. Chosen explicitly as current-code variant. It was not mapped to the OOPSLA artifact source.",
+      "source_url": "https://github.com/cksystemsgroup/scalloc/tree/9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "96b97a90311a562a8ee2e24778f2c4ad04274e55d7c8acb89d620ca81b7e508b",
+        "src/atomic_value.h": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3",
+        "src/span.h": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab",
+        "src/stack.h": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+      }
+    },
+    {
+      "id": "T10-artifact",
+      "url": "https://github.com/cksystemsgroup/scalloc-artifact.git",
+      "ref": "HEAD",
+      "commit": "118de2d4947c8c6e6d15754bcd5054396533d31f",
+      "meta": [
+        "118de2d4947c8c6e6d15754bcd5054396533d31f",
+        "2018-03-20T13:42:42+01:00",
+        "2018-03-20T13:42:42+01:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Auxiliary reference. The repository default branch and its README describe the OOPSLA evaluation artifact. The documented tag 1.2 resolves to commit 50fa9351f640f26a6c339bd0fc23dab158eb4409.",
+      "source_url": "https://github.com/cksystemsgroup/scalloc-artifact/tree/118de2d4947c8c6e6d15754bcd5054396533d31f",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "bd8aa79f033ad6c7148f72ff7c35f2c360474afec5e05fa4d596cdc39eb3df01"
+      },
+      "documented_artifact_tag": {
+        "name": "1.2",
+        "commit": "50fa9351f640f26a6c339bd0fc23dab158eb4409",
+        "source_url": "https://github.com/cksystemsgroup/scalloc-artifact/tree/50fa9351f640f26a6c339bd0fc23dab158eb4409",
+        "files_sha256": {
+          "README.md": "bd8aa79f033ad6c7148f72ff7c35f2c360474afec5e05fa4d596cdc39eb3df01"
+        }
+      }
+    },
+    {
+      "id": "T11",
+      "url": "https://github.com/kohler/masstree-beta.git",
+      "ref": "11198427a1170654ca646dd20d96c8f349bca2bd",
+      "commit": "11198427a1170654ca646dd20d96c8f349bca2bd",
+      "meta": [
+        "11198427a1170654ca646dd20d96c8f349bca2bd",
+        "2023-10-12T11:50:00-04:00",
+        "2023-10-12T11:50:00-04:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Commit stated in weak_memory_top_conference_target.md §3.2. The paper-to-commit equality was not established.",
+      "source_url": "https://github.com/kohler/masstree-beta/tree/11198427a1170654ca646dd20d96c8f349bca2bd",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "compiler.hh": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e",
+        "masstree_get.hh": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18",
+        "nodeversion.hh": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+      }
+    },
+    {
+      "id": "T12",
+      "url": "https://github.com/rusnikola/lfsmr.git",
+      "ref": "HEAD",
+      "commit": "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+      "meta": [
+        "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+        "2021-06-01T19:53:01-04:00",
+        "2021-06-01T19:53:01-04:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official PLDI 2021 implementation repository HEAD resolved at retrieval. The paper-to-commit equality was not established.",
+      "source_url": "https://github.com/rusnikola/lfsmr/tree/64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "7eec6684cb477bb9e916efcf2f6afb80f4fe63996f9ae5ff9b8542ba3f40beaa",
+        "hyaline/lfsmr.h": "d8e4c0e5fd5b5c416f2d41de98592d5f6070b0dc317714385330bd9184d642c5",
+        "hyaline/bits/lfsmr_cas1.h": "2255bf0b2b67f9759ce9abc165e79ffee4c1ffc4af09d6f83db4f255cc059b8d",
+        "hyaline/bits/lfsmr_cas2.h": "2aaf87fbedf083a1ee24be316e6aeb4c7af8ce0e89fdddb9008725ab14686f6f",
+        "hyaline/bits/lfsmr_common.h": "f3f3f26494d5b61da306b84d8521feb6015c7436fc56832e925b807093893509",
+        "hyaline/bits/gcc_x86.h": "c71b41bafc803b2bc1a3cac01aba798c101ff6a3b0c0ef33443ff0c97c017324",
+        "benchmark/src/trackers/HyalineTrackerEL.hpp": "b13e9cd5e80b7509f8561e378d4a107ec1b3ca4c3843b0ca6f86ccd1092c648b"
+      }
+    },
+    {
+      "id": "T13",
+      "url": "https://github.com/rusnikola/wfsmr.git",
+      "ref": "HEAD",
+      "commit": "cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+      "meta": [
+        "cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+        "2024-04-04T10:06:04-04:00",
+        "2024-04-04T10:06:04-04:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Official PLDI 2024 repository HEAD resolved at retrieval. The Zenodo 1.0 artifact README identifies the official GitHub repo and maps HR to Crystalline-L and WFR to Crystalline-W. The large packaged source archive was not compared to the Git checkout.",
+      "source_url": "https://github.com/rusnikola/wfsmr/tree/cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "a7c6d0dcae66049677ee49ebc1e42dbe1d1d5c22719de664ffb68a7b15e8cc34",
+        "hyaline/lfsmr.h": "d8e4c0e5fd5b5c416f2d41de98592d5f6070b0dc317714385330bd9184d642c5",
+        "hyaline/bits/lfsmr_cas1.h": "2255bf0b2b67f9759ce9abc165e79ffee4c1ffc4af09d6f83db4f255cc059b8d",
+        "hyaline/bits/gcc_x86.h": "c71b41bafc803b2bc1a3cac01aba798c101ff6a3b0c0ef33443ff0c97c017324",
+        "benchmark/src/trackers/MemoryTracker.hpp": "82f01e0aa637edecb916d73088c25b45e0cd8fd400a92838abb69ff790800837",
+        "benchmark/src/trackers/HRTracker.hpp": "5f44f3557d49d83399d269ab51f0514521716b5c5a95343b7421165ed64e6d4e",
+        "benchmark/src/trackers/WFRTracker.hpp": "e8b746d89fb42197f18e77cd3d143720c3748839bff5f95da93cd1d956917e36"
+      }
+    },
+    {
+      "id": "T14",
+      "url": "https://github.com/kaist-cp/relaxed-memory-separation-logic.git",
+      "ref": "refs/heads/pldi25",
+      "commit": "809a443f74ace866e9f3ffba10a9d53cffdd8c66",
+      "meta": [
+        "809a443f74ace866e9f3ffba10a9d53cffdd8c66",
+        "2025-06-24T21:13:19+09:00",
+        "2025-06-24T21:13:19+09:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Author-specified pldi25 branch resolved at retrieval and matched references/external-targets/3.5-tree.json. Zenodo v2 separately fixed for proof claims because several proof/spec files differ.",
+      "source_url": "https://github.com/kaist-cp/relaxed-memory-separation-logic/tree/809a443f74ace866e9f3ffba10a9d53cffdd8c66",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README-smr.md": "7e96953c6599d49d07ae01e9d51a5813b687afcbdae891fbb76e3c527bb40f8d",
+        "coq-orc11.opam": "e01b6df3c9f71a21322b7b88b4fb7223e48872efa51845a7007551e8b4056ce5",
+        "gpfsl-examples/smr/rcu/code.v": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067",
+        "gpfsl-examples/smr/rcu/base_spec.v": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c",
+        "gpfsl-examples/smr/rcu/traversal_spec.v": "2ad00c6d3caf21ead4aacd26f588ae62fa0775d55928a172011fb8ddfb3fc849",
+        "gpfsl-examples/smr/rcu/base_proof_guard_activate.v": "d6cb661a2807d43dac96c989c88855f652fc46e4c5b8c859e14fa0b82ceac525",
+        "gpfsl-examples/smr/rcu/base_proof_do_reclamation.v": "9b828d4db0919ea6f254d5ac961226ed9e62fe688f4d64b79a06d642312685aa"
+      }
+    },
+    {
+      "id": "T15",
+      "url": "https://github.com/nwtnni/cxlalloc.git",
+      "ref": "HEAD",
+      "commit": "eba659a27ebd580cc72069dfb0bce625ef0580ca",
+      "meta": [
+        "eba659a27ebd580cc72069dfb0bce625ef0580ca",
+        "2026-03-22T16:01:57-05:00",
+        "2026-03-22T16:01:57-05:00"
+      ],
+      "gitlinks": [
+        "160000 commit 15ac77b54fbbd5c503146c622ddf1084e6a45bfc\textern/lightning",
+        "160000 commit deef1d0972e3a89bc704625c6d6ae48c1becd6cd\textern/memento",
+        "160000 commit 660d749d77822e54b77acecf82f1aa8f348625ae\textern/mimalloc",
+        "160000 commit f965971286c9e131a46acad58a96b7577716dd20\textern/ralloc",
+        "160000 commit 9fce23ab3d5f2022ffe8b42594bc2c5e99d70ac0\textern/silo",
+        "160000 commit 4fa68bb96c58e6f4d1eefeaada2ecdda9ac1bb4f\textern/sosp-paper19-ae"
+      ],
+      "selection_evidence": "Official repo README identifies the repository as the primary ASPLOS 2026 artifact. Commit is HEAD resolved at retrieval, Cargo core version 0.1.0.",
+      "source_url": "https://github.com/nwtnni/cxlalloc/tree/eba659a27ebd580cc72069dfb0bce625ef0580ca",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        ".gitmodules": "4e5a271a541fceb43ff9264caa30dcd72e67e3f5643c491b2fa62bc1740a037d",
+        "README.md": "39520e98cb831670112ba60b548fb32c39661fb6b57db3bd60b7cd0d9820f2df",
+        "Cargo.lock": "33b161a9403b50fc2015039c7a5c98d0e841e035947458648f2e10994035817e",
+        "cxlalloc/Cargo.toml": "36021d2c1f65f555c37802b5c1c04ec3dac49881cb343cfe4dcbe48519cadd73",
+        "cxlalloc/src/cache.rs": "65159822576bc67a6b4cb7f37caaa60e3106be7bfe71da69c8760b1408c3905a",
+        "cxlalloc/src/cas.rs": "a0226b2a2a06957ebcef06a91b78ca553cd6534b4b66e6e73a5f2f0172144bac",
+        "cxlalloc/src/mcas.rs": "4b713c28070de260276dac549488b1f0fd83d6493b4969bf226bcbab5a9b206c",
+        "cxlalloc/src/recover.rs": "f9e25b70cab60de16a525a9ec9571d9d4cbd1b50310fd7f934b5a437829788a8",
+        "cxlalloc/src/slab/stack.rs": "19a47e7fa7286abf9d92155ac45359c49cf935eb51461aa0c709d5e69949719f"
+      }
+    },
+    {
+      "id": "T16",
+      "url": "https://github.com/microsoft/snmalloc.git",
+      "ref": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+      "commit": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+      "meta": [
+        "7cf6017b6481bf59c4a9a45033abb028025af70e",
+        "2026-11-29T14:22:07-07:00",
+        "2026-11-29T21:22:07+00:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "Commit stated in weak_memory_top_conference_target.md §4.1. Current-code variant, not identified as the ISMM 2019 paper implementation.",
+      "source_url": "https://github.com/microsoft/snmalloc/tree/7cf6017b6481bf59c4a9a45033abb028025af70e",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "be04e0b3502fa6492643672d4d9f886a93eb6425b00cb31e48b83bceb4541629",
+        "src/snmalloc/mem/freelist.h": "f3004efb76bb6011783274c5e96a7f5b1835830e985afa7ab000a0aaa0b95b08",
+        "src/snmalloc/mem/freelist_queue.h": "672c4e8978f66b8ebee119e05d4a6783cac40ee3ffd3b447d5fd4b0a8c998a9f",
+        "src/snmalloc/mem/remoteallocator.h": "014f7a6437961ff3e0af747c717218e6c31d96cf1658231dbd2b17ca8f30712c",
+        "src/snmalloc/mem/remotecache.h": "2ced90cf3a4bbe0d5a07d427353a573fe899eeaaee3a2f760e4c53339fb78721"
+      }
+    },
+    {
+      "id": "T17-artifact",
+      "url": "https://github.com/rusnikola/wfqueue.git",
+      "ref": "HEAD",
+      "commit": "cd746f9729e0fe532a0771dd1f8f8a0c3bd8f736",
+      "meta": [
+        "cd746f9729e0fe532a0771dd1f8f8a0c3bd8f736",
+        "2026-02-27T14:00:34-05:00",
+        "2026-02-27T14:00:34-05:00"
+      ],
+      "gitlinks": [
+        "160000 commit a2394c5d2d8a311df03dac2279dacd5e7e6d1faa\tsource"
+      ],
+      "selection_evidence": "Official wCQ benchmark repository HEAD resolved at retrieval. Selected source gitlink is recorded below. The commit dates from 2026, so the SPAA 2022 artifact equality was not established.",
+      "source_url": "https://github.com/rusnikola/wfqueue/tree/cd746f9729e0fe532a0771dd1f8f8a0c3bd8f736",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        ".gitmodules": "3ed365595998e0b9af9faa80c7aa363773f1a9361a25ec9741adf3391537646c",
+        "README.md": "273f22f4936ad162d445537d083cd8329ce503b54422a382fa84b8f9aa569499"
+      }
+    },
+    {
+      "id": "T17",
+      "url": "https://github.com/rusnikola/lfqueue.git",
+      "ref": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+      "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+      "meta": [
+        "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+        "2026-02-27T13:55:34-05:00",
+        "2026-02-27T13:55:34-05:00"
+      ],
+      "gitlinks": [],
+      "selection_evidence": "The selected commit is the source submodule gitlink from T17-artifact.",
+      "source_url": "https://github.com/rusnikola/lfqueue/tree/a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+      "verification": "git_object_fetched_and_checked_out",
+      "files_sha256": {
+        "README.md": "790ae6d08beacec8a80461127cb5b923303fa43fd35261e918a6f6be3a4e2bbf",
+        "benchmark/wcq.c": "228739ac5c62c67018b11249f0ce2879a6c2f4a6b7b6a08a4728466f1187dfb1",
+        "lf/c11.h": "6af164f13496e203205acd1b8805508770ed22ca8c70eddcd5b0bc18f8968d9b",
+        "lf/gcc_x86.h": "f0c30fc3acb592406b13131c9a90ed319182f55c9c187851744c4e940ed0f3db",
+        "wfring_cas2.h": "cc7c568d58de06cc641d4eaa77f484c7ad7544729d5133a2e3f4c4e98aca79f0"
+      }
+    }
+  ],
+  "official_archives": [
+    {
+      "target_id": "T14",
+      "version": "v2",
+      "source_url": "https://zenodo.org/records/15167032/files/pldi25-3-artifact.zip",
+      "sha256": "e3c6379299ab1227479ed789822c450044ff15ac59b69b83761a680376297f08",
+      "catalog_md5": "37f22d07e70d9af4cfe40711da39397e",
+      "files_sha256": {
+        "coq-orc11.opam": "e01b6df3c9f71a21322b7b88b4fb7223e48872efa51845a7007551e8b4056ce5",
+        "gpfsl-examples/smr/rcu/code.v": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067",
+        "gpfsl-examples/smr/rcu/base_spec.v": "82ee8b4ae62d3da3ed78664f27c39ec04246fb0c246c5dc7c207bb7f4b3f4527",
+        "gpfsl-examples/smr/rcu/traversal_spec.v": "2ad00c6d3caf21ead4aacd26f588ae62fa0775d55928a172011fb8ddfb3fc849",
+        "gpfsl-examples/smr/rcu/base_proof_guard_activate.v": "f8b1a4756db8ace3df75ae82a4bdbd81458f485ddbf87b4539488c7dd2494029",
+        "gpfsl-examples/smr/rcu/base_proof_do_reclamation.v": "6b41fa363a5d01962052a95cb8dff58e4aa86a14dc072ffe0cfb574b34e5980c",
+        "README.md": "c93f4ac95a1e4b99b0a265d366de14a9319bec4fb4b3306b7f3f258d91b5cb0a"
+      }
+    },
+    {
+      "target_id": "T13",
+      "version": "1.0",
+      "record_url": "https://zenodo.org/records/10775789",
+      "source_url": "https://zenodo.org/records/10775789/files/README",
+      "sha256": "0e5db86f6beaaf82a94b635186c018bb97ab1b19ffac8f4993874727cb298187",
+      "catalog_md5": "1a11d5eee7b97cd40f32e11be3b76f58",
+      "downloaded_file": "README",
+      "catalog_archive": {
+        "name": "pldi24.zip",
+        "md5": "6a301d7b627681e38a1e82c413ddd507",
+        "bytes": 3050850661
+      }
+    }
+  ],
+  "reference_model_inputs": {
+    "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+    "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+    "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+    "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+  }
+}

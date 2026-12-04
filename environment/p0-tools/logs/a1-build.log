@@ -1,0 +1,95 @@
+    Updating git repository `https://github.com/tokio-rs/loom`
+    Updating crates.io index
+     Locking 35 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded pin-project-lite v0.2.19
+   Compiling once_cell v1.21.4
+   Compiling libc v0.2.191
+   Compiling regex-syntax v0.8.12
+   Compiling log v0.4.35
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.19
+   Compiling lazy_static v1.5.1
+   Compiling nu-ansi-term v0.50.3
+   Compiling smallvec v1.16.6
+   Compiling scoped-tls v1.0.1
+   Compiling thread_local v1.1.10
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-core v0.1.36
+   Compiling tracing-log v0.2.0
+   Compiling tracing v0.1.44
+   Compiling regex-automata v0.4.19
+   Compiling generator v0.8.13
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom v0.7.3 (https://github.com/tokio-rs/loom?rev=d450c264e138d1661721dd194d2dea1bca0e46cb#d450c264)
+   Compiling public-memory-model-smoke v0.1.0 (/home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust)
+warning: unexpected `cfg` condition name: `p0_miri`
+ --> litmus.rs:1:13
+  |
+1 | #![cfg_attr(p0_miri, no_main)]
+  |             ^^^^^^^
+  |
+  = help: expected names are: `docsrs`, `feature`, and `test` and 34 more
+  = help: consider using a Cargo feature instead
+  = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+           [lints.rust]
+           unexpected_cfgs = { level = "warn", check-cfg = ['cfg(p0_miri)'] }
+  = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(p0_miri)");` to the top of the `build.rs`
+  = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+  = note: `#[warn(unexpected_cfgs)]` on by default
+
+warning: unexpected `cfg` condition name: `p0_miri`
+  --> litmus.rs:60:33
+   |
+60 | #[cfg(not(any(feature = "loom", p0_miri)))]
+   |                                 ^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(p0_miri)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(p0_miri)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `p0_miri`
+  --> litmus.rs:70:7
+   |
+70 | #[cfg(p0_miri)]
+   |       ^^^^^^^
+   |
+   = help: consider using a Cargo feature instead
+   = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+            [lints.rust]
+            unexpected_cfgs = { level = "warn", check-cfg = ['cfg(p0_miri)'] }
+   = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(p0_miri)");` to the top of the `build.rs`
+   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `p0_miri`
+   --> litmus.rs:251:7
+    |
+251 | #[cfg(p0_miri)]
+    |       ^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(p0_miri)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(p0_miri)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: unexpected `cfg` condition name: `p0_miri`
+   --> litmus.rs:260:33
+    |
+260 | #[cfg(not(any(feature = "loom", p0_miri)))]
+    |                                 ^^^^^^^
+    |
+    = help: consider using a Cargo feature instead
+    = help: or consider adding in `Cargo.toml` the `check-cfg` lint config for the lint:
+             [lints.rust]
+             unexpected_cfgs = { level = "warn", check-cfg = ['cfg(p0_miri)'] }
+    = help: or consider adding `println!("cargo::rustc-check-cfg=cfg(p0_miri)");` to the top of the `build.rs`
+    = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration
+
+warning: `public-memory-model-smoke` (bin "litmus") generated 5 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.40s

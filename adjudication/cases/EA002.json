@@ -1,0 +1,32 @@
+{
+  "case_id": "EA002",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA002/snapshot.c",
+    "sha256": "7eac5c4dd9d2d6a693fcc70c04e0638206f8e74ae501bc00c2bdfe55a23ddb04"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA002/contract.md",
+    "sha256": "cf1519bf7cdd537b476fa20c21f78fe694959bd9addaba6e37184b72cce843b9"
+  },
+  "property": "Guarded readers and writers observe a consistent value pair, and the final value accounts for completed writer operations.",
+  "reference_model": "RC11 with the published corrigendum on the finite atomic proxy",
+  "bounds_from": "benchmark/sealed/design/eval-a/inputs/baseline/EA002/case.json",
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/guarded-pair-baseline.md",
+        "sha256": "795f86c8e662ffef7ad18ec39a259920c32dce2fe702141d6b2cffa713095e37"
+      }
+    ],
+    "independent_validation": [
+      "The review used the fixed C snapshot and contract, independently of the evaluation A case designer's construction history.",
+      "The proof checks modification-order invariants, RC11 release-sequence ordering and the termination observer."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": ["Verify the correspondence of every later tool-specific harness against the same bounded property."]
+  }
+}

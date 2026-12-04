@@ -1,0 +1,20 @@
+$ env P0_MM_CASE=1 P0_MM_ACTIVE=1 RUSTC=/home/ytakano/.rustup/toolchains/nightly-2024-12-02-x86_64-unknown-linux-gnu/bin/rustc /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-rust/MM01-active.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-rust/MM01-active.ll -- --edition=2021 /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+     Removed 20 files, 2.7MiB total
+   Compiling genmc-std v0.1.0 (/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/rust/rust/genmc-std)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+
+********************************************************************************
+INTERNAL FAILURE: Internal check failed: typeSizeDst >= len
+  at /tmp/weak-memory-p0-tools.KU9CQUIn/genmc/passes/passes/Transforms/PromoteMemIntrinsicPass.cpp:344:bool tryPromoteMemCpy(llvm::MemCpyInst*, llvm::SmallVector<llvm::MemIntrinsic*, 8>&)
+********************************************************************************
+timeout: the monitored command dumped core
+Command terminated by signal 6
+wall_sec=2.66 user_cpu_sec=1.33 system_cpu_sec=0.18 max_rss_kib=114048
+
+exit_code=134

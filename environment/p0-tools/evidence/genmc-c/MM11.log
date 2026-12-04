@@ -1,0 +1,25 @@
+$ /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM11.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM11.ll -- -std=c11 -DCASE=11 /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/litmus.c
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Weak CAS at /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/litmus.c:134 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Estimation complete.
+Total executions estimate: 1 (+- 0)
+Time to completion estimate: 0.00s
+Error: Safety violation!
+Event (0, 2) in graph:
+<-1, 0>:
+	(0, 1): CRrlx (x, 0) [INIT] litmus.c:134
+	(0, 2): ERROR litmus.c:136
+
+Assertion violation: success || expected != 0
+*** Verification unsuccesful.
+Number of complete executions explored: 1
+Total wall-clock time: 0.05s
+Command exited with non-zero status 42
+wall_sec=0.07 user_cpu_sec=0.03 system_cpu_sec=0.04 max_rss_kib=93184
+
+exit_code=42

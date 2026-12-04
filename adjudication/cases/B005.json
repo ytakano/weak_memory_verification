@@ -1,0 +1,50 @@
+{
+  "case_id": "B005",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-b/B005/input/slab.rs",
+    "sha256": "b1778c4676f988aeb4bb3fea1753bd3b84426a0a9641987009e60a080486ee3a"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-b/B005/input/contract.md",
+    "sha256": "0acd14f2b5d80848fa3c8e34a3fdcc99ab03ea3dc2f6faecec04604b5d70b0c6"
+  },
+  "property": "Every successful claim returns the published index and removes it from the list.",
+  "reference_model": "RC11 with the published corrigendum, on the coherent single-host finite projection",
+  "bounds": {
+    "publishers": 1,
+    "claimants": 1,
+    "indices": 1,
+    "cas_attempts_per_actor": 1,
+    "reuses": 0,
+    "crashes": 0
+  },
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/tagged-head-transfer.md",
+        "sha256": "d3d2c7f2635d6acbecf94bafb3cfda9f82e55d4dee5ccfb1fa13cebe758264c3"
+      }
+    ],
+    "independent_validation": [
+      "The prover received a finite atomic model and the fixed RC11 reference without the case source, target identity or intended answer.",
+      "The case designer checked the projection and the source boundary against the proof."
+    ],
+    "mapping": [
+      "head and next are separate atomic locations E and L, with the stated widths and initial zero values.",
+      "The word packs actor and version above the low 32 index bits. The allowed values produce distinct words.",
+      "publish copies the observed index to next before its single strong full-word AcqRel/Acquire CAS.",
+      "claim returns None after observing zero or failing the comparison. A successful comparison returns the old nonzero index and changes the head to the observed next index.",
+      "The proof's final actor and version are additional observations on the finite model. The requested property concerns the returned index and its removal."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "main_evaluation_eligible": false,
+    "pending": [
+      "Resolve the overlap with F06 for use as a held-out implementation-series result.",
+      "Use a separate contract and oracle for Detectable CAS helping, host-to-host behavior and recovery."
+    ]
+  }
+}

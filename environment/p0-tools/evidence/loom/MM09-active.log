@@ -1,0 +1,10 @@
+$ /tmp/weak-memory-p0-tools.KU9CQUIn/loom-target/debug/litmus 9 active
+Builder { max_threads: 5, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }
+
+thread 'main' (439957) panicked at litmus.rs:268:27:
+Public outcome reached
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Command exited with non-zero status 101
+wall_sec=0.00 user_cpu_sec=0.00 system_cpu_sec=0.00 max_rss_kib=4864
+
+exit_code=101

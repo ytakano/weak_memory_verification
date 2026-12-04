@@ -1,0 +1,91 @@
+digraph "MM10-active.ll" {
+label="MM10-active.ll"
+subgraph "T0" {
+e2 [label="main:T0\nE2 @litmus.c#163\nW(&__com_publish#1[size=1], 3, REL)"]
+e6 [label="main:T0\nE6 @litmus.c#164\nW(&__com_observe#2[size=1], 3, REL)"]
+e10 [label="main:T0\nE10 @litmus.c#170\nbv8 __joinStatus#0(3) <- bv8(3)"]
+e11 [label="main:T0\nE11 @litmus.c#170\n2 = R(&__com_publish#1[size=1], ACQ)"]
+e12 [label="main:T0\nE12 @litmus.c#170\nW(&__com_publish#1[size=1], 0, RLX)"]
+e16 [label="main:T0\nE16 @litmus.c#170\nbv8 __joinStatus#0(0) <- bv8(0)"]
+e19 [label="main:T0\nE19 @litmus.c#170\nAssertion(true)"]
+e22 [label="main:T0\nE22 @litmus.c#171\nbv8 __joinStatus#1(3) <- bv8(3)"]
+e23 [label="main:T0\nE23 @litmus.c#171\n2 = R(&__com_observe#2[size=1], ACQ)"]
+e24 [label="main:T0\nE24 @litmus.c#171\nW(&__com_observe#2[size=1], 0, RLX)"]
+e28 [label="main:T0\nE28 @litmus.c#171\nbv8 __joinStatus#1(0) <- bv8(0)"]
+e31 [label="main:T0\nE31 @litmus.c#171\nAssertion(true)"]
+e33 [label="main:T0\nE33 @litmus.c#180\n2 = R(&result[size=16])"]
+e36 [label="main:T0\nE36 @litmus.c#180\nAssertion(false)"]
+}
+subgraph "T1" {
+e40 [label="publish:T1\nE42 @unknown\n3 = R(&__com_publish#1[size=1], ACQ)"]
+e43 [label="publish:T1\nE45 @litmus.c#23\nW(&x[size=4], 1, RLX)"]
+e44 [label="publish:T1\nE46 @litmus.c#31\nW(&y[size=4], 1, REL)"]
+e45 [label="publish:T1\nE47 @unknown\n3 = R(&__com_publish#1[size=1], RLX)"]
+e46 [label="publish:T1\nE48 @unknown\nW(&__com_publish#1[size=1], 2, REL)"]
+}
+subgraph "T2" {
+e50 [label="observe:T2\nE52 @unknown\n3 = R(&__com_observe#2[size=1], ACQ)"]
+e53 [label="observe:T2\nE55 @unknown\nbv32 rexpected@0__m2r#1(2) <- bv32(2)"]
+e54 [label="observe:T2\nE56 @litmus.c#49\n1 = R(&y[size=4], ACQ)"]
+e55 [label="observe:T2\nE57 @litmus.c#49\nbool LlvmCmpXchg.success#1(False) <- bv32 LlvmCmpXchg.oldValue#1 == bv32(2)"]
+e59 [label="observe:T2\nE62 @unknown\nbv32 rexpected@0__m2r#1(1) <- bv32 LlvmCmpXchg.oldValue#1"]
+e64 [label="observe:T2\nE70 @unknown\nbv1 r8(1) <- (bv32 rexpected@0__m2r#1 == bv32(1)) ? bv1(1) : bv1(0)"]
+e68 [label="observe:T2\nE75 @litmus.c#64\n1 = R(&x[size=4], RLX)"]
+e69 [label="observe:T2\nE76 @litmus.c#64\nW(&result[size=16], 2)"]
+e71 [label="observe:T2\nE78 @unknown\n3 = R(&__com_observe#2[size=1], RLX)"]
+e72 [label="observe:T2\nE79 @unknown\nW(&__com_observe#2[size=1], 2, REL)"]
+}
+subgraph "co" {
+edge [color="#FF0000", label="co"]
+"I(&result[size=16], 0)" -> e69
+"I(&__com_observe#2[size=1], 0)" -> e6
+e6 -> e72
+e72 -> e24
+"I(&x[size=4], 0)" -> e43
+"I(&__com_publish#1[size=1], 0)" -> e2
+e2 -> e46
+e46 -> e12
+"I(&y[size=4], 0)" -> e44
+}
+subgraph "po" {
+edge [color="#000000", weight=100, label="po"]
+e2 -> e6
+e6 -> e10
+e10 -> e11
+e11 -> e12
+e12 -> e16
+e16 -> e19
+e19 -> e22
+e22 -> e23
+e23 -> e24
+e24 -> e28
+e28 -> e31
+e31 -> e33
+e33 -> e36
+e40 -> e43
+e43 -> e44
+e44 -> e45
+e45 -> e46
+e50 -> e53
+e53 -> e54
+e54 -> e55
+e55 -> e59
+e59 -> e64
+e64 -> e68
+e68 -> e69
+e69 -> e71
+e71 -> e72
+}
+subgraph "rf" {
+edge [color="#00AA00", label="rf"]
+e72 -> e23
+e69 -> e33
+e6 -> e50
+e6 -> e71
+e46 -> e11
+e44 -> e54
+e43 -> e68
+e2 -> e40
+e2 -> e45
+}
+}

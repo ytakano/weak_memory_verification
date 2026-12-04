@@ -1,0 +1,36 @@
+{
+  "case_id": "EA001",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/snapshot.c",
+    "sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+    "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+  },
+  "property": "Span and node conservation in the fixed arena at completion, with the specified register and publication accounting.",
+  "reference_model": "Finite RC11 projection and the strong full-width CAS contract",
+  "bounds_from": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/case.json",
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/x13/verdicts.json",
+        "sha256": "326633a510e9f5974b1f55cf668324d0acd2e30720607e4b03946065d5790c72"
+      },
+      {
+        "path": "adjudication/x13/ownership-proof.md",
+        "sha256": "d3b83e6f118072a9cf3c76a1eb933cab7b0d1b9335ae57170dccaa4ea0e82874"
+      }
+    ],
+    "independent_validation": [
+      "The X13 adjudicator proved the EA303 case without the authoring history.",
+      "EA001 and EA303 have identical source bytes, property ID, shared contract, fixed reference model and named bounds."
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": ["Keep EA303's exposure in E0 as a prespecified design factor in the X13 analysis."]
+  }
+}

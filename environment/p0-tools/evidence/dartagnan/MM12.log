@@ -1,0 +1,86 @@
+$ env DAT3M_OUTPUT=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/dartagnan/MM12-output logLevel=INFO /tmp/weak-memory-p0-tools.KU9CQUIn/jdk/bin/java -jar /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/dartagnan.jar /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat --target=c11 --bound=1 --bound.save=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/dartagnan/MM12-bounds.csv --solver=z3 --method=eager --property=program_spec\,cat_spec\,termination --witness=dot /tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/dartagnan/MM12.ll
+[04.12.2026] 15:06:28 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[04.12.2026] 15:06:28 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[04.12.2026] 15:06:28 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic
+[04.12.2026] 15:06:28 [INFO] Dartagnan.main - CAT file path: /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat
+[04.12.2026] 15:06:28 [INFO] Dartagnan.main - Program path: /tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/dartagnan/MM12.ll
+[04.12.2026] 15:06:29 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC
+[04.12.2026] 15:06:29 [INFO] Compilation.run - Program compiled to C11
+[04.12.2026] 15:06:29 [INFO] LoopFormVerification.run - Detected 0 loops in the program.
+[04.12.2026] 15:06:29 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.
+[04.12.2026] 15:06:29 [INFO] LoopUnrolling.run - Program unrolled 1 times
+[04.12.2026] 15:06:29 [INFO] ThreadCreation.run - Number of threads (including main): 3
+[04.12.2026] 15:06:29 [INFO] NonterminationDetection.run - Non-termination detection mode FULL
+[04.12.2026] 15:06:29 [INFO] LogThreadStatistics.run - 
+======== Program statistics ========
+#Threads: 3
+#Events: 90
+	#Annotations: 9
+	#Stores: 9
+	#Loads: 9
+	#Inits: 8
+	#Others: 0
+#Allocated bytes: 26
+	Statically allocated: 26
+	Dynamically allocated: 0
+	#Unknown allocations: 0
+========================================
+[04.12.2026] 15:06:29 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS
+[04.12.2026] 15:06:29 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.018 secs
+[04.12.2026] 15:06:29 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE
+[04.12.2026] 15:06:29 [INFO] RelationAnalysis.fromConfig - 
+	wmm.analysis.relationAnalysis: NATIVE
+	wmm.analysis.extendedRelationAnalysis: true
+[04.12.2026] 15:06:29 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.028 secs
+[04.12.2026] 15:06:29 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.033 secs
+[04.12.2026] 15:06:29 [INFO] RelationAnalysis.fromConfig - 
+======== RelationAnalysis summary ======== 
+	#Relations: 111
+	#Axioms: 8
+	#may-edges removed (extended): 676
+	#must-edges added (extended): 21
+	total #must|may|exclusive edges: 4569|5678|0
+	#must|may rf edges: 2|16
+	#must|may co edges: 13|17
+===========================================
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 8 / 8
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.022 secs
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 1109
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 210
+[04.12.2026] 15:06:29 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 8
+[04.12.2026] 15:06:29 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS
+[04.12.2026] 15:06:29 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 74
+[04.12.2026] 15:06:29 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE
+[04.12.2026] 15:06:29 [INFO] EncodingContext.of - encoding.mergeCFVars: true
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.<init> - modeling.multiReads: false
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true
+[04.12.2026] 15:06:29 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.
+[04.12.2026] 15:06:29 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.encodeMemory - Encoding memory
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.
+[04.12.2026] 15:06:29 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 210
+[04.12.2026] 15:06:29 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification
+[04.12.2026] 15:06:29 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification
+[04.12.2026] 15:06:29 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification
+[04.12.2026] 15:06:29 [INFO] AssumeSolver.verify - Starting first solver.check()
+[04.12.2026] 15:06:29 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution
+[04.12.2026] 15:06:29 [INFO] AssumeSolver.verify - Starting second solver.check()
+[04.12.2026] 15:06:29 [INFO] AssumeSolver.verify - Verification finished with result PASS
+Test: /tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/dartagnan/MM12.ll
+Result: PASS
+Time: 0.610 secs
+wall_sec=1.54 user_cpu_sec=4.08 system_cpu_sec=0.27 max_rss_kib=197612
+
+exit_code=0

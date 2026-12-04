@@ -1,0 +1,17 @@
+$ /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM10.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM10.ll -- -std=c11 -DCASE=10 /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/litmus.c
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Estimation complete.
+Total executions estimate: 2 (+- 0)
+Time to completion estimate: 0.01s
+*** Verification complete.
+No errors were detected.
+Number of complete executions explored: 2
+Total wall-clock time: 0.05s
+wall_sec=0.07 user_cpu_sec=0.03 system_cpu_sec=0.04 max_rss_kib=95616
+
+exit_code=0

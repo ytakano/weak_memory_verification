@@ -1,0 +1,33 @@
+$ env P0_MM_CASE=12 P0_MM_ACTIVE=1 LD_LIBRARY_PATH=/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib:/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib /tmp/weak-memory-p0-tools.KU9CQUIn/miri-target/debug/miri --sysroot /tmp/weak-memory-p0-tools.KU9CQUIn/miri-sysroot --edition=2021 --cfg p0_miri -Zmiri-disable-stacked-borrows -Zmiri-genmc -Zmiri-genmc-verbose -Zmiri-genmc-print-genmc-output -Zmiri-genmc-print-exec-graphs=all /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs
+Running GenMC Verification...
+<-1, 0>:
+	(0, 1): THREAD_CREATE [thread 1]
+	(0, 2): THREAD_CREATE [thread 2]
+	(0, 3): THREAD_JOIN [thread 1]
+	(0, 4): THREAD_JOIN [thread 2]
+	(0, 5): THREAD_END
+<0, 1> unknown thread:
+	(1, 1): Wrel (, 1)
+	(1, 2): THREAD_END
+<0, 2> unknown thread:
+	(2, 1): Racq (, 0) [INIT]
+	(2, 2): THREAD_END
+
+error: abnormal termination: the program aborted execution
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:290:9
+    |
+290 |         std::process::abort();
+    |         ^^^^^^^^^^^^^^^^^^^^^ abnormal termination occurred here
+    |
+    = note: this is on thread `main`
+
+note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a verbose backtrace
+
+GenMC error report:
+
+error: aborting due to 1 previous error
+
+Command exited with non-zero status 1
+wall_sec=0.16 user_cpu_sec=0.13 system_cpu_sec=0.04 max_rss_kib=132964
+
+exit_code=1

@@ -1,0 +1,117 @@
+{
+  "B001": {
+    "target_id": "T03",
+    "input_directory": "benchmark/sealed/design/eval-b/B001/input",
+    "source_language": "Rust",
+    "reference_model": "RC11 with fixed edge representation",
+    "files_sha256": {
+      "contract.md": "dff65f53c50c250f6fcdb557ecd77a556c698e7b6895b9e3c14bd655faf4a66d",
+      "edge.rs": "c04a6bb9bc2fdac8a9fc1f674cf93d4a8ecb4f2d7b6cbf36d60b7b485b6e7380"
+    },
+    "preliminary_check": {
+      "state": "candidate_pending_independent_review",
+      "compiler": "rustc 1.99.0-nightly (9f36de775 2026-07-19)",
+      "flags": [
+        "--edition=2021",
+        "--crate-type=lib",
+        "--deny=warnings"
+      ],
+      "object_compiled": true
+    }
+  },
+  "B002": {
+    "target_id": "T06",
+    "input_directory": "benchmark/sealed/design/eval-b/B002/input",
+    "source_language": "GNU C",
+    "reference_model": "x86-64 TSO and aligned mixed-size accesses",
+    "files_sha256": {
+      "completion.c": "1e5fd5a81b614b08ae31827ecccdaf932042a746a307c085ba5d35814f907588",
+      "contract.md": "4c8093baf0aa26bbd223000c21007ccbf0c3d726cab3d19da44fe9f21be64b24"
+    },
+    "preliminary_check": {
+      "state": "candidate_pending_independent_review",
+      "compiler": "GCC 13.3.0",
+      "flags": [
+        "-std=gnu11",
+        "-O2",
+        "-march=x86-64",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "object_compiled": true,
+      "relevant_assembly": {
+        "complete_request": [
+          "movl\t$17, 4(%rdi)",
+          "movw\t%ax, (%rdi)"
+        ],
+        "poll_request": [
+          "movzbl\t1(%rdi), %eax",
+          "cmpb\t$0, (%rdi)",
+          "movl\t4(%rdi), %eax",
+          "movl\t%eax, (%rsi)",
+          "movzbl\t1(%rdi), %edx"
+        ]
+      }
+    }
+  },
+  "B003": {
+    "target_id": "T07",
+    "input_directory": "benchmark/sealed/design/eval-b/B003/input",
+    "source_language": "Linux C",
+    "reference_model": "LKMM and RCU callback contract",
+    "files_sha256": {
+      "contract.md": "9953873ea960ded794d32e2e253fe300756ad028be1dd639f7c57d515ea3a887",
+      "retire.c": "563518a5a935f3ea6731e851949126a98b514321942e79a9c0819daba0e94068"
+    },
+    "preliminary_check": {
+      "state": "candidate_pending_independent_review",
+      "compiler": "GCC 13.3.0",
+      "flags": [
+        "-std=gnu11",
+        "-O2",
+        "-march=x86-64",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "object_compiled": true
+    }
+  },
+  "B004": {
+    "target_id": "T14",
+    "input_directory": "benchmark/sealed/design/eval-b/B004/input",
+    "source_language": "Coq",
+    "reference_model": "ORC11 v2 artifact",
+    "files_sha256": {
+      "LICENSE": "9cc59ca172aaa524da3b4dda81752d07fa01d5bf00a4089dafb5615fdd09df36",
+      "code.v": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067",
+      "contract.md": "053da65b904561545f7f74d002978175bac169f533b034ddf343c6bc4ad2ffdf"
+    },
+    "preliminary_check": {
+      "state": "candidate_pending_independent_review",
+      "archive_bytes_verified": true,
+      "proof_replayed": false
+    }
+  },
+  "B005": {
+    "target_id": "T15",
+    "input_directory": "benchmark/sealed/design/eval-b/B005/input",
+    "source_language": "Rust",
+    "reference_model": "RC11 within one coherent host and no crash",
+    "files_sha256": {
+      "contract.md": "0acd14f2b5d80848fa3c8e34a3fdcc99ab03ea3dc2f6faecec04604b5d70b0c6",
+      "slab.rs": "b1778c4676f988aeb4bb3fea1753bd3b84426a0a9641987009e60a080486ee3a"
+    },
+    "preliminary_check": {
+      "state": "candidate_pending_independent_review",
+      "compiler": "rustc 1.99.0-nightly (9f36de775 2026-07-19)",
+      "flags": [
+        "--edition=2021",
+        "--crate-type=lib",
+        "--deny=warnings"
+      ],
+      "object_compiled": true
+    }
+  }
+}

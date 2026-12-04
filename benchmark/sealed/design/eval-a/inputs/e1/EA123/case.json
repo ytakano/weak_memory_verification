@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "EA123",
+  "target_id": "T01",
+  "phase": "e1",
+  "baseline_id": "EA001",
+  "shared_contract": "../../baseline/EA001/contract.md",
+  "property_id": "span-and-node-conservation",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+  "attribute": [
+    "EXTRACTED",
+    "CONTRACT"
+  ],
+  "parameters": {
+    "CONSUMERS": 3,
+    "POP_LIMIT": 2,
+    "REUSE": 1,
+    "RETURN_POLLS": 4,
+    "SPANS": 2,
+    "NODES": 3,
+    "ROUNDS": 2
+  },
+  "snapshot_sha256": "b23c041b0d04cb630484a6f73b18195a8f60c6caf7cdfb01da6dfb53d1d5d687",
+  "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+}

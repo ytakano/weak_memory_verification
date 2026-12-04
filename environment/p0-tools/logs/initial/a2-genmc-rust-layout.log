@@ -1,0 +1,10 @@
+$ env P0_MM_CASE=2 /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/results/genmc-rust/MM02.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/results/genmc-rust/MM02.ll -- --edition=2021 /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+terminate called after throwing an instance of 'std::filesystem::__cxx11::filesystem_error'
+  what():  filesystem error: cannot set current path: No such file or directory
+timeout: the monitored command dumped core
+environment/p0-tools/smoke.sh: line 17: 429232 Aborted                 timeout 60s "$@"
+
+exit_code=134

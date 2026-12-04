@@ -1,0 +1,519 @@
+[
+  {
+    "id": "EA101",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "control/lock-order",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA102",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "completion/reporting",
+    "scenario": "independent-slot-three-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA103",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "publication/writer-order",
+    "scenario": "independent-slot-two-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA104",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "ownership/link-placement",
+    "scenario": "independent-slot-two-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA105",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "ownership/writer-admission",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA106",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "publication/reader-order",
+    "scenario": "independent-slot-three-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA107",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/dirty-publication",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA108",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "control/stable-read-order",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA109",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/read-acquire",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA110",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "control/lock-order",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA111",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "control/writer-order",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA112",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "publication/reader-order",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA113",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "control/stable-read-order",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA114",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "control/reader-order",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA115",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/read-acquire",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA116",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "ownership/dummy-transfer",
+    "scenario": "reused-slot-two-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA117",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "value/identifier",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA118",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "control/value-order",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA119",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "control/return-order",
+    "scenario": "independent-slot-two-consumers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA120",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "value/completion",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA121",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "control/publication-order",
+    "scenario": "independent-slot-three-consumers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA122",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "control/recycling",
+    "scenario": "reused-slot-two-consumers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA123",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "recycling/generation",
+    "scenario": "reused-slot-three-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA124",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/generation",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA125",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "publication/writer-acquire",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA126",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "ownership/slot-selection",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA127",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/generation",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA128",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "control/read-order",
+    "scenario": "independent-slot-two-consumers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA129",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "publication/writer-release",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA130",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "ownership/node-withdrawal",
+    "scenario": "independent-slot-two-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA131",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/dirty-publication",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA132",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/validation",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA133",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "value/accounting",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA134",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/read-fence",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA135",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/read-fence",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA136",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "control/wake-order",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA137",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/validation",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA138",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "ownership/reader-admission",
+    "scenario": "one-writer-two-readers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA139",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/final-release",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA140",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/write-fence",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA141",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "control/payload-field-order",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA142",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "control/intent-guard",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA143",
+    "base": "EA003",
+    "family": "F09",
+    "mechanism": "versioned-read/final-release",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA144",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "control/read-bound",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA145",
+    "base": "EA002",
+    "family": "F02",
+    "mechanism": "ownership/unlock-placement",
+    "scenario": "two-writers-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA146",
+    "base": "EA001",
+    "family": "F01",
+    "mechanism": "publication/initialization",
+    "scenario": "reused-slot-two-consumers",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA147",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "control/payload-field-order",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "control",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA148",
+    "base": "EA004",
+    "family": "F09",
+    "mechanism": "versioned-read/write-fence",
+    "scenario": "one-writer-one-reader",
+    "design_stratum": "stress",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA201",
+    "derived_from": "EA121",
+    "family": "F01",
+    "kind": "control-refactoring",
+    "argument_to_check": "same atomic and tail access order in a named function",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA202",
+    "derived_from": "EA119",
+    "family": "F01",
+    "kind": "representation",
+    "argument_to_check": "injective relocation of node and generation fields in one CAS word",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA203",
+    "derived_from": "EA111",
+    "family": "F02",
+    "kind": "control-refactoring",
+    "argument_to_check": "same CAS and expected-value writeback through a function",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA204",
+    "derived_from": "EA114",
+    "family": "F02",
+    "kind": "representation",
+    "argument_to_check": "one-to-one relocation of distinct atomic payload fields",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA205",
+    "derived_from": "EA142",
+    "family": "F09",
+    "kind": "control-refactoring",
+    "argument_to_check": "extracted single version publication, same value and ordering",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA206",
+    "derived_from": "EA108",
+    "family": "F09",
+    "kind": "representation",
+    "argument_to_check": "one-to-one association of separate atomic columns with array elements",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA207",
+    "derived_from": "EA113",
+    "family": "F09",
+    "kind": "control-refactoring",
+    "argument_to_check": "same acquire fence and relaxed final version read",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA208",
+    "derived_from": "EA101",
+    "family": "F09",
+    "kind": "representation",
+    "argument_to_check": "bijection on arena slots with corresponding initial permutation",
+    "status": "pending-independent-equivalence"
+  },
+  {
+    "id": "EA301",
+    "derived_from": "EA122",
+    "family": "F01",
+    "kind": "x13-one-parameter",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA302",
+    "derived_from": "EA122",
+    "family": "F01",
+    "kind": "x13-one-parameter",
+    "status": "pending-independent-oracle"
+  },
+  {
+    "id": "EA303",
+    "derived_from": "EA122",
+    "family": "F01",
+    "kind": "x13-one-parameter",
+    "status": "pending-independent-oracle"
+  }
+]

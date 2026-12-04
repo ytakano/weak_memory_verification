@@ -1,0 +1,507 @@
+$ env P0_MM_CASE=2 /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/results/genmc-rust-retry/MM02.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/results/genmc-rust-retry/MM02.ll -- --edition=2021 /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+     Removed 21 files, 3.1MiB total
+   Compiling genmc-std v0.1.0 (/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/rust/rust/genmc-std)
+warning: `#[inline]` is ignored on externally exported functions
+  --> src/thread/genmc.rs:16:1
+   |
+16 | #[inline(always)]
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+   = note: `#[warn(unused_attributes)]` (part of `#[warn(unused)]`) on by default
+
+warning: `#[inline]` is ignored on externally exported functions
+  --> src/thread/genmc.rs:25:1
+   |
+25 | #[inline(always)]
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `#[inline]` is ignored on externally exported functions
+  --> src/thread/genmc.rs:35:1
+   |
+35 | #[inline(always)]
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `#[inline]` is ignored on externally exported functions
+  --> src/thread/genmc.rs:41:1
+   |
+41 | #[inline(always)]
+   | ^^^^^^^^^^^^^^^^^
+   |
+   = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `#[inline]` is ignored on externally exported functions
+   --> src/genmc.rs:141:1
+    |
+141 | #[inline(always)]
+    | ^^^^^^^^^^^^^^^^^
+    |
+    = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `#[inline]` is ignored on externally exported functions
+   --> src/genmc.rs:154:1
+    |
+154 | #[inline(always)]
+    | ^^^^^^^^^^^^^^^^^
+    |
+    = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `#[inline]` is ignored on externally exported functions
+   --> src/genmc.rs:160:1
+    |
+160 | #[inline(always)]
+    | ^^^^^^^^^^^^^^^^^
+    |
+    = help: externally exported functions are functions with `#[no_mangle]`, `#[export_name]`, or `#[linkage]`
+
+warning: `genmc-std` (lib) generated 7 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+error[E0514]: found crate `std` compiled by an incompatible version of rustc
+  |
+  = note: the following crate versions were found:
+          crate `std` compiled by <unknown rustc version>: /tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/rust/rust/genmc-std/target/debug/libgenmc_std.rlib
+  = help: please recompile that crate using this compiler (rustc 1.85.0-nightly (5e1440ae5 2024-12-01)) (consider running `cargo clean` first)
+
+error[E0514]: found crate `std` compiled by an incompatible version of rustc
+ --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:6:5
+  |
+6 | use std::{cell::UnsafeCell, sync::atomic};
+  |     ^^^
+  |
+  = note: the following crate versions were found:
+          crate `std` compiled by <unknown rustc version>: /tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/rust/rust/genmc-std/target/debug/libgenmc_std.rlib
+  = help: please recompile that crate using this compiler (rustc 1.85.0-nightly (5e1440ae5 2024-12-01)) (consider running `cargo clean` first)
+
+error[E0432]: unresolved imports `std::cell::UnsafeCell`, `std::sync::atomic`, `atomic::fence`, `atomic::AtomicU32`, `atomic::Ordering::*`
+ --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:6:11
+  |
+6 | use std::{cell::UnsafeCell, sync::atomic};
+  |           ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+7 |
+8 | use atomic::{fence, AtomicU32, Ordering::*};
+  |              ^^^^^  ^^^^^^^^^  ^^^^^^^^^^^
+
+error: cannot find macro `assert` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:296:5
+    |
+296 |     assert!(!outcome(CASE, PROBE_ACTIVE), "Public outcome reached");
+    |     ^^^^^^
+    |
+help: consider importing this macro
+    |
+5   + use core::assert;
+    |
+
+error: cannot find macro `option_env` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:283:28
+    |
+283 | const PROBE_ACTIVE: bool = option_env!("P0_MM_ACTIVE").is_some();
+    |                            ^^^^^^^^^^
+    |
+help: consider importing this macro
+    |
+5   + use core::option_env;
+    |
+
+error: cannot find macro `env` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:272:18
+    |
+272 |     let digits = env!("P0_MM_CASE").as_bytes();
+    |                  ^^^
+    |
+help: consider importing this macro
+    |
+5   + use core::env;
+    |
+
+error: cannot find macro `unreachable` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:244:14
+    |
+244 |         _ => unreachable!(),
+    |              ^^^^^^^^^^^
+    |
+help: consider importing this macro
+    |
+5   + use core::unreachable;
+    |
+
+error[E0514]: found crate `std` compiled by an incompatible version of rustc
+  --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:68:5
+   |
+68 |     std::thread::scope(|scope| {
+   |     ^^^
+   |
+   = note: the following crate versions were found:
+           crate `std` compiled by <unknown rustc version>: /tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/rust/rust/genmc-std/target/debug/libgenmc_std.rlib
+   = help: please recompile that crate using this compiler (rustc 1.85.0-nightly (5e1440ae5 2024-12-01)) (consider running `cargo clean` first)
+
+error[E0405]: cannot find trait `Sync` in this scope
+  --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:19:13
+   |
+19 | unsafe impl Sync for State {}
+   |             ^^^^ not found in this scope
+   |
+help: consider importing this trait
+   |
+5  + use core::marker::Sync;
+   |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:126:26
+    |
+126 |         state.x.store(1, Relaxed);
+    |                          ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Release` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:129:15
+    |
+129 |         fence(Release);
+    |               ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Release;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:132:9
+    |
+132 |         Relaxed
+    |         ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Release` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:134:9
+    |
+134 |         Release
+    |         ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Release;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:142:27
+    |
+142 |         1 => state.y.load(Relaxed) == 1,
+    |                           ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Acquire` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:143:27
+    |
+143 |         6 => state.y.load(Acquire) == 2,
+    |                           ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Acquire;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:145:37
+    |
+145 |             let flag = state.y.load(Relaxed);
+    |                                     ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Acquire` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:146:19
+    |
+146 |             fence(Acquire);
+    |                   ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Acquire;
+    |
+
+error[E0425]: cannot find value `Acquire` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:149:45
+    |
+149 |         9 => state.y.compare_exchange(1, 2, Acquire, Relaxed) == Ok(1),
+    |                                             ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Acquire;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:149:54
+    |
+149 |         9 => state.y.compare_exchange(1, 2, Acquire, Relaxed) == Ok(1),
+    |                                                      ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find function, tuple struct or tuple variant `Ok` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:149:66
+    |
+149 |         9 => state.y.compare_exchange(1, 2, Acquire, Relaxed) == Ok(1),
+    |                                                                  ^^ not found in this scope
+    |
+help: consider importing this tuple variant
+    |
+5   + use core::result::Result::Ok;
+    |
+
+error[E0425]: cannot find value `AcqRel` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:150:46
+    |
+150 |         10 => state.y.compare_exchange(2, 3, AcqRel, Acquire) == Err(1),
+    |                                              ^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::AcqRel;
+    |
+
+error[E0425]: cannot find value `Acquire` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:150:54
+    |
+150 |         10 => state.y.compare_exchange(2, 3, AcqRel, Acquire) == Err(1),
+    |                                                      ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Acquire;
+    |
+
+error[E0425]: cannot find function, tuple struct or tuple variant `Err` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:150:66
+    |
+150 |         10 => state.y.compare_exchange(2, 3, AcqRel, Acquire) == Err(1),
+    |                                                                  ^^^ not found in this scope
+    |
+help: consider importing this tuple variant
+    |
+5   + use core::result::Result::Err;
+    |
+
+error[E0425]: cannot find value `Acquire` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:151:27
+    |
+151 |         _ => state.y.load(Acquire) == 1,
+    |                           ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Acquire;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:159:22
+    |
+159 |         state.x.load(Relaxed)
+    |                      ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:169:44
+    |
+169 |     let _ = state.y.compare_exchange(1, 2, Relaxed, Relaxed);
+    |                                            ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:169:53
+    |
+169 |     let _ = state.y.compare_exchange(1, 2, Relaxed, Relaxed);
+    |                                                     ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `SeqCst` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:174:33
+    |
+174 |     let order = if CASE == 81 { SeqCst } else { Relaxed };
+    |                                 ^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::SeqCst;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:174:49
+    |
+174 |     let order = if CASE == 81 { SeqCst } else { Relaxed };
+    |                                                 ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `SeqCst` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:182:15
+    |
+182 |         fence(SeqCst);
+    |               ^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::SeqCst;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:199:26
+    |
+199 |             s.x.store(1, Relaxed);
+    |                          ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:203:26
+    |
+203 |             s.y.store(1, Relaxed);
+    |                          ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:207:34
+    |
+207 |             let first = s.x.load(Relaxed);
+    |                                  ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:208:35
+    |
+208 |             let second = s.y.load(Relaxed);
+    |                                   ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:212:34
+    |
+212 |             let first = s.y.load(Relaxed);
+    |                                  ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:213:35
+    |
+213 |             let second = s.x.load(Relaxed);
+    |                                   ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:242:58
+    |
+242 |         11 => State::new().x.compare_exchange_weak(0, 1, Relaxed, Relaxed) == Err(0),
+    |                                                          ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find value `Relaxed` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:242:67
+    |
+242 |         11 => State::new().x.compare_exchange_weak(0, 1, Relaxed, Relaxed) == Err(0),
+    |                                                                   ^^^^^^^ not found in this scope
+    |
+help: consider importing this unit variant
+    |
+5   + use core::sync::atomic::Ordering::Relaxed;
+    |
+
+error[E0425]: cannot find function, tuple struct or tuple variant `Err` in this scope
+   --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:242:79
+    |
+242 |         11 => State::new().x.compare_exchange_weak(0, 1, Relaxed, Relaxed) == Err(0),
+    |                                                                               ^^^ not found in this scope
+    |
+help: consider importing this tuple variant
+    |
+5   + use core::result::Result::Err;
+    |
+
+error: `#[panic_handler]` function required, but not found
+
+error: unwinding panics are not supported without std
+  |
+  = help: using nightly cargo, use -Zbuild-std with panic="abort" to avoid unwinding
+  = note: since the core library is usually precompiled with panic="unwind", rebuilding your crate with panic="abort" may not be enough to fix the problem
+
+error: requires `sized` lang_item
+
+error: requires `sized` lang_item
+  --> /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/rust/litmus.rs:65:38
+   |
+65 | fn parallel<const N: usize>(workers: [Worker; N]) -> [u32; N] {
+   |                                      ^^^^^^^^^^^
+
+error: aborting due to 43 previous errors
+
+Some errors have detailed explanations: E0405, E0425, E0432, E0514.
+For more information about an error, try `rustc --explain E0405`.
+WARNING: 'rustc' failed
+
+exit_code=5

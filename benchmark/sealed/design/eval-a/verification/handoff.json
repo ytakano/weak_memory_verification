@@ -1,0 +1,1650 @@
+{
+  "cases": [
+    {
+      "schema_version": 1,
+      "id": "EA001",
+      "target_id": "T01",
+      "phase": "baseline",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/baseline/EA001"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA002",
+      "target_id": "T02",
+      "phase": "baseline",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "7eac5c4dd9d2d6a693fcc70c04e0638206f8e74ae501bc00c2bdfe55a23ddb04",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/baseline/EA002"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA003",
+      "target_id": "T08",
+      "phase": "baseline",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "305eba317497c0e04f23cca5ce2113dff6977848d0c8dd44623a5aa98db368f7",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/baseline/EA003"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA004",
+      "target_id": "T11",
+      "phase": "baseline",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/baseline/EA004"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA101",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "db4f0dd56aadd3fe76b6cb6a197f27d2c17e6416a90a615a4f6aa61a64e9ec51",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA101"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA102",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "c8bdfa07d42a2bb3c6e92ae3776119cf5db815e679f3f24af752882a38a06e19",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA102"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA103",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 3,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "a8767c99e7766367ce2c984e27288c34b94897be0cb6bde93ae231b83acc4f89",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA103"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA104",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 5,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "61479069c990b3588b5c02a163c45ae1dc78b97d101ab63ff64b660398d6c204",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA104"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA105",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "87a32c8d226bbf7bca56cce9291a8335e34c0fbd13f8dc658a35985668a4fefb",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA105"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA106",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "eab3fc15a19b22a875ef706200044f417baffc7945fea53e04dea2bab18583e4",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA106"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA107",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "5c7e0da6ff560d725697c4fadfceef933b850b2601c793f5590b88793eef3601",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA107"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA108",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "9c4b6ffbd6dece743da43d4eb01cde2163841d4c0d6a628c66dec89352037e6f",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA108"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA109",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "23f3aafa680eaa37cc425b4b801dd5aaad28046b78c2deaf5fcf917ab3f3cc5e",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA109"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA110",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "e3e4724e5d08c1ffd2e5c63b7eae59d81a7ce98b25355de89677b255921b0b45",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA110"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA111",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "2480be271f0587626ba8a27ce706205574a22e36eee6cf0579fbbb3fc5f57b81",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA111"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA112",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "300aeb94992165872665bc3c554ba8e6e413cf1fb27d46ed0226c3f47adc3a5e",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA112"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA113",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "90a28068d5e47e935ce317ab867f7ee631e19ac668794b08cb383bd8b67b49c4",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA113"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA114",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "3ffac28ee496dad36202cf815df5ea1f0442d6b908882701e4379fb678369b95",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA114"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA115",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "51f2b58f9071365d5ed2643fdf264b3fb993890ea3e4cd022e11dc060c06ca26",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA115"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA116",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "408d0111ad38522f3fe787c198132d12478b07359aafe72fc6e357f372da11e4",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA116"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA117",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "935132b04672e002b72ab49b05ee6b16c5d66404546ab95d3f479cc17f9e00b3",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA117"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA118",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "b64735dceded1ddf5076a54830228b772af10df40a580731d0b41f73553f1592",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA118"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA119",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 5,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "6e37ba891572f8cf712a4f872278ce598dae35cb8dd1e5db31cae0677beecf22",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA119"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA120",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "5e6d3804cfc8d6e221456531186061d2aab6919624ff221773a1bae7126c94f8",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA120"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA121",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "0cba933087082e3864b33b90aa654a3693440f965bf00fce116c12f41bf92d5d",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA121"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA122",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA122"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA123",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "b23c041b0d04cb630484a6f73b18195a8f60c6caf7cdfb01da6dfb53d1d5d687",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA123"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA124",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "68a608c4756fe091c5836d137bf235e5dcfdc0f74b4e38cbecee21d35471d574",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA124"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA125",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "bc49ed4b1b7d12907559b9a3bd6828e292a56a088ed8fa4662ffdac74e3e0f81",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA125"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA126",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "e958789c37c6e36a74d5e345180e41aa4c7124c67794c81d1522cf513dad2074",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA126"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA127",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "3c7aaf66440d5bc1da2ed62c049da6a23672d5cce0264cfbc4d79617c10901f3",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA127"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA128",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 3,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "63dba319d136e927e61f69a7db5cb6948cc4b128a836c409f6c77364133cf98f",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA128"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA129",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "79cc0b83124ad7a3f0b5ac5dbbe592b5720319e3d52c0c9069f796e66b7d38eb",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA129"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA130",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 3,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "ae71c32706ef5e1297938745ffbab12257557bf94fc6ea2d444e4d37c9fa5091",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA130"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA131",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "8acc2e9e058e664836c18adfe8028db2aba2b8dccd10d043c7a237f351c43115",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA131"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA132",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "3175f0c28e34b458220e2a8f32465691eac1202d278b93fae5de57bc2e3cb233",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA132"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA133",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "5b8c527e298eba2b3af54a1070df35a8fbf5af39f4b2537dcc63036c13726410",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA133"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA134",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "0f6b70237b3772ba9153e5fe40bd937acd5195deb0d6f039119dabe72e3e6416",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA134"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA135",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "c5e2ac180e71203ce7df240a4c2781f28cb6c996697e0e0161b46d5d54252b76",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA135"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA136",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "f48381d69eb344af6caa9892d94ce7ded4bf3041321c3b4f0dee7e6372556004",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA136"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA137",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "19cfd0def91bae84abddf21e27be37decc59d7f23d135c1162b8f0fb632e237e",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA137"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA138",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "f05bb48119021553d78b9fcd4b2e741ec6236bdfaf29017258fa70785ba0ef78",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA138"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA139",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "e1dbdef064d09373475d3bd80b90ae5073907a9ae8eadc95e728be8bfe5470ae",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA139"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA140",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "5fb18da742e2b6e48676f6940c531e647c770767440efa24b6f03fa2c16b3193",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA140"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA141",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "4b349c74aad3b1fcc7fe190e3651c0028210e72c339ec66ab93d92d032c542d8",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA141"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA142",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 0
+      },
+      "snapshot_sha256": "621ab4c8a338db2d133a2df1b9fe6b4448cf3b8068f9a5f918205da2b7f531a6",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA142"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA143",
+      "target_id": "T08",
+      "phase": "e1",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "3d1db2266cb462dad10c78af2d75e466d42ee0953d9bf22b5999861d832d9b28",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA143"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA144",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 3,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "074c3ce05d1e1d2dc91e5d71874063b64ccd05ae275179c531c9cb235c451c05",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA144"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA145",
+      "target_id": "T02",
+      "phase": "e1",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "4501fd4234920e372fc705b0a0430bfba696a89cf98f80a58fbdf1d7dcfa5a93",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA145"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA146",
+      "target_id": "T01",
+      "phase": "e1",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "d1654ef7820cc0a694e0aca75d882ab334cc32a9be1537198bf5d8e4ffc9344f",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA146"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA147",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "70e25bcd825b907f49c0fa06a6126a20d2ed6f88e500d149148244186d2a6704",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA147"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA148",
+      "target_id": "T11",
+      "phase": "e1",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "8d4ecc596cdb64152032515231d3055fa6f325b3c72f652b0a993839fd575090",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e1/EA148"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA201",
+      "target_id": "T01",
+      "phase": "e2",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "4fae168ef0c9933b974a4201f6e9b31e0768bb5c82932ca04f881f90503523b8",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA121",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA201"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA202",
+      "target_id": "T01",
+      "phase": "e2",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 5,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "74ec56acc57c042cc6fb5e9ca084a55221b577b53fe928f82f336b3c42dc4e99",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA119",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA202"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA203",
+      "target_id": "T02",
+      "phase": "e2",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 2,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 3
+      },
+      "snapshot_sha256": "c819f1fbe19719f08c2c23ddd1e409817342a65318eedfe0df113d8745f6e1d0",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA111",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA203"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA204",
+      "target_id": "T02",
+      "phase": "e2",
+      "baseline_id": "EA002",
+      "shared_contract": "../../baseline/EA002/contract.md",
+      "property_id": "guarded-value-consistency-and-accounting",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WORKERS": 3,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "WAIT_POLLS": 2
+      },
+      "snapshot_sha256": "2007a63673beaed2167d8b7c3b0c907b074398295a2aff154e67e7e0f1efa367",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA114",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA204"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA205",
+      "target_id": "T08",
+      "phase": "e2",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 0
+      },
+      "snapshot_sha256": "460bbdda0067c6b9edb23a22627a1f0f630ae208cb9bf8c148537e99683d3148",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA142",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA205"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA206",
+      "target_id": "T08",
+      "phase": "e2",
+      "baseline_id": "EA003",
+      "shared_contract": "../../baseline/EA003/contract.md",
+      "property_id": "validated-tuple-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "ALLOW_INTENT": 1
+      },
+      "snapshot_sha256": "6068389ead4b68da173a28d933c06f1d783b9e78065236c5547ceddcba5a48d9",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA108",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA206"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA207",
+      "target_id": "T11",
+      "phase": "e2",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 1,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "7c1fffc7ad9645ebe75c3dd35777e33036cf3c8f858c2df3163747be75f678a8",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA113",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA207"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA208",
+      "target_id": "T11",
+      "phase": "e2",
+      "baseline_id": "EA004",
+      "shared_contract": "../../baseline/EA004/contract.md",
+      "property_id": "validated-leaf-observation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED"
+      ],
+      "parameters": {
+        "WRITERS": 2,
+        "READERS": 1,
+        "OPERATIONS": 1,
+        "RETRIES": 4,
+        "SLOTS": 2
+      },
+      "snapshot_sha256": "4f65472ec61d154757ba58d7d86fe2967414395c9f38b9e68e8dac9d28bbbda3",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA101",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/e2/EA208"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA301",
+      "target_id": "T01",
+      "phase": "x13",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA122",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/x13/EA301"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA302",
+      "target_id": "T01",
+      "phase": "x13",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 3,
+        "REUSE": 1,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA122",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/x13/EA302"
+    },
+    {
+      "schema_version": 1,
+      "id": "EA303",
+      "target_id": "T01",
+      "phase": "x13",
+      "baseline_id": "EA001",
+      "shared_contract": "../../baseline/EA001/contract.md",
+      "property_id": "span-and-node-conservation",
+      "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+      "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "attribute": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0,
+        "RETURN_POLLS": 4,
+        "SPANS": 2,
+        "NODES": 3,
+        "ROUNDS": 2
+      },
+      "snapshot_sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+      "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion",
+      "matched_e1_id": "EA122",
+      "preparation_status": "syntax-checked-pending-independent-review",
+      "path": "inputs/x13/EA303"
+    }
+  ],
+  "x13": [
+    "EA122",
+    "EA301",
+    "EA302",
+    "EA303"
+  ]
+}

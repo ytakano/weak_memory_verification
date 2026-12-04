@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "scope": "P1 public Train and Development design candidates",
+  "original_source_registry": {
+    "path": "protocol/p0-spec/sources.json",
+    "sha256": "c8276982f64fdcf73cd29be138e6804232a740783b86795bd8de05630f6db169"
+  },
+  "design_mapping": "protocol/p1-public-design/README.md",
+  "oracle_handoff": "Only the selected snapshot files",
+  "acceptance_evidence_pending": [
+    "Independent case judgement under the declared model and bound",
+    "Asset acceptance under plan section 7.3"
+  ],
+  "source_selection": {
+    "T04": [
+      {
+        "p0_source_id": "T04",
+        "commit": "0f3273ecfb4311ef9722fbd4e0881c00740e9e66",
+        "repository": "https://github.com/sslab-gatech/shfllock.git",
+        "path": "ulocks/src/aqs.c",
+        "line_ranges": [
+          [
+            321,
+            467
+          ],
+          [
+            498,
+            522
+          ]
+        ],
+        "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+      },
+      {
+        "p0_source_id": "T04",
+        "commit": "0f3273ecfb4311ef9722fbd4e0881c00740e9e66",
+        "repository": "https://github.com/sslab-gatech/shfllock.git",
+        "path": "ulocks/include/aqs.h",
+        "line_ranges": [
+          [
+            35,
+            150
+          ]
+        ],
+        "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+      }
+    ],
+    "T09": [
+      {
+        "p0_source_id": "T09-linux",
+        "commit": "0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532",
+        "repository": "https://github.com/rs3lab/SynCord-linux.git",
+        "path": "kernel/locking/qspinlock.c",
+        "line_ranges": [
+          [
+            236,
+            248
+          ],
+          [
+            274,
+            304
+          ],
+          [
+            315,
+            471
+          ]
+        ],
+        "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+      },
+      {
+        "p0_source_id": "T09",
+        "commit": "a2641f3cc403514c16b24e29035736f538952e99",
+        "repository": "https://github.com/rs3lab/SynCord.git",
+        "path": "src/concord/policy/numa-grouping/numa-grouping.pfile",
+        "line_ranges": [],
+        "sha256": "7b7405c83fca6d40bc85d54062282f9f44f9e341f1eebe5ceb75867925ebfd50"
+      },
+      {
+        "p0_source_id": "T09",
+        "commit": "a2641f3cc403514c16b24e29035736f538952e99",
+        "repository": "https://github.com/rs3lab/SynCord.git",
+        "path": "src/concord/list_APIs.h",
+        "line_ranges": [],
+        "sha256": "f7b4e2446fd7db6b7cec37aa78bbb866da03a88dc63e71e467e569a143c014b3"
+      }
+    ],
+    "T05": [
+      {
+        "p0_source_id": "T05",
+        "commit": "ae47f5b7d13f31909209f2c20bf1187055794934",
+        "repository": "https://github.com/rlu-sync/rlu.git",
+        "path": "rlu.c",
+        "line_ranges": [
+          [
+            423,
+            436
+          ],
+          [
+            549,
+            578
+          ],
+          [
+            752,
+            771
+          ],
+          [
+            803,
+            848
+          ],
+          [
+            905,
+            931
+          ]
+        ],
+        "sha256": "14fcc66ca9006670140ced6927bb8e90bfa753f8dca54dfc49ebed2ad4590bfc"
+      },
+      {
+        "p0_source_id": "T05",
+        "commit": "ae47f5b7d13f31909209f2c20bf1187055794934",
+        "repository": "https://github.com/rlu-sync/rlu.git",
+        "path": "rlu.h",
+        "line_ranges": [
+          [
+            202,
+            219
+          ]
+        ],
+        "sha256": "5ae988e8f06b279e472b1b98beade9ce0d0e395171598f8d03a05fd296a5b80c"
+      }
+    ],
+    "T16": [
+      {
+        "p0_source_id": "T16",
+        "commit": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+        "repository": "https://github.com/microsoft/snmalloc.git",
+        "path": "src/snmalloc/mem/freelist_queue.h",
+        "line_ranges": [
+          [
+            55,
+            72
+          ],
+          [
+            74,
+            132
+          ],
+          [
+            140,
+            192
+          ]
+        ],
+        "sha256": "672c4e8978f66b8ebee119e05d4a6783cac40ee3ffd3b447d5fd4b0a8c998a9f"
+      },
+      {
+        "p0_source_id": "T16",
+        "commit": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+        "repository": "https://github.com/microsoft/snmalloc.git",
+        "path": "src/snmalloc/mem/freelist.h",
+        "line_ranges": [
+          [
+            192,
+            207
+          ],
+          [
+            490,
+            540
+          ]
+        ],
+        "sha256": "f3004efb76bb6011783274c5e96a7f5b1835830e985afa7ab000a0aaa0b95b08"
+      },
+      {
+        "p0_source_id": "T16",
+        "commit": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+        "repository": "https://github.com/microsoft/snmalloc.git",
+        "path": "src/snmalloc/mem/remoteallocator.h",
+        "line_ranges": [],
+        "sha256": "014f7a6437961ff3e0af747c717218e6c31d96cf1658231dbd2b17ca8f30712c"
+      }
+    ],
+    "T10": [
+      {
+        "p0_source_id": "T10",
+        "commit": "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+        "repository": "https://github.com/cksystemsgroup/scalloc.git",
+        "path": "src/span.h",
+        "line_ranges": [
+          [
+            281,
+            314
+          ]
+        ],
+        "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+      },
+      {
+        "p0_source_id": "T10",
+        "commit": "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+        "repository": "https://github.com/cksystemsgroup/scalloc.git",
+        "path": "src/stack.h",
+        "line_ranges": [
+          [
+            54,
+            64
+          ],
+          [
+            104,
+            125
+          ]
+        ],
+        "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+      },
+      {
+        "p0_source_id": "T10",
+        "commit": "9ef491c391f4d78c23990142ad8b51fa1c1879b8",
+        "repository": "https://github.com/cksystemsgroup/scalloc.git",
+        "path": "src/atomic_value.h",
+        "line_ranges": [
+          [
+            24,
+            69
+          ],
+          [
+            85,
+            120
+          ]
+        ],
+        "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+      }
+    ],
+    "T12": [
+      {
+        "p0_source_id": "T12",
+        "commit": "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+        "repository": "https://github.com/rusnikola/lfsmr.git",
+        "path": "hyaline/bits/lfsmr_cas1.h",
+        "line_ranges": [
+          [
+            34,
+            49
+          ],
+          [
+            59,
+            116
+          ]
+        ],
+        "sha256": "2255bf0b2b67f9759ce9abc165e79ffee4c1ffc4af09d6f83db4f255cc059b8d"
+      },
+      {
+        "p0_source_id": "T12",
+        "commit": "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+        "repository": "https://github.com/rusnikola/lfsmr.git",
+        "path": "hyaline/bits/lfsmr_common.h",
+        "line_ranges": [
+          [
+            70,
+            82
+          ],
+          [
+            85,
+            150
+          ],
+          [
+            200,
+            218
+          ]
+        ],
+        "sha256": "f3f3f26494d5b61da306b84d8521feb6015c7436fc56832e925b807093893509"
+      },
+      {
+        "p0_source_id": "T12",
+        "commit": "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+        "repository": "https://github.com/rusnikola/lfsmr.git",
+        "path": "benchmark/src/trackers/HyalineTrackerEL.hpp",
+        "line_ranges": [
+          [
+            90,
+            125
+          ]
+        ],
+        "sha256": "b13e9cd5e80b7509f8561e378d4a107ec1b3ca4c3843b0ca6f86ccd1092c648b"
+      }
+    ],
+    "T13": [
+      {
+        "p0_source_id": "T13",
+        "commit": "cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+        "repository": "https://github.com/rusnikola/wfsmr.git",
+        "path": "benchmark/src/trackers/HRTracker.hpp",
+        "line_ranges": [
+          [
+            54,
+            86
+          ],
+          [
+            139,
+            187
+          ],
+          [
+            215,
+            297
+          ]
+        ],
+        "sha256": "5f44f3557d49d83399d269ab51f0514521716b5c5a95343b7421165ed64e6d4e"
+      },
+      {
+        "p0_source_id": "T13",
+        "commit": "cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+        "repository": "https://github.com/rusnikola/wfsmr.git",
+        "path": "benchmark/src/trackers/MemoryTracker.hpp",
+        "line_ranges": [
+          [
+            162,
+            167
+          ]
+        ],
+        "sha256": "82f01e0aa637edecb916d73088c25b45e0cd8fd400a92838abb69ff790800837"
+      }
+    ],
+    "T17": [
+      {
+        "p0_source_id": "T17",
+        "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+        "repository": "https://github.com/rusnikola/lfqueue.git",
+        "path": "wfring_cas2.h",
+        "line_ranges": [
+          [
+            66,
+            124
+          ],
+          [
+            167,
+            178
+          ],
+          [
+            213,
+            226
+          ],
+          [
+            536,
+            609
+          ]
+        ],
+        "sha256": "cc7c568d58de06cc641d4eaa77f484c7ad7544729d5133a2e3f4c4e98aca79f0"
+      },
+      {
+        "p0_source_id": "T17",
+        "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+        "repository": "https://github.com/rusnikola/lfqueue.git",
+        "path": "benchmark/wcq.c",
+        "line_ranges": [
+          [
+            7,
+            38
+          ]
+        ],
+        "sha256": "228739ac5c62c67018b11249f0ce2879a6c2f4a6b7b6a08a4728466f1187dfb1"
+      },
+      {
+        "p0_source_id": "T17",
+        "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+        "repository": "https://github.com/rusnikola/lfqueue.git",
+        "path": "lf/gcc_x86.h",
+        "line_ranges": [],
+        "sha256": "f0c30fc3acb592406b13131c9a90ed319182f55c9c187851744c4e940ed0f3db"
+      },
+      {
+        "p0_source_id": "T17",
+        "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+        "repository": "https://github.com/rusnikola/lfqueue.git",
+        "path": "lf/c11.h",
+        "line_ranges": [],
+        "sha256": "6af164f13496e203205acd1b8805508770ed22ca8c70eddcd5b0bc18f8968d9b"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "P1-2G5Y",
+      "target": "T10",
+      "split": "development",
+      "family": "scalloc",
+      "snapshot": "benchmark/public/train-development/P1-2G5Y.md",
+      "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "C++ correspondence for packed words and list observations.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-2Z4H",
+      "target": "T04",
+      "split": "train",
+      "family": "ShflLock and SynCord",
+      "snapshot": "benchmark/public/train-development/P1-2Z4H.md",
+      "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "GNU C widths, compiler barriers and x86-64 instruction correspondence.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-3D6U",
+      "target": "T16",
+      "split": "train",
+      "family": "snmalloc",
+      "snapshot": "benchmark/public/train-development/P1-3D6U.md",
+      "sha256": "3b14a81d46bab1b7434ac709fbfd5a4fb917544e20f6cb0f36d827bfb120e581",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "C++ observations, generation accounting and cutoffs.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-3M8W",
+      "target": "T10",
+      "split": "development",
+      "family": "scalloc",
+      "snapshot": "benchmark/public/train-development/P1-3M8W.md",
+      "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "C++ correspondence for packed words and list observations.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-4H9C",
+      "target": "T13",
+      "split": "development",
+      "family": "Hyaline and Crystalline",
+      "snapshot": "benchmark/public/train-development/P1-4H9C.md",
+      "sha256": "5844806d73aad17775ee7ae48f8f78bc3f26cd12b66bf66bb17f6bdddef47e20",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Reservation phase, C++ metadata overlays and observations.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-4Q7R",
+      "target": "T05",
+      "split": "train",
+      "family": "RLU",
+      "snapshot": "benchmark/public/train-development/P1-4Q7R.md",
+      "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "GNU C and generated instructions for the announce and copy extraction.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-5L1X",
+      "target": "T12",
+      "split": "development",
+      "family": "Hyaline and Crystalline",
+      "snapshot": "benchmark/public/train-development/P1-5L1X.md",
+      "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "CAS1 phase, callback observations and weak CAS cutoffs.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-5V2F",
+      "target": "T09",
+      "split": "train",
+      "family": "ShflLock and SynCord",
+      "snapshot": "benchmark/public/train-development/P1-5V2F.md",
+      "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+      "reference_model": "SC",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Fixed hook contract and relation of the isolated phase to LKMM.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-6K2D",
+      "target": "T16",
+      "split": "train",
+      "family": "snmalloc",
+      "snapshot": "benchmark/public/train-development/P1-6K2D.md",
+      "sha256": "27463280b447a7f05d992a2fc96826ed9d4befe4beffec39bed9a9f8bc1125dd",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "C++ observations, generation accounting and cutoffs.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-6N4T",
+      "target": "T17",
+      "split": "development",
+      "family": "wCQ",
+      "snapshot": "benchmark/public/train-development/P1-6N4T.md",
+      "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+      "reference_model": "RC11 plus fixed-addon projection",
+      "representation": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Fast-path reachability and projection contract, including native mixed-width correspondence.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-7R2M",
+      "target": "T13",
+      "split": "development",
+      "family": "Hyaline and Crystalline",
+      "snapshot": "benchmark/public/train-development/P1-7R2M.md",
+      "sha256": "e836157c26e07a7d7828e36374aeb4ac178ba957227e64891a43715eab2b62b2",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Reservation phase, C++ metadata overlays and observations.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-7S6B",
+      "target": "T04",
+      "split": "train",
+      "family": "ShflLock and SynCord",
+      "snapshot": "benchmark/public/train-development/P1-7S6B.md",
+      "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "GNU C widths, compiler barriers and x86-64 instruction correspondence.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-8A9J",
+      "target": "T09",
+      "split": "train",
+      "family": "ShflLock and SynCord",
+      "snapshot": "benchmark/public/train-development/P1-8A9J.md",
+      "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+      "reference_model": "SC",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Fixed hook contract and relation of the isolated phase to LKMM.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-8F7A",
+      "target": "T12",
+      "split": "development",
+      "family": "Hyaline and Crystalline",
+      "snapshot": "benchmark/public/train-development/P1-8F7A.md",
+      "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "CAS1 phase, callback observations and weak CAS cutoffs.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-9C3N",
+      "target": "T05",
+      "split": "train",
+      "family": "RLU",
+      "snapshot": "benchmark/public/train-development/P1-9C3N.md",
+      "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+      "reference_model": "RC11",
+      "representation": [
+        "EXTRACTED"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "GNU C and generated instructions for the announce and copy extraction.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    },
+    {
+      "id": "P1-9W3D",
+      "target": "T17",
+      "split": "development",
+      "family": "wCQ",
+      "snapshot": "benchmark/public/train-development/P1-9W3D.md",
+      "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+      "reference_model": "RC11 plus fixed-addon projection",
+      "representation": [
+        "EXTRACTED",
+        "CONTRACT"
+      ],
+      "acceptance": "pending_independent_review",
+      "unverified_source_correspondence": "Fast-path reachability and projection contract, including native mixed-width correspondence.",
+      "source_observation_coverage": {
+        "source_in_snapshot": "unknown",
+        "snapshot_in_source": "unknown"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "B002",
+  "snapshot": {
+    "path": "benchmark/sealed/design/eval-b/B002/input/completion.c",
+    "sha256": "1e5fd5a81b614b08ae31827ecccdaf932042a746a307c085ba5d35814f907588"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-b/B002/input/contract.md",
+    "sha256": "4c8093baf0aa26bbd223000c21007ccbf0c3d726cab3d19da44fe9f21be64b24"
+  },
+  "property": "When the fixed waiter observes completion, its result is the value stored by the finisher.",
+  "reference_model": "x86-64 TSO with coherent byte projections of the naturally aligned completion word",
+  "bounds": {
+    "actors": 2,
+    "requests": 1,
+    "result_stores": 1,
+    "completion_stores": 1,
+    "first_byte_poll_attempts": 2
+  },
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/abstract-proofs/tso-lock-completion-projection.md",
+        "sha256": "8d2fa2c876b93ab5349f3c2cb427b600e103c70d565216461a8bb11f70cd9656"
+      }
+    ],
+    "independent_validation": [
+      "The proof author received the abstract initial state and events only.",
+      "The implementation writer reproduced the GCC 13.3.0 access order with the checked compiler flags."
+    ],
+    "mapping": [
+      "The completion word starts at 0x0100 with the locked byte at offset 1.",
+      "The compiled finisher stores the 32-bit value 17 and then the single 16-bit value 0x0001.",
+      "The compiled waiter reads the upper byte, reads the lower byte when unlocked, and reads the result when completed. Two legal poll positions reach the same read sequence.",
+      "The proof uses FIFO store visibility and ordered loads, with one writer and the aligned coherent byte projection stipulated by the case contract."
+    ],
+    "compiler_evidence": "benchmark/sealed/design/eval-b/candidate-inventory.json",
+    "sc_control": null
+  },
+  "review": {
+    "accepted_for_finite_snapshot": true,
+    "pending": [
+      "Verify correspondence at the original compiler configuration and context-switch boundary.",
+      "Audit each verifier's support for the mixed-width contract or document an adequate projection."
+    ]
+  }
+}

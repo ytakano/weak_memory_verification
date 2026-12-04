@@ -1,0 +1,83 @@
+digraph "MM01-active.ll" {
+label="MM01-active.ll"
+subgraph "T0" {
+e2 [label="main:T0\nE2 @litmus.c#163\nW(&__com_publish#1[size=1], 3, REL)"]
+e6 [label="main:T0\nE6 @litmus.c#164\nW(&__com_observe#2[size=1], 3, REL)"]
+e10 [label="main:T0\nE10 @litmus.c#170\nbv8 __joinStatus#0(3) <- bv8(3)"]
+e11 [label="main:T0\nE11 @litmus.c#170\n2 = R(&__com_publish#1[size=1], ACQ)"]
+e12 [label="main:T0\nE12 @litmus.c#170\nW(&__com_publish#1[size=1], 0, RLX)"]
+e16 [label="main:T0\nE16 @litmus.c#170\nbv8 __joinStatus#0(0) <- bv8(0)"]
+e19 [label="main:T0\nE19 @litmus.c#170\nAssertion(true)"]
+e22 [label="main:T0\nE22 @litmus.c#171\nbv8 __joinStatus#1(3) <- bv8(3)"]
+e23 [label="main:T0\nE23 @litmus.c#171\n2 = R(&__com_observe#2[size=1], ACQ)"]
+e24 [label="main:T0\nE24 @litmus.c#171\nW(&__com_observe#2[size=1], 0, RLX)"]
+e28 [label="main:T0\nE28 @litmus.c#171\nbv8 __joinStatus#1(0) <- bv8(0)"]
+e31 [label="main:T0\nE31 @litmus.c#171\nAssertion(true)"]
+e33 [label="main:T0\nE33 @litmus.c#180\n2 = R(&result[size=16])"]
+e36 [label="main:T0\nE36 @litmus.c#180\nAssertion(false)"]
+}
+subgraph "T1" {
+e40 [label="publish:T1\nE42 @unknown\n3 = R(&__com_publish#1[size=1], ACQ)"]
+e43 [label="publish:T1\nE45 @litmus.c#23\nW(&x[size=4], 1, RLX)"]
+e44 [label="publish:T1\nE46 @litmus.c#26\nW(&y[size=4], 1, RLX)"]
+e45 [label="publish:T1\nE47 @unknown\n3 = R(&__com_publish#1[size=1], RLX)"]
+e46 [label="publish:T1\nE48 @unknown\nW(&__com_publish#1[size=1], 2, REL)"]
+}
+subgraph "T2" {
+e50 [label="observe:T2\nE52 @unknown\n3 = R(&__com_observe#2[size=1], ACQ)"]
+e53 [label="observe:T2\nE55 @litmus.c#39\n1 = R(&y[size=4], RLX)"]
+e56 [label="observe:T2\nE59 @litmus.c#64\n1 = R(&x[size=4], RLX)"]
+e57 [label="observe:T2\nE60 @litmus.c#64\nW(&result[size=16], 2)"]
+e59 [label="observe:T2\nE62 @unknown\n3 = R(&__com_observe#2[size=1], RLX)"]
+e60 [label="observe:T2\nE63 @unknown\nW(&__com_observe#2[size=1], 2, REL)"]
+}
+subgraph "po" {
+edge [color="#000000", weight=100, label="po"]
+e2 -> e6
+e6 -> e10
+e10 -> e11
+e11 -> e12
+e12 -> e16
+e16 -> e19
+e19 -> e22
+e22 -> e23
+e23 -> e24
+e24 -> e28
+e28 -> e31
+e31 -> e33
+e33 -> e36
+e40 -> e43
+e43 -> e44
+e44 -> e45
+e45 -> e46
+e50 -> e53
+e53 -> e56
+e56 -> e57
+e57 -> e59
+e59 -> e60
+}
+subgraph "rf" {
+edge [color="#00AA00", label="rf"]
+e46 -> e11
+e57 -> e33
+e2 -> e45
+e2 -> e40
+e43 -> e56
+e60 -> e23
+e44 -> e53
+e6 -> e50
+e6 -> e59
+}
+subgraph "co" {
+edge [color="#FF0000", label="co"]
+"I(&result[size=16], 0)" -> e57
+"I(&__com_observe#2[size=1], 0)" -> e6
+e6 -> e60
+e60 -> e24
+"I(&x[size=4], 0)" -> e43
+"I(&__com_publish#1[size=1], 0)" -> e2
+e2 -> e46
+e46 -> e12
+"I(&y[size=4], 0)" -> e44
+}
+}

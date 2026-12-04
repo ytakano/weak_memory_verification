@@ -1,0 +1,19 @@
+[package]
+name = "public-memory-model-smoke"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[features]
+loom = ["dep:loom", "dep:tracing-subscriber"]
+
+[dependencies]
+loom = { git = "https://github.com/tokio-rs/loom", rev = "d450c264e138d1661721dd194d2dea1bca0e46cb", optional = true }
+tracing-subscriber = { version = "0.3.8", optional = true }
+
+[[bin]]
+name = "litmus"
+path = "litmus.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(p0_miri)"] }

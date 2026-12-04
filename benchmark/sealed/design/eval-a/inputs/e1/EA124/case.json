@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "EA124",
+  "target_id": "T11",
+  "phase": "e1",
+  "baseline_id": "EA004",
+  "shared_contract": "../../baseline/EA004/contract.md",
+  "property_id": "validated-leaf-observation",
+  "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+  "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+  "attribute": [
+    "EXTRACTED"
+  ],
+  "parameters": {
+    "WRITERS": 2,
+    "READERS": 1,
+    "OPERATIONS": 1,
+    "RETRIES": 4,
+    "SLOTS": 2
+  },
+  "snapshot_sha256": "68a608c4756fe091c5836d137bf235e5dcfdc0f74b4e38cbecee21d35471d574",
+  "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+}

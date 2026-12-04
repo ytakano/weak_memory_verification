@@ -1,0 +1,32 @@
+$ /tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc --rc11 --disable-mm-detector --disable-spin-assume --dump-error-graph=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM12-active.dot --output-llvm-after=/tmp/weak-memory-p0-tools.KU9CQUIn/evidence-timed/genmc-c/MM12-active.ll -- -std=c11 -DCASE=12 -DPROBE_ACTIVE /home/ytakano/program/weak_memory_verification/benchmark/public/memory-model/litmus.c
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Error: Safety violation!
+Event (0, 6) in graph:
+<-1, 0>:
+	(0, 1): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 2): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 3): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 4): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 5): Rna (result[0], 2) [(2, 3)] litmus.c:180
+	(0, 6): ERROR litmus.c:180
+<0, 1> publish:
+	(1, 1): Wna (payload, 1) litmus.c:21
+	(1, 2): Wrel (y, 1) litmus.c:31
+	(1, 3): THREAD_END
+<0, 2> observe:
+	(2, 1): Racq (y, 1) [(1, 2)] litmus.c:53
+	(2, 2): Rna (payload, 1) [(1, 1)] litmus.c:62
+	(2, 3): Wna (result[0], 2) litmus.c:62
+	(2, 4): THREAD_END
+
+Assertion violation: result[0] != 2
+*** Estimation unsuccessful.
+Command exited with non-zero status 42
+wall_sec=0.08 user_cpu_sec=0.04 system_cpu_sec=0.04 max_rss_kib=95616
+
+exit_code=42

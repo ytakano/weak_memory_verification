@@ -1,0 +1,71 @@
+# 実験の段階記録
+
+計画は [plan.md v1.6](../plan.md) に従う。段階の状態は §16 の完了条件に対する判定を記録する。
+
+## 2026-12-04 P0の開始時監査
+
+開始時の HEAD は `00e1970`。`main` は `origin/main` より1コミット進んでいた。既存の未追跡成果は [Dartagnanビルドログ](../environment/p0-tools/logs/a3-build.log) で、SHA-256 は `f2224c3841e503ab94a47b562820eb7ce800a830b24f24b2ade5adf47faa7990`。ログは Dartagnan 4.5.0 の JAR 作成成功を示す。開始時に §15.1 の配布済みケース、独立採点、凍結割付、実行台帳、評価用skillおよび論文成果物は見つからなかった。ルートと親ディレクトリに `AGENTS.md` は見つからなかった。
+
+| 段階 | 状態 | 証拠と残件 |
+|---|---|---|
+| P0 | 実施中 | 一次資料を照合した。全17対象の契約・境界、各ツールの公開確認セットと意味論の照合を進めている。下記の担当間引き渡しを参照。 |
+| P1 | 未完了 | 系列割付、凍結前のケース、独立oracleとSC対照、X13の3境界分のoracleが必要。 |
+| P2 | 未完了 | 計測と隔離を備えたrunner、公開ケースでの回収・上限・再開試験が必要。 |
+| P3a | 未実施 | 事前登録とTrainのS0公開予備実験が必要。 |
+| P3b | 未実施 | 公開S0観察に基づくskillと手順別の根拠が必要。 |
+| P3c | 未実施 | DevelopmentのS1公開予備実験と本評価・補助実験の凍結が必要。 |
+| P4 | 未実施 | E0の全割付、準備資産と受入、使用量が必要。 |
+| P5 | 未実施 | 評価A・BのE1の全割付、結果、独立採点が必要。 |
+| P6 | 未実施 | E2の全割付と引き継ぎ元、結果、独立採点が必要。 |
+| P7 | 未実施 | X7・X13の全割付と独立採点、対応するE1、主要7比較と図表の再生成が必要。 |
+| P8 | 未実施 | 日本語論文、根拠に対応する主張、評価版skillの整備が必要。 |
+| P9 | 未実施 | 確定した日本語版の英訳と整合性確認が必要。 |
+
+### 入力と実行環境の確認
+
+- [参照資料の照合記録](p0-preflight-references.json) は保存版37ファイルのSHA-256と、固定コミットのGitオブジェクトに照合した17ファイルを示す。[照合コマンド](../environment/check_preflight_references.py) で再実行できる。
+- Codex CLI 0.174.0 で ChatGPT 認証を確認した。`account/rateLimits/read` の Codex 枠は Pro、1週間、使用率2%、更新は 2026-12-10 07:27:55 UTC だった。アカウント全体の観測値として扱う。[起動前の観測台帳](quota-observations.jsonl) と [再確認記録](p0-quota.json) は [取得コマンド](../environment/read_codex_quota.py) で再取得できる。
+- 既定のコマンドサンドボックスは `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted` で停止した。直接の非特権 namespace 試験でも uid map の設定が拒否された。ローカル Docker のネットワークなし・非rootコンテナで、cgroup v2 の `memory.max=67108864` と `memory.swap.max=0` を確認した。`systemd-run --user` の一時単位でも同値を確認した。P2では試行全体の隔離・制限・ログ回収を確認する。
+- P2の事前確認として、CLI 0.174.0 のローカル生成スキーマに `thread/tokenUsage/updated` と `turn/interrupt` があることを確認した。CLI の `features list` では `shell_tool`、`multi_agent`、`multi_agent_v2` は設定で無効化できたが、`features.unified_exec=false` を指定しても `unified_exec` は `true` と表示された。P2では実際に公開する操作を記録し、許可外の実行や入力閲覧に対する拒否を同じ権限で試験する。
+
+### 担当間の引き渡し
+
+| 担当 | 許可入力 | 書込先 | 関連ID | 受入条件 | 状態 |
+|---|---|---|---|---|---|
+| 仕様・ケース設計 | 計画 §§3–6、7.3、16.1、対象一覧、分割指針、保存済みの一次資料と公開ソース | `protocol/p0-spec/` と専用一時領域 | T01–T17 | 全件の版・ソース箇所・原言語・前提・性質・モデル・境界と系列の根拠を提出 | 調査中 |
+| 検証ツール・意味論 | 計画 §§3–5、6.3、7.3、16.1、保存済みの一次資料と公開ツール | `environment/p0-tools/`、`benchmark/public/memory-model/` と専用一時領域 | 公開のメモリモデル確認セット | A1〜A3 の版・経路・実効設定・観測・意味論上の適用範囲を再現可能な形で提出 | 調査中 |
+| 統計解析 | 計画 §§2、6.2、9、10.1、11.4、12–14、16.1、20 と分割指針 | `analysis/pilot-design/`、`protocol/pilot-design/` | 公開予備実験前の精度シナリオ | family・ケース・独立準備試行による精度と割付数の違いを再生成できる形で提出 | 試算中 |
+
+### P0完了とP1への引き渡し
+
+17対象の採用候補、原言語、抽出箇所、呼出し契約、property、参照モデルと探索境界を照合した。補助版を含む22の固定ソース記録について、101件のGit blobと7件の保存カーネルファイルのSHA-256を再計算し、PLDI 2025 RCUの公開v2アーカイブのSHA-256と配布元MD5も一致した。[対象仕様](p0-spec/README.md)、[固定ソース](p0-spec/sources.json)
+
+公開確認セットの12分類をA1〜A3で実測した。LoomのSeqCstとweak CAS、Miri-GenMCのspurious failure設定、Dartagnanの要求境界と実効境界を確認した。RustのA2候補はMiri-GenMC、CのA2候補はGenMCのLLVM経路。CのA3候補はLLVM IR、RC11 CATとC11 target。実験的GenMC Rust経路とDartagnanのRust直接IRは試した入力で内部エラーとなった。CAS2とnative `i128`、外部対象全体の対応、CXLのhost間coherenceと回復は後続で確認する。[公開入力](../benchmark/public/memory-model/README.md)、[経路と制約](../environment/p0-tools/README.md)、[ファイルハッシュ](../environment/p0-tools/SHA256SUMS)
+
+診断を含む114回のツール呼出しについて終了値と実行ログを照合した。経過時間の合計は119.64秒、user＋system CPU時間の合計は237.27秒。最大RSSが最も大きかった呼出しはRust直接IRのDartagnan診断で12,220,664 KiBだった。各呼出しの計測で、試行全体のピークとは測定範囲が異なる。既存のDartagnanビルドの経過時間は46.282秒。P0で評価セッションを起動した件数は0。[呼出し別計測](../environment/p0-tools/results.tsv)、[ビルドログ](../environment/p0-tools/logs/a3-build.log)
+
+P0の仕様・ツール両担当の成果を受け入れた。標本配分の仮定を公開計画から試算し、別の実行で3つのCSVのバイト一致を確認した。精度とskill作成予算の提案はP3a前の事前登録に引き継ぐ。[受入台帳](handoffs.jsonl)、[精度の提案](pilot-design/proposal.md)、[統括使用量の観測](p0-coordination-usage.json)、[仕様担当使用量](p0-specification-usage.json)、[ツール担当使用量](p0-tooling-usage.json)
+
+再開地点はP1の系列・ケース確定。T02の評価A候補には直接 `RwLock` を採用し、T01のSPMCをX13の第一候補とする。系列内の複数対象を含める規模案を残した。P1で評価側の領域にsnapshot、境界、独立oracleとSC対照を整備する。[P1に引き渡す対象と境界](p0-to-p1.md)
+
+## 2026-12-04 P1着手
+
+Train・Developmentの公開ケース設計と評価Aのケース設計を分担した。評価Bは統括がB001〜B005の候補を配置した。B001・B002・B003・B005はオブジェクト生成まで確認し、B004は公式アーカイブのソースとライセンスを照合した。B002の抽出ではGCC 13.3.0で結果の32-bit store、状態の16-bit store、依頼元の上位byteから始まる読み取り順序を確認した。構文・コンパイルの確認は準備記録とし、性質の判定は独立oracleに渡す。[評価Bの候補と入力hash](../benchmark/sealed/design/eval-b/candidate-inventory.json)
+
+公開Train・Developmentは各8件の入力のhashを再照合した。評価Aは基準4件、E1候補48件、E2候補8件、X13の追加境界3件をC11として構文確認し、63件のSHA-256を再照合した。X13の基準境界を含む4つのIDが候補一覧に存在することを確認した。[公開ケース台帳](p1-public-design/manifest.json)、[中立引き渡し台帳](handoffs.jsonl)
+
+評価Aのケース設計担当と独立oracle担当の最初の作業は、自動レビューのサイバーセキュリティ上の懸念で途中終了した。保存分を候補として保持した。RC11・SCの有限チェッカーを公知の小テストで再実行し、別の担当による公開21クエリの監査結果を照合した。抽象イベントだけを渡した独立のレビューにより、B001・B002は固定した有限snapshotでのoracle受入まで進んだ。[公開チェッカーの範囲](../adjudication/oracle/README.md)、[中立引き渡し台帳](handoffs.jsonl)
+
+再開地点はP1。残りの個別ケースの独立根拠、違反ありに対するSC対照、X13の4境界すべての判定、系列と分割の確定が必要。E2の8候補はリンク先のE1と対象・property・参照モデル・基準IDが一致し、X13の3追加境界はそれぞれ別の1パラメータだけを変更することを確認した。本評価と予備実験のCodex試行は未起動。
+
+## 2026-12-04 P1の独立判定とP2のローカル試験
+
+公開Train・Development 16件の独立判定、必要なSC対照7件、X13の基準と追加3境界の判定を照合した。記載された入力と証拠のSHA-256は [照合コマンド](check_p1_handoffs.py) で再確認できる。評価Aの公開基準4件も有限snapshotのoracleを受け入れた。X13のEA303は公開基準EA001と同一バイト・同一境界なので、E0で提供済みの境界として記録する。X13のトークン差や成功率差を規模だけに帰属させるには、この事前提供の影響を別に扱う必要がある。[中立受入記録](p1-oracle-intake.json)、[系列監査](p1-series/README.md)
+
+17対象を14系列に整理した。B003はLinux v6.8 TREE_RCUの公開された非同期callback契約を前提に有限snapshotのoracleを受け入れた。B005は単一host・無故障の有限snapshotのoracleを受け入れた。DevelopmentのF06と共有する状態遷移の範囲、およびCXL特有のcoherence・回復を扱う参照モデルは未確定のため、転移評価の主比較への投入を留保する。P1の再開地点は評価Aの留保ケースとE2、評価BのB004の証明再検査、実ファイルと元実装の対応および対象別の受入確定。[受入台帳](handoffs.jsonl)
+
+P2の独立したローカル試験として、模擬ジョブの復旧6件を再実行した。予約直後と受理直後の強制停止から、残枠不足でも受理済みの回収が進み、未受理は残枠回復後に予約済みIDで一度だけ実行された。別のDocker fixtureではS0のSKILL読取り拒否とS1の実ファイルSHA-256・読込時刻を確認し、64 MiBの制限下でOOMを発生させ、コンテナ終了後に提出物を回収した。実Codexセッションでの動作、トークン数と停止制御は残っている。予備実験と本評価の試行数は0。[復旧試験](../runner/README.md)、[隔離試験](../environment/p2-isolation/README.md)、[隔離試験の証跡](../environment/p2-isolation/evidence.json)
+
+CLI 0.174.0の通知スキーマを入力として、累積usage、上限超過、合計未取得時の部分観測を記録する部品を追加した。復旧6件と合わせて、模擬試験15件が通過した。実プロバイダーの使用量が終了まで完全に取得できたことを確認する経路は、実セッション試験で確立する。[使用量の処理](../runner/app_usage.py)、[模擬通知の試験](../runner/test_app_usage.py)
+
+B004の証明環境はZenodo record 15167032のv2イメージを使用する。2026-12-04に短い転送が時間上限に達したため、`/tmp/wmv-p1-rcu-v2-x3xews8f/artifact.tar.gz` の保持済みバイトから転送を再開した。再開地点は転送の終了状態と配布元MD5 `0cf6b7cc71ec79279f4549bf165a2e93` の照合。その後に固定ソースの対応とRocqの再検査を行う。[公開artifact](https://zenodo.org/records/15167032)
