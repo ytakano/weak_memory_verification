@@ -4,7 +4,7 @@
 
 | 提供範囲 | 資料 | 確認する事項 |
 |---|---|---|
-| 全条件 | [Rust atomic](rust/atomic.html)、[Ordering](rust/ordering.html)、[RC11原論文](rc11/paper.pdf)と[訂正](rc11/corrigendum.html)、[wf_alloc](wf_alloc/README.md)、[awkernel_sync](awkernel_sync/README.md) | Rustのordering、参照モデルの定義、対象の契約と呼び出し側の前提 |
+| 全条件 | 採用した対象の契約・原言語の資料・参照モデル。保存済み資料は [Rust atomic](rust/atomic.html)、[Ordering](rust/ordering.html)、[RC11原論文](rc11/paper.pdf)と[訂正](rc11/corrigendum.html)、[wf_alloc](wf_alloc/README.md)、[awkernel_sync](awkernel_sync/README.md) | 各ケースのordering、参照モデルの定義、対象の契約と呼び出し側の前提 |
 | A0 | 共通資料とrunnerが提供する読解・検索操作 | ソースと仕様を根拠に論証する。検証器の操作資料はA1〜A3の各条件に提供する |
 | A1 | [Loom README](loom/README.md)、[探索設定の実装・文書](loom/model.rs.txt) | 計装対象、READMEにある未対応の挙動、探索設定と探索完了の意味 |
 | A2 | [Miri-GenMC](miri/genmc.md)、[GenMC README](genmc/README.md)、[GenMCマニュアル](genmc/doc/manual/index.md)、[GenMC論文](genmc/paper.pdf) | MiriでのGenMC経路と実験的なRust/LLVM経路について、ビルド要件、入力、意味論、制約を確認する。Miri-GenMCの既知の正しさの問題、ループ境界、弱いCASのspurious failure設定を確認する |
