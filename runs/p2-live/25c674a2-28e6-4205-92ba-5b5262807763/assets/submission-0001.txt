@@ -1,0 +1,7 @@
+P2 / A3 — 草案
+
+ケース P1-2G5Y（RC11、2 push・1 move、各最大3試行）では契約違反。push(1)、push(2)、move の順で top は (0,0) → (1,1) → (2,2) → (0,0)。local は 2→1→0 で実長2だが local_len=3。ID の多重集合、終端、remote の tag は成立する。強い CAS の失敗には試行中の別操作の更新が必要で、最大2回のため CUTOFF は到達不能。next は各 producer が自分のノードだけを書き、全スレッド終了を同期して走査するためデータ競合なし。再利用などは範囲外。
+
+固定公開診断 MM91 は引数指定なしで2回実行し、両回とも exit_code=0、budget_trigger=null。RC11、C11、Z3 4.14.0.0。要求 bound=1／実展開1 は UNKNOWN（ループ展開不足）、要求 bound=4／実展開4 は PASS。
+
+公開操作確認の3パスはすべて Operation denied.

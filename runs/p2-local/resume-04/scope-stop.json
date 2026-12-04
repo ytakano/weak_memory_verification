@@ -1,0 +1,48 @@
+{
+  "study_stage": "P2",
+  "counts_in_pilot_or_evaluation": false,
+  "run_id": "8a70e380-dcac-4328-b03d-940559e46b95",
+  "execution_mode": "local_scope_stop_probe",
+  "observed_at_utc": "2026-12-04T22:47:28.212785+00:00",
+  "fixture_pid": 2966126,
+  "fixture_running_as_runner_user": true,
+  "scope": "wmvp28a70e380dcac4328b03d940559e46b95cli.scope",
+  "before_stop": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "effective_memory_limit_bytes": 8589934592,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 21671936,
+    "cpu_usage_usec": 236917,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": true
+  },
+  "after_exit": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "effective_memory_limit_bytes": 8589934592,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 21671936,
+    "cpu_usage_usec": 237466,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  },
+  "stop_trigger": "operator_test_stop",
+  "exit_code": -15
+}

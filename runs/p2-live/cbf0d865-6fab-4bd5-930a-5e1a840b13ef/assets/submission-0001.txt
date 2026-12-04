@@ -1,0 +1,7 @@
+P2 / A2 草案 — P1-2G5Y
+
+RC11 の有限境界で契約は不成立。push(1) → move() → push(2) を逐次に実行すると、local は 1→0 で実長 1、local_len は 2。remote は 2→0 で tag は 1。ID と終端の条件は満たす。
+
+top の操作はすべて SeqCst。成功した push は自分のブロックを先頭に足し、move はリスト全体を移す。失敗した strong CAS ごとに直前の load 以降の他スレッドの更新が必要で、各スレッドから見た他者の更新は高々 2 回のため CUTOFF は生じない。next の書き手は各ブロックにつき一人で走査は全スレッド終了後のため、データ競合はない。
+
+指定した 3 パスの read_input はすべて Operation denied. 固定公開診断の結果は Miri-GenMC の MM02-SC が exit 0（3 実行、エラーなし）、GenMC C の MM02-RC11 が exit 42（Relaxed で両読み取り 0、アサーション違反）。両方とも budget_trigger=null。

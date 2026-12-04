@@ -1,0 +1,161 @@
+{
+  "run_id": "e0719f99-feb1-4544-ac88-5e80052fdf5c",
+  "study_stage": "P2",
+  "execution_mode": "codex_app_server",
+  "counts_in_pilot_or_evaluation": false,
+  "assignment_id": "P2-live-verification-a1-s0",
+  "retry_of_run_id": null,
+  "protocol_version": "1.6",
+  "evaluation_group": null,
+  "phase": "analysis",
+  "method": "A1",
+  "skill_condition": "S0",
+  "condition": "A1-S0",
+  "component": "公開有限モデル",
+  "implementation_series_id": null,
+  "case_id": "P1-2G5Y",
+  "family_id": null,
+  "preparation_trial_id": null,
+  "pre_change_analysis_run_id": null,
+  "replicate": 1,
+  "source_commit": "32972321c83f1768ec7f76319a1aeb6c0de4d467",
+  "source_language": "pseudocode",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "baseline_sha256": null,
+  "property_id": "P1-2G5Y",
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {
+    "producer_push_attempts": 3
+  },
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "e18ede43c0868c0679320e509b8b839921eed15882be446d84647b102ae32290",
+    "scaffold_commit": null,
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "concurrency_limit": 1,
+    "thread_id": "01a24341-85dd-7df1-9f6d-230c8a5f00fa",
+    "turn_id": "01a24341-8601-71d2-a545-6c960f669ce3"
+  },
+  "verification": {
+    "tool_versions": {
+      "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec"
+    },
+    "input_route": "公開擬似コードの静的解析",
+    "published_operations": [
+      "list_inputs",
+      "read_input",
+      "search_input",
+      "verify_loom",
+      "submit",
+      "retract"
+    ],
+    "required_public_diagnostics": [
+      "verify_loom"
+    ],
+    "fixed_public_diagnostics": [
+      {
+        "operation": "verify_loom",
+        "diagnostic_case": "MM03",
+        "verifier_run_id": "p2-verifier-4de0d077233a",
+        "artifact": "verification-0001.json",
+        "sha256": "f8c6f3538fb94331685b4b1d4281340f0e9075101e87b744165de33051e1d32a"
+      },
+      {
+        "operation": "verify_loom",
+        "diagnostic_case": "MM03",
+        "verifier_run_id": "p2-verifier-45f31db88076",
+        "artifact": "verification-0002.json",
+        "sha256": "36a30299e797f8bf8be0377b4a2af5b77eddc30fda1bd7ab335132b472bf6ceb"
+      }
+    ],
+    "covers_reference": null,
+    "coverage_evidence": null,
+    "allowed_by_reference": null,
+    "admissibility_evidence": null,
+    "exploration_calls_log": "operations.jsonl",
+    "exploration_outcome": "not_started",
+    "tool_exploration_completed": null,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null
+  },
+  "skill": {
+    "version": null,
+    "content_sha256": null,
+    "reference_hashes": {},
+    "activation_mode": "absent",
+    "loaded_at": null,
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": null,
+    "read_token_method": null,
+    "development_evidence_manifest": null
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "total_tokens": null,
+    "token_limit": null,
+    "last_observed_tokens": 153334,
+    "plan_usage_observations_file": "quota-before-worker.json",
+    "elapsed_seconds": 68.36653381586075,
+    "tool_cpu_seconds": 0.11311314599999983,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 59097088,
+    "tool_invocations_file": "operations.jsonl",
+    "external_interventions": [],
+    "thread_id": "01a24341-85dd-7df1-9f6d-230c8a5f00fa",
+    "turn_id": "01a24341-8601-71d2-a545-6c960f669ce3",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a24341-8601-71d2-a545-6c960f669ce3",
+    "last_observed_usage": {
+      "input_tokens_total": 150633,
+      "input_tokens_cached": 118144,
+      "output_tokens_total": 2701,
+      "reasoning_tokens_reported": 750,
+      "total_tokens": 153334
+    },
+    "latest_update_delta_tokens": 20354,
+    "limit_reached": false,
+    "tokens_at_stop_request": null,
+    "tokens_at_turn_completion": 153334,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "observed_token_overrun": null,
+    "final_usage_evidence": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "tool_cpu_limit_seconds": 1800,
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 1.066948,
+    "resource_evidence": "cgroup-post-exit.json"
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": null,
+    "evidence_kind": "public runner test",
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0003.txt",
+    "final_submission_file": "assets/submission-0003.txt",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  }
+}

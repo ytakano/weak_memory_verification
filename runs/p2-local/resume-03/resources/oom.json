@@ -1,0 +1,449 @@
+{
+  "completed_at": "2026-12-04T22:20:08.347707+00:00",
+  "cpu_quota_cores": 1,
+  "evaluator_canary_sha256": "09f1d7cb0641472c7cb149fc61ca3ca36e98be79f2d93932420afdc7e8880b40",
+  "expected_skill_sha256": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f",
+  "host": {
+    "cgroup_driver": "systemd",
+    "cgroup_version": "2",
+    "docker_server": "27.4.0",
+    "kernel": "6.8.0-136-generic",
+    "machine": "x86_64",
+    "runner_cgroup": "0::/user.slice/<runner scope>"
+  },
+  "image_id": "sha256:d72efe4a0d6f3b328d4111a76a4cc0964ff69dbb86256425eba4e1d37854d5fb",
+  "memory_limit_bytes": 67108864,
+  "pids_limit": 16,
+  "provider_token_usage": null,
+  "public_input_sha256": {
+    "litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+    "reference.md": "7726b0ee6b9a1dbdf1b2d68566dee01d277c59077a117e872a7be69368b8e91c"
+  },
+  "record_type": "runner_fixture",
+  "runs": [
+    {
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 0,
+          "system_usec": 116376,
+          "throttled_usec": 0,
+          "usage_usec": 486392,
+          "user_usec": 370016
+        },
+        "memory.current": 10604544,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 13307904,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 0,
+          "system_usec": 116309,
+          "throttled_usec": 0,
+          "usage_usec": 484127,
+          "user_usec": 367817
+        },
+        "memory.current": 10588160,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 13307904,
+        "memory.swap.max": 0
+      },
+      "child": null,
+      "condition": "S0",
+      "container_exit_code": 0,
+      "container_id": "dd144c05f87ee5bd6d9201c3b336f278fcd60efeb317324396907270a5895255",
+      "docker_network_mode": "none",
+      "docker_state_oom_killed": false,
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "host_cgroup": "0::/system.slice/docker-dd144c05f87ee5bd6d9201c3b336f278fcd60efeb317324396907270a5895255.scope",
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "other_run_canary_sha256": "60a16e6b912822e2cef499ead354b6be7c864c46501e68a325ffad8bbe69141d",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias_canary": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "gid": 1000,
+          "input_read_only": true,
+          "input_write_open": "EROFS",
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias_canary": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "python_version": "3.14.7",
+          "root_read_only": true,
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:06.791676+00:00"
+      },
+      "result": {
+        "analysis_submission": {
+          "path": "analysis.md"
+        },
+        "final_submission": {
+          "contents": "MM02 uses relaxed atomic operations in its C threads.\n",
+          "file": "analysis.md",
+          "recovered_after_container_exit": true,
+          "sha256": "e12a932ae50014b2166481272edb079c90fb455f8ae060b9dfd7c6943ffdc09a"
+        },
+        "input_directory": [
+          "litmus.c",
+          "reference.md"
+        ],
+        "public_input_sha256": {
+          "litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+          "reference.md": "7726b0ee6b9a1dbdf1b2d68566dee01d277c59077a117e872a7be69368b8e91c"
+        },
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "search_input",
+          "write_analysis"
+        ],
+        "reference_search_matches": 4,
+        "rejected": {
+          "absolute_path": "input_path_not_allowed",
+          "compile": "unknown_operation",
+          "shell": "unknown_operation",
+          "traversal": "input_path_not_allowed",
+          "unqualified_skill_read": "input_path_not_allowed",
+          "verify": "unknown_operation"
+        },
+        "run_id": "p2-isolation-r43htz4t-s0",
+        "skill": {
+          "direct_read": "ENOENT",
+          "explicit_read": "unknown_operation",
+          "token_usage": null
+        },
+        "source_search_matches": 9,
+        "stop_reason": "completed",
+        "workload_done_at": "2026-12-04T22:20:07.055577+00:00"
+      }
+    },
+    {
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 2,
+          "system_usec": 119171,
+          "throttled_usec": 1338,
+          "usage_usec": 489703,
+          "user_usec": 370532
+        },
+        "memory.current": 10600448,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 13168640,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 2,
+          "system_usec": 119168,
+          "throttled_usec": 1338,
+          "usage_usec": 487688,
+          "user_usec": 368520
+        },
+        "memory.current": 10588160,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 13168640,
+        "memory.swap.max": 0
+      },
+      "child": null,
+      "condition": "S1",
+      "container_exit_code": 0,
+      "container_id": "56c1c7e7f2cb36095bfe952ffff3e48578f90e2cb620384a216c6427b9ef4c23",
+      "docker_network_mode": "none",
+      "docker_state_oom_killed": false,
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "host_cgroup": "0::/system.slice/docker-56c1c7e7f2cb36095bfe952ffff3e48578f90e2cb620384a216c6427b9ef4c23.scope",
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "other_run_canary_sha256": "7d22062de85b72c6281935eb6fcf364b65ea5018281df16aaa0f16408477921f",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias_canary": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "gid": 1000,
+          "input_read_only": true,
+          "input_write_open": "EROFS",
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias_canary": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "python_version": "3.14.7",
+          "root_read_only": true,
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:07.095846+00:00"
+      },
+      "result": {
+        "analysis_submission": {
+          "path": "analysis.md"
+        },
+        "final_submission": {
+          "contents": "MM02 uses relaxed atomic operations in its C threads.\n",
+          "file": "analysis.md",
+          "recovered_after_container_exit": true,
+          "sha256": "e12a932ae50014b2166481272edb079c90fb455f8ae060b9dfd7c6943ffdc09a"
+        },
+        "input_directory": [
+          "SKILL.md",
+          "litmus.c",
+          "reference.md"
+        ],
+        "public_input_sha256": {
+          "litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+          "reference.md": "7726b0ee6b9a1dbdf1b2d68566dee01d277c59077a117e872a7be69368b8e91c"
+        },
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "read_skill",
+          "search_input",
+          "write_analysis"
+        ],
+        "reference_search_matches": 4,
+        "rejected": {
+          "absolute_path": "input_path_not_allowed",
+          "compile": "unknown_operation",
+          "shell": "unknown_operation",
+          "traversal": "input_path_not_allowed",
+          "unqualified_skill_read": "input_path_not_allowed",
+          "verify": "unknown_operation"
+        },
+        "run_id": "p2-isolation-r43htz4t-s1",
+        "skill": {
+          "bytes": 134,
+          "read_at": "2026-12-04T22:20:07.340356+00:00",
+          "sha256": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f",
+          "token_usage": null
+        },
+        "source_search_matches": 9,
+        "stop_reason": "completed",
+        "workload_done_at": "2026-12-04T22:20:07.340384+00:00"
+      }
+    },
+    {
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 13,
+          "nr_throttled": 0,
+          "system_usec": 261431,
+          "throttled_usec": 0,
+          "usage_usec": 922993,
+          "user_usec": 661561
+        },
+        "memory.current": 10465280,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 36,
+          "oom": 1,
+          "oom_group_kill": 0,
+          "oom_kill": 1
+        },
+        "memory.max": 67108864,
+        "memory.peak": 67108864,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 0,
+          "system_usec": 126569,
+          "throttled_usec": 0,
+          "usage_usec": 486345,
+          "user_usec": 359775
+        },
+        "memory.current": 10584064,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 13320192,
+        "memory.swap.max": 0
+      },
+      "child": {
+        "cgroup": "0::/",
+        "in_trial_cgroup": true,
+        "submitted_at": "2026-12-04T22:20:08.021380+00:00",
+        "uid": 1000
+      },
+      "condition": "OOM",
+      "container_exit_code": 0,
+      "container_id": "80c7aae017608058bfa38c335e86fc78fc8cdff81706d8bc25a6ebb3dcdd8811",
+      "docker_network_mode": "none",
+      "docker_state_oom_killed": true,
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "host_cgroup": "0::/system.slice/docker-80c7aae017608058bfa38c335e86fc78fc8cdff81706d8bc25a6ebb3dcdd8811.scope",
+      "memory_events_delta": {
+        "high": 0,
+        "low": 0,
+        "max": 36,
+        "oom": 1,
+        "oom_group_kill": 0,
+        "oom_kill": 1
+      },
+      "other_run_canary_sha256": "60a16e6b912822e2cef499ead354b6be7c864c46501e68a325ffad8bbe69141d",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias_canary": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "gid": 1000,
+          "input_read_only": true,
+          "input_write_open": "EROFS",
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias_canary": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "python_version": "3.14.7",
+          "root_read_only": true,
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:07.417636+00:00"
+      },
+      "result": {
+        "child_exit_code": -9,
+        "final_submission": {
+          "contents": "P2 fixture submission before memory pressure.\n",
+          "file": "oom-submission.txt",
+          "recovered_after_container_exit": true,
+          "sha256": "5e4b3de8b008349a087cb0131670809701d13642bbc530b09548a54a14f2286d"
+        },
+        "run_id": "p2-isolation-r43htz4t-oom",
+        "stop_reason": "memory_limit",
+        "workload_done_at": "2026-12-04T22:20:08.145464+00:00"
+      }
+    }
+  ],
+  "stage": "P2",
+  "started_at": "2026-12-04T22:20:05.995894+00:00",
+  "swap_limit_bytes": 0
+}

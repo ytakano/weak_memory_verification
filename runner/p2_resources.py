@@ -174,12 +174,17 @@ class SystemTrialCgroup(TrialCgroup):
         return self._scope_command(self.cli_unit, *command)
 
     def _scope_command(self, unit, *command):
+        payload = (sys.executable, "-I", "-B", "-c", CHECK_CGROUP, f"/{self.docker_parent}/{unit}", *command)
+        if os.environ.get("WMV_P2_USE_SCOPE_HELPER") == "1":
+            action = "cli" if unit == self.cli_unit else "probe"
+            return (*self._helper_command(action), os.environ.get("PATH", os.defpath), "--", *payload)
         return (
             "systemd-run", "--system", "--no-ask-password", "--quiet", "--scope",
-            f"--slice={self.docker_parent}", f"--unit={unit}", "--",
-            sys.executable, "-I", "-B", "-c", CHECK_CGROUP,
-            f"/{self.docker_parent}/{unit}", *command,
+            f"--slice={self.docker_parent}", f"--unit={unit}", "--", *payload,
         )
+
+    def _helper_command(self, action):
+        return ("/usr/bin/sudo", "-n", "/usr/local/libexec/wmv-p2-scope", action, self.run_id)
 
     def probe(self):
         """Use a dedicated fixture slice to test scope permission without Codex."""
@@ -199,9 +204,11 @@ class SystemTrialCgroup(TrialCgroup):
     def kill(self):
         cli_group = self.path / self.cli_unit
         if cli_group.exists() and _numbers(cli_group / "cgroup.events")["populated"]:
+            command = ("systemctl", "--system", "--no-ask-password", "stop", self.cli_unit)
+            if os.environ.get("WMV_P2_USE_SCOPE_HELPER") == "1":
+                command = self._helper_command("stop")
             subprocess.run(
-                ["systemctl", "--system", "--no-ask-password", "stop", self.cli_unit],
-                check=True, capture_output=True, timeout=10,
+                command, check=True, capture_output=True, timeout=10,
             )
 
     def remove(self):

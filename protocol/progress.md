@@ -103,3 +103,13 @@ P2の完了判定は保留。実試行は生usageと終了時までに観測し�
 A1〜A3の実試行割付と共通systemd sliceの経路を追加した。合成App Serverと固定Dockerで4検証呼び出し、呼び出しID再送、合成ファイルの読取り拒否、提出・撤回・最終提出の回収を確認した。実行中の検証器に対する停止とusage回収、起動前検査失敗時の同一run IDの保持、公開復旧試験も再確認した。[ローカルrun記録](../runs/p2-local/resume-02/records.jsonl) [A1〜A3の割付](p2/assignments-verification.json)
 
 P2は保留。ホストのsystemdが専用scopeの作成に対話認証を要求したため、共通sliceの実プロセス検証とA1〜A3の実Codex起動を保留した。固定版の通知からは発行済み処理・再試行を含む最終合計を確定できず、段階別の初期上限は試算のままとした。指定ワークスペースIDは今回の環境で未設定だった。既存の定額枠での実試行は5件、新規実試行とP3・本評価への算入は0件。[環境確認](../runs/p2-local/resume-02/environment-check.json) [受入条件と再開手順](p2/README.md)
+
+## 2026-12-05 P2の再検証と受入判定
+
+固定DockerでA1〜A3の4検証呼び出しと呼び出し別の資源計測を再確認した。公開入力のS0/S1配布、合成ファイルの参照拒否、時間・CPU・OOM停止後の提出回収、枠不足時の監視と同一run IDでの再開を再検証した。実Codex既存5件の生通知を再生し、保存済みの部分値、内訳、停止時の観測超過と照合した。今回の新規実Codex試行とP3・本評価への算入は0件。 [ローカルrun記録](../runs/p2-local/resume-03/records.jsonl) [使用量再集計](../runs/p2-local/resume-03/usage/replay.json)
+
+P2の保留は4件。ChatGPT Proの週枠残量86%を観測した。専用sliceは未準備で、systemdの管理権限照会は認証を要求した。A1〜A3の実試行は、専用sliceと正規権限を用意し、共通cgroupのローカル検証を通した後に再開する。指定ワークスペースは `WMV_P2_WORKSPACE_ID` の正規設定後に照合する。発行済み処理・再試行を含む最終トークン合計の根拠が不足しており、段階別初期上限は試算のまま維持した。 [環境確認](../runs/p2-local/resume-03/environment-check.json) [受入台帳](p2/acceptance.json)
+
+運用者が専用sliceと実行権限を用意した後、合成App Serverと固定Docker検証器でA1〜A3の共通cgroupを確認した。4呼び出しの個別cgroup、実効上限、資源計測と最終提出の回収を確認し、試験専用scopeの停止も検証した。A1〜A3の実試行は同一run IDで再開できるよう予約した。予約済みIDの専用sliceとscope権限を準備し、起動前条件を再確認する。新規実Codex試行は0件。 [共通cgroupのrun記録](../runs/p2-local/resume-04/records.jsonl) [予約記録](../runs/p2-local/resume-04/verification-reservations.json)
+
+予約済みのA1〜A3を各1件、ChatGPT Proで順に実行した。3件とも起動1回と正常終了を確認し、Loom、Miri-GenMC、GenMC C、Dartagnanの呼び出し別と試行全体の資源計測、提出・撤回・最終有効提出を回収した。`verification-live` を採用し、P2実Codexは累計8件。P3と本評価への算入は0件。残件は最終使用量の全量証明、段階別初期上限の登録、正規の指定ワークスペースとの照合。解析上限の試算を212,000トークンへ更新した。 [実試行の起動・回収記録](../runs/p2-live/verification-jobs.json) [受入台帳](p2/acceptance.json) [上限試算](p2/token-limits.json)

@@ -1,0 +1,50 @@
+#!/usr/bin/python3 -I
+"""Run only registered P2 scopes, dropping privileges before the payload."""
+
+import os
+from pathlib import Path
+import pwd
+import re
+import sys
+
+
+def main():
+    if len(sys.argv) < 3 or os.geteuid() != 0:
+        raise SystemExit("Invoke the P2 scope helper through sudo")
+    action, run_id, *arguments = sys.argv[1:]
+    caller = os.environ.get("SUDO_UID", "")
+    if not caller.isdecimal() or int(caller) == 0:
+        raise SystemExit("The P2 scope requires a non-root caller")
+    if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", run_id):
+        raise SystemExit("Invalid P2 run UUID")
+    authorization = Path("/run/wmv-p2-scope") / run_id
+    if not authorization.is_file() or authorization.read_text().strip() != caller:
+        raise SystemExit("P2 run is not authorized for the calling user")
+
+    unit_prefix = "wmvp2" + run_id.replace("-", "")
+    if action == "stop" and not arguments:
+        command = ("/usr/bin/systemctl", "--system", "--no-ask-password", "stop", unit_prefix + "cli.scope")
+        os.execve(command[0], command, {})
+
+    if action not in ("cli", "probe") or len(arguments) < 3 or arguments[1] != "--":
+        raise SystemExit("Invalid P2 scope command")
+    path, _, *payload = arguments
+    account = pwd.getpwuid(int(caller))
+    command = (
+        "/usr/bin/systemd-run", "--system", "--no-ask-password", "--quiet", "--scope",
+        "--slice=" + unit_prefix + ".slice", "--unit=" + unit_prefix + action + ".scope", "--",
+        "/usr/bin/setpriv", f"--reuid={account.pw_uid}", f"--regid={account.pw_gid}",
+        "--init-groups", "--no-new-privs", "--bounding-set=-all", "--",
+        "/usr/bin/env", f"HOME={account.pw_dir}", f"USER={account.pw_name}",
+        f"LOGNAME={account.pw_name}", f"PATH={path}", *payload,
+    )
+    environment = {key: value for key, value in os.environ.items() if key in {
+        "LANG", "LC_ALL", "LC_CTYPE", "CODEX_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME",
+        "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY",
+        "http_proxy", "https_proxy", "no_proxy",
+    }}
+    os.execve(command[0], command, environment)
+
+
+if __name__ == "__main__":
+    main()

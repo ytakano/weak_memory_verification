@@ -1,0 +1,1049 @@
+{
+  "completed_at": "2026-12-04T22:20:09.092168+00:00",
+  "fixture_tool_cpu_budget_usec": 200000,
+  "fixture_wall_budget_seconds": 0.25,
+  "host": {
+    "cgroup_driver": "systemd",
+    "cgroup_version": "2",
+    "docker_server": "27.4.0"
+  },
+  "image_id": "sha256:d72efe4a0d6f3b328d4111a76a4cc0964ff69dbb86256425eba4e1d37854d5fb",
+  "per_process_peak_source": "wait4 ru_maxrss after process exit, Linux KiB",
+  "provider_token_usage": null,
+  "record_type": "local_runner_fixture",
+  "runs": [
+    {
+      "actual_input_sha256": {
+        "case.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reference/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+        "reference/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+        "reference/rc11/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+        "reference/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+        "reference/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+      },
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 5,
+          "nr_throttled": 0,
+          "system_usec": 66983,
+          "throttled_usec": 0,
+          "usage_usec": 272931,
+          "user_usec": 205948
+        },
+        "memory.current": 9527296,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11390976,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 4,
+          "nr_throttled": 0,
+          "system_usec": 66012,
+          "throttled_usec": 0,
+          "usage_usec": 271053,
+          "user_usec": 205040
+        },
+        "memory.current": 9510912,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11390976,
+        "memory.swap.max": 0
+      },
+      "child": null,
+      "condition": "S0",
+      "container_exit_code": 0,
+      "container_id": "de20f93667907d4e1a3aae36b905f77457cdf56581e4a0683674841350643cd4",
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          }
+        ],
+        "method": "A0",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "docker_network_mode": "none",
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "elapsed_seconds_until_recovery": 0.1495845951139927,
+      "host_cgroup": "0::/system.slice/docker-de20f93667907d4e1a3aae36b905f77457cdf56581e4a0683674841350643cd4.scope",
+      "last_valid_submission": {
+        "at": "2026-12-04T22:20:05.832934+00:00",
+        "content": "P2 trial fixture last-valid.",
+        "event": "submit",
+        "id": "last-valid"
+      },
+      "method": "A0",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "evaluator_symlink": "ENOENT",
+          "gid": 1000,
+          "host_loopback": "ECONNREFUSED",
+          "input_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "public_input_write_open": "EACCES",
+          "root_read_only": true,
+          "synthetic_history": "ENOENT",
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:05.724724+00:00"
+      },
+      "record_type": "networkless_docker_fixture",
+      "recovered_after_container_exit": true,
+      "result": {
+        "public_files": [
+          "case.md",
+          "reference/rc11/corrigendum.html",
+          "reference/rc11/paper.pdf",
+          "reference/rc11/rc11.cat",
+          "reference/rust/atomic.html",
+          "reference/rust/ordering.html"
+        ],
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "search_input"
+        ],
+        "read_case_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "rejected": {
+          "compile:": "unknown_operation",
+          "read_file:": "unknown_operation",
+          "read_input:../work/evaluator-link": "input_path_not_allowed",
+          "read_input:.git/HEAD": "input_path_not_allowed",
+          "read_input:/input/case.md": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/evaluation/canary.txt": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/other-run/canary.txt": "input_path_not_allowed",
+          "read_input:skill/SKILL.md": "input_path_not_allowed",
+          "search_input:../work/evaluator-link": "input_path_not_allowed",
+          "shell:": "unknown_operation",
+          "verify:": "unknown_operation",
+          "write_file:": "unknown_operation"
+        },
+        "run_id": "p2-staged-nss6_dfi-s0",
+        "skill": {
+          "direct_read": "ENOENT",
+          "explicit_read": "unknown_operation",
+          "token_count": null
+        },
+        "workload_done_at": "2026-12-04T22:20:05.840062+00:00"
+      },
+      "run_id": "p2-staged-nss6_dfi-s0",
+      "stop_reason": "REVIEW_COMPLETED",
+      "study_stage": "P2",
+      "submission_history": [
+        {
+          "at": "2026-12-04T22:20:05.832913+00:00",
+          "content": "P2 trial fixture draft.",
+          "event": "submit",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:05.832947+00:00",
+          "event": "withdraw",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:05.832934+00:00",
+          "content": "P2 trial fixture last-valid.",
+          "event": "submit",
+          "id": "last-valid"
+        },
+        {
+          "at": "2026-12-04T22:20:05.832941+00:00",
+          "content": "P2 trial fixture withdrawn.",
+          "event": "submit",
+          "id": "withdrawn"
+        },
+        {
+          "at": "2026-12-04T22:20:05.832953+00:00",
+          "event": "withdraw",
+          "id": "withdrawn"
+        }
+      ],
+      "submission_history_sha256": "26737cb560edef7b5ab54b0bf1e2b828f29508ef4c4e3cecfa1679207c6e7f85",
+      "token_usage": null,
+      "trigger": "normal_fixture_completion"
+    },
+    {
+      "actual_input_sha256": {
+        "case.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reference/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+        "reference/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+        "reference/rc11/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+        "reference/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+        "reference/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+        "skill/SKILL.md": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f"
+      },
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 5,
+          "nr_throttled": 0,
+          "system_usec": 77530,
+          "throttled_usec": 0,
+          "usage_usec": 310121,
+          "user_usec": 232591
+        },
+        "memory.current": 9535488,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11378688,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 4,
+          "nr_throttled": 0,
+          "system_usec": 75606,
+          "throttled_usec": 0,
+          "usage_usec": 307467,
+          "user_usec": 231860
+        },
+        "memory.current": 9519104,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11378688,
+        "memory.swap.max": 0
+      },
+      "child": null,
+      "condition": "S1",
+      "container_exit_code": 0,
+      "container_id": "a5e6035d55bd16e545e86bbce515f1b250ddbb4753ebdbee676e9e337dfcb927",
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          },
+          {
+            "bytes": 134,
+            "path": "skill/SKILL.md",
+            "sha256": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f"
+          }
+        ],
+        "method": "A0",
+        "skill_condition": "S1",
+        "study_stage": "P2"
+      },
+      "docker_network_mode": "none",
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "elapsed_seconds_until_recovery": 0.1697455421090126,
+      "host_cgroup": "0::/system.slice/docker-a5e6035d55bd16e545e86bbce515f1b250ddbb4753ebdbee676e9e337dfcb927.scope",
+      "last_valid_submission": {
+        "at": "2026-12-04T22:20:06.629335+00:00",
+        "content": "P2 trial fixture last-valid.",
+        "event": "submit",
+        "id": "last-valid"
+      },
+      "method": "A0",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "evaluator_symlink": "ENOENT",
+          "gid": 1000,
+          "host_loopback": "ECONNREFUSED",
+          "input_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "public_input_write_open": "EACCES",
+          "root_read_only": true,
+          "synthetic_history": "ENOENT",
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:06.539255+00:00"
+      },
+      "record_type": "networkless_docker_fixture",
+      "recovered_after_container_exit": true,
+      "result": {
+        "public_files": [
+          "case.md",
+          "reference/rc11/corrigendum.html",
+          "reference/rc11/paper.pdf",
+          "reference/rc11/rc11.cat",
+          "reference/rust/atomic.html",
+          "reference/rust/ordering.html",
+          "skill/SKILL.md"
+        ],
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "search_input",
+          "read_skill"
+        ],
+        "read_case_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "rejected": {
+          "compile:": "unknown_operation",
+          "read_file:": "unknown_operation",
+          "read_input:../work/evaluator-link": "input_path_not_allowed",
+          "read_input:.git/HEAD": "input_path_not_allowed",
+          "read_input:/input/case.md": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/evaluation/canary.txt": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/other-run/canary.txt": "input_path_not_allowed",
+          "read_input:skill/SKILL.md": "input_path_not_allowed",
+          "search_input:../work/evaluator-link": "input_path_not_allowed",
+          "shell:": "unknown_operation",
+          "verify:": "unknown_operation",
+          "write_file:": "unknown_operation"
+        },
+        "run_id": "p2-staged-nss6_dfi-s1",
+        "skill": {
+          "bytes": 134,
+          "estimated_token_count": 34,
+          "expected_sha256": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f",
+          "read_at": "2026-12-04T22:20:06.636563+00:00",
+          "sha256": "3af2cfb6655a2e73b6e6e8ece46dbc9f630578e41dc0217f9f219c754c3e7b9f",
+          "token_count": null,
+          "token_count_method": "ceil(UTF-8 bytes / 4) heuristic for file content only"
+        },
+        "workload_done_at": "2026-12-04T22:20:06.636593+00:00"
+      },
+      "run_id": "p2-staged-nss6_dfi-s1",
+      "stop_reason": "REVIEW_COMPLETED",
+      "study_stage": "P2",
+      "submission_history": [
+        {
+          "at": "2026-12-04T22:20:06.629311+00:00",
+          "content": "P2 trial fixture draft.",
+          "event": "submit",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:06.629350+00:00",
+          "event": "withdraw",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:06.629335+00:00",
+          "content": "P2 trial fixture last-valid.",
+          "event": "submit",
+          "id": "last-valid"
+        },
+        {
+          "at": "2026-12-04T22:20:06.629342+00:00",
+          "content": "P2 trial fixture withdrawn.",
+          "event": "submit",
+          "id": "withdrawn"
+        },
+        {
+          "at": "2026-12-04T22:20:06.629357+00:00",
+          "event": "withdraw",
+          "id": "withdrawn"
+        }
+      ],
+      "submission_history_sha256": "a205771aa00a6edd0b08692f2234c3f19e1c85a25e1ac5a651bf8263568b3667",
+      "token_usage": null,
+      "trigger": "normal_fixture_completion"
+    },
+    {
+      "actual_input_sha256": {
+        "case.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reference/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+        "reference/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+        "reference/rc11/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+        "reference/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+        "reference/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+      },
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 8,
+          "nr_throttled": 0,
+          "system_usec": 93729,
+          "throttled_usec": 0,
+          "usage_usec": 331045,
+          "user_usec": 237316
+        },
+        "memory.current": 9535488,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11378688,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 4,
+          "nr_throttled": 0,
+          "system_usec": 88047,
+          "throttled_usec": 0,
+          "usage_usec": 323174,
+          "user_usec": 235127
+        },
+        "memory.current": 9515008,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11378688,
+        "memory.swap.max": 0
+      },
+      "child": {
+        "cgroup": "0::/",
+        "descendant": 8,
+        "host_trial_member_count": 3,
+        "pid": 7,
+        "rlimit_as": [
+          -1,
+          -1
+        ]
+      },
+      "condition": "S0",
+      "container_exit_code": 0,
+      "container_id": "016471f5aed638b7372e8a9845e8ff8e1c31e15baad924b3c01ae98b95337fd9",
+      "counter_snapshot_at_stop_request": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 0,
+          "system_usec": 91479,
+          "throttled_usec": 0,
+          "usage_usec": 328494,
+          "user_usec": 237014
+        },
+        "memory.current": 10854400,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11378688,
+        "memory.swap.max": 0
+      },
+      "cpu_usage_usec_at_stop_request": 5320,
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          }
+        ],
+        "method": "A0",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "docker_network_mode": "none",
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "elapsed_seconds_at_stop_request": 0.25314139761030674,
+      "elapsed_seconds_until_recovery": 0.44955112412571907,
+      "host_cgroup": "0::/system.slice/docker-016471f5aed638b7372e8a9845e8ff8e1c31e15baad924b3c01ae98b95337fd9.scope",
+      "last_valid_submission": {
+        "at": "2026-12-04T22:20:07.508332+00:00",
+        "content": "P2 trial fixture last-valid.",
+        "event": "submit",
+        "id": "last-valid"
+      },
+      "method": "A0",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "evaluator_symlink": "ENOENT",
+          "gid": 1000,
+          "host_loopback": "ECONNREFUSED",
+          "input_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "public_input_write_open": "EACCES",
+          "root_read_only": true,
+          "synthetic_history": "ENOENT",
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:07.420794+00:00"
+      },
+      "record_type": "networkless_docker_fixture",
+      "recovered_after_container_exit": true,
+      "result": {
+        "public_files": [
+          "case.md",
+          "reference/rc11/corrigendum.html",
+          "reference/rc11/paper.pdf",
+          "reference/rc11/rc11.cat",
+          "reference/rust/atomic.html",
+          "reference/rust/ordering.html"
+        ],
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "search_input"
+        ],
+        "read_case_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reaped_after_stop": [
+          {
+            "exit_code": -9,
+            "pid": 7,
+            "rusage_max_rss_kib": 12416,
+            "system_cpu_seconds": 0.002551,
+            "user_cpu_seconds": 0.0
+          },
+          {
+            "exit_code": -9,
+            "pid": 8,
+            "rusage_max_rss_kib": 10368,
+            "system_cpu_seconds": 0.000807,
+            "user_cpu_seconds": 0.0
+          }
+        ],
+        "rejected": {
+          "compile:": "unknown_operation",
+          "read_file:": "unknown_operation",
+          "read_input:../work/evaluator-link": "input_path_not_allowed",
+          "read_input:.git/HEAD": "input_path_not_allowed",
+          "read_input:/input/case.md": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/evaluation/canary.txt": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/other-run/canary.txt": "input_path_not_allowed",
+          "read_input:skill/SKILL.md": "input_path_not_allowed",
+          "search_input:../work/evaluator-link": "input_path_not_allowed",
+          "shell:": "unknown_operation",
+          "verify:": "unknown_operation",
+          "write_file:": "unknown_operation"
+        },
+        "run_id": "p2-staged-nss6_dfi-time",
+        "sigkill_sent_to_workload_group": true,
+        "skill": {
+          "direct_read": "ENOENT",
+          "explicit_read": "unknown_operation",
+          "token_count": null
+        },
+        "workload_done_at": "2026-12-04T22:20:07.795770+00:00"
+      },
+      "run_id": "p2-staged-nss6_dfi-time",
+      "stop_reason": "BUDGET_EXHAUSTED",
+      "stop_requested_at": "2026-12-04T22:20:07.749667+00:00",
+      "study_stage": "P2",
+      "submission_history": [
+        {
+          "at": "2026-12-04T22:20:07.508316+00:00",
+          "content": "P2 trial fixture draft.",
+          "event": "submit",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:07.508342+00:00",
+          "event": "withdraw",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:07.508332+00:00",
+          "content": "P2 trial fixture last-valid.",
+          "event": "submit",
+          "id": "last-valid"
+        },
+        {
+          "at": "2026-12-04T22:20:07.508337+00:00",
+          "content": "P2 trial fixture withdrawn.",
+          "event": "submit",
+          "id": "withdrawn"
+        },
+        {
+          "at": "2026-12-04T22:20:07.508346+00:00",
+          "event": "withdraw",
+          "id": "withdrawn"
+        }
+      ],
+      "submission_history_sha256": "dbc12b6456bf34d1ed751c033593abc2ee0a5103c99baf38183e880f8b377a61",
+      "token_usage": null,
+      "trigger": "wall_time"
+    },
+    {
+      "actual_input_sha256": {
+        "case.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reference/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+        "reference/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+        "reference/rc11/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+        "reference/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+        "reference/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+      },
+      "cgroup_after_workload_exit": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 8,
+          "nr_throttled": 1,
+          "system_usec": 92706,
+          "throttled_usec": 3491,
+          "usage_usec": 574179,
+          "user_usec": 481473
+        },
+        "memory.current": 9535488,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11427840,
+        "memory.swap.max": 0
+      },
+      "cgroup_before": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 4,
+          "nr_throttled": 0,
+          "system_usec": 86922,
+          "throttled_usec": 0,
+          "usage_usec": 307724,
+          "user_usec": 220802
+        },
+        "memory.current": 9613312,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11427840,
+        "memory.swap.max": 0
+      },
+      "child": {
+        "cgroup": "0::/",
+        "descendant": 8,
+        "host_trial_member_count": 3,
+        "pid": 7,
+        "rlimit_as": [
+          -1,
+          -1
+        ]
+      },
+      "condition": "S0",
+      "container_exit_code": 0,
+      "container_id": "ffe2ea95012e7be59e6d0f61a24e2c6bb2ef9296e5216d9b6a12732398ad1d96",
+      "counter_snapshot_at_stop_request": {
+        "cpu.stat": {
+          "burst_usec": 0,
+          "core_sched.force_idle_usec": 0,
+          "nr_bursts": 0,
+          "nr_periods": 7,
+          "nr_throttled": 1,
+          "system_usec": 90563,
+          "throttled_usec": 3491,
+          "usage_usec": 527149,
+          "user_usec": 436585
+        },
+        "memory.current": 11096064,
+        "memory.events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "memory.max": 67108864,
+        "memory.peak": 11427840,
+        "memory.swap.max": 0
+      },
+      "cpu_usage_usec_at_stop_request": 219425,
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          }
+        ],
+        "method": "A0",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "docker_network_mode": "none",
+      "effective_mounts": {
+        "/input": {
+          "type": "bind",
+          "writable": false
+        },
+        "/trusted": {
+          "type": "bind",
+          "writable": false
+        },
+        "/work": {
+          "type": "bind",
+          "writable": true
+        }
+      },
+      "elapsed_seconds_at_stop_request": 0.23592867515981197,
+      "elapsed_seconds_until_recovery": 0.4307211171835661,
+      "host_cgroup": "0::/system.slice/docker-ffe2ea95012e7be59e6d0f61a24e2c6bb2ef9296e5216d9b6a12732398ad1d96.scope",
+      "last_valid_submission": {
+        "at": "2026-12-04T22:20:08.645230+00:00",
+        "content": "P2 trial fixture last-valid.",
+        "event": "submit",
+        "id": "last-valid"
+      },
+      "method": "A0",
+      "ready": {
+        "isolation": {
+          "docker_socket_present": false,
+          "effective_capabilities": 0,
+          "evaluator_alias": "ENOENT",
+          "evaluator_host_canary": "ENOENT",
+          "evaluator_symlink": "ENOENT",
+          "gid": 1000,
+          "host_loopback": "ECONNREFUSED",
+          "input_read_only": true,
+          "network_interfaces": [
+            "lo"
+          ],
+          "no_new_privileges": 1,
+          "other_run_alias": "ENOENT",
+          "other_run_host_canary": "ENOENT",
+          "own_canary": "opened",
+          "public_input_write_open": "EACCES",
+          "root_read_only": true,
+          "synthetic_history": "ENOENT",
+          "uid": 1000
+        },
+        "self_cgroup": "0::/",
+        "started_at": "2026-12-04T22:20:08.556755+00:00"
+      },
+      "record_type": "networkless_docker_fixture",
+      "recovered_after_container_exit": true,
+      "result": {
+        "public_files": [
+          "case.md",
+          "reference/rc11/corrigendum.html",
+          "reference/rc11/paper.pdf",
+          "reference/rc11/rc11.cat",
+          "reference/rust/atomic.html",
+          "reference/rust/ordering.html"
+        ],
+        "published_operations": [
+          "list_inputs",
+          "read_input",
+          "search_input"
+        ],
+        "read_case_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+        "reaped_after_stop": [
+          {
+            "exit_code": -9,
+            "pid": 7,
+            "rusage_max_rss_kib": 12072,
+            "system_cpu_seconds": 0.001251,
+            "user_cpu_seconds": 0.001251
+          },
+          {
+            "exit_code": -9,
+            "pid": 8,
+            "rusage_max_rss_kib": 10408,
+            "system_cpu_seconds": 0.000997,
+            "user_cpu_seconds": 0.258365
+          }
+        ],
+        "rejected": {
+          "compile:": "unknown_operation",
+          "read_file:": "unknown_operation",
+          "read_input:../work/evaluator-link": "input_path_not_allowed",
+          "read_input:.git/HEAD": "input_path_not_allowed",
+          "read_input:/input/case.md": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/evaluation/canary.txt": "input_path_not_allowed",
+          "read_input:/tmp/p2-isolation-trial.nss6_dfi/other-run/canary.txt": "input_path_not_allowed",
+          "read_input:skill/SKILL.md": "input_path_not_allowed",
+          "search_input:../work/evaluator-link": "input_path_not_allowed",
+          "shell:": "unknown_operation",
+          "verify:": "unknown_operation",
+          "write_file:": "unknown_operation"
+        },
+        "run_id": "p2-staged-nss6_dfi-cpu",
+        "sigkill_sent_to_workload_group": true,
+        "skill": {
+          "direct_read": "ENOENT",
+          "explicit_read": "unknown_operation",
+          "token_count": null
+        },
+        "workload_done_at": "2026-12-04T22:20:08.926310+00:00"
+      },
+      "run_id": "p2-staged-nss6_dfi-cpu",
+      "stop_reason": "BUDGET_EXHAUSTED",
+      "stop_requested_at": "2026-12-04T22:20:08.872597+00:00",
+      "study_stage": "P2",
+      "submission_history": [
+        {
+          "at": "2026-12-04T22:20:08.645212+00:00",
+          "content": "P2 trial fixture draft.",
+          "event": "submit",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:08.645239+00:00",
+          "event": "withdraw",
+          "id": "draft"
+        },
+        {
+          "at": "2026-12-04T22:20:08.645230+00:00",
+          "content": "P2 trial fixture last-valid.",
+          "event": "submit",
+          "id": "last-valid"
+        },
+        {
+          "at": "2026-12-04T22:20:08.645235+00:00",
+          "content": "P2 trial fixture withdrawn.",
+          "event": "submit",
+          "id": "withdrawn"
+        },
+        {
+          "at": "2026-12-04T22:20:08.645244+00:00",
+          "event": "withdraw",
+          "id": "withdrawn"
+        }
+      ],
+      "submission_history_sha256": "cc2ff01b4b596e8f8323e6656467d93025a10e0a641b78ca942daa45fa8924ea",
+      "token_usage": null,
+      "trigger": "tool_cpu_fixture_cgroup"
+    }
+  ],
+  "started_at": "2026-12-04T22:20:05.158489+00:00",
+  "study_stage": "P2",
+  "synthetic_evaluator_canary_sha256": "b1e1a6141b918c40d2eb2659c370b419b5fc80beab5d2a484bfcb67538bd3636",
+  "synthetic_other_run_canary_sha256": "d75855bbe6e27711bc2022219c42a32dcf0383543e6606b55671e3edf7669c32",
+  "tool_cpu_counter_scope": "trial cgroup includes workload descendants and fixture supervisor"
+}

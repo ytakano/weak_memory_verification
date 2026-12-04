@@ -5,19 +5,29 @@
   "provisional_calculation": "Take the greatest last-observed cumulative usage among normal runs in the phase, multiply by 1.25, and round up to the next 1000. The 25% margin is a planning assumption. These indicative numbers are not enforced or registered as the plan 10.2 initial limits.",
   "phases": {
     "preparation": {
-      "run_ids": ["dbabb5e7-e217-45a8-b54c-ebc9388ce9bc"],
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc"
+      ],
       "maximum_observed_partial_tokens": 51593,
       "indicative_cap_tokens": 65000,
       "registered_initial_cap_tokens": null
     },
     "analysis": {
-      "run_ids": ["6517abb4-e169-4f8d-a4b5-a830ae05ebce", "3def9391-cad3-45f6-b1d1-aead78ec4fe6"],
-      "maximum_observed_partial_tokens": 98097,
-      "indicative_cap_tokens": 123000,
+      "run_ids": [
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "e0719f99-feb1-4544-ac88-5e80052fdf5c",
+        "cbf0d865-6fab-4bd5-930a-5e1a840b13ef",
+        "25c674a2-28e6-4205-92ba-5b5262807763"
+      ],
+      "maximum_observed_partial_tokens": 168808,
+      "indicative_cap_tokens": 212000,
       "registered_initial_cap_tokens": null
     },
     "update": {
-      "run_ids": ["55643302-9933-4c4d-b203-74b8e7e70cdb"],
+      "run_ids": [
+        "55643302-9933-4c4d-b203-74b8e7e70cdb"
+      ],
       "maximum_observed_partial_tokens": 91051,
       "indicative_cap_tokens": 114000,
       "registered_initial_cap_tokens": null

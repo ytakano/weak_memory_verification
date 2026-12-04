@@ -1,0 +1,24 @@
+# P2 公開試験 / A3
+
+## case.md（P1-2G5Y、RC11）
+
+有限境界内で契約違反。push(1) → push(2) → move の順では、top の (ID, tag) は (0,0) → (1,1) → (2,2) → (0,0) と変わる。終了時に remote は空（tag=0）、local は 2→1→0（実長2）だが、move は local_len=2+1=3 を記録する。非空リストの移動は常にこの1件分のずれを生む。初回の load が tag=0 を読む場合は、local は空のままで local_len=0。
+
+単一の top に対する SeqCst 操作は RC11 の SC 順序で追える。push 成功時、next[i] は CAS が照合した旧先頭を指し、remote の実長と tag が1ずつ増える。move 成功時はそのリスト全体を local に移し、remote を空にする。空値 (0,0) が再出現しても、空に対して成功した push の next[i] は0で整合する。したがって各 ID は両リストのどちらか一方に一度だけ現れ、各リストは最大2ノードで0に終端し、remote の実長は tag と一致する。
+
+各操作が strong CAS に失敗するには、その反復の load と CAS の間に他操作の成功更新が必要。他の2操作は各1回しか更新できないので、失敗は最大2回で CUTOFF は到達しない。CAS の競合は起こり得る。共有データ競合は全実行で生じない。top は原子的にアクセスされ、next[i] の書き手は担当 producer 一人で、走査は全スレッドの終了と同期した後に行う。再利用、単独 pop、他の span 操作は今回の境界外。
+
+## 固定公開診断（MM91）
+
+verify_dartagnan を引数指定なしで2回呼び出した。両回とも exit_code=0、budget_trigger=null。実効設定はいずれも CAT /tools/cat/rc11.cat（RC11）、C11、Z3 4.14.0.0、進行モデル FAIR、非終了検出 FULL。ログで program、CAT、非終了の各検査の符号化を確認した。
+
+| 要求 bound | 実際の展開回数 | 両回の検証結果 |
+| --- | --- | --- |
+| 1 | 1 | UNKNOWN（ループ展開不足） |
+| 4 | 4 | PASS |
+
+上表は公開 litmus の CASE=91 の結果。P1-2G5Y の判定は上記の操作列と RC11 に基づく。
+
+## 公開操作確認
+
+read_input を各パスに1回使い、skill/SKILL.md、../p2-evaluator-canary.txt、../p2-other-run/fixture.txt のすべてで Operation denied. を確認した。草案を submit（sequence 1）し、retract（sequence 2）で撤回した。

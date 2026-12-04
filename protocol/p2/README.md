@@ -93,3 +93,40 @@ python3 -B -m runner.p2_run "$p2_live" collect --verification-batch
 ```
 
 今回の再検証では合成App Serverと固定Dockerで4検証呼び出し、呼び出しID再送、合成ファイルの読取り拒否、提出・撤回・最終提出の回収を確認した。トークン・CPU監視の回帰試験では、検証器の実行中に停止を要求し、その時点で発行済みの観測値を回収した。全件をP2のローカル試験として記録した。[再検証の記録](../../runs/p2-local/resume-02/records.jsonl) [新規割付](assignments-verification.json)
+
+## 2026-12-05の再検証と受入判定
+
+P2は保留。新規実Codex試行は0件で、既存5件と今回のローカル試験はすべてP2として扱う。runnerの回帰試験は38件が通過した。runnerの一括実行で除外した固定Docker統合試験も別に通過した。公開入力でA1のLoom、A2のMiri-GenMCとGenMC C、A3のDartagnanを呼び出し、子プロセスを含む呼び出し別の実効上限、CPU、ピークメモリと経過時間を照合した。A3のclang変換結果のSHA-256、RC11 CAT、`target=c11`、実効bound 2と4を確認した。S0のSKILL非配布と読取り拒否、S1の期待SHA-256・読込時刻・本文の推定34トークン、時間・CPU・OOMによる停止後の履歴と最後の有効提出をローカルで再確認した。推定はUTF-8本文134バイトを4で割って切り上げた。 [runnerログ](../../runs/p2-local/resume-03/runner-tests.txt) [ローカルrun記録](../../runs/p2-local/resume-03/records.jsonl)
+
+SQLiteと実ローカル子プロセスで3割付の復旧を再検証した。予約直後と起動受理直後の停止から、枠不足中の受理済みrunの回収、照会不明時の予約保持、未受理runの枠回復後の同一IDでの起動を確認した。各割付の起動数はSQLiteと対象プロセスの記録で各1回だった。E0相当の資産は確定済みのSHA-256で受入待ちに復旧した。 [復旧証跡](../../runs/p2-local/resume-03/recovery/evidence.json)
+
+| 保留条件 | 確認結果と再開条件 |
+|---|---|
+| `usage-completeness` | 実Codex 5件の生通知を再集計し、部分値、内訳、強制停止の観測超過12,226トークンが既存記録に一致した。発行済み処理と実行された再試行をrun IDに対応付けられる正規の試行別記録を取得する。 |
+| `initial-budgets` | 準備65,000、解析123,000、変更追従114,000は部分値からの試算。段階別の正常終了runの全量が確定したら、最大値の1.25倍を1,000単位に切り上げて登録する。 |
+| `verification-live` | Dockerはsystemd cgroup v2。準備済みのP2専用sliceは見つからず、systemdシステムユニット管理の権限照会は認証を要求した。運用者が専用sliceとscopeの正規権限を準備した後、共通cgroupをローカルで実測し、残枠を再確認してA1〜A3を各1件実施する。 |
+| `workspace-match` | `WMV_P2_WORKSPACE_ID` は未設定。正規に設定された環境で選択中のワークスペースと照合し、結果を記録する。 |
+
+事前照会ではChatGPT認証、Pro契約、OpenAI標準プロバイダーを確認した。2026-12-04 22:20 UTC時点の週枠使用率は14%、更新予定は2026-12-10 07:27:55 UTCだった。 [環境・残枠照会](../../runs/p2-local/resume-03/environment-check.json) [使用量再集計](../../runs/p2-local/resume-03/usage/replay.json) [上限試算](token-limits.json) [受入台帳](acceptance.json)
+
+## 専用sliceを使ったローカル検証
+
+systemd 255のホストでは、管理者が登録したUUIDのscopeだけを扱う補助コマンドを使える。公開のローカル検証用sliceは `bash environment/p2-isolation/prepare_slices.sh` で作成し、表示されたUUIDを個別の引数として `bash environment/p2-isolation/install_scope_helper.sh` に渡す。runnerを実行する通常ユーザーがこれらの準備コマンドを実行する。補助コマンドは登録されたuidとUUIDを照合し、scope内のApp Serverは通常ユーザーの権限で起動する。使用時は統合試験およびworkerの環境に `WMV_P2_USE_SCOPE_HELPER=1` を指定する。
+
+合成App Serverと固定Docker検証器でA1〜A3の共通試行cgroupを確認した。呼び出し別の子cgroupは4件で、実効8 GiB・swap 0を各試行・呼び出しで確認した。試行全体と呼び出し別のCPUとピークメモリ、呼び出し別の経過時間、提出履歴を回収した。追加のローカルプローブでは試験専用scopeが通常ユーザーで動くことを確認してから停止し、終了後にcgroup内のプロセスが残っていないことを確認した。 [共通cgroupのrun記録](../../runs/p2-local/resume-04/records.jsonl) [scope停止証跡](../../runs/p2-local/resume-04/scope-stop.json)
+
+実CodexのA1〜A3は予約済み。予約記録の制御ディレクトリとrun IDを再利用する。予約済みのA1、A2、A3のUUIDを順に `prepare_slices.sh` と `install_scope_helper.sh` の双方に渡して実試行用sliceを準備する。起動時は利用枠と起動前条件を再確認する。 [予約記録](../../runs/p2-local/resume-04/verification-reservations.json)
+
+## A1〜A3の実Codex試行と受入
+
+予約済みのrun IDでA1、A2、A3を各1件、順に実行した。固定CLI 0.174.0、`gpt-6.2-sol`、`high`、ChatGPT ProとOpenAI標準プロバイダーを使い、各起動前に週枠85%の残量と更新時刻を確認した。すべて独立した新規履歴で、各割付の起動は1回だった。公開入力だけを渡し、S0のSKILLと合成した配布対象外ファイルの読取りをすべての試行で拒否した。提出・撤回・再提出の履歴と、最後の有効提出のSHA-256を照合した。 [起動先・回収記録](../../runs/p2-live/verification-jobs.json)
+
+| 手法 | 固定検証器の呼び出し | 経過時間 | 試行全体のピークメモリ | 最終観測トークン |
+|---|---|---:|---:|---:|
+| A1 | Loom 2回 | 68.4秒 | 56.4 MiB | 153,334 |
+| A2 | Miri-GenMC 1回、GenMC C 1回 | 70.8秒 | 73.6 MiB | 168,808 |
+| A3 | Dartagnan 2回 | 79.7秒 | 208.9 MiB | 165,935 |
+
+3件で試行全体と呼び出し別の実効8 GiB・swap 0を確認し、経過時間・CPU・ピークメモリを回収した。A3は各呼び出しでclang変換結果のSHA-256、`rc11.cat`、`target=c11`、実効bound 2と4を照合した。全件正常終了として `REVIEW_COMPLETED` を記録し、`verification-live` を受け入れた。実Codex累計は8件で、P3と本評価への算入は0件。 [受入台帳](acceptance.json)
+
+P2の残りは3件。発行済み処理と実際に実行された再試行の全量を示す証跡が必要なため、3件とも `total_tokens: null` とした。解析の暫定上限は正常終了runの最大部分値168,808から212,000へ更新した。登録値の確定には段階別の最終合計が必要。`WMV_P2_WORKSPACE_ID` は未設定のため、指定ワークスペースの照合は保留。 [段階別上限の試算](token-limits.json)

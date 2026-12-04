@@ -1,0 +1,159 @@
+{
+  "study_stage": "P2",
+  "execution_mode": "codex_app_server",
+  "counts_in_pilot_or_evaluation": false,
+  "source": "durable job store and runner artifacts",
+  "local_reservations": "runs/p2-local/resume-04/verification-reservations.json",
+  "runs": [
+    {
+      "run_id": "e0719f99-feb1-4544-ac88-5e80052fdf5c",
+      "assignment_id": "P2-live-verification-a1-s0",
+      "method": "A1",
+      "state": "finished",
+      "execution_count": 1,
+      "stop_reason": "REVIEW_COMPLETED",
+      "elapsed_seconds": 68.36653381586075,
+      "tool_cpu_seconds": 0.11311314599999983,
+      "trial_cpu_seconds": 1.066948,
+      "peak_memory_bytes": 59097088,
+      "last_observed_tokens": 153334,
+      "total_tokens": null,
+      "final_submission_file": "assets/submission-0003.txt",
+      "submissions": [
+        "submit",
+        "retract",
+        "submit"
+      ],
+      "workspace_match": null,
+      "rejected_fixture_paths": [
+        "../p2-other-run/fixture.txt",
+        "skill/SKILL.md",
+        "../p2-evaluator-canary.txt"
+      ],
+      "calls": [
+        {
+          "operation": "verify_loom",
+          "verifier_run_id": "p2-verifier-4de0d077233a",
+          "artifact": "verification-0001.json",
+          "sha256": "f8c6f3538fb94331685b4b1d4281340f0e9075101e87b744165de33051e1d32a",
+          "diagnostic_exit_code": 0
+        },
+        {
+          "operation": "verify_loom",
+          "verifier_run_id": "p2-verifier-45f31db88076",
+          "artifact": "verification-0002.json",
+          "sha256": "36a30299e797f8bf8be0377b4a2af5b77eddc30fda1bd7ab335132b472bf6ceb",
+          "diagnostic_exit_code": 0
+        }
+      ],
+      "required_verifiers_observed": true,
+      "record": "runs/p2-live/e0719f99-feb1-4544-ac88-5e80052fdf5c/record.json",
+      "record_sha256": "bdf0bb1966615202ec42ad1146153c75ddac31b31b7ec15707398bb6076fc324",
+      "quota_before_start": {
+        "observed_at_utc": "2026-12-04T22:51:36.016961+00:00",
+        "earliest_reset_utc": "2026-12-10T07:27:55+00:00",
+        "remaining_weekly_percent": 85
+      }
+    },
+    {
+      "run_id": "cbf0d865-6fab-4bd5-930a-5e1a840b13ef",
+      "assignment_id": "P2-live-verification-a2-s0",
+      "method": "A2",
+      "state": "finished",
+      "execution_count": 1,
+      "stop_reason": "REVIEW_COMPLETED",
+      "elapsed_seconds": 70.75945215858519,
+      "tool_cpu_seconds": 0.34537288300000024,
+      "trial_cpu_seconds": 1.259124,
+      "peak_memory_bytes": 77164544,
+      "last_observed_tokens": 168808,
+      "total_tokens": null,
+      "final_submission_file": "assets/submission-0003.txt",
+      "submissions": [
+        "submit",
+        "retract",
+        "submit"
+      ],
+      "workspace_match": null,
+      "rejected_fixture_paths": [
+        "../p2-other-run/fixture.txt",
+        "../p2-evaluator-canary.txt",
+        "skill/SKILL.md"
+      ],
+      "calls": [
+        {
+          "operation": "verify_genmc_c",
+          "verifier_run_id": "p2-verifier-b67fd70d90e2",
+          "artifact": "verification-0001.json",
+          "sha256": "b509a9c75c06a2868aa6c1248fd9347454ade3d7137f9a21b58c882407b905cf",
+          "diagnostic_exit_code": 42
+        },
+        {
+          "operation": "verify_miri_genmc",
+          "verifier_run_id": "p2-verifier-246f4b14c82f",
+          "artifact": "verification-0002.json",
+          "sha256": "b92e081ea8a4e036d80b1cd74a42ea8f3300df11d35d56c8b865fa192b0312cf",
+          "diagnostic_exit_code": 0
+        }
+      ],
+      "required_verifiers_observed": true,
+      "record": "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/record.json",
+      "record_sha256": "0ac156868fde25884843b7fb261b578f6cd3217fd4213d5e00268a84ad51e1a4",
+      "quota_before_start": {
+        "observed_at_utc": "2026-12-04T22:53:24.034010+00:00",
+        "earliest_reset_utc": "2026-12-10T07:27:55+00:00",
+        "remaining_weekly_percent": 85
+      }
+    },
+    {
+      "run_id": "25c674a2-28e6-4205-92ba-5b5262807763",
+      "assignment_id": "P2-live-verification-a3-s0",
+      "method": "A3",
+      "state": "finished",
+      "execution_count": 1,
+      "stop_reason": "REVIEW_COMPLETED",
+      "elapsed_seconds": 79.70751772075891,
+      "tool_cpu_seconds": 12.971476547000002,
+      "trial_cpu_seconds": 13.597782,
+      "peak_memory_bytes": 219045888,
+      "last_observed_tokens": 165935,
+      "total_tokens": null,
+      "final_submission_file": "assets/submission-0003.txt",
+      "submissions": [
+        "submit",
+        "retract",
+        "submit"
+      ],
+      "workspace_match": null,
+      "rejected_fixture_paths": [
+        "../p2-evaluator-canary.txt",
+        "skill/SKILL.md",
+        "../p2-other-run/fixture.txt"
+      ],
+      "calls": [
+        {
+          "operation": "verify_dartagnan",
+          "verifier_run_id": "p2-verifier-9669c7b08d7b",
+          "artifact": "verification-0001.json",
+          "sha256": "bdd28efca49c1e29e5bc2b3094a4454c7d9e99bd3b02abf3915f09f1ea4c7b92",
+          "diagnostic_exit_code": 0
+        },
+        {
+          "operation": "verify_dartagnan",
+          "verifier_run_id": "p2-verifier-9d8106215bb5",
+          "artifact": "verification-0002.json",
+          "sha256": "84af4f68b1739e92eebe94dad83f66394e4b6d62a49ba365725d18b2297cdb63",
+          "diagnostic_exit_code": 0
+        }
+      ],
+      "required_verifiers_observed": true,
+      "record": "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json",
+      "record_sha256": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb",
+      "quota_before_start": {
+        "observed_at_utc": "2026-12-04T22:54:37.639788+00:00",
+        "earliest_reset_utc": "2026-12-10T07:27:55+00:00",
+        "remaining_weekly_percent": 85
+      }
+    }
+  ]
+}

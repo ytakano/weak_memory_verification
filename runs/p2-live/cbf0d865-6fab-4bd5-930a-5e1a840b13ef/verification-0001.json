@@ -1,0 +1,126 @@
+{
+  "exit_code": 42,
+  "study_stage": "P2",
+  "run_id": "p2-verifier-b67fd70d90e2",
+  "parent_run_id": "cbf0d865-6fab-4bd5-930a-5e1a840b13ef",
+  "created_at": "2026-12-04T22:53:32.235572+00:00",
+  "method": "A2",
+  "operation": "verify_genmc_c",
+  "diagnostic_case": "MM02-RC11",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nError: Safety violation!\nEvent (0, 7) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 4): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 5): Rna (result[0], 0) [(1, 3)] litmus.c:182\n\t(0, 6): Rna (result[1], 0) [(2, 3)] litmus.c:182\n\t(0, 7): ERROR litmus.c:182\n<0, 1> left:\n\t(1, 1): Wrlx (x, 1) litmus.c:92\n\t(1, 2): Rrlx (y, 0) [INIT] litmus.c:96\n\t(1, 3): Wna (result[0], 0) litmus.c:100\n\t(1, 4): THREAD_END\n<0, 2> right:\n\t(2, 1): Wrlx (y, 1) litmus.c:92\n\t(2, 2): Rrlx (x, 0) [INIT] litmus.c:96\n\t(2, 3): Wna (result[1], 0) litmus.c:104\n\t(2, 4): THREAD_END\n\nAssertion violation: result[0] != 0 || result[1] != 0\n*** Estimation unsuccessful.\n",
+  "artifacts": {
+    "translated.ll": {
+      "sha256": "6f1dc68c38cae27ee85ea153c95a3d2504290df766f77c7418e0901b5b24832b"
+    }
+  },
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DCASE=2",
+    "/input/litmus/litmus.c"
+  ],
+  "input_sha256": {
+    "litmus/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+  },
+  "tool_cpu_seconds": 0.0652,
+  "last_observed_tool_cpu_seconds": 0.0652,
+  "elapsed_seconds_at_last_sample": 0.1028277836740017,
+  "usage_sample_before_forced_stop": false,
+  "budget_trigger": null,
+  "container_exit_code": 0,
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/usr/include/pthread.h": false,
+    "/usr/include/stdint.h": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/assert.h": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/work": true,
+    "/input/litmus/litmus.c": false,
+    "/usr/include/features-time64.h": false,
+    "/usr/include/stdc-predef.h": false,
+    "/usr/include/time.h": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/usr/include/features.h": false,
+    "/usr/include/sched.h": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tools/genmc": false
+  },
+  "host_cgroup": "0::/wmvp2cbf0d8656fab4bd5930a5e1a840b13ef.slice/docker-275b5c8cee1ccefcea753bc9d1058fe8a6807a731cbf92b1e702933818b82e28.scope",
+  "trial_cgroup_parent": "wmvp2cbf0d8656fab4bd5930a5e1a840b13ef.slice",
+  "effective_memory_limit_bytes": 8589934592,
+  "effective_swap_limit_bytes": 0,
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5312512,
+    "memory.current": 937984,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 43428,
+      "user_usec": 23229,
+      "system_usec": 20199,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 21819392,
+    "memory.current": 1531904,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 108628,
+      "user_usec": 52302,
+      "system_usec": 56325,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  }
+}

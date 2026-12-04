@@ -1,0 +1,223 @@
+{
+  "study_stage": "P2",
+  "source": "offline replay of archived live Codex CLI 0.174.0 App Server notifications",
+  "new_live_codex_runs": 0,
+  "counts_in_pilot_or_evaluation": false,
+  "replay_method": "Feed archived raw notifications in arrival order to UsageMonitor by run and registered thread/turn; take terminal status from the archived result and compare its partial usage and overrun with the replay. The archived terminal notification timing is not reconstructed.",
+  "calculation": "For archived normal runs, take the largest observed partial total per phase, multiply by 1.25, and round up to 1000 tokens.",
+  "provider_coverage": {
+    "status": "held",
+    "reason": "App Server reports cumulative thread usage and turn state. The fixed schemas expose neither provider request IDs nor an assertion that every executed request or retry is accounted for. The exec JSONL completion usage copies the last cumulative observation.",
+    "resume_when": "Authorized per-run evidence covers all issued requests and independently executed retries through normal and interrupted termination.",
+    "fixed_sources": [
+      "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/ThreadTokenUsageUpdatedNotification.json",
+      "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/TurnCompletedNotification.json",
+      "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L492-L518",
+      "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/codex-api/src/sse/responses.rs#L106-L152"
+    ]
+  },
+  "input_artifacts": [
+    {
+      "path": "runs/p2-live/jobs.json",
+      "sha256": "7f60ad07ded19117f061c3f70947b9a9949f39e1b47a89ffabcea5694c1688a5"
+    },
+    {
+      "path": "protocol/p2/token-limits.json",
+      "sha256": "f33731109b9f2c90228f50a11ed6afe5d97dbaf20213b605fb93d3bcbd94f51f"
+    }
+  ],
+  "runs": {
+    "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc": {
+      "assignment_id": "P2-live-preparation-s0",
+      "turn_status": "completed",
+      "notifications": {
+        "usage": 4
+      },
+      "last_observed_usage": {
+        "input_tokens_total": 50751,
+        "input_tokens_cached": 37504,
+        "output_tokens_total": 842,
+        "reasoning_tokens_reported": 122,
+        "total_tokens": 51593
+      },
+      "total_tokens": null,
+      "token_limit": null,
+      "recorded_tokens_at_stop_request": null,
+      "observed_token_overrun": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "artifacts": [
+        {
+          "path": "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/usage.raw.jsonl",
+          "sha256": "a0105f3f058e29a814ffa9714607253185e353e164d490c76c21dd04908ee899"
+        },
+        {
+          "path": "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/codex-result.json",
+          "sha256": "301666611ccf062c00ead17ee9d712450c8644b4cc19b9793f86bca1d28b3c16"
+        },
+        {
+          "path": "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json",
+          "sha256": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c"
+        }
+      ]
+    },
+    "6517abb4-e169-4f8d-a4b5-a830ae05ebce": {
+      "assignment_id": "P2-live-analysis-s0",
+      "turn_status": "completed",
+      "notifications": {
+        "usage": 7
+      },
+      "last_observed_usage": {
+        "input_tokens_total": 96025,
+        "input_tokens_cached": 66688,
+        "output_tokens_total": 2072,
+        "reasoning_tokens_reported": 752,
+        "total_tokens": 98097
+      },
+      "total_tokens": null,
+      "token_limit": null,
+      "recorded_tokens_at_stop_request": null,
+      "observed_token_overrun": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "artifacts": [
+        {
+          "path": "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/usage.raw.jsonl",
+          "sha256": "eff8323910c10da1e3e1da0c26537f9c9ace2ec8edff11cdce64c2c201b7819f"
+        },
+        {
+          "path": "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/usage.normalized.json",
+          "sha256": "b31f7f6db2414c4dc48077901235b5f0e9951d26a14140684e6575e19f333e45"
+        },
+        {
+          "path": "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json",
+          "sha256": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491"
+        }
+      ]
+    },
+    "3def9391-cad3-45f6-b1d1-aead78ec4fe6": {
+      "assignment_id": "P2-live-analysis-s1",
+      "turn_status": "completed",
+      "notifications": {
+        "usage": 6
+      },
+      "last_observed_usage": {
+        "input_tokens_total": 79618,
+        "input_tokens_cached": 51200,
+        "output_tokens_total": 1306,
+        "reasoning_tokens_reported": 372,
+        "total_tokens": 80924
+      },
+      "total_tokens": null,
+      "token_limit": null,
+      "recorded_tokens_at_stop_request": null,
+      "observed_token_overrun": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "artifacts": [
+        {
+          "path": "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/usage.raw.jsonl",
+          "sha256": "e176237b1e9d39ec557706d3ac4e631019c9d29898d65c9a2310d4a9f5cbbf23"
+        },
+        {
+          "path": "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/usage.normalized.json",
+          "sha256": "6b74a446c32db8cde0a6f9efb6264fc820301908e83c73bd2ee017800065fb29"
+        },
+        {
+          "path": "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json",
+          "sha256": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0"
+        }
+      ]
+    },
+    "55643302-9933-4c4d-b203-74b8e7e70cdb": {
+      "assignment_id": "P2-live-update-s1",
+      "turn_status": "completed",
+      "notifications": {
+        "usage": 6
+      },
+      "last_observed_usage": {
+        "input_tokens_total": 87329,
+        "input_tokens_cached": 70272,
+        "output_tokens_total": 3722,
+        "reasoning_tokens_reported": 1854,
+        "total_tokens": 91051
+      },
+      "total_tokens": null,
+      "token_limit": null,
+      "recorded_tokens_at_stop_request": null,
+      "observed_token_overrun": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "artifacts": [
+        {
+          "path": "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/usage.raw.jsonl",
+          "sha256": "423b819f0c1b325f010c8ebdba19d3d8036eb16ec4514d137ba43dea6e3e7a16"
+        },
+        {
+          "path": "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/usage.normalized.json",
+          "sha256": "46d35b0e1a5f2c80f2ea227a54771c173e4a094e735e8e747baafafbbb209d29"
+        },
+        {
+          "path": "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json",
+          "sha256": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332"
+        }
+      ]
+    },
+    "942598c3-7b33-4540-a479-66712a7c713a": {
+      "assignment_id": "P2-live-token-stop",
+      "turn_status": "interrupted",
+      "notifications": {
+        "usage": 1
+      },
+      "last_observed_usage": {
+        "input_tokens_total": 12086,
+        "input_tokens_cached": 0,
+        "output_tokens_total": 141,
+        "reasoning_tokens_reported": 0,
+        "total_tokens": 12227
+      },
+      "total_tokens": null,
+      "token_limit": 1,
+      "recorded_tokens_at_stop_request": 12227,
+      "observed_token_overrun": 12226,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "artifacts": [
+        {
+          "path": "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/usage.raw.jsonl",
+          "sha256": "e1d4e94650d24324a968d500310c94ddd978125dd6b3814a71c05a5f71d2af45"
+        },
+        {
+          "path": "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/usage.normalized.json",
+          "sha256": "a21d3a00e9e344dd606c34d492f24ae38c065c7e5f8c85ea0a75e4fb9a012408"
+        },
+        {
+          "path": "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json",
+          "sha256": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82"
+        }
+      ]
+    }
+  },
+  "phases": {
+    "preparation": {
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc"
+      ],
+      "maximum_observed_partial_tokens": 51593,
+      "indicative_cap_tokens": 65000,
+      "registered_initial_cap_tokens": null
+    },
+    "analysis": {
+      "run_ids": [
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6"
+      ],
+      "maximum_observed_partial_tokens": 98097,
+      "indicative_cap_tokens": 123000,
+      "registered_initial_cap_tokens": null
+    },
+    "update": {
+      "run_ids": [
+        "55643302-9933-4c4d-b203-74b8e7e70cdb"
+      ],
+      "maximum_observed_partial_tokens": 91051,
+      "indicative_cap_tokens": 114000,
+      "registered_initial_cap_tokens": null
+    }
+  }
+}

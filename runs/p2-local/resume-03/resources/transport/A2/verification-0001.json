@@ -1,0 +1,101 @@
+{
+  "exit_code": 0,
+  "study_stage": "P2",
+  "run_id": "p2-verifier-9cddba5c61c4",
+  "parent_run_id": null,
+  "created_at": "2026-12-04T22:20:06.130325+00:00",
+  "method": "A2",
+  "operation": "verify_miri_genmc",
+  "diagnostic_case": "MM02-SC",
+  "log": "Running GenMC Verification...\nVerification complete with 3 executions. No errors found.\nVerification took 0.15s.\n",
+  "artifacts": {},
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/input/litmus/rust/litmus.rs"
+  ],
+  "input_sha256": {
+    "litmus/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+  },
+  "tool_cpu_seconds": 0.216362,
+  "last_observed_tool_cpu_seconds": 0.216362,
+  "elapsed_seconds_at_last_sample": 0.2300247997045517,
+  "usage_sample_before_forced_stop": false,
+  "budget_trigger": null,
+  "container_exit_code": 0,
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/input/litmus/rust/litmus.rs": false,
+    "/work": true,
+    "/tools/miri": false
+  },
+  "host_cgroup": "0::/system.slice/docker-09da9fa6c2a0dca3f942ed9d780698a7475530f3e7e88b2823dab2821069cb37.scope",
+  "trial_cgroup_parent": null,
+  "effective_memory_limit_bytes": null,
+  "effective_swap_limit_bytes": 0,
+  "cgroup_before": {
+    "memory.max": 2147483648,
+    "memory.swap.max": 0,
+    "memory.peak": 4747264,
+    "memory.current": 700416,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 37301,
+      "user_usec": 19632,
+      "system_usec": 17669,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_last_sample": {
+    "memory.max": 2147483648,
+    "memory.swap.max": 0,
+    "memory.peak": 22675456,
+    "memory.current": 724992,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 253663,
+      "user_usec": 203325,
+      "system_usec": 50337,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 4,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  }
+}

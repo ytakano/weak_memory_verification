@@ -1,0 +1,165 @@
+{
+  "run_id": "25c674a2-28e6-4205-92ba-5b5262807763",
+  "study_stage": "P2",
+  "execution_mode": "codex_app_server",
+  "counts_in_pilot_or_evaluation": false,
+  "assignment_id": "P2-live-verification-a3-s0",
+  "retry_of_run_id": null,
+  "protocol_version": "1.6",
+  "evaluation_group": null,
+  "phase": "analysis",
+  "method": "A3",
+  "skill_condition": "S0",
+  "condition": "A3-S0",
+  "component": "公開有限モデル",
+  "implementation_series_id": null,
+  "case_id": "P1-2G5Y",
+  "family_id": null,
+  "preparation_trial_id": null,
+  "pre_change_analysis_run_id": null,
+  "replicate": 1,
+  "source_commit": "32972321c83f1768ec7f76319a1aeb6c0de4d467",
+  "source_language": "pseudocode",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "baseline_sha256": null,
+  "property_id": "P1-2G5Y",
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {
+    "producer_push_attempts": 3
+  },
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "57ae4798dbe07cade9d4af1730ee38737e89b7bcde9be8dd834aa44990b4dbc8",
+    "scaffold_commit": null,
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "concurrency_limit": 1,
+    "thread_id": "01a24344-4b8e-79b2-a573-7256ab41507d",
+    "turn_id": "01a24344-4bb3-7600-8293-f54c49830f1b"
+  },
+  "verification": {
+    "tool_versions": {
+      "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+      "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+      "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+      "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+    },
+    "input_route": "公開擬似コードの静的解析",
+    "published_operations": [
+      "list_inputs",
+      "read_input",
+      "search_input",
+      "verify_dartagnan",
+      "submit",
+      "retract"
+    ],
+    "required_public_diagnostics": [
+      "verify_dartagnan"
+    ],
+    "fixed_public_diagnostics": [
+      {
+        "operation": "verify_dartagnan",
+        "diagnostic_case": "MM91",
+        "verifier_run_id": "p2-verifier-9669c7b08d7b",
+        "artifact": "verification-0001.json",
+        "sha256": "bdd28efca49c1e29e5bc2b3094a4454c7d9e99bd3b02abf3915f09f1ea4c7b92"
+      },
+      {
+        "operation": "verify_dartagnan",
+        "diagnostic_case": "MM91",
+        "verifier_run_id": "p2-verifier-9d8106215bb5",
+        "artifact": "verification-0002.json",
+        "sha256": "84af4f68b1739e92eebe94dad83f66394e4b6d62a49ba365725d18b2297cdb63"
+      }
+    ],
+    "covers_reference": null,
+    "coverage_evidence": null,
+    "allowed_by_reference": null,
+    "admissibility_evidence": null,
+    "exploration_calls_log": "operations.jsonl",
+    "exploration_outcome": "not_started",
+    "tool_exploration_completed": null,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null
+  },
+  "skill": {
+    "version": null,
+    "content_sha256": null,
+    "reference_hashes": {},
+    "activation_mode": "absent",
+    "loaded_at": null,
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": null,
+    "read_token_method": null,
+    "development_evidence_manifest": null
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "total_tokens": null,
+    "token_limit": null,
+    "last_observed_tokens": 165935,
+    "plan_usage_observations_file": "quota-before-worker.json",
+    "elapsed_seconds": 79.70751772075891,
+    "tool_cpu_seconds": 12.971476547000002,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 219045888,
+    "tool_invocations_file": "operations.jsonl",
+    "external_interventions": [],
+    "thread_id": "01a24344-4b8e-79b2-a573-7256ab41507d",
+    "turn_id": "01a24344-4bb3-7600-8293-f54c49830f1b",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a24344-4bb3-7600-8293-f54c49830f1b",
+    "last_observed_usage": {
+      "input_tokens_total": 163126,
+      "input_tokens_cached": 139392,
+      "output_tokens_total": 2809,
+      "reasoning_tokens_reported": 820,
+      "total_tokens": 165935
+    },
+    "latest_update_delta_tokens": 25649,
+    "limit_reached": false,
+    "tokens_at_stop_request": null,
+    "tokens_at_turn_completion": 165935,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "observed_token_overrun": null,
+    "final_usage_evidence": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "tool_cpu_limit_seconds": 1800,
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 13.597782,
+    "resource_evidence": "cgroup-post-exit.json"
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": null,
+    "evidence_kind": "public runner test",
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0003.txt",
+    "final_submission_file": "assets/submission-0003.txt",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  }
+}
