@@ -1,0 +1,81 @@
+COMMAND docker run --rm --pull never --network none --read-only --security-opt no-new-privileges --cap-drop ALL --cgroupns private --user 1000:1000 --tmpfs /tmp:rw\,nosuid\,nodev --mount type=bind\,src=/tmp/wmv-b004.SQ0gZpm4/replay/source.sha256\,dst=/input/source.sha256\,readonly --mount type=bind\,src=/tmp/wmv-b004.SQ0gZpm4/replay/audit.v\,dst=/input/audit.v\,readonly --mount type=bind\,src=/tmp/wmv-b004.SQ0gZpm4/replay/run.sh\,dst=/input/run.sh\,readonly --mount type=bind\,src=/tmp/wmv-b004.SQ0gZpm4/work\,dst=/work --entrypoint /bin/bash sha256:dd335eaed04a987b6d55786c8bc83e108aeaa24edf59027d06bcb99cdad406c4 /input/run.sh
+
+COMMAND sha256sum -c --quiet /input/source.sha256
+EXIT 0
+
+COMMAND sha256sum gpfsl-examples/smr/rcu/code.v
+fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067  gpfsl-examples/smr/rcu/code.v
+EXIT 0
+
+COMMAND coqc --version
+The Coq Proof Assistant, version 8.18.0
+compiled with OCaml 4.13.1
+EXIT 0
+
+COMMAND coqchk --version
+The Coq Proof Checker, version 8.18.0
+EXIT 0
+
+COMMAND ls -1 _opam/.opam-switch/packages
+base-bigarray.base
+base-threads.base
+base-unix.base
+cache
+conf-gmp.5
+conf-pkg-config.4
+coq-core.8.18.0
+coq-iris.dev.2024-07-19.0.426f2d2e
+coq-stdlib.8.18.0
+coq-stdpp.dev.2024-06-17.2.2bcaf3c5
+coq.8.18.0
+coqide-server.8.18.0
+dune.3.18.0
+ocaml-config.2
+ocaml-system.4.13.1
+ocaml.4.13.1
+ocamlfind.1.9.8
+zarith.1.14
+EXIT 0
+
+COMMAND coqtop -batch -Q orc11 orc11 -Q gpfsl gpfsl -Q gpfsl-examples gpfsl.examples -l /input/audit.v
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+EXIT 0
+
+COMMAND coqchk -silent -o -Q orc11 orc11 -Q gpfsl gpfsl -Q gpfsl-examples gpfsl.examples gpfsl.examples.smr.rcu.base_proof gpfsl.examples.smr.rcu.traversal_proof gpfsl.base_logic.adequacy
+
+CONTEXT SUMMARY
+===============
+
+* Theory: Set is predicative
+  
+* Axioms:
+    Coq.Logic.ProofIrrelevance.proof_irrelevance
+    Coq.Logic.FunctionalExtensionality.functional_extensionality_dep
+    Coq.Logic.Eqdep.Eq_rect_eq.eq_rect_eq
+  
+* Constants/Inductives relying on type-in-type: <none>
+  
+* Constants/Inductives relying on unsafe (co)fixpoints: <none>
+  
+* Inductives whose positivity is assumed: <none>
+  
+EXIT 0
+
+DOCKER EXIT 0

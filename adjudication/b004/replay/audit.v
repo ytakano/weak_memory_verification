@@ -1,0 +1,21 @@
+From gpfsl.examples.smr.rcu Require Import base_proof traversal_proof.
+From gpfsl Require Import base_logic.adequacy.
+
+Print Assumptions base_proof.rcu_impl.
+Print Assumptions base_proof_rcu_domain_new.rcu_domain_new_spec.
+Print Assumptions base_proof_rcu_domain_register.RcuDomain_register.
+Print Assumptions base_proof_guard_new.guard_new_spec.
+Print Assumptions base_proof_guard_activate.guard_activate_spec.
+Print Assumptions base_proof_guard_protected.Guard_protected.
+Print Assumptions base_proof_guard_acc.Guard_acc.
+Print Assumptions base_proof_guard_deactivate.guard_deactivate_spec.
+Print Assumptions base_proof_retire.rcu_domain_retire_spec.
+Print Assumptions base_proof_do_reclamation.may_advance_spec.
+Print Assumptions base_proof_do_reclamation.try_advance_spec.
+Print Assumptions base_proof_do_reclamation.rcu_domain_do_reclamation_spec.
+Print Assumptions traversal_proof.Guard_protect_RcuPointsTo.
+Print Assumptions traversal_proof.RcuPointedBy_detach.
+Print Assumptions traversal_proof.rcu_domain_retire_spec.
+Print Assumptions traversal_proof.rcu_traversal_impl.
+Print Assumptions adequacy.noprol_adequacy.
+Print Assumptions adequacy.noprol_adequacy'.

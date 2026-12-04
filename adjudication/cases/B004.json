@@ -1,0 +1,155 @@
+{
+  "case_id": "B004",
+  "component": "General-purpose RCU (PLDI 2025)",
+  "target_id": "T14",
+  "family_id": "F13",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-b/B004/input/code.v",
+    "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-b/B004/input/contract.md",
+    "sha256": "053da65b904561545f7f74d002978175bac169f533b034ddf343c6bc4ad2ffdf"
+  },
+  "property": {
+    "id": "B004-no-free-while-protected",
+    "statement": "登録済みguardでreaderが対象ブロックの保護を確立してからguardを解除するまで、同じブロックに対するDeallocが発生しない。"
+  },
+  "memory_model": {
+    "name": "ORC11 embedded language and RCU guard contract",
+    "version": "Zenodo record 15167032 v2",
+    "record_url": "https://zenodo.org/records/15167032",
+    "paper": {
+      "doi": "10.1145/3729246",
+      "pdf_url": "https://iris-project.org/pdfs/2025-pldi-weak-smr.pdf",
+      "pdf_sha256": "8d93b9c8f475ce0ae033480ce2699f286632ce544c9995ac0047df2ba47906ab"
+    },
+    "source_zip_sha256": "e3c6379299ab1227479ed789822c450044ff15ac59b69b83761a680376297f08",
+    "image": {
+      "size_bytes": 894228617,
+      "archive_md5": "0cf6b7cc71ec79279f4549bf165a2e93",
+      "archive_sha256": "94c69d06eb5c1caca649245a583b85aafb6ad4debdd0ea77e0c99dfd6f49bb5c",
+      "docker_id": "sha256:dd335eaed04a987b6d55786c8bc83e108aeaa24edf59027d06bcb99cdad406c4"
+    }
+  },
+  "parameters": {
+    "registered_domains": 1,
+    "guard_slots": 1,
+    "readers": 1,
+    "target_blocks": 1,
+    "retire_reclaim_threads": 1
+  },
+  "bounds": {
+    "reader_activations": 1,
+    "protected_reads": 1,
+    "reader_deactivations": 1,
+    "retire_calls": 1,
+    "reclamation_attempts_max": 3,
+    "epoch_rereads_per_activation_max": 3,
+    "at_search_limit": "incomplete"
+  },
+  "assumptions": [
+    "readerはdomainのguardを用い、対象ポインタのAPI保護条件を満たしてからアクセスする。",
+    "retireは論理的detachと退役権限を満たした後に行う。",
+    "無効guardの再利用、ポインタの再割当て、同一ブロックの重複退役を除外する。",
+    "固定の埋込み言語・Iris依存と、SeqCst fence、Relaxed load、Release CAS、Acquire slot読取り、退役epochとの比較を維持する。"
+  ],
+  "implementation_mapping": {
+    "path": "adjudication/b004/mapping/report.md",
+    "sha256": "58edab3c4655ba212fcad474081d721d5dc7b37e9847814834a06a152bbf7ae4"
+  },
+  "oracle": {
+    "label": "UNRESOLVED",
+    "evidence": [
+      {
+        "path": "adjudication/b004/replay/report.md",
+        "sha256": "0ac7ba5fbcaf1bba73e6c7d74a7faf7a2de1d5412b8c8717d465173ca750a61c"
+      },
+      {
+        "path": "adjudication/b004/replay/kernel.log",
+        "sha256": "4520be3558841d0b341333b69bb7cde53e200646cf80361b95c178be09cc057a"
+      },
+      {
+        "path": "adjudication/b004/replay/audit.v",
+        "sha256": "baca79abed850f9e91f02db51c8a78ae12d5bea24b877727061755915e7a9aa5"
+      },
+      {
+        "path": "adjudication/b004/replay/launch.sh",
+        "sha256": "a1620d5e618a8b9497bd35368e038ffebaf4873f7c108de5b98ad7ccc1656437"
+      },
+      {
+        "path": "adjudication/b004/replay/run.sh",
+        "sha256": "965e4ba585e8d5ead63687ce8dd9bb0d45c9319caaff0710c8fa4e410e42926f"
+      },
+      {
+        "path": "adjudication/b004/replay/source.sha256",
+        "sha256": "a517456e40d95a645eb533066b719a9fa3b7a3e1e239662b804b1c4572e56e4e"
+      },
+      {
+        "path": "adjudication/b004/mapping/report.md",
+        "sha256": "58edab3c4655ba212fcad474081d721d5dc7b37e9847814834a06a152bbf7ae4"
+      }
+    ],
+    "independent_validation": [
+      {
+        "role": "rocq_proof_recheck",
+        "scope": [
+          "gpfsl.examples.smr.rcu.base_proof",
+          "gpfsl.examples.smr.rcu.traversal_proof",
+          "gpfsl.base_logic.adequacy",
+          "上記3ライブラリの依存閉包の既存 .vo をCoq 8.18.0のcoqchkで再検査。"
+        ],
+        "exit_status": {
+          "source_manifest": 0,
+          "print_assumptions": 0,
+          "coqchk": 0,
+          "docker": 0
+        },
+        "assumptions": {
+          "declarations_reported_closed": 18,
+          "declarations": [
+            "base_proof.rcu_impl",
+            "base_proof_rcu_domain_new.rcu_domain_new_spec",
+            "base_proof_rcu_domain_register.RcuDomain_register",
+            "base_proof_guard_new.guard_new_spec",
+            "base_proof_guard_activate.guard_activate_spec",
+            "base_proof_guard_protected.Guard_protected",
+            "base_proof_guard_acc.Guard_acc",
+            "base_proof_guard_deactivate.guard_deactivate_spec",
+            "base_proof_retire.rcu_domain_retire_spec",
+            "base_proof_do_reclamation.may_advance_spec",
+            "base_proof_do_reclamation.try_advance_spec",
+            "base_proof_do_reclamation.rcu_domain_do_reclamation_spec",
+            "traversal_proof.Guard_protect_RcuPointsTo",
+            "traversal_proof.RcuPointedBy_detach",
+            "traversal_proof.rcu_domain_retire_spec",
+            "traversal_proof.rcu_traversal_impl",
+            "adequacy.noprol_adequacy",
+            "adequacy.noprol_adequacy'"
+          ],
+          "coqchk_full_dependency_context_axioms": [
+            "Coq.Logic.ProofIrrelevance.proof_irrelevance",
+            "Coq.Logic.FunctionalExtensionality.functional_extensionality_dep",
+            "Coq.Logic.Eqdep.Eq_rect_eq.eq_rect_eq"
+          ],
+          "proof_parameters": "個別の定理にはghost-state instances、名前空間と論理資源の前提がある。基底仕様レコードはslot bagと退役リストの仕様を受け取り、traversal仕様レコードは基底仕様を受け取る。adequacyの適用には閉じたWPが必要。"
+        }
+      },
+      {
+        "role": "theorem_applicability_review",
+        "scope": "公開仕様と固定ケースの前提・イベント・境界を、新規履歴で再検査担当の資料と出力から分離して照合。"
+      }
+    ],
+    "residual_dependencies": [
+      "B004の物理1 slotと、retireが内部guard用に新規slotを確保してscanに加える固定実装との対応。",
+      "同一domain・guardセッション・割当てIDについて、登録・保護・detach・退役に必要な論理資源を固定クライアントに割り当てる根拠。",
+      "readerの保護確立から解除までの全接頭辞に対し、対象ブロックのDeallocを排除するORC11上の導出。再読込み・回収試行の上限で未完了となる枝への適用を含む。"
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted": false,
+    "rationale": "公開Rocq定理の検査結果と、有限ケースの保護区間に対する適用根拠を照合した。物理1 slotの境界と対象Deallocの実行接頭辞に関する根拠が不足している。"
+  }
+}
