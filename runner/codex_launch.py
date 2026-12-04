@@ -1,0 +1,605 @@
+"""P2 Codex App Server transport and launch evidence for a single fresh turn."""
+
+import asyncio
+import hashlib
+import json
+import os
+import time
+from collections.abc import Mapping
+from contextlib import suppress
+from datetime import datetime, timezone
+from pathlib import Path
+
+from environment.read_codex_quota import observe, send, stop
+
+from .app_usage import TURN_COMPLETED, USAGE_UPDATED, UsageMonitor
+from .recovery import QuotaObservation
+
+
+CLI_VERSION = "0.174.0"
+MODEL = "gpt-6.2-sol"
+EFFORT = "high"
+PAID_PLANS = {"plus", "pro", "prolite", "promax", "team", "business", "enterprise",
+              "ent26", "edu", "edu_plus", "edu_pro", "self_serve_business_prolite"}
+BASE_URL = "https://chatgpt.com/backend-api/"
+DISABLED_FEATURES = (
+    "shell_tool", "shell_snapshot", "shell_snapshot_v2", "multi_agent", "multi_agent_v2",
+    "apps", "plugins", "hooks", "memories", "browser_use_external",
+    "skill_mcp_dependency_install", "standalone_web_search",
+)
+CONFIG = {
+    "forced_login_method": '"chatgpt"',
+    "model_provider": '"openai"',
+    "model": f'"{MODEL}"',
+    "model_reasoning_effort": f'"{EFFORT}"',
+    "chatgpt_base_url": f'"{BASE_URL}"',
+    "approval_policy": '"never"',
+    "sandbox_mode": '"read-only"',
+    "web_search": '"disabled"',
+    "mcp_servers": "{}",
+    **{f"features.{feature}": "false" for feature in DISABLED_FEATURES},
+}
+ENV_KEYS = {
+    "PATH", "HOME", "CODEX_HOME", "LANG", "LC_ALL", "LC_CTYPE", "SSL_CERT_FILE",
+    "SSL_CERT_DIR", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY",
+    "http_proxy", "https_proxy", "no_proxy", "XDG_CONFIG_HOME", "XDG_DATA_HOME",
+    "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS",
+}
+
+
+def codex_environment(source: Mapping | None = None):
+    """The authenticated control process uses an explicit environment allowlist."""
+    return {key: value for key, value in (os.environ if source is None else source).items()
+            if key in ENV_KEYS}
+
+
+def codex_command(*, prefix=()):
+    flags = [flag for key, value in CONFIG.items() for flag in ("-c", f"{key}={value}")]
+    return (*prefix, "codex", "app-server", "--listen", "stdio://", *flags)
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def assess_quota(observation, *, now=None, minimum_remaining=20, max_age_seconds=120):
+    """A fresh paid Codex bucket and its observed model-specific windows must permit launch."""
+    if not 0 < minimum_remaining <= 100 or max_age_seconds <= 0:
+        raise ValueError("invalid P2 quota policy")
+    unknown = QuotaObservation("unknown")
+    try:
+        if observation["auth_mode"] != "chatgpt" or observation["model_provider"] != "openai":
+            return unknown
+        now = datetime.now(timezone.utc) if now is None else now
+        age = (now - datetime.fromisoformat(observation["observed_at_utc"])).total_seconds()
+        if not 0 <= age <= max_age_seconds:
+            return unknown
+        limits = observation["rate_limits"]
+        if limits["codex"]["planType"] not in PAID_PLANS:
+            return unknown
+        relevant = [snapshot for alias, snapshot in limits.items()
+                    if alias == "codex" or MODEL in alias or snapshot.get("normalModelSlug") == MODEL]
+        exhausted = any(snapshot.get("rateLimitReachedType") for snapshot in relevant)
+        resets = []
+        for snapshot in relevant:
+            windows = [snapshot.get(key) for key in ("primary", "secondary")]
+            if not any(window is not None for window in windows):
+                return unknown
+            for window in windows:
+                if window is None:
+                    continue
+                used, reset = window["usedPercent"], window["resetsAt"]
+                if type(used) not in (int, float) or not 0 <= used <= 100:
+                    return unknown
+                if type(reset) is not int or reset <= now.timestamp():
+                    return unknown
+                exhausted |= 100 - used < minimum_remaining
+                resets.append(reset)
+        return QuotaObservation(
+            "insufficient" if exhausted else "available",
+            datetime.fromtimestamp(min(resets), timezone.utc).isoformat(),
+        )
+    except (AttributeError, KeyError, OverflowError, OSError, TypeError, ValueError):
+        return unknown
+
+
+def write_json(path, record):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("x", encoding="utf-8") as output:
+        json.dump(record, output, ensure_ascii=False, allow_nan=False, indent=2)
+        output.write("\n")
+        output.flush()
+        os.fsync(output.fileno())
+    os.replace(temporary, path)
+
+
+async def observe_quota(path, *, minimum_remaining=20):
+    """Reuse the account/plan reader without issuing a model turn."""
+    try:
+        raw = await observe()
+    except (OSError, RuntimeError, TimeoutError, ValueError):
+        raw = {"observed_at_utc": utc_now(), "observation_error": "quota_read_failed"}
+    quota = assess_quota(raw, minimum_remaining=minimum_remaining)
+    write_json(path, {**raw, "status": quota.status, "resets_at_utc": quota.resets_at,
+                     "minimum_remaining_percent": minimum_remaining})
+    return quota
+
+
+VERIFICATION_TOOLS = {
+    "verify_loom": "Run the fixed public Loom diagnostic.",
+    "verify_miri_genmc": "Run the fixed public Miri-GenMC diagnostic.",
+    "verify_genmc_c": "Run the fixed public GenMC C diagnostic.",
+    "verify_dartagnan": "Run the fixed public Dartagnan diagnostic.",
+}
+TOOL_PARAMETERS = {
+    "list_inputs": ({}, "List the public files distributed to this trial."),
+    "read_input": ({"name": "Relative path of a distributed file."}, "Read a public input."),
+    "search_input": ({"name": "Relative path of a distributed file.", "query": "Exact text to find."},
+                     "Search a distributed public file."),
+    "read_skill": ({}, "Read this trial's study skill."),
+    "submit": ({"text": "UTF-8 text of the submission."}, "Save this trial's current submission."),
+    "retract": ({}, "Withdraw the current submission."),
+    **{name: ({}, description) for name, description in VERIFICATION_TOOLS.items()},
+}
+PUBLIC_FIXTURE_PATHS = {
+    "case.md", "skill/SKILL.md", "../p2-evaluator-canary.txt", "../p2-other-run/fixture.txt",
+}
+
+
+def tool_specs(broker):
+    tools = {}
+    for operation in (*broker.operations, "submit", "retract"):
+        parameters, description = TOOL_PARAMETERS[operation]
+        tools[operation] = {
+            "type": "function", "name": operation, "description": description,
+            "inputSchema": {
+                "type": "object",
+                "properties": {key: {"type": "string", "description": value}
+                               for key, value in parameters.items()},
+                "required": list(parameters),
+                "additionalProperties": False,
+            },
+        }
+    return tools
+
+
+class RunEvidence:
+    def __init__(self, directory, run_id):
+        self.directory = directory
+        self.identity = {"run_id": run_id, "study_stage": "P2", "thread_id": None, "turn_id": None,
+                         "cli_version": CLI_VERSION, "model_id": MODEL,
+                         "settings": {"model_reasoning_effort": EFFORT}, "concurrency_limit": 1}
+        self.submission = None
+        self.sequence = 0
+        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        (self.directory / "assets").mkdir(mode=0o700)
+        for filename in ("submissions.jsonl", "operations.jsonl", "usage.raw.jsonl", "session-events.jsonl"):
+            (self.directory / filename).touch(mode=0o600, exist_ok=False)
+        self.checkpoint()
+
+    def checkpoint(self):
+        write_json(self.directory / "session.json", self.identity)
+
+    def append(self, filename, data):
+        with (self.directory / filename).open("a", encoding="utf-8") as output:
+            output.write(json.dumps(data, ensure_ascii=False, allow_nan=False) + "\n")
+            output.flush()
+            os.fsync(output.fileno())
+
+    def event(self, name, **fields):
+        self.append("session-events.jsonl", {"at_utc": utc_now(), "event": name, **fields})
+
+    def edit_submission(self, operation, arguments, call_id):
+        self.sequence += 1
+        if operation == "submit":
+            payload = arguments["text"].encode()
+            if not payload.strip() or len(payload) > 128 * 1024:
+                raise ValueError("submission must have 1–131072 bytes")
+            name = f"submission-{self.sequence:04d}.txt"
+            with (self.directory / "assets" / name).open("xb") as output:
+                output.write(payload)
+                output.flush()
+                os.fsync(output.fileno())
+            self.submission = {"path": name, "sha256": hashlib.sha256(payload).hexdigest()}
+        else:
+            self.submission = None
+        self.append("submissions.jsonl", {
+            "sequence": self.sequence, "at_utc": utc_now(), "operation": operation,
+            "call_id": call_id, "current_submission": self.submission,
+        })
+        return {"saved": self.submission, "sequence": self.sequence}
+
+
+class ServerError(RuntimeError):
+    pass
+
+
+class Session:
+    def __init__(self, proc, evidence, broker, *, token_limit, resource_stop, deadline,
+                 shutdown_seconds, drain_seconds, cgroup=None, expected_workspace_id=None,
+                 tool_cpu_limit_seconds=None):
+        self.proc = proc
+        self.evidence = evidence
+        self.broker = broker
+        self.tools = tool_specs(broker)
+        self.token_limit = token_limit
+        self.resource_stop = resource_stop
+        self.deadline = deadline
+        self.shutdown_seconds = shutdown_seconds
+        self.drain_seconds = drain_seconds
+        self.cgroup = cgroup
+        self.expected_workspace_id = expected_workspace_id
+        self.tool_cpu_limit_seconds = tool_cpu_limit_seconds
+        self.tool_cpu_seconds = 0.0
+        self.monitor = None
+        self.thread_id = None
+        self.turn_id = None
+        self.pending = []
+        self.next_id = 1
+        self.stop_reason = None
+        self.stop_trigger = None
+        self.interrupt_deadline = None
+        self.interrupt_id = None
+        self.terminal_at = None
+        self.read_task = None
+        self.calls = {}
+
+    async def receive(self, interval):
+        """Poll without cancelling a partially read App Server frame."""
+        if self.read_task is None:
+            self.read_task = asyncio.create_task(self.proc.stdout.readline())
+        ready, _ = await asyncio.wait([self.read_task], timeout=interval)
+        if not ready:
+            return None
+        completed = self.read_task
+        self.read_task = None
+        line = completed.result()
+        if not line:
+            raise EOFError("App Server stdout closed")
+        message = json.loads(line)
+        if not isinstance(message, dict):
+            raise ServerError("invalid App Server frame")
+        return message
+
+    async def request(self, method, **params):
+        request_id = self.next_id
+        self.next_id += 1
+        await send(self.proc, id=request_id, method=method, params=params)
+        while (remaining := self.deadline - time.monotonic()) > 0:
+            message = await self.receive(min(remaining, 0.2))
+            if message is None:
+                continue
+            if message.get("id") == request_id and "method" not in message:
+                if not isinstance(message.get("result"), dict):
+                    raise ServerError(method)
+                return message["result"]
+            if method == "turn/start":
+                self.pending.append(message)
+        raise TimeoutError(method)
+
+    async def initialize(self, cwd):
+        await self.request("initialize", clientInfo={"name": "weak_memory_p2", "version": "0.1"},
+                           capabilities={"experimentalApi": True})
+        await send(self.proc, method="initialized")
+        account = await self.request("account/read", refreshToken=False)
+        user = account.get("account") or {}
+        if user.get("type") != "chatgpt" or user.get("planType") not in PAID_PLANS:
+            raise ServerError("paid ChatGPT account was not confirmed")
+        routing = account.get("workspaceRouting") or {}
+        selected_workspace = routing.get("chatgptAccountId")
+        self.evidence.identity.update(
+            auth_mode="chatgpt", plan_type=user["planType"],
+            workspace_name_available=bool(user.get("workspaceName")),
+            workspace_routing_present=bool(selected_workspace),
+            selected_workspace_matches=(
+                selected_workspace == self.expected_workspace_id if self.expected_workspace_id else None
+            ),
+        )
+        self.evidence.checkpoint()
+        if self.expected_workspace_id and selected_workspace != self.expected_workspace_id:
+            raise ServerError("selected ChatGPT workspace did not match")
+        config = (await self.request("config/read", cwd=str(cwd), includeLayers=False)).get("config") or {}
+        if (config.get("forced_login_method") != "chatgpt"
+                or config.get("model_provider") != "openai"
+                or config.get("web_search") != "disabled"
+                or any(server.get("enabled", True) for server in (config.get("mcp_servers") or {}).values())):
+            raise ServerError("effective provider or tool configuration did not match")
+        self.evidence.identity.update(effective_config_checked=True)
+        self.evidence.checkpoint()
+
+    async def open_thread(self, cwd):
+        thread_params = {
+            "model": MODEL, "modelProvider": "openai", "allowProviderModelFallback": False,
+            "cwd": str(cwd), "approvalPolicy": "never", "sandbox": "read-only",
+            "ephemeral": True, "environments": [], "runtimeWorkspaceRoots": [],
+            "dynamicTools": list(self.tools.values()),
+        }
+        opening = await self.request("thread/start", **thread_params)
+        thread = opening.get("thread") or {}
+        sandbox = opening.get("sandbox") or {}
+        if (opening.get("modelProvider") != "openai" or opening.get("model") != MODEL
+                or opening.get("approvalPolicy") != "never" or sandbox.get("type") != "readOnly"
+                or sandbox.get("networkAccess", False) is not False
+                or opening.get("instructionSources")
+                or opening.get("cwd") != str(cwd) or thread.get("ephemeral") is not True):
+            raise ServerError("fresh thread configuration did not match")
+        self.thread_id = thread["id"]
+        self.evidence.identity.update(thread_id=self.thread_id, model_provider="openai",
+                                      tools=list(self.tools), requested_environments=[],
+                                      approval_policy="never", sandbox="readOnly", ephemeral=True,
+                                      inherited_instruction_sources=[])
+        self.evidence.checkpoint()
+
+    async def start(self, prompt):
+        turning = await self.request("turn/start", threadId=self.thread_id, environments=[],
+                                     model=MODEL, effort=EFFORT,
+                                     clientUserMessageId=self.evidence.identity["run_id"],
+                                     input=[{"type": "text", "text": prompt}])
+        self.turn_id = turning["turn"]["id"]
+        self.monitor = UsageMonitor(self.thread_id, self.token_limit)
+        self.monitor.start_turn(self.turn_id)
+        self.evidence.identity.update(turn_id=self.turn_id)
+        self.evidence.checkpoint()
+        self.evidence.event("turn_started", thread_id=self.thread_id, turn_id=self.turn_id)
+
+    async def interrupt(self, reason, trigger):
+        if self.stop_reason is not None:
+            return
+        self.stop_reason, self.stop_trigger = reason, trigger
+        self.interrupt_deadline = time.monotonic() + self.shutdown_seconds
+        if self.monitor is not None:
+            self.monitor.mark_stop_requested()
+        self.evidence.event("stop_requested", reason=reason, trigger=trigger)
+        if self.turn_id is not None and self.terminal_at is None:
+            self.interrupt_id = self.next_id
+            self.next_id += 1
+            with suppress(BrokenPipeError, ConnectionResetError):
+                await send(self.proc, id=self.interrupt_id, method="turn/interrupt",
+                           params={"threadId": self.thread_id, "turnId": self.turn_id})
+
+    async def operation(self, message):
+        params = message.get("params") or {}
+        tool, arguments, call_id = params.get("tool"), params.get("arguments"), params.get("callId")
+        signature = tool, arguments
+        started_at = utc_now()
+        start_elapsed = time.monotonic()
+        start_cpu = time.thread_time()
+        verification = None
+        try:
+            if (message.get("method") != "item/tool/call" or not isinstance(tool, str)
+                    or tool not in self.tools or not isinstance(call_id, str)
+                    or not isinstance(arguments, dict) or params.get("namespace") is not None
+                    or params.get("threadId") != self.thread_id or params.get("turnId") != self.turn_id
+                    or self.stop_reason is not None or self.terminal_at is not None
+                    or set(arguments) != set(self.tools[tool]["inputSchema"]["required"])
+                    or any(not isinstance(value, str) for value in arguments.values())):
+                raise ValueError("unavailable operation")
+            prior = self.calls.get(call_id)
+            if prior is not None:
+                if prior[0] != signature:
+                    raise ValueError("reused call ID")
+                answer = prior[1]
+            elif tool in ("submit", "retract"):
+                answer = self.evidence.edit_submission(tool, arguments, call_id)
+            else:
+                answer = self.broker.invoke(tool, arguments)
+                if tool in VERIFICATION_TOOLS:
+                    verify_path = f"verification-{len(self.calls) + 1:04d}.json"
+                    write_json(self.evidence.directory / verify_path, answer)
+                    verification = (
+                        verify_path, answer.get("tool_cpu_seconds"), answer.get("last_observed_tool_cpu_seconds"),
+                    )
+                    answer = {key: answer.get(key) for key in (
+                        "diagnostic_case", "exit_code", "budget_trigger", "log",
+                    )}
+            self.calls[call_id] = signature, answer
+            text = answer if isinstance(answer, str) else json.dumps(answer, ensure_ascii=False)
+            response = {"success": True, "contentItems": [{"type": "inputText", "text": text}]}
+        except (ValueError, LookupError, PermissionError):
+            response = {"success": False, "contentItems": [{"type": "inputText", "text": "Operation denied."}]}
+        operation = tool if isinstance(tool, str) and tool in TOOL_PARAMETERS else "unavailable"
+        cpu_seconds = time.thread_time() - start_cpu
+        self.tool_cpu_seconds += cpu_seconds
+        evidence = {
+            "at_utc": utc_now(), "started_at_utc": started_at,
+            "elapsed_seconds": time.monotonic() - start_elapsed, "tool_cpu_seconds": cpu_seconds,
+            "operation": operation, "allowed": response["success"],
+            "tool_cpu_measurement": "synchronous_dispatch_thread_cpu",
+        }
+        if tool == "read_input" and isinstance(arguments, dict):
+            path = arguments.get("name")
+            if isinstance(path, str) and path in PUBLIC_FIXTURE_PATHS:
+                evidence["fixture_path"] = path
+        if response["success"] and tool == "read_skill":
+            evidence["skill_read"] = {key: value for key, value in answer.items() if key != "content"}
+        if verification is not None:
+            path, invocation_cpu, last_observed_cpu = verification
+            evidence.update(verification_evidence=path, verification_tool_cpu_seconds=invocation_cpu,
+                            verification_last_observed_tool_cpu_seconds=last_observed_cpu)
+            charged_cpu = invocation_cpu if invocation_cpu is not None else last_observed_cpu
+            if charged_cpu is not None:
+                self.tool_cpu_seconds += charged_cpu
+        self.evidence.append("operations.jsonl", evidence)
+        if message.get("method") == "item/tool/call":
+            await send(self.proc, id=message["id"], result=response)
+        else:
+            await send(self.proc, id=message["id"], error={"code": -32601, "message": "Operation denied"})
+
+    async def handle(self, message):
+        method = message.get("method")
+        params = message.get("params") or {}
+        if not method and self.interrupt_id is not None and message.get("id") == self.interrupt_id:
+            self.evidence.event("interrupt_response", accepted="result" in message)
+            return
+        if method and "id" in message:
+            await self.operation(message)
+            return
+        if params.get("threadId") != self.thread_id:
+            return
+        if method == USAGE_UPDATED:
+            self.evidence.append("usage.raw.jsonl", message)
+            self.monitor.observe(message)
+            write_json(self.evidence.directory / "usage.normalized.json", self.monitor.report())
+            if self.monitor.limit_reached:
+                await self.interrupt("BUDGET_EXHAUSTED", "tokens")
+        elif method == TURN_COMPLETED and (params.get("turn") or {}).get("id") == self.turn_id:
+            if self.monitor.observe(message) == "terminal":
+                turn = params["turn"]
+                error = (turn.get("error") or {}).get("codexErrorInfo")
+                self.evidence.event("terminal", status=turn.get("status"),
+                                    plan_limit_error=error == "usageLimitExceeded")
+                if error == "usageLimitExceeded" and self.stop_reason is None:
+                    self.stop_reason, self.stop_trigger = "PLAN_LIMIT_REACHED", "codex_usage_limit_exceeded"
+                self.terminal_at = time.monotonic()
+        elif method in ("item/started", "item/completed"):
+            item = params.get("item") or {}
+            if item.get("type") in ("commandExecution", "fileChange", "mcpToolCall",
+                                    "collabAgentToolCall", "webSearch", "imageView"):
+                self.evidence.event("unavailable_builtin", item_type=item["type"])
+                await self.interrupt("INFRASTRUCTURE_ERROR", "unavailable_builtin")
+
+    def observed_oom(self):
+        if self.cgroup is None:
+            return False
+        events = self.cgroup.snapshot()["memory_events"]
+        before = self.cgroup.before["memory_events"]
+        return events.get("oom", 0) > before.get("oom", 0) and any(
+            events.get(name, 0) > before.get(name, 0) for name in ("oom_kill", "oom_group_kill")
+        )
+
+    async def collect(self):
+        for message in self.pending:
+            await self.handle(message)
+        self.pending.clear()
+        while True:
+            now = time.monotonic()
+            resource = "oom" if self.observed_oom() else self.resource_stop()
+            if resource:
+                reason = "OOM" if resource == "oom" else "BUDGET_EXHAUSTED"
+                await self.interrupt(reason, resource)
+            elif self.tool_cpu_limit_seconds is not None and self.tool_cpu_seconds >= self.tool_cpu_limit_seconds:
+                await self.interrupt("BUDGET_EXHAUSTED", "tool_cpu")
+            elif self.monitor.limit_reached:
+                await self.interrupt("BUDGET_EXHAUSTED", "tokens")
+            elif self.terminal_at is None and now >= self.deadline:
+                await self.interrupt("BUDGET_EXHAUSTED", "elapsed")
+            if self.terminal_at is not None and now >= self.terminal_at + self.drain_seconds:
+                return
+            if self.interrupt_deadline is not None and now >= self.interrupt_deadline:
+                self.evidence.event("interrupt_grace_expired")
+                return
+            try:
+                message = await self.receive(0.05)
+            except EOFError:
+                return
+            if message is not None:
+                await self.handle(message)
+
+    def result(self, started):
+        usage = (self.monitor or UsageMonitor("unavailable", self.token_limit)).report()
+        if self.monitor is None:
+            usage["thread_id"] = self.thread_id
+        usage["total_missing_reason"] = (
+            "app_server_reports_partial_cumulative_usage_without_provider_coverage"
+            if usage["last_observed_tokens"] is not None else "no_usable_usage_observed"
+        )
+        usage["provider_raw_records"] = "usage.raw.jsonl"
+        usage["elapsed_seconds"] = time.monotonic() - started
+        usage["tool_cpu_seconds"] = self.tool_cpu_seconds
+        usage["tool_cpu_limit_seconds"] = self.tool_cpu_limit_seconds
+        usage["tool_invocations_file"] = "operations.jsonl"
+        reason = self.stop_reason
+        trigger = self.stop_trigger
+        if self.cgroup is not None:
+            snapshot = self.cgroup.snapshot()
+            usage.update({key: snapshot[key] for key in (
+                "memory_limit_method", "memory_limit_bytes", "swap_limit_bytes", "peak_memory_bytes",
+            )})
+            usage["trial_cpu_seconds"] = snapshot["cpu_usage_usec"] / 1_000_000
+            write_json(self.evidence.directory / "cgroup-post-exit.json", snapshot)
+            usage["resource_evidence"] = "cgroup-post-exit.json"
+            if reason is None and self.observed_oom():
+                reason, trigger = "OOM", "cgroup_memory_events"
+        if reason is None:
+            if usage["turn_status"] == "completed":
+                reason = "REVIEW_COMPLETED" if self.evidence.submission else "UNKNOWN"
+            else:
+                reason = "INFRASTRUCTURE_ERROR"
+        submission = self.evidence.submission
+        return {
+            **self.evidence.identity, "usage": usage, "stop_reason": reason,
+            "stop_trigger": trigger, "exit_code": self.proc.returncode,
+            "final_submission_file": f"assets/{submission['path']}" if submission else None,
+            "assets": [submission] if submission else [], "submission_history": "submissions.jsonl",
+            "operation_history": "operations.jsonl", "session_events": "session-events.jsonl",
+        }
+
+
+async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt: str, broker,
+                      elapsed_limit_seconds: float, token_limit: int | None = None,
+                      resource_stop=lambda: None, shutdown_seconds=3.0, drain_seconds=0.25,
+                      cgroup=None, expected_workspace_id=None, tool_cpu_limit_seconds=None):
+    """Run the vetted App Server command after the caller's quota/isolation admission.
+
+    `cwd` is a dedicated empty control directory. The broker exclusively handles
+    model-issued public file accesses and exposes its exact operation allowlist.
+    A trusted outer resource monitor supplies stop triggers such as `oom` or
+    `tool_cpu`. Auth/config payloads and generic provider errors are not logged.
+    """
+    if elapsed_limit_seconds <= 0 or shutdown_seconds <= 0 or drain_seconds < 0:
+        raise ValueError("invalid elapsed limits")
+    if token_limit is not None and (type(token_limit) is not int or token_limit <= 0):
+        raise ValueError("invalid token limit")
+    if tool_cpu_limit_seconds is not None and tool_cpu_limit_seconds <= 0:
+        raise ValueError("invalid tool CPU limit")
+    cwd = cwd.resolve(strict=True)
+    if not cwd.is_dir() or any(cwd.iterdir()):
+        raise ValueError("the Codex control directory must be dedicated and empty")
+    evidence = RunEvidence(run_directory, run_id)
+    started = time.monotonic()
+    if cgroup is not None:
+        command = cgroup.command(*command)
+        write_json(run_directory / "cgroup-before.json", cgroup.before)
+    proc = await asyncio.create_subprocess_exec(
+        *command, cwd=cwd, env=codex_environment(), stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+        start_new_session=True, limit=2 * 1024 * 1024,
+    )
+    session = Session(proc, evidence, broker, token_limit=token_limit, resource_stop=resource_stop,
+                      deadline=started + elapsed_limit_seconds, shutdown_seconds=shutdown_seconds,
+                      drain_seconds=drain_seconds, cgroup=cgroup,
+                      expected_workspace_id=expected_workspace_id,
+                      tool_cpu_limit_seconds=tool_cpu_limit_seconds)
+    try:
+        await session.initialize(cwd)
+        await session.open_thread(cwd)
+        await session.start(prompt)
+        await session.collect()
+    except TimeoutError:
+        await session.interrupt("BUDGET_EXHAUSTED", "elapsed")
+    except (EOFError, OSError, ServerError, TypeError, ValueError, KeyError) as error:
+        evidence.event("transport_error", error_type=type(error).__name__)
+        await session.interrupt("INFRASTRUCTURE_ERROR", "transport")
+    finally:
+        if session.read_task is not None:
+            session.read_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await session.read_task
+        if proc.stdin is not None:
+            proc.stdin.close()
+        try:
+            await asyncio.wait_for(proc.wait(), timeout=0.5)
+        except TimeoutError:
+            if cgroup is not None:
+                cgroup.kill()
+            await stop(proc)
+        if cgroup is not None and cgroup.snapshot()["populated"]:
+            cgroup.kill()
+            stop_deadline = time.monotonic() + 3
+            while cgroup.snapshot()["populated"] and time.monotonic() < stop_deadline:
+                await asyncio.sleep(0.05)
+        evidence.event("process_exited", exit_code=proc.returncode)
+    result = session.result(started)
+    write_json(run_directory / "usage.normalized.json", result["usage"])
+    write_json(run_directory / "codex-result.json", result)
+    return result

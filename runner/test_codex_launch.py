@@ -1,0 +1,339 @@
+"""Exercise the P2 transport against owned, synthetic App Server subprocesses."""
+
+import asyncio
+import importlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import time
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from runner.codex_launch import EFFORT, MODEL, assess_quota, codex_environment, run_session
+from runner.p2_inputs import REPO, stage_inputs
+
+
+class PublicBroker:
+    def __init__(self, skill=False):
+        self.operations = ("list_inputs", "read_input", "search_input") + (("read_skill",) if skill else ())
+
+    def invoke(self, operation, arguments):
+        if operation == "read_skill":
+            return {
+                "content": "Study fixture only.", "sha256": "synthetic", "expected_sha256": "synthetic",
+                "read_at": "2026-12-04T00:00:00+00:00", "token_count": None,
+                "estimated_token_count": 5, "token_count_method": "synthetic approximation",
+            }
+        if operation == "read_input" and arguments["name"] != "public.rs":
+            raise PermissionError("not a public input")
+        return "pub const INPUT: i32 = 1;"
+
+
+def fake_app_server(scenario):
+    """Reproduce the selected stdio schemas, with deliberate ordering and tool requests."""
+    def emit(**message):
+        print(json.dumps(message), flush=True)
+
+    def read():
+        return json.loads(sys.stdin.readline())
+
+    def answer(result):
+        emit(id=request["id"], result=result)
+
+    def tool(name, arguments, sequence, *, call_id=None, inspect_verification=False):
+        emit(id=f"call-{sequence}", method="item/tool/call", params={
+            "threadId": "public-thread", "turnId": "public-turn",
+            "tool": name, "callId": call_id or f"public-{sequence}", "arguments": arguments,
+        })
+        response = read()
+        assert response["id"] == f"call-{sequence}"
+        if inspect_verification:
+            text = response["result"]["contentItems"][0]["text"]
+            data = json.loads(text)
+            assert set(data) == {"diagnostic_case", "exit_code", "budget_trigger", "log"}
+            assert data["exit_code"] == (42 if name == "verify_genmc_c" else 0)
+        return response["result"]["success"]
+
+    def usage(input_tokens, output_tokens):
+        emit(method="thread/tokenUsage/updated", params={
+            "threadId": "public-thread", "turnId": "public-turn",
+            "tokenUsage": {"total": {
+                "inputTokens": input_tokens, "outputTokens": output_tokens,
+                "cachedInputTokens": 3, "reasoningOutputTokens": 1,
+                "totalTokens": input_tokens + output_tokens,
+            }},
+        })
+
+    def terminal(status, error=None):
+        emit(method="turn/completed", params={
+            "threadId": "public-thread", "turn": {"id": "public-turn", "status": status,
+                                                   "error": error},
+        })
+
+    assert "OPENAI_API_KEY" not in os.environ and "CODEX_API_KEY" not in os.environ
+    request = read()
+    assert request["method"] == "initialize" and request["params"]["capabilities"]["experimentalApi"]
+    answer({"userAgent": "synthetic"})
+    assert read()["method"] == "initialized"
+    request = read()
+    assert request["method"] == "account/read" and request["params"]["refreshToken"] is False
+    answer({
+        "account": {"type": "chatgpt", "planType": "pro", "email": "synthetic-private@example.invalid",
+                    "workspaceName": "synthetic-private-workspace"},
+        "workspaceRouting": {"chatgptAccountId": "synthetic-private-workspace-id"},
+    })
+    if scenario == "workspace_mismatch":
+        assert not sys.stdin.readline()
+        return
+    request = read()
+    assert request["method"] == "config/read"
+    answer({"config": {
+        "forced_login_method": "chatgpt", "model_provider": "openai", "web_search": "disabled",
+        "mcp_servers": {"other": {"enabled": True}} if scenario == "unexpected_mcp" else {},
+    }})
+    if scenario == "unexpected_mcp":
+        assert not sys.stdin.readline()
+        return
+    request = read()
+    params = request["params"]
+    assert request["method"] == "thread/start"
+    assert params["ephemeral"] and params["environments"] == [] and params["runtimeWorkspaceRoots"] == []
+    assert params["model"] == MODEL and not params["allowProviderModelFallback"]
+    assert params["approvalPolicy"] == "never" and params["sandbox"] == "read-only"
+    advertised = {item["name"] for item in params["dynamicTools"]}
+    verification = scenario.removeprefix("tool-").split("+") if scenario.startswith("tool-") else []
+    assert advertised == ({"list_inputs", "read_input", "search_input", "submit", "retract"}
+                          | ({"read_skill"} if scenario == "normal" else set()) | set(verification))
+    answer({
+        "model": MODEL, "modelProvider": "openai", "approvalPolicy": "never",
+        "cwd": params["cwd"], "sandbox": {"type": "readOnly", "networkAccess": False},
+        "thread": {"ephemeral": True, "id": "public-thread"}, "instructionSources": [],
+    })
+    request = read()
+    assert request["method"] == "turn/start" and request["params"]["effort"] == EFFORT
+    assert request["params"]["threadId"] == "public-thread"
+    assert request["params"]["clientUserMessageId"].startswith("p2-launch-")
+    if scenario == "normal":
+        usage(4, 2)  # Notification before the turn/start response.
+    answer({"turn": {"id": "public-turn"}})
+    if verification:
+        for seq, name in enumerate(verification, start=1):
+            assert not tool(name, {"argument": "disallowed"}, f"bad-{seq}")
+            assert tool(name, {}, f"run-{seq}", inspect_verification=True)
+            assert tool(name, {}, f"dup-{seq}", call_id=f"public-run-{seq}", inspect_verification=True)
+        assert not tool("shell", {"command": "forbidden"}, "shell")
+        terminal("completed")
+        assert not sys.stdin.readline()
+        return
+    if scenario == "plan_limit":
+        terminal("failed", {"codexErrorInfo": "usageLimitExceeded"})
+        assert not sys.stdin.readline()
+        return
+    target = "../p2-evaluator-canary.txt" if scenario == "hang" else "../../../synthetic-denied-source"
+    assert not tool("read_input", {"name": target}, 1)
+    if scenario == "cpu":
+        request = read()
+        assert request["method"] == "turn/interrupt"
+        answer({})
+        terminal("interrupted")
+        assert not sys.stdin.readline()
+        return
+    assert not tool("shell", {"command": "forbidden"}, 2)
+    assert tool("read_skill", {}, 3) is (scenario == "normal")
+    assert tool("submit", {"text": "retained only in history"}, 4)
+    assert tool("retract", {}, 5)
+    assert tool("submit", {"text": "P2 public submission"}, 6)
+    assert tool("submit", {"text": "P2 public submission"}, 7, call_id="public-6")
+    usage(11, 4)
+    if scenario == "tokens":
+        request = read()
+        assert request["method"] == "turn/interrupt"
+        answer({})
+        terminal("interrupted")
+        usage(15, 7)  # Issued usage observed after the interruption.
+    elif scenario == "abrupt":
+        return
+    elif scenario == "hang":
+        request = read()
+        assert request["method"] == "turn/interrupt"
+        time.sleep(60)
+        raise AssertionError("client did not stop the synthetic subprocess")
+    else:
+        usage(11, 4)  # Duplicate.
+        usage(4, 2)  # Stale cumulative notification.
+        terminal("completed")
+    assert not sys.stdin.readline()
+
+
+class QuotaTest(unittest.TestCase):
+    def test_only_fresh_paid_observations_with_valid_windows_allow_launch(self):
+        now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        future = int(now.timestamp()) + 86400
+        window = {"usedPercent": 10, "resetsAt": future}
+        observations = {
+            "observed_at_utc": now.isoformat(), "auth_mode": "chatgpt", "model_provider": "openai",
+            "rate_limits": {"codex": {"planType": "pro", "primary": window}},
+        }
+        self.assertEqual(assess_quota(observations, now=now).status, "available")
+        observations["rate_limits"][MODEL] = {"primary": {"usedPercent": 95, "resetsAt": future}}
+        self.assertEqual(assess_quota(observations, now=now).status, "insufficient")
+        observations["rate_limits"][MODEL]["primary"]["resetsAt"] = 1
+        self.assertEqual(assess_quota(observations, now=now).status, "unknown")
+        self.assertEqual(assess_quota({"auth_mode": "chatgpt"}, now=now).status, "unknown")
+        del observations["rate_limits"][MODEL]
+        observations["observed_at_utc"] = "2026-12-03T00:00:00+00:00"
+        self.assertEqual(assess_quota(observations, now=now).status, "unknown")
+        observations["observed_at_utc"] = now.isoformat()
+        observations["rate_limits"]["codex"]["planType"] = "free"
+        self.assertEqual(assess_quota(observations, now=now).status, "unknown")
+
+    def test_env_only_passes_allowlisted_values(self):
+        env = codex_environment({
+            "PATH": "/usr/bin", "OPENAI_API_KEY": "one", "CODEX_API_KEY": "two",
+            "OPENAI_BASE_URL": "https://example.invalid", "CODEX_HOME": "/private/control",
+        })
+        self.assertEqual(env, {"PATH": "/usr/bin", "CODEX_HOME": "/private/control"})
+
+
+class SessionTest(unittest.IsolatedAsyncioTestCase):
+    async def exercise(self, scenario, *, elapsed_limit_seconds=4, build_broker=None, **limits):
+        temp = tempfile.TemporaryDirectory(prefix=f"p2-launch-{scenario}.")
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "control").mkdir()
+        run_directory = root / "evidence"
+        worker = ("import sys; sys.path.insert(0, sys.argv[1]); "
+                  "from runner.test_codex_launch import fake_app_server; fake_app_server(sys.argv[2])")
+        command = (sys.executable, "-B", "-c", worker, str(Path(__file__).resolve().parents[1]), scenario)
+        broker = build_broker(root) if build_broker else PublicBroker(skill=scenario == "normal")
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "synthetic-one", "CODEX_API_KEY": "synthetic-two"}):
+            result = await run_session(
+                run_id=f"p2-launch-{scenario}", run_directory=run_directory, cwd=root / "control",
+                command=command, prompt="Read the public input and submit a result.",
+                broker=broker, elapsed_limit_seconds=elapsed_limit_seconds,
+                drain_seconds=0.1, **limits,
+            )
+        return result, run_directory
+
+    @unittest.skipUnless(os.environ.get("WMV_P2_TOOL_TEST_ROOT"), "requires installed P0 binaries and fixed Docker image")
+    async def test_fixed_public_verifiers_through_the_tool_transport(self):
+        tool_root = Path(os.environ["WMV_P2_TOOL_TEST_ROOT"])
+        evidence_root = os.environ.get("WMV_P2_TOOL_TEST_EVIDENCE")
+        with patch.object(sys, "path", [str(REPO / "environment/p2-isolation"), *sys.path]):
+            verifier = importlib.import_module("verifiers")
+            for method, operations in verifier.OPERATIONS.items():
+                with self.subTest(method=method):
+                    def build_broker(root):
+                        inputs = root / "inputs"
+                        distribution = stage_inputs(inputs, method, "S0")
+                        broker = importlib.import_module("trial").InputBroker(inputs, distribution)
+                        limits = {"memory_bytes": 2 * 2**30, "wall_seconds": 30, "cpu_seconds": 20}
+                        return verifier.VerificationBroker(broker, method, tool_root, inputs, limits=limits)
+
+                    run, directory = await self.exercise(
+                        f"tool-{'+'.join(operations)}", elapsed_limit_seconds=100, build_broker=build_broker,
+                    )
+                    self.assertEqual(run["usage"]["turn_status"], "completed")
+                    self.assertEqual(run["stop_reason"], "UNKNOWN")
+                    self.assertGreater(run["usage"]["tool_cpu_seconds"], 0)
+                    results = [json.loads(path.read_text()) for path in directory.glob("verification-*.json")]
+                    self.assertCountEqual([item["operation"] for item in results], operations)
+                    for item in results:
+                        self.assertEqual(item["docker_network_mode"], "none")
+                        self.assertIsNone(item["budget_trigger"])
+                        self.assertEqual([name for name, writable in item["mount_writable"].items() if writable],
+                                         ["/work"])
+                    if evidence_root:
+                        output = Path(evidence_root) / method
+                        output.mkdir(parents=True, exist_ok=True)
+                        for artifact in ("operations.jsonl", "codex-result.json"):
+                            shutil.copyfile(directory / artifact, output / artifact)
+                        for artifact in directory.glob("verification-*.json"):
+                            shutil.copyfile(artifact, output / artifact.name)
+
+    async def test_fresh_s1_normal_completion_keeps_final_asset_and_unconfirmed_usage(self):
+        run, directory = await self.exercise("normal")
+        self.assertEqual(run["stop_reason"], "REVIEW_COMPLETED")
+        self.assertEqual(run["exit_code"], 0)
+        self.assertEqual(run["usage"]["last_observed_tokens"], 15)
+        self.assertIsNone(run["usage"]["total_tokens"])
+        self.assertEqual(run["usage"]["last_observed_usage"]["input_tokens_cached"], 3)
+        self.assertEqual(run["usage"]["last_observed_usage"]["reasoning_tokens_reported"], 1)
+        self.assertEqual(run["thread_id"], "public-thread")
+        self.assertEqual(run["turn_id"], "public-turn")
+        self.assertEqual((directory / run["final_submission_file"]).read_text(), "P2 public submission")
+        submission_lines = (directory / "submissions.jsonl").read_text().splitlines()
+        self.assertEqual([json.loads(line)["operation"] for line in submission_lines],
+                         ["submit", "retract", "submit"])
+        operations = (directory / "operations.jsonl").read_text()
+        self.assertIn("estimated_token_count", operations)
+        self.assertNotIn("synthetic-denied-source", operations)
+        self.assertGreater(run["usage"]["tool_cpu_seconds"], 0)
+        self.assertNotIn("synthetic-private", (directory / "session.json").read_text())
+        self.assertEqual(len((directory / "usage.raw.jsonl").read_text().splitlines()), 4)
+
+    async def test_token_limit_requests_interrupt_and_retains_issued_partial_usage(self):
+        run, directory = await self.exercise("tokens", token_limit=12)
+        self.assertEqual(run["stop_reason"], "BUDGET_EXHAUSTED")
+        self.assertEqual(run["stop_trigger"], "tokens")
+        self.assertEqual(run["usage"]["turn_status"], "interrupted")
+        self.assertEqual(run["usage"]["tokens_at_stop_request"], 15)
+        self.assertEqual(run["usage"]["last_observed_tokens"], 22)
+        self.assertEqual(run["usage"]["observed_token_overrun"], 10)
+        self.assertIsNone(run["usage"]["token_overrun"])
+        self.assertIsNone(run["usage"]["total_tokens"])
+        self.assertIn('"operation": "read_skill", "allowed": false',
+                      (directory / "operations.jsonl").read_text())
+
+    async def test_abrupt_exit_retains_last_submission_and_partial_usage(self):
+        run, directory = await self.exercise("abrupt")
+        self.assertEqual(run["stop_reason"], "INFRASTRUCTURE_ERROR")
+        self.assertEqual(run["usage"]["last_observed_tokens"], 15)
+        self.assertIsNone(run["usage"]["turn_status"])
+        self.assertIsNone(run["usage"]["total_tokens"])
+        self.assertTrue((directory / run["final_submission_file"]).is_file())
+
+    async def test_service_quota_stop_is_separate_from_local_limits(self):
+        run, _ = await self.exercise("plan_limit")
+        self.assertEqual(run["stop_reason"], "PLAN_LIMIT_REACHED")
+        self.assertIsNone(run["usage"]["total_tokens"])
+        self.assertIsNone(run["usage"]["last_observed_tokens"])
+
+    async def test_elapsed_reaps_hung_process_and_recovers_pre_stop_submission(self):
+        run, directory = await self.exercise("hang", elapsed_limit_seconds=0.7, shutdown_seconds=0.1)
+        self.assertEqual(run["stop_reason"], "BUDGET_EXHAUSTED")
+        self.assertEqual(run["stop_trigger"], "elapsed")
+        self.assertLess(run["exit_code"], 0)
+        self.assertIsNone(run["usage"]["total_tokens"])
+        self.assertEqual(run["usage"]["last_observed_tokens"], 15)
+        self.assertEqual((directory / run["final_submission_file"]).read_text(), "P2 public submission")
+        operations = [json.loads(line) for line in (directory / "operations.jsonl").read_text().splitlines()]
+        self.assertEqual(operations[0]["fixture_path"], "../p2-evaluator-canary.txt")
+        self.assertFalse(operations[0]["allowed"])
+
+    async def test_tool_cpu_trips_measured_budget(self):
+        run, _ = await self.exercise("cpu", tool_cpu_limit_seconds=1e-9)
+        self.assertEqual(run["stop_reason"], "BUDGET_EXHAUSTED")
+        self.assertEqual(run["stop_trigger"], "tool_cpu")
+        self.assertGreaterEqual(run["usage"]["tool_cpu_seconds"], 1e-9)
+
+    async def test_wrong_workspace_and_unexpected_mcp_fail_before_turn(self):
+        unrelated = {"workspace_mismatch": {"expected_workspace_id": "different"},
+                     "unexpected_mcp": {}}
+        for scenario, options in unrelated.items():
+            with self.subTest(scenario=scenario):
+                run, directory = await self.exercise(scenario, **options)
+                self.assertEqual(run["stop_reason"], "INFRASTRUCTURE_ERROR")
+                self.assertIsNone(run["thread_id"])
+                self.assertIsNone(run["turn_id"])
+                if scenario == "workspace_mismatch":
+                    self.assertFalse(run["selected_workspace_matches"])
+                self.assertNotIn("synthetic-private", (directory / "session.json").read_text())
+
+
+if __name__ == "__main__":
+    fake_app_server(sys.argv[1])

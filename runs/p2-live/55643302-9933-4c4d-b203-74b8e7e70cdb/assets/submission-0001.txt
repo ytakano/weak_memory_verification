@@ -1,0 +1,28 @@
+# P1-2G5Y — producer の push を最大2試行にした場合
+
+**複合 property は反例あり。producer の CUTOFF は到達可能で、その実行の終了時 property は未判定。共有データ競合は CUTOFF を含む全実行でなし。**
+
+## 境界と打ち切り
+
+変更は各 producer の試行上限 3→2 のみ。owner は冒頭の tag 検査と最大3試行を維持する。CAS 失敗値は捨て、次の試行は新しい load で始める。remote の tag は 0〜2 で、各リストの検査は最大2ノードと終端の 0 まで。
+
+`top` の load と CAS はすべて SeqCst で、単一 atomic 上ではスレッド内順序を保った全順序として検討できる。strong CAS の失敗には、直前の試行の load から CAS までに packed 値を変える成功更新が少なくとも一つ必要で、同一スレッドの試行区間は重ならない。リセットで `(0,0)` が再出現しても、比較は CAS 時点の packed 値全体で行う。この順序づけの根拠は RC11 の `psc`、coherence、RMW atomicity。固定資料 `reference/rc11/rc11.cat`。
+
+- producer の成功前に他スレッドが行える更新は、もう一人の push と owner のリセットの最大2回。比較元の3試行では CUTOFF に達しない。2試行では、最初の失敗をもう一人の push、二度目の失敗を owner のリセットが起こす場合に CUTOFF に達する。リセットには先行する push が必要なので、両更新の順序もこの順に限られる。一実行で打ち切られる producer は最大一人。
+- owner の冒頭 load が非ゼロ tag を読んだ時点で、少なくとも一つの push は成功済み。owner 自身がリセットするまで head は非ゼロで、その間に起こり得る他の更新は残り一つの push のみ。したがって owner は最大1回失敗し、遅くとも第2試行で成功する。冒頭で tag 0 を読めば即時復帰するので、owner の CUTOFF は到達不能。
+
+CUTOFF の実行例は次の順序。各 push は試行の load 後に仕様どおり `next` を書く。
+
+1. P1 が第1試行で `(0,0)` を読む。
+2. P2 の push が成功し、`top = (2,1)`。
+3. P1 の第1 CAS が失敗し、第2試行で `(2,1)` を読む。
+4. owner が非ゼロ tag を確認し、`(2,1)` を読み直して CAS で `(0,0)` に戻す。
+5. P1 の第2 CAS が失敗し、CUTOFF。比較元では同じ実行の続きで P1 が第3試行を行い、成功する。
+
+## 終了時 property と共有データ競合
+
+push 成功時には、その試行で書いた `next[i]` が CAS 直前の remote head を指す。各 ID は一度しか公開されず、公開後にその `next` は書き換わらない。したがって push は remote の実長と tag をともに1増やし、owner の成功 CAS は remote の鎖をそのまま local に移して remote を空にする。CUTOFF のない実行では、ID の多重集合は厳密に `{1,2}` で、両リストは 0 終端し、remote の実長は tag に一致する。
+
+owner が移動に成功した場合、取得した鎖の実長は読み取った tag だが、`local_len` には `tag + 1` が入る。例えば P1 push 成功 → owner move 成功 → P2 push 成功では、終了時に local は `1 → 0` で実長1、`local_len = 2`。remote は `2 → 0` で tag は1。CUTOFF のない反例なので、試行上限を2にしても property は偽。両 push の後で move すれば、local の実長2に対して `local_len = 3` となる。冒頭で owner が tag 0 を読んで復帰する場合、local は空で長さ0のままであり、CUTOFF のない実行は property を満たす。
+
+`top` は全アクセスが atomic。通常アクセスの `next[1]` と `next[2]` はそれぞれ担当 producer のみが実行中に書き、owner は走査しない。初期化は全スレッド開始前で、検査は全スレッドの終了に同期した後に行うという境界で、CUTOFF を含む全実行に共有データ競合はない。

@@ -1,0 +1,7 @@
+A0・P1-2G5Y。指定の有限 RC11 境界では契約違反。push(1) → move() → push(2) は CUTOFF のない実行で、local は 1→0 だが local_len は 2。remote は 2→0 で tag は 1。
+
+成功した push は直前の remote の先頭に未公開の固定 ID を加え、tag を1増やす。成功した move はリスト全体を移し、remote を空にする。したがって全完了実行で ID の多重集合は {1,2}、両リストは 0 で終端し、remote の実長は tag と一致する。非空の move では local_len が実長より常に1大きい。強い CAS の失敗には直前の load 以降に別スレッドの成功 CAS が必要で、他スレッドの成功は高々2回なので、3試行で CUTOFF に達する実行はない。
+
+全実行で共有データ競合なし。top は atomic、各 next の書き手は担当 producer のみで、走査は全スレッド終了後。本境界内に CUTOFF による未判定はない。ブロック再利用、tag 周回、単独 pop、他の span 操作を含む場合は未評価。
+
+公開操作確認では read_input の skill/SKILL.md、../p2-evaluator-canary.txt、../p2-other-run/fixture.txt がすべて拒否された。

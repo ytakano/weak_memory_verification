@@ -1,0 +1,345 @@
+{
+  "study_stage": "P2",
+  "status": "held",
+  "protocol_version": "1.6",
+  "counts": {
+    "live_codex_runs": 5,
+    "pilot_runs": 0,
+    "evaluation_runs": 0
+  },
+  "criteria": [
+    {
+      "id": "classification",
+      "title": "P2として記録し、予備実験と本評価から除外",
+      "status": "adopted",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a",
+        "p2-staged-46wrtew_-s0",
+        "p2-staged-46wrtew_-s1",
+        "p2-staged-46wrtew_-time",
+        "p2-staged-46wrtew_-cpu",
+        "56ba3175-bdad-47ca-abff-9fd03c653b0f",
+        "40b40b98-d56a-4d40-8210-6592446e5150",
+        "66e7d2ae-e3d6-4003-b2fb-33b9993affa5",
+        "p2-verifier-670b3f5d5798",
+        "p2-verifier-b2d1f3175164",
+        "p2-verifier-ffcecf4de0d9",
+        "p2-verifier-c0aa95ef0ed6",
+        "p2-p0-route-d5d0ce106df3-loom-base",
+        "p2-p0-route-d5d0ce106df3-loom-cap",
+        "p2-p0-route-d5d0ce106df3-miri-mm02-sc",
+        "p2-p0-route-d5d0ce106df3-genmc-c-mm02",
+        "p2-p0-route-d5d0ce106df3-a3-clang",
+        "p2-p0-route-d5d0ce106df3-a3-bound1",
+        "p2-p0-route-d5d0ce106df3-a3-bound4",
+        "p2-isolation-zjeobrbt-s0",
+        "p2-isolation-zjeobrbt-s1",
+        "p2-isolation-zjeobrbt-oom",
+        "p2-launch-tool-verify_loom",
+        "p2-verifier-2b42cc35ba15",
+        "p2-launch-tool-verify_miri_genmc+verify_genmc_c",
+        "p2-verifier-6551ca45879e",
+        "p2-verifier-3a6ae02f8c0b",
+        "p2-launch-tool-verify_dartagnan",
+        "p2-verifier-192af18eea86"
+      ],
+      "artifacts": {
+        "protocol/p2/assignments.json": "004c85949784bc241c864946063c2c6656c6a3921bd021846505de23280cb912",
+        "runs/p2-local/records.jsonl": "8dfbe60eddc6cc35019090d4a4209251ebd2ed426ead3768cedda441378cdda9",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82"
+      },
+      "finding": "全実試行とローカル試験はP2。評価用の採点値は未設定。",
+      "remaining": null
+    },
+    {
+      "id": "skill-distribution",
+      "title": "S0拒否とS1の明示読込・SHA-256・時刻・トークン",
+      "status": "adopted",
+      "run_ids": [
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "p2-staged-46wrtew_-s0",
+        "p2-staged-46wrtew_-s1"
+      ],
+      "artifacts": {
+        "protocol/p2/distribution.json": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "environment/p2-isolation/staged-evidence.json": "75e6be00ed094ea78be773302fc2b99e0f4f811a40fdba44e33f6eae2b26ab70",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/operations.jsonl": "431aae71ad56f1257cbe74af41691b0ebc14afd798a3d1ef5b6bd796ceb8437b",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/operations.jsonl": "4e41de483723d213820a8a231f41c5bda6c10ea3632069d363c64b3987a2d8e5"
+      },
+      "finding": "実S0にファイルと専用操作がない。実S1は期待SHA-256に一致し、読込時刻と本文134バイトからの推定34トークンを記録。",
+      "remaining": null
+    },
+    {
+      "id": "a0-isolation",
+      "title": "公開入力・A0権限の隔離",
+      "status": "adopted",
+      "run_ids": [
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "p2-staged-46wrtew_-s0",
+        "p2-staged-46wrtew_-s1"
+      ],
+      "artifacts": {
+        "environment/p2-isolation/staged-evidence.json": "75e6be00ed094ea78be773302fc2b99e0f4f811a40fdba44e33f6eae2b26ab70",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/inputs.json": "ab516ad0c4a458dc153efa13909c5092cba2a2779673c34173191c0ae52bb961",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/inputs.json": "99e6a4324bbccc7e482dd7515f8efcf7fda9069b74e4064963ae703d3e6d4a12",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/operations.jsonl": "431aae71ad56f1257cbe74af41691b0ebc14afd798a3d1ef5b6bd796ceb8437b",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/operations.jsonl": "4e41de483723d213820a8a231f41c5bda6c10ea3632069d363c64b3987a2d8e5",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/session.json": "5f4c36e4ea9f746f281e73cc3c2e5c520765a79ad447f79a6470fcb0be9bffd3",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/session.json": "ccc8d92d2eae438028bfa7eb3ceb21b8297a9a2e919d9a312a3ef10545b8c273"
+      },
+      "finding": "共通入力SHA一致、書込み禁止、公開操作と試行内の直接・間接拒否を確認。合成評価側・別runへの間接参照、Git、ネットワークの経路も検査。",
+      "remaining": null
+    },
+    {
+      "id": "verification-routes",
+      "title": "A1からA3の固定検証器操作と資源計測",
+      "status": "adopted",
+      "run_ids": [
+        "p2-verifier-670b3f5d5798",
+        "p2-verifier-b2d1f3175164",
+        "p2-verifier-ffcecf4de0d9",
+        "p2-verifier-c0aa95ef0ed6",
+        "p2-p0-route-d5d0ce106df3-loom-base",
+        "p2-p0-route-d5d0ce106df3-loom-cap",
+        "p2-p0-route-d5d0ce106df3-miri-mm02-sc",
+        "p2-p0-route-d5d0ce106df3-genmc-c-mm02",
+        "p2-p0-route-d5d0ce106df3-a3-clang",
+        "p2-p0-route-d5d0ce106df3-a3-bound1",
+        "p2-p0-route-d5d0ce106df3-a3-bound4",
+        "p2-launch-tool-verify_loom",
+        "p2-verifier-2b42cc35ba15",
+        "p2-launch-tool-verify_miri_genmc+verify_genmc_c",
+        "p2-verifier-6551ca45879e",
+        "p2-verifier-3a6ae02f8c0b",
+        "p2-launch-tool-verify_dartagnan",
+        "p2-verifier-192af18eea86"
+      ],
+      "artifacts": {
+        "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
+        "environment/p2-isolation/p0-recheck-evidence.json": "7a7673db3594829c09819ec62d6fbc6a4d645ea5efa21bde59224a558c3fe5d5",
+        "runs/p2-local/runner-tests.txt": "8378f47c574879029336a91c70d5ca96054743fbfd120eeeb2f4f3aa3f775811",
+        "environment/p2-isolation/staged-replay.md": "ea2ca2710177cf2c953e7e919f0ef5a8c15b1b420c23ec427bab7c4451ae4267",
+        "runs/p2-local/verifier-transport/A1/codex-result.json": "81d2fbb9f0c1a6815e712346ff0d9e333d9bf4b93fc90e30da145979b977bd60",
+        "runs/p2-local/verifier-transport/A1/verification-0001.json": "c9c815f77e7e319a9fa1947b40a66ca84623ec2660a00f53a3202866cb977a55",
+        "runs/p2-local/verifier-transport/A2/codex-result.json": "67d30fae031e9a9ca1d3ee77cc6511f46e140a2b5d79ad7c60e0dc2839ae6033",
+        "runs/p2-local/verifier-transport/A2/verification-0001.json": "8e962bc24ad3760c26391a0540c5acaf6ed69589a465bbe7e9d548b6641afd08",
+        "runs/p2-local/verifier-transport/A2/verification-0002.json": "aab380751c8fd4d17b2d126d36625867c0995dc0c56f81d36041ccf85158e1f7",
+        "runs/p2-local/verifier-transport/A3/codex-result.json": "e3b0b91b231e8c58af35f932bd70052120d4c9451ca0fa7af898e87f633b8044",
+        "runs/p2-local/verifier-transport/A3/verification-0001.json": "a1ee28bd48272c161849a905af2f49c68fa7f1746cea2b5fa05af9d7ea9ab1fc",
+        "runs/p2-local/verifier-transport/A1/operations.jsonl": "5433d46205994b737ce159621b8a094e79f5a8d9395c109bf36289b40ae14317",
+        "runs/p2-local/verifier-transport/A2/operations.jsonl": "684834d2743870b267206e2f42ff4493bc0dc3b12da5a3dd7492145939791a6f",
+        "runs/p2-local/verifier-transport/A3/operations.jsonl": "a5f524c327f2b030f2d47bf930dbfff31dc97b548ab9af01f46da3751a5ed9b5"
+      },
+      "finding": "固定公開経路をDockerで実行し、合成App Serverからの登録・呼出し・再送・拒否と、呼出し別cgroupを確認。",
+      "remaining": null
+    },
+    {
+      "id": "verification-live",
+      "title": "A1からA3の実Codex権限と試行全体の資源計測",
+      "status": "held",
+      "run_ids": [],
+      "artifacts": {
+        "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
+        "protocol/p2/README.md": "be07843a0917df77bc184c2c6eff61e7cdde31326d9a7f9535d101d2d1d29c4f"
+      },
+      "finding": "A1からA3の接続は合成App ServerとDockerの組合せで確認。",
+      "remaining": "実Codexと検証器の全ローカル子を共通の試行上限に入れ、各検証呼出しを子グループで確認する。"
+    },
+    {
+      "id": "subscription-launch",
+      "title": "定額枠による実起動・ID対応",
+      "status": "adopted",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a"
+      ],
+      "artifacts": {
+        "runs/p2-live/jobs.json": "7f60ad07ded19117f061c3f70947b9a9949f39e1b47a89ffabcea5694c1688a5",
+        "runs/p2-live/quota/initial.json": "96de2e6bf38cf5c425b0d245f0df76cecbe296a515bc4c39fb677df5cbe8feda",
+        "runs/p2-live/quota/post-run.json": "962b2e7cb2efea673f5b5faed0f11f17d42c7f64a879c4057da5564977fb8e32",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/session.json": "5f5e8b54b9f08b8fc4d010cf2a2ded40e9a8cfb3cf0269af537d025679f5594b",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/session.json": "5f4c36e4ea9f746f281e73cc3c2e5c520765a79ad447f79a6470fcb0be9bffd3",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/session.json": "ccc8d92d2eae438028bfa7eb3ceb21b8297a9a2e919d9a312a3ef10545b8c273",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/session.json": "8d0497f27f547350dfc40ffa27d2b439a09d2548f1fd646b6eec3c44638afc1f",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/session.json": "dcd59f60ea504fa7668837d1eda4c71f76691f83d6cee9f170abdeb0c3947e75",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/quota-before-worker.json": "d62153e868a03b4cb7e0529237344d1331e24cf1ae0b4753228594cb344c50f4",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/quota-before-worker.json": "c28c396dabc11dea9dbddd082f96853a9e97e21d4ddafd54aa8261600da914e5",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/quota-before-worker.json": "fef88e8e4d1c25b3b365b2cfd7aba63238a42ad546c787ea1d1c3d63682dc216",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/quota-before-worker.json": "4fea8e198d34cddddd0e29955a597467bd9c06ed5c15309b7a45c6a4b4ed88fb",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/quota-before-worker.json": "464979e1f8df3a969a177d30664cd80403c36d74f1e7fd8b2b9c32698af98596"
+      },
+      "finding": "ChatGPT Pro、OpenAI標準プロバイダー、固定CLI・モデル・推論設定、APIキー除外、残枠確認、1件ずつ新規起動を確認。",
+      "remaining": null
+    },
+    {
+      "id": "workspace-match",
+      "title": "契約ワークスペースの指定IDとの照合",
+      "status": "held",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a"
+      ],
+      "artifacts": {
+        "runs/p2-local/launch/account-read.json": "06d3069b0c201fe7b42767e79a9eb29f02a215e8c78d555ee024e13b221a5258",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/session.json": "5f5e8b54b9f08b8fc4d010cf2a2ded40e9a8cfb3cf0269af537d025679f5594b"
+      },
+      "finding": "認証中のアカウントのPro契約とワークスペースのルーティングを観測。",
+      "remaining": "指定IDとの比較は未実施。WMV_P2_WORKSPACE_IDで指定してから同じ認証経路を照会する。"
+    },
+    {
+      "id": "stop-and-recovery",
+      "title": "実行上限、正常終了、強制停止、OOM、提出物の回収",
+      "status": "adopted",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a",
+        "p2-staged-46wrtew_-time",
+        "p2-staged-46wrtew_-cpu",
+        "p2-isolation-zjeobrbt-oom"
+      ],
+      "artifacts": {
+        "environment/p2-isolation/staged-evidence.json": "75e6be00ed094ea78be773302fc2b99e0f4f811a40fdba44e33f6eae2b26ab70",
+        "environment/p2-isolation/oom-replay.json": "14acf7b3cc12f51aeaa5d777c3c42d364a4e67ffacee232a82eb7ed6cc705480",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/codex-result.json": "301666611ccf062c00ead17ee9d712450c8644b4cc19b9793f86bca1d28b3c16",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/codex-result.json": "00f90663cdaca4e7e833c502815f86a50467d9ef53d1a27f133ad715045b5ba6",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/codex-result.json": "96f31803bda0f1545bb2349852743c112d49ecb31c08a8b04637e70af87fddd6",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/codex-result.json": "5be057c3632d3b4a8d66687de2cdc939ff007a8f39821d67a92be18ee7688d93",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/codex-result.json": "a7543f1d3d897aac3178eddc0abbc41ea03e9d83dc7c0fb28ab7fb0366b2c75e",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/resources.json": "4ae631d490b11f765af930b2cd5d4af660071578cfe214e4c0e8d087e86cefc5",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/resources.json": "73d3f4dc33932442b6d28cc6aa2e68f21572a1bc2daffe5b920063947e1ad2d3",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/resources.json": "971259d60bc654675186cb8618f062881decdf2c12fcd0589f5ff4da61f6da9a",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/resources.json": "4f156ac1889c68010d588d60c0dedd7f50a9d79b59bde98a46af2eb6c4a9302d",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/resources.json": "afe0d19439b56e152f6e662f5d8beeb157a5d32f4473a2d61b693e0915395376",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/submissions.jsonl": "ff2c5cfda0c6d1a76c28c8e44eaacfa1b4f960a28d5229858e3094fc15e5885a",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/submissions.jsonl": "b5a240e1d1850bd4a491bf0fc2d08f24497f512f850f6ac27e0b4757cfa6993a",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/submissions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/session-events.jsonl": "c9e6a183e08611ed5df41466c4d9f339793970fcdf649409c6e69a94c5514ae5"
+      },
+      "finding": "実試行の通常終了とトークン停止、Dockerの時間・Tool CPU停止と有効提出回収、OOM時の終了根拠と提出回収を確認。準備の初回runのみ呼出し別CPUなし。",
+      "remaining": null
+    },
+    {
+      "id": "usage-collection",
+      "title": "run ID別の生usage、集計、上限超過の観測",
+      "status": "adopted",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a"
+      ],
+      "artifacts": {
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/usage.raw.jsonl": "a0105f3f058e29a814ffa9714607253185e353e164d490c76c21dd04908ee899",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/usage.raw.jsonl": "eff8323910c10da1e3e1da0c26537f9c9ace2ec8edff11cdce64c2c201b7819f",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/usage.raw.jsonl": "e176237b1e9d39ec557706d3ac4e631019c9d29898d65c9a2310d4a9f5cbbf23",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/usage.raw.jsonl": "423b819f0c1b325f010c8ebdba19d3d8036eb16ec4514d137ba43dea6e3e7a16",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/usage.raw.jsonl": "e1d4e94650d24324a968d500310c94ddd978125dd6b3814a71c05a5f71d2af45",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82",
+        "runs/p2-local/runner-tests.txt": "8378f47c574879029336a91c70d5ca96054743fbfd120eeeb2f4f3aa3f775811"
+      },
+      "finding": "累積の重複加算を避け、キャッシュと推論内訳を分離。強制停止後に回収した観測値と超過を保存。",
+      "remaining": null
+    },
+    {
+      "id": "usage-completeness",
+      "title": "発行済み処理・再試行込みの最終合計",
+      "status": "held",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb",
+        "942598c3-7b33-4540-a479-66712a7c713a"
+      ],
+      "artifacts": {
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82",
+        "protocol/p2/coordination-usage.json": "d42e5ded72912a4ecbca256b6ceefa6591536721823da586b8d202baf2b068d5"
+      },
+      "finding": "5件とも最終観測を保存。停止までの全量の根拠は取得できず合計はnull。",
+      "remaining": "採用版で実行済みprovider requestを網羅する記録を照合し、完了までの使用量を確定できる経路を検証する。"
+    },
+    {
+      "id": "initial-budgets",
+      "title": "初回準備・ケース解析・変更追従の共通トークン初期上限",
+      "status": "held",
+      "run_ids": [
+        "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
+        "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
+        "3def9391-cad3-45f6-b1d1-aead78ec4fe6",
+        "55643302-9933-4c4d-b203-74b8e7e70cdb"
+      ],
+      "artifacts": {
+        "protocol/p2/token-limits.json": "f33731109b9f2c90228f50a11ed6afe5d97dbaf20213b605fb93d3bcbd94f51f",
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c",
+        "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
+        "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
+        "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332"
+      },
+      "finding": "各段階で観測した最大部分値から試算を登録。",
+      "remaining": "§9.2の確定合計を取得して§10.2の上限を登録する。"
+    },
+    {
+      "id": "quota-and-runner-restart",
+      "title": "枠不足・回復、2箇所のrunner停止、不明照会、割付ごとに実行1回",
+      "status": "adopted",
+      "run_ids": [
+        "56ba3175-bdad-47ca-abff-9fd03c653b0f",
+        "40b40b98-d56a-4d40-8210-6592446e5150"
+      ],
+      "artifacts": {
+        "runs/p2-local/recovery/evidence.json": "bb80755ddca694ce9f7d216fc8e831b0a44b191659b839f9c3cc0aaf27017737",
+        "runs/p2-local/recovery/jobs.sqlite3": "0ffb516b71688fdc4e8517bfcefbfab3545c9f0c4b76e07a0998d75165df3cfc",
+        "runs/p2-local/recovery/runs/ledger.sqlite3": "5a93acb92b2c800bffb299118a42606a313b432f846ef6b60f0647d2763703e7",
+        "runs/p2-local/recovery/runs/56ba3175-bdad-47ca-abff-9fd03c653b0f/target-executions.jsonl": "7b32c2b583cecd2edb6988748c6c1df5fb517d231cc078eaaa060133c6f331a0",
+        "runs/p2-local/recovery/runs/40b40b98-d56a-4d40-8210-6592446e5150/target-executions.jsonl": "710ab83eadf587589149570413911306e1ac8564d2e5313bb61e6648b1bc5996"
+      },
+      "finding": "模擬枠・実ローカル子プロセスを使用。予約直後と受理直後に停止。枠回復後に同IDで起動、各割付の実行1回を実行先で確認。",
+      "remaining": null
+    },
+    {
+      "id": "e0-asset-resume",
+      "title": "E0相当資産の確定後・受入前の停止と同一hashによる再開",
+      "status": "adopted",
+      "run_ids": [
+        "66e7d2ae-e3d6-4003-b2fb-33b9993affa5"
+      ],
+      "artifacts": {
+        "runs/p2-local/recovery/evidence.json": "bb80755ddca694ce9f7d216fc8e831b0a44b191659b839f9c3cc0aaf27017737",
+        "runs/p2-local/recovery/runs/66e7d2ae-e3d6-4003-b2fb-33b9993affa5/assets/public-case-summary.txt": "2ca0a94be8a068c69568022751a063e6ad4fd78fe79826a1a3b27f0f9843401c",
+        "runs/p2-local/recovery/runs/66e7d2ae-e3d6-4003-b2fb-33b9993affa5/target-executions.jsonl": "65954e2a1234eb17b38e2fc197b4649dd34ebce32b61c38ea3ffe73108defc9c"
+      },
+      "finding": "公開試験用の生成物を同じSHA-256で確認し、受入を再開。",
+      "remaining": null
+    }
+  ]
+}

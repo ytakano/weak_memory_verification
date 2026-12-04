@@ -1,0 +1,23 @@
+test_env_only_passes_allowlisted_values (runner.test_codex_launch.QuotaTest.test_env_only_passes_allowlisted_values) ... ok
+test_only_fresh_paid_observations_with_valid_windows_allow_launch (runner.test_codex_launch.QuotaTest.test_only_fresh_paid_observations_with_valid_windows_allow_launch) ... ok
+test_abrupt_exit_retains_last_submission_and_partial_usage (runner.test_codex_launch.SessionTest.test_abrupt_exit_retains_last_submission_and_partial_usage) ... ok
+test_elapsed_reaps_hung_process_and_recovers_pre_stop_submission (runner.test_codex_launch.SessionTest.test_elapsed_reaps_hung_process_and_recovers_pre_stop_submission) ... ok
+test_fresh_s1_normal_completion_keeps_final_asset_and_unconfirmed_usage (runner.test_codex_launch.SessionTest.test_fresh_s1_normal_completion_keeps_final_asset_and_unconfirmed_usage) ... ok
+test_service_quota_stop_is_separate_from_local_limits (runner.test_codex_launch.SessionTest.test_service_quota_stop_is_separate_from_local_limits) ... ok
+test_token_limit_requests_interrupt_and_retains_issued_partial_usage (runner.test_codex_launch.SessionTest.test_token_limit_requests_interrupt_and_retains_issued_partial_usage) ... ok
+test_tool_cpu_trips_measured_budget (runner.test_codex_launch.SessionTest.test_tool_cpu_trips_measured_budget) ... ok
+test_wrong_workspace_and_unexpected_mcp_fail_before_turn (runner.test_codex_launch.SessionTest.test_wrong_workspace_and_unexpected_mcp_fail_before_turn) ... ok
+test_cumulative_updates_replays_and_inner_counts (runner.test_app_usage.UsageMonitorTest.test_cumulative_updates_replays_and_inner_counts) ... ok
+test_forced_stop_without_terminal_preserves_partial_usage_and_delta (runner.test_app_usage.UsageMonitorTest.test_forced_stop_without_terminal_preserves_partial_usage_and_delta) ... ok
+test_interrupted_turn_can_be_finalized_after_usage_is_drained (runner.test_app_usage.UsageMonitorTest.test_interrupted_turn_can_be_finalized_after_usage_is_drained) ... ok
+test_missing_notifications_have_no_total_even_after_turn_completion (runner.test_app_usage.UsageMonitorTest.test_missing_notifications_have_no_total_even_after_turn_completion) ... ok
+test_multiple_registered_turns_hold_thread_totals (runner.test_app_usage.UsageMonitorTest.test_multiple_registered_turns_hold_thread_totals) ... ok
+test_normal_completion_waits_for_external_coverage_evidence (runner.test_app_usage.UsageMonitorTest.test_normal_completion_waits_for_external_coverage_evidence) ... ok
+test_other_threads_and_unregistered_turns_are_ignored (runner.test_app_usage.UsageMonitorTest.test_other_threads_and_unregistered_turns_are_ignored) ... ok
+test_partial_and_inconsistent_notifications_preserve_observed_lower_bound (runner.test_app_usage.UsageMonitorTest.test_partial_and_inconsistent_notifications_preserve_observed_lower_bound) ... ok
+test_zero_reported_usage_is_distinct_from_missing_usage (runner.test_app_usage.UsageMonitorTest.test_zero_reported_usage_is_distinct_from_missing_usage) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.003s
+
+OK

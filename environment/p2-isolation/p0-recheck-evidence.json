@@ -1,0 +1,189 @@
+{
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "execution_environment": "host process, fixed public inputs and trusted commands only",
+  "input_sha256": {
+    "litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+    "litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+  },
+  "p0_versions_sha256": "cffb3e383c5837300568c3f78f5f7114f047cbd17e40a7e011f797d958282d7d",
+  "pinned_tool_sha256": {
+    "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+    "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+    "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+    "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7",
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2",
+    "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+    "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec",
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "record_type": "trusted_local_tool_diagnostics",
+  "runs": [
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/loom-target/debug/litmus",
+        "3"
+      ],
+      "environment_overrides": {
+        "LOOM_CHECKPOINT_INTERVAL": "20000",
+        "LOOM_MAX_BRANCHES": "1000"
+      },
+      "exit_code": 0,
+      "method": "A1",
+      "run_id": "p2-p0-route-d5d0ce106df3-loom-base",
+      "started_at": "2026-12-04T14:10:37.628898+00:00",
+      "stdout_stderr": "Builder { max_threads: 5, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }\n INFO loom::model: Completed in 99 iterations\nwall_sec=0.02 user_cpu_sec=0.01 system_cpu_sec=0.00 max_rss_kib=4736\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/loom-target/debug/litmus",
+        "3"
+      ],
+      "environment_overrides": {
+        "LOOM_CHECKPOINT_INTERVAL": "1",
+        "LOOM_MAX_BRANCHES": "1000",
+        "LOOM_MAX_PERMUTATIONS": "2"
+      },
+      "exit_code": 0,
+      "method": "A1",
+      "run_id": "p2-p0-route-d5d0ce106df3-loom-cap",
+      "started_at": "2026-12-04T14:10:37.654134+00:00",
+      "stdout_stderr": "Builder { max_threads: 5, max_branches: 1000, max_permutations: Some(2), max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 1, expect_explicit_explore: false, location: false, log: false }\n INFO loom::model: \n INFO loom::model:  ================== Iteration 1 ==================\n INFO loom::model: \n INFO loom::model: \n INFO loom::model:  ================== Iteration 2 ==================\n INFO loom::model: \nwall_sec=0.00 user_cpu_sec=0.00 system_cpu_sec=0.00 max_rss_kib=4864\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/miri-target/debug/miri",
+        "--sysroot",
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/miri-sysroot",
+        "--edition=2021",
+        "--cfg",
+        "p0_miri",
+        "-Zmiri-disable-stacked-borrows",
+        "-Zmiri-genmc",
+        "-Zmiri-genmc-verbose",
+        "-Zmiri-genmc-print-genmc-output",
+        "-Zmiri-disable-weak-memory-emulation",
+        "/tmp/p2-isolation-p0._yky45pd/inputs/litmus.rs"
+      ],
+      "environment_overrides": {
+        "LD_LIBRARY_PATH": "/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib:/tmp/weak-memory-p0-tools.KU9CQUIn/miri-toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+        "P0_MM_CASE": "2"
+      },
+      "exit_code": 0,
+      "method": "A2",
+      "run_id": "p2-p0-route-d5d0ce106df3-miri-mm02-sc",
+      "started_at": "2026-12-04T14:10:37.657968+00:00",
+      "stdout_stderr": "Running GenMC Verification...\nVerification complete with 3 executions. No errors found.\nVerification took 0.12s.\nwall_sec=0.16 user_cpu_sec=0.13 system_cpu_sec=0.03 max_rss_kib=130176\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc-build/bin/genmc",
+        "--rc11",
+        "--disable-mm-detector",
+        "--disable-spin-assume",
+        "--output-llvm-after=/tmp/p2-isolation-p0._yky45pd/genmc.ll",
+        "--",
+        "-std=c11",
+        "-DCASE=2",
+        "/tmp/p2-isolation-p0._yky45pd/inputs/litmus.c"
+      ],
+      "environment_overrides": {
+        "LD_LIBRARY_PATH": "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/x86_64-linux-gnu:/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib"
+      },
+      "exit_code": 42,
+      "method": "A2",
+      "run_id": "p2-p0-route-d5d0ce106df3-genmc-c-mm02",
+      "started_at": "2026-12-04T14:10:37.821601+00:00",
+      "stdout_stderr": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nError: Safety violation!\nEvent (0, 7) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 4): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 5): Rna (result[0], 0) [(1, 3)] litmus.c:182\n\t(0, 6): Rna (result[1], 0) [(2, 3)] litmus.c:182\n\t(0, 7): ERROR litmus.c:182\n<0, 1> left:\n\t(1, 1): Wrlx (x, 1) litmus.c:92\n\t(1, 2): Rrlx (y, 0) [INIT] litmus.c:96\n\t(1, 3): Wna (result[0], 0) litmus.c:100\n\t(1, 4): THREAD_END\n<0, 2> right:\n\t(2, 1): Wrlx (y, 1) litmus.c:92\n\t(2, 2): Rrlx (x, 0) [INIT] litmus.c:96\n\t(2, 3): Wna (result[1], 0) litmus.c:104\n\t(2, 4): THREAD_END\n\nAssertion violation: result[0] != 0 || result[1] != 0\n*** Estimation unsuccessful.\nCommand exited with non-zero status 42\nwall_sec=0.06 user_cpu_sec=0.02 system_cpu_sec=0.03 max_rss_kib=95232\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/usr/bin/clang-18",
+        "-std=c11",
+        "-O0",
+        "-g",
+        "-S",
+        "-emit-llvm",
+        "-fno-discard-value-names",
+        "-DCASE=91",
+        "/tmp/p2-isolation-p0._yky45pd/inputs/litmus.c",
+        "-o",
+        "/tmp/p2-isolation-p0._yky45pd/dartagnan.ll"
+      ],
+      "environment_overrides": {},
+      "exit_code": 0,
+      "method": "A3",
+      "run_id": "p2-p0-route-d5d0ce106df3-a3-clang",
+      "started_at": "2026-12-04T14:10:37.885188+00:00",
+      "stdout_stderr": "wall_sec=0.03 user_cpu_sec=0.01 system_cpu_sec=0.02 max_rss_kib=85248\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/jdk/bin/java",
+        "-jar",
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/dartagnan.jar",
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat",
+        "--target=c11",
+        "--bound=1",
+        "--bound.save=/tmp/p2-isolation-p0._yky45pd/bound1.csv",
+        "--solver=z3",
+        "--method=eager",
+        "--property=program_spec,cat_spec,termination",
+        "/tmp/p2-isolation-p0._yky45pd/dartagnan.ll"
+      ],
+      "effective_bound_csv": "45,2,@litmus.c#148\n",
+      "environment_overrides": {
+        "DAT3M_HOME": "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m",
+        "DAT3M_OUTPUT": "/tmp/p2-isolation-p0._yky45pd/a3-output1",
+        "LD_LIBRARY_PATH": "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs",
+        "logLevel": "INFO"
+      },
+      "exit_code": 1,
+      "method": "A3",
+      "requested_bound": 1,
+      "run_id": "p2-p0-route-d5d0ce106df3-a3-bound1",
+      "started_at": "2026-12-04T14:10:37.923302+00:00",
+      "stdout_stderr": "[04.12.2026] 23:10:38 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 23:10:38 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 23:10:38 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[04.12.2026] 23:10:38 [INFO] Dartagnan.main - CAT file path: /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat\n[04.12.2026] 23:10:38 [INFO] Dartagnan.main - Program path: /tmp/p2-isolation-p0._yky45pd/dartagnan.ll\n[04.12.2026] 23:10:38 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[04.12.2026] 23:10:38 [INFO] Compilation.run - Program compiled to C11\n[04.12.2026] 23:10:38 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[04.12.2026] 23:10:38 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[04.12.2026] 23:10:38 [INFO] LoopUnrolling.run - Program unrolled 1 times\n[04.12.2026] 23:10:38 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[04.12.2026] 23:10:38 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[04.12.2026] 23:10:38 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 36\n\t#Annotations: 3\n\t#Stores: 1\n\t#Loads: 2\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[04.12.2026] 23:10:38 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[04.12.2026] 23:10:39 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.012 secs\n[04.12.2026] 23:10:39 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[04.12.2026] 23:10:39 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[04.12.2026] 23:10:39 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.021 secs\n[04.12.2026] 23:10:39 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.018 secs\n[04.12.2026] 23:10:39 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 29\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 166|194|0\n\t#must|may rf edges: 0|2\n\t#must|may co edges: 1|1\n===========================================\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.016 secs\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 28\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 8\n[04.12.2026] 23:10:39 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[04.12.2026] 23:10:39 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[04.12.2026] 23:10:39 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 2\n[04.12.2026] 23:10:39 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[04.12.2026] 23:10:39 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[04.12.2026] 23:10:39 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[04.12.2026] 23:10:39 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[04.12.2026] 23:10:39 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 8\n[04.12.2026] 23:10:39 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[04.12.2026] 23:10:39 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[04.12.2026] 23:10:39 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[04.12.2026] 23:10:39 [INFO] AssumeSolver.verify - Starting first solver.check()\n[04.12.2026] 23:10:39 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[04.12.2026] 23:10:39 [INFO] AssumeSolver.verify - Starting second solver.check()\n[04.12.2026] 23:10:39 [INFO] AssumeSolver.verify - Verification finished with result UNKNOWN\nTest: /tmp/p2-isolation-p0._yky45pd/dartagnan.ll\nResult: UNKNOWN\nReason: Not fully unrolled loops\nDetails:\n\tT0:main -> @litmus.c#148\t(E21)\nTime: 0.555 secs\nCommand exited with non-zero status 1\nwall_sec=1.48 user_cpu_sec=3.87 system_cpu_sec=0.25 max_rss_kib=204604\n",
+      "study_stage": "P2"
+    },
+    {
+      "command": [
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/jdk/bin/java",
+        "-jar",
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/dartagnan.jar",
+        "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat",
+        "--target=c11",
+        "--bound=4",
+        "--bound.save=/tmp/p2-isolation-p0._yky45pd/bound4.csv",
+        "--solver=z3",
+        "--method=eager",
+        "--property=program_spec,cat_spec,termination",
+        "/tmp/p2-isolation-p0._yky45pd/dartagnan.ll"
+      ],
+      "effective_bound_csv": "45,4,@litmus.c#148\n",
+      "environment_overrides": {
+        "DAT3M_HOME": "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m",
+        "DAT3M_OUTPUT": "/tmp/p2-isolation-p0._yky45pd/a3-output4",
+        "LD_LIBRARY_PATH": "/tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/dartagnan/target/libs",
+        "logLevel": "INFO"
+      },
+      "exit_code": 0,
+      "method": "A3",
+      "requested_bound": 4,
+      "run_id": "p2-p0-route-d5d0ce106df3-a3-bound4",
+      "started_at": "2026-12-04T14:10:39.404932+00:00",
+      "stdout_stderr": "[04.12.2026] 23:10:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 23:10:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 23:10:39 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[04.12.2026] 23:10:39 [INFO] Dartagnan.main - CAT file path: /tmp/weak-memory-p0-tools.KU9CQUIn/dat3m/cat/rc11.cat\n[04.12.2026] 23:10:39 [INFO] Dartagnan.main - Program path: /tmp/p2-isolation-p0._yky45pd/dartagnan.ll\n[04.12.2026] 23:10:40 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[04.12.2026] 23:10:40 [INFO] Compilation.run - Program compiled to C11\n[04.12.2026] 23:10:40 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[04.12.2026] 23:10:40 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[04.12.2026] 23:10:40 [INFO] LoopUnrolling.run - Program unrolled 4 times\n[04.12.2026] 23:10:40 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[04.12.2026] 23:10:40 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[04.12.2026] 23:10:40 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 60\n\t#Annotations: 3\n\t#Stores: 4\n\t#Loads: 5\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[04.12.2026] 23:10:40 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[04.12.2026] 23:10:40 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.015 secs\n[04.12.2026] 23:10:40 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[04.12.2026] 23:10:40 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[04.12.2026] 23:10:40 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.022 secs\n[04.12.2026] 23:10:40 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.023 secs\n[04.12.2026] 23:10:40 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 362\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 1245|1487|0\n\t#must|may rf edges: 0|8\n\t#must|may co edges: 10|10\n===========================================\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.016 secs\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 242\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 29\n[04.12.2026] 23:10:40 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[04.12.2026] 23:10:40 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[04.12.2026] 23:10:40 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 7\n[04.12.2026] 23:10:40 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[04.12.2026] 23:10:40 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[04.12.2026] 23:10:40 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[04.12.2026] 23:10:40 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[04.12.2026] 23:10:40 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 29\n[04.12.2026] 23:10:40 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[04.12.2026] 23:10:40 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[04.12.2026] 23:10:40 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[04.12.2026] 23:10:40 [INFO] AssumeSolver.verify - Starting first solver.check()\n[04.12.2026] 23:10:40 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[04.12.2026] 23:10:40 [INFO] AssumeSolver.verify - Starting second solver.check()\n[04.12.2026] 23:10:40 [INFO] AssumeSolver.verify - Verification finished with result PASS\nTest: /tmp/p2-isolation-p0._yky45pd/dartagnan.ll\nResult: PASS\nTime: 0.562 secs\nwall_sec=1.44 user_cpu_sec=3.89 system_cpu_sec=0.24 max_rss_kib=200836\n",
+      "study_stage": "P2"
+    }
+  ],
+  "study_stage": "P2",
+  "tool_memory_scope": "GNU time ru_maxrss of the invocation, Linux KiB",
+  "translated_ir_sha256": {
+    "dartagnan": "63b8489f3e6aee9cbe61dd0fa499d36846b2c57491633aa9ec13ab335510111e",
+    "genmc-c": "103d3c36cee06efc76a87205d8c2995ac5e3bd4eadf1ec51113e52681af6ccc1"
+  }
+}

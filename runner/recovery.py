@@ -137,7 +137,9 @@ class Ledger:
                 return
             result = json.loads(row["result_json"])
             checks = None
-            if row["stage"] == "E0":
+            if row["stage"] == "E0" or (
+                row["stage"] == "P2" and json.loads(row["assignment_json"]).get("phase") == "preparation"
+            ):
                 assets = result.get("assets")
                 checks = {"manifest_present": assets is not None, "files": []}
                 asset_directory = self.directory / run_id / "assets"
@@ -187,8 +189,10 @@ def reconcile(
     stage: str,
     quota: QuotaObservation,
     checkpoint: Callable[[str, str], None] | None = None,
+    *,
+    new_start_limit: int | None = None,
 ):
-    """Refresh every assignment in a frozen stage; call again to poll or resume."""
+    """Refresh a frozen stage. A capped controller checks all existing jobs before admission."""
     assignments = manifest["assignments"]
     identifiers = [assignment["assignment_id"] for assignment in assignments]
     if any(not isinstance(key, str) or not key for key in identifiers):
@@ -200,8 +204,12 @@ def reconcile(
         raise ValueError(f"manifest has no assignments for stage {stage!r}")
     if quota.status not in ("available", "insufficient", "unknown"):
         raise ValueError("unrecognized quota observation")
+    if new_start_limit is not None and (type(new_start_limit) is not int or new_start_limit < 0):
+        raise ValueError("new start limit must be a nonnegative integer")
     ledger.bind(manifest, backend.identity)
     ledger.record_quota(stage, quota)
+    pending = []
+    occupied = False
     for assignment in stage_assignments:
         row = ledger.reserve(assignment)
         run_id = row["run_id"]
@@ -214,26 +222,48 @@ def reconcile(
             status = backend.lookup(run_id)
         except BackendError as error:
             ledger.defer(run_id, "lookup_retry", str(error))
+            occupied = True
             continue
-        if status is None:
-            if row["state"] in ("accepted", "running"):
-                ledger.defer(run_id, "lookup_retry", "recorded job missing from backend")
+        if status is not None:
+            _record_status(ledger, run_id, status, checkpoint)
+            occupied = occupied or status.state != "finished"
+        elif row["state"] in ("accepted", "running"):
+            ledger.defer(run_id, "lookup_retry", "recorded job missing from backend")
+            occupied = True
+        elif quota.status != "available":
+            ledger.defer(run_id, "waiting_quota")
+        elif new_start_limit is None:
+            _request_job(ledger, backend, run_id, assignment, checkpoint)
+        else:
+            pending.append((run_id, assignment))
+    if new_start_limit is not None:
+        remaining = 0 if occupied else new_start_limit
+        for run_id, assignment in pending:
+            if remaining == 0:
+                ledger.defer(run_id, "waiting_launch_slot")
                 continue
-            if quota.status != "available":
-                ledger.defer(run_id, "waiting_quota")
-                continue
-            if checkpoint is not None:
-                checkpoint("before_acceptance", run_id)
-            try:
-                status = backend.accept(run_id, assignment)
-            except BackendError as error:
-                ledger.defer(run_id, "acceptance_unknown", str(error))
-                continue
-            if checkpoint is not None:
-                checkpoint("after_acceptance", run_id)
-        ledger.observe_job(run_id, status)
-        if status.state == "finished":
-            if checkpoint is not None:
-                checkpoint("after_terminal_record", run_id)
-            ledger.verify_for_grading(run_id)
+            status = _request_job(ledger, backend, run_id, assignment, checkpoint)
+            remaining = 0 if status is None else remaining - 1
     return ledger.stage_records(stage)
+
+
+def _request_job(ledger, backend, run_id, assignment, checkpoint):
+    if checkpoint is not None:
+        checkpoint("before_acceptance", run_id)
+    try:
+        status = backend.accept(run_id, assignment)
+    except BackendError as error:
+        ledger.defer(run_id, "acceptance_unknown", str(error))
+        return None
+    if checkpoint is not None:
+        checkpoint("after_acceptance", run_id)
+    _record_status(ledger, run_id, status, checkpoint)
+    return status
+
+
+def _record_status(ledger, run_id, status, checkpoint):
+    ledger.observe_job(run_id, status)
+    if status.state == "finished":
+        if checkpoint is not None:
+            checkpoint("after_terminal_record", run_id)
+        ledger.verify_for_grading(run_id)

@@ -1,0 +1,40 @@
+test_cumulative_updates_replays_and_inner_counts (runner.test_app_usage.UsageMonitorTest.test_cumulative_updates_replays_and_inner_counts) ... ok
+test_forced_stop_without_terminal_preserves_partial_usage_and_delta (runner.test_app_usage.UsageMonitorTest.test_forced_stop_without_terminal_preserves_partial_usage_and_delta) ... ok
+test_interrupted_turn_can_be_finalized_after_usage_is_drained (runner.test_app_usage.UsageMonitorTest.test_interrupted_turn_can_be_finalized_after_usage_is_drained) ... ok
+test_missing_notifications_have_no_total_even_after_turn_completion (runner.test_app_usage.UsageMonitorTest.test_missing_notifications_have_no_total_even_after_turn_completion) ... ok
+test_multiple_registered_turns_hold_thread_totals (runner.test_app_usage.UsageMonitorTest.test_multiple_registered_turns_hold_thread_totals) ... ok
+test_normal_completion_waits_for_external_coverage_evidence (runner.test_app_usage.UsageMonitorTest.test_normal_completion_waits_for_external_coverage_evidence) ... ok
+test_other_threads_and_unregistered_turns_are_ignored (runner.test_app_usage.UsageMonitorTest.test_other_threads_and_unregistered_turns_are_ignored) ... ok
+test_partial_and_inconsistent_notifications_preserve_observed_lower_bound (runner.test_app_usage.UsageMonitorTest.test_partial_and_inconsistent_notifications_preserve_observed_lower_bound) ... ok
+test_zero_reported_usage_is_distinct_from_missing_usage (runner.test_app_usage.UsageMonitorTest.test_zero_reported_usage_is_distinct_from_missing_usage) ... ok
+test_env_only_passes_allowlisted_values (runner.test_codex_launch.QuotaTest.test_env_only_passes_allowlisted_values) ... ok
+test_only_fresh_paid_observations_with_valid_windows_allow_launch (runner.test_codex_launch.QuotaTest.test_only_fresh_paid_observations_with_valid_windows_allow_launch) ... ok
+test_abrupt_exit_retains_last_submission_and_partial_usage (runner.test_codex_launch.SessionTest.test_abrupt_exit_retains_last_submission_and_partial_usage) ... ok
+test_elapsed_reaps_hung_process_and_recovers_pre_stop_submission (runner.test_codex_launch.SessionTest.test_elapsed_reaps_hung_process_and_recovers_pre_stop_submission) ... ok
+test_fixed_public_verifiers_through_the_tool_transport (runner.test_codex_launch.SessionTest.test_fixed_public_verifiers_through_the_tool_transport) ... Executing <Task pending name='Task-42' coro=<SessionTest.test_fixed_public_verifiers_through_the_tool_transport() running at /home/ytakano/program/weak_memory_verification/runner/test_codex_launch.py:237> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.473 seconds
+Executing <Task pending name='Task-42' coro=<SessionTest.test_fixed_public_verifiers_through_the_tool_transport() running at /home/ytakano/program/weak_memory_verification/runner/test_codex_launch.py:237> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.668 seconds
+Executing <Task pending name='Task-42' coro=<SessionTest.test_fixed_public_verifiers_through_the_tool_transport() running at /home/ytakano/program/weak_memory_verification/runner/test_codex_launch.py:237> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 0.511 seconds
+Executing <Task pending name='Task-42' coro=<SessionTest.test_fixed_public_verifiers_through_the_tool_transport() running at /home/ytakano/program/weak_memory_verification/runner/test_codex_launch.py:237> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/runners.py:100> took 6.769 seconds
+ok
+test_fresh_s1_normal_completion_keeps_final_asset_and_unconfirmed_usage (runner.test_codex_launch.SessionTest.test_fresh_s1_normal_completion_keeps_final_asset_and_unconfirmed_usage) ... ok
+test_service_quota_stop_is_separate_from_local_limits (runner.test_codex_launch.SessionTest.test_service_quota_stop_is_separate_from_local_limits) ... ok
+test_token_limit_requests_interrupt_and_retains_issued_partial_usage (runner.test_codex_launch.SessionTest.test_token_limit_requests_interrupt_and_retains_issued_partial_usage) ... ok
+test_tool_cpu_trips_measured_budget (runner.test_codex_launch.SessionTest.test_tool_cpu_trips_measured_budget) ... ok
+test_wrong_workspace_and_unexpected_mcp_fail_before_turn (runner.test_codex_launch.SessionTest.test_wrong_workspace_and_unexpected_mcp_fail_before_turn) ... ok
+test_bound_manifest_and_backend_cannot_be_replaced (runner.test_recovery.RecoveryTest.test_bound_manifest_and_backend_cannot_be_replaced) ... ok
+test_concurrent_controllers_accept_once (runner.test_recovery.RecoveryTest.test_concurrent_controllers_accept_once) ... ok
+test_e0_interrupted_before_grading_verifies_saved_assets (runner.test_recovery.RecoveryTest.test_e0_interrupted_before_grading_verifies_saved_assets) ... ok
+test_kill_after_acceptance_before_runner_update (runner.test_recovery.RecoveryTest.test_kill_after_acceptance_before_runner_update) ... ok
+test_kill_after_reservation_before_request (runner.test_recovery.RecoveryTest.test_kill_after_reservation_before_request) ... ok
+test_lookup_failure_never_requests_creation (runner.test_recovery.RecoveryTest.test_lookup_failure_never_requests_creation) ... ok
+test_controller_interruptions_with_independent_worker (runner.test_durable_backend.DurableBackendTest.test_controller_interruptions_with_independent_worker) ... ok
+test_interrupted_worker_does_not_relaunch_claim (runner.test_durable_backend.DurableBackendTest.test_interrupted_worker_does_not_relaunch_claim) ... ok
+test_serial_admission_checks_existing_jobs_and_preparation_assets (runner.test_durable_backend.DurableBackendTest.test_serial_admission_checks_existing_jobs_and_preparation_assets) ... ok
+test_invalid_digest_does_not_publish_a_partial_distribution (runner.test_p2_inputs.DistributionTests.test_invalid_digest_does_not_publish_a_partial_distribution) ... ok
+test_skill_instruction_requires_explicit_read_only_in_s1 (runner.test_p2_inputs.DistributionTests.test_skill_instruction_requires_explicit_read_only_in_s1) ... ok
+test_stages_identical_common_files_and_adds_only_the_skill (runner.test_p2_inputs.DistributionTests.test_stages_identical_common_files_and_adds_only_the_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 18.272s
+
+OK

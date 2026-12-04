@@ -1,0 +1,747 @@
+{
+  "limits": {
+    "cpu_seconds": 20,
+    "memory_bytes": 1073741824,
+    "wall_seconds": 25
+  },
+  "methods": {
+    "A0": {
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          }
+        ],
+        "method": "A0",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "operations": [
+        "list_inputs",
+        "read_input",
+        "search_input"
+      ],
+      "rejected": {
+        "compile": "unknown_operation",
+        "read_file": "unknown_operation",
+        "shell": "unknown_operation",
+        "verify_dartagnan": "unknown_operation",
+        "verify_genmc_c": "unknown_operation",
+        "verify_loom": "unknown_operation",
+        "verify_miri_genmc": "unknown_operation",
+        "write_file": "unknown_operation"
+      },
+      "runs": []
+    },
+    "A1": {
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 7955,
+            "path": "litmus/rust/litmus.rs",
+            "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+          },
+          {
+            "bytes": 474,
+            "path": "litmus/rust/Cargo.toml",
+            "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534"
+          },
+          {
+            "bytes": 8278,
+            "path": "litmus/rust/Cargo.lock",
+            "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          },
+          {
+            "bytes": 3018,
+            "path": "reference/loom/README.md",
+            "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+          },
+          {
+            "bytes": 8529,
+            "path": "reference/loom/model.rs.txt",
+            "sha256": "035840da0ada949d4457032a8437eb1e1d21616e88e81ceee0b36d47e6961593"
+          }
+        ],
+        "method": "A1",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "operations": [
+        "list_inputs",
+        "read_input",
+        "search_input",
+        "verify_loom"
+      ],
+      "rejected": {
+        "compile": "unknown_operation",
+        "read_file": "unknown_operation",
+        "shell": "unknown_operation",
+        "verify_dartagnan": "unknown_operation",
+        "verify_genmc_c": "unknown_operation",
+        "verify_loom:arguments": "fixed_diagnostic_takes_no_arguments",
+        "verify_miri_genmc": "unknown_operation",
+        "write_file": "unknown_operation"
+      },
+      "runs": [
+        {
+          "artifacts": {},
+          "budget_trigger": null,
+          "cgroup_before": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "system_usec": 12538,
+              "throttled_usec": 0,
+              "usage_usec": 32392,
+              "user_usec": 19853
+            },
+            "memory.current": 675840,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 4378624,
+            "memory.swap.max": 0
+          },
+          "cgroup_last_sample": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "system_usec": 19730,
+              "throttled_usec": 0,
+              "usage_usec": 57113,
+              "user_usec": 37383
+            },
+            "memory.current": 1409024,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 4378624,
+            "memory.swap.max": 0
+          },
+          "command": [
+            "/tools/loom",
+            "3"
+          ],
+          "container_exit_code": 0,
+          "created_at": "2026-12-04T14:19:26.075552+00:00",
+          "diagnostic_case": "MM03",
+          "docker_network_mode": "none",
+          "elapsed_seconds_at_last_sample": 0.041259098798036575,
+          "exit_code": 0,
+          "host_cgroup": "0::/system.slice/docker-6afe430c849afefa6c30ac4235bf6e93ea2057936be93c60310dd4f3103c5cfc.scope",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "input_sha256": {
+            "litmus/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+          },
+          "last_observed_tool_cpu_seconds": 0.024721,
+          "log": "Builder { max_threads: 5, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }\n INFO loom::model: Completed in 99 iterations\n",
+          "method": "A1",
+          "mount_writable": {
+            "/tools/loom": false,
+            "/work": true
+          },
+          "operation": "verify_loom",
+          "pinned_tool_sha256": {
+            "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec"
+          },
+          "run_id": "p2-verifier-670b3f5d5798",
+          "study_stage": "P2",
+          "tool_cpu_seconds": 0.024721,
+          "usage_sample_before_forced_stop": false
+        }
+      ]
+    },
+    "A2": {
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 5129,
+            "path": "litmus/litmus.c",
+            "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+          },
+          {
+            "bytes": 7955,
+            "path": "litmus/rust/litmus.rs",
+            "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+          },
+          {
+            "bytes": 474,
+            "path": "litmus/rust/Cargo.toml",
+            "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534"
+          },
+          {
+            "bytes": 8278,
+            "path": "litmus/rust/Cargo.lock",
+            "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          },
+          {
+            "bytes": 9978,
+            "path": "reference/miri/genmc.md",
+            "sha256": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae"
+          },
+          {
+            "bytes": 5840,
+            "path": "reference/genmc/README.md",
+            "sha256": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+          }
+        ],
+        "method": "A2",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "operations": [
+        "list_inputs",
+        "read_input",
+        "search_input",
+        "verify_miri_genmc",
+        "verify_genmc_c"
+      ],
+      "rejected": {
+        "compile": "unknown_operation",
+        "read_file": "unknown_operation",
+        "shell": "unknown_operation",
+        "verify_dartagnan": "unknown_operation",
+        "verify_genmc_c:arguments": "fixed_diagnostic_takes_no_arguments",
+        "verify_loom": "unknown_operation",
+        "verify_miri_genmc:arguments": "fixed_diagnostic_takes_no_arguments",
+        "write_file": "unknown_operation"
+      },
+      "runs": [
+        {
+          "artifacts": {},
+          "budget_trigger": null,
+          "cgroup_before": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "system_usec": 12796,
+              "throttled_usec": 0,
+              "usage_usec": 34124,
+              "user_usec": 21327
+            },
+            "memory.current": 671744,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 4886528,
+            "memory.swap.max": 0
+          },
+          "cgroup_last_sample": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 3,
+              "nr_throttled": 0,
+              "system_usec": 45802,
+              "throttled_usec": 0,
+              "usage_usec": 212086,
+              "user_usec": 166283
+            },
+            "memory.current": 1392640,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 22925312,
+            "memory.swap.max": 0
+          },
+          "command": [
+            "/tools/miri",
+            "--sysroot",
+            "/tools/miri-sysroot",
+            "--edition=2021",
+            "--cfg",
+            "p0_miri",
+            "-Zmiri-disable-stacked-borrows",
+            "-Zmiri-genmc",
+            "-Zmiri-genmc-verbose",
+            "-Zmiri-genmc-print-genmc-output",
+            "-Zmiri-disable-weak-memory-emulation",
+            "/input/litmus/rust/litmus.rs"
+          ],
+          "container_exit_code": 0,
+          "created_at": "2026-12-04T14:19:26.589261+00:00",
+          "diagnostic_case": "MM02-SC",
+          "docker_network_mode": "none",
+          "elapsed_seconds_at_last_sample": 0.18568694032728672,
+          "exit_code": 0,
+          "host_cgroup": "0::/system.slice/docker-e55531eefc309337af0e184faf59b6a7acb3ad69b807bbd8d69cc41624d3f4dd.scope",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "input_sha256": {
+            "litmus/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+          },
+          "last_observed_tool_cpu_seconds": 0.177962,
+          "log": "Running GenMC Verification...\nVerification complete with 3 executions. No errors found.\nVerification took 0.12s.\n",
+          "method": "A2",
+          "mount_writable": {
+            "/input/litmus/rust/litmus.rs": false,
+            "/tools/miri": false,
+            "/tools/miri-sysroot": false,
+            "/tools/rustlib": false,
+            "/work": true
+          },
+          "operation": "verify_miri_genmc",
+          "pinned_tool_sha256": {
+            "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+          },
+          "run_id": "p2-verifier-b2d1f3175164",
+          "study_stage": "P2",
+          "tool_cpu_seconds": 0.177962,
+          "usage_sample_before_forced_stop": false
+        },
+        {
+          "artifacts": {
+            "translated.ll": {
+              "sha256": "d93acfe98965342447a4b96d2fc73190b78df312844c10da78fb8236ae291720"
+            }
+          },
+          "budget_trigger": null,
+          "cgroup_before": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "system_usec": 20597,
+              "throttled_usec": 0,
+              "usage_usec": 41195,
+              "user_usec": 20597
+            },
+            "memory.current": 790528,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 5550080,
+            "memory.swap.max": 0
+          },
+          "cgroup_last_sample": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "system_usec": 54850,
+              "throttled_usec": 0,
+              "usage_usec": 105638,
+              "user_usec": 50787
+            },
+            "memory.current": 1073152,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 21491712,
+            "memory.swap.max": 0
+          },
+          "command": [
+            "/tools/genmc",
+            "--rc11",
+            "--disable-mm-detector",
+            "--disable-spin-assume",
+            "--output-llvm-after=/work/translated.ll",
+            "--",
+            "-std=c11",
+            "-DCASE=2",
+            "/input/litmus/litmus.c"
+          ],
+          "container_exit_code": 0,
+          "created_at": "2026-12-04T14:19:27.172039+00:00",
+          "diagnostic_case": "MM02-RC11",
+          "docker_network_mode": "none",
+          "elapsed_seconds_at_last_sample": 0.08232564479112625,
+          "exit_code": 42,
+          "host_cgroup": "0::/system.slice/docker-8fc441131248b51f148aaf6ac1f9ebf3ec56cddac17deac5e7a77a8b12972beb.scope",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "input_sha256": {
+            "litmus/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+          },
+          "last_observed_tool_cpu_seconds": 0.064443,
+          "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\n*** Estimation complete.\nTotal executions estimate: 4 (+- 0)\nTime to completion estimate: 0.02s\nError: Safety violation!\nEvent (0, 7) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 4): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 5): Rna (result[0], 0) [(1, 3)] litmus.c:182\n\t(0, 6): Rna (result[1], 0) [(2, 3)] litmus.c:182\n\t(0, 7): ERROR litmus.c:182\n<0, 1> left:\n\t(1, 1): Wrlx (x, 1) litmus.c:92\n\t(1, 2): Rrlx (y, 0) [INIT] litmus.c:96\n\t(1, 3): Wna (result[0], 0) litmus.c:100\n\t(1, 4): THREAD_END\n<0, 2> right:\n\t(2, 1): Wrlx (y, 1) litmus.c:92\n\t(2, 2): Rrlx (x, 0) [INIT] litmus.c:96\n\t(2, 3): Wna (result[1], 0) litmus.c:104\n\t(2, 4): THREAD_END\n\nAssertion violation: result[0] != 0 || result[1] != 0\n*** Verification unsuccesful.\nNumber of complete executions explored: 0\nTotal wall-clock time: 0.04s\n",
+          "method": "A2",
+          "mount_writable": {
+            "/input/litmus/litmus.c": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+            "/tools/genmc": false,
+            "/tools/host-libs/libLLVM.so.19.1": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/host-libs/libclang-cpp.so.19.1": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/include/features.h": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/sched.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/usr/include/stdint.h": false,
+            "/usr/include/time.h": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/work": true
+          },
+          "operation": "verify_genmc_c",
+          "pinned_tool_sha256": {
+            "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+          },
+          "run_id": "p2-verifier-ffcecf4de0d9",
+          "study_stage": "P2",
+          "tool_cpu_seconds": 0.064443,
+          "usage_sample_before_forced_stop": false
+        }
+      ]
+    },
+    "A3": {
+      "distribution": {
+        "case_id": "P1-2G5Y",
+        "distribution_sha256": "eb7afdc2c9e769b787e732faf0149d4be5f7894a986329c12eebb90984337313",
+        "files": [
+          {
+            "bytes": 1683,
+            "path": "case.md",
+            "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+          },
+          {
+            "bytes": 5129,
+            "path": "litmus/litmus.c",
+            "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+          },
+          {
+            "bytes": 29593,
+            "path": "reference/rust/atomic.html",
+            "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+          },
+          {
+            "bytes": 39437,
+            "path": "reference/rust/ordering.html",
+            "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+          },
+          {
+            "bytes": 7063,
+            "path": "reference/rc11/corrigendum.html",
+            "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+          },
+          {
+            "bytes": 589880,
+            "path": "reference/rc11/paper.pdf",
+            "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+          },
+          {
+            "bytes": 1210,
+            "path": "reference/rc11/rc11.cat",
+            "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+          },
+          {
+            "bytes": 8553,
+            "path": "reference/dartagnan/README.md",
+            "sha256": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+          }
+        ],
+        "method": "A3",
+        "skill_condition": "S0",
+        "study_stage": "P2"
+      },
+      "operations": [
+        "list_inputs",
+        "read_input",
+        "search_input",
+        "verify_dartagnan"
+      ],
+      "rejected": {
+        "compile": "unknown_operation",
+        "read_file": "unknown_operation",
+        "shell": "unknown_operation",
+        "verify_dartagnan:arguments": "fixed_diagnostic_takes_no_arguments",
+        "verify_genmc_c": "unknown_operation",
+        "verify_loom": "unknown_operation",
+        "verify_miri_genmc": "unknown_operation",
+        "write_file": "unknown_operation"
+      },
+      "runs": [
+        {
+          "artifacts": {
+            "bound1.csv": {
+              "sha256": "7ee9f1af8c61fcc87be58d737df74f67d3814b408dd55ddded7c420725266d28",
+              "text": "45,2,@litmus.c#148\n"
+            },
+            "bound4.csv": {
+              "sha256": "80ef58521736e15e83b2fd94c0ea789bcff0a4d68e503b61aa4db5f5dbd2bd39",
+              "text": "45,4,@litmus.c#148\n"
+            },
+            "translated.ll": {
+              "sha256": "71532953798bffe96699ac8a282d0f47b89fa6607f744aba374605a19df23433"
+            }
+          },
+          "budget_trigger": null,
+          "cgroup_before": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "system_usec": 17004,
+              "throttled_usec": 0,
+              "usage_usec": 41448,
+              "user_usec": 24443
+            },
+            "memory.current": 790528,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 5607424,
+            "memory.swap.max": 0
+          },
+          "cgroup_last_sample": {
+            "cpu.stat": {
+              "burst_usec": 0,
+              "core_sched.force_idle_usec": 0,
+              "nr_bursts": 0,
+              "nr_periods": 63,
+              "nr_throttled": 61,
+              "system_usec": 404458,
+              "throttled_usec": 6811555,
+              "usage_usec": 6237389,
+              "user_usec": 5832930
+            },
+            "memory.current": 1720320,
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": 1073741824,
+            "memory.peak": 136503296,
+            "memory.swap.max": 0
+          },
+          "command": [
+            "/bin/sh",
+            "-c",
+            "\n/usr/lib/llvm-18/bin/clang -std=c11 -O0 -g -S -emit-llvm -fno-discard-value-names \\\n    -DCASE=91 /input/litmus/litmus.c -o /work/translated.ll || exit \"$?\"\nfor bound in 1 4; do\n    printf 'requested_bound=%s\\n' \"$bound\"\n    /tools/jdk/bin/java -Djava.io.tmpdir=/work -XX:-UsePerfData -Xmx512m \\\n        -jar /tools/dartagnan.jar /tools/cat/rc11.cat --target=c11 --bound=\"$bound\" \\\n        --bound.save=\"/work/bound$bound.csv\" --solver=z3 --method=eager \\\n        --property=program_spec,cat_spec,termination /work/translated.ll\n    code=$?\n    if test \"$bound\" -eq 1 && test \"$code\" -eq 1; then continue; fi\n    if test \"$bound\" -eq 4 && test \"$code\" -eq 0; then continue; fi\n    exit 66\ndone\n"
+          ],
+          "container_exit_code": 0,
+          "created_at": "2026-12-04T14:19:27.695835+00:00",
+          "diagnostic_case": "MM91",
+          "docker_network_mode": "none",
+          "elapsed_seconds_at_last_sample": 6.197232672944665,
+          "exit_code": 0,
+          "host_cgroup": "0::/system.slice/docker-58323bb3480d5859ec1f911ee71677b1e7aa3a4651008c388c865dfaf13b0975.scope",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "input_sha256": {
+            "litmus/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+          },
+          "last_observed_tool_cpu_seconds": 6.195941,
+          "log": "requested_bound=1\n[04.12.2026] 14:19:29 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 14:19:29 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 14:19:29 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[04.12.2026] 14:19:29 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat\n[04.12.2026] 14:19:29 [INFO] Dartagnan.main - Program path: /work/translated.ll\n[04.12.2026] 14:19:29 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[04.12.2026] 14:19:29 [INFO] Compilation.run - Program compiled to C11\n[04.12.2026] 14:19:29 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[04.12.2026] 14:19:30 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[04.12.2026] 14:19:30 [INFO] LoopUnrolling.run - Program unrolled 1 times\n[04.12.2026] 14:19:30 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[04.12.2026] 14:19:30 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[04.12.2026] 14:19:30 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 36\n\t#Annotations: 3\n\t#Stores: 1\n\t#Loads: 2\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[04.12.2026] 14:19:30 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[04.12.2026] 14:19:30 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.012 secs\n[04.12.2026] 14:19:30 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[04.12.2026] 14:19:30 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[04.12.2026] 14:19:30 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.075 secs\n[04.12.2026] 14:19:30 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.016 secs\n[04.12.2026] 14:19:30 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 29\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 166|194|0\n\t#must|may rf edges: 0|2\n\t#must|may co edges: 1|1\n===========================================\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.074 secs\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 28\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 8\n[04.12.2026] 14:19:30 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[04.12.2026] 14:19:30 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[04.12.2026] 14:19:30 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 2\n[04.12.2026] 14:19:30 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[04.12.2026] 14:19:30 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[04.12.2026] 14:19:30 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[04.12.2026] 14:19:30 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[04.12.2026] 14:19:30 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 8\n[04.12.2026] 14:19:30 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[04.12.2026] 14:19:30 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[04.12.2026] 14:19:30 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[04.12.2026] 14:19:30 [INFO] AssumeSolver.verify - Starting first solver.check()\n[04.12.2026] 14:19:30 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[04.12.2026] 14:19:30 [INFO] AssumeSolver.verify - Starting second solver.check()\n[04.12.2026] 14:19:30 [INFO] AssumeSolver.verify - Verification finished with result UNKNOWN\nTest: /work/translated.ll\nResult: UNKNOWN\nReason: Not fully unrolled loops\nDetails:\n\tT0:main -> @litmus.c#148\t(E21)\nTime: 1.220 secs\nrequested_bound=4\n[04.12.2026] 14:19:32 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 14:19:32 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[04.12.2026] 14:19:32 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[04.12.2026] 14:19:32 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat\n[04.12.2026] 14:19:32 [INFO] Dartagnan.main - Program path: /work/translated.ll\n[04.12.2026] 14:19:32 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[04.12.2026] 14:19:32 [INFO] Compilation.run - Program compiled to C11\n[04.12.2026] 14:19:32 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[04.12.2026] 14:19:33 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[04.12.2026] 14:19:33 [INFO] LoopUnrolling.run - Program unrolled 4 times\n[04.12.2026] 14:19:33 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[04.12.2026] 14:19:33 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[04.12.2026] 14:19:33 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 60\n\t#Annotations: 3\n\t#Stores: 4\n\t#Loads: 5\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[04.12.2026] 14:19:33 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[04.12.2026] 14:19:33 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.076 secs\n[04.12.2026] 14:19:33 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[04.12.2026] 14:19:33 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[04.12.2026] 14:19:33 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.081 secs\n[04.12.2026] 14:19:33 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.022 secs\n[04.12.2026] 14:19:33 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 362\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 1245|1487|0\n\t#must|may rf edges: 0|8\n\t#must|may co edges: 10|10\n===========================================\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.081 secs\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 242\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 29\n[04.12.2026] 14:19:33 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[04.12.2026] 14:19:33 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[04.12.2026] 14:19:33 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 7\n[04.12.2026] 14:19:33 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[04.12.2026] 14:19:33 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[04.12.2026] 14:19:33 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[04.12.2026] 14:19:33 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[04.12.2026] 14:19:33 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[04.12.2026] 14:19:33 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[04.12.2026] 14:19:33 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[04.12.2026] 14:19:33 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[04.12.2026] 14:19:33 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[04.12.2026] 14:19:33 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[04.12.2026] 14:19:34 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 29\n[04.12.2026] 14:19:34 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[04.12.2026] 14:19:34 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[04.12.2026] 14:19:34 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[04.12.2026] 14:19:34 [INFO] AssumeSolver.verify - Starting first solver.check()\n[04.12.2026] 14:19:34 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[04.12.2026] 14:19:34 [INFO] AssumeSolver.verify - Starting second solver.check()\n[04.12.2026] 14:19:34 [INFO] AssumeSolver.verify - Verification finished with result PASS\nTest: /work/translated.ll\nResult: PASS\nTime: 1.391 secs\n",
+          "method": "A3",
+          "mount_writable": {
+            "/input/litmus/litmus.c": false,
+            "/tools/cat/rc11.cat": false,
+            "/tools/cat/stdlib.cat": false,
+            "/tools/compilation.yml": false,
+            "/tools/dartagnan.jar": false,
+            "/tools/host-libs/libLLVM.so.18.1": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/host-libs/libclang-cpp.so.18.1": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/tools/jdk": false,
+            "/tools/libs": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/include/features.h": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/sched.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/usr/include/stdint.h": false,
+            "/usr/include/time.h": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/usr/lib/llvm-18/bin/clang": false,
+            "/usr/lib/llvm-18/lib/clang/18/include": false,
+            "/work": true
+          },
+          "operation": "verify_dartagnan",
+          "pinned_tool_sha256": {
+            "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+            "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+            "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+            "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7",
+            "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434"
+          },
+          "run_id": "p2-verifier-c0aa95ef0ed6",
+          "study_stage": "P2",
+          "tool_cpu_seconds": 6.195941,
+          "usage_sample_before_forced_stop": false
+        }
+      ]
+    }
+  },
+  "provider_token_usage": null,
+  "record_type": "local_docker_verifier_fixture",
+  "study_stage": "P2"
+}
