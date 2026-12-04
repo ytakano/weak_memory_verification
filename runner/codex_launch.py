@@ -243,6 +243,9 @@ class Session:
         self.terminal_at = None
         self.read_task = None
         self.calls = {}
+        self.operation_lock = asyncio.Lock()
+        self.operation_tasks = set()
+        self.verification_count = 0
 
     async def receive(self, interval):
         """Poll without cancelling a partially read App Server frame."""
@@ -259,6 +262,10 @@ class Session:
         message = json.loads(line)
         if not isinstance(message, dict):
             raise ServerError("invalid App Server frame")
+        params = message.get("params")
+        if (self.thread_id is not None and message.get("method") == USAGE_UPDATED
+                and isinstance(params, Mapping) and params.get("threadId") == self.thread_id):
+            self.evidence.append("usage.raw.jsonl", message)
         return message
 
     async def request(self, method, **params):
@@ -349,6 +356,7 @@ class Session:
         self.interrupt_deadline = time.monotonic() + self.shutdown_seconds
         if self.monitor is not None:
             self.monitor.mark_stop_requested()
+        self.cancel_verification()
         self.evidence.event("stop_requested", reason=reason, trigger=trigger)
         if self.turn_id is not None and self.terminal_at is None:
             self.interrupt_id = self.next_id
@@ -357,6 +365,20 @@ class Session:
                 await send(self.proc, id=self.interrupt_id, method="turn/interrupt",
                            params={"threadId": self.thread_id, "turnId": self.turn_id})
 
+    def cancel_verification(self):
+        cancel = getattr(self.broker, "cancel", None)
+        if cancel is not None:
+            cancel()
+
+    def invoke_verifier(self, tool, arguments):
+        start_cpu = time.thread_time()
+        answer = self.broker.invoke(tool, arguments)
+        return answer, time.thread_time() - start_cpu
+
+    async def serial_operation(self, message):
+        async with self.operation_lock:
+            await self.operation(message)
+
     async def operation(self, message):
         params = message.get("params") or {}
         tool, arguments, call_id = params.get("tool"), params.get("arguments"), params.get("callId")
@@ -364,6 +386,7 @@ class Session:
         started_at = utc_now()
         start_elapsed = time.monotonic()
         start_cpu = time.thread_time()
+        dispatch_cpu = 0.0
         verification = None
         try:
             if (message.get("method") != "item/tool/call" or not isinstance(tool, str)
@@ -381,30 +404,43 @@ class Session:
                 answer = prior[1]
             elif tool in ("submit", "retract"):
                 answer = self.evidence.edit_submission(tool, arguments, call_id)
+            elif tool in VERIFICATION_TOOLS:
+                dispatch_cpu += time.thread_time() - start_cpu
+                try:
+                    answer, worker_cpu = await asyncio.to_thread(self.invoke_verifier, tool, arguments)
+                except (OSError, RuntimeError) as error:
+                    reason = "OOM" if self.observed_oom() else "INFRASTRUCTURE_ERROR"
+                    trigger = "cgroup_memory_events" if reason == "OOM" else "verification"
+                    self.evidence.event("verification_error", operation=tool, error_type=type(error).__name__)
+                    await self.interrupt(reason, trigger)
+                    raise ValueError("verification did not complete") from error
+                finally:
+                    start_cpu = time.thread_time()
+                dispatch_cpu += worker_cpu
+                self.verification_count += 1
+                verify_path = f"verification-{self.verification_count:04d}.json"
+                write_json(self.evidence.directory / verify_path, answer)
+                verification = (
+                    verify_path, answer.get("tool_cpu_seconds"), answer.get("last_observed_tool_cpu_seconds"),
+                )
+                answer = {key: answer.get(key) for key in (
+                    "diagnostic_case", "exit_code", "budget_trigger", "log", "artifacts",
+                )}
             else:
                 answer = self.broker.invoke(tool, arguments)
-                if tool in VERIFICATION_TOOLS:
-                    verify_path = f"verification-{len(self.calls) + 1:04d}.json"
-                    write_json(self.evidence.directory / verify_path, answer)
-                    verification = (
-                        verify_path, answer.get("tool_cpu_seconds"), answer.get("last_observed_tool_cpu_seconds"),
-                    )
-                    answer = {key: answer.get(key) for key in (
-                        "diagnostic_case", "exit_code", "budget_trigger", "log",
-                    )}
             self.calls[call_id] = signature, answer
             text = answer if isinstance(answer, str) else json.dumps(answer, ensure_ascii=False)
             response = {"success": True, "contentItems": [{"type": "inputText", "text": text}]}
         except (ValueError, LookupError, PermissionError):
             response = {"success": False, "contentItems": [{"type": "inputText", "text": "Operation denied."}]}
         operation = tool if isinstance(tool, str) and tool in TOOL_PARAMETERS else "unavailable"
-        cpu_seconds = time.thread_time() - start_cpu
+        cpu_seconds = dispatch_cpu + time.thread_time() - start_cpu
         self.tool_cpu_seconds += cpu_seconds
         evidence = {
             "at_utc": utc_now(), "started_at_utc": started_at,
             "elapsed_seconds": time.monotonic() - start_elapsed, "tool_cpu_seconds": cpu_seconds,
             "operation": operation, "allowed": response["success"],
-            "tool_cpu_measurement": "synchronous_dispatch_thread_cpu",
+            "tool_cpu_measurement": "dispatch_thread_cpu",
         }
         if tool == "read_input" and isinstance(arguments, dict):
             path = arguments.get("name")
@@ -420,24 +456,30 @@ class Session:
             if charged_cpu is not None:
                 self.tool_cpu_seconds += charged_cpu
         self.evidence.append("operations.jsonl", evidence)
-        if message.get("method") == "item/tool/call":
-            await send(self.proc, id=message["id"], result=response)
-        else:
-            await send(self.proc, id=message["id"], error={"code": -32601, "message": "Operation denied"})
+        with suppress(BrokenPipeError, ConnectionResetError):
+            if message.get("method") == "item/tool/call":
+                await send(self.proc, id=message["id"], result=response)
+            else:
+                await send(self.proc, id=message["id"], error={"code": -32601, "message": "Operation denied"})
 
     async def handle(self, message):
         method = message.get("method")
         params = message.get("params") or {}
+        if not isinstance(params, Mapping):
+            raise ServerError("invalid App Server params")
         if not method and self.interrupt_id is not None and message.get("id") == self.interrupt_id:
             self.evidence.event("interrupt_response", accepted="result" in message)
             return
         if method and "id" in message:
-            await self.operation(message)
+            tool = params.get("tool")
+            if self.operation_tasks or (isinstance(tool, str) and tool in VERIFICATION_TOOLS):
+                self.operation_tasks.add(asyncio.create_task(self.serial_operation(message)))
+            else:
+                await self.operation(message)
             return
         if params.get("threadId") != self.thread_id:
             return
         if method == USAGE_UPDATED:
-            self.evidence.append("usage.raw.jsonl", message)
             self.monitor.observe(message)
             write_json(self.evidence.directory / "usage.normalized.json", self.monitor.report())
             if self.monitor.limit_reached:
@@ -451,6 +493,8 @@ class Session:
                 if error == "usageLimitExceeded" and self.stop_reason is None:
                     self.stop_reason, self.stop_trigger = "PLAN_LIMIT_REACHED", "codex_usage_limit_exceeded"
                 self.terminal_at = time.monotonic()
+                if self.operation_tasks:
+                    self.cancel_verification()
         elif method in ("item/started", "item/completed"):
             item = params.get("item") or {}
             if item.get("type") in ("commandExecution", "fileChange", "mcpToolCall",
@@ -472,12 +516,16 @@ class Session:
             await self.handle(message)
         self.pending.clear()
         while True:
+            for task in tuple(self.operation_tasks):
+                if task.done():
+                    self.operation_tasks.remove(task)
+                    task.result()
             now = time.monotonic()
             resource = "oom" if self.observed_oom() else self.resource_stop()
             if resource:
                 reason = "OOM" if resource == "oom" else "BUDGET_EXHAUSTED"
                 await self.interrupt(reason, resource)
-            elif self.tool_cpu_limit_seconds is not None and self.tool_cpu_seconds >= self.tool_cpu_limit_seconds:
+            elif self.tool_cpu_limit_seconds is not None and self.observed_tool_cpu() >= self.tool_cpu_limit_seconds:
                 await self.interrupt("BUDGET_EXHAUSTED", "tool_cpu")
             elif self.monitor.limit_reached:
                 await self.interrupt("BUDGET_EXHAUSTED", "tokens")
@@ -495,14 +543,42 @@ class Session:
             if message is not None:
                 await self.handle(message)
 
+    def observed_tool_cpu(self):
+        active_cpu = getattr(self.broker, "active_cpu_seconds", None)
+        return self.tool_cpu_seconds + ((active_cpu() or 0.0) if active_cpu else 0.0)
+
+    async def finish_operations(self):
+        if not self.operation_tasks:
+            return
+        self.cancel_verification()
+        results = await asyncio.gather(*self.operation_tasks, return_exceptions=True)
+        self.operation_tasks.clear()
+        for result in results:
+            if isinstance(result, Exception):
+                self.evidence.event("transport_error", error_type=type(result).__name__)
+                if self.stop_reason is None:
+                    self.stop_reason, self.stop_trigger = "INFRASTRUCTURE_ERROR", "transport"
+
     def result(self, started):
-        usage = (self.monitor or UsageMonitor("unavailable", self.token_limit)).report()
-        if self.monitor is None:
-            usage["thread_id"] = self.thread_id
-        usage["total_missing_reason"] = (
-            "app_server_reports_partial_cumulative_usage_without_provider_coverage"
-            if usage["last_observed_tokens"] is not None else "no_usable_usage_observed"
-        )
+        if self.monitor is not None:
+            usage = self.monitor.report()
+            missing_reason = ("app_server_reports_partial_cumulative_usage_without_provider_coverage"
+                              if usage["last_observed_tokens"] is not None else "no_usable_usage_observed")
+        else:
+            candidates = [message for message in self.pending if message.get("method") == USAGE_UPDATED
+                          and isinstance(message.get("params"), Mapping)
+                          and message["params"].get("threadId") == self.thread_id]
+            turn_ids = {message["params"]["turnId"] for message in candidates
+                        if isinstance(message["params"].get("turnId"), str) and message["params"]["turnId"]}
+            monitor = UsageMonitor(self.thread_id or "unavailable", self.token_limit)
+            if len(turn_ids) == 1:
+                monitor.start_turn(turn_ids.pop())
+                for message in candidates:
+                    monitor.observe(message)
+            usage = monitor.report()
+            usage.update(thread_id=self.thread_id, turn_id=None)
+            missing_reason = "turn_start_unconfirmed" if candidates else "no_usable_usage_observed"
+        usage["total_missing_reason"] = missing_reason
         usage["provider_raw_records"] = "usage.raw.jsonl"
         usage["elapsed_seconds"] = time.monotonic() - started
         usage["tool_cpu_seconds"] = self.tool_cpu_seconds
@@ -581,6 +657,7 @@ async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt
         evidence.event("transport_error", error_type=type(error).__name__)
         await session.interrupt("INFRASTRUCTURE_ERROR", "transport")
     finally:
+        await session.finish_operations()
         if session.read_task is not None:
             session.read_task.cancel()
             with suppress(asyncio.CancelledError):

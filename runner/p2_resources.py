@@ -1,8 +1,9 @@
-"""Use an explicitly delegated systemd user scope for trial resource limits."""
+"""Monitor dedicated systemd scopes and slices from outside a P2 trial."""
 
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 
@@ -22,6 +23,16 @@ with Path(sys.argv[1], 'cgroup.procs').open('w') as out:
     out.write(str(os.getpid()))
 os.execvpe(sys.argv[2], sys.argv[2:], os.environ)
 """
+CHECK_CGROUP = """
+from pathlib import Path
+import os
+import sys
+
+membership = Path('/proc/self/cgroup').read_text().splitlines()
+if '0::' + sys.argv[1] not in membership:
+    raise SystemExit('P2 CLI is outside its assigned cgroup')
+os.execvpe(sys.argv[2], sys.argv[2:], os.environ)
+"""
 
 
 def _own_group():
@@ -34,6 +45,17 @@ def _own_group():
 
 def _numbers(path):
     return {key: int(value) for key, value in (line.split() for line in path.read_text().splitlines())}
+
+
+def effective_limit(path, name):
+    limits = []
+    for group in (path, *path.parents):
+        if group == CGROUP_FS:
+            break
+        raw = (group / name).read_text().strip()
+        if raw != "max":
+            limits.append(int(raw))
+    return min(limits, default=None)
 
 
 class TrialScope:
@@ -81,19 +103,12 @@ class TrialCgroup:
 
     def snapshot(self):
         events = _numbers(self.path / "memory.events")
-        configured = int((self.path / "memory.max").read_text())
-        effective = configured
-        for parent in self.path.parents:
-            if parent == CGROUP_FS:
-                break
-            raw = (parent / "memory.max").read_text().strip()
-            if raw != "max":
-                effective = min(effective, int(raw))
         return {
             "memory_limit_method": "cgroup_v2",
-            "memory_limit_bytes": configured,
-            "effective_memory_limit_bytes": effective,
+            "memory_limit_bytes": int((self.path / "memory.max").read_text()),
+            "effective_memory_limit_bytes": effective_limit(self.path, "memory.max"),
             "swap_limit_bytes": int((self.path / "memory.swap.max").read_text()),
+            "effective_swap_limit_bytes": effective_limit(self.path, "memory.swap.max"),
             "peak_memory_bytes": int((self.path / "memory.peak").read_text()),
             "cpu_usage_usec": _numbers(self.path / "cpu.stat")["usage_usec"],
             "memory_events": events,
@@ -117,3 +132,79 @@ class TrialCgroup:
 
     def remove(self):
         self.path.rmdir()
+
+
+class SystemTrialScope:
+    """Use an already started, run-specific slice in Docker's system manager."""
+
+    @staticmethod
+    def unit_name(run_id):
+        if not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", run_id):
+            raise ValueError("A system P2 trial requires a canonical lowercase UUID run ID")
+        return f"wmvp2{run_id.replace('-', '')}.slice"
+
+    @classmethod
+    def trial(cls, run_id, memory_bytes):
+        return SystemTrialCgroup(run_id, cls.unit_name(run_id), memory_bytes)
+
+
+class SystemTrialCgroup(TrialCgroup):
+    def __init__(self, run_id, slice_name, memory_bytes):
+        self.run_id = run_id
+        self.docker_parent = slice_name
+        self.cli_unit = slice_name.removesuffix(".slice") + "cli.scope"
+        if memory_bytes <= 0:
+            raise ValueError("Invalid P2 memory limit")
+        control_group = subprocess.run(
+            ["systemctl", "--system", "--no-ask-password", "show", "--property=ControlGroup",
+             "--value", slice_name], check=True, capture_output=True, text=True, timeout=10,
+        ).stdout.strip()
+        if control_group != f"/{slice_name}":
+            raise RuntimeError("Start the dedicated P2 system slice before opening the trial")
+        self.path = CGROUP_FS / slice_name
+        if _own_group().is_relative_to(self.path):
+            raise RuntimeError("The P2 runner must remain outside the trial slice")
+        self.before = self.snapshot()
+        if (self.before["populated"] or self.before["memory_limit_bytes"] != memory_bytes
+                or self.before["effective_memory_limit_bytes"] != memory_bytes
+                or self.before["swap_limit_bytes"] != 0):
+            raise RuntimeError("The system P2 trial slice is occupied or its limits do not match")
+
+    def command(self, *command):
+        return self._scope_command(self.cli_unit, *command)
+
+    def _scope_command(self, unit, *command):
+        return (
+            "systemd-run", "--system", "--no-ask-password", "--quiet", "--scope",
+            f"--slice={self.docker_parent}", f"--unit={unit}", "--",
+            sys.executable, "-I", "-B", "-c", CHECK_CGROUP,
+            f"/{self.docker_parent}/{unit}", *command,
+        )
+
+    def probe(self):
+        """Use a dedicated fixture slice to test scope permission without Codex."""
+        if self.snapshot()["populated"]:
+            raise RuntimeError("Cannot probe an occupied P2 trial slice")
+        probe_unit = self.docker_parent.removesuffix(".slice") + "probe.scope"
+        subprocess.run(
+            self._scope_command(probe_unit, "/usr/bin/true"),
+            check=True, capture_output=True, timeout=10,
+        )
+        self.remove()
+
+    def check_verifier(self, path):
+        if path.parent != self.path or path.name == self.cli_unit:
+            raise RuntimeError("Verification process did not enter its trial's separate child cgroup")
+
+    def kill(self):
+        cli_group = self.path / self.cli_unit
+        if cli_group.exists() and _numbers(cli_group / "cgroup.events")["populated"]:
+            subprocess.run(
+                ["systemctl", "--system", "--no-ask-password", "stop", self.cli_unit],
+                check=True, capture_output=True, timeout=10,
+            )
+
+    def remove(self):
+        if self.snapshot()["populated"]:
+            raise RuntimeError("Cannot release a P2 slice with remaining processes")
+        # The trusted operator owns the slice lifecycle and can stop it after collection.

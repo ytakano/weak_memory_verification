@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Event
 import time
 from uuid import uuid4
 
@@ -140,8 +141,7 @@ def _recipe(operation, root):
     return mounts, environment, command, pinned
 
 
-def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, cpu_seconds, operation=None):
-    """Run only the predefined public diagnostic for the selected method."""
+def _verified_recipe(method, tool_root, input_root, operation):
     allowed = OPERATIONS.get(method, ())
     if not allowed or (operation is not None and operation not in allowed):
         raise Denied("verifier_not_available_for_method")
@@ -153,6 +153,15 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
         raise ValueError("the staged public diagnostic source did not match the P0 input")
     if method != "A1":
         mounts[f"/input/{relative}"] = source
+    return operation, mounts, environment, command, pinned, relative, expected_source
+
+
+def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, cpu_seconds, operation=None,
+                  trial=None, cancelled=lambda: False, report_cpu=lambda _: None):
+    """Run only the predefined public diagnostic for the selected method."""
+    operation, mounts, environment, command, pinned, relative, expected_source = _verified_recipe(
+        method, tool_root, input_root, operation,
+    )
     uid, gid = os.geteuid(), os.getegid()
     if uid == 0 or gid == 0 or min(memory_bytes, wall_seconds, cpu_seconds) <= 0:
         raise ValueError("verification requires a nonroot operator and positive resource limits")
@@ -162,6 +171,12 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
         flags.extend(("--mount", f"type=bind,src={source},dst={target},readonly"))
     for key, value in environment.items():
         flags.extend(("--env", f"{key}={value}"))
+    if trial is not None:
+        flags.extend(("--cgroup-parent", trial.docker_parent))
+        if memory_bytes > trial.before["effective_memory_limit_bytes"]:
+            raise ValueError("The verification memory limit exceeds the trial limit")
+    if cancelled():
+        raise Denied("trial_stopping")
     with TemporaryDirectory(prefix="p2-isolation-verifier.", dir="/tmp") as scratch:
         root = Path(scratch)
         client = root / "docker-client"
@@ -170,7 +185,7 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
         work.mkdir()
         docker = partial(docker_command, client)
         container = docker(
-            "run", "--detach", "--pull", "never", "--network", "none", "--read-only",
+            "create", "--pull", "never", "--network", "none", "--read-only",
             "--security-opt", "no-new-privileges", "--cap-drop", "ALL", "--cgroupns", "private",
             "--pids-limit", "64", "--cpus", "1", "--memory", str(memory_bytes),
             "--memory-swap", str(memory_bytes), "--user", f"{uid}:{gid}", "--workdir", "/work",
@@ -178,6 +193,9 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
             IMAGE, "-c", SUPERVISOR, "p2-public-verification", *command,
         )
         try:
+            if cancelled():
+                raise Denied("trial_stopping")
+            docker("start", container)
             wait_json(docker, work, "ready.json", container)
             mounts_observed = {
                 item["Destination"]: item["RW"] for item in inspect(docker, container, ".Mounts")
@@ -192,19 +210,28 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
             if (not membership.startswith("0::/") or not cgroup.is_relative_to(CGROUP_ROOT)
                     or cgroup == CGROUP_ROOT or membership == Path("/proc/self/cgroup").read_text().strip()):
                 raise RuntimeError("verification process did not enter an isolated cgroup v2")
+            if trial is not None:
+                trial.check_verifier(cgroup)
             before = memory_snapshot(cgroup)
             if before["memory.max"] != memory_bytes or before["memory.swap.max"] != 0:
                 raise RuntimeError("unexpected verification memory cap")
             started = time.monotonic()
-            (work / "start").touch()
             result_path = work / "result.json"
-            triggered = None
-            while not result_path.is_file():
+            triggered = "cancelled" if cancelled() else None
+            if triggered is None:
+                (work / "start").touch()
+            while triggered is None and not result_path.is_file():
                 observed = memory_snapshot(cgroup)
+                elapsed_cpu = observed["cpu.stat"]["usage_usec"] - before["cpu.stat"]["usage_usec"]
+                cpu_used = elapsed_cpu / 1_000_000
+                report_cpu(cpu_used)
+                if cancelled():
+                    triggered = "cancelled"
+                    break
                 if time.monotonic() - started >= wall_seconds:
                     triggered = "wall_time"
                     break
-                if observed["cpu.stat"]["usage_usec"] - before["cpu.stat"]["usage_usec"] >= cpu_seconds * 1_000_000:
+                if cpu_used >= cpu_seconds:
                     triggered = "tool_cpu"
                     break
                 time.sleep(0.02)
@@ -234,6 +261,7 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
             cpu_used = (after["cpu.stat"]["usage_usec"] - before["cpu.stat"]["usage_usec"]) / 1_000_000
             return result | {
                 "study_stage": "P2", "run_id": f"p2-verifier-{uuid4().hex[:12]}",
+                "parent_run_id": trial.run_id if trial is not None else None,
                 "created_at": created, "method": method, "operation": operation,
                 "diagnostic_case": DIAGNOSTICS[operation], "log": log, "artifacts": artifacts,
                 "image_id": IMAGE, "pinned_tool_sha256": pinned, "command": command,
@@ -243,6 +271,9 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
                 "usage_sample_before_forced_stop": bool(triggered), "budget_trigger": triggered,
                 "container_exit_code": container_exit, "docker_network_mode": "none",
                 "mount_writable": mounts_observed, "host_cgroup": membership,
+                "trial_cgroup_parent": trial.docker_parent if trial is not None else None,
+                "effective_memory_limit_bytes": memory_bytes if trial is not None else None,
+                "effective_swap_limit_bytes": 0,
                 "cgroup_before": before, "cgroup_last_sample": after,
             }
         finally:
@@ -250,26 +281,59 @@ def verify_public(method, tool_root, input_root, *, memory_bytes, wall_seconds, 
 
 
 class VerificationBroker:
-    """Extend an input broker with the method's single fixed diagnostic."""
+    """Extend an input broker with the method's fixed diagnostics."""
 
-    def __init__(self, input_broker, method, tool_root, input_root, *, limits):
+    def __init__(self, input_broker, method, tool_root, input_root, *, limits, trial=None):
         self.input_broker = input_broker
         self.method = method
         self.tool_root = tool_root
         self.input_root = input_root
         self.limits = limits
+        self.trial = trial
         self.verify_operations = OPERATIONS.get(method, ())
+        self._cancelled = Event()
+        self._active_cpu = 0.0
 
     @property
     def operations(self):
         return (*self.input_broker.operations, *self.verify_operations)
+
+    def preflight(self):
+        if not self.verify_operations:
+            raise ValueError("A fixed P2 verification method is required")
+        for operation in self.verify_operations:
+            _, mounts, *_ = _verified_recipe(self.method, self.tool_root, self.input_root, operation)
+            if any(not path.exists() for path in mounts.values()):
+                raise RuntimeError("A fixed P2 verification recipe mount is unavailable")
+        if self.trial is not None:
+            with TemporaryDirectory(prefix="p2-docker-client.") as client:
+                docker = partial(docker_command, Path(client))
+                if docker("info", "--format", "{{.CgroupDriver}} {{.CgroupVersion}}") != "systemd 2":
+                    raise RuntimeError("The shared P2 trial slice requires Docker systemd cgroup v2")
+                if docker("image", "inspect", "--format", "{{.Id}}", IMAGE) != IMAGE:
+                    raise RuntimeError("The fixed P2 Docker image is unavailable")
+
+    def cancel(self):
+        self._cancelled.set()
+
+    def active_cpu_seconds(self):
+        return self._active_cpu
+
+    def _report_cpu(self, cpu_seconds):
+        self._active_cpu = cpu_seconds
 
     def invoke(self, operation, arguments):
         if operation not in self.verify_operations:
             return self.input_broker.invoke(operation, arguments)
         if arguments:
             raise Denied("fixed_diagnostic_takes_no_arguments")
-        return verify_public(self.method, self.tool_root, self.input_root, operation=operation, **self.limits)
+        try:
+            return verify_public(
+                self.method, self.tool_root, self.input_root, operation=operation, trial=self.trial,
+                cancelled=self._cancelled.is_set, report_cpu=self._report_cpu, **self.limits,
+            )
+        finally:
+            self._active_cpu = 0.0
 
 
 if __name__ == "__main__":

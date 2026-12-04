@@ -91,16 +91,33 @@ class DurableBackend:
         except sqlite3.Error as error:
             raise BackendError(f"job acceptance failed: {error}") from error
 
-    def work_next(self, execute):
-        """Claim one accepted job. Call from a worker that outlives the runner."""
+    def work_next(self, execute, *, before_claim=None):
+        """Claim one accepted job. Call from a worker that outlives the runner.
+
+        The optional before_claim(run_id, assignment) hook runs without a database
+        lock. The caller cleans up preflight side effects if the claim loses a race
+        and this method returns None.
+        """
+        candidate_id = None
+        if before_claim is not None:
+            with closing(self._connect(read_only=True)) as db:
+                candidate = db.execute("""
+                    SELECT run_id, assignment_json FROM jobs
+                    WHERE state = 'accepted' ORDER BY rowid LIMIT 1
+                """).fetchone()
+            if candidate is None:
+                return None
+            candidate_id = candidate["run_id"]
+            before_claim(candidate_id, json.loads(candidate["assignment_json"]))
+
         with closing(self._connect()) as db, db:
             row = db.execute("""
                 UPDATE jobs SET state = 'running', starts = starts + 1, started_at = CURRENT_TIMESTAMP
-                WHERE run_id = (
-                    SELECT run_id FROM jobs WHERE state = 'accepted' ORDER BY rowid LIMIT 1
+                WHERE state = 'accepted' AND run_id = COALESCE(
+                    ?, (SELECT run_id FROM jobs WHERE state = 'accepted' ORDER BY rowid LIMIT 1)
                 )
                 RETURNING run_id, assignment_json
-            """).fetchone()
+            """, (candidate_id,)).fetchone()
         return self._execute(row, execute) if row is not None else None
 
     def _execute(self, row, execute):

@@ -97,3 +97,9 @@ P1の選定を完了した。17対象・14系列からTrain 8件、Development 8
 公開入力を使う永続起動先で、予約直後・受理直後の停止、枠不足と回復、照会不明、E0相当の資産確定後の受入再開を確認した。実子プロセスと起動先が記録した実行数は各1回。ローカルDockerでは時間・CPU停止後の提出回収とcgroupのOOMを再確認した。A1〜A3の固定検証器経路は公開litmusで点検した。[復旧証跡](../runs/p2-local/recovery/evidence.json) [Docker隔離](../environment/p2-isolation/staged-replay.md)
 
 P2の完了判定は保留。実試行は生usageと終了時までに観測した部分値を保存した。発行済みリクエスト・再試行を含む最終合計の根拠が不足しているため、段階別の初期上限は試算までとした。A1〜A3の実Codex権限と試行全体・呼び出し別の資源測定、指定ワークスペースとのID照合も残っている。P3と本評価への算入は0件。[条件別受入](p2/acceptance.json) [上限試算](p2/token-limits.json) [証跡のSHA-256](p2/SHA256SUMS)
+
+## 2026-12-04 P2の検証器統合と再検証
+
+A1〜A3の実試行割付と共通systemd sliceの経路を追加した。合成App Serverと固定Dockerで4検証呼び出し、呼び出しID再送、合成ファイルの読取り拒否、提出・撤回・最終提出の回収を確認した。実行中の検証器に対する停止とusage回収、起動前検査失敗時の同一run IDの保持、公開復旧試験も再確認した。[ローカルrun記録](../runs/p2-local/resume-02/records.jsonl) [A1〜A3の割付](p2/assignments-verification.json)
+
+P2は保留。ホストのsystemdが専用scopeの作成に対話認証を要求したため、共通sliceの実プロセス検証とA1〜A3の実Codex起動を保留した。固定版の通知からは発行済み処理・再試行を含む最終合計を確定できず、段階別の初期上限は試算のままとした。指定ワークスペースIDは今回の環境で未設定だった。既存の定額枠での実試行は5件、新規実試行とP3・本評価への算入は0件。[環境確認](../runs/p2-local/resume-02/environment-check.json) [受入条件と再開手順](p2/README.md)

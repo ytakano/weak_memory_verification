@@ -45,7 +45,17 @@
         "p2-verifier-6551ca45879e",
         "p2-verifier-3a6ae02f8c0b",
         "p2-launch-tool-verify_dartagnan",
-        "p2-verifier-192af18eea86"
+        "p2-verifier-192af18eea86",
+        "p2-launch-tool-a1-a3b34e26cd5c",
+        "p2-verifier-1576d2d887be",
+        "p2-launch-tool-a2-c3001e8b6f62",
+        "p2-verifier-e0c6d2a2c104",
+        "p2-verifier-56601ac1e314",
+        "p2-launch-tool-a3-2c1717ba3ccb",
+        "p2-verifier-b56634563e22",
+        "30df0e9e-e0d0-4bea-b184-bce79f221f2d",
+        "e11a5887-0f37-43ea-bef5-631d6fc90c2e",
+        "e15a1f1d-80a6-48f5-b20b-5134c5c0cf70"
       ],
       "artifacts": {
         "protocol/p2/assignments.json": "004c85949784bc241c864946063c2c6656c6a3921bd021846505de23280cb912",
@@ -54,9 +64,11 @@
         "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
         "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
         "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
-        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82"
+        "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82",
+        "runs/p2-local/resume-02/records.jsonl": "3f2e1174ac0c5309624e18ff1b4e2d31175dfc380d0a3c38c1195d6f5ee8b487",
+        "protocol/p2/assignments-verification.json": "e45b8a54843f7c38139b3b711e2db398102be2e10971ada570cc441221a46968"
       },
-      "finding": "全実試行とローカル試験はP2。評価用の採点値は未設定。",
+      "finding": "実Codexは既存5件。今回の検証器・復旧再走を含むローカル試験はすべてP2で、P3・本評価の試行数と採点値に算入していない。",
       "remaining": null
     },
     {
@@ -124,7 +136,14 @@
         "p2-verifier-6551ca45879e",
         "p2-verifier-3a6ae02f8c0b",
         "p2-launch-tool-verify_dartagnan",
-        "p2-verifier-192af18eea86"
+        "p2-verifier-192af18eea86",
+        "p2-launch-tool-a1-a3b34e26cd5c",
+        "p2-verifier-1576d2d887be",
+        "p2-launch-tool-a2-c3001e8b6f62",
+        "p2-verifier-e0c6d2a2c104",
+        "p2-verifier-56601ac1e314",
+        "p2-launch-tool-a3-2c1717ba3ccb",
+        "p2-verifier-b56634563e22"
       ],
       "artifacts": {
         "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
@@ -140,9 +159,16 @@
         "runs/p2-local/verifier-transport/A3/verification-0001.json": "a1ee28bd48272c161849a905af2f49c68fa7f1746cea2b5fa05af9d7ea9ab1fc",
         "runs/p2-local/verifier-transport/A1/operations.jsonl": "5433d46205994b737ce159621b8a094e79f5a8d9395c109bf36289b40ae14317",
         "runs/p2-local/verifier-transport/A2/operations.jsonl": "684834d2743870b267206e2f42ff4493bc0dc3b12da5a3dd7492145939791a6f",
-        "runs/p2-local/verifier-transport/A3/operations.jsonl": "a5f524c327f2b030f2d47bf930dbfff31dc97b548ab9af01f46da3751a5ed9b5"
+        "runs/p2-local/verifier-transport/A3/operations.jsonl": "a5f524c327f2b030f2d47bf930dbfff31dc97b548ab9af01f46da3751a5ed9b5",
+        "runs/p2-local/resume-02/records.jsonl": "3f2e1174ac0c5309624e18ff1b4e2d31175dfc380d0a3c38c1195d6f5ee8b487",
+        "runs/p2-local/resume-02/runner-tests.txt": "d3120fac08f7a1459a8af435c965e8bf8fc7772b491e0185e6cbdfeeb029157b",
+        "runs/p2-local/resume-02/isolation-tests.txt": "a682055200c2a46f4083d656524bc3f9c5911c2cba15e27eb3acafccb32376e9",
+        "runs/p2-local/resume-02/transport/A1/verification-0001.json": "b57534f0d7c0db869a11d4fda86c75e543b07dbfef160bafa10f3a49046c3412",
+        "runs/p2-local/resume-02/transport/A2/verification-0001.json": "54a8facd38e24bb3c570d455a6a0e90fa707eccd2695df7bd8e5f9cc760685a9",
+        "runs/p2-local/resume-02/transport/A2/verification-0002.json": "236a3cd124b0251e2c60c85056121350cbbade59b53eda17a0e97b4d00450ec4",
+        "runs/p2-local/resume-02/transport/A3/verification-0001.json": "2c05fce08a6a7688df1ab69de6f0f59e223a643363e38464c0da4bd75b660572"
       },
-      "finding": "固定公開経路をDockerで実行し、合成App Serverからの登録・呼出し・再送・拒否と、呼出し別cgroupを確認。",
+      "finding": "合成App Serverと実DockerでA1のLoom、A2のMiri-GenMCとGenMC C、A3のDartagnanを再走した。呼び出し別cgroup、呼び出しID再送、合成ファイルの拒否と提出回収を確認した。",
       "remaining": null
     },
     {
@@ -152,10 +178,12 @@
       "run_ids": [],
       "artifacts": {
         "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
-        "protocol/p2/README.md": "be07843a0917df77bc184c2c6eff61e7cdde31326d9a7f9535d101d2d1d29c4f"
+        "protocol/p2/README.md": "91c8a585309733165345f43a4444dcade834bd74f9f944a7aa7b1069c603170a",
+        "protocol/p2/assignments-verification.json": "e45b8a54843f7c38139b3b711e2db398102be2e10971ada570cc441221a46968",
+        "runs/p2-local/resume-02/environment-check.json": "1d1ff50a1eed470094f8b19b5eea302d324ee69701a76a42e2b3c71554935f59"
       },
-      "finding": "A1からA3の接続は合成App ServerとDockerの組合せで確認。",
-      "remaining": "実Codexと検証器の全ローカル子を共通の試行上限に入れ、各検証呼出しを子グループで確認する。"
+      "finding": "共通systemd sliceと実試行workerを実装した。専用の一時scopeを作るローカル検査をsystemdが対話認証を要求して拒否した。新規実Codex試行は0件。",
+      "remaining": "許可された専用systemd sliceでローカルの共通cgroup検証を通し、残枠を確認してA1〜A3を各1件起動する。"
     },
     {
       "id": "subscription-launch",
@@ -199,10 +227,11 @@
       ],
       "artifacts": {
         "runs/p2-local/launch/account-read.json": "06d3069b0c201fe7b42767e79a9eb29f02a215e8c78d555ee024e13b221a5258",
-        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/session.json": "5f5e8b54b9f08b8fc4d010cf2a2ded40e9a8cfb3cf0269af537d025679f5594b"
+        "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/session.json": "5f5e8b54b9f08b8fc4d010cf2a2ded40e9a8cfb3cf0269af537d025679f5594b",
+        "runs/p2-local/resume-02/environment-check.json": "1d1ff50a1eed470094f8b19b5eea302d324ee69701a76a42e2b3c71554935f59"
       },
-      "finding": "認証中のアカウントのPro契約とワークスペースのルーティングを観測。",
-      "remaining": "指定IDとの比較は未実施。WMV_P2_WORKSPACE_IDで指定してから同じ認証経路を照会する。"
+      "finding": "既存実試行でPro契約とワークスペースのルーティングを観測。今回の環境ではWMV_P2_WORKSPACE_IDが未設定。",
+      "remaining": "指定IDが正規に設定された環境で選択中のワークスペースと照合し、一致結果のみ保存する。"
     },
     {
       "id": "stop-and-recovery",
@@ -261,9 +290,10 @@
         "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
         "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
         "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82",
-        "runs/p2-local/runner-tests.txt": "8378f47c574879029336a91c70d5ca96054743fbfd120eeeb2f4f3aa3f775811"
+        "runs/p2-local/runner-tests.txt": "8378f47c574879029336a91c70d5ca96054743fbfd120eeeb2f4f3aa3f775811",
+        "runs/p2-local/resume-02/runner-tests.txt": "d3120fac08f7a1459a8af435c965e8bf8fc7772b491e0185e6cbdfeeb029157b"
       },
-      "finding": "累積の重複加算を避け、キャッシュと推論内訳を分離。強制停止後に回収した観測値と超過を保存。",
+      "finding": "累積の重複加算を避け、キャッシュと推論の内訳を保存。検証中の停止、ターン開始応答消失時の生通知と部分値の回収をローカル合成通知で確認。",
       "remaining": null
     },
     {
@@ -283,10 +313,12 @@
         "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
         "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332",
         "runs/p2-live/942598c3-7b33-4540-a479-66712a7c713a/record.json": "24d1dfa563c1415b89b55851407c2c4c13782c3b95c339887b30ffc8d6d77f82",
-        "protocol/p2/coordination-usage.json": "d42e5ded72912a4ecbca256b6ceefa6591536721823da586b8d202baf2b068d5"
+        "protocol/p2/coordination-usage.json": "d42e5ded72912a4ecbca256b6ceefa6591536721823da586b8d202baf2b068d5",
+        "runs/p2-local/resume-02/runner-tests.txt": "d3120fac08f7a1459a8af435c965e8bf8fc7772b491e0185e6cbdfeeb029157b",
+        "runs/p2-local/resume-02/environment-check.json": "1d1ff50a1eed470094f8b19b5eea302d324ee69701a76a42e2b3c71554935f59"
       },
-      "finding": "5件とも最終観測を保存。停止までの全量の根拠は取得できず合計はnull。",
-      "remaining": "採用版で実行済みprovider requestを網羅する記録を照合し、完了までの使用量を確定できる経路を検証する。"
+      "finding": "既存実試行5件は最終観測の部分値を保存。固定CLI 0.174.0の使用量通知とターン終了通知からはprovider request全量と再試行を確定できず、合計はnull。",
+      "remaining": "発行済み処理と別途実行された再試行を網羅する正規の試行別証跡を使用し、正常終了と強制停止の両方で検証する。"
     },
     {
       "id": "initial-budgets",
@@ -306,7 +338,7 @@
         "runs/p2-live/55643302-9933-4c4d-b203-74b8e7e70cdb/record.json": "e06efd7bb67413adcee4955cfd1084922190039558a40956d31c98fe45cc0332"
       },
       "finding": "各段階で観測した最大部分値から試算を登録。",
-      "remaining": "§9.2の確定合計を取得して§10.2の上限を登録する。"
+      "remaining": "§9.2の確定合計を取得した段階で、正常終了の段階別最大値に25%を加えて1,000単位に切り上げ、§10.2の共通上限を登録する。"
     },
     {
       "id": "quota-and-runner-restart",
@@ -314,16 +346,20 @@
       "status": "adopted",
       "run_ids": [
         "56ba3175-bdad-47ca-abff-9fd03c653b0f",
-        "40b40b98-d56a-4d40-8210-6592446e5150"
+        "40b40b98-d56a-4d40-8210-6592446e5150",
+        "30df0e9e-e0d0-4bea-b184-bce79f221f2d",
+        "e11a5887-0f37-43ea-bef5-631d6fc90c2e"
       ],
       "artifacts": {
         "runs/p2-local/recovery/evidence.json": "bb80755ddca694ce9f7d216fc8e831b0a44b191659b839f9c3cc0aaf27017737",
         "runs/p2-local/recovery/jobs.sqlite3": "0ffb516b71688fdc4e8517bfcefbfab3545c9f0c4b76e07a0998d75165df3cfc",
         "runs/p2-local/recovery/runs/ledger.sqlite3": "5a93acb92b2c800bffb299118a42606a313b432f846ef6b60f0647d2763703e7",
         "runs/p2-local/recovery/runs/56ba3175-bdad-47ca-abff-9fd03c653b0f/target-executions.jsonl": "7b32c2b583cecd2edb6988748c6c1df5fb517d231cc078eaaa060133c6f331a0",
-        "runs/p2-local/recovery/runs/40b40b98-d56a-4d40-8210-6592446e5150/target-executions.jsonl": "710ab83eadf587589149570413911306e1ac8564d2e5313bb61e6648b1bc5996"
+        "runs/p2-local/recovery/runs/40b40b98-d56a-4d40-8210-6592446e5150/target-executions.jsonl": "710ab83eadf587589149570413911306e1ac8564d2e5313bb61e6648b1bc5996",
+        "runs/p2-local/resume-02/recovery/evidence.json": "a31712382f2e613f40d3f6786a19b3658c529c1610f7f1a05e476ccad9860616",
+        "runs/p2-local/resume-02/runner-tests.txt": "d3120fac08f7a1459a8af435c965e8bf8fc7772b491e0185e6cbdfeeb029157b"
       },
-      "finding": "模擬枠・実ローカル子プロセスを使用。予約直後と受理直後に停止。枠回復後に同IDで起動、各割付の実行1回を実行先で確認。",
+      "finding": "模擬枠と実ローカル子プロセスで予約直後・受理直後の停止、枠回復後の再開、各割付の実行1回を再確認した。起動前検査による保留と同じrun IDの取得も回帰試験で確認した。",
       "remaining": null
     },
     {
@@ -331,14 +367,16 @@
       "title": "E0相当資産の確定後・受入前の停止と同一hashによる再開",
       "status": "adopted",
       "run_ids": [
-        "66e7d2ae-e3d6-4003-b2fb-33b9993affa5"
+        "66e7d2ae-e3d6-4003-b2fb-33b9993affa5",
+        "e15a1f1d-80a6-48f5-b20b-5134c5c0cf70"
       ],
       "artifacts": {
         "runs/p2-local/recovery/evidence.json": "bb80755ddca694ce9f7d216fc8e831b0a44b191659b839f9c3cc0aaf27017737",
         "runs/p2-local/recovery/runs/66e7d2ae-e3d6-4003-b2fb-33b9993affa5/assets/public-case-summary.txt": "2ca0a94be8a068c69568022751a063e6ad4fd78fe79826a1a3b27f0f9843401c",
-        "runs/p2-local/recovery/runs/66e7d2ae-e3d6-4003-b2fb-33b9993affa5/target-executions.jsonl": "65954e2a1234eb17b38e2fc197b4649dd34ebce32b61c38ea3ffe73108defc9c"
+        "runs/p2-local/recovery/runs/66e7d2ae-e3d6-4003-b2fb-33b9993affa5/target-executions.jsonl": "65954e2a1234eb17b38e2fc197b4649dd34ebce32b61c38ea3ffe73108defc9c",
+        "runs/p2-local/resume-02/recovery/evidence.json": "a31712382f2e613f40d3f6786a19b3658c529c1610f7f1a05e476ccad9860616"
       },
-      "finding": "公開試験用の生成物を同じSHA-256で確認し、受入を再開。",
+      "finding": "公開試験用の生成物の確定後・受入前に停止し、再走でも同じSHA-256で受入判定を再開した。",
       "remaining": null
     }
   ]

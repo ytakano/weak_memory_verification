@@ -14,6 +14,11 @@ CASE_ID = "P1-2G5Y"
 METHODS = ("A0", "A1", "A2", "A3")
 SKILL_CONDITIONS = ("S0", "S1")
 PHASES = ("preparation", "analysis", "update")
+DIAGNOSTIC_TOOLS = {
+    "A1": ("verify_loom",),
+    "A2": ("verify_miri_genmc", "verify_genmc_c"),
+    "A3": ("verify_dartagnan",),
+}
 
 
 def stage_inputs(destination: Path, method: str, skill_condition: str) -> dict:
@@ -91,10 +96,17 @@ def build_prompt(method: str, skill_condition: str, phase: str) -> str:
         "案を一度 `submit` し、`retract` で撤回してから最終版を提出してください。\n"
         if phase == "analysis" else ""
     )
+    tools = DIAGNOSTIC_TOOLS.get(method, ())
+    verification = (
+        "固定公開診断として " + "、".join(f"`{tool}`" for tool in tools)
+        + " をそれぞれ引数なしで呼び出し、終了状態と実効設定を提出に記録してください。"
+          "公開診断の結果と case.md の解析結果を区別してください。\n"
+        if tools else ""
+    )
     return (
         f"公開ケースでrunnerの動作を確認するP2試験です。手法は{method}です。\n"
         f"{skill}`read_input` で `case.md` を読み、必要に応じて固定資料を参照してください。\n"
-        f"{tasks[phase]}\n{diagnostics}"
+        f"{tasks[phase]}\n{diagnostics}{verification}"
         "結果は `submit` 操作で提出してください。手法に公開された操作を使ってください。\n"
     )
 

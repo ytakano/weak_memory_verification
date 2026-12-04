@@ -1,0 +1,88 @@
+{
+  "exit_code": 0,
+  "study_stage": "P2",
+  "run_id": "p2-verifier-1576d2d887be",
+  "parent_run_id": null,
+  "created_at": "2026-12-04T14:43:31.085830+00:00",
+  "method": "A1",
+  "operation": "verify_loom",
+  "diagnostic_case": "MM03",
+  "log": "Builder { max_threads: 5, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }\n INFO loom::model: Completed in 99 iterations\n",
+  "artifacts": {},
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec"
+  },
+  "command": [
+    "/tools/loom",
+    "3"
+  ],
+  "input_sha256": {
+    "litmus/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+  },
+  "tool_cpu_seconds": 0.024869,
+  "last_observed_tool_cpu_seconds": 0.024869,
+  "elapsed_seconds_at_last_sample": 0.04119337722659111,
+  "usage_sample_before_forced_stop": false,
+  "budget_trigger": null,
+  "container_exit_code": 0,
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/work": true,
+    "/tools/loom": false
+  },
+  "host_cgroup": "0::/system.slice/docker-789fb6d7ede57c6d53e936d223007faf9c776c7e0634d26eea77eff47a63a165.scope",
+  "trial_cgroup_parent": null,
+  "effective_memory_limit_bytes": null,
+  "effective_swap_limit_bytes": 0,
+  "cgroup_before": {
+    "memory.max": 2147483648,
+    "memory.swap.max": 0,
+    "memory.peak": 5033984,
+    "memory.current": 659456,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 32511,
+      "user_usec": 19303,
+      "system_usec": 13207,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_last_sample": {
+    "memory.max": 2147483648,
+    "memory.swap.max": 0,
+    "memory.peak": 5033984,
+    "memory.current": 978944,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 57380,
+      "user_usec": 36240,
+      "system_usec": 21140,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  }
+}

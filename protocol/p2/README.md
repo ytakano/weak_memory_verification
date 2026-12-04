@@ -63,6 +63,33 @@ python3 -B -m runner.p2_run "$p2_live" collect
 
 ## 残件
 
-- 発行済み処理・再試行を含む最終usageを実行回数と対応付けられる証跡を確保し、段階ごとの計測用公開試行から共通トークン初期上限を登録する。今回の累積通知は部分値として利用できる。[算定記録](token-limits.json)
-- A1〜A3の実Codex試行で公開検証器操作と試行全体・呼び出し別のメモリ計測を同じ隔離経路で確認する。固定バイナリの公開診断とローカルDockerの証跡を起点にする。[検証器と隔離](../../environment/p2-isolation/staged-replay.md)
-- 運用対象を明示した時点で `WMV_P2_WORKSPACE_ID` を指定して照合する。台帳controllerの再起動は検査済み。永続worker自身が実行取得直後に故障した場合は起動先の記録を照合し、未確定のrunの重複起動を防ぐ。
+- 固定版0.174.0の累積通知にはprovider request IDや全量を示すフィールドがなく、ターン終了通知にもusageはない。発行済み処理と別途実行された再試行を網羅する正規の試行別証跡が確認できた段階で合計を確定し、各段階の正常runの最大値に25%を加えて1,000単位で切り上げる。追加の公開計測は確定値を欠く段階に限る。[累積通知のスキーマ](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/ThreadTokenUsageUpdatedNotification.json) [ターン終了のスキーマ](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/TurnCompletedNotification.json) [上限試算](token-limits.json)
+- A1〜A3の共通slice経路をローカルの実プロセスで検査してから、実Codexを各1件起動する。今回のホストではsystemdが専用一時scopeの作成に対話認証を要求し、共通sliceによる実プロセスの検証と実Codexの起動は保留となった。[環境確認](../../runs/p2-local/resume-02/environment-check.json)
+- 今回の環境では `WMV_P2_WORKSPACE_ID` は未設定。運用対象のIDが正規に設定された環境で、ランナーが選択中のワークスペースとの一致を照合する。照合結果だけを保存する。[環境確認](../../runs/p2-local/resume-02/environment-check.json)
+
+## A1〜A3の再開手順
+
+固定P0ツールを使用し、解析の上限は試行全体で8 GiB、swap 0、経過30分、Tool CPU 30 core-minutesに設定する。権限を持つ運用者が、Dockerと同じsystemdシステムマネージャーにrun専用sliceを定義して開始する。slice名はrun UUIDからハイフンを除き、先頭に `wmvp2`、末尾に `.slice` を付ける。sliceに `MemoryMax=8589934592` と `MemorySwapMax=0` を設定し、runnerの通常UIDには専用のCLI scopeの作成・停止に必要な権限を付与する。外側のrunnerが最終カウンターを回収するまでsliceを維持する。
+
+共通sliceのローカル確認では、A1、A2、A3の順に異なる試験用UUIDを3件用意し、同じ設定の専用sliceを開始する。以下の統合試験を通すと、合成App Serverのプロセスと実Docker検証器が同じ試行親に所属し、A2の2呼び出しを含む各検証器が個別の子cgroupに所属することを検査できる。環境に応じて `WMV_P2_TOOL_TEST_EVIDENCE` に新規の保存先を指定する。
+
+```sh
+WMV_P2_TOOL_TEST_ROOT=/path/to/fixed-p0-tools \
+WMV_P2_TOOL_TEST_SLICE_RUN_IDS=uuid-for-a1,uuid-for-a2,uuid-for-a3 \
+python3 -B -m unittest \
+  runner.test_codex_launch.SessionTest.test_fixed_public_verifiers_through_the_tool_transport -v
+```
+
+実試行では下記の `collect` が割付ごとのrun IDを予約して表示する。各run IDに対応する実試行用sliceを用意し、起動前の残枠を確認したうえで `reconcile`、`work`、`collect` を順に実行して1件ずつ回収する。起動前検査に失敗した割付は受理済み・開始0回として保持される。workerが実行取得後に故障した場合は、元の制御ディレクトリで起動先と保存済み証跡を照合する。
+
+```sh
+p2_live=$(mktemp -d /tmp/wmv-p2-verification.XXXXXXXX)/control
+python3 -B -m runner.p2_run "$p2_live" init --verification-batch
+python3 -B -m runner.p2_run "$p2_live" collect --verification-batch
+# 専用sliceを用意してから、以下を1件ずつ実行
+python3 -B -m runner.p2_run "$p2_live" reconcile --verification-batch
+python3 -B -m runner.p2_run "$p2_live" work --verification-batch --tool-root /path/to/fixed-p0-tools
+python3 -B -m runner.p2_run "$p2_live" collect --verification-batch
+```
+
+今回の再検証では合成App Serverと固定Dockerで4検証呼び出し、呼び出しID再送、合成ファイルの読取り拒否、提出・撤回・最終提出の回収を確認した。トークン・CPU監視の回帰試験では、検証器の実行中に停止を要求し、その時点で発行済みの観測値を回収した。全件をP2のローカル試験として記録した。[再検証の記録](../../runs/p2-local/resume-02/records.jsonl) [新規割付](assignments-verification.json)

@@ -12,6 +12,7 @@ import sys
 import tempfile
 import time
 import unittest
+import uuid
 from contextlib import closing, contextmanager
 from pathlib import Path
 from unittest.mock import patch
@@ -303,6 +304,53 @@ class DurableBackendTest(unittest.TestCase):
             self.assertIsNone(reopened.work_next(interrupt))
             self.assertEqual(reopened.lookup(run_id).state, "running")
             self.assertEqual(job_records(reopened)[run_id]["starts"], 1)
+
+    def test_preflight_rejection_leaves_accepted_job_unclaimed(self):
+        with tempfile.TemporaryDirectory(prefix="p2-recovery-", dir="/tmp") as temporary:
+            backend = DurableBackend.create(Path(temporary))
+            run_id = str(uuid.uuid4())
+            assignment = {"assignment_id": "p2-preflight", "study_stage": "P2"}
+            backend.accept(run_id, assignment)
+
+            def reject(candidate_id, candidate_assignment):
+                self.assertEqual((candidate_id, candidate_assignment), (run_id, assignment))
+                raise RuntimeError("preflight failed")
+
+            def execute(candidate_id, candidate_assignment, directory):
+                self.assertEqual((candidate_id, candidate_assignment), (run_id, assignment))
+                return {"run_id": candidate_id}
+
+            with self.assertRaisesRegex(RuntimeError, "preflight failed"):
+                backend.work_next(execute, before_claim=reject)
+            job = job_records(backend)[run_id]
+            self.assertEqual((job["state"], job["starts"], job["started_at"]), ("accepted", 0, None))
+
+            def validate(candidate_id, candidate_assignment):
+                self.assertEqual((candidate_id, candidate_assignment), (run_id, assignment))
+
+            status = backend.work_next(execute, before_claim=validate)
+            self.assertEqual(status.result, {"run_id": run_id})
+            self.assertEqual(job_records(backend)[run_id]["starts"], 1)
+
+    def test_preflight_losing_claim_does_not_claim_next_job(self):
+        with tempfile.TemporaryDirectory(prefix="p2-recovery-", dir="/tmp") as temporary:
+            backend = DurableBackend.create(Path(temporary))
+            first_id, second_id = str(uuid.uuid4()), str(uuid.uuid4())
+            backend.accept(first_id, {"assignment_id": "p2-first", "study_stage": "P2"})
+            backend.accept(second_id, {"assignment_id": "p2-second", "study_stage": "P2"})
+
+            def competing_claim(candidate_id, candidate_assignment):
+                self.assertEqual(candidate_id, first_id)
+                status = backend.work_next(lambda run_id, *_: {"run_id": run_id})
+                self.assertEqual(status.result, {"run_id": first_id})
+
+            def execute(*args):
+                self.fail("a lost claim must not execute another job")
+
+            self.assertIsNone(backend.work_next(execute, before_claim=competing_claim))
+            jobs = job_records(backend)
+            self.assertEqual((jobs[first_id]["state"], jobs[first_id]["starts"]), ("finished", 1))
+            self.assertEqual((jobs[second_id]["state"], jobs[second_id]["starts"]), ("accepted", 0))
 
     def test_serial_admission_checks_existing_jobs_and_preparation_assets(self):
         with tempfile.TemporaryDirectory(prefix="p2-recovery-", dir="/tmp") as temporary:
