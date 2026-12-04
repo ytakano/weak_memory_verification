@@ -1,0 +1,88 @@
+{
+  "case_id": "EA145",
+  "component": "awkernel_sync",
+  "target_id": "T02",
+  "family_id": "F02",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e1/EA145/snapshot.c",
+    "sha256": "4501fd4234920e372fc705b0a0430bfba696a89cf98f80a58fbdf1d7dcfa5a93"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA002/contract.md",
+    "sha256": "cf1519bf7cdd537b476fa20c21f78fe694959bd9addaba6e37184b72cce843b9"
+  },
+  "property": {
+    "id": "guarded-value-consistency-and-accounting",
+    "statement": "guard取得後の値とchecksumが整合し、終了時のpayloadが完了したwriter更新数と一致する。"
+  },
+  "memory_model": {
+    "name": "RC11",
+    "version": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "cat": {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  },
+  "parameters": {
+    "WORKERS": 3,
+    "READERS": 1,
+    "OPERATIONS": 1,
+    "RETRIES": 4,
+    "WAIT_POLLS": 2
+  },
+  "bounds": {
+    "observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "bounds_from": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e1/EA145/case.json",
+    "sha256": "e4cb8083ec33a288b71f352b5064c870d8ae83e718049f4cd8ef0e2dde2c2f60"
+  },
+  "assumptions": [
+    "固定基準契約のprimitive・呼出し側前提と候補metadataの操作上限を適用。",
+    "初期化、assert有効、正常なthread開始とjoin。"
+  ],
+  "attributes": [
+    "EXTRACTED"
+  ],
+  "implementation_mapping": [
+    {
+      "path": "protocol/p1-series/implementation-review.md",
+      "sha256": "6ace85e39e6e5db6be4956fc805c1241c08d88e1a36801bf5ecff0760e1d0e1e"
+    },
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    }
+  ],
+  "oracle": {
+    "label": "VIOLATION",
+    "rationale": "Writer payload operations follow the unlock; a reader can observe a split pair.",
+    "evidence": [
+      {
+        "path": "adjudication/eval-a/T02.md",
+        "sha256": "f3fcbed47cc9f3bdca5540c9b6bed5c5e562a9cc158de2783bf170705767cdf9",
+        "section": "EA145"
+      },
+      {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      }
+    ],
+    "independent_validation": [
+      "固定snapshot・契約・境界・CATだけを付与した担当の有限モデル上の導出。統括がソース差分、境界、SC根拠を照合。"
+    ],
+    "sc_control": {
+      "label": "SC_VIOLATION",
+      "semantics": {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      },
+      "evidence_or_unresolved_reason": "The same event order gives the split pair with latest-write reads."
+    }
+  },
+  "review": {
+    "accepted": true,
+    "rationale": "Writer payload operations follow the unlock; a reader can observe a split pair."
+  }
+}

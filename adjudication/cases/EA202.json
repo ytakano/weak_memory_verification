@@ -1,0 +1,93 @@
+{
+  "case_id": "EA202",
+  "component": "wf_alloc",
+  "target_id": "T01",
+  "family_id": "F01",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e2/EA202/snapshot.c",
+    "sha256": "74ec56acc57c042cc6fb5e9ca084a55221b577b53fe928f82f336b3c42dc4e99"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+    "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+  },
+  "property": {
+    "id": "span-and-node-conservation",
+    "statement": "各公開serialは取得履歴または残存キューに一度だけ現れ、payload・spanは公開と一致し、各nodeの所在は一つ。"
+  },
+  "memory_model": {
+    "name": "RC11",
+    "version": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "cat": {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  },
+  "parameters": {
+    "CONSUMERS": 2,
+    "POP_LIMIT": 2,
+    "REUSE": 0,
+    "RETURN_POLLS": 5,
+    "SPANS": 2,
+    "NODES": 3,
+    "ROUNDS": 2
+  },
+  "bounds": {
+    "observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "bounds_from": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e2/EA202/case.json",
+    "sha256": "dfd1bb1ac6060e8f6801754a92d2916ef04a6d43fed9921b8eafc16b3bb79f35"
+  },
+  "assumptions": [
+    "固定基準契約のprimitive・呼出し側前提と候補metadataの操作上限を適用。",
+    "初期化、assert有効、正常なthread開始とjoin。"
+  ],
+  "attributes": [
+    "EXTRACTED",
+    "CONTRACT"
+  ],
+  "implementation_mapping": [
+    {
+      "path": "protocol/p1-series/implementation-review.md",
+      "sha256": "6ace85e39e6e5db6be4956fc805c1241c08d88e1a36801bf5ecff0760e1d0e1e"
+    },
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    }
+  ],
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "rationale": "The high-16-bit node and low-48-bit version give distinct encodings for all reachable heads. The SC return store supplies release ordering.",
+    "evidence": [
+      {
+        "path": "adjudication/eval-a/T01.md",
+        "sha256": "5548ab5ab2760d00b2a696630d8288924784d79bac680d19c7d6ad305ade107e",
+        "section": "Finite conservation proof and per-case mapping"
+      },
+      {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      }
+    ],
+    "independent_validation": [
+      "固定snapshot・契約・境界・CATだけを付与した担当の有限モデル上の導出。統括がソース差分、境界、SC根拠を照合。"
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted": true,
+    "rationale": "The high-16-bit node and low-48-bit version give distinct encodings for all reachable heads. The SC return store supplies release ordering."
+  },
+  "change": {
+    "matched_e1_id": "EA119",
+    "baseline_id": "EA001",
+    "mapping": {
+      "path": "adjudication/eval-a-review.md",
+      "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+    },
+    "inherited_assets": "同じ手法・skill条件・準備試行のE0資産と対応E1最終成果物。"
+  }
+}

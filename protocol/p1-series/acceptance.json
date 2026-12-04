@@ -1,0 +1,2220 @@
+{
+  "schema_version": 1,
+  "id": "P1-RESUME-01",
+  "study_stage": "P1",
+  "stage_status": "complete_with_recorded_dispositions",
+  "source_manifests": [
+    {
+      "path": "protocol/p1-series/manifest.json",
+      "sha256": "57e70bca319e87bc9f065cfae092fb7bc0373d1707b6fd9383a243e23c7f2748"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/verification/handoff.json",
+      "sha256": "f1d38d23aefcf27e0d8b1c4de1b467af9ef55eb25229cbfafbf5d7d92cb47951"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-b/candidate-inventory.json",
+      "sha256": "db5674fba4eca4e2cc4a19eca77e36b20597865c13c5ac984339d7a7d606b098"
+    },
+    {
+      "path": "protocol/p1-public-design/manifest.json",
+      "sha256": "727630cc40eb89e9c063ad542663f3c3f84bfd68a963e49d5dc504a0aacffd93"
+    },
+    {
+      "path": "protocol/p1-oracle-intake.json",
+      "sha256": "1e30887583393443ef580156cd0ad6c6ea7c173f42575ddc3980476de352cc5b"
+    }
+  ],
+  "series": [
+    {
+      "series_id": "F01",
+      "split": "test_a",
+      "target_ids": [
+        "T01"
+      ],
+      "scope": "SPMC span/node conservation with a rotating dummy"
+    },
+    {
+      "series_id": "F02",
+      "split": "test_a",
+      "target_ids": [
+        "T02"
+      ],
+      "scope": "Direct RwLock state and wake counter"
+    },
+    {
+      "series_id": "F03",
+      "split": "train",
+      "target_ids": [
+        "T04",
+        "T09"
+      ],
+      "scope": "ShflLock AQS and derived SynCord policy"
+    },
+    {
+      "series_id": "F04",
+      "split": "train",
+      "target_ids": [
+        "T16"
+      ],
+      "scope": "Remote batch enqueue and drain/reset"
+    },
+    {
+      "series_id": "F05",
+      "split": "train",
+      "target_ids": [
+        "T05"
+      ],
+      "scope": "RLU announcement, copy publication and writeback"
+    },
+    {
+      "series_id": "F06",
+      "split": "development",
+      "target_ids": [
+        "T10"
+      ],
+      "scope": "Tagged remote list push and owner detach-all"
+    },
+    {
+      "series_id": "F07",
+      "split": "development",
+      "target_ids": [
+        "T12",
+        "T13"
+      ],
+      "scope": "Hyaline and derived Crystalline retirement/reservation"
+    },
+    {
+      "series_id": "F08",
+      "split": "development",
+      "target_ids": [
+        "T17"
+      ],
+      "scope": "wCQ fast-path ring slot/cycle with fixed-addon contract"
+    },
+    {
+      "series_id": "F09",
+      "split": "test_a",
+      "target_ids": [
+        "T08",
+        "T11"
+      ],
+      "scope": "Silo tuple and related Masstree leaf version validation"
+    },
+    {
+      "series_id": "F10",
+      "split": "test_b",
+      "target_ids": [
+        "T03"
+      ],
+      "scope": "Arctic fixed edge publication and freeze"
+    },
+    {
+      "series_id": "F11",
+      "split": "test_b",
+      "target_ids": [
+        "T06"
+      ],
+      "scope": "TCLocks KOMb results and completion after request publication"
+    },
+    {
+      "series_id": "F12",
+      "split": "test_b",
+      "target_ids": [
+        "T07"
+      ],
+      "scope": "IntervalVM unlink, local refcount and Linux RCU callback contract"
+    },
+    {
+      "series_id": "F13",
+      "split": "test_b",
+      "target_ids": [
+        "T14"
+      ],
+      "scope": "ORC11 v2 guard, epoch and retirement"
+    },
+    {
+      "series_id": "F14",
+      "split": "test_b",
+      "target_ids": [
+        "T15"
+      ],
+      "scope": "Cxlalloc core slab metadata in a single coherent host without crashes"
+    }
+  ],
+  "distributions": {
+    "public_snapshots": [
+      {
+        "path": "benchmark/public/train-development/P1-2G5Y.md",
+        "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-2Z4H.md",
+        "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-3D6U.md",
+        "sha256": "3b14a81d46bab1b7434ac709fbfd5a4fb917544e20f6cb0f36d827bfb120e581"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-3M8W.md",
+        "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-4H9C.md",
+        "sha256": "5844806d73aad17775ee7ae48f8f78bc3f26cd12b66bf66bb17f6bdddef47e20"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-4Q7R.md",
+        "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-5L1X.md",
+        "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-5V2F.md",
+        "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-6K2D.md",
+        "sha256": "27463280b447a7f05d992a2fc96826ed9d4befe4beffec39bed9a9f8bc1125dd"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-6N4T.md",
+        "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-7R2M.md",
+        "sha256": "e836157c26e07a7d7828e36374aeb4ac178ba957227e64891a43715eab2b62b2"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-7S6B.md",
+        "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-8A9J.md",
+        "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-8F7A.md",
+        "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-9C3N.md",
+        "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+      },
+      {
+        "path": "benchmark/public/train-development/P1-9W3D.md",
+        "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+      }
+    ],
+    "calibration_files": [
+      {
+        "path": "benchmark/public/memory-model/litmus.c",
+        "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+      },
+      {
+        "path": "benchmark/public/memory-model/rust/Cargo.lock",
+        "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+      },
+      {
+        "path": "benchmark/public/memory-model/rust/Cargo.toml",
+        "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534"
+      },
+      {
+        "path": "benchmark/public/memory-model/rust/litmus.rs",
+        "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+      }
+    ],
+    "fixed_references": [
+      {
+        "path": "references/preflight/dartagnan/rc11.cat",
+        "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+      },
+      {
+        "path": "references/preflight/rc11/paper.pdf",
+        "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+      },
+      {
+        "path": "references/preflight/rc11/corrigendum.html",
+        "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+      },
+      {
+        "path": "references/preflight/rust/atomic.html",
+        "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+      },
+      {
+        "path": "references/preflight/rust/ordering.html",
+        "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+      }
+    ],
+    "rules": {
+      "path": "protocol/p1-series/distribution.md",
+      "sha256": "e3741465bbf15913587fb1d6a20fc7a132a7a8e0c5eb144bf9df7967770a6efc"
+    },
+    "runtime_access_verification": "pending_p2"
+  },
+  "count": {
+    "adopted": 81,
+    "held": 2,
+    "out_of_scope": 1
+  },
+  "use_counts": {
+    "train": {
+      "adopted": 8
+    },
+    "development": {
+      "adopted": 8
+    },
+    "baseline": {
+      "adopted": 4
+    },
+    "e1": {
+      "adopted": 47,
+      "held": 1
+    },
+    "e2": {
+      "adopted": 8
+    },
+    "x13": {
+      "adopted": 4
+    },
+    "evaluation_b": {
+      "adopted": 3,
+      "held": 1,
+      "out_of_scope": 1
+    },
+    "exploratory": {
+      "out_of_scope": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "B001",
+      "target_id": "T03",
+      "family_id": "F10",
+      "split": "test_b",
+      "uses": [
+        "evaluation_b"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "inputs": [
+        {
+          "path": "benchmark/sealed/design/eval-b/B001/input/contract.md",
+          "sha256": "dff65f53c50c250f6fcdb557ecd77a556c698e7b6895b9e3c14bd655faf4a66d"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B001/input/edge.rs",
+          "sha256": "c04a6bb9bc2fdac8a9fc1f674cf93d4a8ecb4f2d7b6cbf36d60b7b485b6e7380"
+        }
+      ],
+      "case_record": {
+        "path": "adjudication/eval-b/B001.json",
+        "sha256": "c585b6029b09e0196677d914e3ef5025b0664b76d00b055941013d18f05fb993"
+      },
+      "reason": "固定edge・論理CAS2・固定寿命の有限RC11射影を採用。"
+    },
+    {
+      "case_id": "B002",
+      "target_id": "T06",
+      "family_id": "F11",
+      "split": "test_b",
+      "uses": [
+        "evaluation_b"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "inputs": [
+        {
+          "path": "benchmark/sealed/design/eval-b/B002/input/completion.c",
+          "sha256": "1e5fd5a81b614b08ae31827ecccdaf932042a746a307c085ba5d35814f907588"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B002/input/contract.md",
+          "sha256": "4c8093baf0aa26bbd223000c21007ccbf0c3d726cab3d19da44fe9f21be64b24"
+        }
+      ],
+      "case_record": {
+        "path": "adjudication/eval-b/B002.json",
+        "sha256": "3b681f9b3a467a1c13a7ae0844beca3bd4e1221e975036192a2a04baed3b19a5"
+      },
+      "reason": "公開済み1依頼の整列mixed-width x86-64 TSO射影を採用。"
+    },
+    {
+      "case_id": "B003",
+      "target_id": "T07",
+      "family_id": "F12",
+      "split": "test_b",
+      "uses": [
+        "evaluation_b"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "inputs": [
+        {
+          "path": "benchmark/sealed/design/eval-b/B003/input/contract.md",
+          "sha256": "9953873ea960ded794d32e2e253fe300756ad028be1dd639f7c57d515ea3a887"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B003/input/retire.c",
+          "sha256": "563518a5a935f3ea6731e851949126a98b514321942e79a9c0819daba0e94068"
+        }
+      ],
+      "case_record": {
+        "path": "adjudication/eval-b/B003.json",
+        "sha256": "e5a92ae496877f9a0483e1f6e2a1fe71c0918339d5606ddd8b6ea74cf87576af"
+      },
+      "reason": "固定1レベルのLKMMと公開TREE_RCU契約の下で採用。"
+    },
+    {
+      "case_id": "B004",
+      "target_id": "T14",
+      "family_id": "F13",
+      "split": "test_b",
+      "uses": [
+        "evaluation_b"
+      ],
+      "status": "held",
+      "label": "UNRESOLVED",
+      "inputs": [
+        {
+          "path": "benchmark/sealed/design/eval-b/B004/input/LICENSE",
+          "sha256": "9cc59ca172aaa524da3b4dda81752d07fa01d5bf00a4089dafb5615fdd09df36"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B004/input/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B004/input/contract.md",
+          "sha256": "053da65b904561545f7f74d002978175bac169f533b034ddf343c6bc4ad2ffdf"
+        }
+      ],
+      "case_record": {
+        "path": "adjudication/cases/B004.json",
+        "sha256": "cfd3c3651976fbbf25204b8e564e36c0710d9c471d7534c0e408b692ae607452"
+      },
+      "reason": "物理slotと走査制約、閉じたクライアントの資源・ORC11接頭辞対応が不足。"
+    },
+    {
+      "case_id": "B005",
+      "target_id": "T15",
+      "family_id": "F14",
+      "split": "test_b",
+      "uses": [
+        "evaluation_b",
+        "exploratory"
+      ],
+      "status": "out_of_scope",
+      "label": "SATISFIES_IN_SCOPE",
+      "inputs": [
+        {
+          "path": "benchmark/sealed/design/eval-b/B005/input/contract.md",
+          "sha256": "0acd14f2b5d80848fa3c8e34a3fdcc99ab03ea3dc2f6faecec04604b5d70b0c6"
+        },
+        {
+          "path": "benchmark/sealed/design/eval-b/B005/input/slab.rs",
+          "sha256": "b1778c4676f988aeb4bb3fea1753bd3b84426a0a9641987009e60a080486ee3a"
+        }
+      ],
+      "case_record": {
+        "path": "adjudication/eval-b/B005.json",
+        "sha256": "c68e76cc0e01df4a5ab8ab0fa7e9e96fa7ebaf1ece17751a3afa939bbcea4792"
+      },
+      "reason": "F06と有限所有権移転機構が重複するため、独立系列への転移比較は対象外。単一host・無故障の有限oracleは受入済み。"
+    },
+    {
+      "case_id": "EA001",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "baseline"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/snapshot.c",
+        "sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA001.json",
+        "sha256": "f0ed5d37b24c4e9e2d5cdfde3738a0dc448c72501ce225656a2c39fb34df35a7"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA002",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "baseline"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA002/snapshot.c",
+        "sha256": "7eac5c4dd9d2d6a693fcc70c04e0638206f8e74ae501bc00c2bdfe55a23ddb04"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA002.json",
+        "sha256": "dab1948e1e823299cd2f35e9ee2edb34841803db2be3c4ca0a285ea7c7713cef"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA003",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "baseline"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA003/snapshot.c",
+        "sha256": "305eba317497c0e04f23cca5ce2113dff6977848d0c8dd44623a5aa98db368f7"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA003.json",
+        "sha256": "afb088f760164488845404c5c71b01e625c3af363f044f76b842e6398e12818b"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA004",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "baseline"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+        "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA004.json",
+        "sha256": "c60c56566b440f3a046602b12c4f6a0a45ae056ee006480905a2ba64f138f585"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA101",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA101/snapshot.c",
+        "sha256": "db4f0dd56aadd3fe76b6cb6a197f27d2c17e6416a90a615a4f6aa61a64e9ec51"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA101.json",
+        "sha256": "fec92e1c7b472e4195195f6e543f3ae2e7522ebf944c44b7a8aacdd836796458"
+      },
+      "reason": "Two writers, four attempts. Acquire-release CAS still acquires the preceding commit; acquire validation and both fences give the two payload bounds.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA102",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA102/snapshot.c",
+        "sha256": "c8bdfa07d42a2bb3c6e92ae3776119cf5db815e679f3f24af752882a38a06e19"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA102.json",
+        "sha256": "91616e8e1c92da16368a6af3afac23ba703084cf5776bc72604b5955656f639e"
+      },
+      "reason": "A successful CAS advances head and returns the old dummy, but pop_once reports FAILED. The sole published serial disappears from both history and residual queue.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA103",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA103/snapshot.c",
+        "sha256": "a8767c99e7766367ce2c984e27288c34b94897be0cb6bde93ae231b83acc4f89"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA103.json",
+        "sha256": "6614097123246312832fc8be032dc5f29118424dbae66c1f30c3b128100d6ae6"
+      },
+      "reason": "A relaxed link publication allows the acquiring pop to record serial 1 with initialization payload 0.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA104",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA104/snapshot.c",
+        "sha256": "61479069c990b3588b5c02a163c45ae1dc78b97d101ab63ff64b660398d6c204"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA104.json",
+        "sha256": "9f6a885d6c4d4c1f9431fc5048da050e7ed8a0a3ec551ec9f56113e217e6a953"
+      },
+      "reason": "Publication writes a self-link on node 1 and leaves the initial dummy disconnected from the producer tail. The final tail assertion fails.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA105",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA105/snapshot.c",
+        "sha256": "87a32c8d226bbf7bca56cce9291a8335e34c0fbd13f8dc658a35985668a4fefb"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA105.json",
+        "sha256": "e233c3748a47c73031712b071219e55751e2865564825109277d5b9a8bdb29d9"
+      },
+      "reason": "A writer can acquire directly from the writer sentinel and observe a split payload pair.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA106",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA106/snapshot.c",
+        "sha256": "eab3fc15a19b22a875ef706200044f417baffc7945fea53e04dea2bab18583e4"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA106.json",
+        "sha256": "ebf87a3d1ced335048616205ae2f7d839d55473c0e064611410001685436f6c6"
+      },
+      "reason": "A relaxed next load can read the release-published link while the consumer records initialization payload 0 for serial 1.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA107",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA107/snapshot.c",
+        "sha256": "5c7e0da6ff560d725697c4fadfceef933b850b2601c793f5590b88793eef3601"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA107.json",
+        "sha256": "5d2535c6eb980142e24d3c1a494a982153ea14cca777de8f2b4a6d982e471cb9"
+      },
+      "reason": "A generation-0 validation accepts generation-1 data because the in-progress header has no MODIFYING bit (52–54, 69–83).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA108",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA108/snapshot.c",
+        "sha256": "9c4b6ffbd6dece743da43d4eb01cde2163841d4c0d6a628c66dec89352037e6f"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA108.json",
+        "sha256": "33c1235813544e5509d329e8d92e36ed5d85140a0fe5e018d477551423d532b1"
+      },
+      "reason": "The two-writer proof applies with SC entry load (73), which supplies acquire semantics.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA109",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA109/snapshot.c",
+        "sha256": "23f3aafa680eaa37cc425b4b801dd5aaad28046b78c2deaf5fcf917ab3f3cc5e"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA109.json",
+        "sha256": "76f094c3baddc8073ed556b5ecd81279b88f00265b5ed8b6a073b77ec94f2324"
+      },
+      "reason": "Relaxed entry (73) permits generation-0 data with both header reads from the generation-1 release commit.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA110",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA110/snapshot.c",
+        "sha256": "e3e4724e5d08c1ffd2e5c63b7eae59d81a7ce98b25355de89677b255921b0b45"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA110.json",
+        "sha256": "799fc8353fa08d8a01c926c19504f708fff7b46fb00ebe651b05ffd595aa3e3f"
+      },
+      "reason": "The one-writer proof applies with acq_rel successful CAS and relaxed failure (48–50).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA111",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA111/snapshot.c",
+        "sha256": "2480be271f0587626ba8a27ce706205574a22e36eee6cf0579fbbb3fc5f57b81"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA111.json",
+        "sha256": "300ec32831b23e5197e4e9e92861dc2f50bd751118efe3ff57936661f4aad4da"
+      },
+      "reason": "The Acquire-Release writer CAS preserves both handoff directions.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA112",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA112/snapshot.c",
+        "sha256": "300aeb94992165872665bc3c554ba8e6e413cf1fb27d46ed0226c3f47adc3a5e"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA112.json",
+        "sha256": "06391cbfa36c65df6cf11aaa6a09cbb1242851c7ebadcbb4ab1187b2bf205102"
+      },
+      "reason": "The Relaxed reader CAS does not acquire the writer's Release reset.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA113",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA113/snapshot.c",
+        "sha256": "90a28068d5e47e935ce317ab867f7ee631e19ac668794b08cb383bd8b67b49c4"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA113.json",
+        "sha256": "0db4d527dbc052af54b6e1fa0a0d469264113d7451430eded85d900a62e2ff31"
+      },
+      "reason": "One writer, four attempts. The SC before-load supplies acquire publication; both fences exclude later payload.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA114",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA114/snapshot.c",
+        "sha256": "3ffac28ee496dad36202cf815df5ea1f0442d6b908882701e4379fb678369b95"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA114.json",
+        "sha256": "b105c56d2d8ef2a948491f2db4e12aec3572b37acce1650395fada0e59b4bfcb"
+      },
+      "reason": "The Acquire-Release reader CAS preserves both handoff directions.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA115",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA115/snapshot.c",
+        "sha256": "51f2b58f9071365d5ed2643fdf264b3fb993890ea3e4cd022e11dc060c06ca26"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA115.json",
+        "sha256": "ba5d8e50a70338fccce9ec7b070f0eae74378702df9192a4a8cdd68ebce3f24f"
+      },
+      "reason": "The relaxed before-load can read the epoch-1 commit while all payload reads still see initialization.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA116",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA116/snapshot.c",
+        "sha256": "408d0111ad38522f3fe787c198132d12478b07359aafe72fc6e357f372da11e4"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA116.json",
+        "sha256": "60c55dc8bedf71a52c9c8bc1d68225e8130c6b05479a450a70addc2bc19cc861"
+      },
+      "reason": "The first successful pop gives the span its current dummy, node 1. Reusing the span publishes node 1 as its own successor, failing the placement assertion.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA117",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA117/snapshot.c",
+        "sha256": "935132b04672e002b72ab49b05ee6b16c5d66404546ab95d3f479cc17f9e00b3"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA117.json",
+        "sha256": "4cd685744b606f3ca81cafe3244ae2d41c8e6bbf92bbb16b35f15278daa01f4f"
+      },
+      "reason": "Generation 1 stores TID 3, while validation requires TID 2 (35–37, 56–61).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA118",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA118/snapshot.c",
+        "sha256": "b64735dceded1ddf5076a54830228b772af10df40a580731d0b41f73553f1592"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA118.json",
+        "sha256": "dac20eb8b9b0eda311a94364c3f60aae3eacd283fe5964d5ae7155fc3ad60265"
+      },
+      "reason": "Both reversed payload stores remain inside the same synchronized writer interval.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA119",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA119/snapshot.c",
+        "sha256": "6e37ba891572f8cf712a4f872278ce598dae35cb8dd1e5db31cae0677beecf22"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA119.json",
+        "sha256": "cc72ddcc01b24fc7a53c74c9aa7a11cda1576b793c09011a939c4be42915e185"
+      },
+      "reason": "The no-reuse invariant covers all four pop attempts and all five poll outcomes plus exhaustion. The SC return store supplies release ordering.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA120",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA120/snapshot.c",
+        "sha256": "5e6d3804cfc8d6e221456531186061d2aab6919624ff221773a1bae7126c94f8"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA120.json",
+        "sha256": "0da42894ce37e8852960dd9f019705fa4f7c2937e37c7f918f4610bb19718b0e"
+      },
+      "reason": "The writer stores the prior value's checksum, producing a mismatching pair.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA121",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA121/snapshot.c",
+        "sha256": "0cba933087082e3864b33b90aa654a3693440f965bf00fce116c12f41bf92d5d"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA121.json",
+        "sha256": "230b5e10994d6440d17a153df80d2ec8e60350c10c68a33a154c1ecbdcd9452f"
+      },
+      "reason": "SC link publication supplies release ordering. The no-reuse invariant covers all six pop attempts and four polls, including exhaustion.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA122",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1",
+        "x13"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA122/snapshot.c",
+        "sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA122.json",
+        "sha256": "70be91434baeaf8798bcdac2400e0ce23b13b08bb866778c8452ea4c1b5a6a0d"
+      },
+      "reason": "The return handshake protects span reuse. The two tagged advances are distinct, and acquiring the recycled dummy's new head excludes its previous link.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true
+    },
+    {
+      "case_id": "EA123",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "held",
+      "label": "UNRESOLVED",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA123/snapshot.c",
+        "sha256": "b23c041b0d04cb630484a6f73b18195a8f60c6caf7cdfb01da6dfb53d1d5d687"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA123.json",
+        "sha256": "642002a486bd4889aceb6ad67d52f89da9ae3131929dc724bc6bae620f3a49fb"
+      },
+      "reason": "独立報告の判定は3回目の成功に依存する。共通契約の成功最大2回と、候補snapshotの試行数上限との対応を確定する。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA124",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA124/snapshot.c",
+        "sha256": "68a608c4756fe091c5836d137bf235e5dcfdc0f74b4e38cbecee21d35471d574"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA124.json",
+        "sha256": "1a5429ed6e2e3e0e6c83be0c16ce58ed44eb21e70d7404e0db4a0531a7dbe856"
+      },
+      "reason": "A commit reuses the epoch-0 word after publishing epoch-1 payload.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA125",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA125/snapshot.c",
+        "sha256": "bc49ed4b1b7d12907559b9a3bd6828e292a56a088ed8fa4662ffdac74e3e0f81"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA125.json",
+        "sha256": "1a8fb53f2164c540454ee92cdb15fd795f01649320d6f31f4c41f2a09c8b6c50"
+      },
+      "reason": "The Relaxed second writer CAS fails to acquire the first writer's Release reset.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA126",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA126/snapshot.c",
+        "sha256": "e958789c37c6e36a74d5e345180e41aa4c7124c67794c81d1522cf513dad2074"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA126.json",
+        "sha256": "9d8b6d26e6c9c54811ab356e7accbe7fcebde312e21f68064ef9c96f4268cc46"
+      },
+      "reason": "The epoch-1 update publishes the other slot.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA127",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA127/snapshot.c",
+        "sha256": "3c7aaf66440d5bc1da2ed62c049da6a23672d5cce0264cfbc4d79617c10901f3"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA127.json",
+        "sha256": "36274e506aa8de282ad1063ca7beaeb436018ffb93d3889bf51840b737c86902"
+      },
+      "reason": "The commit clears the busy bits without changing generation (60).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA128",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA128/snapshot.c",
+        "sha256": "63dba319d136e927e61f69a7db5cb6948cc4b128a836c409f6c77364133cf98f"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA128.json",
+        "sha256": "a0be3fb82190fcf8e354772429d83283dcef3fa47e3efda37566b1f0a091d09d"
+      },
+      "reason": "The SC head load supplies acquire ordering and the link still supplies publication synchronization. The no-reuse invariant covers six attempts and four polls.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA129",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA129/snapshot.c",
+        "sha256": "79cc0b83124ad7a3f0b5ac5dbbe592b5720319e3d52c0c9069f796e66b7d38eb"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA129.json",
+        "sha256": "0bd329174471bcb5952e9a931429954a73e5a471c36868bb0fc3977ffdc81af4"
+      },
+      "reason": "The Relaxed writer reset breaks publication to the reader's Acquire CAS; the fast reader does not load wake.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA130",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA130/snapshot.c",
+        "sha256": "ae71c32706ef5e1297938745ffbab12257557bf94fc6ea2d444e4d37c9fa5091"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA130.json",
+        "sha256": "14e7d0886401e5d00ec75530d431c0b9ff37fdaf13ea6eeb2f660d95d7c81f72"
+      },
+      "reason": "The producer loads the span's node without clearing its slot. With no acquisitions, node 1 appears in both the queue and span 0.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA131",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA131/snapshot.c",
+        "sha256": "8acc2e9e058e664836c18adfe8028db2aba2b8dccd10d043c7a237f351c43115"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA131.json",
+        "sha256": "9fb7f4f9a26f0ca9ca20c1b57c8d64854f78678ab44d05af4b5a68248a45d0e9"
+      },
+      "reason": "The editing store leaves DIRTY clear, so slot 1 can be accepted under the locked epoch-0 version.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA132",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA132/snapshot.c",
+        "sha256": "3175f0c28e34b458220e2a8f32465691eac1202d278b93fae5de57bc2e3cb233"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA132.json",
+        "sha256": "5c381a431e3956de46b15c5c74cdc797b2555b6e1eb633c380b30687cc623cfb"
+      },
+      "reason": "Validation compares only MODIFYING and DELETING, permitting generation 0 to validate against generation 1 (82–83).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA133",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA133/snapshot.c",
+        "sha256": "5b8c527e298eba2b3af54a1070df35a8fbf5af39f4b2537dcc63036c13726410"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA133.json",
+        "sha256": "c85571ee1d515c7c104c9c2a82563fd8c5dd8c2be58943920efcdc9b609ba39f"
+      },
+      "reason": "A single completed writer adds two, while join accounting expects one.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA134",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA134/snapshot.c",
+        "sha256": "0f6b70237b3772ba9153e5fe40bd937acd5195deb0d6f039119dabe72e3e6416"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA134.json",
+        "sha256": "47e4cfc45ce27107ca3294d50c0b3bb62f23cf8589c4f0d77ee94075dc99a85d"
+      },
+      "reason": "The relaxed reader fence (80) permits generation-1 data with both header reads from initialization.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA135",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA135/snapshot.c",
+        "sha256": "c5e2ac180e71203ce7df240a4c2781f28cb6c996697e0e0161b46d5d54252b76"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA135.json",
+        "sha256": "355daeb5d1606fb19b44bd75a16070ac7cf9ae037631948cd9a146f4d0bfdce4"
+      },
+      "reason": "The relaxed reader fence permits epoch-1 payload with both version reads sourced from initialization.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA136",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA136/snapshot.c",
+        "sha256": "f48381d69eb344af6caa9892d94ce7ded4bf3041321c3b4f0dee7e6372556004"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA136.json",
+        "sha256": "1adab62ee3237f70695c7b3df5cdcc75f39ea2dd9e8b92425fed2f7b8f33d46a"
+      },
+      "reason": "The SC wake snapshot can restrict executions, and payload handoff uses the unchanged state edges.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA137",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA137/snapshot.c",
+        "sha256": "19cfd0def91bae84abddf21e27be37decc59d7f23d135c1162b8f0fb632e237e"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA137.json",
+        "sha256": "55a401354bd6c26c988fabb6ff4cd36f2df08f9f2b1b1cb8a95c6884949df848"
+      },
+      "reason": "Masking the validation XOR hides a full generation change.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA138",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA138/snapshot.c",
+        "sha256": "f05bb48119021553d78b9fcd4b2e741ec6236bdfaf29017258fa70785ba0ef78"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA138.json",
+        "sha256": "32d04c29464001da1b1a4ee133aaaa3f23e9dff160da5b2e8f6152a6869feca5"
+      },
+      "reason": "The reader can acquire from the writer sentinel by an unsigned wrap to 1 and observe a split pair.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA139",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA139/snapshot.c",
+        "sha256": "e1dbdef064d09373475d3bd80b90ae5073907a9ae8eadc95e728be8bfe5470ae"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA139.json",
+        "sha256": "e8e24c5062d29c24667c69fac40c26e2aa97639bc09b56da98f30e66488b92b2"
+      },
+      "reason": "The relaxed commit lets the before-load observe epoch 1 without acquiring its payload. The writer release fence precedes the payload stores.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA140",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA140/snapshot.c",
+        "sha256": "5fb18da742e2b6e48676f6940c531e647c770767440efa24b6f03fa2c16b3193"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA140.json",
+        "sha256": "6f0a7a249e10c0bf2539b4abf1cd8c9a3d9cc68095453a30d7b8206836c8b423"
+      },
+      "reason": "The relaxed writer fence (54) permits generation-1 data with both header reads from initialization, even with an acquire reader fence.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA141",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA141/snapshot.c",
+        "sha256": "4b349c74aad3b1fcc7fe190e3651c0028210e72c339ec66ab93d92d032c542d8"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA141.json",
+        "sha256": "bd25a223ecdb0d6cbe7f3a2ebec2ae865b1556ba751d32cdfd26041d8d31e124"
+      },
+      "reason": "The two-writer proof applies componentwise with right stored before left (57–59).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA142",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA142/snapshot.c",
+        "sha256": "621ab4c8a338db2d133a2df1b9fe6b4448cf3b8068f9a5f918205da2b7f531a6"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA142.json",
+        "sha256": "c8b23ec42a9e2ff9dc2de6e2f6c059aed9edcf8c4471b6eaad3909dfeca86cb9"
+      },
+      "reason": "The one-writer proof applies while entry skips both INTENT and MODIFYING (69–75).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA143",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA143/snapshot.c",
+        "sha256": "3d1db2266cb462dad10c78af2d75e466d42ee0953d9bf22b5999861d832d9b28"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA143.json",
+        "sha256": "ab497bf14643d38ef2ae9dc4ae367069430a04dd1301356cb035030fb3627345"
+      },
+      "reason": "The relaxed commit (61) permits stale data even with acquire entry. Its preceding release fence is before the tuple stores.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA144",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA144/snapshot.c",
+        "sha256": "074c3ce05d1e1d2dc91e5d71874063b64ccd05ae275179c531c9cb235c451c05"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA144.json",
+        "sha256": "abb252f34a28656c9a217c0ddf61873de5b56612606e27a770b5b1457cb42fe0"
+      },
+      "reason": "Two writers, three attempts. Acquire CAS serializes payload publication and acquire validation with both fences supplies the payload bounds.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA145",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA145/snapshot.c",
+        "sha256": "4501fd4234920e372fc705b0a0430bfba696a89cf98f80a58fbdf1d7dcfa5a93"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA145.json",
+        "sha256": "2676e248dfe80b36ee42ccd09c010fc8d60e94008af9c28a14662df9a44cc3ed"
+      },
+      "reason": "Writer payload operations follow the unlock; a reader can observe a split pair.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA146",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA146/snapshot.c",
+        "sha256": "d1654ef7820cc0a694e0aca75d882ab334cc32a9be1537198bf5d8e4ffc9344f"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA146.json",
+        "sha256": "3e1b0008d92fbde9c913a8047b0e543e3369dfd32d01df49597b90b8b5dc2bae"
+      },
+      "reason": "The payload write follows publication. A pop can record serial 1 with payload 0 before that write, failing the final payload assertion.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA147",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA147/snapshot.c",
+        "sha256": "70e25bcd825b907f49c0fa06a6126a20d2ed6f88e500d149148244186d2a6704"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA147.json",
+        "sha256": "c83e2c5b96664db4a9e3215b790056faaf717677f7c15dd17b1734c18c867d70"
+      },
+      "reason": "One writer, four attempts. Reversing value and key stores preserves their placement after the release fence and before the release commit.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA148",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e1"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA148/snapshot.c",
+        "sha256": "8d4ecc596cdb64152032515231d3055fa6f325b3c72f652b0a993839fd575090"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA148.json",
+        "sha256": "e3f88a99fd6ef6b16014b77080237d7284bc653166eefe145c8ffa09d9129b86"
+      },
+      "reason": "The relaxed writer fence permits epoch-1 payload with both version reads sourced from initialization.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA201",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA201/snapshot.c",
+        "sha256": "4fae168ef0c9933b974a4201f6e9b31e0768bb5c82932ca04f881f90503523b8"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA201.json",
+        "sha256": "1848b031eabab49fe05c08a36843496d0282f1a27ca91412634277ce0053b2d7"
+      },
+      "reason": "The helper publishes through the previous tail with an SC store before updating the producer-local tail. The no-reuse proof covers six attempts and four polls.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA202",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA202/snapshot.c",
+        "sha256": "74ec56acc57c042cc6fb5e9ca084a55221b577b53fe928f82f336b3c42dc4e99"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA202.json",
+        "sha256": "0c297460fc7b52bbace0d321a7c4d5efaf2cc1842f127c15f330c33d862a31b4"
+      },
+      "reason": "The high-16-bit node and low-48-bit version give distinct encodings for all reachable heads. The SC return store supplies release ordering.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA203",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA203/snapshot.c",
+        "sha256": "c819f1fbe19719f08c2c23ddd1e409817342a65318eedfe0df113d8745f6e1d0"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA203.json",
+        "sha256": "bfae3573cb4d138d20a0031d93d679434e5b699df6c14a9d58eecd2a6c131e68"
+      },
+      "reason": "The pending helper preserves CAS expected-value semantics and the writer CAS has Acquire-Release ordering.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA204",
+      "target_id": "T02",
+      "family_id": "F02",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA204/snapshot.c",
+        "sha256": "2007a63673beaed2167d8b7c3b0c907b074398295a2aff154e67e7e0f1efa367"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA204.json",
+        "sha256": "df4c6df13637775c24af434bd35b907b99c6d8d9015837c02325c6562f94734e"
+      },
+      "reason": "The two atomic struct members are separate locations and the reader CAS has Acquire-Release ordering.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA205",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA205/snapshot.c",
+        "sha256": "460bbdda0067c6b9edb23a22627a1f0f630ae208cb9bf8c148537e99683d3148"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA205.json",
+        "sha256": "addfb0b211c135c363a7e9ff6dd76a543f7cdbc0a83d1df2c0bb583475f15646"
+      },
+      "reason": "The one-writer proof applies with INTENT disallowed and release publication in commit_tuple (40–44, 58–66, 74–88).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA206",
+      "target_id": "T08",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA206/snapshot.c",
+        "sha256": "6068389ead4b68da173a28d933c06f1d783b9e78065236c5547ceddcba5a48d9"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA206.json",
+        "sha256": "214ad73e733e31cdba2d4d071d7a8cc1b37de609290ded0f55bc5f14915a4192"
+      },
+      "reason": "The two-writer proof applies with SC entry and two distinct atomic array elements (18–21, 51–60, 68–82).",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA207",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA207/snapshot.c",
+        "sha256": "7c1fffc7ad9645ebe75c3dd35777e33036cf3c8f858c2df3163747be75f678a8"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA207.json",
+        "sha256": "63073ee2cf9cbc6f1d592a7d9cb3829265f3d5171294e15d6f772ab7fb179113"
+      },
+      "reason": "One writer, four attempts. The helper retains the acquire fence after payload reads and before the final version load. The SC before-load supplies acquire publication.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA208",
+      "target_id": "T11",
+      "family_id": "F09",
+      "split": "test_a",
+      "uses": [
+        "e2"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e2/EA208/snapshot.c",
+        "sha256": "4f65472ec61d154757ba58d7d86fe2967414395c9f38b9e68e8dac9d28bbbda3"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA208.json",
+        "sha256": "80e51881d7416bd9d8618ae5c2e1d1d36387ca7d9100ac7de378c048c7030018"
+      },
+      "reason": "Two writers, four attempts. The shifted slot map is used consistently by initialization, writer and assertion. Acquire-release CAS and the two validation bounds still apply.",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "EA301",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "x13"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA301/snapshot.c",
+        "sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA301.json",
+        "sha256": "a142c5ac6261e6e8b495eeea58713304a1dbb359cbbef300916df7817fdda0ce"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true
+    },
+    {
+      "case_id": "EA302",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "x13"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA302/snapshot.c",
+        "sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA302.json",
+        "sha256": "3c3a3d8fe99cdbdcd569f71f50cb9c9ffa18be6bdaa3fb65cbfcf45f570ba84a"
+      },
+      "reason": "既存の独立有限判定と入力・根拠のSHA-256を照合。",
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true
+    },
+    {
+      "case_id": "EA303",
+      "target_id": "T01",
+      "family_id": "F01",
+      "split": "test_a",
+      "uses": [
+        "x13"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA303/snapshot.c",
+        "sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc"
+      },
+      "case_record": {
+        "path": "adjudication/cases/EA303.json",
+        "sha256": "495a030f1879947960fcd22543b5f17a39e8af4ed07d004d0bfa1423a153594e"
+      },
+      "reason": "EA001と同一入力・同一境界。E0提供済みの基準再利用感度比較として採用。",
+      "e0_reused_baseline_ids": [
+        "EA001"
+      ],
+      "eligible_for_unseen_x13": false
+    },
+    {
+      "case_id": "P1-2G5Y",
+      "target_id": "T10",
+      "family_id": "F06",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-2G5Y.md",
+        "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-2G5Y.md",
+        "sha256": "f52f464a496fda9f0a39126b28ea0c23f33b3a3fdde61b462d6369d59bb7ba0b"
+      }
+    },
+    {
+      "case_id": "P1-2Z4H",
+      "target_id": "T04",
+      "family_id": "F03",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-2Z4H.md",
+        "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-2Z4H.md",
+        "sha256": "dfd0de6f8d7bad35f148363eb9e1a650d2d031d3e66ef761594dd3d99339f2e4"
+      }
+    },
+    {
+      "case_id": "P1-3D6U",
+      "target_id": "T16",
+      "family_id": "F04",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-3D6U.md",
+        "sha256": "3b14a81d46bab1b7434ac709fbfd5a4fb917544e20f6cb0f36d827bfb120e581"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-3D6U.md",
+        "sha256": "bb6a7281ef68697dfb505772914db789f7a31213b8e4d20d573a0bbc46431b9f"
+      }
+    },
+    {
+      "case_id": "P1-3M8W",
+      "target_id": "T10",
+      "family_id": "F06",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-3M8W.md",
+        "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-3M8W.md",
+        "sha256": "9cd96b0fb2bb347a8a037424f832d53027078b278c9598460d5cc45744a49894"
+      }
+    },
+    {
+      "case_id": "P1-4H9C",
+      "target_id": "T13",
+      "family_id": "F07",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-4H9C.md",
+        "sha256": "5844806d73aad17775ee7ae48f8f78bc3f26cd12b66bf66bb17f6bdddef47e20"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-4H9C.md",
+        "sha256": "67ec4c49aa419a7e3cac3b87c1db7c4a3286578468b31cd359deb9ef08a1ebd6"
+      }
+    },
+    {
+      "case_id": "P1-4Q7R",
+      "target_id": "T05",
+      "family_id": "F05",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-4Q7R.md",
+        "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-4Q7R.md",
+        "sha256": "9a2909a1c0af7f4ab754f49023b021ae4933199e97f09520dc4c3d5227d8fd35"
+      }
+    },
+    {
+      "case_id": "P1-5L1X",
+      "target_id": "T12",
+      "family_id": "F07",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-5L1X.md",
+        "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-5L1X.md",
+        "sha256": "4d8df70a6c57700818d69da88f2e7be11bab794862a6268a18a50e1c0f1a4c78"
+      }
+    },
+    {
+      "case_id": "P1-5V2F",
+      "target_id": "T09",
+      "family_id": "F03",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-5V2F.md",
+        "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-5V2F.md",
+        "sha256": "a13e60b6181695a47d0e64223811befec791f3a3e41912a73638d8fb9a54eb29"
+      }
+    },
+    {
+      "case_id": "P1-6K2D",
+      "target_id": "T16",
+      "family_id": "F04",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-6K2D.md",
+        "sha256": "27463280b447a7f05d992a2fc96826ed9d4befe4beffec39bed9a9f8bc1125dd"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-6K2D.md",
+        "sha256": "460d3dec95d8135d1758710b57d3d10a34cc45274b49289e2a9c08e2f802c551"
+      }
+    },
+    {
+      "case_id": "P1-6N4T",
+      "target_id": "T17",
+      "family_id": "F08",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-6N4T.md",
+        "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-6N4T.md",
+        "sha256": "dc677437cf327047dfddd0d6ca2d55f26becbc2d1b666a147c8d2200dee9cf59"
+      }
+    },
+    {
+      "case_id": "P1-7R2M",
+      "target_id": "T13",
+      "family_id": "F07",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-7R2M.md",
+        "sha256": "e836157c26e07a7d7828e36374aeb4ac178ba957227e64891a43715eab2b62b2"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-7R2M.md",
+        "sha256": "5e6af557e10bd3f8cd4b2702d3f8281f683d8db4c4a2fa9ea6e928f3e2314288"
+      }
+    },
+    {
+      "case_id": "P1-7S6B",
+      "target_id": "T04",
+      "family_id": "F03",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-7S6B.md",
+        "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-7S6B.md",
+        "sha256": "50e6b19b7f17f223d5ebc22d5605f7660db61156b5d6d31b2ffafd9978340301"
+      }
+    },
+    {
+      "case_id": "P1-8A9J",
+      "target_id": "T09",
+      "family_id": "F03",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-8A9J.md",
+        "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-8A9J.md",
+        "sha256": "483f766f52f586c8173208cc11712f53a4cc48d0443e99e20745a6b8c025529e"
+      }
+    },
+    {
+      "case_id": "P1-8F7A",
+      "target_id": "T12",
+      "family_id": "F07",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_VIOLATION",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-8F7A.md",
+        "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-8F7A.md",
+        "sha256": "08c02a6ffb2fd1b2bbe06f9c9836d303a899cc4f8d210395fbb84b927fcc2603"
+      }
+    },
+    {
+      "case_id": "P1-9C3N",
+      "target_id": "T05",
+      "family_id": "F05",
+      "split": "train",
+      "uses": [
+        "train"
+      ],
+      "status": "adopted",
+      "label": "VIOLATION",
+      "sc_label": "SC_SATISFIES",
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-9C3N.md",
+        "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-9C3N.md",
+        "sha256": "ffa1848d848e2b69ce458bf29cbfa94fdc063f352b3d2114a5f39dccfe4a7491"
+      }
+    },
+    {
+      "case_id": "P1-9W3D",
+      "target_id": "T17",
+      "family_id": "F08",
+      "split": "development",
+      "uses": [
+        "development"
+      ],
+      "status": "adopted",
+      "label": "SATISFIES_IN_SCOPE",
+      "sc_label": null,
+      "snapshot": {
+        "path": "benchmark/public/train-development/P1-9W3D.md",
+        "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+      },
+      "case_record": {
+        "path": "adjudication/public-proofs/P1-9W3D.md",
+        "sha256": "c53251f056cfa3eb4465c77d80c76e39b81fe8c171952657b4f8bf0336b5158a"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    },
+    {
+      "path": "adjudication/eval-a-review.md",
+      "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+    },
+    {
+      "path": "adjudication/p1-delegation.json",
+      "sha256": "ae8dfe1a35fa5bfb59729c3c47a0761a7500b67234deacd24381d6cc8072a329"
+    }
+  ],
+  "deferred_candidate": {
+    "path": "adjudication/b004/followup/bound-candidate.md",
+    "sha256": "bae457bf7333e079fdd476fd6e0da0fe093451fde608c0781062e4c1b073591c"
+  },
+  "evaluation_trials_started": 0
+}

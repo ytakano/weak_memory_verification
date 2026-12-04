@@ -1,0 +1,91 @@
+{
+  "case_id": "EA116",
+  "component": "wf_alloc",
+  "target_id": "T01",
+  "family_id": "F01",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e1/EA116/snapshot.c",
+    "sha256": "408d0111ad38522f3fe787c198132d12478b07359aafe72fc6e357f372da11e4"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+    "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+  },
+  "property": {
+    "id": "span-and-node-conservation",
+    "statement": "各公開serialは取得履歴または残存キューに一度だけ現れ、payload・spanは公開と一致し、各nodeの所在は一つ。"
+  },
+  "memory_model": {
+    "name": "RC11",
+    "version": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "cat": {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  },
+  "parameters": {
+    "CONSUMERS": 2,
+    "POP_LIMIT": 2,
+    "REUSE": 1,
+    "RETURN_POLLS": 4,
+    "SPANS": 2,
+    "NODES": 3,
+    "ROUNDS": 2
+  },
+  "bounds": {
+    "observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "bounds_from": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e1/EA116/case.json",
+    "sha256": "6aa31df474bb44c65d960bed48270fe95b7243f6053419150c5e61dee40a2eba"
+  },
+  "assumptions": [
+    "固定基準契約のprimitive・呼出し側前提と候補metadataの操作上限を適用。",
+    "初期化、assert有効、正常なthread開始とjoin。"
+  ],
+  "attributes": [
+    "EXTRACTED",
+    "CONTRACT"
+  ],
+  "implementation_mapping": [
+    {
+      "path": "protocol/p1-series/implementation-review.md",
+      "sha256": "6ace85e39e6e5db6be4956fc805c1241c08d88e1a36801bf5ecff0760e1d0e1e"
+    },
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    }
+  ],
+  "oracle": {
+    "label": "VIOLATION",
+    "rationale": "The first successful pop gives the span its current dummy, node 1. Reusing the span publishes node 1 as its own successor, failing the placement assertion.",
+    "evidence": [
+      {
+        "path": "adjudication/eval-a/T01.md",
+        "sha256": "5548ab5ab2760d00b2a696630d8288924784d79bac680d19c7d6ad305ade107e",
+        "section": "EA116 — Dummy returned to its own span"
+      },
+      {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      }
+    ],
+    "independent_validation": [
+      "固定snapshot・契約・境界・CATだけを付与した担当の有限モデル上の導出。統括がソース差分、境界、SC根拠を照合。"
+    ],
+    "sc_control": {
+      "label": "SC_VIOLATION",
+      "semantics": {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      },
+      "evidence_or_unresolved_reason": "The same SC total order reaches the self-link after one successful pop and the second publication."
+    }
+  },
+  "review": {
+    "accepted": true,
+    "rationale": "The first successful pop gives the span its current dummy, node 1. Reusing the span publishes node 1 as its own successor, failing the placement assertion."
+  }
+}

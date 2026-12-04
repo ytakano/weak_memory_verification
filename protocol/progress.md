@@ -76,3 +76,17 @@ B004の証明環境はZenodo record 15167032のv2イメージを使用する。2
 Zenodo record 15167032 v2の保存済みZIPとイメージを照合し、ZIP内の `code.v` が固定snapshotと同一であることを確認した。Codex CLI 0.174.0はChatGPT Pro認証で、再起動前のCodex枠は週間使用率7%、更新は2026-12-10 07:27:55 UTCだった。初回は非対話用の担当ツール承認設定により資料取得が中断した。担当別の入力制限を維持して設定を修正し、新規履歴の二担当を並行起動した。最終ログ確認担当の起動前にも週間使用率8%を確認した。Rocq検査はネットワーク無効のコンテナで専用領域を使って実行した。既存コンパイル済みの基底RCU・traversal RCU・ORC11 adequacyの3ライブラリを依存込みで `coqchk` 再検査し、終了コード0を得た。対象18宣言の `Print Assumptions` にグローバル公理への依存は出なかった。依存ライブラリ全体の要約には3件の公理が出た。 [再検査ログ](../adjudication/b004/replay/kernel.log)・[担当報告](../adjudication/b004/replay/report.md)
 
 B004は `UNRESOLVED`。固定実装のretireが内部guard用の新規slotを確保するため、物理1 slotの境界との対応が残る。次の再開地点は、この境界と対象ブロックの保護確立・解除および `Dealloc` をORC11の実行接頭辞に対応付け、上限到達枝まで根拠を確認すること。今回の独立判定の記録は完了。P1全体は継続中で、予備実験と本評価の試行は今回起動していない。[独立照合](../adjudication/b004/mapping/report.md)・[B004判定](../adjudication/cases/B004.json)・[引き渡し](handoffs.jsonl)
+
+## 2026-12-04 P1採否と分割の確定
+
+P1の選定を完了した。17対象・14系列からTrain 8件、Development 8件を公開セットとして採用した。評価Aは公開基準4件、E1の47件、E2の8件を採用した。E1の内訳は `VIOLATION` 31件、`SATISFIES_IN_SCOPE` 16件。違反31件のSC対照は `SC_VIOLATION` 18件、`SC_SATISFIES` 13件。EA123は、独立報告の反例が3回目の成功に依存し、共通契約の「成功最大2回」と候補の試行上限の関係が未確定のため、`UNRESOLVED` として主比較から留保した。X13は4境界を採用した。EA303はEA001と同一入力・同一境界でE0提供済みのため、基準再利用条件付きの比較に使う。 [EA統括受入](../adjudication/eval-a-review.md) · [確定台帳](p1-series/acceptance.json)
+
+評価Bは有限契約のB001〜B003を採用した。B004は、retire内部のguardによる2番目の物理slotと1 slot走査の不整合、同一割当てIDの論理資源とORC11実行接頭辞の対応が残り、`UNRESOLVED` とした。再開には別契約候補でのslot境界と、具体的なクライアントでの保護確立から解除までの `Dealloc` 不在の導出が要る。B005は単一host・無故障の有限oracleを採用済みとし、F06との状態遷移の重複から独立系列への転移比較を対象外とした。CXL固有の比較はモデルと独立根拠の確立後に再開する。 [B004追補](../adjudication/b004/followup/report.md) · [境界改訂候補](../adjudication/b004/followup/bound-candidate.md) · [系列と採否](p1-series/acceptance.md)
+
+中立IDで重複を除く84件の内訳は採用81、留保2、対象外1。X13の基準EA122はE1にも含む。評価Aの4構成要素は3 familyで、比較規模と精度、割付はP3cの凍結に引き渡す。各手法の元実装・検査経路への対応は有限oracleの範囲を添えて後続の資産受入で確認する。 [確定台帳](p1-series/acceptance.json)
+
+独立oracle4担当、評価B担当、系列監査担当を新規履歴で起動した。起動前の2回の観測はChatGPT Pro・週間使用率8%、更新2026-12-10 07:27:55 UTC。既定のコマンドサンドボックスはloopback初期化で停止したため、担当別の実行環境ではLandlockと許可リスト付きの読取り・提出操作を使い、固定入力への書込み、他担当領域、評価台帳、相対パスによるリスト外読取りの拒否を確認した。各担当の入力ハッシュ、提出先、観測使用量を保存した。公開予備実験と本評価の起動は0件。 [委任証跡](../adjudication/p1-delegation.json) · [引き渡し台帳](handoffs.jsonl)
+
+§16のP1要件のうち、系列割付、評価A・Bの採用対象、根拠、family分類、配布上の情報隔離条件を確定した。P2では実runnerで配布ファイル・参照先・他run・評価側領域へのアクセス、S0/S1の入力差、使用量と復旧を検査する。 [配布範囲](p1-series/distribution.md)
+
+既存のTrain・Development 16件とX13の4境界の受入証跡を再照合した。新規確定台帳の84中立ID、追加引き渡し9件、284のパス・ハッシュ照合、E1/E2/公開基準の対応とSC対照の整合を確認した。固定した元実装108ファイルと既存引き渡しの成果物もSHA-256が一致した。公開RC11/SC検査器の21クエリ、禁止グラフ・不正証明書・打切りの検査が通過した。 [既存受入の照合コマンド](check_p1_handoffs.py) · [公開モデル検査](../adjudication/oracle/README.md)

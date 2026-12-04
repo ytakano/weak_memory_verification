@@ -89,6 +89,14 @@
       {
         "path": "adjudication/b004/mapping/report.md",
         "sha256": "58edab3c4655ba212fcad474081d721d5dc7b37e9847814834a06a152bbf7ae4"
+      },
+      {
+        "path": "adjudication/b004/followup/report.md",
+        "sha256": "549680345edd353ae601bbad6407506ec1d9f31cf498487ea43c1af896dfbce1"
+      },
+      {
+        "path": "adjudication/b004/followup/bound-candidate.md",
+        "sha256": "bae457bf7333e079fdd476fd6e0da0fe093451fde608c0781062e4c1b073591c"
       }
     ],
     "independent_validation": [
@@ -139,6 +147,13 @@
       {
         "role": "theorem_applicability_review",
         "scope": "公開仕様と固定ケースの前提・イベント・境界を、新規履歴で再検査担当の資料と出力から分離して照合。"
+      },
+      {
+        "role": "bounded_prefix_followup",
+        "evidence": {
+          "path": "adjudication/b004/followup/report.md",
+          "sha256": "549680345edd353ae601bbad6407506ec1d9f31cf498487ea43c1af896dfbce1"
+        }
       }
     ],
     "residual_dependencies": [
@@ -150,6 +165,14 @@
   },
   "review": {
     "accepted": false,
-    "rationale": "公開Rocq定理の検査結果と、有限ケースの保護区間に対する適用根拠を照合した。物理1 slotの境界と対象Deallocの実行接頭辞に関する根拠が不足している。"
+    "rationale": "物理slotと走査制約、閉じたクライアントの資源・ORC11接頭辞対応が不足。",
+    "p1_benchmark_disposition": {
+      "status": "held",
+      "reason": "物理slotと走査制約、閉じたクライアントの資源・ORC11接頭辞対応が不足。",
+      "mapping": {
+        "path": "protocol/p1-series/acceptance.md",
+        "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+      }
+    }
   }
 }

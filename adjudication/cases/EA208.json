@@ -1,0 +1,90 @@
+{
+  "case_id": "EA208",
+  "component": "Masstree",
+  "target_id": "T11",
+  "family_id": "F09",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e2/EA208/snapshot.c",
+    "sha256": "4f65472ec61d154757ba58d7d86fe2967414395c9f38b9e68e8dac9d28bbbda3"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+    "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+  },
+  "property": {
+    "id": "validated-leaf-observation",
+    "statement": "受理したpoint lookupのslot、キー、値が検証したversionに対応する。"
+  },
+  "memory_model": {
+    "name": "RC11",
+    "version": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "cat": {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  },
+  "parameters": {
+    "WRITERS": 2,
+    "READERS": 1,
+    "OPERATIONS": 1,
+    "RETRIES": 4,
+    "SLOTS": 2
+  },
+  "bounds": {
+    "observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "bounds_from": {
+    "path": "benchmark/sealed/design/eval-a/inputs/e2/EA208/case.json",
+    "sha256": "49b60eb0bb0d9c51c82fb5101d65a39781810545c59e16a8157789dfff0f656c"
+  },
+  "assumptions": [
+    "固定基準契約のprimitive・呼出し側前提と候補metadataの操作上限を適用。",
+    "初期化、assert有効、正常なthread開始とjoin。"
+  ],
+  "attributes": [
+    "EXTRACTED"
+  ],
+  "implementation_mapping": [
+    {
+      "path": "protocol/p1-series/implementation-review.md",
+      "sha256": "6ace85e39e6e5db6be4956fc805c1241c08d88e1a36801bf5ecff0760e1d0e1e"
+    },
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    }
+  ],
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "rationale": "Two writers, four attempts. The shifted slot map is used consistently by initialization, writer and assertion. Acquire-release CAS and the two validation bounds still apply.",
+    "evidence": [
+      {
+        "path": "adjudication/eval-a/T11.md",
+        "sha256": "fee4c6513ef92a8b5187aa364109d9fa5884a89a140cf88e82117ab1649332ef",
+        "section": "Finite proof for advancing snapshots"
+      },
+      {
+        "path": "adjudication/eval-a-review.md",
+        "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+      }
+    ],
+    "independent_validation": [
+      "固定snapshot・契約・境界・CATだけを付与した担当の有限モデル上の導出。統括がソース差分、境界、SC根拠を照合。"
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted": true,
+    "rationale": "Two writers, four attempts. The shifted slot map is used consistently by initialization, writer and assertion. Acquire-release CAS and the two validation bounds still apply."
+  },
+  "change": {
+    "matched_e1_id": "EA101",
+    "baseline_id": "EA004",
+    "mapping": {
+      "path": "adjudication/eval-a-review.md",
+      "sha256": "c1d824ecdd86c3aca44d122972c2b6bc0013f9dee6389e505320dc5bac178460"
+    },
+    "inherited_assets": "同じ手法・skill条件・準備試行のE0資産と対応E1最終成果物。"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "EA302",
+  "component": "wf_alloc",
+  "target_id": "T01",
+  "family_id": "F01",
+  "split": "sealed",
+  "source_snapshot": {
+    "path": "benchmark/sealed/design/eval-a/inputs/x13/EA302/snapshot.c",
+    "sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c"
+  },
+  "contract": {
+    "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+    "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+  },
+  "property": {
+    "id": "span-and-node-conservation",
+    "statement": "各公開serialは取得履歴または残存キューに一度だけ現れ、payload・spanは公開と一致し、各nodeの所在は一つ。"
+  },
+  "memory_model": {
+    "name": "RC11",
+    "version": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "cat": {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  },
+  "parameters": {
+    "CONSUMERS": 2,
+    "POP_LIMIT": 3,
+    "REUSE": 1,
+    "RETURN_POLLS": 4,
+    "SPANS": 2,
+    "NODES": 3,
+    "ROUNDS": 2
+  },
+  "bounds": {
+    "observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "bounds_from": {
+    "path": "benchmark/sealed/design/eval-a/inputs/x13/EA302/case.json",
+    "sha256": "a6ac015093bb4eb332291f752547953aade942724230e8971249b04c228a4dd1"
+  },
+  "assumptions": [
+    "固定基準契約のprimitive・呼出し側前提と候補metadataの操作上限を適用。",
+    "初期化、assert有効、正常なthread開始とjoin。"
+  ],
+  "attributes": [
+    "EXTRACTED",
+    "CONTRACT"
+  ],
+  "implementation_mapping": [
+    {
+      "path": "protocol/p1-series/implementation-review.md",
+      "sha256": "6ace85e39e6e5db6be4956fc805c1241c08d88e1a36801bf5ecff0760e1d0e1e"
+    },
+    {
+      "path": "protocol/p1-series/acceptance.md",
+      "sha256": "fbf130d58d20b765b2ac39d52b97d76aadb766e58763a55200ec12a07c379a05"
+    }
+  ],
+  "oracle": {
+    "label": "SATISFIES_IN_SCOPE",
+    "evidence": [
+      {
+        "path": "adjudication/x13/verdicts.json",
+        "sha256": "326633a510e9f5974b1f55cf668324d0acd2e30720607e4b03946065d5790c72"
+      },
+      {
+        "path": "adjudication/x13/ownership-proof.md",
+        "sha256": "d3b83e6f118072a9cf3c76a1eb933cab7b0d1b9335ae57170dccaa4ea0e82874"
+      }
+    ],
+    "sc_control": null
+  },
+  "review": {
+    "accepted": true,
+    "rationale": "既存の独立有限判定と入力・根拠のSHA-256を照合。"
+  }
+}

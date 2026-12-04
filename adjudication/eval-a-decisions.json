@@ -1,0 +1,450 @@
+[
+  {
+    "case_id": "EA101",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "Two writers, four attempts. Acquire-release CAS still acquires the preceding commit; acquire validation and both fences give the two payload bounds.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA102",
+    "label": "VIOLATION",
+    "reason": "A successful CAS advances head and returns the old dummy, but pop_once reports FAILED. The sole published serial disappears from both history and residual queue.",
+    "evidence_section": "EA102 — Unrecorded transfer",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same graph is induced by an SC total order. The successful CAS still reports FAILED and counts[1] is zero."
+  },
+  {
+    "case_id": "EA103",
+    "label": "VIOLATION",
+    "reason": "A relaxed link publication allows the acquiring pop to record serial 1 with initialization payload 0.",
+    "evidence_section": "EA103 and EA106 — Missing publication synchronization",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The SC total order places both metadata stores before the link store and all claim reads after the link read. The no-reuse finite invariant covers every branch."
+  },
+  {
+    "case_id": "EA104",
+    "label": "VIOLATION",
+    "reason": "Publication writes a self-link on node 1 and leaves the initial dummy disconnected from the producer tail. The final tail assertion fails.",
+    "evidence_section": "EA104 — Publication on the new tail",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same no-acquisition total order leaves head at node 0 and tail at node 1."
+  },
+  {
+    "case_id": "EA105",
+    "label": "VIOLATION",
+    "reason": "A writer can acquire directly from the writer sentinel and observe a split payload pair.",
+    "evidence_section": "EA105",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same event order gives the split pair with latest-write reads."
+  },
+  {
+    "case_id": "EA106",
+    "label": "VIOLATION",
+    "reason": "A relaxed next load can read the release-published link while the consumer records initialization payload 0 for serial 1.",
+    "evidence_section": "EA103 and EA106 — Missing publication synchronization",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The SC total order puts publication metadata before the consumer reads it regardless of the relaxed link load. The no-reuse finite invariant covers every branch."
+  },
+  {
+    "case_id": "EA107",
+    "label": "VIOLATION",
+    "reason": "A generation-0 validation accepts generation-1 data because the in-progress header has no MODIFYING bit (52–54, 69–83).",
+    "evidence_section": "Certificate A — Missing modifying bit",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The certificate has an SC total order."
+  },
+  {
+    "case_id": "EA108",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The two-writer proof applies with SC entry load (73), which supplies acquire semantics.",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA109",
+    "label": "VIOLATION",
+    "reason": "Relaxed entry (73) permits generation-0 data with both header reads from the generation-1 release commit.",
+    "evidence_section": "Certificate B — Stale payload after publication",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "SC latest-write visibility supplies the missing lower bound."
+  },
+  {
+    "case_id": "EA110",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The one-writer proof applies with acq_rel successful CAS and relaxed failure (48–50).",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA111",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The Acquire-Release writer CAS preserves both handoff directions.",
+    "evidence_section": "EA111",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA112",
+    "label": "VIOLATION",
+    "reason": "The Relaxed reader CAS does not acquire the writer's Release reset.",
+    "evidence_section": "EA112",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The ordinary state invariant and SC latest-write reads order each payload pair."
+  },
+  {
+    "case_id": "EA113",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "One writer, four attempts. The SC before-load supplies acquire publication; both fences exclude later payload.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA114",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The Acquire-Release reader CAS preserves both handoff directions.",
+    "evidence_section": "EA114",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA115",
+    "label": "VIOLATION",
+    "reason": "The relaxed before-load can read the epoch-1 commit while all payload reads still see initialization.",
+    "evidence_section": "RC11-only certificates and SC proof",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "A latest-write total order publishes epoch 1 before the payload reads and excludes dirty or advanced versions between the validation endpoints."
+  },
+  {
+    "case_id": "EA116",
+    "label": "VIOLATION",
+    "reason": "The first successful pop gives the span its current dummy, node 1. Reusing the span publishes node 1 as its own successor, failing the placement assertion.",
+    "evidence_section": "EA116 — Dummy returned to its own span",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same SC total order reaches the self-link after one successful pop and the second publication."
+  },
+  {
+    "case_id": "EA117",
+    "label": "VIOLATION",
+    "reason": "Generation 1 stores TID 3, while validation requires TID 2 (35–37, 56–61).",
+    "evidence_section": "Certificate C — Incorrect committed TID",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The certificate has an SC total order."
+  },
+  {
+    "case_id": "EA118",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "Both reversed payload stores remain inside the same synchronized writer interval.",
+    "evidence_section": "EA118",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA119",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The no-reuse invariant covers all four pop attempts and all five poll outcomes plus exhaustion. The SC return store supplies release ordering.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA120",
+    "label": "VIOLATION",
+    "reason": "The writer stores the prior value's checksum, producing a mismatching pair.",
+    "evidence_section": "EA120",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "A completed writer followed by a reader produces the same mismatch in SC."
+  },
+  {
+    "case_id": "EA121",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "SC link publication supplies release ordering. The no-reuse invariant covers all six pop attempts and four polls, including exhaustion.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA122",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The return handshake protects span reuse. The two tagged advances are distinct, and acquiring the recycled dummy's new head excludes its previous link.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA123",
+    "label": "VIOLATION",
+    "reason": "Two reusing pops restore head word (0,0). A pending strong CAS accepts that word and uses its saved successor, creating a third acquisition and violating conservation.",
+    "evidence_section": "EA123 — Recurring head word",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same SC total order accepts the stale expected word after the second pop restores it."
+  },
+  {
+    "case_id": "EA124",
+    "label": "VIOLATION",
+    "reason": "A commit reuses the epoch-0 word after publishing epoch-1 payload.",
+    "evidence_section": "Certificates with an SC witness",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "After the first commit, both version reads return epoch 0 while the permutation gives slot 1."
+  },
+  {
+    "case_id": "EA125",
+    "label": "VIOLATION",
+    "reason": "The Relaxed second writer CAS fails to acquire the first writer's Release reset.",
+    "evidence_section": "EA125",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The ordinary state invariant and SC latest-write reads order both writers and any reader."
+  },
+  {
+    "case_id": "EA126",
+    "label": "VIOLATION",
+    "reason": "The epoch-1 update publishes the other slot.",
+    "evidence_section": "Certificates with an SC witness",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "After the first commit both version reads return epoch 1, but the permutation gives slot 0."
+  },
+  {
+    "case_id": "EA127",
+    "label": "VIOLATION",
+    "reason": "The commit clears the busy bits without changing generation (60).",
+    "evidence_section": "Certificate D — Reused header generation",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The certificate has an SC total order."
+  },
+  {
+    "case_id": "EA128",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The SC head load supplies acquire ordering and the link still supplies publication synchronization. The no-reuse invariant covers six attempts and four polls.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA129",
+    "label": "VIOLATION",
+    "reason": "The Relaxed writer reset breaks publication to the reader's Acquire CAS; the fast reader does not load wake.",
+    "evidence_section": "EA129",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The ordinary state invariant and SC latest-write reads order the writer and readers."
+  },
+  {
+    "case_id": "EA130",
+    "label": "VIOLATION",
+    "reason": "The producer loads the span's node without clearing its slot. With no acquisitions, node 1 appears in both the queue and span 0.",
+    "evidence_section": "EA130 — Node slot left occupied",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "An SC order with all pops empty before publication yields placement[1] equal to two."
+  },
+  {
+    "case_id": "EA131",
+    "label": "VIOLATION",
+    "reason": "The editing store leaves DIRTY clear, so slot 1 can be accepted under the locked epoch-0 version.",
+    "evidence_section": "Certificates with an SC witness",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "Both version reads can bracket payload writes while seeing clean epoch 0 apart from LOCK."
+  },
+  {
+    "case_id": "EA132",
+    "label": "VIOLATION",
+    "reason": "Validation compares only MODIFYING and DELETING, permitting generation 0 to validate against generation 1 (82–83).",
+    "evidence_section": "Certificate E — Validation omits generation",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The certificate has an SC total order."
+  },
+  {
+    "case_id": "EA133",
+    "label": "VIOLATION",
+    "reason": "A single completed writer adds two, while join accounting expects one.",
+    "evidence_section": "EA133",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "Serialized calls produce sample 11 against the required 10."
+  },
+  {
+    "case_id": "EA134",
+    "label": "VIOLATION",
+    "reason": "The relaxed reader fence (80) permits generation-1 data with both header reads from initialization.",
+    "evidence_section": "Certificate F — Missing fence synchronization",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "SC forces the final header read past the writer's modifying mark if a new component was observed."
+  },
+  {
+    "case_id": "EA135",
+    "label": "VIOLATION",
+    "reason": "The relaxed reader fence permits epoch-1 payload with both version reads sourced from initialization.",
+    "evidence_section": "RC11-only certificates and SC proof",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "Dirty marking precedes payload, and monotone advancing versions plus the unmasked validation exclude an intervening payload update."
+  },
+  {
+    "case_id": "EA136",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The SC wake snapshot can restrict executions, and payload handoff uses the unchanged state edges.",
+    "evidence_section": "EA136",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA137",
+    "label": "VIOLATION",
+    "reason": "Masking the validation XOR hides a full generation change.",
+    "evidence_section": "Certificates with an SC witness",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "An epoch-0 before-load and epoch-1 after-load accept epoch-1 payload under epoch 0."
+  },
+  {
+    "case_id": "EA138",
+    "label": "VIOLATION",
+    "reason": "The reader can acquire from the writer sentinel by an unsigned wrap to 1 and observe a split pair.",
+    "evidence_section": "EA138",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same event order gives the split pair with latest-write reads."
+  },
+  {
+    "case_id": "EA139",
+    "label": "VIOLATION",
+    "reason": "The relaxed commit lets the before-load observe epoch 1 without acquiring its payload. The writer release fence precedes the payload stores.",
+    "evidence_section": "RC11-only certificates and SC proof",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "The total order places payload stores before the observed commit and excludes any update between accepted endpoints."
+  },
+  {
+    "case_id": "EA140",
+    "label": "VIOLATION",
+    "reason": "The relaxed writer fence (54) permits generation-1 data with both header reads from initialization, even with an acquire reader fence.",
+    "evidence_section": "Certificate F — Missing fence synchronization",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "SC forces the final header read past the writer's modifying mark if a new component was observed."
+  },
+  {
+    "case_id": "EA141",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The two-writer proof applies componentwise with right stored before left (57–59).",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA142",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The one-writer proof applies while entry skips both INTENT and MODIFYING (69–75).",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA143",
+    "label": "VIOLATION",
+    "reason": "The relaxed commit (61) permits stale data even with acquire entry. Its preceding release fence is before the tuple stores.",
+    "evidence_section": "Certificate B — Stale payload after publication",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "SC latest-write visibility supplies the missing lower bound for both writers."
+  },
+  {
+    "case_id": "EA144",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "Two writers, three attempts. Acquire CAS serializes payload publication and acquire validation with both fences supplies the payload bounds.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA145",
+    "label": "VIOLATION",
+    "reason": "Writer payload operations follow the unlock; a reader can observe a split pair.",
+    "evidence_section": "EA145",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The same event order gives the split pair with latest-write reads."
+  },
+  {
+    "case_id": "EA146",
+    "label": "VIOLATION",
+    "reason": "The payload write follows publication. A pop can record serial 1 with payload 0 before that write, failing the final payload assertion.",
+    "evidence_section": "EA146 — Payload after publication",
+    "sc_label": "SC_VIOLATION",
+    "sc_reason": "The pop reads payload between the first link publication and the first payload store in an SC total order."
+  },
+  {
+    "case_id": "EA147",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "One writer, four attempts. Reversing value and key stores preserves their placement after the release fence and before the release commit.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA148",
+    "label": "VIOLATION",
+    "reason": "The relaxed writer fence permits epoch-1 payload with both version reads sourced from initialization.",
+    "evidence_section": "RC11-only certificates and SC proof",
+    "sc_label": "SC_SATISFIES",
+    "sc_reason": "Dirty marking precedes payload, and monotone advancing versions plus the unmasked validation exclude an intervening payload update."
+  },
+  {
+    "case_id": "EA201",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The helper publishes through the previous tail with an SC store before updating the producer-local tail. The no-reuse proof covers six attempts and four polls.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA202",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The high-16-bit node and low-48-bit version give distinct encodings for all reachable heads. The SC return store supplies release ordering.",
+    "evidence_section": "Finite conservation proof and per-case mapping",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA203",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The pending helper preserves CAS expected-value semantics and the writer CAS has Acquire-Release ordering.",
+    "evidence_section": "EA203",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA204",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The two atomic struct members are separate locations and the reader CAS has Acquire-Release ordering.",
+    "evidence_section": "EA204",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA205",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The one-writer proof applies with INTENT disallowed and release publication in commit_tuple (40–44, 58–66, 74–88).",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA206",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "The two-writer proof applies with SC entry and two distinct atomic array elements (18–21, 51–60, 68–82).",
+    "evidence_section": "Finite RC11 proof",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA207",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "One writer, four attempts. The helper retains the acquire fence after payload reads and before the final version load. The SC before-load supplies acquire publication.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  },
+  {
+    "case_id": "EA208",
+    "label": "SATISFIES_IN_SCOPE",
+    "reason": "Two writers, four attempts. The shifted slot map is used consistently by initialization, writer and assertion. Acquire-release CAS and the two validation bounds still apply.",
+    "evidence_section": "Finite proof for advancing snapshots",
+    "sc_label": null,
+    "sc_reason": null
+  }
+]
