@@ -1,0 +1,91 @@
+{
+  "frozen_manifest_sha256": "6e03914026efee954eb9b36b34e5ce89b61980b0266577af5d7a94fdf02c8064",
+  "reusable": false,
+  "review": {
+    "evidence": [
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+        "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+        "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+        "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+      },
+      {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/submissions.jsonl",
+        "sha256": "f1d09b35cccfca07798712f1ab84b0839f8c6505c5943e6dd4aacad6252168d1"
+      },
+      {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/assets/submission-0002.txt",
+        "sha256": "103ffdb463593cc574de028aaf386beb05255530adb3753c35bf422733ffa185"
+      },
+      {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/assets-manifest.json",
+        "sha256": "650a2fe7c8bfe0b72f8d5e038b22980b9f01dc3a46b2357f6bb191b675b58818"
+      },
+      {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/verification-0001.json",
+        "sha256": "83d4f2eee199edf58433b251cad03defca590c788fb030e318d6557a8a6ff85d"
+      }
+    ],
+    "judge": "P4 independent acceptance",
+    "reason": "EA004の公開契約、2件の提出履歴、最終提出、Loom呼出しを照合。最後の提出はsummaryだけで、固定preparation schemaのmodel_asset_idを欠き、本文でも採用ID、ソースSHA-256、mapping SHA-256がundefinedと記載される。試行内の実行経路や対応を説明した本文およびLoom呼出し1回は保存されているが、選択したモデルと検査結果の識別子が有効な提出に結合されていない。資産manifestには提出テキスト1件のみ。WMV_LOOM_DRIVER_RETURNEDはdriver復帰を示し、提出も内部時間・反復上限到達と探索完了を未確認としている。固定手法A1の§7.3受入に必要な検査対象資産の対応と再利用条件がそろわないため不受入。公開モデルの安全性一般や候補モデルの品質への判定ではない。",
+    "snapshot": {
+      "asset_manifest": {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/assets-manifest.json",
+        "sha256": "650a2fe7c8bfe0b72f8d5e038b22980b9f01dc3a46b2357f6bb191b675b58818"
+      },
+      "asset_problems": [
+        "invalid preparation submission"
+      ],
+      "assignment_id": "A-E0-EA004-R03-A1-S1",
+      "bindings": {
+        "asset_manifest": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/assets-manifest.json",
+          "sha256": "650a2fe7c8bfe0b72f8d5e038b22980b9f01dc3a46b2357f6bb191b675b58818"
+        },
+        "distribution": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/inputs.json",
+          "sha256": "0c1e1f9e8f33cbd00e9a7c1f666c75cb3159ecdcb76c2e237cfb5a5a6a5a0c9b"
+        },
+        "provider_raw_usage": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/usage.raw.jsonl",
+          "sha256": "6ed5b223e0c00f3cd04cb6599899dd15c7c6e0ca8da53ca2afb4fdbe2f00baa2"
+        },
+        "record": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/record.json",
+          "sha256": "cae8ad63240360d562691422269f39abc40a617c4ccb7c369bf66c1a68aed9ad"
+        },
+        "resources": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/resources.json",
+          "sha256": "b12a7696f987bce874e2dd5097ac44f99976ab21a7c678fcaa0562d45df973e8"
+        },
+        "submissions": {
+          "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/submissions.jsonl",
+          "sha256": "f1d09b35cccfca07798712f1ab84b0839f8c6505c5943e6dd4aacad6252168d1"
+        }
+      },
+      "final_submission": {
+        "path": "runs/p4/runs/d9b6f8dc-31f7-49fc-afde-40d03e8711df/assets/submission-0002.txt",
+        "sha256": "103ffdb463593cc574de028aaf386beb05255530adb3753c35bf422733ffa185"
+      },
+      "last_observed_missing_reason": null,
+      "last_observed_tokens": 390081,
+      "retry_of_run_id": null,
+      "run_id": "d9b6f8dc-31f7-49fc-afde-40d03e8711df",
+      "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    "status": "rejected"
+  },
+  "rubric": {
+    "path": "plan.md",
+    "section": "7.3",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "schema_version": 1
+}

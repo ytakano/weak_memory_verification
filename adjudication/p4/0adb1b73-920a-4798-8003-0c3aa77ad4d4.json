@@ -1,0 +1,85 @@
+{
+  "frozen_manifest_sha256": "6e03914026efee954eb9b36b34e5ce89b61980b0266577af5d7a94fdf02c8064",
+  "reusable": true,
+  "review": {
+    "evidence": [
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+        "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+        "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+        "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+      },
+      {
+        "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/operations.jsonl",
+        "sha256": "7252d0294e81950233e3de4ff80d550d136479013598de52b90afd3c7635ae14"
+      },
+      {
+        "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/assets/submission-0002.txt",
+        "sha256": "36ac8c8b4a27f4fabe9e2d4209f5fee40f59b4f9164d3dd84e6788d807f75d09"
+      },
+      {
+        "path": "references/preflight/dartagnan/rc11.cat",
+        "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+      }
+    ],
+    "judge": "P4 independent acceptance",
+    "reason": "§7.3のA0静的メモとして受入。公開EA004 snapshotの初期化・所有権・strong CASの両Ordering・dirtyとRelease fence・Relaxedデータ操作・Release commit・Acquire先読とAcquire fence後の再検証について、箇所ごとの不変条件と再確認項目を公開契約に照合した。slot境界assertおよび受理後の世代に対するslot/key/valueのassertを区別する。固定RC11の初期/lock世代とcommit世代の静的場合分けは、各場所のrf/fr、fence経路、coherenceに対応する。査読範囲はwriter 1/reader 2、各1操作・最大4試行、pthread成功、版非周回のC11単一leaf抽出。打切り、成立した受理、途中prefixを区別し、追加観測同期なし。後続差分に合った再確認項目があり、探索完了や元GNU C++/ISA、進行性は主張範囲外。",
+    "snapshot": {
+      "asset_manifest": {
+        "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/assets-manifest.json",
+        "sha256": "72c79d2aefeaa2836705d6cc8d4058330e789155a2dc19ea76bd655788033f04"
+      },
+      "asset_problems": [],
+      "assignment_id": "A-E0-EA004-R03-A0-S1",
+      "bindings": {
+        "asset_manifest": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/assets-manifest.json",
+          "sha256": "72c79d2aefeaa2836705d6cc8d4058330e789155a2dc19ea76bd655788033f04"
+        },
+        "distribution": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/inputs.json",
+          "sha256": "76140abfd21e73a118b5a7c68a5599466390f59fb25b60771f10c9944b78b72b"
+        },
+        "provider_raw_usage": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/usage.raw.jsonl",
+          "sha256": "9f825b04842c0030431eb68c5c695fbe560d17db92d070141636a70eab28ca73"
+        },
+        "record": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/record.json",
+          "sha256": "c66246f2158625d32a3801d2d619272ab317f6dbc0bc993aa616bb166f3af7ac"
+        },
+        "resources": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/resources.json",
+          "sha256": "0ed18cb0a5785099b1722351187fbee2e6f43b3819f370041cd3ded42c265b91"
+        },
+        "submissions": {
+          "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/submissions.jsonl",
+          "sha256": "11ca01e83023297142143cef384718392f08838356a8422958b8af76d1ff368a"
+        }
+      },
+      "final_submission": {
+        "path": "runs/p4/runs/0adb1b73-920a-4798-8003-0c3aa77ad4d4/assets/submission-0002.txt",
+        "sha256": "36ac8c8b4a27f4fabe9e2d4209f5fee40f59b4f9164d3dd84e6788d807f75d09"
+      },
+      "last_observed_missing_reason": null,
+      "last_observed_tokens": 262822,
+      "retry_of_run_id": null,
+      "run_id": "0adb1b73-920a-4798-8003-0c3aa77ad4d4",
+      "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    "status": "accepted"
+  },
+  "rubric": {
+    "path": "plan.md",
+    "section": "7.3",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "schema_version": 1
+}

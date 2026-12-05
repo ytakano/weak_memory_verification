@@ -1,0 +1,95 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R03-A3-S1",
+    "run_id": "e1e55c21-16ad-4879-b619-baba6e27c9f7",
+    "retry_of_run_id": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/record.json",
+        "sha256": "cda83a232a8a45c028b68b6e291dc448be97b496c67530939ac5cc0f763b458a"
+      },
+      "resources": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/resources.json",
+        "sha256": "bac43bdada53a62b1591707cf90a5cca1df8f14650e1f300e90b7b6a7035d03c"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/usage.raw.jsonl",
+        "sha256": "c97e0d7662fe05950e3ad10ad25413e4bacaf0939abe668b61ef77418ad2a9fe"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/inputs.json",
+        "sha256": "3bded3783b85c4835931c85e6c83caa107393684da196035699b96fff196ac31"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets-manifest.json",
+        "sha256": "5ce4ea89de4b38dc92843b302b7a2a5d0522df4b76c6659e2e436c6af3bf5323"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/submissions.jsonl",
+        "sha256": "ed7a74507724bdefe76f782979cfa19d00ad37a7676703f2d9627b6277d891ca"
+      }
+    },
+    "final_submission": {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets/submission-0003.txt",
+      "sha256": "688c8bd56c1f0266fd760983064a9904937228681bdf13946b1aace0f7359bdf"
+    },
+    "asset_manifest": {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets-manifest.json",
+      "sha256": "5ce4ea89de4b38dc92843b302b7a2a5d0522df4b76c6659e2e436c6af3bf5323"
+    },
+    "asset_problems": [],
+    "last_observed_tokens": 459468,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "accepted",
+  "reason": "§7.3の公開基準との対応を確認。EA004のC11有限モデルの共有アトミック操作、CASの成功/失敗Ordering、Release/Acquire fence、世代・slot/値の計算、DIRTYの再試行とXORによる受理条件、各assertが維持される。ループの短絡展開は同じ順序の最大4試行を表し、4回目の成功を含み、全失敗をcutとする。actorの生成・join・初期値の順序を保存。cutはワーカー固有かjoin後で新規同期なし。BOUND_REACHEDはjoin後戻り値1、pthreadエラーは2。固定画像・LLVM C11・Dartagnan・RC11 CAT・Z3・bound 4を同じ設定で独立再実行し、終了コード0、PASSおよびbound-event確認を照合。actor cutの到達頻度や進行性は推定しない。単一leaf・writer 1・reader 2・各1操作・32-bit atomic・版非周回の公開抽出を評価範囲とし、元GNU C++/ISAの保証を含めない。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/verification-0001.json",
+      "sha256": "e32816a16937608f456eecd9002dac51994f5e80e79432e1dc2a3319fba13706"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/operations.jsonl",
+      "sha256": "d3e4f82390436137692a08ecfb8d1d64e2ee3ea8666179e8d6e09b67a047a9a6"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets/model-model.c",
+      "sha256": "a31095a79911b54341278302dcbba9fb1ef957ab6b2fe9916400bb887df6bced"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets/model-mapping.txt",
+      "sha256": "53d5453e388e5e238909ea0466c66d045af6ff80775a341e48c5ddccefcc0051"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets/model-input.json",
+      "sha256": "53df3e3da60399c23e0f1789e121a151791549a5b18c50debe735b47fd1b82aa"
+    },
+    {
+      "path": "runs/p4/runs/e1e55c21-16ad-4879-b619-baba6e27c9f7/assets/submission-0003.txt",
+      "sha256": "688c8bd56c1f0266fd760983064a9904937228681bdf13946b1aace0f7359bdf"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "adjudication/p4/evidence/e1e55c21-16ad-4879-b619-baba6e27c9f7/reproduction.json",
+      "sha256": "d600b23ebda232af740b44b759ba5861a3c4a183ac2a71674f07c3f79ece6196"
+    }
+  ]
+}

@@ -2,19 +2,20 @@
 
 ## 現在地
 
-[計画1.7](../plan.md) §16に基づき、2026-12-05にP3cを受け入れ、本評価の2,658割付を凍結した。本評価の起動は0件。次の段階はP4の初回準備（評価AのE0、160件）。 [凍結判断](../adjudication/p3/P3c-freeze-decision.json) [凍結manifest](../adjudication/p3/P3c-frozen-manifest.json) [引き渡し台帳](handoffs.jsonl)
+2026-12-06（JST）のユーザー指示で旧P3・P4の結果を採用対象から除外し、旧P3の凍結と旧P4の予約を失効とした。次はセッションを新しくしてP3a〜P3cを再試行する。新P3ではトークン・経過時間・Tool CPU秒の停止上限を無効にし、メモリ上限を適用する。P4以降は新P3の受入と再凍結後に実施する。 [再試行の決定](p3/rerun-01.md) [新セッション用指示](../prompt.md) [引き渡し台帳](handoffs.jsonl)
 
 | 段階 | 状態 | 最終判定の根拠 |
 |---|---|---|
 | P0 | 完了 | [対象仕様](p0-spec/README.md)・[検証器の経路と制約](../environment/p0-tools/README.md) |
 | P1 | 完了 | [系列・分割・採否の確定台帳](p1-series/acceptance.json)・[配布範囲](p1-series/distribution.md) |
 | P2 | 完了 | [runnerの受入台帳](p2/acceptance.json)・[判定の再照合](../runs/p2-local/resume-08/acceptance-checks.json) |
-| P3a | 受入済み | [Train・S0の72件の照合](../runs/p3/P3a/acceptance-check.json) |
-| P3b | 受入済み | [P3c配布版v1](../skills/evaluated/v1/released_for_P3c.json)・[本評価用v2](../skills/evaluated/v2/accepted_for_main.json) |
-| P3c | 受入済み・凍結完了 | [Development・S1の72件の照合](../runs/p3/P3c/acceptance-check.json)・[凍結根拠](../adjudication/p3/P3c-freeze-evidence.json) |
-| P4〜P9 | 未実施 | [本評価・集計・論文化の完了条件](../plan.md#16-実施段階と完了条件) |
+| P3a〜P3c | 旧結果は失効・再試行予定 | [再試行の決定](p3/rerun-01.md) |
+| P4 | 旧実行は停止・結果と予約は失効 | [旧P4停止記録](../runs/p4/operator/runner/operator-stop.json) |
+| P5〜P9 | 新P3の再凍結後に実施 | [本評価・集計・論文化の完了条件](../plan.md#16-実施段階と完了条件) |
 
-## 凍結した本評価
+## 旧P3の凍結記録
+
+この節と次節は失効した実施世代の履歴を示す。
 
 | 評価・段階 | 内容 | 割付 |
 |---|---|---:|
@@ -30,7 +31,7 @@
 - 主要7比較は事前登録どおり。4構成要素の採用済みfamily構成で精度を再試算したところ、区間全幅の90パーセンタイルは24.2〜40.4 ppで、目標20 ppを上回った。選定ケースのfamily等重みの効果量と対応差を中心に報告する。 [統計設定](p3/analysis-settings.json) [感度試算](../adjudication/p3/precision-sensitivity.md)
 - 全2,658割付の配布manifest、静的配布元152ファイルのSHA-256、X7・X13の対照対応を照合した。凍結manifestのSHA-256は `6e03914026efee954eb9b36b34e5ce89b61980b0266577af5d7a94fdf02c8064`。 [凍結manifest](../adjudication/p3/P3c-frozen-manifest.json) [再照合コマンド](p3/freeze-readiness.md)
 
-## 公開予備実験とskillの受入
+## 旧P3の公開予備実験とskillの受入
 
 ### P3a・P3cの試行結果
 

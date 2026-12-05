@@ -1,0 +1,6 @@
+最初の操作で `read_skill` を呼び、返された当該手法のv2を読んでください。
+公開基準 EA004 の `inputs/baseline/EA004/case.json`、`inputs/baseline/EA004/snapshot.c`、`inputs/baseline/EA004/contract.md` と `result-schema.json` を `read_input` で読んでください。
+同じ構成要素の後続評価に使う準備資産を作成してください。公開基準と配布済みの固定資料を使い、対象ソースと契約の対応、メモリ順序、仮定と検査の境界を記録してください。有限モデルで契約に反する実行を観測した場合はモデル内のイベント列と検査境界を記録してください。
+Dartagnanに渡すCの有限モデルでは `WMV_BOUND` と実効の探索境界を確認してください。
+検証器を呼ぶ場合は、有限モデルの source、公開snapshotとの対応・仮定を記した mapping、契約に対応する正の十進整数の bound を渡してください。採用するモデルの model_asset_id を提出に含めてください。
+`result-schema.json` の preparation に従い、準備資産または失敗理由を `submit` で提出してください。

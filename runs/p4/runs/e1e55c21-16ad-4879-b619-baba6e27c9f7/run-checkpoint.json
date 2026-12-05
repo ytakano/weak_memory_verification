@@ -1,0 +1,51 @@
+{
+  "source": {
+    "schema_version": 1,
+    "id": "EA004",
+    "target_id": "T11",
+    "phase": "baseline",
+    "baseline_id": "EA004",
+    "shared_contract": "../../baseline/EA004/contract.md",
+    "property_id": "validated-leaf-observation",
+    "reference_model": "RC11, Dat3M 0d5699085d91bca932d20e535e6f9aabb31732ed cat/rc11.cat",
+    "reference_cat_sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+    "attribute": [
+      "EXTRACTED"
+    ],
+    "parameters": {
+      "WRITERS": 1,
+      "READERS": 2,
+      "OPERATIONS": 1,
+      "RETRIES": 4,
+      "SLOTS": 2
+    },
+    "snapshot_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af",
+    "bounded_observation": "assertions over finite operation traces and completed calls; BOUND_REACHED records retry or return-poll exhaustion"
+  },
+  "token_limit": null,
+  "prompt_sha256": "582d29d23c4234bddd133b0c0dac2861e2546cf4b5d968b0050f236ed35307a6",
+  "scaffold_commit": "e4492c6deed7b167aa68c4cb39c0d425b88f0d57",
+  "scaffold_sha256": "2dd43fc27be829fe08359cec8fec8e502f33fe1e258c2ee530c3846be22dc9dd",
+  "cgroup_path": "/sys/fs/cgroup/wmvp2e1e55c2116ad4879b619baba6e27c9f7.slice",
+  "cgroup_before": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 17179869184,
+    "effective_memory_limit_bytes": 17179869184,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 0,
+    "cpu_usage_usec": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  },
+  "boot_id": "e989636e-f4cc-4b18-8f3f-087e850b02c9",
+  "retry_of_run_id": null,
+  "started_monotonic_seconds": 11748735.37730496
+}

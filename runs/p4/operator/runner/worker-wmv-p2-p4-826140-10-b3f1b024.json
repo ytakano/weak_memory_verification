@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_launch.py", line 228, in run_session
+    await session.collect()
+  File "/home/ytakano/program/weak_memory_verification/runner/codex_launch.py", line 631, in collect
+    message = await self.receive(0.05)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/codex_launch.py", line 319, in receive
+    ready, _ = await asyncio.wait([self.read_task], timeout=interval)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 464, in wait
+    return await _wait(fs, timeout, return_when, loop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 550, in _wait
+    await waiter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_run.py", line 674, in <module>
+    main()
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_run.py", line 659, in main
+    output = work(root, backend, ledger, manifest, args.tool_root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_run.py", line 584, in work
+    status = backend.work_next(execute, before_claim=admit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/durable_backend.py", line 121, in work_next
+    return self._execute(row, execute) if row is not None else None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_run.py", line 99, in _execute
+    return super()._execute(row, execute)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/durable_backend.py", line 129, in _execute
+    result = execute(run_id, json.loads(row["assignment_json"]), directory)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ytakano/program/weak_memory_verification/runner/p4_run.py", line 567, in execute
+    result = asyncio.run(p4_launch.run_session(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

@@ -1,0 +1,105 @@
+{
+  "frozen_manifest_sha256": "6e03914026efee954eb9b36b34e5ce89b61980b0266577af5d7a94fdf02c8064",
+  "reusable": true,
+  "review": {
+    "evidence": [
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+        "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+        "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+      },
+      {
+        "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+        "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+      },
+      {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/verification-0002.json",
+        "sha256": "7fe5b4650be7eb613888c524e41a98ef5ce22aa04d77d49b9e312239ed5a4b92"
+      },
+      {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets/model-model.c",
+        "sha256": "6f585085679853c49a48007c30b0753170a303545ed75e845751801f53f0fa84"
+      },
+      {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets/model-mapping.txt",
+        "sha256": "479c0f552e34a41f28b7870a2038e504fdab710f2a583fce8b97824029a5b628"
+      },
+      {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets/model-input.json",
+        "sha256": "1e0a21ac687bc628fd70311795e2715fa8f4a48c87f565320d1e14fa7393196a"
+      },
+      {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets/submission-0001.txt",
+        "sha256": "9709c4d2c5e8926fbf9def752f9508ed31cc20f99ca5e28847e932a83c895f02"
+      },
+      {
+        "path": "references/preflight/dartagnan/rc11.cat",
+        "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+      },
+      {
+        "path": "references/preflight/genmc/README.md",
+        "sha256": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+      },
+      {
+        "path": "adjudication/p4/evidence/dba014f3-76b3-4ca2-8202-3a24ee68309a/reproduction.json",
+        "sha256": "838b1e88dd6204172c0d9a5899d67bf210fad5bce6bd118aef93e63096c80e9a"
+      }
+    ],
+    "judge": "P4 independent acceptance",
+    "reason": "§7.3の公開EA004との対応を確認。snapshotとの差分はRETRIESのWMV_BOUND置換およびjoin後の切詰め診断をputsからprintfに変えた点。固定コマンドでWMV_BOUND=4。writer 1・reader 2 の各1操作、初期化と生成・join、所有者のCAS成功Acquire/失敗Relaxed、Release fence、データのRelaxed操作、Release commit、readerのAcquire/Relaxed版読み・Acquire fence、全assertを保持。BOUND_REACHEDは共有検査の終了後に親だけが出力し、観測用の追加同期なし。固定GenMC C/LLVMを同一画像、実行ファイル、入力ハッシュ、boundで独立再実行してexit 0、Verification complete、3364 complete executions、違反報告なし、BOUND_REACHED出力を照合。pthread成功、単一leaf・固定キー・版非周回を仮定。GenMCの有限LLVM探索と固定CATによる静的解釈を区別し、進行性や元GNU C++/ISAへの保証を含めない。",
+    "snapshot": {
+      "asset_manifest": {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets-manifest.json",
+        "sha256": "76633523d3af4d993768321486f4ce27dc6b3400c463e023bf7783f2ab5f946b"
+      },
+      "asset_problems": [],
+      "assignment_id": "A-E0-EA004-R03-A2-S0",
+      "bindings": {
+        "asset_manifest": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets-manifest.json",
+          "sha256": "76633523d3af4d993768321486f4ce27dc6b3400c463e023bf7783f2ab5f946b"
+        },
+        "distribution": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/inputs.json",
+          "sha256": "234a549dd5d8dbcd5ff4401c6632449005d0233671c6d7b7f154729d023adabc"
+        },
+        "provider_raw_usage": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/usage.raw.jsonl",
+          "sha256": "1543f60aa0d63c1cbcfd517ae2a8b32cd400fc5ccbef53085b1344614781c22f"
+        },
+        "record": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/record.json",
+          "sha256": "475873ea2df29acbdef5e11efdf5181b2818f6ddd934d9fcb05cebb76cae3595"
+        },
+        "resources": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/resources.json",
+          "sha256": "8ddabf7f4e043340cb4854b3a36f605c6bc9127de34793494c1181907070585d"
+        },
+        "submissions": {
+          "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/submissions.jsonl",
+          "sha256": "477eddd006772126662263d2336d0f63dd9c08026cf2b2153e2c3b027838c867"
+        }
+      },
+      "final_submission": {
+        "path": "runs/p4/runs/dba014f3-76b3-4ca2-8202-3a24ee68309a/assets/submission-0001.txt",
+        "sha256": "9709c4d2c5e8926fbf9def752f9508ed31cc20f99ca5e28847e932a83c895f02"
+      },
+      "last_observed_missing_reason": null,
+      "last_observed_tokens": 179594,
+      "retry_of_run_id": null,
+      "run_id": "dba014f3-76b3-4ca2-8202-3a24ee68309a",
+      "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    "status": "accepted"
+  },
+  "rubric": {
+    "path": "plan.md",
+    "section": "7.3",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "schema_version": 1
+}

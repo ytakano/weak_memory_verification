@@ -1,0 +1,80 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R03-A1-S0",
+    "run_id": "bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3",
+    "retry_of_run_id": null,
+    "stop_reason": "UNKNOWN",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/record.json",
+        "sha256": "797dec563665f3c589c8f4a44c959f520dcaa6e844c8a4401a126f091059178e"
+      },
+      "resources": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/resources.json",
+        "sha256": "169eae84187aa04c7ffad4bdc83283052e064622c58d0ce923a603445ac498a3"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/usage.raw.jsonl",
+        "sha256": "2a89696e5a331f21a171eddc2b5ac6a3ff4df525803dd3ea8a6384b8183d17e3"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/inputs.json",
+        "sha256": "27a0892f46679449d72a785806a732d455e505c559224f0774ef6b2a1c76b224"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/assets-manifest.json",
+        "sha256": "77fad5310e4b9b8a6dc3cc4fd27441fd7bb9c6271e02d93b6d1044d3fa8410b3"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/submissions.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "final_submission": null,
+    "asset_manifest": {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/assets-manifest.json",
+      "sha256": "77fad5310e4b9b8a6dc3cc4fd27441fd7bb9c6271e02d93b6d1044d3fa8410b3"
+    },
+    "asset_problems": [],
+    "last_observed_tokens": 4266888,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "no_submission",
+  "reason": "公開EA004契約、終了record、App Serverのterminalとprocess exit、空の提出履歴と資産manifestを照合。有効提出はなく再利用資産なし。Loom呼出しはキャンセルでexit 137、検証ログは空。試行のOOM/OOM killカウンタは0、検証器のOOMKilledもfalse。App Serverはcompletedを記録するが実験stop_reasonはUNKNOWNで、Loom探索の完了や中断原因の確定根拠はない。モデル候補は終了時の有効提出で選択されていないため、§7.3の資産採否判定に回さない。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/submissions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/assets-manifest.json",
+      "sha256": "77fad5310e4b9b8a6dc3cc4fd27441fd7bb9c6271e02d93b6d1044d3fa8410b3"
+    },
+    {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/verification-0001.json",
+      "sha256": "6301a9d9db8912d2ec89b53f8c861ca6ed4a4953f684d794a3d981cf53948740"
+    },
+    {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/session-events.jsonl",
+      "sha256": "a60d2b313e4468345d60e5d4cc772fcbd0185c998efcb05f414d7708997b08a8"
+    },
+    {
+      "path": "runs/p4/runs/bac617a2-7d2d-4dfa-ac06-8d5cc9a133c3/resources.json",
+      "sha256": "169eae84187aa04c7ffad4bdc83283052e064622c58d0ce923a603445ac498a3"
+    }
+  ]
+}

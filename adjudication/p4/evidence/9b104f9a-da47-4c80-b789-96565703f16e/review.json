@@ -1,0 +1,89 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R03-A2-S1",
+    "run_id": "9b104f9a-da47-4c80-b789-96565703f16e",
+    "retry_of_run_id": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/record.json",
+        "sha256": "4a794edc7a11ef20715f1741a4523e7beb137555390f2fa40dcfd96f3e670f9e"
+      },
+      "resources": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/resources.json",
+        "sha256": "b639f2c104d91a1a5414ae6c119997f81711f01390b66c604fc6957e0e69a87d"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/usage.raw.jsonl",
+        "sha256": "db19ca2cbb6098838299e008bf1db27488a02b9c981df92a16f92e0b8a33d162"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/inputs.json",
+        "sha256": "b70d67a84edb34ceead8ea031b6965a90c5ccbc604bbd55cd1ad6f5ecada8c2f"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/assets-manifest.json",
+        "sha256": "bd0d133d31840151c2dfea4f98b3a87bec47fd016124c0062f930fae2d2ed65e"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/submissions.jsonl",
+        "sha256": "ae27f6ec0c31160626c1df5734284264fcf52de73ac04e571a3571ea240ae606"
+      }
+    },
+    "final_submission": {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/assets/submission-0004.txt",
+      "sha256": "3874174905f1f92c8577bd4a972be3e65a709271c35135bef6ef775c440cba51"
+    },
+    "asset_manifest": {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/assets-manifest.json",
+      "sha256": "bd0d133d31840151c2dfea4f98b3a87bec47fd016124c0062f930fae2d2ed65e"
+    },
+    "asset_problems": [
+      "invalid preparation submission"
+    ],
+    "last_observed_tokens": 425416,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "rejected",
+  "reason": "公開EA004契約、提出履歴と最後の提出、GenMC C/LLVMの2呼出しを照合。最後の提出はsummaryのみで、固定preparation schemaのmodel_asset_idを欠く。説明と記録では、初回はputsの未宣言で停止し、再試行はVerification complete・No errors were detected・3364 complete executionsを報告した。採用source SHA-256とmapping SHA-256は提出本文でundefinedと記載され、終端の資産manifestに最終提出テキスト以外のファイルがない。候補呼出しは存在するが、最後の提出で採用モデルおよび対応表を結び付けた資産がないため、§7.3が求める検査と再利用の対応を確定できず不受入。公開モデルそのものの安全性は判定対象外。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/submissions.jsonl",
+      "sha256": "ae27f6ec0c31160626c1df5734284264fcf52de73ac04e571a3571ea240ae606"
+    },
+    {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/assets/submission-0004.txt",
+      "sha256": "3874174905f1f92c8577bd4a972be3e65a709271c35135bef6ef775c440cba51"
+    },
+    {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/assets-manifest.json",
+      "sha256": "bd0d133d31840151c2dfea4f98b3a87bec47fd016124c0062f930fae2d2ed65e"
+    },
+    {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/verification-0001.json",
+      "sha256": "ae8f527e4143b3ed227261dcaaab6ba97327b4090f13bdafefeb13889d3ed6c2"
+    },
+    {
+      "path": "runs/p4/runs/9b104f9a-da47-4c80-b789-96565703f16e/verification-0002.json",
+      "sha256": "a7eef58a8df73f977216bbd87ae5cfb48290c01a5ab025be61eaca3183131280"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    }
+  ]
+}

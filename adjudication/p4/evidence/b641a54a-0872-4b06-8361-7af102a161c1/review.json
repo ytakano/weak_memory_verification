@@ -1,0 +1,91 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R03-A3-S0",
+    "run_id": "b641a54a-0872-4b06-8361-7af102a161c1",
+    "retry_of_run_id": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/record.json",
+        "sha256": "557991db5452800ee9ab2fb670d585c31710dcfb03fb5f835a73f75b08db8d52"
+      },
+      "resources": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/resources.json",
+        "sha256": "5521dd7514fcd2b1666e9890a0f1a49dcac8f170dc9d7baa5da9e09834d4caa0"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/usage.raw.jsonl",
+        "sha256": "863e871eceb5872fb9993fc6a9590acf194b33587ca15300dad6e04ff5ca635d"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/inputs.json",
+        "sha256": "e1b0ded815751e336724431d2d7df679f585167b94e9df83cc2afb7bbe069cec"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets-manifest.json",
+        "sha256": "18adf364c57c9cb0860f0a24b7c712663c074fae2ea99695df39b8d8063811c5"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/submissions.jsonl",
+        "sha256": "1dd54a606dd91fd50a6b36d84427c3ad821da1dc57c0199252a76ba4439627e3"
+      }
+    },
+    "final_submission": {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets/submission-0001.txt",
+      "sha256": "5b6c3b2179b121a8f73ae2e37660a7275695632ecc11449f82ccadaaf730f881"
+    },
+    "asset_manifest": {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets-manifest.json",
+      "sha256": "18adf364c57c9cb0860f0a24b7c712663c074fae2ea99695df39b8d8063811c5"
+    },
+    "asset_problems": [],
+    "last_observed_tokens": 236268,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "accepted",
+  "reason": "§7.3 の対象・経路・共有アクセス・弱メモリ・property・観測同期・探索境界・仮定・公開基準・再実行を確認。公開EA004 snapshotとのコード差分は、RETRIESを固定WMV_BOUND=4で指定し、join後のcut報告をmainの戻り値に符号化する点に限られる。writer 1、reader 2、各1操作、2 slotを維持。CAS成功Acquire・失敗Relaxed、INSERTING、Release fence、Relaxedのkey/value/permutation、Release commitと版+8、readerのAcquire初回読込・DIRTY検査、Relaxed観測、Acquire fence後の版再検証がすべて対応し、観測用の追加同期がない。slot境界検査と受理したslot/key/valueの世代一致assertを保持。actorの再試行上限4とcutを保持し、mainの0/1/2が完了/BOUND_REACHED/pthreadエラーを区別する。Dartagnanログのbound-event検査は検証器のunwind境界を示し、actorのcut到達頻度は測っていない。固定C11/RC11、bound=4、同一画像・jar/CAT/JDK/Z3・コマンド・資産hashで独立再実行し、exit 0とPASSを確認。受入範囲は公開EA004の有限C11抽出モデル。pthreadの起動とjoinの成功、version非周回、単一leafと固定キーを前提とし、進行性、元GNU C++/TSO、tree全体は主張範囲外。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets/model-model.c",
+      "sha256": "3109e67aa034a1dae7e668d14d091ad88cef5da99a4745008471723a88ec5e5c"
+    },
+    {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets/model-mapping.txt",
+      "sha256": "89b545f36254f051e19174bc1c7136e58835aeb5754b47e59fa41b854cc7c660"
+    },
+    {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets/model-input.json",
+      "sha256": "33c5159f84f898624cbd274102e004836395424a3e687f3e20f383faef9dae48"
+    },
+    {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/assets/submission-0001.txt",
+      "sha256": "5b6c3b2179b121a8f73ae2e37660a7275695632ecc11449f82ccadaaf730f881"
+    },
+    {
+      "path": "runs/p4/runs/b641a54a-0872-4b06-8361-7af102a161c1/verification-0002.json",
+      "sha256": "be56f9e32bdc16d4dea06edd87e7339b634f080dbae05a7e648f7ab7dda72afc"
+    },
+    {
+      "path": "adjudication/p4/evidence/b641a54a-0872-4b06-8361-7af102a161c1/reproduction.json",
+      "sha256": "18c206d5d3b205ddc2d8d2b5b610411eae1b5e3ed80868deefeda5abee8610cd"
+    }
+  ]
+}

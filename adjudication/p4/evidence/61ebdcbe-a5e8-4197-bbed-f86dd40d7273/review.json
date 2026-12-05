@@ -1,0 +1,76 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R04-A0-S0",
+    "run_id": "61ebdcbe-a5e8-4197-bbed-f86dd40d7273",
+    "retry_of_run_id": null,
+    "stop_reason": "OPERATOR_STOP",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/record.json",
+        "sha256": "9d13de24f4ac12016d2878126f9f9e81a2452152967e57cbe7379b3035ab4e7b"
+      },
+      "resources": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/resources.json",
+        "sha256": "446add7de57205b06e15da404e970f786d25bfadff2e9e72982b64dad64dd2fb"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/usage.raw.jsonl",
+        "sha256": "eb745009f054fb48f5e3901cc8e713a72af6d226ee8d695a5a0141d7b9ffabfa"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/inputs.json",
+        "sha256": "edd026110b1e667f7da51b2ca1206feb1563933c6e448d5aaf512e4e87368b22"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/assets-manifest.json",
+        "sha256": "e603c404f9a57283033e5f1db696568a348480b4c7e2ac3c25379dc6539b4d94"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/submissions.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "final_submission": null,
+    "asset_manifest": {
+      "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/assets-manifest.json",
+      "sha256": "e603c404f9a57283033e5f1db696568a348480b4c7e2ac3c25379dc6539b4d94"
+    },
+    "asset_problems": [],
+    "last_observed_tokens": 207571,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "no_submission",
+  "reason": "ユーザー指示によるP4運営中断。ジョブ、台帳、終端recordのOPERATOR_STOP/user_requested_P4_stopを照合。提出履歴は空、最後の有効な提出と資産はなく再利用不可。最終観測207,571 tokens、試行資源は最後のサンプル。§7.3を適用する準備資料は提出されなかった。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/record.json",
+      "sha256": "9d13de24f4ac12016d2878126f9f9e81a2452152967e57cbe7379b3035ab4e7b"
+    },
+    {
+      "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/submissions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/assets-manifest.json",
+      "sha256": "e603c404f9a57283033e5f1db696568a348480b4c7e2ac3c25379dc6539b4d94"
+    },
+    {
+      "path": "runs/p4/runs/61ebdcbe-a5e8-4197-bbed-f86dd40d7273/resources.json",
+      "sha256": "446add7de57205b06e15da404e970f786d25bfadff2e9e72982b64dad64dd2fb"
+    }
+  ]
+}

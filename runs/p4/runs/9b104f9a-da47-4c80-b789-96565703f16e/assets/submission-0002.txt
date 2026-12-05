@@ -1,0 +1,1 @@
+{"summary":"EA004（T11、EXTRACTED）の C11 有限モデルを採用。公開 snapshot の各操作と assertion を保持し、WMV_BOUND=4 を各 actor の試行上限に使用した。GenMC 対応のため、全 join 後の BOUND_REACHED 表示を main の終了値 3 に置換した。GenMC v0.20.0／LLVM 19.1.1 は検査を完了し、3364 完了実行でエラー報告なし。実行ログに実効メモリモデル名・オプションの表示がないため、契約の固定 RC11 CAT と別途照合する。初回資産は puts の未宣言エラーで終了（a240d847-0329-451f-ab8b-323df7477b96）。"}

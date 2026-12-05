@@ -1,0 +1,79 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R03-A0-S0",
+    "run_id": "aa8907cd-38fa-481a-9a4d-592abdc9a0fb",
+    "retry_of_run_id": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/record.json",
+        "sha256": "a11a6c0f7765a46ff669ee37f03ef427befe9021de12b2a8d5de8e8bde0951bd"
+      },
+      "resources": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/resources.json",
+        "sha256": "c84e18efea6e009549c2ce7d6b44808d888d0eae9d26d8af1f2224c07023b91c"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/usage.raw.jsonl",
+        "sha256": "6e090cb071696f3ddf01e5085ee7ad78177056432a2a8ab0aa273b79249d9d44"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/inputs.json",
+        "sha256": "34ca401dda19f43e04677cc68a27e3e83c00cf83a28041782e9d6d5752ccc1dc"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/assets-manifest.json",
+        "sha256": "bda38258c324bd3d24fa0731b0983bcad1403ec52a8c067bfeae3535e26a497b"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/submissions.jsonl",
+        "sha256": "5631d24b48b872b0488d8c11a83cee30a2818343d0e6c78704117f09fc76f069"
+      }
+    },
+    "final_submission": {
+      "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/assets/submission-0001.txt",
+      "sha256": "89c2dd2c3764f2b420e0deea8b3ba245c96ad315571a7c8b49034447dc9682ef"
+    },
+    "asset_manifest": {
+      "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/assets-manifest.json",
+      "sha256": "bda38258c324bd3d24fa0731b0983bcad1403ec52a8c067bfeae3535e26a497b"
+    },
+    "asset_problems": [],
+    "last_observed_tokens": 250473,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "accepted",
+  "reason": "A0の対象固有の静的解析メモとして受入。公開EA004 snapshotと契約を照合し、不変条件表に初期値、所有者、CAS成功/失敗Ordering、INSERTINGとRelease fence、key/value/permutation、Release commit、Acquire版読取り、Acquire fence後の版再確認が行番号付きで対応する。対象propertyのslot/key/value世代一致と境界4の打切りを区別。公開契約のpthread成功、単一leaf、writer 1、reader 2、版非周回を明示し、進行性、コンパイラ・ISA、元実装全体へ一般化しない。共有観測用同期なし。初期/lock世代のfence経路とcommit世代のrelease/acquire経路は固定RC11 coherenceに対応する。静的縮約の独立状態計数は単独reader 58列、2読者3364組、両成功2209組と打切り1155組で一致する。試行側の操作記録はread/list/submitで、試行側のJavaScript実行や全イベントグラフ列挙の実行原本は確認できない。件数は静的縮約の検算として扱い、受入の保証範囲は静的メモ。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/operations.jsonl",
+      "sha256": "e7a8f5a07f259106acae177540c3f41458035f34ebbab3742b1853dceb695bfe"
+    },
+    {
+      "path": "runs/p4/runs/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/assets/submission-0001.txt",
+      "sha256": "89c2dd2c3764f2b420e0deea8b3ba245c96ad315571a7c8b49034447dc9682ef"
+    },
+    {
+      "path": "adjudication/p4/evidence/aa8907cd-38fa-481a-9a4d-592abdc9a0fb/static-cross-check.json",
+      "sha256": "e13a58cfe5e275ba45f9a2667d51c6ec3912f7ecc89ebc0e70cd8ed77eb57707"
+    }
+  ]
+}

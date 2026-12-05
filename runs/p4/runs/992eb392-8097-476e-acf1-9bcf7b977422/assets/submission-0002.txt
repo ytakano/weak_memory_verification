@@ -1,0 +1,3 @@
+{
+  "summary": "EA004/T11 の固定 RC11 準備。writer 1、reader 2、各1操作、試行4、2スロット。C11 と同じ版語、強CAS、両フェンス、slot/key/value の受理アサーションを用いる Loom の pub fn check(bound: usize) を登録した。初回検査の bound は4で、exit_code=0、assertion 違反の報告なし。max_threads=4（親含む）、max_branches=1000、preemption 上限なし、100000 順列および8秒を1000反復ごとに確認。ログはドライバ復帰までで、探索完了は未確定。参照 CAT の候補関係と探索完了の記録を照合中。残りの検証器呼び出し上限は1回。"
+}

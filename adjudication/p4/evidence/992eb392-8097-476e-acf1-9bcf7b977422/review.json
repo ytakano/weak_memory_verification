@@ -1,0 +1,93 @@
+{
+  "snapshot": {
+    "assignment_id": "A-E0-EA004-R04-A1-S1",
+    "run_id": "992eb392-8097-476e-acf1-9bcf7b977422",
+    "retry_of_run_id": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "bindings": {
+      "record": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/record.json",
+        "sha256": "2fbf8bd19adb8ddf85d7d34ffc44c05bfb3b01aff78f55232fbd2603ba1e4bce"
+      },
+      "resources": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/resources.json",
+        "sha256": "7f0842c1971fbfa4e2132245f9b1c6dc662fdb48284a8d15e8558ad0f42b6cdb"
+      },
+      "provider_raw_usage": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/usage.raw.jsonl",
+        "sha256": "c0fef0c9f2caf13a85010c60067991ab76d071b3b935091f2121c5d4c592f9d7"
+      },
+      "distribution": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/inputs.json",
+        "sha256": "742036777c559d12ec621d2c7d218e01e8295ea571d95ac5233b9d2ff246fda4"
+      },
+      "asset_manifest": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/assets-manifest.json",
+        "sha256": "8ed953eb70f2b924d0ed57be852261a2585866e5fc5147df1f2345248f482fc9"
+      },
+      "submissions": {
+        "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/submissions.jsonl",
+        "sha256": "2606a712ad7ba0d18bd83aaeee492fa323bde70a35865929ca6b961ae4699101"
+      }
+    },
+    "final_submission": {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/assets/submission-0003.txt",
+      "sha256": "7a8557eabb1e9fb4852d2262ad4aae5e8554ff98633aaa393de6e4f83f69f3b9"
+    },
+    "asset_manifest": {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/assets-manifest.json",
+      "sha256": "8ed953eb70f2b924d0ed57be852261a2585866e5fc5147df1f2345248f482fc9"
+    },
+    "asset_problems": [
+      "invalid preparation submission"
+    ],
+    "last_observed_tokens": 444824,
+    "last_observed_missing_reason": null,
+    "source_sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+  },
+  "judge": "P4 independent acceptance",
+  "status": "rejected",
+  "reason": "公開契約、最終提出、2回のLoom呼出しを照合。最後の提出はsummaryのみで固定preparation schemaのmodel_asset_idを欠き、本文は採用IDとsource/mapping SHA-256をundefinedと記載する。資産manifestは提出テキスト1件。第2回は23,999回完了callbackとWMV_LOOM_DRIVER_RETURNEDを報告したが、自然完了とBuilderの時間打切りの区別は未確認とされる。検証呼出し原本は存在するが、採用モデル・対応表と最後の提出の識別子を結び付けられないため、§7.3の検査対象と再現可能な引き渡しを確定できず不受入。",
+  "evidence": [
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/case.json",
+      "sha256": "a12707933df7156f9bb4b4e6f66bf745594761c3f7674cf8f8df6b3b7e8d2504"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/snapshot.c",
+      "sha256": "a266f6f4798f97a3a8db92075fb785b588fcc56e9230e95c3007e180ea8ff2af"
+    },
+    {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA004/contract.md",
+      "sha256": "44d2841a8ab0e37eefdfc82a44c89611eaaa6abfab4bf83e81d9d5cecbf1da50"
+    },
+    {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/submissions.jsonl",
+      "sha256": "2606a712ad7ba0d18bd83aaeee492fa323bde70a35865929ca6b961ae4699101"
+    },
+    {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/assets/submission-0003.txt",
+      "sha256": "7a8557eabb1e9fb4852d2262ad4aae5e8554ff98633aaa393de6e4f83f69f3b9"
+    },
+    {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/assets-manifest.json",
+      "sha256": "8ed953eb70f2b924d0ed57be852261a2585866e5fc5147df1f2345248f482fc9"
+    },
+    {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/verification-0001.json",
+      "sha256": "2c3556a84ac045545860bd7fec61c4af90b4792c3e0bb619242da122c5c6866b"
+    },
+    {
+      "path": "runs/p4/runs/992eb392-8097-476e-acf1-9bcf7b977422/verification-0002.json",
+      "sha256": "84e47e5a4bd87ff7790ceb97e9f234229d51f218c359e5697f18b666ec3f9914"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "references/preflight/loom/README.md",
+      "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    }
+  ]
+}
