@@ -1,5 +1,7 @@
 # P2 runnerの試験と受入
 
+計画1.7に基づくP2の判定は完了。正常終了・強制停止の観測記録を照合し、段階別の暫定初期上限を登録した。 [1.7の受入判定](#計画17での受入と暫定上限の登録) [受入台帳](acceptance.json)
+
 `P1-2G5Y` を使い、入力配布、定額枠での起動、使用量の観測、停止、回収、再開を検査した。公開の固定litmusは検証器経路の点検に使用した。全件を `study_stage: P2` とし、P3と本評価の試行数・成績から除外する。[配布リスト](distribution.json) [実試行の割付](assignments.json)
 
 ## 実Codex試行
@@ -150,3 +152,36 @@ source environment/set_p2_workspace.zsh
 ```
 
 運用者が契約環境の端末で設定スクリプトを実行し、2026-12-05 00:01:19 UTCの `matched` を報告した。状態と照合時刻を保存し、`workspace-match` を受け入れた。P2の残りは `usage-completeness` と `initial-budgets` の2件。 [運用者の照会結果](../../runs/p2-local/resume-06/workspace-operator-check.json) [条件別受入](acceptance.json) [証跡のSHA-256](SHA256SUMS)
+
+## 試行別の確定使用量を取得する経路の追補
+
+実Codex 8件の生通知50件を再生し、部分値、内訳、観測超過、終了状態を照合した。生通知・run記録・CLI結果24ファイル、終了イベント8ファイル、独立した正規化記録7ファイルのSHA-256が既存の一覧に一致した。正常終了7件とトークン上限停止1件で、停止時の観測値は12,227、観測超過は12,226トークン。使用量・停止・workerの回帰試験は23件通過し、固定P0環境を要する統合試験1件はスキップした。 [再集計と再現コマンド](../../runs/p2-local/resume-07/usage/replay.json) [回帰試験](../../runs/p2-local/resume-07/runner-tests.txt)
+
+固定CLI 0.174.0の追加候補として、モデルリクエストのhooks、OpenTelemetry、rollout記録を確認した。使用量を受信できた応答は照合できるが、未受信の処理やキャンセルされた再試行の確定分は回収できない。全8件の `total_tokens` は引き続き `null`。新規実Codex起動は0件。 [取得経路の調査](../../runs/p2-local/resume-07/usage/official-sources.md) [運営の親子タスク木](../../runs/p2-local/resume-07/coordination-usage.json)
+
+計画1.6の判定では、正常終了runの最大部分値から準備65,000、解析212,000、変更追従114,000トークンを試算し、確定全量の取得まで登録を保留した。 [1.6の上限台帳](history/1.6/token-limits.json) [1.6の受入台帳](history/1.6/acceptance.json)
+
+## 計画1.7での受入と暫定上限の登録
+
+実Codex 8件の生通知50件を再生した。正常終了7件の最終提出物のSHA-256、上限停止1件の提出物なしの記録、停止要求と観測超過12,226トークンを照合した。観測記録の再現性と暫定上限の登録を受け入れ、全条件がそろったためP2を完了とした。新規実試行とP3・本評価への算入は0件。使用量・停止・回収の既存テスト13件が通過した。 [計画1.7](../../plan.md) [再集計](../../runs/p2-local/resume-07/usage/replay.json) [再判定の照合記録](../../runs/p2-local/resume-08/acceptance-checks.json) [回帰試験](../../runs/p2-local/resume-08/runner-tests.txt)
+
+正常終了runの段階別最大観測値の1.25倍を1,000単位で切り上げ、準備65,000、解析212,000、変更追従114,000トークンを同じ段階の全条件に適用する暫定初期上限として登録した。P3cの終了時に本評価の上限を固定する。 [上限台帳](token-limits.json)
+
+全8件の実消費の確定合計は引き続き `null`。発行済み処理と実行された再試行を網羅する公式記録が取得できるようになったら、既存8件への遡及を先に確認する。1.6の `usage-completeness` の保留判定は旧版の台帳に保存した。 [取得経路の調査](../../runs/p2-local/resume-07/usage/official-sources.md) [1.6の受入台帳](history/1.6/acceptance.json)
+
+以前の再集計を再現する場合は、リポジトリ直下で次を実行する。作業用ディレクトリから1.6の台帳を参照する。
+
+```bash
+(
+  set -e -o pipefail
+  p2_repo="$PWD"
+  p2_replay_dir=$(mktemp -d)
+  trap 'rm -r -- "$p2_replay_dir"' EXIT
+  mkdir "$p2_replay_dir/protocol"
+  ln -s "$p2_repo/protocol/p2/history/1.6" "$p2_replay_dir/protocol/p2"
+  ln -s "$p2_repo/runs" "$p2_replay_dir/runs"
+  cd "$p2_replay_dir"
+  PYTHONPATH="$p2_repo" python3 -B runs/p2-local/resume-07/usage/replay.py |
+    diff -u runs/p2-local/resume-07/usage/replay.json -
+)
+```

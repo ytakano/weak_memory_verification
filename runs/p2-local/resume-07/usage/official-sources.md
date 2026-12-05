@@ -1,0 +1,17 @@
+# P2の試行別使用量を取得する公式経路
+
+2026-12-05に公開仕様とCodex CLI 0.174.0の固定ソースを確認した。対象はChatGPT Proで実行したP2の8件で、うち7件が正常終了、1件がトークン上限による中断。対象run IDと原本のSHA-256は [再集計記録](replay.json) に記載した。契約環境のアカウント照会と新規実試行は0件。公開仕様で全量の取得経路を確認できた時点で、親が認証済みCLIで照会する。
+
+| 経路と利用条件 | 対応キー | 記録時点と範囲 | 既存8件 |
+|---|---|---|---|
+| App Serverの使用量通知と終了通知。試行中のstdio接続で受信 | thread ID、turn ID | 受信時の累積値とターンの終了状態。正常終了でも発行済み処理・実行された再試行の網羅性を示さず、強制停止後の未受信分は回収できない | 生通知の部分値を再集計済み。[累積通知](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/ThreadTokenUsageUpdatedNotification.json) · [完了通知](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/TurnCompletedNotification.json) |
+| `exec --json`。CLIの非対話実行時に購読 | JSONLストリームと対応するthread | 正常終了時は最後に保持した累積通知を出力。中断処理や別実行の再試行の全量を独立に確定する記録はない | 保存済みApp Server通知に対する追加根拠なし。[固定版のexec実装](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs#L492-L546) |
+| `account/usage/read`。Codexサービス認証と対応する課金経路 | 固定版は任意のthread ID、通常のサマリーはアカウント単位 | スレッド別は照会時に得られる推定値。正常終了・中断のいずれにも全処理の確定時点やリクエスト別の範囲が定義されていない | 固定版の推定値で全量は確定できない。[固定版の照会定義](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L443-L461) · [現行の公開仕様](https://learn.chatgpt.com/docs/app-server#7-token-usage-chatgpt) |
+| `PreModelRequest` と `PostModelRequest`。試行前に信頼済みのhooksを設定 | session、thread、turn、`request_id` と `attempt_number`、取得時は応答ID | 試行ごとの開始と結果を観測。成功およびusageを受信した一部の `ResponseIncomplete` を計測できる。キャンセルやその他の失敗でusageが欠け、正常終了に至ったrun内の再試行も漏れ得る。プロセス強制停止後の確定経路はない | 保存証跡から遡及できない。[Hooks公式仕様](https://learn.chatgpt.com/docs/hooks#premodelrequest-and-postmodelrequest) · [固定版のhooks実装](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/hooks/src/events/model_request.rs#L19-L133) |
+| OpenTelemetry。試行前にエクスポートを設定 | 会話ID、リクエスト診断の任意ID。完了ログに試行と直接結合できるIDはない | `response.completed` 受信時にトークン値を記録。未受信の結果は欠け、強制停止時はエクスポートも保証されない | 指定証跡に追加記録なし。[公開設定](https://learn.chatgpt.com/docs/config-file/config-advanced#what-gets-emitted) · [固定版の計測](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/otel/src/events/session_telemetry.rs#L1121-L1153) |
+| ローカルrolloutとオプトインのrollout trace。試行時の保存・収集が前提 | session、thread、turn、応答ID。traceはローカル試行IDも持つ | `TokenUsageRecord` は受信できた完了応答のbest-effort記録。内部の `rawResponse/completed` は通常rolloutに非永続。traceでも失敗・中断した処理のusageは欠ける | 指定証跡に当該レコードなし。8件のApp Server試行は `ephemeral`。[固定版のusageレコード](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/protocol/src/protocol.rs#L2443-L2457) · [内部通知](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/src/protocol/common.rs#L2054-L2057) · [traceの実装](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/rollout-trace/src/inference.rs#L184-L381) |
+| ワークスペースのAnalytics APIとCompliance API。対象契約と管理者権限が前提 | ワークスペース、集計期間、監査イベントなど | Analyticsは集計。Complianceは対象の監査イベントを記録し、公開ガイドに発行済み処理・再試行・強制停止後のトークン確定の保証はない | P2のChatGPT Proと認証済みCLIの範囲で該当する経路は確認できない。[Analytics API](https://learn.chatgpt.com/docs/enterprise/analytics-api) · [Compliance API](https://learn.chatgpt.com/docs/enterprise/compliance-api) |
+
+公開仕様から、固定版で§9.2・§10.3の全量を確定できる経路は確認できなかった。現行公開仕様の確認でも、別版でこの条件を満たす経路は確認できなかった。再開には、契約環境の公開・サポート済み操作で、runに対応する確定済み記録を取得でき、正常終了と強制停止の両方で発行済み処理と実行された再試行の範囲が公式に定義されていることが必要。利用できた場合は既存8件への遡及を優先する。
+
+確認には `sed -n '457,475p;535,540p' plan.md` と `jq -r '.runs|keys[]' runs/p2-local/resume-06/usage/replay.json` を使用し、記載の公式資料と固定タグのソースを閲覧した。旧再集計と上限台帳のSHA-256は今回の [再集計記録](replay.json) に、運営の親子タスク木の取得範囲は [運営使用量](../coordination-usage.json) に記録した。

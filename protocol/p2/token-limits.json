@@ -1,8 +1,8 @@
 {
   "study_stage": "P2",
-  "status": "held_pending_complete_usage",
+  "status": "registered_provisional",
   "condition_scope": "one common cap per phase across conditions",
-  "provisional_calculation": "Take the greatest last-observed cumulative usage among normal runs in the phase, multiply by 1.25, and round up to the next 1000. The 25% margin is a planning assumption. These indicative numbers are not enforced or registered as the plan 10.2 initial limits.",
+  "provisional_calculation": "Use the greatest last-observed cumulative token count among normal runs in each phase. Multiply by 1.25 and round up to a multiple of 1000.",
   "phases": {
     "preparation": {
       "run_ids": [
@@ -10,7 +10,8 @@
       ],
       "maximum_observed_partial_tokens": 51593,
       "indicative_cap_tokens": 65000,
-      "registered_initial_cap_tokens": null
+      "registered_initial_cap_tokens": 65000,
+      "maximum_observed_run_id": "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc"
     },
     "analysis": {
       "run_ids": [
@@ -22,7 +23,8 @@
       ],
       "maximum_observed_partial_tokens": 168808,
       "indicative_cap_tokens": 212000,
-      "registered_initial_cap_tokens": null
+      "registered_initial_cap_tokens": 212000,
+      "maximum_observed_run_id": "cbf0d865-6fab-4bd5-930a-5e1a840b13ef"
     },
     "update": {
       "run_ids": [
@@ -30,7 +32,11 @@
       ],
       "maximum_observed_partial_tokens": 91051,
       "indicative_cap_tokens": 114000,
-      "registered_initial_cap_tokens": null
+      "registered_initial_cap_tokens": 114000,
+      "maximum_observed_run_id": "55643302-9933-4c4d-b203-74b8e7e70cdb"
     }
-  }
+  },
+  "protocol_version": "1.7",
+  "measurement": "last_observed_tokens",
+  "freeze_stage": "P3c"
 }

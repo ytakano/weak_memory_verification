@@ -1,7 +1,7 @@
 {
   "study_stage": "P2",
-  "status": "held",
-  "protocol_version": "1.6",
+  "status": "completed",
+  "protocol_version": "1.7",
   "counts": {
     "live_codex_runs": 8,
     "pilot_runs": 0,
@@ -292,7 +292,7 @@
       ],
       "artifacts": {
         "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
-        "protocol/p2/README.md": "a022dc2c5e1d268673eb6565cf20d53ae145f9cd273060889a60956e045ddcdb",
+        "protocol/p2/README.md": "5c1ca4613f9a41fd50961e7b45b538e4f8531b6aa6488765faa2a4dee767b352",
         "protocol/p2/assignments-verification.json": "e45b8a54843f7c38139b3b711e2db398102be2e10971ada570cc441221a46968",
         "runs/p2-local/resume-02/environment-check.json": "1d1ff50a1eed470094f8b19b5eea302d324ee69701a76a42e2b3c71554935f59",
         "runs/p2-local/resume-03/environment-check.json": "2fb8bf8a4ac9a56034b3a6b569497c0a3a5289f3facaaa9b543ec5b7bdd6aa31",
@@ -520,9 +520,9 @@
       "remaining": null
     },
     {
-      "id": "usage-completeness",
-      "title": "発行済み処理・再試行込みの最終合計",
-      "status": "held",
+      "id": "usage-observation-replay",
+      "title": "正常終了・強制停止の観測トークン数と停止・回収記録の再現",
+      "status": "adopted",
       "run_ids": [
         "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
         "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
@@ -556,15 +556,23 @@
         "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/usage.normalized.json": "6f638a78f8cfc8f8b484580e2c759056aa5ad3b00464e6a2855165c38e20d144",
         "runs/p2-local/resume-06/usage/replay.json": "a0a636f5a02e46a05f3d1923f5a1b3c50abee0bce7d639a1da212c1bd603338a",
         "runs/p2-local/resume-06/coordination-usage.json": "f10e5607c48059de993b98b833c7397143c8ed10f7ca215a18205689df2829de",
-        "runs/p2-local/resume-06/runner-tests.txt": "e2240b2a120612ed588df40f354292da87c4deb0741894fad6177ed0fe41be16"
+        "runs/p2-local/resume-06/runner-tests.txt": "e2240b2a120612ed588df40f354292da87c4deb0741894fad6177ed0fe41be16",
+        "runs/p2-local/resume-07/usage/replay.json": "905b6b5600f4133905d4e189851fad40598355774d6f06ee9968d533ad7f4ac4",
+        "runs/p2-local/resume-07/usage/replay.py": "ee775a4f7f85be34ff2f73cfed6a7b400b578729ff67e2bf671b4ed740667476",
+        "runs/p2-local/resume-07/usage/official-sources.md": "2d6a088c8db8510190b54a5eb6f9ec44f69e05b06c2bacaf7bfb3e11b6593477",
+        "runs/p2-local/resume-07/coordination-usage.json": "79d1b10fe62a64b52541fccc087c39710c70d8725c204d1fe0fb34e869f84342",
+        "runs/p2-local/resume-07/runner-tests.txt": "ce535708b2d35475013ec82e89690903f3da1b0b82b3dcc304c6e3885c1ac0dd",
+        "runs/p2-local/resume-08/acceptance-checks.json": "901e92ce5a3a5d83d6805673bc1372f1b5d28d9e2912364fcd42de86e5f8ecca",
+        "runs/p2-local/resume-08/runner-tests.txt": "d66ddf6dbae86dd682152bdcabc4464be6202ae6b417e7e48f78eb21b7956208",
+        "protocol/p2/history/1.6/acceptance.json": "34e43a93b89ac5c183574a48131839e8fe3ab22d6bab370fbe5c6f881f20ebe6"
       },
-      "finding": "既存8件の生通知を再集計し、正規化記録、根拠24ファイルのSHA-256、強制停止の観測超過12,226と照合。固定CLIのスレッド別照会は推定値で、発行済み処理と実行済み再試行の全量を立証する経路は未確認。全8件のtotal_tokensはnull。",
-      "remaining": "正常終了と強制停止の双方で、発行済み処理と実行済み再試行の全量をrun IDに対応付ける公式記録を確立し、既存runへの遡及を確認する。"
+      "finding": "8件の生通知50件から最終観測値と内訳を再現した。正常終了7件の最終提出物のSHA-256、上限停止1件の停止要求・提出物なし・観測超過12,226を照合した。確定全量は8件とも未取得として記録した。",
+      "remaining": null
     },
     {
       "id": "initial-budgets",
-      "title": "初回準備・ケース解析・変更追従の共通トークン初期上限",
-      "status": "held",
+      "title": "段階別の観測トークン暫定初期上限",
+      "status": "adopted",
       "run_ids": [
         "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
         "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
@@ -575,7 +583,7 @@
         "25c674a2-28e6-4205-92ba-5b5262807763"
       ],
       "artifacts": {
-        "protocol/p2/token-limits.json": "c55f3abafe30d6e2fc386c6cbe5a6195fbe8d8bb694227286681a640f5f1b209",
+        "protocol/p2/token-limits.json": "f07791b1c19b7441f9611cf0e54927c8f1bc69a6b8360043fba013581540ef55",
         "runs/p2-live/dbabb5e7-e217-45a8-b54c-ebc9388ce9bc/record.json": "89891e046df3569f900e84b277add80845062954d17919611b1c34c0ca0f181c",
         "runs/p2-live/6517abb4-e169-4f8d-a4b5-a830ae05ebce/record.json": "f276dd18402ae4681ed013ce0108cff1395321c667d2b12050b1912b149e5491",
         "runs/p2-live/3def9391-cad3-45f6-b1d1-aead78ec4fe6/record.json": "125c45ae17b9c10f7eb2bdf082b06f23ab9bc6d8dd8ee805abb08fb1648ae7f0",
@@ -586,10 +594,13 @@
         "runs/p2-live/e0719f99-feb1-4544-ac88-5e80052fdf5c/record.json": "bdf0bb1966615202ec42ad1146153c75ddac31b31b7ec15707398bb6076fc324",
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/record.json": "0ac156868fde25884843b7fb261b578f6cd3217fd4213d5e00268a84ad51e1a4",
         "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb",
-        "runs/p2-local/resume-06/usage/replay.json": "a0a636f5a02e46a05f3d1923f5a1b3c50abee0bce7d639a1da212c1bd603338a"
+        "runs/p2-local/resume-06/usage/replay.json": "a0a636f5a02e46a05f3d1923f5a1b3c50abee0bce7d639a1da212c1bd603338a",
+        "runs/p2-local/resume-07/usage/replay.json": "905b6b5600f4133905d4e189851fad40598355774d6f06ee9968d533ad7f4ac4",
+        "runs/p2-local/resume-08/acceptance-checks.json": "901e92ce5a3a5d83d6805673bc1372f1b5d28d9e2912364fcd42de86e5f8ecca",
+        "protocol/p2/history/1.6/token-limits.json": "c55f3abafe30d6e2fc386c6cbe5a6195fbe8d8bb694227286681a640f5f1b209"
       },
-      "finding": "正常終了7件の最大部分値を独立再検算し、準備65,000・解析212,000・変更追従114,000の試算を確認。全段階で最終合計が未確定のため登録は保留。",
-      "remaining": "正常終了runの合計が確定した段階から最大値の1.25倍を1,000単位で切り上げ、段階別共通初期上限として登録する。"
+      "finding": "正常終了7件の段階別最大観測値から、準備65,000、解析212,000、変更追従114,000トークンを登録した。上限は段階内で共通とし、本評価の値はP3cの終了時に固定する。",
+      "remaining": null
     },
     {
       "id": "quota-and-runner-restart",

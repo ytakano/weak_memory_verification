@@ -121,3 +121,13 @@ P2の保留は4件。ChatGPT Proの週枠残量86%を観測した。専用slice�
 ワークスペース照合を4状態に分け、モデルターンを開始せず照会するコマンドを追加した。合成回帰を通過し、運用環境では `unset` を観測した。正規設定後の `matched` 確認と、試行別の全量を立証できる公式記録の入手から再開する。P2は3条件を保留。追加実Codex起動とP3・本評価への算入は0件。 [再開手順](p2/README.md) [受入台帳](p2/acceptance.json)
 
 運用者の端末で設定後に `matched` を確認したとの報告を受け、照合時刻とともに保存した。`workspace-match` を受け入れ、P2の保留は `usage-completeness` と `initial-budgets` の2件になった。 [運用者の照会結果](../runs/p2-local/resume-06/workspace-operator-check.json) [受入台帳](p2/acceptance.json)
+
+## 2026-12-05 P2の試行別使用量の取得経路と上限再判定
+
+固定CLI 0.174.0のhooks、OpenTelemetry、rolloutを追加調査した。契約環境で、正常終了と強制停止の両方について発行済み処理と実行された再試行の全量を確定できる公式経路は確認できなかった。8件の通知50件と原本39ファイルを照合し、全件の `total_tokens: null`、上限停止1件の観測超過12,226トークンを再確認した。回帰23件が通過し、固定P0環境を使う統合試験1件はスキップした。新規実Codex起動とP3・本評価への算入は0件。 [公式経路の調査](../runs/p2-local/resume-07/usage/official-sources.md) [再集計](../runs/p2-local/resume-07/usage/replay.json) [回帰試験](../runs/p2-local/resume-07/runner-tests.txt)
+
+`usage-completeness` と `initial-budgets` は保留。準備65,000、解析212,000、変更追従114,000トークンの試算を確認した。条件を満たす公式記録が利用可能になったら、既存8件への遡及を先に試す。各段階の正常終了全件の合計がそろった時点で上限を登録する。 [上限台帳](p2/token-limits.json) [受入台帳](p2/acceptance.json) [運営の親子タスク木](../runs/p2-local/resume-07/coordination-usage.json)
+
+## 2026-12-05 計画1.7によるP2完了と暫定初期上限の登録
+
+正常終了7件と上限停止1件の観測値・停止理由・最終提出物の有無を原本から照合した。変更した受入基準で観測記録の再現性を確認し、準備65,000、解析212,000、変更追従114,000トークンを観測ベースの暫定初期上限として登録した。計画1.7の全条件を満たしたためP2完了。確定トークン数は全8件で `null`。新規実試行とP3・本評価への算入は0件。 [受入台帳](p2/acceptance.json) [暫定初期上限](p2/token-limits.json) [1.6の受入台帳](p2/history/1.6/acceptance.json) [判定の照合記録](../runs/p2-local/resume-08/acceptance-checks.json)
