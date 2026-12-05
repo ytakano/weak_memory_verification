@@ -15,9 +15,14 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from runner.codex_launch import EFFORT, MODEL, assess_quota, codex_environment, run_session
+from runner import codex_launch
+from runner.codex_launch import CLI_VERSION, EFFORT, MODEL, assess_quota, codex_environment, run_session
 from runner.p2_inputs import REPO, stage_inputs
 from runner.p2_resources import PHASE_LIMITS, SystemTrialScope
+
+
+SYNTHETIC_WORKSPACE_ID = "synthetic-private-workspace-id"
+SYNTHETIC_OTHER_WORKSPACE_ID = "synthetic-private-other-workspace-id"
 
 
 class PublicBroker:
@@ -110,12 +115,17 @@ def fake_app_server(scenario, expected_run_id):
     assert read()["method"] == "initialized"
     request = read()
     assert request["method"] == "account/read" and request["params"]["refreshToken"] is False
-    answer({
-        "account": {"type": "chatgpt", "planType": "pro", "email": "synthetic-private@example.invalid",
-                    "workspaceName": "synthetic-private-workspace"},
-        "workspaceRouting": {"chatgptAccountId": "synthetic-private-workspace-id"},
-    })
-    if scenario == "workspace_mismatch":
+    if scenario == "workspace_rpc_error":
+        emit(id=request["id"], error={"code": -32000, "message": "synthetic-private routing error"})
+    else:
+        answer({
+            "account": {"type": "chatgpt", "planType": "pro", "email": "synthetic-private@example.invalid",
+                        "workspaceName": "synthetic-private-workspace"},
+            "workspaceRouting": (
+                None if scenario == "workspace_null" else {"chatgptAccountId": SYNTHETIC_WORKSPACE_ID}
+            ),
+        })
+    if scenario in {"workspace_mismatch", "workspace_null", "workspace_rpc_error"}:
         assert not sys.stdin.readline()
         return
     request = read()
@@ -453,18 +463,80 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(run["stop_trigger"], "tool_cpu")
         self.assertGreaterEqual(run["usage"]["tool_cpu_seconds"], 1e-9)
 
-    async def test_wrong_workspace_and_unexpected_mcp_fail_before_turn(self):
-        unrelated = {"workspace_mismatch": {"expected_workspace_id": "different"},
-                     "unexpected_mcp": {}}
-        for scenario, options in unrelated.items():
-            with self.subTest(scenario=scenario):
-                run, directory = await self.exercise(scenario, **options)
-                self.assertEqual(run["stop_reason"], "INFRASTRUCTURE_ERROR")
-                self.assertIsNone(run["thread_id"])
-                self.assertIsNone(run["turn_id"])
-                if scenario == "workspace_mismatch":
-                    self.assertFalse(run["selected_workspace_matches"])
-                self.assertNotIn("synthetic-private", (directory / "session.json").read_text())
+    async def test_workspace_match_status_and_redaction(self):
+        cases = (
+            ("normal", SYNTHETIC_WORKSPACE_ID, "matched", True),
+            ("normal", None, "unset", None),
+            ("workspace_mismatch", SYNTHETIC_OTHER_WORKSPACE_ID, "mismatch", False),
+            ("workspace_null", SYNTHETIC_WORKSPACE_ID, "unavailable", None),
+            ("workspace_rpc_error", SYNTHETIC_WORKSPACE_ID, "unavailable", None),
+        )
+        for scenario, expected_id, status, matches in cases:
+            with self.subTest(scenario=scenario, status=status):
+                before = datetime.now(timezone.utc)
+                run, directory = await self.exercise(
+                    scenario, expected_workspace_id=expected_id, run_id=f"p2-launch-{status}-{scenario}",
+                )
+                checked_at = run["workspace_match_checked_at_utc"]
+                checked_time = datetime.fromisoformat(checked_at)
+                self.assertEqual(checked_time.tzinfo, timezone.utc)
+                self.assertLessEqual(before, checked_time)
+                self.assertLessEqual(checked_time, datetime.now(timezone.utc))
+                for filename in ("session.json", "codex-result.json"):
+                    record = json.loads((directory / filename).read_text())
+                    self.assertEqual(record["workspace_match_status"], status)
+                    self.assertEqual(record["workspace_match_checked_at_utc"], checked_at)
+                    self.assertIs(record["selected_workspace_matches"], matches)
+                for artifact in directory.glob("*.json*"):
+                    self.assertNotIn("synthetic-private", artifact.read_text(), artifact.name)
+                if status in {"mismatch", "unavailable"}:
+                    self.assertEqual(run["stop_reason"], "INFRASTRUCTURE_ERROR")
+                    self.assertIsNone(run["thread_id"])
+                    self.assertIsNone(run["turn_id"])
+                    self.assertEqual(run["exit_code"], 0)
+                else:
+                    self.assertEqual(run["stop_reason"], "REVIEW_COMPLETED")
+
+    async def test_unexpected_mcp_fails_before_turn(self):
+        run, directory = await self.exercise("unexpected_mcp")
+        self.assertEqual(run["stop_reason"], "INFRASTRUCTURE_ERROR")
+        self.assertIsNone(run["thread_id"])
+        self.assertIsNone(run["turn_id"])
+        self.assertNotIn("synthetic-private", (directory / "session.json").read_text())
+
+    async def test_standalone_workspace_check_only_reads_account(self):
+        cases = (
+            ("workspace_mismatch", SYNTHETIC_WORKSPACE_ID, "matched"),
+            ("workspace_mismatch", SYNTHETIC_OTHER_WORKSPACE_ID, "mismatch"),
+            ("workspace_null", SYNTHETIC_WORKSPACE_ID, "unavailable"),
+            ("workspace_rpc_error", SYNTHETIC_WORKSPACE_ID, "unavailable"),
+            ("workspace_mismatch", None, "unset"),
+        )
+        worker = ("import sys; sys.path.insert(0, sys.argv[1]); "
+                  "from runner.test_codex_launch import fake_app_server; fake_app_server(*sys.argv[2:])")
+        for scenario, expected_id, status in cases:
+            with self.subTest(scenario=scenario, status=status):
+                command = (sys.executable, "-B", "-c", worker, str(REPO), scenario, "standalone")
+                with (
+                    patch.object(codex_launch.subprocess, "run") as version,
+                    patch.object(codex_launch, "codex_command", return_value=command) as app_server,
+                    patch.object(codex_launch, "send", wraps=codex_launch.send) as send,
+                ):
+                    version.return_value.stdout = f"codex-cli {CLI_VERSION}\n".encode()
+                    result = await codex_launch.check_workspace(expected_id)
+                    if expected_id is None:
+                        version.assert_not_called()
+                        app_server.assert_not_called()
+                        send.assert_not_awaited()
+                    else:
+                        app_server.assert_called_once_with()
+                        self.assertEqual([call.kwargs["method"] for call in send.await_args_list],
+                                         ["initialize", "initialized", "account/read"])
+                self.assertEqual(set(result), {"workspace_match_status", "workspace_match_checked_at_utc"})
+                self.assertEqual(result["workspace_match_status"], status)
+                checked_time = datetime.fromisoformat(result["workspace_match_checked_at_utc"])
+                self.assertEqual(checked_time.tzinfo, timezone.utc)
+                self.assertNotIn("synthetic-private", json.dumps(result))
 
 
 if __name__ == "__main__":

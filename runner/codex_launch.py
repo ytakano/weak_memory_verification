@@ -1,16 +1,19 @@
 """P2 Codex App Server transport and launch evidence for a single fresh turn."""
 
+import argparse
 import asyncio
 import hashlib
 import json
 import os
+import subprocess
+import tempfile
 import time
 from collections.abc import Mapping
 from contextlib import suppress
 from datetime import datetime, timezone
 from pathlib import Path
 
-from environment.read_codex_quota import observe, send, stop
+from environment.read_codex_quota import observe, read_response, send, stop
 
 from .app_usage import TURN_COMPLETED, USAGE_UPDATED, UsageMonitor
 from .recovery import QuotaObservation
@@ -60,6 +63,64 @@ def codex_command(*, prefix=()):
 
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
+
+
+def _selected_workspace_id(account):
+    user = account.get("account") if isinstance(account, Mapping) else None
+    if not isinstance(user, Mapping) or user.get("type") != "chatgpt":
+        return None
+    routing = account.get("workspaceRouting")
+    selected_id = routing.get("chatgptAccountId") if isinstance(routing, Mapping) else None
+    return selected_id if isinstance(selected_id, str) and selected_id.strip() else None
+
+
+def _workspace_match(expected_id, selected_id=None):
+    if not expected_id:
+        status = "unset"
+    elif selected_id is None:
+        status = "unavailable"
+    else:
+        status = "matched" if selected_id == expected_id else "mismatch"
+    return {"workspace_match_status": status, "workspace_match_checked_at_utc": utc_now()}
+
+
+async def read_selected_workspace_id():
+    """Read the authenticated CLI's workspace ID for local use."""
+    env = codex_environment()
+    try:
+        with tempfile.TemporaryDirectory(prefix="wmv-p2-workspace-") as cwd:
+            version = subprocess.run(
+                ["codex", "--version"], env=env, cwd=cwd, capture_output=True, check=True, timeout=10,
+            ).stdout.strip()
+            if version != f"codex-cli {CLI_VERSION}".encode():
+                return None
+            proc = await asyncio.create_subprocess_exec(
+                *codex_command(), env=env, cwd=cwd, stdin=asyncio.subprocess.PIPE,
+                stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+                start_new_session=True, limit=2 * 1024 * 1024,
+            )
+            try:
+                async with asyncio.timeout(25):
+                    await send(proc, id=1, method="initialize", params={
+                        "clientInfo": {"name": "weak_memory_p2", "version": "0.1"},
+                        "capabilities": {"experimentalApi": True},
+                    })
+                    await read_response(proc, 1)
+                    await send(proc, method="initialized")
+                    await send(proc, id=2, method="account/read", params={"refreshToken": False})
+                    account = await read_response(proc, 2)
+            finally:
+                await stop(proc)
+    except (OSError, subprocess.SubprocessError, RuntimeError, TimeoutError, ValueError,
+            AttributeError, KeyError, TypeError):
+        return None
+    return _selected_workspace_id(account)
+
+
+async def check_workspace(expected_workspace_id):
+    """Return a sanitized account comparison without creating a thread or turn."""
+    selected_id = await read_selected_workspace_id() if expected_workspace_id else None
+    return _workspace_match(expected_workspace_id, selected_id)
 
 
 def assess_quota(observation, *, now=None, minimum_remaining=20, max_age_seconds=120):
@@ -285,26 +346,34 @@ class Session:
         raise TimeoutError(method)
 
     async def initialize(self, cwd):
-        await self.request("initialize", clientInfo={"name": "weak_memory_p2", "version": "0.1"},
-                           capabilities={"experimentalApi": True})
-        await send(self.proc, method="initialized")
-        account = await self.request("account/read", refreshToken=False)
-        user = account.get("account") or {}
-        if user.get("type") != "chatgpt" or user.get("planType") not in PAID_PLANS:
+        account = None
+        try:
+            await self.request("initialize", clientInfo={"name": "weak_memory_p2", "version": "0.1"},
+                               capabilities={"experimentalApi": True})
+            await send(self.proc, method="initialized")
+            account = await self.request("account/read", refreshToken=False)
+        finally:
+            selected_workspace = _selected_workspace_id(account)
+            match = _workspace_match(self.expected_workspace_id, selected_workspace)
+            status = match["workspace_match_status"]
+            user = account.get("account") if account is not None else None
+            paid_chatgpt = (isinstance(user, Mapping) and user.get("type") == "chatgpt"
+                            and user.get("planType") in PAID_PLANS)
+            if paid_chatgpt:
+                self.evidence.identity.update(
+                    auth_mode="chatgpt", plan_type=user["planType"],
+                    workspace_name_available=bool(user.get("workspaceName")),
+                    workspace_routing_present=bool(selected_workspace),
+                )
+            self.evidence.identity.update(
+                **match,
+                selected_workspace_matches={"matched": True, "mismatch": False}.get(status),
+            )
+            self.evidence.checkpoint()
+        if not paid_chatgpt:
             raise ServerError("paid ChatGPT account was not confirmed")
-        routing = account.get("workspaceRouting") or {}
-        selected_workspace = routing.get("chatgptAccountId")
-        self.evidence.identity.update(
-            auth_mode="chatgpt", plan_type=user["planType"],
-            workspace_name_available=bool(user.get("workspaceName")),
-            workspace_routing_present=bool(selected_workspace),
-            selected_workspace_matches=(
-                selected_workspace == self.expected_workspace_id if self.expected_workspace_id else None
-            ),
-        )
-        self.evidence.checkpoint()
-        if self.expected_workspace_id and selected_workspace != self.expected_workspace_id:
-            raise ServerError("selected ChatGPT workspace did not match")
+        if status in ("mismatch", "unavailable"):
+            raise ServerError(f"selected ChatGPT workspace: {status}")
         config = (await self.request("config/read", cwd=str(cwd), includeLayers=False)).get("config") or {}
         if (config.get("forced_login_method") != "chatgpt"
                 or config.get("model_provider") != "openai"
@@ -680,3 +749,10 @@ async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt
     write_json(run_directory / "usage.normalized.json", result["usage"])
     write_json(run_directory / "codex-result.json", result)
     return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Check the P2 Codex workspace without starting a trial.")
+    parser.add_argument("--check-workspace", action="store_true", required=True)
+    parser.parse_args()
+    print(json.dumps(asyncio.run(check_workspace(os.environ.get("WMV_P2_WORKSPACE_ID")))))

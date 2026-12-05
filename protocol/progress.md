@@ -113,3 +113,11 @@ P2の保留は4件。ChatGPT Proの週枠残量86%を観測した。専用slice�
 運用者が専用sliceと実行権限を用意した後、合成App Serverと固定Docker検証器でA1〜A3の共通cgroupを確認した。4呼び出しの個別cgroup、実効上限、資源計測と最終提出の回収を確認し、試験専用scopeの停止も検証した。A1〜A3の実試行は同一run IDで再開できるよう予約した。予約済みIDの専用sliceとscope権限を準備し、起動前条件を再確認する。新規実Codex試行は0件。 [共通cgroupのrun記録](../runs/p2-local/resume-04/records.jsonl) [予約記録](../runs/p2-local/resume-04/verification-reservations.json)
 
 予約済みのA1〜A3を各1件、ChatGPT Proで順に実行した。3件とも起動1回と正常終了を確認し、Loom、Miri-GenMC、GenMC C、Dartagnanの呼び出し別と試行全体の資源計測、提出・撤回・最終有効提出を回収した。`verification-live` を採用し、P2実Codexは累計8件。P3と本評価への算入は0件。残件は最終使用量の全量証明、段階別初期上限の登録、正規の指定ワークスペースとの照合。解析上限の試算を212,000トークンへ更新した。 [実試行の起動・回収記録](../runs/p2-live/verification-jobs.json) [受入台帳](p2/acceptance.json) [上限試算](p2/token-limits.json)
+
+## 2026-12-05 P2の使用量とワークスペース追補確認
+
+実Codex 8件の生通知を再集計し、正規化記録とSHA-256を照合した。強制停止の観測超過は12,226トークン。固定CLI 0.174.0の公式照会はスレッド別の推定値を返すため、発行済み処理と再試行を含む最終合計は引き続き未確定。正常終了7件から準備65,000、解析212,000、変更追従114,000の上限試算を再確認し、登録は保留とした。 [再集計](../runs/p2-local/resume-06/usage/replay.json) [段階別上限](p2/token-limits.json)
+
+ワークスペース照合を4状態に分け、モデルターンを開始せず照会するコマンドを追加した。合成回帰を通過し、運用環境では `unset` を観測した。正規設定後の `matched` 確認と、試行別の全量を立証できる公式記録の入手から再開する。P2は3条件を保留。追加実Codex起動とP3・本評価への算入は0件。 [再開手順](p2/README.md) [受入台帳](p2/acceptance.json)
+
+運用者の端末で設定後に `matched` を確認したとの報告を受け、照合時刻とともに保存した。`workspace-match` を受け入れ、P2の保留は `usage-completeness` と `initial-budgets` の2件になった。 [運用者の照会結果](../runs/p2-local/resume-06/workspace-operator-check.json) [受入台帳](p2/acceptance.json)

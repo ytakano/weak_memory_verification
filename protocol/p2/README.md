@@ -61,7 +61,7 @@ python3 -B -m runner.p2_run "$p2_live" collect
 
 通常のコマンド実行経路は `bwrap` のloopback初期化で `Operation not permitted` を返す場合があった。該当する読み取り・ローカル試験と実試行は対象を限定した承認経路で実施した。起動担当の事前点検での空スレッド作成は、実セッションを許可していない担当で認証済み外部サービスにスレッドを作るため、自動承認レビューで拒否された。事前点検は読取り専用とし、実スレッドの確認は統括の承認済み試行で実施した。運営タスク木の担当別usageは取得できなかった。[運営usage記録](coordination-usage.json)
 
-## 残件
+## 初回試験後の残件
 
 - 固定版0.174.0の累積通知にはprovider request IDや全量を示すフィールドがなく、ターン終了通知にもusageはない。発行済み処理と別途実行された再試行を網羅する正規の試行別証跡が確認できた段階で合計を確定し、各段階の正常runの最大値に25%を加えて1,000単位で切り上げる。追加の公開計測は確定値を欠く段階に限る。[累積通知のスキーマ](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/ThreadTokenUsageUpdatedNotification.json) [ターン終了のスキーマ](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/schema/json/v2/TurnCompletedNotification.json) [上限試算](token-limits.json)
 - A1〜A3の共通slice経路をローカルの実プロセスで検査してから、実Codexを各1件起動する。今回のホストではsystemdが専用一時scopeの作成に対話認証を要求し、共通sliceによる実プロセスの検証と実Codexの起動は保留となった。[環境確認](../../runs/p2-local/resume-02/environment-check.json)
@@ -130,3 +130,23 @@ systemd 255のホストでは、管理者が登録したUUIDのscopeだけを扱
 3件で試行全体と呼び出し別の実効8 GiB・swap 0を確認し、経過時間・CPU・ピークメモリを回収した。A3は各呼び出しでclang変換結果のSHA-256、`rc11.cat`、`target=c11`、実効bound 2と4を照合した。全件正常終了として `REVIEW_COMPLETED` を記録し、`verification-live` を受け入れた。実Codex累計は8件で、P3と本評価への算入は0件。 [受入台帳](acceptance.json)
 
 P2の残りは3件。発行済み処理と実際に実行された再試行の全量を示す証跡が必要なため、3件とも `total_tokens: null` とした。解析の暫定上限は正常終了runの最大部分値168,808から212,000へ更新した。登録値の確定には段階別の最終合計が必要。`WMV_P2_WORKSPACE_ID` は未設定のため、指定ワークスペースの照合は保留。 [段階別上限の試算](token-limits.json)
+
+## 使用量とワークスペースの追補確認
+
+実Codex 8件の生通知を再集計し、部分値と内訳が保存記録と一致した。強制停止時の観測超過は12,226トークン。固定版の `account/usage/read` のスレッド別結果は推定値で、`exec --json` の正常終了時の値は最後の累積通知に由来する。発行済み処理と実行された再試行の全量を立証できる公式の試行別記録は確認できず、全8件で `total_tokens: null` を維持した。新規実Codex起動とP3・本評価への算入は0件。 [再集計と根拠ファイルのSHA-256](../../runs/p2-local/resume-06/usage/replay.json) [固定版の使用量照会](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server-protocol/src/protocol/v2/account.rs#L443-L461)
+
+正常終了7件の段階別最大部分値を1.25倍し、1,000トークン単位に切り上げた。試算は準備65,000、解析212,000、変更追従114,000。正常終了と強制停止の両方で、発行済み処理と実行された再試行をrun IDに対応付けられる公式記録が利用可能になったら、既存runへの遡及を確認する。正常終了の全量がそろった段階から、同じ算定式で共通初期上限を登録する。 [段階別の根拠runと試算](token-limits.json) [運営タスク木の取得範囲](../../runs/p2-local/resume-06/coordination-usage.json)
+
+ワークスペース照合では一致、不一致、未設定、照会不能を区別する。設定済みで不一致または照会不能なら、runnerはモデルターン開始前に停止する。合成試験で4状態と照会不能の2経路を確認した。契約環境では `WMV_P2_WORKSPACE_ID` が未設定だった。対象ワークスペースのIDを契約環境で設定した後、次の照会で `matched` とUTC時刻を確認する。照会結果は状態と時刻だけを出力する。 [ローカル照会結果](../../runs/p2-local/resume-06/workspace-check.json) [合成回帰の記録](../../runs/p2-local/resume-06/runner-tests.txt) [固定版のワークスペース照会](https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/app-server/README.md#selected-workspace-routing)
+
+```sh
+python3 -B -m runner.codex_launch --check-workspace
+```
+
+個人のChatGPT Proを使う場合は、先にP2で使うアカウントでCodex CLIにログインしていることを確認し、runnerを動かす `zsh` で次を実行する。現在選択中のワークスペースを採用し、再照会で `matched` の場合に同じシェルへ設定する。画面出力は照合状態とUTC時刻のみ。
+
+```zsh
+source environment/set_p2_workspace.zsh
+```
+
+運用者が契約環境の端末で設定スクリプトを実行し、2026-12-05 00:01:19 UTCの `matched` を報告した。状態と照合時刻を保存し、`workspace-match` を受け入れた。P2の残りは `usage-completeness` と `initial-budgets` の2件。 [運用者の照会結果](../../runs/p2-local/resume-06/workspace-operator-check.json) [条件別受入](acceptance.json) [証跡のSHA-256](SHA256SUMS)

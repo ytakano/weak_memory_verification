@@ -89,7 +89,12 @@
         "p2-verifier-83b3870e4af8",
         "e0719f99-feb1-4544-ac88-5e80052fdf5c",
         "cbf0d865-6fab-4bd5-930a-5e1a840b13ef",
-        "25c674a2-28e6-4205-92ba-5b5262807763"
+        "25c674a2-28e6-4205-92ba-5b5262807763",
+        "p2-launch-matched-normal",
+        "p2-launch-unset-normal",
+        "p2-launch-mismatch-workspace_mismatch",
+        "p2-launch-unavailable-workspace_null",
+        "p2-launch-unavailable-workspace_rpc_error"
       ],
       "artifacts": {
         "protocol/p2/assignments.json": "004c85949784bc241c864946063c2c6656c6a3921bd021846505de23280cb912",
@@ -115,9 +120,10 @@
         "runs/p2-live/verification-jobs.json": "df85c13d3b6492b4a2fa96e65a4ed6300433f2a9e2044dc0f4e50cec1495b9ab",
         "runs/p2-live/e0719f99-feb1-4544-ac88-5e80052fdf5c/record.json": "bdf0bb1966615202ec42ad1146153c75ddac31b31b7ec15707398bb6076fc324",
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/record.json": "0ac156868fde25884843b7fb261b578f6cd3217fd4213d5e00268a84ad51e1a4",
-        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb"
+        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb",
+        "runs/p2-local/resume-06/records.jsonl": "f77c02ab19c369da75c965da106c646ee001a8ddcb157eebbb812cbf6a6ec60d"
       },
-      "finding": "既存5件とA1〜A3の追加3件をP2として記録し、P3・本評価への算入は0件。",
+      "finding": "既存5件とA1〜A3の追加3件をP2として記録し、P3・本評価への算入は0件。 ワークスペース照合の合成5件もP2として記録。",
       "remaining": null
     },
     {
@@ -286,7 +292,7 @@
       ],
       "artifacts": {
         "environment/p2-isolation/verifier-evidence.json": "21c519fb381de7762af21b8a0f5d3cc457d7c69f098f1957beed6cb02f52318b",
-        "protocol/p2/README.md": "5d396d277ae212e5d0a05aeac8ccdab9695f4010fb246dd2f49c5fea18d3dc95",
+        "protocol/p2/README.md": "a022dc2c5e1d268673eb6565cf20d53ae145f9cd273060889a60956e045ddcdb",
         "protocol/p2/assignments-verification.json": "e45b8a54843f7c38139b3b711e2db398102be2e10971ada570cc441221a46968",
         "runs/p2-local/resume-02/environment-check.json": "1d1ff50a1eed470094f8b19b5eea302d324ee69701a76a42e2b3c71554935f59",
         "runs/p2-local/resume-03/environment-check.json": "2fb8bf8a4ac9a56034b3a6b569497c0a3a5289f3facaaa9b543ec5b7bdd6aa31",
@@ -376,7 +382,7 @@
     {
       "id": "workspace-match",
       "title": "契約ワークスペースの指定IDとの照合",
-      "status": "held",
+      "status": "adopted",
       "run_ids": [
         "dbabb5e7-e217-45a8-b54c-ebc9388ce9bc",
         "6517abb4-e169-4f8d-a4b5-a830ae05ebce",
@@ -385,7 +391,12 @@
         "942598c3-7b33-4540-a479-66712a7c713a",
         "e0719f99-feb1-4544-ac88-5e80052fdf5c",
         "cbf0d865-6fab-4bd5-930a-5e1a840b13ef",
-        "25c674a2-28e6-4205-92ba-5b5262807763"
+        "25c674a2-28e6-4205-92ba-5b5262807763",
+        "p2-launch-matched-normal",
+        "p2-launch-unset-normal",
+        "p2-launch-mismatch-workspace_mismatch",
+        "p2-launch-unavailable-workspace_null",
+        "p2-launch-unavailable-workspace_rpc_error"
       ],
       "artifacts": {
         "runs/p2-local/launch/account-read.json": "06d3069b0c201fe7b42767e79a9eb29f02a215e8c78d555ee024e13b221a5258",
@@ -398,10 +409,15 @@
         "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb",
         "runs/p2-live/e0719f99-feb1-4544-ac88-5e80052fdf5c/session.json": "6d4fb17ecc093543d6ddd701457e61016589dedde623d8029623eebf49302aaf",
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/session.json": "8481fe41515d68f8f0f335e57a9735a3d7d695a912f9da05db25c32ec9d94caa",
-        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/session.json": "eee326dddc70cc39978570efb5115b936dca4efdf871150eadd39d4210db3994"
+        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/session.json": "eee326dddc70cc39978570efb5115b936dca4efdf871150eadd39d4210db3994",
+        "runs/p2-local/resume-06/workspace-check.json": "efded15aa5d4a8bfd7aa3de92817dedc78ba863108520113aa41e3710a076504",
+        "runs/p2-local/resume-06/records.jsonl": "f77c02ab19c369da75c965da106c646ee001a8ddcb157eebbb812cbf6a6ec60d",
+        "runs/p2-local/resume-06/runner-tests.txt": "e2240b2a120612ed588df40f354292da87c4deb0741894fad6177ed0fe41be16",
+        "runs/p2-local/resume-06/workspace-fixture-submission.txt": "f9515d68d2debb22031498a48619bf2d69b24d6946e74ab19ed6bbedc6de6312",
+        "runs/p2-local/resume-06/workspace-operator-check.json": "f4415f350512a68363a95ca9b7fefabdfadb84034c7850815cca7fbf4e8d7857"
       },
-      "finding": "A1〜A3もWMV_P2_WORKSPACE_IDが未設定で、選択中のワークスペースとの一致は未確認。",
-      "remaining": "運用対象のIDを正規に設定し、公式照会で選択中のワークスペースとの一致結果を保存する。"
+      "finding": "合成App Serverで一致・不一致・未設定・照会不能を検証。運用者が契約環境の端末で設定スクリプトを実行し、2026-12-05T00:01:19.494803+00:00のmatchedを報告。状態と照合時刻を保存した。",
+      "remaining": null
     },
     {
       "id": "stop-and-recovery",
@@ -537,10 +553,13 @@
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/usage.raw.jsonl": "c43b4ee851a0c1e37e97d2696fc8449e38c8c3e66c586e1e24dcfbcd612094e6",
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/usage.normalized.json": "082c00f6ae6a031c797ae7ac5d99a10518a8db31e556b9e33d65b9d7ce376fac",
         "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/usage.raw.jsonl": "6a8264d9171f480f27378215c6a891aebbcd5591041bea2078193b0f8ca94da9",
-        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/usage.normalized.json": "6f638a78f8cfc8f8b484580e2c759056aa5ad3b00464e6a2855165c38e20d144"
+        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/usage.normalized.json": "6f638a78f8cfc8f8b484580e2c759056aa5ad3b00464e6a2855165c38e20d144",
+        "runs/p2-local/resume-06/usage/replay.json": "a0a636f5a02e46a05f3d1923f5a1b3c50abee0bce7d639a1da212c1bd603338a",
+        "runs/p2-local/resume-06/coordination-usage.json": "f10e5607c48059de993b98b833c7397143c8ed10f7ca215a18205689df2829de",
+        "runs/p2-local/resume-06/runner-tests.txt": "e2240b2a120612ed588df40f354292da87c4deb0741894fad6177ed0fe41be16"
       },
-      "finding": "追加A1〜A3も累積通知の部分値は取得済み。発行済み処理と実際の再試行を網羅した記録は得られず、最終合計は未取得。",
-      "remaining": "正常終了と強制停止で、発行済み処理と実行された再試行の全量をrun IDに対応付けられる正規の試行別記録を取得する。"
+      "finding": "既存8件の生通知を再集計し、正規化記録、根拠24ファイルのSHA-256、強制停止の観測超過12,226と照合。固定CLIのスレッド別照会は推定値で、発行済み処理と実行済み再試行の全量を立証する経路は未確認。全8件のtotal_tokensはnull。",
+      "remaining": "正常終了と強制停止の双方で、発行済み処理と実行済み再試行の全量をrun IDに対応付ける公式記録を確立し、既存runへの遡及を確認する。"
     },
     {
       "id": "initial-budgets",
@@ -566,9 +585,10 @@
         "runs/p2-live/verification-jobs.json": "df85c13d3b6492b4a2fa96e65a4ed6300433f2a9e2044dc0f4e50cec1495b9ab",
         "runs/p2-live/e0719f99-feb1-4544-ac88-5e80052fdf5c/record.json": "bdf0bb1966615202ec42ad1146153c75ddac31b31b7ec15707398bb6076fc324",
         "runs/p2-live/cbf0d865-6fab-4bd5-930a-5e1a840b13ef/record.json": "0ac156868fde25884843b7fb261b578f6cd3217fd4213d5e00268a84ad51e1a4",
-        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb"
+        "runs/p2-live/25c674a2-28e6-4205-92ba-5b5262807763/record.json": "79cb5fddcf0a59bdc74cd920520a7a0a1f206edda32c060bb08ddadd7b0e31eb",
+        "runs/p2-local/resume-06/usage/replay.json": "a0a636f5a02e46a05f3d1923f5a1b3c50abee0bce7d639a1da212c1bd603338a"
       },
-      "finding": "正常終了runの最大部分値168,808から解析の試算を212,000へ更新した。準備65,000・変更追従114,000も試算。",
+      "finding": "正常終了7件の最大部分値を独立再検算し、準備65,000・解析212,000・変更追従114,000の試算を確認。全段階で最終合計が未確定のため登録は保留。",
       "remaining": "正常終了runの合計が確定した段階から最大値の1.25倍を1,000単位で切り上げ、段階別共通初期上限として登録する。"
     },
     {
