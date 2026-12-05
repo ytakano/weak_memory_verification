@@ -1,0 +1,25 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "取得 CAS に成功した waiter が臨界区間の payload 読みに到達した場合、その読みの値は 1 である。各 waiter の入口通過は最大 1 回。",
+    "bounds": {
+      "lock_count": 1,
+      "initial_owner_count": 1,
+      "waiter_count": 2,
+      "max_critical_section_entries_per_thread": 1,
+      "max_loads_per_await_invocation": 3,
+      "max_lock_acquisition_cas_per_waiter": 3,
+      "cutoff": "await が 3 回の load で条件を満たさない場合、または 4 回目の取得 CAS を実行しようとした場合は、その waiter を CUTOFF とする。完了済みの CAS 結果、load 値、payload 観測を保存する。"
+    },
+    "assumptions": [
+      "開始時は owner が lock を所有し、lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0 とする。owner と waiter 2 人は並行して実行し、到着順と解放時刻は自由。ノードは固定で再利用しない。",
+      "スナップショットの各共有位置を独立した同幅の AtomicU32 に対応させた。取得と tail の CAS は strong とし、成功時・失敗時それぞれの指定のメモリ順序を使用した。",
+      "ポーリングは指定の load のみを行い、観測は各 waiter のローカル結果に保存した。全スレッドの起動後に join で結果を集めるため、スナップショット内の観測間に同期は追加されない。",
+      "配布された C と Rust の litmus はメモリモデルの汎用例であり、P1-2Z4H 固有のキューモデルは case.md から作成した。RC11 の整合性条件、Rust の Atomic Ordering と Loom の探索制約は references/preflight の公開資料で確認した。"
+    ],
+    "evidence": "Loom（bound=3、終了コード 101）はモデルの payload アサーションで停止した。出力では A の lock poll が 1, 1, 0、取得 CAS が成功、next[A] が 0、tail CAS が成功、payload が 0 だった。B は tail.exchange で 0 を読み、lock poll が 1, 1, 1 で CUTOFF になった。\nLoom の各スレッドの観測に一致する、RC11 で許されるイベント列は次のとおり。\n1. A が tail.exchange(A, AcqRel) で初期値 0 を読み、A を書く。A の最初の 2 回の lock.load(Relaxed) は初期値 1 を読む。\n2. owner が payload=1 を Relaxed で書き、lock=0 を Release で書く。\n3. A の 3 回目の lock.load(Relaxed) と取得 CAS の読みは、いずれも owner の unlock の 0 を読む。取得 CAS が成功し lock=1 を書く。\n4. A は next[A] の初期値 0 を Acquire で読む。tail の strong CAS は A 自身の exchange が書いた A を読み、成功して tail=0 を書く。A の payload.load(Relaxed) は初期書き込みの 0 を読む。\n5. B の tail.exchange(B, AcqRel) は A の tail CAS が書いた 0 を読み、B を書く。B の 3 回の lock.load(Relaxed) はいずれも A の取得 CAS が書いた 1 を読み、B は CUTOFF になる。その後 A は lock=0 を Release で書く。\nlock の変更順序は初期化、owner の解放、A の取得、A の解放であり、tail の変更順序は初期化、A の exchange、A の CAS、B の exchange。各 RMW は変更順序上の直前の書き込みを読む。owner の Release unlock を読むロック操作はいずれも Relaxed で、owner から waiter への synchronizes-with はない。キュー上の A から B への同期も owner の payload 書き込みを伝えない。このため A の payload 読みから owner の書き込みへの from-read は、逆向きの happens-before を持たず、coherence に反しない。構成したグラフで happens-before と extended coherence の条件、RMW の atomicity、sequenced-before ∪ reads-from の非循環性を確認した。SC イベントがないため SC 条件は自明に成立する。根拠は references/preflight/rc11/paper.pdf.txt §3.2 Definition 1 と references/preflight/dartagnan/rc11.cat。corrigendum の PSC の変更はこの実行に影響しない。",
+    "limitations": "Loom の探索はこのアサーション違反で終了した。Loom README に記載されたメモリモデルの制約があるため、RC11 での可否は提示した実行グラフで確認した。対象は指定の所有者 1 人と waiter 2 人、各 await 3 load、各 waiter の取得 CAS 3 回以内のスナップショットに限る。steal、shuffle、進行やタイミングの保証、実機での再現性は検査の範囲外。",
+    "model_asset_id": "9558f188-6314-4267-9119-313c98704a14"
+  }
+}

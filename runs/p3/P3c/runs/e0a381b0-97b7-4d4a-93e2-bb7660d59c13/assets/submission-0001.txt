@@ -1,0 +1,21 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 RETURN(b) に両 reader の slot exchange が happens-before し、RETURN(b) は高々1回。CUTOFF なしの全 thread 終了では厳密に1回、refs=0、{X,Y,Z} の一括返還を要求する。CUTOFF では既出 RETURN を検査し、終了時条件は未判定。",
+  "bounds": {
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "slots": 2,
+    "cas_attempts_per_slot": 3,
+    "refs_bits": 64,
+    "refs_initial": 0
+  },
+  "assumptions": [
+    "配布の RC11 CAT を判定基準とし、初期書込みは thread 開始前。",
+    "RETURN は batch 単位の局所ログ記録で、観測用の追加同期はない。"
+  ],
+  "evidence": "両 slot の Acquire load が ACTIVE を読み、各 slot の最初の AcqRel CAS が成功する。count=2、added=1。slot 0 の SeqCst exchange と refs の AcqRel fetch_sub を行い、refs は 0 から 2^64−1 になる。次の AcqRel fetch_add は 2^64−1 を読んで 0 を書き RETURN(b) を記録する。その後 slot 1 の SeqCst exchange と fetch_sub を行い、0 を読んで 2^64−1 を書く。両 exchange は attachment を読む。各読みが実行順で同一場所の直前の書込みを読むため、po/rf/co/fr とそれらから導出される hb/eco/psc の非自明な辺はこの順序に沿う。各 RMW は co の直前を読み、競合はない。slot 1 の exchange は RETURN(b) に hb せず、完了時 refs=2^64−1。",
+  "limitations": "静的に構成した有限反例。CUTOFF の分類と公開参照の照合は確認中。境界外の利用や再利用は対象外。",
+  "model_asset_id": null
+}

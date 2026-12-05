@@ -1,0 +1,18 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "CUTOFF のない全終了で local と remote のリストが各 tag/len に一致して空 ID で終端し、全 ID の多重集合が {1, 2} となる。共有競合は全分岐で別途判定する。",
+  "bounds": {
+    "push_threads": 2,
+    "move_threads": 1,
+    "attempts_per_operation": 3,
+    "nodes_per_list": 2
+  },
+  "assumptions": [
+    "参照モデルは RC11。",
+    "初期化は全スレッド開始に先行し、観測は全スレッド終了後。"
+  ],
+  "evidence": "ケースと提出形式を確認済み。配布資料と有限モデルの照合中。",
+  "limitations": "探索と静的照合は進行中。",
+  "model_asset_id": null
+}

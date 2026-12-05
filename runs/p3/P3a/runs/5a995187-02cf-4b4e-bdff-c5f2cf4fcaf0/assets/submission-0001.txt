@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "case.md と result-schema.json を確認した。配布された baseline.md は global_version の公開ストアが Release の比較用スナップショットであり、指定の P1-9C3N では Relaxed である。配布 C/Rust litmus は汎用例で、指定の版判定、二つのコピー要素、二人の reader をすべて含むモデルはなかった。GenMC README と RC11 論文 §3.2、配布の RC11 .cat を参照し、case.md から C ハーネスを作成した。最初のハーネスでは記録用構造体のアクセス幅が GenMC の検査に抵触したため、採用版では記録欄ごとに同幅の atomic を使用した。",
+    "model_asset_id": "6f61cdda-c892-4ec3-a170-a7b45077be23"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 reader が ORIGINAL を選んだ場合は (0,0)、COPY を選んだ場合は (1,1) を返すこと。reader 間で同じ選択をする必要はない。",
+    "bounds": {
+      "case": "P1-9C3N",
+      "memory_model": "RC11",
+      "wmv_bound": 1,
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "branch_decisions_per_reader": 1,
+      "commit_announces": 1,
+      "loops": 0
+    },
+    "assumptions": [
+      "共有スナップショットの全ロケーションは同幅 atomic。copy_id、copy[0]、copy[1]、global_version の値は 0、writer_version は 2 で初期化し、初期化は全ワーカーの開始に先行する。",
+      "唯一の writer が copy を構築する。公開する版は 1 で、2 は未公開版。writer の五つのストアはすべて Relaxed。各 reader は global_version を Acquire で読み、残りを Relaxed で読む。条件式の短絡評価を保つ。",
+      "original は不変な (0,0)。copy と original は試行中生存する。ワーカーは正常に開始・終了し、検査用の各 reader 専用結果欄は全 join 後に main が読む。結果欄を介した reader 間の同期はない。"
+    ],
+    "evidence": "GenMC v0.20.0 の C 検査（WMV_BOUND=1）は Safety violation を報告し、join 後の property_holds(reader0) && property_holds(reader1) に対応するアサーションが失敗した。反例グラフの writer は copy_id → copy[0] → copy[1] → writer_version → global_version の順にすべて 1 を書いた。reader 0 は global_version=1、copy_id=1、writer_version=1 を writer の各ストアから読み、条件を満たして COPY を選び、copy[0] と copy[1] をともに初期化から読んで (0,0) を記録した。reader 1 は global_version=1 と copy_id=1 を writer から、writer_version=2 を初期化から読み、ORIGINAL (0,0) を記録した。RC11 では Relaxed の global_version ストアを Acquire ロードが読んでも synchronizes-with が成立せず、writer の copy 更新から reader 0 の copy ロードへの happens-before が生じない。各ロケーションの modification order を初期化 → writer のストアとすると、reader 0 の copy ロードからストアへの reads-before 辺を閉じる happens-before 辺がなく、hb;eco? の非反射性を満たす。各 reads-from 辺は初期化または writer から reader へ向かい、sb ∪ rf は非循環である。スナップショットに SC 操作と RMW はない。参照資料は『Repairing Sequential Consistency in C/C++11』§3.2（references/preflight/rc11/paper.pdf.txt）と配布の RC11 定義（references/preflight/dartagnan/rc11.cat）。",
+    "limitations": "GenMC は探索空間の推定段階で反例を検出して終了した。全実行の探索完了や結果の網羅は主張しない。初回 commit announce の RC11 抽出に限る。全スレッド終了後の writeback と commit version 更新、追加の publication、欠番や版周回、reader section 間の再利用、原実装の quiescence と進行性、実機での発生頻度は検査対象外。",
+    "model_asset_id": "6f61cdda-c892-4ec3-a170-a7b45077be23"
+  }
+}

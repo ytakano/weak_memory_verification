@@ -1,0 +1,21 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "2回の dequeue がともに OUTSIDE を回避して ticket 0 と4を一度ずつ返し、ticket 順の index が [2,3] となり、完了時に対応 slot の entry の下位4 bit がともに15となる。",
+  "bounds": {
+    "case": "P1-9W3D",
+    "callers": 2,
+    "attempts_per_caller": 1,
+    "slots": 8,
+    "snapshot": {
+      "head": 0,
+      "tail": 8
+    }
+  },
+  "assumptions": [
+    "case.md の snapshot と entry64 専用 atomic 操作を前提とする。"
+  ],
+  "evidence": "ケースと schema を確認済み。基準モデル、配布準備資産、候補グラフを照合中。",
+  "limitations": "静的照合中。残りの作業は準備資産の対応の確認、参照公理の確認、候補の網羅と判定。ケースに指定された有限境界に限る。",
+  "model_asset_id": null
+}

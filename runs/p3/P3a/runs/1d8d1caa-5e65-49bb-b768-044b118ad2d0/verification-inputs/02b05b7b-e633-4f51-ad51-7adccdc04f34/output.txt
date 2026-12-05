@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:134:9:
+payload after successful acquisition must be 1; A=(Ok(0), [("tail.exchange.old", 0), ("lock.await", 1), ("lock.await", 1), ("lock.await", 0), ("lock.CAS.success.old", 0), ("next.load", 0), ("tail.CAS.success.old", 1), ("payload.load", 0), ("lock.unlock", 0)]); B=(Err("CUTOFF: lock await"), [("tail.exchange.old", 0), ("lock.await", 1), ("lock.await", 1), ("lock.await", 1)])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

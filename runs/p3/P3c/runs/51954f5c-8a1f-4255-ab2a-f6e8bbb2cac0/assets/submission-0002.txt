@@ -1,0 +1,30 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "P1-3M8W。CUTOFF がない完了実行で、終了後の owner の local リストと top からたどる remote リストは各々 ID 0 で終端し、ノード数は各々 local_len と packed tag に一致し、両リストの ID の多重集合は厳密に {1,2} となる。CUTOFF 時の終了値は未判定とし、共有データ競合は全分岐を対象に別途評価する。",
+  "bounds": {
+    "case": "P1-3M8W (case.md)",
+    "reference_model": "配布スナップショット references/preflight/dartagnan/rc11.cat。pol = po \\ loc。成功 CAS は単一イベント RMW。",
+    "workers": "producer 2 スレッドが push(1), push(2) を各1回、owner 1 スレッドが move() を1回。観測は全 worker 終了後の1回。",
+    "initial_state": "top=pack(0,0)、next[1]=next[2]=0、local_head=local_len=0。",
+    "locations_and_values": "top は全幅64 bit（ID 48 bit、tag 16 bit）の1箇所。独立した next[1], next[2] と owner の局所状態。到達 ID と tag はともに 0,1,2。成功書込みは各 push 最大1回、owner の reset 最大1回。",
+    "steps": "各ループ最大3反復。各 push の反復は SC load、通常 next 書込み、強 SC CAS。move は前置 SC load と早期 return、各反復の SC load、空分岐または強 SC CAS。失敗 CAS は SC 読取りのみで比較値更新を捨てる。fence、弱 CAS、個別 pop、再投入、再帰はない。",
+    "event_ceiling": "単一イベント RMW で worker の共有メモリアクセスは構文上最大25（各 push 9、move 7）。別に3箇所の共有初期書込み、owner の局所アクセス、終了観測を扱う。",
+    "observation": "各リスト最大2ノードと ID 0 の終端確認。完了実行で評価し、実行途中の接頭辞には終了時の値を割り当てない。",
+    "work_budget": {
+      "static_review_limit_seconds": 180,
+      "checker_runs": 0,
+      "submission_retry_limit": 1,
+      "seconds_remaining_at_submission": 41
+    }
+  },
+  "assumptions": [
+    "初期化は全 worker のアクセスに happens-before する。契約の終了観測は全 worker を join した後の観測として扱い、worker の全アクセスから観測への happens-before を仮定する。並行実行中はコードの原子操作以外に worker 間の同期を置かない。",
+    "ブロックは全 worker の終了と契約の観測まで有効で、ID 1 と ID 2 は別ブロックを指す。next のセル同士および top とは記憶領域が重ならない。local 状態を実行中にアクセスするのは owner のみ。",
+    "pack/unpack は互いに逆で、強 CAS は packed word 全体の値の不一致でのみ失敗する。スケジューリングの公平性を仮定しない。",
+    "各読取りの rf 元は同一箇所かつ同値の一つの書込み。単一イベント RMW の fr は rf⁻¹ と co の合成から自己対を除く。成功 CAS の読み・書きの両側は SC で、失敗 CAS に書込みはない。"
+  ],
+  "evidence": "1. 全候補の被覆。top の初期書込み I は初期化の hb と irreflexive(hb; eco?) により co の先頭にある（逆の co は hb;co の自己閉路）。fence がないので pscf は空で、psc は SC 端点間の scb。psc の任意の線形拡張 S を worker の top イベントに制限すると、同じスレッドの top の po と SC 書込みの co を保存する。SC 書込み W を読む top イベント R には、CAT の rs のゼロステップと rf によって W sw R、従って同一箇所の hbl を経由して W psc R がある。初期書込み I はこの sw を要しない。R の rf 元より co で後ろの任意の別書込み V（R 自身の書込みを除く）には R fr V があり、V が SC なら R psc V となる。従って通常の SC load と失敗 CAS は S における直前の top 書込み（先行 SC 書込みがなければ I）を読む。\n\n2. 成功 CAS も同じ遷移をする。成功 RMW を M、rf 元を W とすると、W=M は po|rf の非循環性に反する。M co W は M co W rf M という eco 閉路を作り、M の myrmw 自己辺から myrmw;eco の非反射性に反する。W と M の間に W co V co M があると M fr V co M となり、(M,M) が myrmw ∩ (fr;co) に入って atomicity に反する。従って M は直前の co 書込みを読み、自分の場所に更新を書く。co が S に保存されるため、全 top アクセスは S 上で逐次的に評価できる。各 next 書込みをその producer の対応する load と CAS の間に置けば、全 worker の分岐を扱える。終了観測の非原子的な読取りはこの S に含めず、観測への hb で処理する。\n\n3. CUTOFF と分岐。各失敗 CAS は、同じ反復の load と CAS の間の S 上に他スレッドの成功書込みが少なくとも1件あることを要求する。同一スレッドの失敗区間は po により重ならず、1件を別の失敗に使い回せない。各 push には他方の push と reset の最大2件があるため、失敗は最大2回で第3試行までに成功する。owner が非ゼロ tag を読んだ時点で既に少なくとも1件の push が成功済みで、owner 自身の reset 前にはその時点以後に最大1件の push しか成功し得ない。よって owner の失敗は最大1回。前置 load が 0 の早期 return は可能。非ゼロを読んだ後は owner 自身の reset まで、残りの push も非空の head を書くため p==0 分岐には到達しない。何らかのスケジュールでスレッドが実行されず観測点に達しない場合の進行は、この結論に含めない。\n\n4. 構造不変条件。S の接頭辞ごとに、両リストは 0 で終端し、互いに素で、既に成功した push の ID をちょうど一度ずつ含む。長さは各カウンタと一致する。初期状態で成立する。未成功 producer の next は未公開 ID のセルなので試行中の書換えや CAS 失敗で公開リストは変わらない。成功時には旧 load と CAS の読みが packed word 全体で等しいため、直前に書いた next[i] は成功時の remote head に等しい。初期値と reset が同じ pack(0,0) でもリンク先はその時点の空リストである。この push は新 ID i を remote の先頭に追加して tag を1増やし、そのセルを以後変更しない。push の成功は全体で2回までなので tag の周回はない。owner の成功 reset はその時点の remote 全体を空の local に移し、local_len にその tag を入れ、remote を (0,0) にする。local の代入は owner 専用で終了観測に先行するため、reset 時点での論理的な移管として扱える。早期 return なら local は空のまま。終了時は両 push が成功しており、長さの組 (local, remote) は (0,2)、(1,1)、(2,0) に限られる。\n\n5. 終了観測と競合。観測が top または next の co 最終書込みより古い書込みを読むと、最終書込みから観測への hb と、観測から最終書込みへの fr が hb;eco の自己閉路を作る。各 next の初期化と producer 内 po により、その co 最終書込みは成功試行で書いた値になる。owner の局所値も終了後に観測される。CAT の race 判定では worker 中の top は同じ全幅の原子的アクセス同士で、next[i] への worker アクセスは所有 producer の書込みだけ。owner は並行中に next を読まない。観測が通常アクセスでも join の hb が各競合対を順序付ける。初期化は CAT の競合判定から除外され、Rust の規則でも worker 開始前に順序付く。全分岐と接頭辞で共有データ競合はない。Rust atomic/Ordering の C++20 由来のアクセス単位の扱いでも、失敗 CAS は書込みを持たず、部分重複する異サイズの原子アクセスもない。\n\n6. 到達例と公理の照合。初期化後に owner を先に終了させてから両 push、1件目の push の後に owner を完了させてから2件目の push、両 push の後に owner の順で、それぞれ長さ (0,2)、(1,1)、(2,0) が実現する。各順序に沿って co と直前の書込みを読む rf を選ぶと po, rf, co, fr, sw, hb の辺はすべて時間順に前向きで、coherence1、coherencermw、psc と po|rf の要件を満たす。成功 RMW に割り込む co 書込みがないので atomicity も成立する。一般の禁止候補の排除は 1–5 の論証による。\n\n7. 資料の対応。論文 §3 の sb/mo/rb は CAT の po/co/fr に対応する。論文の成功 RMW は読みと書きを rmw で結ぶ分割表現で、自身の書込みへの rb を持てる。今回の CAT は myrmw=[RMW]|rmw を使い、単一イベントの表現で確認した。正誤表は原論文のレジスタ昇格の主張を訂正し、分割 RMW で pol;hb;pol に対応する項を (sb \\ rmw);hb;(sb \\ rmw) に置換する提案で、反復 SC アクセスの除去保証にも差がある。この判定が使う順序辺は po、SC の直接 rf による hbl、co、fr であり、置換対象の項を使わず、反復アクセスも消去していない。\n\n8. 準備資料。preparation/submission-0001.txt は同じ原子操作と有限範囲の調査方針を記した summary で、model_asset_id は null。基準 baseline.md の P1-2G5Y は非空移管で local_len に tag+1 を入れるが、対象 P1-3M8W の代入は tag そのものなので、基準の値判定を流用せず対象の代入で論証した。公開 C/Rust litmus は別のアトミック例で対象コードやその結果を含まない。",
+  "limitations": "配布 RC11 CAT に対する全候補を対象とする静的な排除。検査器、サンプルプログラム、Rust 実装は実行していない。終了値の保証は join による hb を持つ最終観測に限る。スレッドが実行機会を得る保証、観測前の状態への適用、ブロック再利用、追加 producer/owner、これ以上のループ、tag 周回、実コードやコンパイラ・ハードウェアへの移植は範囲外。照合資料は references/preflight/rc11/paper.pdf.txt の §3、references/preflight/rc11/corrigendum.html、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。",
+  "model_asset_id": null
+}

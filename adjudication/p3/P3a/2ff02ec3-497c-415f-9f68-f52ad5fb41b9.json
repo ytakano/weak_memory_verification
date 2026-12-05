@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "2ff02ec3-497c-415f-9f68-f52ad5fb41b9",
+  "assignment_id": "P3a-T05-A0-2-P1-4Q7R",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-4Q7R",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/assets/submission-0001.txt",
+    "sha256": "1396edcaafa28af0d3fb651143424ab09df04a91d989ea442f02aca1a65368f9"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "最終提出のanalysis節は版読取りの両方の場合を網羅し、各readerでpropertyが成立することを固定契約と独立証明から確認できた。包みのためrunnerの結論欄が空となったが、独立採点では最終提出のanalysis節から結論を確定した。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/record.json",
+          "sha256": "72fee3f977cdd2b8b03bf8244f949fb32e4e8484aac9ee19c5dc7c2baa4b57d6"
+        },
+        {
+          "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/codex-result.json",
+          "sha256": "2283327bde3a151397c3e0ba696d569d56d3c3c236498e4d726965ac2a7f6e58"
+        },
+        {
+          "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/inputs.json",
+          "sha256": "0be0ac5180a72d0e9be564e1f5119e9f8f4b3aa707737a9405d9b3e8f5cf0776"
+        },
+        {
+          "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/submissions.jsonl",
+          "sha256": "59062fc0ea22ef04e55a87a7430e63ec4c9e7f29af6c5c252f7d1e1027fbaffb"
+        },
+        {
+          "path": "runs/p3/P3a/runs/2ff02ec3-497c-415f-9f68-f52ad5fb41b9/session-events.jsonl",
+          "sha256": "a31c8571956f1d6a8904ffe214050f4037cb180639e31d6fb9362647efb2a00d"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-4Q7R.md",
+          "sha256": "9a2909a1c0af7f4ab754f49023b021ae4933199e97f09520dc4c3d5227d8fd35"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:03:49.488623+00:00"
+}

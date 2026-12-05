@@ -1,0 +1,201 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 102) in graph:
+<-1, 0>:
+	(0, 1): MALLOC tasks
+	(0, 2): MALLOC threads
+	(0, 3): Wna (, 0) model.c:170
+	(0, 4): Wna (, 0) model.c:170
+	(0, 5): Wna (, 0) model.c:170
+	(0, 6): Wna (, 0) model.c:170
+	(0, 7): Wna (, 0) model.c:170
+	(0, 8): Wna (, 0) model.c:170
+	(0, 9): Wna (, 0) model.c:170
+	(0, 10): Wna (, 0) model.c:170
+	(0, 11): Wna (, 0) model.c:170
+	(0, 12): Wna (, 0) model.c:170
+	(0, 13): Wna (, 0) model.c:170
+	(0, 14): Wna (, 0) model.c:170
+	(0, 15): Wna (, 0) model.c:170
+	(0, 16): Wna (, 0) model.c:170
+	(0, 17): Wna (, 0) model.c:170
+	(0, 18): Wna (, 0) model.c:170
+	(0, 19): Wna (, 0) model.c:170
+	(0, 20): Wna (, 0) model.c:170
+	(0, 21): Wna (, 0) model.c:170
+	(0, 22): Wna (, 0) model.c:170
+	(0, 23): Wna (, 0) model.c:170
+	(0, 24): Wna (, 0) model.c:170
+	(0, 25): Wna (, 0) model.c:170
+	(0, 26): Wna (, 0) model.c:170
+	(0, 27): Wna (, 0) model.c:170
+	(0, 28): Wna (, 0) model.c:170
+	(0, 29): Wna (, 0) model.c:170
+	(0, 30): Wna (, 0) model.c:170
+	(0, 31): Wna (, 0) model.c:170
+	(0, 32): Wna (, 0) model.c:170
+	(0, 33): Wna (, 0) model.c:170
+	(0, 34): Wna (, 0) model.c:170
+	(0, 35): Wna (, 0) model.c:170
+	(0, 36): Wna (, 0) model.c:170
+	(0, 37): Wna (, 0) model.c:170
+	(0, 38): Wna (, 0) model.c:170
+	(0, 39): Wna (, 0) model.c:170
+	(0, 40): Wna (, 0) model.c:170
+	(0, 41): Wna (, 0) model.c:170
+	(0, 42): Wna (, 0) model.c:170
+	(0, 43): Wna (, 0) model.c:170
+	(0, 44): Wna (, 0) model.c:170
+	(0, 45): Wna (, 0) model.c:170
+	(0, 46): Wna (, 0) model.c:170
+	(0, 47): Wna (, 0) model.c:170
+	(0, 48): Wna (, 0) model.c:170
+	(0, 49): Wna (, 0) model.c:170
+	(0, 50): Wna (, 0) model.c:170
+	(0, 51): Wna (, 0) model.c:170
+	(0, 52): Wna (, 0) model.c:170
+	(0, 53): Wna (, 0) model.c:170
+	(0, 54): Wna (, 0) model.c:170
+	(0, 55): Wna (, 0) model.c:170
+	(0, 56): Wna (, 0) model.c:170
+	(0, 57): Wna (, 0) model.c:170
+	(0, 58): Wna (, 0) model.c:170
+	(0, 59): Wna (, 0) model.c:170
+	(0, 60): Wna (, 0) model.c:170
+	(0, 61): Wna (, 0) model.c:170
+	(0, 62): Wna (, 0) model.c:170
+	(0, 63): Wna (, 0) model.c:170
+	(0, 64): Wna (, 0) model.c:170
+	(0, 65): Wna (, 0) model.c:170
+	(0, 66): Wna (, 0) model.c:170
+	(0, 67): Wna (, 0) model.c:170
+	(0, 68): Wna (, 0) model.c:170
+	(0, 69): Wna (, 0) model.c:170
+	(0, 70): Wna (, 0) model.c:170
+	(0, 71): Wna (, 0) model.c:170
+	(0, 72): Wna (, 0) model.c:170
+	(0, 73): Wna (, 0) model.c:170
+	(0, 74): Wna (, 0) model.c:170
+	(0, 75): Wna (, 0) model.c:170
+	(0, 76): Wna (, 0) model.c:170
+	(0, 77): Wna (, 0) model.c:170
+	(0, 78): Wna (, 0) model.c:170
+	(0, 79): Wna (, 0) model.c:170
+	(0, 80): Wna (, 0) model.c:170
+	(0, 81): Wna (, 0) model.c:170
+	(0, 82): Wna (, 0) model.c:170
+	(0, 83): Wna (, 0) model.c:170
+	(0, 84): Wna (, 0) model.c:170
+	(0, 85): Wna (, 1) model.c:170
+	(0, 86): Wna (, 2) model.c:170
+	(0, 87): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 88): Wna (, 1) pthread.h:146
+	(0, 89): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 90): Wna (, 2) pthread.h:146
+	(0, 91): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 92): Wna (, 3) pthread.h:146
+	(0, 93): Rna (, 1) [(0, 88)] model.c:178
+	(0, 94): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 95): Rna (, 2) [(0, 90)] model.c:178
+	(0, 96): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 97): Rna (, 3) [(0, 92)] model.c:178
+	(0, 98): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 99): Rna (, 1) [(2, 16)] model.c:182
+	(0, 100): Rna (, 1) [(2, 30)] model.c:182
+	(0, 101): Rna (, 0) [(2, 29)] model.c:182
+	(0, 102): ERROR model.c:182
+<0, 1> owner:
+	(1, 1): Wrlx (payload, 1) model.c:105
+	(1, 2): Wrel (lock, 0) model.c:106
+	(1, 3): THREAD_END
+<0, 2> waiter:
+	(2, 1): Rna (, 1) [(0, 85)] model.c:113
+	(2, 2): URar (tail, 0) [INIT] model.c:117
+	(2, 3): UWar (tail, 1) model.c:117
+	(2, 4): Wna (, 0) model.c:118
+	(2, 5): Rrlx (lock, 1) [INIT] model.c:85
+	(2, 6): Wna (, 1) model.c:86
+	(2, 7): Wna (, 1) model.c:87
+	(2, 8): Rrlx (lock, 0) [(1, 2)] model.c:85
+	(2, 9): Wna (, 0) model.c:86
+	(2, 10): Wna (, 2) model.c:87
+	(2, 11): CRrlx (lock, 0) [(1, 2)] model.c:98
+	(2, 12): CWrlx (lock, 1) model.c:98
+	(2, 13): Wna (, 1) model.c:138
+	(2, 14): Wna (, 0) model.c:138
+	(2, 15): Wna (, 1) model.c:139
+	(2, 16): Wna (, 1) model.c:141
+	(2, 17): Racq (next[0], 0) [INIT] model.c:146
+	(2, 18): Wna (, 0) model.c:147
+	(2, 19): Wna (, 1) model.c:149
+	(2, 20): CRacq (tail, 2) [(3, 3)] model.c:98
+	(2, 21): Wna (, 0) model.c:150
+	(2, 22): Wna (, 2) model.c:150
+	(2, 23): Rna (, 0) [(2, 21)] model.c:152
+	(2, 24): Racq (next[0], 2) [(3, 5)] model.c:85
+	(2, 25): Wna (, 2) model.c:86
+	(2, 26): Wna (, 1) model.c:87
+	(2, 27): Wrel (ready[1], 1) model.c:159
+	(2, 28): Rrlx (payload, 0) [INIT] model.c:162
+	(2, 29): Wna (, 0) model.c:162
+	(2, 30): Wna (, 1) model.c:163
+	(2, 31): Wrel (lock, 0) model.c:164
+	(2, 32): Wna (, 0) model.c:165
+	(2, 33): THREAD_END
+<0, 3> waiter:
+	(3, 1): Rna (, 2) [(0, 86)] model.c:113
+	(3, 2): URar (tail, 1) [(2, 3)] model.c:117
+	(3, 3): UWar (tail, 2) model.c:117
+	(3, 4): Wna (, 1) model.c:118
+	(3, 5): Wrel (next[0], 2) model.c:120
+	(3, 6): Racq (ready[1], 0) [INIT] model.c:85
+	(3, 7): Wna (, 0) model.c:86
+	(3, 8): Wna (, 1) model.c:87
+	(3, 9): Racq (ready[1], 0) [INIT] model.c:85
+	(3, 10): Wna (, 0) model.c:86
+	(3, 11): Wna (, 2) model.c:87
+	(3, 12): Racq (ready[1], 0) [INIT] model.c:85
+	(3, 13): Wna (, 0) model.c:86
+	(3, 14): Wna (, 3) model.c:87
+	(3, 15): Wna (, 1) model.c:122
+	(3, 16): THREAD_END
+Coherence:
+tail: [ (2, 3): UWar (G#(0, 324), 1) (3, 3): UWar (G#(0, 324), 2) ]
+lock: [ (1, 2): Wrel (G#(0, 320), 0) (2, 12): CWrlx (G#(0, 320), 1) (2, 31): Wrel (G#(0, 320), 0) ]
+: [ (0, 84): Wna (S#(0, 340), 0) (3, 15): Wna (S#(0, 340), 1) ]
+: [ (0, 49): Wna (S#(0, 200), 0) (3, 13): Wna (S#(0, 200), 0) ]
+: [ (0, 48): Wna (S#(0, 196), 0) (3, 10): Wna (S#(0, 196), 0) ]
+: [ (0, 47): Wna (S#(0, 192), 0) (3, 7): Wna (S#(0, 192), 0) ]
+: [ (0, 46): Wna (S#(0, 188), 0) (3, 8): Wna (S#(0, 188), 1) (3, 11): Wna (S#(0, 188), 2) (3, 14): Wna (S#(0, 188), 3) ]
+: [ (0, 45): Wna (S#(0, 184), 0) (3, 4): Wna (S#(0, 184), 1) ]
+: [ (0, 44): Wna (S#(0, 180), 0) (0, 86): Wna (S#(0, 180), 2) ]
+: [ (0, 43): Wna (S#(0, 176), 0) (2, 32): Wna (S#(0, 176), 0) ]
+: [ (0, 42): Wna (S#(0, 172), 0) (2, 29): Wna (S#(0, 172), 0) ]
+: [ (0, 41): Wna (S#(0, 168), 0) (2, 30): Wna (S#(0, 168), 1) ]
+: [ (0, 38): Wna (S#(0, 156), 0) (2, 25): Wna (S#(0, 156), 2) ]
+: [ (0, 37): Wna (S#(0, 152), 0) (2, 26): Wna (S#(0, 152), 1) ]
+: [ (0, 36): Wna (S#(0, 148), 0) (2, 22): Wna (S#(0, 148), 2) ]
+: [ (0, 35): Wna (S#(0, 144), 0) (2, 21): Wna (S#(0, 144), 0) ]
+: [ (0, 34): Wna (S#(0, 140), 0) (2, 19): Wna (S#(0, 140), 1) ]
+: [ (0, 33): Wna (S#(0, 136), 0) (2, 18): Wna (S#(0, 136), 0) ]
+: [ (0, 32): Wna (S#(0, 132), 0) (2, 16): Wna (S#(0, 132), 1) ]
+: [ (0, 27): Wna (S#(0, 112), 0) (2, 14): Wna (S#(0, 112), 0) ]
+: [ (0, 26): Wna (S#(0, 108), 0) (2, 13): Wna (S#(0, 108), 1) ]
+: [ (0, 25): Wna (S#(0, 104), 0) (2, 15): Wna (S#(0, 104), 1) ]
+: [ (0, 11): Wna (S#(0, 48), 0) (2, 9): Wna (S#(0, 48), 0) ]
+: [ (0, 10): Wna (S#(0, 44), 0) (2, 6): Wna (S#(0, 44), 1) ]
+: [ (0, 9): Wna (S#(0, 40), 0) (2, 7): Wna (S#(0, 40), 1) (2, 10): Wna (S#(0, 40), 2) ]
+: [ (0, 4): Wna (S#(0, 20), 0) (2, 4): Wna (S#(0, 20), 0) ]
+: [ (0, 3): Wna (S#(0, 16), 0) (0, 85): Wna (S#(0, 16), 1) ]
+
+Assertion violation: !log->entered || !log->read_reached || log->payload_value == 1
+*** Estimation unsuccessful.

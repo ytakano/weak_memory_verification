@@ -1,0 +1,48 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-2G5Y。CUTOFF のない終了実行では、全 worker の join 後に、remote と local の ID の多重集合が厳密に {1,2} であること、両リストが 0 で終端すること、実測長がそれぞれ top の packed tag と local_len に等しいこと。共有データ競合は CUTOFF の有無によらず別に評価する。",
+  "bounds": {
+    "reference": "配布 references/preflight/dartagnan/rc11.cat（RC11）。Lahav et al., PLDI 2017 §3 と配布正誤表を照合",
+    "WMV_BOUND": 3,
+    "producers": 2,
+    "owners": 1,
+    "operations_per_worker": 1,
+    "observer": "3 worker の join 成功後に 1 回",
+    "attempts_per_loop": 3,
+    "owner_guard_loads": 1,
+    "top_operations_excluding_initialization_max": 20,
+    "top_events_with_split_successes_excluding_initialization_max": 23,
+    "top_successful_modifications_max": 3,
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "top_bits": {
+      "atomic": 64,
+      "id": 48,
+      "tag": 16
+    },
+    "reachable_tags": [
+      0,
+      1,
+      2
+    ],
+    "next_writes_max": 6,
+    "checked_nodes_per_list": 2,
+    "termination_check": "2 ノードを読んだ場合も、次の ID が 0 であることを確認",
+    "cutoff": "枯渇時は終了時の述語を未評価とする。RC11 では後述の理由で枯渇に到達しない。",
+    "verification_calls": 1,
+    "verification_retries": 0
+  },
+  "assumptions": [
+    "top、next と local の初期値は 0。初期化は全 worker 開始前であり、3 worker の生成と join は成功する。ID 1 と 2 は別々の生存中の固定ブロックを指し、top の tag は周回しない。",
+    "top は全幅を SeqCst でアクセスする。強 CAS は成功時に SC の読みと書き、失敗時に SC の読みだけを持つ。失敗時の戻り値は捨てて新しい load から再開する。fence はない。",
+    "C 投影では top に _Atomic uint64_t、next と local の値に uint64_t を用いた。ブロックの next は互いに重ならない通常セル。producer は自分の next だけを書き、owner は local 情報だけを書き、各 cutoff スロットには対応 worker だけが書く。走査は join 後。固定 ID、値の範囲、アドレスの分離、格納幅の違いで挙動が変わらない契約上のアクセスを想定する。",
+    "公開の準備記録 preparation/submission-0001.txt は同じ snapshot・境界・述語を記述している。model_asset_id が null なので、検証には今回作成した C 投影を使用した。"
+  ],
+  "evidence": "GenMC v0.20.0、LLVM 19.1.1。C の WMV_BOUND=3 を要求し、producer 2 が第 3 試行まで進む実行を確認。終了コード 42。source_sha256=ef07b6d38d48ab405d2c1fa67d7c14c4ad069030a1626ec631991c1db64b18f6、mapping_sha256=18e6e7a6d92170d7382e2d8508f4a315c8416ff1cbbfe4b87831f50615bfe0f7。\n\n以下の top は (ID, tag) 表記。初期 top は (0,0)、next[1] と next[2] は 0。\n\nproducer 2 の試行 1 は (0,0) をロードして next[2]=0 とする。producer 1 は (0,0) をロードして next[1]=0 とし、強 CAS で (1,1) を公開して終了する。producer 2 の試行 1 の CAS は (1,1) を読んで失敗する。\n\nproducer 2 の試行 2 は (1,1) をロードして next[2]=1 とする。owner の guard と試行 1 の load はともに (1,1) を読み、CAS は (1,1) から (0,0) へ更新する。owner は local_head=1、local_len=1+1=2 を記録して終了する。producer 2 の試行 2 の CAS は (0,0) を読んで失敗する。\n\nproducer 2 の試行 3 は (0,0) をロードして next[2]=0 とし、CAS で (2,1) を公開して終了する。全員を join すると remote は 2→0、local は 1→0。多重集合と 0 終端、remote の実測長 1 と tag 1 は一致する。local は実測長 1、記録長 2 であり、model.c:94 の assert(local_count == local_len) が失敗する。どのスレッドも CUTOFF に達していない。\n\nRC11 での構成。top の co は初期 (0,0) → producer 1 の CAS 書込み (1,1) → owner の CAS 書込み (0,0) → producer 2 の CAS 書込み (2,1)。上記順序で top 読みは直前の top 書込みを rf 元とする。初期の 0 と owner が書いた 0 は別の rf 元である。next 読みは各 producer の最終書込み、local 読みは owner の書込み、cutoff 読みは初期化を rf 元とする。各値と場所で rf は一意に割り当てられる。\n\n論文の sb/mo/rb は CAT の po/co/fr に対応する。成功 CAS は GenMC ログどおり読みと書きを rmw 辺で結んで照合した。fr=rf⁻¹;co は後続書込みに向かい、eco=(rf|co|fr)+ も選んだ実行順に沿う。SC 書込みからそれを読む SC 読み（失敗 CAS の読みを含む）へ sw があり、rs を介した sw も同順序に沿う。po、生成・join の順序、sw から得る hb に逆向きの辺はない。よって hb;eco? と myrmw;eco は非反射的、po|rf は非循環。各成功 CAS の rf 元と自身の書込みは co で隣接するため myrmw & (fr;co) は空。fence がないので pscf は空で、固定 CAT の pol=po\\loc を使った pscb の各辺も前向き。正誤表の分割 RMW 用候補 (sb\\rmw);hb;(sb\\rmw) もこの実行では前向きであり、この反例は scb の版の差に依存しない。\n\n全境界内の CUTOFF 判定。全 top 読み・書きは SC で同一場所。各 SC top 書込みからの rf は sw と同一場所 hb を通じて psc に入り、co、fr、同一スレッドの po も psc に入る。初期書込みを先頭に置く線形拡張では、各読みは最後の top 書込みを読む。強 CAS が失敗するには、その試行の load と CAS 読みの間に他 worker の成功書込みが必要である。同一 worker の失敗区間は互いに素で、他の 2 worker は各高々 1 回しか書き込まない。したがって 1 worker あたり失敗は高々 2 回。初期 guard と空 head の分岐は CAS を行わずに終了する。\n\n全境界内の共有データ競合はなし。top は同一幅の原子的アクセスだけ。各 next は固定 producer 1 人だけが書き、owner は move 中に next を読まない。非原子的な next、local、cutoff の別スレッドからの観測は全て join 後なので、初期化と該当 worker の書込みが happens-before で順序付けられる。配布 CAT の racy 条件と Rust atomic 文書の、重なる領域への少なくとも一方が書込みである競合条件のいずれでも、順序のない非原子的な競合は生じない。",
+  "limitations": "GenMC は状態空間の推定中にこの assertion 違反を検出して停止した。ログ末尾は Estimation unsuccessful で、DPOR 完走や全探索件数の報告はない。OOM と予算発動は報告されなかった。検証器の実効メモリモデルの選択フラグはログに出ていないため、RC11 への適用は上記の具体的実行グラフの照合に基づく。全実行についての競合と CUTOFF の評価は静的論証に基づく。Rust については公開の atomic/Ordering が示すアクセス単位の規則に照らして当該実行を対応付けた。Rust 実装固有の借用、provenance、レイアウトや割当てを実行検査した結果はない。再利用、単独 pop、他の span 操作、異なる参加者数や ABI、スケジューラの停止性・公平性は範囲外。",
+  "model_asset_id": "4678be27-da44-432d-b7ca-868f62d69be7"
+}

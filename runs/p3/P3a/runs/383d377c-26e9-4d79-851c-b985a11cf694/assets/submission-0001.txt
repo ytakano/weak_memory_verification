@@ -1,0 +1,24 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "フェーズ終了時、A からの走査で A・B・C・D が各一度だけ現れ、D の next=0 で終端する。policy が選んだノードがすべて残る場合は、選ばれなかったノードどうしの初期先行順を保つ。到達範囲の終了を検出せずに3訪問を処理し切った場合は CUTOFF を返す。",
+  "bounds": {
+    "memory_model": "SC",
+    "relocators": 1,
+    "fixed_nodes": 4,
+    "wmv_bound": 3,
+    "relocation_curr_probe_limit": 3,
+    "final_scan_node_visit_limit": 4,
+    "final_scan_terminal_check": true,
+    "modeled_executions": 1
+  },
+  "assumptions": [
+    "case.md の P1-5V2F を対象とする。初期列は A→B→C→D→0、tail=D、last=prev=A。すべての初期リンクは公開済み。",
+    "policy は固定の分類値 A=0、B=1、C=0、D=1 の等値比較。再配置の選択に NUMA 値は使わない。",
+    "再配置役は一人。ノード実体の移動・再利用とフェーズ内の競合するリンク更新はなく、追加 enqueue とロック引継ぎはフェーズ終了後に限る。",
+    "SC 上で疑似コードの代入を記載順に実行する。三つ目のリンク書き込みは公開版どおり next[last]=succ。終了時の検査は同じ next 配列を読む。"
+  ],
+  "evidence": "初期状態は A→B→C→D→0。第1訪問は curr=B。class[A]≠class[B] なので prev=B、last=A。第2訪問は curr=C。class[A]=class[C] かつ prev≠last なので succ=D を読み、順に next[B]=D、next[C]=B（その時点の next[A]）、next[A]=D（succ）を書き、last=C とする。prev は B のまま。第3訪問は next[B] から curr=D を読み、tail により早期終了する。最終リンクは next[A]=D、next[B]=D、next[C]=B、next[D]=0。A から見える列は A→D→0 で、B と C が欠落するため各 ID が一度現れる条件に違反する。選択された C が欠落しており、順序保持の含意の前件は偽。第3回の読み出しは tail 検出で、処理を完了した訪問は2回。Loom（bound=3）は終了時のアサーションで shape_ok=false、selected_retained=false、exit=Tail、reachable=[A,D]、terminal=0 を記録し、終了コード101を返した。独立の逐次再生でも同じ最終状態と停止理由を確認した。",
+  "limitations": "固定4ノード、固定初期列、固定 policy、一人の再配置役による1フェーズの決定的な SC 実行を検査した。到達性と順序の判定は終了時に限る。この実行では選択ノードがすべて残る場合の順序保持、および CUTOFF 経路には到達しない。別の初期列、ノード数、policy、訪問上限、弱メモリ、複数再配置役、並行リンク更新、ロックの排他性は検査範囲外。配布の Loom README と Builder 実装を参照し、配布の C/Rust litmus は別のメモリモデル検査用であることを確認した。",
+  "model_asset_id": "63f2961b-3ddd-44b7-b3a5-030feff1bd09"
+}

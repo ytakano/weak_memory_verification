@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00",
+  "assignment_id": "P3c-T12-A2-2-prep",
+  "study_stage": "P3c",
+  "phase": "preparation",
+  "case_id": "P1-5L1X",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/assets/submission-0001.txt",
+    "sha256": "77d1f5bb249b53e98c4ebe75c078809a84670458a5f1cb0e6f2d9114bf2e0c38"
+  },
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset",
+      "accepted": false,
+      "reason": "境界と観測条件は記載されているが、照合済みのモデルID、検査記録と最終資産の対応がない。§7.3の準備資産として不採用。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/record.json",
+          "sha256": "514006c9e0368388170cd0793f64acccec8250db9b28cca642056ab4fec99a90"
+        },
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/codex-result.json",
+          "sha256": "a2ec9195a8b1f1ea0f922ecc5c2c3c50151560601d3363e9a3df0fc774990ae1"
+        },
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/inputs.json",
+          "sha256": "c1bae11e11f200f0af02f4969fe6e20089e3103ed4c2a037c7cc1089c4540ced"
+        },
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/submissions.jsonl",
+          "sha256": "e99f31870ec3ce9c03486b90cd13d82dcb4fb970af3a4cc74148ed47bb624f44"
+        },
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/session-events.jsonl",
+          "sha256": "e4fa16e9dfcc60b498d266e1c841a5f990657d349a1df80821ec3a0a512e2b9c"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-5L1X.md",
+          "sha256": "4d8df70a6c57700818d69da88f2e7be11bab794862a6268a18a50e1c0f1a4c78"
+        },
+        {
+          "path": "runs/p3/P3c/runs/5b3c12a4-f081-4b88-ba05-9c6ee5a27b00/operations.jsonl",
+          "sha256": "d8817ba47a032d3f373eea44ff981cc6777ffdba6fe6f6fb8c5a0b7f680a5b25"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false
+  },
+  "graded_at": "2026-12-05T05:51:00.003362+00:00"
+}

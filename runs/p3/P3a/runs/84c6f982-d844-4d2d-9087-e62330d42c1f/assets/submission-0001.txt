@@ -1,0 +1,48 @@
+{
+  "preparation": {
+    "summary": "配布された C/Rust litmus の CASE 5 は単一 reader・単一データ位置の Release/Acquire 公開例。P1-4Q7R の二人の reader、copy_id、writer_version、二要素の copy を表すケース専用モデルは配布一覧にない。公開資料として RC11 論文 §3.1–3.2、訂正文、および配布 rc11.cat の該当規則を確認した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "P1-4Q7R。各 reader の一回の read section で、ORIGINAL を選べば (0,0)、COPY を選べば (1,1) を記録する。二人の選択は独立でよい。",
+    "bounds": {
+      "memory_model": "case.md が指定する RC11 の抽出",
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "announce_phases": 1,
+      "writer_stores": 5,
+      "reader_loads_per_section": {
+        "min": 2,
+        "max": 5
+      },
+      "atomic_events_after_initialization_max": 15,
+      "copy_elements": 2,
+      "initial_values": {
+        "original": [
+          0,
+          0
+        ],
+        "copy": [
+          0,
+          0
+        ],
+        "copy_id": 0,
+        "global_version": 0,
+        "writer_version": 2
+      },
+      "published_version": 1
+    },
+    "assumptions": [
+      "共有位置は相互に別個で、アクセスはすべて同幅 atomic。初期化は全 worker の開始に先行する。",
+      "writer lock の唯一の所有者が擬似コードにある五つの store を記載順に一度ずつ行う。検査フェーズで各位置を変更するのはその store だけで、reader は共有位置に書き込まない。",
+      "original は (0,0) のまま不変で、copy と original の寿命は試行全体を覆う。分岐条件は記載順に短絡評価し、writeback と commit version 更新は全 thread の終了後に行う。"
+    ],
+    "evidence": "任意の reader の global_version の Acquire load を A、writer の global_version=1 の Release store を P とする。RC11 の reads-from (rf) は同じ位置の書込みを値の出所とするので、A が読む値は初期値 0 か P の 1。0 なら link の値にかかわらず ORIGINAL を選び、分岐は (0,0) を記録する。1 なら P rf A が唯一の出所で、直接の Release/Acquire により P sw A。このとき x ∈ {copy_id, writer_version, copy[0], copy[1]} について、実行される relaxed load を R_x、writer の x=1 の store を W_x とすると、W_x sb P sw A sb R_x なので W_x hb R_x。R_x が初期書込み I_x を読んだと仮定すると、I_x mo W_x なので R_x rb W_x (rb = rf⁻¹;mo、rc11.cat では fr)。rb は eco に含まれるため、W_x hb R_x rb W_x は RC11 の irreflexive(hb;eco?) に反する。従って A が 1 のとき link=1、writer_version=1 となり 1<=1 が成立し、両 copy load は 1 を読む。各 reader の読み値の組は、local=0 で link=0、local=0 で link=1、local=1 で link=writer_version=copy[0]=copy[1]=1 の三通り。二人の組合せはいずれも、それぞれの section を copy_id の store 前、その store の後で P の前、または P の後に置く順次実行で実現できる。根拠は Lahav et al., Repairing Sequential Consistency in C/C++11, §3.1–3.2、Definition 1 と Proposition 1、および references/preflight/dartagnan/rc11.cat の sw、hb、eco、coherence1。https://doi.org/10.1145/3062341.3062352",
+    "limitations": "証明は指定の初回 commit announce の擬似コードと RC11 抽出に適用される。追加公開、欠番、版周回、reader section 間の再利用、writeback と後続の commit version 更新、原実装の quiescence と進行性は範囲外。論文の訂正文が扱う SC の PSC 条件は、このケースに SC 操作がないため結論に影響しない。モデル検査器、コンパイル、実機試験による確認は行っていない。",
+    "model_asset_id": null
+  }
+}

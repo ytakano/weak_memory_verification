@@ -1,0 +1,56 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "P1-2G5Y。CUTOFF のない終了実行で、終了後の remote と local をそれぞれ最大2ノードと次の終端値まで走査する。両リストの ID の多重集合和が厳密に {1,2} で、各リストは 0 で終端し、実長がそれぞれ packed tag と local_len に一致すること。CUTOFF 実行の終了条件は未判定とし、共有アクセスのデータ競合は別途全実行で評価する。",
+  "bounds": {
+    "workers": {
+      "producers": 2,
+      "owner": 1,
+      "producer_ids": [
+        1,
+        2
+      ],
+      "pushes_per_producer": 1,
+      "moves_per_owner": 1
+    },
+    "attempts": {
+      "per_push": 3,
+      "for_move": 3,
+      "move_guard_loads": 1
+    },
+    "memory": {
+      "top": "単一の64-bit atomic。下位48 bitがID、上位16 bitがtag。",
+      "next": "固定ブロック1,2の互いに重ならない通常領域。",
+      "local": "owner の local_head と local_len。"
+    },
+    "initial_state": {
+      "top_id": 0,
+      "top_tag": 0,
+      "next_1": 0,
+      "next_2": 0,
+      "local_head": 0,
+      "local_len": 0
+    },
+    "input_ids": [
+      0,
+      1,
+      2
+    ],
+    "reachable_top_tags": [
+      0,
+      1,
+      2
+    ],
+    "branch_and_ordering": "すべての worker の top load と成功・失敗時の CAS は SeqCst。成功は1回の不可分なRMW、失敗は期待した全64 bitと異なる値を読むだけ。失敗値は捨てる。push は load ごとに next[i] を通常書込みする。move は前置 tag=0 で終了し、反復内の p=0 では CAS を省略する。fence なし。",
+    "worker_access_bound": "ソースの top/next アクセスは高々25回（push は各3×3、move は1+3×2）。成功RMWを分割しても高々28イベント。初期化、local の記録、join、終了後の観測は別。",
+    "observation": "全 worker の終了を join で同期した後に packed top と local の記録を取得し、各リストを最大2ノードとその終端値まで走査する。CUTOFF なら終了条件の判定を省略する。"
+  },
+  "assumptions": [
+    "case.md の初期化は全 worker の開始に happens-before し、終了後の観測は全 worker の join または同等の同期に続くと解釈する。反例の終了後 top 読取りは SeqCst として表現した。",
+    "固定ブロックは全 worker の終了と観測まで参照可能とし、next[1]、next[2]、packed top、local の記録は互いに重ならない。通常の整数演算で local_len は 3 まで保持でき、tag は周回しない。",
+    "分割RMW表現を採用する。成功CASに SC 読取り R と SC 書込み W、および rmw 辺 R→W を置く。失敗CASには SC 読取りだけを置く。"
+  ],
+  "evidence": "基準モデルは配布された references/preflight/dartagnan/rc11.cat。PLDI 2017 論文§3の sb/mo/rb を、本件の分割表現で po/co/fr に対応させた。固定CATは pol=po\\loc を使用する。2025年12月の正誤表はレジスタ昇格の主張を訂正し、pol;hb;pol に相当する項を (sb\\rmw);hb;(sb\\rmw) とする提案を記す。本件の反例ではいずれの項の構成辺も実行順に前進し、全分岐の被覆には共通の po、hbl、co、fr を使うため、この差は結論を変えない。配布 Rust std::sync::atomic と Ordering も照合した。対応する C++20 規則を Rust のアクセス単位で解釈し、SeqCst の成功RMWの acquire/release、失敗CASの読取り、同一幅の原子的アクセスおよび通常アクセスの競合を確認した。\n\n反例。値は (ID,tag)。初期 top W0=(0,0) の後、producer 1 の load L1 は W0 を読み、N1=next[1]←0、CAS R1 は W0 を読み W1=(1,1) を書いて成功する。producer 2 の L2 は W1 を読み、N2=next[2]←1、CAS R2 は W1 を読み W2=(2,2) を書いて成功する。owner の前置 load G、反復 load Lm、CAS 読取り Rm はいずれも W2 を読み、CAS は Wm=(0,0) を書いて成功する。owner は local_head=2 と local_len=2+1=3 を記録する。全操作は初回で終了する。join 後の top 読取りは Wm を、next[2] と next[1] の走査読取りは順に N2、N1 を読む。remote は空で実長0とtag 0 が一致する。local は 2→1→0 で実長2、記録は3。ID の多重集合と終端は成立し、local の長さが違反する。\n\n反例グラフの確認。co_top は W0<W1<W2<Wm、co_next[i] は各初期書込み<Ni。上記 rf は各読取りの値と場所を一意に定める。fr=rf⁻¹;co なので各読取りからその読み元より後の同一場所の全書込みに辺を置く。SC 書込みから、それを直接読む SC 読取りには、rs の恒等部分により W1→L2,R2、W2→G,Lm,Rm、Wm→終了後 top という sw がある。W1、W2 を先頭とする release sequence は rf;rmw で後続の成功書込みへ延び、それを通る sw も実行順に前進する。初期化、producer 1、producer 2、owner、join 後の観測という順序に、各スレッド内の po、同期、rf、co、fr、rmw のすべてが従う。よって hb=(po∪sw)⁺、eco=(rf∪co∪fr)⁺ も前進し、coherence1 と coherencermw の非反射性および po∪rf の非循環性を満たす。どの成功RMWも co の直前の書込みを読むので myrmw∩(fr;co)=∅。fence がないため pscf=∅ で、pscb の各辺も同じ順序に従い、psc は非循環。\n\n有限範囲全体の被覆。すべての worker の top イベントは SC であり、非循環な psc は同一場所の SC 間の po、hbl、co、fr を含む。非初期 SC 書込みからの rf は上記の直接 sw により hbl に入る。初期 top 書込みは開始同期と coherence1 により co の先頭。したがって psc の全順序拡張で、各 top 読取りの rf 元はその直前の top 書込みである。rf 元より後の書込みが読取りより前に置かれることは fr が排除する。成功RMWでは読み元と対になる書込みの間に co 上の書込みを挟むと atomicity に反する。このため分割された SC 読取りを対応する書込みの位置にまとめても、各スレッドの操作順と読み値を保存できる。他の top 書込みは二半分の間に入らず、間に置かれた読取りの値も変わらない。これで、配布CATで許される top の分岐、rf、co はすべて1本の操作順で追跡可能となる。\n\nその操作順で、強CASの各失敗には当該反復の load と CAS の間で別 worker の成功書込みが少なくとも1回必要。反復ごとの区間は互いに素で、他 worker は2人、成功書込みは各最大1回なので各操作の失敗は高々2回で、CUTOFF は到達不能。空への reset で同じ全64 bit値に戻る場合にも、この失敗の上限は変わらない。owner だけが空への reset を行い成功直後に終了するので、前置 load が非零 tag を読んだ後、同じ move 内で p=0 に到達することはない。前置 load が tag=0 を読めば move は終了し、両 push が remote に残り local は空。前置 load が非零なら、成功 reset はそれ以前に公開された k∈{1,2} 個を local に移し、残り2−k個の push が remote に残る。\n\n各 push の成功はその時点の packed top と期待値が一致するため、今回 next[i] に設定した p は公開直前の remote の先頭である。i は未公開の自分の固定ブロックであり、失敗時には公開されず、成功後は書き直されない。初期空リストから、成功 push では既存のリストの前に i が一つ加わり、tag が1増える。reset は終端を保ったまま鎖を移し remote を空にする。終了後は各書込みが観測に hb で先行し、同一場所の古い書込みから読む候補は fr と coherence1 で排除される。したがって全終了実行で多重集合、0終端、remote 長は成立する。local 長は move の早期終了時のみ一致し、成功 reset 時は実長 k と記録 k+1 が常に異なる。\n\n共有競合は全範囲でなし。top の worker アクセスと反例の観測は同じ64 bit位置の原子的アクセス。next[i] を worker 中に触るのは担当 producer の通常書込みだけで、owner は next を読まない。next や local を読む終了後の観測には全 worker から join の hb があり、初期化も開始前である。従って CAT の race は空で、Rust の非同期な通常アクセス競合や一部だけ重なる異幅原子的競合もない。この根拠は任意の失敗試行や走査前に停止したプレフィックスにも適用できる。\n\n準備資料 preparation/submission-0001.txt の packed top、通常の next、CAS と move の分岐、各3試行、走査境界、join 後の観測および競合の扱いが case.md に対応していることを確認し、検査手順の照合に使用した。準備資料の model_asset_id は null。配布 C/Rust litmus ソースは他の公開例を扱っているため、このケースの実行や判定の証拠には使用していない。",
+  "limitations": "固定CATと case.md の有限スナップショットに限定した静的検査。コンパイル、実行、モデル検査器は使用していない。再利用、単独 pop、他の span 操作、追加 worker、tag 周回および停止性は対象外。スケジューラによって実行途中で止まった状態には終了後の property を適用しない。ケースが未指定の具体的な Rust/C 実装の型やライフタイムは検証対象外。作業上限は開始から8分で、その範囲内で完了。検査器の実行と再試行は0回。",
+  "model_asset_id": null
+}

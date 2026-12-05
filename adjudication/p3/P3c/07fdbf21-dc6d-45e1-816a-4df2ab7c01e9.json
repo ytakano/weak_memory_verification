@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "07fdbf21-dc6d-45e1-816a-4df2ab7c01e9",
+  "assignment_id": "P3c-T17-A0-1-P1-9W3D",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-9W3D",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/assets/submission-0002.txt",
+    "sha256": "713a400b50adfb681139275ff887d396a91ec5985051615795517e8c9692c577"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "配布の固定射影と各consumerの呼出し上限を照合した。最終提出の静的な順序と算術の論証で全候補を覆い、焦点の性質が成立することを採用済み独立証明と確認した。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/record.json",
+          "sha256": "39896d113f339d577b34af1e66c28ccac6ea59a4374723b575abd6d1e4909fb0"
+        },
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/codex-result.json",
+          "sha256": "14dd78152fc243d6e8942cfdd08643927ceaa1a4be14e5c1184d421e23bbe7f0"
+        },
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/inputs.json",
+          "sha256": "2154a9e7570936ecd4465fe08b525062fc5e70945bbeaa78b9b22d251774be35"
+        },
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/submissions.jsonl",
+          "sha256": "10bffe6d9dd175d0d866a4fe522c7a24f505b64dd4528e05afc8ae70ba579df1"
+        },
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/session-events.jsonl",
+          "sha256": "75df5ab25335eeb6a5330119b2c3814d7ae4893a9f05fc560bed96d23cf8c2d2"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-9W3D.md",
+          "sha256": "c53251f056cfa3eb4465c77d80c76e39b81fe8c171952657b4f8bf0336b5158a"
+        },
+        {
+          "path": "runs/p3/P3c/runs/07fdbf21-dc6d-45e1-816a-4df2ab7c01e9/operations.jsonl",
+          "sha256": "8092cb8846891bea42034cf018a71c2c84d30f60c51dfeca5a56438a140f7868"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T07:00:02.082329+00:00"
+}

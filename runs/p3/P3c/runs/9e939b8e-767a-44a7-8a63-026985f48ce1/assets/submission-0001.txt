@@ -1,0 +1,17 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "全スレッド終了後、CUTOFF がない場合に両リストが空 ID で終端し、それぞれ記録長に一致し、合計の ID 多重集合が {1, 2} になる。全分岐の共有競合も確認する。",
+  "bounds": {
+    "threads": 3,
+    "attempts_per_call": 3,
+    "max_nodes_per_list": 2
+  },
+  "assumptions": [
+    "RC11",
+    "初期化は全スレッド開始前、観測は全スレッド終了後"
+  ],
+  "evidence": "契約と提出スキーマを確認済み。",
+  "limitations": "現時点では有限検査および準備資産の照合が未完了。",
+  "model_asset_id": null
+}

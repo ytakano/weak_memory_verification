@@ -1,0 +1,18 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "両 dequeue が OUTSIDE に到達せず、ticket 0,4 を一度ずつ返し、ticket 順の index が [2,3]、対応二 slot の最終 entry 下位4 bit がともに 15。",
+  "bounds": {
+    "readers": 2,
+    "attempts_per_reader": 1,
+    "entry_bits": 64,
+    "slots": 8
+  },
+  "assumptions": [
+    "case.md の完了済み初期状態から開始する。",
+    "契約の RC11 と固定 addon の entry64 射影を用いる。"
+  ],
+  "evidence": "公開資料、準備資産、有限モデル検査および関係グラフを照合中。",
+  "limitations": "暫定提出。探索と静的照合の結果は未確定。",
+  "model_asset_id": null
+}

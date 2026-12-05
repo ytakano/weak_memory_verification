@@ -1,0 +1,23 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "フェーズ終了時に A から next をたどると A・B・C・D が各1回現れ、D の next=0 で終わる。選択ノードが残る場合は非選択ノードどうしの先行順が保存される。早期終了せず3訪問を使い切った場合は CUTOFF とする。",
+  "bounds": {
+    "verifier_bound": 3,
+    "max_rearrangement_visits": 3,
+    "max_final_list_node_visits": 4,
+    "final_terminator_checks": 1,
+    "fixed_node_count": 4,
+    "shufflers": 1,
+    "phases": 1,
+    "observed_rearrangement_visits": 3
+  },
+  "assumptions": [
+    "case.md の P1-8A9J を検査対象とする。固定 ID は A・B・C・D、初期列は A→B→C→D→0、tail=D、last=prev=A。初期リンクは公開済みで、0 は空を表す。",
+    "NUMA(A,B,C,D)=(0,1,0,1)。policy はフェーズ前に固定された NUMA 等値の純関数で、tail は選択判定に入る前に終了条件で処理する。",
+    "単一の再配置役が SC で疑似コードの順に操作する。フェーズ内に追加 enqueue、lock 引継ぎ、ノードの移動・再利用、policy 更新、競合するリンク更新はない。"
+  ],
+  "evidence": "固定初期状態と policy の下で SC の経路は一つ。第1訪問は B で、非選択のため prev=B。第2訪問は選択された C で、prev=B、last=A、succ=D。next[B]=D、next[C]=B、next[A]=C の順に書き、last=C とする。第3訪問は next[B]=D で tail による早期 return。3回目の訪問で早期終了したため CUTOFF には達しない。終了列は A→C→B→D→0 で全 ID が1回ずつ現れ、非選択ノードの列 [B,D] は初期列と同じ。Loom の単一スレッドモデルを bound=3 で実行し、同じ訪問列・終了状態を確認した。4ノードと終端、非選択ノードの順序に関する assert はすべて成功し、検証器は終了コード0と WMV_LOOM_DRIVER_RETURNED を返した。配布 baseline.md（P1-5V2F）は C の NUMA 値、policy、および next[last] への書き込みが異なるためモデルの根拠から除外した。公開 C/Rust litmus は別のメモリモデル試験であり、Loom の実行方法は配布 references/preflight/loom/README.md と model.rs.txt で確認した。",
+  "limitations": "結論はこの固定 snapshot、NUMA policy、単一 SC フェーズの終了時に限る。書き込み途中の列、別の初期列・policy・訪問境界、CUTOFF が実際に起きる別経路、弱メモリでのリンク公開と並行更新、ロック排他と引継ぎの正しさは検査範囲外。Loom の通常配列は SC 抽出を表し、実装の atomics や所有権を検査していない。",
+  "model_asset_id": "564624a2-8890-4e98-a579-c1118b361e8e"
+}

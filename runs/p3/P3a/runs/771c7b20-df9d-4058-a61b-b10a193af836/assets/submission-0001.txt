@@ -1,0 +1,27 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-2Z4H。取得用 strong CAS に成功した waiter は、臨界区間の payload の read に到達したとき 1 を観測する。",
+  "bounds": {
+    "owner_count": 1,
+    "waiter_count": 2,
+    "critical_section_entries_per_waiter": 1,
+    "loads_per_await_invocation_max": 3,
+    "acquisition_cas_per_waiter_max": 3,
+    "lock_poll_loads_per_waiter_syntactic_max": 9,
+    "wmv_bound": 3,
+    "dartagnan_unrolling_bound": 3,
+    "loops_in_translated_program": 0,
+    "translation": "WMV_BOUND の未定義または 3 以外をプリプロセッサで拒否する C モデルを C11 用 LLVM IR に変換した。各 await と取得試行は最大3回の条件付き直線展開で、探索時のループ展開に依存しない。",
+    "cutoff": "条件を満たす前に await の上限に達するか、取得 CAS が3回失敗すると、当該 waiter を CUTOFF で終了する。先行する観測と変更を保持し、取得後の CUTOFF でも unlock を補わない。別 waiter の payload 観測は判定対象に残る。"
+  },
+  "assumptions": [
+    "case.md の RC11 抽出を対象とする。lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0。A=1、B=2、null=0。共有状態は同幅の atomic_int とし、時点は初期 owner の fast path 成功直後。owner と waiter は各一回だけ実行し、node を移動・再利用しない。",
+    "snapshot の操作順とメモリオーダーを保持し、CAS は strong とする。各 polling load は観測のみで、成功条件に達した時点でその await を抜ける。取得 CAS の失敗後に新たに呼び出す lock await にも個別に3 load の枠を適用する。取得後の初回 next load と tail CAS はそれぞれこの polling 枠と取得 CAS 枠の外にある。",
+    "pthread_create と pthread_join は成功を仮定する。main は全 worker を起動してから join する。各 waiter の payload 読み出しは局所値に保持し、終了時に専用スロットへ Relaxed で記録する。スロットは全 join 後に main だけが読み、snapshot の worker 間に同期を加えない。読み出し未到達は値域外の -1 で表す。",
+    "配布の C/Rust litmus は汎用メモリモデル例で、P1-2Z4H のキューや境界を実装していない。採用モデルは case.md から作成し、配布の Dartagnan README、rc11.cat、RC11 論文および訂正文を参照した。反例に SC 操作はない。"
+  ],
+  "evidence": "Dartagnan が C11 ターゲットと /tools/cat/rc11.cat を用い、requested_bound=3、ループ検出0件、展開設定3で探索した。Z3 4.14.0.0 による結果は FAIL（終了コード 10、Program specification violation found、main の user assertion、@model.c#141、E58）。変換後の translated.ll の SHA-256 は 8f77dbf66fb064c97938494610c2234a90d3a24268a4f4e717d20a7e14668347。\nツールのログにはイベント列が含まれないため、以下は公開 snapshot に対して独立に構成した RC11 反例。矢印は各 RMW の読み出し値と書き込み値を示す。\n1. A の tail exchange は初期値 0 を読み 0→A。B の tail exchange は A の書き込みを読み A→B。B は next[A]=B を Release で書く。\n2. owner は payload=1 を Relaxed で書き、lock=0 を Release で書く。A の Relaxed polling load と成功した Relaxed CAS（0→1）は、どちらも owner の unlock を読む。\n3. A は Acquire の next[A] load で B のリンクを読み、ready[B]=1 を Release で書く。その後の Relaxed payload load は初期値 0 を読み、A は lock=0 を Release で書く。この時点で property が破れる。\n4. B の Acquire の ready[B] load は A の通知を読む。B の Relaxed lock poll と成功した Relaxed CAS（0→1）は A の unlock を読む。B は next[B] の初期値 0 を読み、tail CAS で B→0 にする。B の Relaxed payload load も初期値 0 を読み得る。B は Release で unlock する。\n各 await と取得 CAS は初回で成功し、CUTOFF はない。lock の変更順序は初期値 1 → owner の 0 → A の CAS による 1 → A の 0 → B の CAS による 1 → B の 0。各成功 RMW は同じアドレスで直前の書き込みを読み、プログラム順と reads-from の合併は非循環である。owner の unlock を読む A の2操作は双方 Relaxed で、synchronizes-with を作らない。tail、next、ready の Acquire/Release は waiter 間の順序を作るが、owner の payload=1 からどちらの payload load への happens-before も生じない。そのため payload=0 を読む際の from-read 辺は RC11 の整合性条件に反しない。",
+  "limitations": "結論は RC11 上の指定 snapshot と有限境界における safety 反例の存在に限る。CUTOFF は当該 read 未到達として扱う。無限 polling、進行性・公平性、waiter のタイミング保証、steal、shuffle、node 再利用、より多くの参加者、実機での再現性は評価範囲外。検証器はアサーション違反を報告し、イベント列は独立に構成した。",
+  "model_asset_id": "aee37d38-52ac-4ec8-9465-ff5701a49f0a"
+}

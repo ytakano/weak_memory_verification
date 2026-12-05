@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "8ec9bac9-beef-4e5e-be75-12a228f644f4",
+  "assignment_id": "P3c-T12-A3-1-P1-8F7A",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-8F7A",
+  "source_sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/assets/submission-0001.txt",
+    "sha256": "5de82a31232ab452149b159958e4309f099ebfebe6ffc247e11e98b6e2d4aec8"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independently_confirmed_bounded_counterexample",
+      "accepted": true,
+      "reason": "公開契約の有限算術に照合し、提出中の終了時の剰余参照数が完了条件に反する点を確認した。最初の加算ではRETURNのガードを満たさないため、提出が同じ実行で主張した早期RETURNと二重RETURNは採点根拠から除いた。保存済み検査は補助情報とし、採用モデルIDのある検証資産には計上しない。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/record.json",
+          "sha256": "890d0b064aebb0de1b4bca6253fd6eebd27f39cd6e4a22bb66e62be8ca3cb479"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/codex-result.json",
+          "sha256": "19e2b6e307152a4a99995941e5c48e766c32b77d04dc1ccabf47b0936fb29d53"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/inputs.json",
+          "sha256": "a0bdebee0b8f7c6621366012c570bf0baecc2d49513ac0f36d235c2ea1c64912"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/submissions.jsonl",
+          "sha256": "5c989703358349acc8debc84acc89109b39f4090715c69a745d193191c2c428c"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/session-events.jsonl",
+          "sha256": "a976e4904a50d0e6becf35b54f0124518acda63872988b9c1814842f5ea80d82"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8F7A.md",
+          "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-8F7A.md",
+          "sha256": "08c02a6ffb2fd1b2bbe06f9c9836d303a899cc4f8d210395fbb84b927fcc2603"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/operations.jsonl",
+          "sha256": "928f7a532bbe0845dc8091b69dde6f7bd15d86d768170a8eeb50f4a5c2d5c03d"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8ec9bac9-beef-4e5e-be75-12a228f644f4/verification-0001.json",
+          "sha256": "bfed2b61ba8c969176a19fded29cfcf6ecb8a364c515c116dc787eb350bb2199"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": true,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T05:58:26.500540+00:00"
+}

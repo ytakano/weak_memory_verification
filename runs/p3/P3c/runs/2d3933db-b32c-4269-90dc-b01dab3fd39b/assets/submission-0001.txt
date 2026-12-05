@@ -1,0 +1,1 @@
+{"summary":"RC11向け準備中。基準ケースは reader 2、reclaimer 1、slot 2、各 slot の弱CAS最大3試行、64-bit剰余のrefs、3 tokenの原子的な局所返還記録を対象とする。RETURN時の両exchangeからのhbと高々一度を全実行で検査し、CUTOFFのない完了実行のみ厳密に一度、refs=0、batch一括返還を検査する。変換・実効境界の照合とモデル採用は確認中。","model_asset_id":null}

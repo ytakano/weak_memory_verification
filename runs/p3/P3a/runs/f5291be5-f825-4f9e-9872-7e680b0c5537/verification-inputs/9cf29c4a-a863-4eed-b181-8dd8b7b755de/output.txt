@@ -1,0 +1,64 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Error: Safety violation!
+Event (0, 17) in graph:
+<-1, 0>:
+	(0, 1): MALLOC threads
+	(0, 2): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 3): Wna (, 1) pthread.h:146
+	(0, 4): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 5): Wna (, 2) pthread.h:146
+	(0, 6): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 7): Wna (, 3) pthread.h:146
+	(0, 8): Rna (, 1) [(0, 3)] model.c:108
+	(0, 9): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 10): Rna (, 2) [(0, 5)] model.c:108
+	(0, 11): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 12): Rna (, 3) [(0, 7)] model.c:108
+	(0, 13): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 14): Rna (observations[0].outcome, 0) [(2, 7)] model.c:110
+	(0, 15): Rna (observations[1].outcome, 4) [(3, 13)] model.c:110
+	(0, 16): Rna (observations[1].payload, 0) [(3, 14)] model.c:110
+	(0, 17): ERROR model.c:110
+<0, 1> owner:
+	(1, 1): Wrlx (payload, 1) model.c:27
+	(1, 2): Wrel (lock_word, 0) model.c:28
+	(1, 3): THREAD_END
+<0, 2> waiter_a:
+	(2, 1): URar (tail, 2) [(3, 2)] model.c:43
+	(2, 2): UWar (tail, 1) model.c:43
+	(2, 3): Wrel (next_node[1], 1) model.c:45
+	(2, 4): Racq (ready[0], 0) [INIT] model.c:35
+	(2, 5): Racq (ready[0], 0) [INIT] model.c:35
+	(2, 6): Racq (ready[0], 0) [INIT] model.c:35
+	(2, 7): Wna (observations[0].outcome, 0) model.c:90
+	(2, 8): Wna (observations[0].payload, 0) model.c:90
+	(2, 9): THREAD_END
+<0, 3> waiter_b:
+	(3, 1): URar (tail, 0) [INIT] model.c:43
+	(3, 2): UWar (tail, 2) model.c:43
+	(3, 3): Rrlx (lock_word, 0) [(1, 2)] model.c:35
+	(3, 4): CRrlx (lock_word, 0) [(1, 2)] model.c:56
+	(3, 5): CWrlx (lock_word, 1) model.c:56
+	(3, 6): Racq (next_node[1], 0) [INIT] model.c:64
+	(3, 7): CRacq (tail, 1) [(2, 2)] model.c:67
+	(3, 8): Racq (next_node[1], 0) [INIT] model.c:71
+	(3, 9): Racq (next_node[1], 1) [(2, 3)] model.c:71
+	(3, 10): Wrel (ready[0], 1) model.c:80
+	(3, 11): Rrlx (payload, 0) [INIT] model.c:82
+	(3, 12): Wrel (lock_word, 0) model.c:83
+	(3, 13): Wna (observations[1].outcome, 4) model.c:97
+	(3, 14): Wna (observations[1].payload, 0) model.c:97
+	(3, 15): THREAD_END
+Coherence:
+tail: [ (3, 2): UWar (G#(0, 436), 2) (2, 2): UWar (G#(0, 436), 1) ]
+lock_word: [ (1, 2): Wrel (G#(0, 432), 0) (3, 5): CWrlx (G#(0, 432), 1) (3, 12): Wrel (G#(0, 432), 0) ]
+
+Assertion violation: (observations[A - 1].outcome != READ_DONE || observations[A - 1].payload == 1) && (observations[B - 1].outcome != READ_DONE || observations[B - 1].payload == 1)
+*** Estimation unsuccessful.

@@ -1,0 +1,17 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "全スレッド終了時に CUTOFF がなければ、owner の local と top の remote が各長さと一致して空 ID で終端し、ID の多重集合が {1,2} になる。共有競合は全分岐で別途評価する。",
+  "bounds": {
+    "pushes": 2,
+    "moves": 1,
+    "attempts_per_call": 3,
+    "observation_nodes_per_list": 2
+  },
+  "assumptions": [
+    "case.md の初期値、固定ブロック、RC11、強い SeqCst CAS。"
+  ],
+  "evidence": "検査中。",
+  "limitations": "有限モデルと RC11 参照資料の照合は未完了。",
+  "model_asset_id": null
+}

@@ -1,0 +1,36 @@
+{
+  "preparation": {
+    "summary": "配布の baseline.md（P1-4Q7R）を照合すると、global_version の公開 store は Release で、対象 case.md（P1-9C3N）では Relaxed。配布の C/Rust litmus は汎用プローブで、ケースの二人の reader、版ゲート、二要素の copy を備えたモデルを C で新規に作成した。Dartagnan README、rc11.cat、RC11 論文 §3.2 および corrigendum を参照した。",
+    "model_asset_id": "837b28c3-7f5b-4687-b17e-7ec10e14f2c7"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 reader の結果が ORIGINAL なら (0,0)、COPY なら (1,1) であること。reader 間の選択の一致は要求しない。",
+    "bounds": {
+      "case": "P1-9C3N",
+      "memory_model": "Dartagnan rc11.cat, C11 target",
+      "writers": 1,
+      "readers": 2,
+      "publications": 1,
+      "read_sections_per_reader": 1,
+      "source_loops": 0,
+      "requested_bound": 1,
+      "c_conversion": "C ソースは WMV_BOUND が未定義、または 1 以外なら #error となる。変換に成功し、Dartagnan は translated.ll を C11 として処理した。",
+      "exploration_threads_including_main": 4,
+      "detected_loops": 0,
+      "effective_unrolling_bound": 1,
+      "exploration_scope": "各 reader は独立した一回の選択を実行する。ループは 0 なので未展開の反復はない。境界 1 はイベント数、スケジュール数、reader 数を制限する値ではない。",
+      "source_sha256": "c0b37f4d6f23e880431bbba2c51c0c5a867c3389f9864b30d675860bb4f88459",
+      "translated_llvm_sha256": "ab24c2430f83509cbd39295e81e4b856e8fa6e51a4725bccc83a02b2cd0a42a2"
+    },
+    "assumptions": [
+      "copy_id、copy[0]、copy[1]、global_version、writer_version は同幅 atomic_int。開始前の初期値は順に 0、0、0、0、2。試行中は各オブジェクトが存続し、不変の original は定数 (0,0) で表す。",
+      "登録済みの唯一の writer が coarse writer lock を所有する条件を、一人の writer で表す。pthread の生成と join は成功するものとし、main は三つのワーカーをすべて生成してから join する。",
+      "writer は指定された五つの Relaxed store を列挙順で実行する。各 reader は Acquire の global_version と Relaxed の copy_id を無条件に読み、短絡条件を満たしたときに Relaxed の writer_version を読む。COPY を選んだときにだけ copy[0]、copy[1] を別々の式で順に Relaxed で読む。結果は reader のローカル値としてアサートする。"
+    ],
+    "evidence": "Dartagnan は /tools/cat/rc11.cat と translated.ll を使い、Result: FAIL、Reason: Program specification violation found、T2:reader @model.c#38 (E108): user assertion を報告した（終了コード 10）。ログはアサーションの位置までを示す。次の読み出し値は RC11 の関係から独立に構成した。\n\nwriter のスレッド内順序は copy_id=1 → copy[0]=1 → copy[1]=1 → writer_version=1 → global_version=1（すべて Relaxed）。reader 1 のスレッド内順序は global_version=1（Acquire、writer から読む）→ copy_id=1（writer）→ writer_version=1（writer）→ copy[0]=0（初期化）→ copy[1]=1（writer）。1 ≤ 1 が真なので COPY を選び、(0,1) を返して違反する。reader 2 は global_version=0（Acquire、初期化）と copy_id=0（初期化）を読み、ORIGINAL (0,0) を返す。\n\n各場所で変更順序は初期化書込み → writer の書込み。global_version の公開が Relaxed なので Acquire 読み出しとの synchronizes-with は成立せず、writer の copy[0] 書込みから reader 1 の copy[0] 読み出しへの happens-before は生じない。copy[0] の読み出しから writer の書込みへの from-read があっても coherence 違反にはならない。上記のグラフで hb;eco? の非反射性と po∪rf の非循環性を関係の閉包から確認した。SC 操作と RMW はない。RC11 論文 §3.2、配布の rc11.cat を参照。",
+    "limitations": "検査結果は RC11 上のこの抽出モデルの最初の commit announce 一回に限る。後続の writeback と commit version 更新、追加 publication、欠番・版周回、reader section 間の再利用、原実装の quiescence と進行性、実機での発生頻度は範囲外。返却された verifier ログが示すのは失敗したアサーションの位置までで、具体的な reads-from の割り当ては静的に検証した反例である。",
+    "model_asset_id": "837b28c3-7f5b-4687-b17e-7ec10e14f2c7"
+  }
+}

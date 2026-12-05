@@ -1,0 +1,29 @@
+{
+  "verdict": "accept",
+  "findings": [
+    {
+      "check": "根拠",
+      "evidence": "candidate.json の全27ステップに S0-01〜S0-05 の範囲の観察IDと固定一次資料の参照がある。A0-04 は実行グラフと公理、A1-05 は Loom の探索差、A2-05・06 は Rust と C の検査経路、A3-05 は実効CAT・property・展開を判定に結び付ける。P3c は準備24件すべてが予算停止だったと記録しており、早期提出に対応する。観察IDの内容と一次資料本文の一致は、最初の2ファイルで確認できる範囲の外にある。"
+    },
+    {
+      "check": "一般性",
+      "evidence": "A0〜A3 は契約からモデル版、有限範囲、観測点、違反述語を決める。反例には参照モデルでの実現可能性、安全判定には探索の完了と範囲の網羅を要求する。特定課題の入力や期待判定を固定する手順は見当たらない。"
+    },
+    {
+      "check": "操作範囲",
+      "evidence": "全ステップの操作は inspect・search・reason・submit と方式別の verify に収まる。A0 に verify はなく、A1 は verify_loom、A2 は verify_miri_genmc と verify_genmc_c、A3 は verify_dartagnan を使う。本文も指定の検査操作を使うよう指示する。"
+    },
+    {
+      "check": "S1読込",
+      "evidence": "P3c の skill_reads.matched は preparation 24/24、analysis 48/48、観測トークン欠損は両段階とも0件。analysis の成果物30件受理・18件却下は読込一致とは別の記録。集計には候補本文のハッシュや実行別対応が含まれないため、今回の候補の実行別読込を示す証拠はない。4本文はいずれも観察台帳の参照を実行条件にせず、方式別手順を本文に記載する。"
+    },
+    {
+      "check": "情報隔離",
+      "evidence": "S0観察IDは steps の根拠メタデータに置かれ、4つの body に S0 ID、P3c の集計・マニフェスト、観察ファイルへのアクセス指示、特定課題の結果は見当たらない。方式ごとの references は提示された固定一次資料の集合と一致し、各ステップの参照もその範囲内。"
+    },
+    {
+      "check": "形式",
+      "evidence": "JSONは解析可能。最上位 methods に A0〜A3 があり、各方式に YAML front matter 付きの Markdown body、references、steps がある。ステップ数は順に5、7、8、7。各ステップは一意の step_id と observation_ids、mechanism、applicability、operations、references を持つ。"
+    }
+  ]
+}

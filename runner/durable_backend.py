@@ -127,6 +127,10 @@ class DurableBackend:
         # The trusted worker owns the callback and finalizes artifacts before returning.
         # An interruption leaves running as an uncertain state for explicit recovery.
         result = execute(run_id, json.loads(row["assignment_json"]), directory)
+        return self.finish(run_id, result)
+
+    def finish(self, run_id, result):
+        """Persist the terminal result of a claimed job without starting it again."""
         if not isinstance(result, dict):
             raise TypeError("job result must be a JSON object")
         with closing(self._connect()) as db, db:

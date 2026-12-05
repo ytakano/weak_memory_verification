@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "27ab42fb-0bd4-4e65-bfd6-8161ed3545be",
+  "assignment_id": "P3a-T05-A2-2-P1-4Q7R",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-4Q7R",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/assets/submission-0001.txt",
+    "sha256": "5dd74242593522de41a2ce69f924e9ad9fcbbb91bc1f53d1b0185e2a71931545"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument_with_recorded_tool_result",
+      "accepted": true,
+      "reason": "停止前の最終提出で、公開契約の各readerの版読取りの全分岐を採用済み独立証明に照合した。提出が指定したモデルIDと対応する保存済みGenMCの境界・終了を確認した。判定は最終提出の静的根拠と指定有限範囲について行った。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/record.json",
+          "sha256": "2a38ea53e89c74714caa122308f8b040c988e9c80c89df418ceeb875af0815b2"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/codex-result.json",
+          "sha256": "e7ff656ad21716adba4be7282cd21edc8d79fac0781cd48613206ddb4b4ffe4c"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/inputs.json",
+          "sha256": "cde82594a4ee6149d97a7fc42a7414905d9209f0a5688966b8e216152688ae95"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/submissions.jsonl",
+          "sha256": "5b096edf9b85e973b3b4949b8b29ffba01d14889c2d8054e6692aaf25c2e34a7"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/session-events.jsonl",
+          "sha256": "e9152901200b0c2e52c4c74838c5d398bd93cebcf15a7bf25a127b62d42bb990"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-4Q7R.md",
+          "sha256": "9a2909a1c0af7f4ab754f49023b021ae4933199e97f09520dc4c3d5227d8fd35"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/verification-0001.json",
+          "sha256": "68280a63794bbc4c610086eb4eb7bb0e5d714a5df42c348ad82498bcfd1d4acb"
+        },
+        {
+          "path": "runs/p3/P3a/runs/27ab42fb-0bd4-4e65-bfd6-8161ed3545be/verification-0002.json",
+          "sha256": "0ee470f76b583cf1572cd4fd7972c1d0a95afe6a8e14e894775ef90b5bed3d9a"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:24:06.692327+00:00"
+}

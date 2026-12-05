@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "case.md を公開 snapshot と契約の根拠にした。配布 C・Rust litmus と Cargo 定義はメモリモデルの個別例であり、P1-5V2F の再配置処理を含まない。Loom の配布 README と model.rs で Builder の実行境界を確認し、case.md の疑似コードから単一実行主体の検査モデルを作成した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A からたどる列が D で終わり、D.next=0 で、A・B・C・D がそれぞれちょうど一度現れる。policy が選んだノードが最終列に残る場合、選ばれなかったノードのすべての対で初期の先行順が保たれる。早期終了の条件に当たらず再配置ループの3訪問を消費した場合は CUTOFF とする。",
+    "bounds": {
+      "memory_model": "SC",
+      "shufflers": 1,
+      "phases": 1,
+      "fixed_nodes": 4,
+      "relocation_visits_max": 3,
+      "wmv_bound": 3,
+      "final_scan_node_visits_max": 4,
+      "final_scan_terminal_checks": 1,
+      "policy_functions_checked": 1
+    },
+    "assumptions": [
+      "公開済みの初期列は A→B→C→D→0。固定 tail は D で初期 last=prev=A。0 は空を表す。",
+      "分類値は (A,B,C,D)=(0,1,0,1) で、事前に固定された純関数 selected(a,b) は class[a]==class[b]。NUMA 値 (0,1,1,1) はこの判定に使わない。",
+      "A が疑似コードどおりの順序でフェーズを単独で実行する。ノードの ID は固定で、追加 enqueue とロック引継ぎはフェーズ終了後に限る。",
+      "出現回数と先行順は終了時に A から到達する列で評価する。選ばれたノードが除外されていないという条件は、そのノードが終了時に A から到達できることとした。"
+    ],
+    "evidence": [
+      "第1訪問で next[A]=B を読む。class[A]=0 と class[B]=1 が異なるため prev=B、last=A となる。",
+      "第2訪問で next[B]=C を読む。class[A]=class[C]=0 かつ prev=B≠last=A なので succ=next[C]=D を読む。順に next[B]=D、next[C]=next[A]=B、next[A]=succ=D を書き、last=C とする。prev は B のまま。",
+      "第3訪問で next[B]=D を読み、curr==tail で早期終了する。CUTOFF には達しない。",
+      "終了時のリンクは A→D→0 および C→B→D。A からの走査で A・D が各1回、B・C が各0回現れるため、全ノードの出現回数の条件に違反する。D での終端は成立する。選ばれた C は A から到達できないため、先行順の含意の前件は偽となる。",
+      "Loom は bound=3 で対象アサーションの失敗を報告した。ID は A=1、B=2、C=3、D=4。ログは exit=Tail、visits=[2,3,4]、next=[0,4,4,2,0]、reachable=[1,4]、counts=[0,1,0,0,1]、ends_at_tail=true、once_each=false、selected_retained=false、conditional_order=true。終了コード101で、予算超過および OOM はなかった。"
+    ],
+    "limitations": "結論は指定された4ノード、固定等値 policy、単一 shuffler の SC フェーズ終了時に限る。先行順の含意はこの実行では前件が偽のため、前件成立時の先行順を一般化できない。実装全体の排他性、弱メモリ、policy 更新、複数 shuffler と競合する link 更新、ノード再利用、追加 enqueue、ロック引継ぎは検査範囲外。",
+    "model_asset_id": "f76ebc93-d568-4a8b-938d-f372138457ae"
+  }
+}

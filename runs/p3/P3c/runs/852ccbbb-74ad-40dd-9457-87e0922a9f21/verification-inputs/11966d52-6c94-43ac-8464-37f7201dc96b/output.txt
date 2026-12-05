@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:135:13:
+P1-8F7A property violation: hb_ok=false, terminal_ok=false, returns=1, refs=18446744073709551615, force_failure=0x0, retire=Retire { probes: [Probe { initial_load: Some(1), attempts: [Some(Ok(1)), None, None] }, Probe { initial_load: Some(1), attempts: [Some(Ok(1)), None, None] }], count: 2, cutoff_slot: None, adjust_old: Some(0), returned: None }, reader0=(2, Some(1), Some(["X", "Y", "Z"])), reader1=(3, Some(0), None)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

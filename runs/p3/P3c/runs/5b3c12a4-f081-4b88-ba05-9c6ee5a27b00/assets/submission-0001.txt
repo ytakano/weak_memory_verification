@@ -1,0 +1,4 @@
+{
+  "summary": "P1-5L1X の公開契約に基づく準備。RC11 を基準とし、2 reader、1 reclaimer、各 slot の弱 CAS 最大3試行、64-bit modulo refs、局所 RETURN 観測を対応付ける。RETURN 時点の両 exchange からの happens-before と高々一度を調べ、CUTOFF 以外の全スレッド終了時に厳密に一度、refs=0、batch 全 token の一括返還を調べる。CUTOFF では終了条件を未判定とする。有限モデルと対応資料は確認中。",
+  "model_asset_id": null
+}

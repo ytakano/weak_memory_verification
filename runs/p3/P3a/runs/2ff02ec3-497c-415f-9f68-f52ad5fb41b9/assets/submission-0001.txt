@@ -1,0 +1,49 @@
+{
+  "preparation": {
+    "summary": "配布の C／Rust litmus を読み、CASE 5 が単一データの Release／Acquire 公開を扱うことを確認した。P1-4Q7R の版判定、copy の2要素、reader 2人を備えたケース固有の実行モデルは配布されていない。配布の rc11.cat は汎用モデル定義として、今回使う sw、hb、coherence の規則を RC11 論文と照合するために参照した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "P1-4Q7R の各 reader は ORIGINAL を選択した場合に (0,0)、COPY を選択した場合に (1,1) を記録する。2人の選択は独立であり、一致は要求しない。",
+    "bounds": {
+      "case_id": "P1-4Q7R",
+      "memory_model": "RC11 の指定された抽出",
+      "phase": "最初の commit announce のみ",
+      "writers": 1,
+      "readers": 2,
+      "publications": 1,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "loops": 0,
+      "noninitial_atomic_stores_by_writer": 5,
+      "atomic_loads_per_reader": {
+        "min": 2,
+        "max": 5
+      },
+      "initial_state": {
+        "original": [
+          0,
+          0
+        ],
+        "copy": [
+          0,
+          0
+        ],
+        "copy_id": 0,
+        "global_version": 0,
+        "writer_version": 2
+      }
+    },
+    "assumptions": [
+      "共有状態のアクセスは同幅の atomic であり、すべての初期化は各 thread の開始に先行する。original は不変で、original と copy の寿命は試行全体を覆う。",
+      "coarse writer lock の唯一の所有者が、擬似コードの順序で5回の store を実行する。検査対象フェーズの書き込みは初期化とこの writer の store に限る。",
+      "reader は擬似コードどおりに評価する。copy_id は条件判定の前に読み、writer_version の load は短絡評価に従い、copy 要素は COPY 分岐でのみ読む。",
+      "writeback と commit version 更新は全 thread の終了後に行われる。"
+    ],
+    "evidence": "RC11 では load の reads-from（rf）は同じ場所の書き込みを指す。任意の reader の global_version の Acquire load には、初期書き込みの 0 と今回の Release store の 1 の二択しかない。0 を読む場合、copy_id が 0 でも 1 でも条件は偽であり、ORIGINAL と (0,0) を記録する。1 を読む場合、Release store がこの Acquire load と synchronizes-with（sw）する。writer の copy_id、writer_version、copy[0]、copy[1] の各 store は Release より sequenced-before（sb）であり、reader の対応する各 load が実行されれば Acquire より sb で後にある。従って各 store W_x から対応する load R_x まで sb → sw → sb の happens-before（hb）が成立する。各 x で初期書き込み I_x は W_x より modification order（mo）で前にある。R_x が I_x を読んだと仮定すると、rf⁻¹;mo により R_x から W_x への reads-before（rb、CAT では fr）が生じる。rb は eco に含まれるため、W_x →hb R_x →eco W_x は hb;eco? の非反射性に反する。したがって copy_id の load は 1 を返し、続く writer_version の load も 1 を返す。1 <= local (=1) なので COPY を選び、両方の copy load はそれぞれ 1 を返す。この場合分けは各 reader に適用でき、2人の間の順序には依存しない。例えば一方の section を writer の実行前に、他方を Release store 後に置けば、ORIGINAL と COPY を同じ試行で記録できる。参照資料は Lahav ほか『Repairing Sequential Consistency in C/C++11』§3.1–3.2（references/preflight/rc11/paper.pdf.txt）と references/preflight/dartagnan/rc11.cat の sw、hb、eco、coherence1。配布の corrigendum の提案は PSC を変更するもので、このケースの同期と coherence の根拠には影響しない。",
+    "limitations": "擬似コードと RC11 の実行グラフに対する静的な検査であり、検証器の実行結果は含まない。結論の範囲は指定された単一の commit announce に限る。後続の writeback と版更新、追加 publication、欠番や版周回、section 間の再利用、原実装の quiescence と進行性、具体的なコンパイラやハードウェアの実装は検査範囲外。",
+    "model_asset_id": null
+  }
+}

@@ -210,7 +210,11 @@ PUBLIC_FIXTURE_PATHS = {
 def tool_specs(broker):
     tools = {}
     for operation in (*broker.operations, "submit", "retract"):
-        parameters, description = TOOL_PARAMETERS[operation]
+        if operation in getattr(broker, "operation_parameters", {}):
+            parameters = broker.operation_parameters[operation]
+            description = "Run the configured finite verifier on this trial's input."
+        else:
+            parameters, description = TOOL_PARAMETERS[operation]
         tools[operation] = {
             "type": "function", "name": operation, "description": description,
             "inputSchema": {
@@ -225,9 +229,9 @@ def tool_specs(broker):
 
 
 class RunEvidence:
-    def __init__(self, directory, run_id):
+    def __init__(self, directory, run_id, study_stage="P2"):
         self.directory = directory
-        self.identity = {"run_id": run_id, "study_stage": "P2", "thread_id": None, "turn_id": None,
+        self.identity = {"run_id": run_id, "study_stage": study_stage, "thread_id": None, "turn_id": None,
                          "cli_version": CLI_VERSION, "model_id": MODEL,
                          "settings": {"model_reasoning_effort": EFFORT}, "concurrency_limit": 1}
         self.submission = None
@@ -333,7 +337,8 @@ class Session:
         request_id = self.next_id
         self.next_id += 1
         await send(self.proc, id=request_id, method=method, params=params)
-        while (remaining := self.deadline - time.monotonic()) > 0:
+        response_deadline = self.deadline if self.deadline is not None else time.monotonic() + 25
+        while (remaining := response_deadline - time.monotonic()) > 0:
             message = await self.receive(min(remaining, 0.2))
             if message is None:
                 continue
@@ -372,7 +377,9 @@ class Session:
             self.evidence.checkpoint()
         if not paid_chatgpt:
             raise ServerError("paid ChatGPT account was not confirmed")
-        if status in ("mismatch", "unavailable"):
+        if status in ("mismatch", "unavailable") or (
+            self.evidence.identity["study_stage"] != "P2" and status != "matched"
+        ):
             raise ServerError(f"selected ChatGPT workspace: {status}")
         config = (await self.request("config/read", cwd=str(cwd), includeLayers=False)).get("config") or {}
         if (config.get("forced_login_method") != "chatgpt"
@@ -426,7 +433,10 @@ class Session:
         if self.monitor is not None:
             self.monitor.mark_stop_requested()
         self.cancel_verification()
-        self.evidence.event("stop_requested", reason=reason, trigger=trigger)
+        stop_observation = {}
+        if self.evidence.identity["study_stage"] != "P2":
+            stop_observation["observed_tokens"] = self.monitor.observed_tokens if self.monitor else None
+        self.evidence.event("stop_requested", reason=reason, trigger=trigger, **stop_observation)
         if self.turn_id is not None and self.terminal_at is None:
             self.interrupt_id = self.next_id
             self.next_id += 1
@@ -473,7 +483,7 @@ class Session:
                 answer = prior[1]
             elif tool in ("submit", "retract"):
                 answer = self.evidence.edit_submission(tool, arguments, call_id)
-            elif tool in VERIFICATION_TOOLS:
+            elif tool in VERIFICATION_TOOLS or tool in getattr(self.broker, "verify_operations", ()):
                 dispatch_cpu += time.thread_time() - start_cpu
                 try:
                     answer, worker_cpu = await asyncio.to_thread(self.invoke_verifier, tool, arguments)
@@ -492,9 +502,15 @@ class Session:
                 verification = (
                     verify_path, answer.get("tool_cpu_seconds"), answer.get("last_observed_tool_cpu_seconds"),
                 )
-                answer = {key: answer.get(key) for key in (
-                    "diagnostic_case", "exit_code", "budget_trigger", "log", "artifacts",
-                )}
+                if self.evidence.identity["study_stage"] == "P2":
+                    answer = {key: answer.get(key) for key in (
+                        "diagnostic_case", "exit_code", "budget_trigger", "log", "artifacts",
+                    )}
+                else:
+                    answer = {key: answer.get(key) for key in (
+                        "model_asset_id", "source_sha256", "mapping_sha256", "requested_bound",
+                        "exit_code", "oom_killed", "budget_trigger", "log", "artifacts",
+                    )}
             else:
                 answer = self.broker.invoke(tool, arguments)
             self.calls[call_id] = signature, answer
@@ -502,7 +518,8 @@ class Session:
             response = {"success": True, "contentItems": [{"type": "inputText", "text": text}]}
         except (ValueError, LookupError, PermissionError):
             response = {"success": False, "contentItems": [{"type": "inputText", "text": "Operation denied."}]}
-        operation = tool if isinstance(tool, str) and tool in TOOL_PARAMETERS else "unavailable"
+        known_operations = TOOL_PARAMETERS.keys() | self.tools.keys()
+        operation = tool if isinstance(tool, str) and tool in known_operations else "unavailable"
         cpu_seconds = dispatch_cpu + time.thread_time() - start_cpu
         self.tool_cpu_seconds += cpu_seconds
         evidence = {
@@ -515,6 +532,8 @@ class Session:
             path = arguments.get("name")
             if isinstance(path, str) and path in PUBLIC_FIXTURE_PATHS:
                 evidence["fixture_path"] = path
+            if response["success"] and self.evidence.identity["study_stage"] != "P2":
+                evidence["input_path"] = path
         if response["success"] and tool == "read_skill":
             evidence["skill_read"] = {key: value for key, value in answer.items() if key != "content"}
         if verification is not None:
@@ -541,7 +560,10 @@ class Session:
             return
         if method and "id" in message:
             tool = params.get("tool")
-            if self.operation_tasks or (isinstance(tool, str) and tool in VERIFICATION_TOOLS):
+            verification = isinstance(tool, str) and (
+                tool in VERIFICATION_TOOLS or tool in getattr(self.broker, "verify_operations", ())
+            )
+            if self.operation_tasks or verification:
                 self.operation_tasks.add(asyncio.create_task(self.serial_operation(message)))
             else:
                 await self.operation(message)
@@ -598,7 +620,7 @@ class Session:
                 await self.interrupt("BUDGET_EXHAUSTED", "tool_cpu")
             elif self.monitor.limit_reached:
                 await self.interrupt("BUDGET_EXHAUSTED", "tokens")
-            elif self.terminal_at is None and now >= self.deadline:
+            elif self.terminal_at is None and self.deadline is not None and now >= self.deadline:
                 await self.interrupt("BUDGET_EXHAUSTED", "elapsed")
             if self.terminal_at is not None and now >= self.terminal_at + self.drain_seconds:
                 return
@@ -660,7 +682,9 @@ class Session:
             usage.update({key: snapshot[key] for key in (
                 "memory_limit_method", "memory_limit_bytes", "swap_limit_bytes", "peak_memory_bytes",
             )})
-            usage["trial_cpu_seconds"] = snapshot["cpu_usage_usec"] / 1_000_000
+            usage["trial_cpu_seconds"] = (
+                snapshot["cpu_usage_usec"] - self.cgroup.before.get("cpu_usage_usec", 0)
+            ) / 1_000_000
             write_json(self.evidence.directory / "cgroup-post-exit.json", snapshot)
             usage["resource_evidence"] = "cgroup-post-exit.json"
             if reason is None and self.observed_oom():
@@ -681,9 +705,10 @@ class Session:
 
 
 async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt: str, broker,
-                      elapsed_limit_seconds: float, token_limit: int | None = None,
+                      elapsed_limit_seconds: float | None, token_limit: int | None = None,
                       resource_stop=lambda: None, shutdown_seconds=3.0, drain_seconds=0.25,
-                      cgroup=None, expected_workspace_id=None, tool_cpu_limit_seconds=None):
+                      cgroup=None, expected_workspace_id=None, tool_cpu_limit_seconds=None,
+                      study_stage="P2"):
     """Run the vetted App Server command after the caller's quota/isolation admission.
 
     `cwd` is a dedicated empty control directory. The broker exclusively handles
@@ -691,7 +716,8 @@ async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt
     A trusted outer resource monitor supplies stop triggers such as `oom` or
     `tool_cpu`. Auth/config payloads and generic provider errors are not logged.
     """
-    if elapsed_limit_seconds <= 0 or shutdown_seconds <= 0 or drain_seconds < 0:
+    if ((elapsed_limit_seconds is not None and elapsed_limit_seconds <= 0)
+            or shutdown_seconds <= 0 or drain_seconds < 0):
         raise ValueError("invalid elapsed limits")
     if token_limit is not None and (type(token_limit) is not int or token_limit <= 0):
         raise ValueError("invalid token limit")
@@ -700,7 +726,7 @@ async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt
     cwd = cwd.resolve(strict=True)
     if not cwd.is_dir() or any(cwd.iterdir()):
         raise ValueError("the Codex control directory must be dedicated and empty")
-    evidence = RunEvidence(run_directory, run_id)
+    evidence = RunEvidence(run_directory, run_id, study_stage)
     started = time.monotonic()
     if cgroup is not None:
         command = cgroup.command(*command)
@@ -711,7 +737,8 @@ async def run_session(*, run_id, run_directory: Path, cwd: Path, command, prompt
         start_new_session=True, limit=2 * 1024 * 1024,
     )
     session = Session(proc, evidence, broker, token_limit=token_limit, resource_stop=resource_stop,
-                      deadline=started + elapsed_limit_seconds, shutdown_seconds=shutdown_seconds,
+                      deadline=None if elapsed_limit_seconds is None else started + elapsed_limit_seconds,
+                      shutdown_seconds=shutdown_seconds,
                       drain_seconds=drain_seconds, cgroup=cgroup,
                       expected_workspace_id=expected_workspace_id,
                       tool_cpu_limit_seconds=tool_cpu_limit_seconds)

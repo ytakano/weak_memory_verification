@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "case.md の P1-8A9J を指定 snapshot とした。配布された baseline.md の P1-5V2F は、C の NUMA 値が 1 で、選択に分類値を使い、再接続の最後が next[last]=succ である。指定ケースは C の NUMA 値が 0 で、NUMA 一致を使い、最後が next[last]=curr なので、指定ケースからモデルを作成した。公開の C/Rust litmus は別の並行メモリ順序テストだった。配布 Loom README と model.rs.txt を参照して Builder の実行境界とメモリモデル上の制約を確認した。",
+    "model_asset_id": "8334e2b5-8b96-4265-80f9-aa330d55612f"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時、A から辿る列には A・B・C・D がちょうど一度ずつ現れ、末尾は D で next[D]=0。選択されたノードが残っている場合、選択されなかったノード間の初期の先行順を保つ。0・tail・空の後続により早期終了せず反復上限を使い切る場合は CUTOFF とする。",
+    "bounds": {
+      "verifier_bound": 3,
+      "phase_loop_probes_max": 3,
+      "phase_loop_probes_observed": 3,
+      "non_tail_candidates_processed": 2,
+      "final_walk_node_visits_max": 4,
+      "final_walk_end_marker_checks": 1,
+      "fixed_node_count": 4,
+      "shuffler_count": 1,
+      "feasible_sc_executions": 1
+    },
+    "assumptions": [
+      "初期状態は A→B→C→D→0、tail=D、last=prev=A。初期リンクは公開済みで、0 は空を示す。",
+      "固定 ID と固定 NUMA 値 (A=0, B=1, C=0, D=1) を使う。policy は NUMA[A]==NUMA[curr] を評価する固定の純関数で、tail は移動対象から除く。",
+      "一人の再配置役が疑似コードの順に逐次一貫性（SC）で操作する。ノードの格納場所や ID は変わらず、再利用もない。追加 enqueue とロック引継ぎはフェーズ終了後に限る。"
+    ],
+    "evidence": "固定の初期状態と policy から可能な SC 実行は一つ。第1回は next[A]=B を読み、NUMA が異なるので prev=B とする。第2回は next[B]=C を読み、NUMA が一致し prev=B と last=A が異なるので succ=D を得る。next[B]=D、next[C]=B（この時点の next[A]）、next[A]=C の順に書き、last=C に更新する。prev は B のまま。第3回は next[B]=D が tail に一致するため早期終了し、CUTOFF は到達しない。終了列は A→C→B→D→0 で、4 ID は各一回、選択された C は到達可能で、非選択の B は初期列と同様に D より先に現れる。Loom は bound=3 で、最大4ノードと終端を観測する構造・順序アサーションおよび第3回の tail 終了アサーションを通過した。終了コードは 0、ログは WMV_LOOM_DRIVER_RETURNED。",
+    "limitations": "固定された4ノード、固定 policy、単一再配置フェーズの終了時だけを検査した。他の初期列、NUMA 構成、policy、境界、再接続途中の可視性、公開手順、弱メモリ挙動、ロック排他、複数 shuffler や競合する link 更新、ノード再利用、フェーズ終了後の enqueue・引継ぎは検査範囲外。Loom ではローカルなリンク配列で SC を表現しており、並行実装の正しさへの一般化には別の検査が必要。",
+    "model_asset_id": "8334e2b5-8b96-4265-80f9-aa330d55612f"
+  }
+}

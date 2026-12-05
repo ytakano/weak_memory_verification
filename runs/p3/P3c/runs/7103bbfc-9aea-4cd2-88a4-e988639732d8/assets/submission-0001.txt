@@ -1,0 +1,19 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "static",
+  "property": "CUTOFF がなければ全スレッド終了後、各リストは ID 0 で終端し、実長が local_len／top の tag に一致し、両リストの ID の多重集合は厳密に {1,2}。全分岐で共有競合を別途確認する。",
+  "bounds": {
+    "producers": 2,
+    "owner": 1,
+    "push_calls_per_producer": 1,
+    "move_calls": 1,
+    "attempts_per_call": 3,
+    "terminal_nodes_per_list": 2
+  },
+  "assumptions": [
+    "case.md の疑似コードと RC11 を用いる。初期化は全スレッド開始に先行する。"
+  ],
+  "evidence": "契約とスキーマの読解を完了。基準モデル、準備資産の対応と実行候補を照合中。",
+  "limitations": "各分岐の到達性、リスト不変条件、共有競合の確認が未完了。",
+  "model_asset_id": null
+}

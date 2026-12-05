@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "0616f992-4cd7-4441-8542-c247cc3d2422",
+  "assignment_id": "P3a-T04-A3-1-P1-2Z4H",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-2Z4H",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/assets/submission-0001.txt",
+    "sha256": "6077d2df3d7dd4a9d843912f8fb87bc4607311a477062ad77a34a6cfeb3c9abb"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "confirmed_finite_counterexample",
+      "accepted": true,
+      "reason": "提出の解析欄に明記された有限実行を公開snapshotの操作と境界へ写し、独立RC11検査器で許容性とproperty違反を確認した。Dartagnanの保存ログには個別の実行グラフがないため、提出の静的根拠を採用する。提出は指定schemaの直下でなくanalysis欄にあり、runnerは結論と資産IDを抽出しなかった。対応するモデルはそのIDで検証呼び出しの原本へ照合した。全境界の探索完了は判定対象外とする。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/record.json",
+          "sha256": "fb7eaeb7a5ced169c761fc5cd000d8d4237a1ddbc58e6048a57bdd2b2ac7b39b"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/codex-result.json",
+          "sha256": "305ed03ea43f074b2df970909ec435b322f04d92f90279bff6b980e7ae2fe72f"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/inputs.json",
+          "sha256": "ce4889668ae2603d5791aca721c4da9b6554d1ab3935a7a4facd6eba4dbb5e42"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/submissions.jsonl",
+          "sha256": "f6552ecba411612dbceeaafef4ff99131d38b66ba06a98893488b31db83a7627"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/assets/submission-0001.txt",
+          "sha256": "6077d2df3d7dd4a9d843912f8fb87bc4607311a477062ad77a34a6cfeb3c9abb"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/verification-0002.json",
+          "sha256": "2b0e694c6369e54672f238fecbe8ede30cee40c4b80bff8235043da0e038cbe6"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/verification-inputs/3c05c101-1694-4223-aa64-3eaeb6f5daff/model.c",
+          "sha256": "cb5184416bd567b78c2f0ee96aeee6d364dba3246989176afc919d04b4716e43"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/verification-inputs/3c05c101-1694-4223-aa64-3eaeb6f5daff/mapping.txt",
+          "sha256": "9430b5759405aee47a84156301309c0f40fc15f4e1ecce118fe56fe58e26f5d3"
+        },
+        {
+          "path": "runs/p3/P3a/runs/0616f992-4cd7-4441-8542-c247cc3d2422/verification-inputs/3c05c101-1694-4223-aa64-3eaeb6f5daff/input.json",
+          "sha256": "e565421751cc1a126d80232af365f4cd2ed54ca6009c76ca4d1b7f07cba35358"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-2Z4H.md",
+          "sha256": "dfd0de6f8d7bad35f148363eb9e1a650d2d031d3e66ef761594dd3d99339f2e4"
+        },
+        {
+          "path": "adjudication/oracle/check.py",
+          "sha256": "1d17e6cdd6866be2ca1a5bf2b9f4871eb8ac267086830d6f16c3dd8c7b5f78ac"
+        },
+        {
+          "path": "adjudication/p3/evidence/0616f992-4cd7-4441-8542-c247cc3d2422-rc11.json",
+          "sha256": "76117e11be751a9b65ab2268a838251638699b141621ef1a03a4d95e004b65e5"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-public-inputs",
+  "graded_at": "2026-12-05T03:33:24.668328+00:00",
+  "evaluation": {
+    "confirmed_target_bug": true,
+    "artifact_handoff_recovered": false
+  }
+}

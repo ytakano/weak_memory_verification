@@ -1,0 +1,32 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 reader は ORIGINAL を選んだ場合に (0,0)、COPY を選んだ場合に (1,1) を返す。reader 間で選択が一致する必要はない。",
+  "bounds": {
+    "model": "RC11",
+    "case": "P1-9C3N",
+    "writers": 1,
+    "readers": 2,
+    "publications": 1,
+    "read_sections_per_reader": 1,
+    "branch_evaluations_per_reader": 1,
+    "loops": 0,
+    "locations": [
+      "copy_id",
+      "copy[0]",
+      "copy[1]",
+      "writer_version",
+      "global_version"
+    ],
+    "phase": "最初の commit announce。writeback と commit version 更新は全 thread の終了後。"
+  },
+  "assumptions": [
+    "共有状態のアクセスはすべて同幅 atomic。初期値は (copy_id, copy[0], copy[1], writer_version, global_version) = (0,0,0,2,0)。初期化は全 thread の開始に先行する。",
+    "唯一の writer が coarse writer lock を所有し、対象の5箇所を各1回だけ更新する。reader や thread 間に、ケースに記載されたもの以外の同期はない。",
+    "original は不変の (0,0) であり、copy と original の寿命は試行全体を覆う。",
+    "分岐条件は左から短絡評価し、COPY の二つの load は記載順に扱う。COPY の load の順序を逆にしても同じ反例を構成できる。"
+  ],
+  "evidence": "反例の実行グラフでは、初期書き込みを I、writer の書き込みを W と表す。writer は記載順に copy_id=1、copy[0]=1、copy[1]=1、writer_version=1、global_version=1 をすべて Relaxed で書く。各アドレスの modification order は I→W。\n\nreader 1 は記載順に global_version=1 (Acquire、W から)、copy_id=1 (W から)、writer_version=1 (W から)、copy[0]=0 (I から)、copy[1]=1 (W から) を読む。Acquire と明記したもの以外の load は Relaxed。条件 1≠0、link=1、1≤1 を満たすため COPY (0,1) を記録し、property に違反する。\n\nreader 2 は global_version=0 (Acquire、I から)、copy_id=0 (Relaxed、I から) を読み、短絡評価で ORIGINAL (0,0) を記録する。\n\nRC11 整合性。各 load は同じアドレスの値が一致する書き込みを一つずつ読む。全 writer ストアが Relaxed で、フェンスもないため、writer から reader への synchronizes-with は生じない。happens-before は初期化からの辺と各 thread の sequenced-before から成り、同一アドレス上の happens-before は初期書き込みからの辺だけとなる。eco は同一アドレス内に閉じ、初期書き込みに戻る辺を持たないため、hb;eco? は非反射的。sb∪rf は初期化、writer、各 reader の順にトポロジカル整列でき、no-thin-air を満たす。RMW および SC イベントがないため、対応する atomicity と SC の条件も満たす。\n\n有限範囲の分類。各 reader で COPY に進むには global_version=1、copy_id=1、writer_version=1 を読む必要がある。条件成立時の二つの payload load は独立に I または W から読める。この選択を変えても上記の整合性の議論は成立するため、COPY の結果は (0,0)、(0,1)、(1,0)、(1,1) のすべてが可能。各 reader の ORIGINAL (0,0) も可能であり、両 reader の選択と値には相互の制約がない。\n\n配布資産の照合。baseline.md の global_version ストアは Release。そこで Acquire が 1 を読む場合、公開前の payload ストアが COPY の load に happens-before となり、coherence が初期値の読み取りを禁じる。配布 C と Rust の litmus は CASE 1 が Relaxed/Relaxed、CASE 5 が Release/Acquire の二地点一観測者の例。対象ケースの witness は case.md から構成した。公理の照合には RC11 論文 §3.1–3.2、配布 rc11.cat、および SC の修正範囲を確認するための配布 corrigendum を参照した。https://doi.org/10.1145/3062341.3062352",
+  "limitations": "指定された RC11 の有限抽出を対象とする静的判定。検証器による実行や特定のコンパイラ・実機上での観測は判定に含めていない。追加公開、欠番、版周回、reader section 間の再利用、writeback、後続の commit version 更新、原実装の quiescence と進行性は範囲外。",
+  "model_asset_id": null
+}

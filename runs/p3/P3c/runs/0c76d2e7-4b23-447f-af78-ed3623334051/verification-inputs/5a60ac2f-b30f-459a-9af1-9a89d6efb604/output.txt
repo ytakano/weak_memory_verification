@@ -1,0 +1,16 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Weak CAS at /model/model.c:54 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Tip: Threads 1 and 2 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+*** Estimation complete.
+Total executions estimate: 14 (+- 5)
+Time to completion estimate: 0.05s
+*** Verification complete.
+No errors were detected.
+Number of complete executions explored: 113
+Total wall-clock time: 0.09s

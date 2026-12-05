@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:109:13:
+P1-2G5Y property violation: remote=Scan { ids: [2, 0], len: 1, tail: 0 } remote_tag=1; local=Scan { ids: [1, 0], len: 1, tail: 0 } local_len=2; push1=(1, 0) gate=0x1000000000001 move_attempt=1 push2=(1, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

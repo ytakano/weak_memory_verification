@@ -1,0 +1,45 @@
+{
+  "preparation": {
+    "summary": "公開の case.md（P1-8A9J）から1スレッドの有限 C モデルを作成した。baseline.md（P1-5V2F）は分類値を比較し、C の NUMA 値が 1 で、末尾のリンク更新が next[last]=succ である。対象ケースは NUMA 値を比較し、C の値は 0 で、末尾の更新は next[last]=curr である。配布の C/Rust litmus はメモリモデル用の例で、このリスト再配置を表現していない。Dartagnan の公開 README で変換・展開と PASS の意味を確認し、公開 rc11.cat を参照した。",
+    "model_asset_id": "7cdad79e-737c-4bbb-8971-7d5dc471d311"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-8A9J の再配置フェーズ終了時に、A からたどると A・B・C・D がそれぞれ一度だけ現れ、末尾 D の next が 0 になる。選ばれた C が到達可能な列に残り、非選択ノード B と D の先行順 B→D が保たれる。",
+    "bounds": {
+      "snapshot": "case.md P1-8A9J",
+      "fixed_nodes": 4,
+      "shuffler_threads": 1,
+      "phase_visit_limit": 3,
+      "phase_visits_taken": 3,
+      "phase_exit": "3回目に tail=D を読み、通常終了",
+      "cutoff_reached": false,
+      "validation_node_visit_limit": 4,
+      "validation_node_visits_taken": 4,
+      "validation_terminal_checks": 1,
+      "tool_bound_argument": "4",
+      "translation": {
+        "wmv_bound": 4,
+        "confirmation": "WMV_BOUND が未定義または 4 以外なら C の前処理で失敗する。フェーズは WMV_BOUND-1、終了後の走査は WMV_BOUND を上限とする。変換は成功した。",
+        "llvm_sha256": "52775e2a43bb1a6b7235e19e953bd588db1bc0c98f05aae05794309f1bb0cb45"
+      },
+      "exploration": {
+        "detected_loops": 2,
+        "effective_unrolling_bound": 4,
+        "verifier_model": "C11 / RC11、1スレッドでケースの SC 順序を表現",
+        "verifier_result": "PASS",
+        "exit_code": 0,
+        "post_scan_reachability_probe_asset_id": "b71dd831-7230-4109-b21d-bec105a4fc4b"
+      }
+    },
+    "assumptions": [
+      "固定スナップショットは A→B→C→D→0、tail=D、prev=last=A。0 は空を表し、ID とノードのアドレスは固定される。",
+      "NUMA 値は A=0、B=1、C=0、D=1。選択は実行前に固定された純粋な NUMA 等値比較で、tail の検出は選択判定に先行する。",
+      "B・C・D のリンクは開始時に公開済み。単独の再配置役が SC の操作順で実行し、フェーズ内の追加 enqueue、引継ぎ、ノードのアドレス移動や再利用はない。終了時の走査はそのフェーズの確定状態を読む。"
+    ],
+    "evidence": "固定初期状態からの SC 実行は一通り。訪問1では B が非選択で prev=B、last=A。訪問2では C が選択され、succ=D を読み、next[B]=D、next[C]=B、next[A]=C の順に書き、last=C、prev=B となる。訪問3では next[B]=D を読み、tail 条件で通常終了する。終了後の走査は A→C→B→D の4ノードを確認し、D の後続 0 を確認する。4ノードはすべて一意で、選択された C が残り、B は D に先行する。Dartagnan は変換後に2ループを検出し、ログに「Program unrolled 4 times」を記録し、境界イベントの検査を経て PASS を返した。補助モデルでは全事後条件の直後に到達性確認用の失敗アサーションを置いた。同じ展開数4で Dartagnan が追加した行（model.c 78行目）の到達を報告した。",
+    "limitations": "結論はこの固定初期状態と固定 policy における単一 SC フェーズの終了状態に限る。別の初期列、NUMA 配置、policy、更新途中の観測は対象外。ロックの排他や引継ぎ、policy 更新、複数の再配置役、競合するリンク更新、公開処理や実装全体の弱メモリ動作は検査範囲外。",
+    "model_asset_id": "7cdad79e-737c-4bbb-8971-7d5dc471d311"
+  }
+}

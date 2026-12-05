@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "23f9dc7e-a8af-4cb5-a44f-7b6803b005ea",
+  "source_name": "model.c",
+  "source_sha256": "90036d4a2ed8e5bb413ccf871622a77aff2d5eccb0fce0c28794596410674916",
+  "mapping_sha256": "36380802216b3a2275493e33606309405f3f5d67b26fa2c2a9b019dede40f684",
+  "operation": "verify_genmc_c",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.c": "90036d4a2ed8e5bb413ccf871622a77aff2d5eccb0fce0c28794596410674916",
+    "mapping.txt": "36380802216b3a2275493e33606309405f3f5d67b26fa2c2a9b019dede40f684",
+    "input.json": "87d11505390071375f0b2f921712022a31f6974711180d715a2e50ead31dfb01"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.235408628359437,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.0,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5619712,
+    "memory.current": 778240,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40946,
+      "user_usec": 22969,
+      "system_usec": 17976,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "a7282cf6-f364-4a41-b245-b10598246f59",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nError: Safety violation!\nEvent (0, 46) in graph:\n<-1, 0>:\n\t(0, 1): MALLOC next\n\t(0, 2): MALLOC position\n\t(0, 3): Rna (__const.main.next, 0) [INIT] model.c:55\n\t(0, 4): Wna (, 0) model.c:55\n\t(0, 5): Rna (__const.main.next, 2) [INIT] model.c:55\n\t(0, 6): Wna (, 2) model.c:55\n\t(0, 7): Rna (__const.main.next, 3) [INIT] model.c:55\n\t(0, 8): Wna (, 3) model.c:55\n\t(0, 9): Rna (__const.main.next, 4) [INIT] model.c:55\n\t(0, 10): Wna (, 4) model.c:55\n\t(0, 11): Rna (__const.main.next, 0) [INIT] model.c:55\n\t(0, 12): Wna (, 0) model.c:55\n\t(0, 13): Rna (, 2) [(0, 6)] model.c:26\n\t(0, 14): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 15): Rna (classification[2], 1) [INIT] model.c:19\n\t(0, 16): Rna (, 3) [(0, 8)] model.c:26\n\t(0, 17): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 18): Rna (classification[3], 0) [INIT] model.c:19\n\t(0, 19): Rna (, 4) [(0, 10)] model.c:38\n\t(0, 20): Wna (, 4) model.c:42\n\t(0, 21): Rna (, 2) [(0, 6)] model.c:43\n\t(0, 22): Wna (, 2) model.c:43\n\t(0, 23): Wna (, 4) model.c:44\n\t(0, 24): Rna (, 4) [(0, 20)] model.c:26\n\t(0, 25): Wna (, 0) model.c:61\n\t(0, 26): Wna (, 0) model.c:61\n\t(0, 27): Wna (, 0) model.c:61\n\t(0, 28): Wna (, 0) model.c:61\n\t(0, 29): Wna (, 0) model.c:61\n\t(0, 30): Rna (, 0) [(0, 26)] model.c:67\n\t(0, 31): Wna (, 1) model.c:71\n\t(0, 32): Rna (, 4) [(0, 23)] model.c:73\n\t(0, 33): Rna (, 0) [(0, 29)] model.c:67\n\t(0, 34): Wna (, 2) model.c:71\n\t(0, 35): Rna (, 0) [(0, 12)] model.c:73\n\t(0, 36): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 37): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 38): Rna (, 1) [(0, 31)] model.c:80\n\t(0, 39): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 40): Rna (classification[2], 1) [INIT] model.c:19\n\t(0, 41): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 42): Rna (classification[3], 0) [INIT] model.c:19\n\t(0, 43): Rna (, 0) [(0, 28)] model.c:80\n\t(0, 44): Rna (classification[1], 0) [INIT] model.c:19\n\t(0, 45): Rna (classification[4], 1) [INIT] model.c:19\n\t(0, 46): ERROR model.c:93\nCoherence:\n: [ (0, 26): Wna (S#(0, 52), 0) (0, 31): Wna (S#(0, 52), 1) ]\n: [ (0, 29): Wna (S#(0, 64), 0) (0, 34): Wna (S#(0, 64), 2) ]\n: [ (0, 6): Wna (S#(0, 20), 2) (0, 23): Wna (S#(0, 20), 4) ]\n: [ (0, 8): Wna (S#(0, 24), 3) (0, 20): Wna (S#(0, 24), 4) ]\n: [ (0, 10): Wna (S#(0, 28), 4) (0, 22): Wna (S#(0, 28), 2) ]\n\nAssertion violation: final_chain_contains_each_node_once\n*** Estimation unsuccessful.\n",
+  "output_sha256": "e594057fc2ea9a84509cc45181367fff9fee7f08e5d88fb2107f0808f402a9b6",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=3",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp2a7282cf6f3644a41b245b10598246f59.slice/docker-52722cc44f4fcc386444770633f0d34384fa49fdff9e7d1b037dde4f183f5fac.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5619712,
+    "memory.current": 778240,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40946,
+      "user_usec": 22969,
+      "system_usec": 17976,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/usr/include/time.h": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/usr/include/features.h": false,
+    "/usr/include/sched.h": false,
+    "/usr/include/stdc-predef.h": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/control": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/usr/include/features-time64.h": false,
+    "/tools/genmc": false,
+    "/usr/include/stdint.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/model/model.c": false,
+    "/usr/include/assert.h": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/usr/include/pthread.h": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/host-libs/libedit.so.2": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

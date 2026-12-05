@@ -1,0 +1,66 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-2G5Y。CUTOFF なしで全ワーカーが終了した後、remote と local の ID 多重集合が厳密に {1,2} で、各リストが 2 ノード以内で 0 に終端し、remote の実長が packed tag、local の実長が local_len に一致すること。CUTOFF の有無にかかわらず全実行の共有データ競合を別途判定する。",
+  "bounds": {
+    "case": "P1-2G5Y",
+    "reference": "配布 references/preflight/dartagnan/rc11.cat の RC11（pol = po \\ loc、分割 RMW 表現）。PLDI 2017 論文 §3 を照合。",
+    "workers": {
+      "producers": 2,
+      "owner": 1,
+      "post_join_observers": 1
+    },
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "atomic_top": {
+      "bits": 64,
+      "id_bits": 48,
+      "tag_bits": 16,
+      "reachable_tags": [
+        0,
+        1,
+        2
+      ]
+    },
+    "max_attempts_per_worker": 3,
+    "max_nodes_per_list_plus_terminator_check": 2,
+    "max_top_calls_excluding_initialization": {
+      "workers": 19,
+      "observer": 1
+    },
+    "max_successful_cas_writes": 3,
+    "max_plain_next_writes_excluding_initialization": 6,
+    "max_plain_next_reads": 4,
+    "cutoff": "各操作の 3 回目の失敗で打ち切る。CUTOFF では終了時のリスト条件を評価しない。競合判定は適用する。RC11 では CUTOFF に到達しないことを静的に確認した。",
+    "verifier": {
+      "requested_and_model_attempt_bound": 3,
+      "requested_builder_settings": {
+        "max_threads": 4,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null
+      },
+      "exit_code": 101,
+      "oom_killed": false,
+      "budget_trigger": null,
+      "attempts_used": 1,
+      "attempts_limit": 2,
+      "attempts_remaining": 1,
+      "analyst_time_budget_seconds": 300,
+      "analyst_time_remaining_at_submission_seconds": 115
+    }
+  },
+  "assumptions": [
+    "top と各 next は 0 に初期化し、初期化は全ワーカーの開始に先行する。0 は空。next[1] と next[2] は互いにかつ top と重ならず、各ブロックは全員の終了まで生存する。tag の周回はない。owner はローカル状態を (0,0) から開始し、観測者は 3 ワーカーすべての join 後に結果とリストを読む。",
+    "ワーカーの全 top アクセスは同じ 64 bit 領域への SeqCst。CAS は strong、成功は SC の読みと書き、失敗は不一致を読んだ SC 読みのみ。失敗の返り値は捨てる。owner の非空取得時は snapshot の tag+1 をそのまま local_len に使う。フェンスはない。Loom では next に追跡付きの通常メモリ UnsafeCell<u64>、終了時の top 読みに SeqCst を用いた。owner の結果は join が返す。",
+    "RC11 を判定基準とし、論文の sb/mo/rb を CAT の po/co/fr に対応させた。Rust std::sync::atomic と Ordering（配布 1.100.1）は C++20 に沿ったアクセス幅、失敗 CAS、競合、ordering の意味を照合するために参照した。"
+  ],
+  "evidence": "準備提出 preparation/submission-0001.txt は同じ P1-2G5Y、3 試行、2 ノードと終端、および CUTOFF の観測規則を記載していた。model_asset_id は null だった。公開 C/Rust litmus は汎用の比較資料であり、この snapshot は新規の pub fn check(bound: usize) に写した。\n\nLoom の最初の property assertion が CUTOFF なしで失敗した。remote は空で実長 0、tag 0。local は 2→1→0 で実長 2、local_len 3。両方が 0 に終端し、各 ID の出現数は 1。プロセス終了コード 101、OOM なし、予算トリガーなし。source SHA-256 b6a45cb93d553ba01d18bd53552dc9452799cf035321c2ac9334cf6893ec1d39、mapping SHA-256 b1712cf73c066bc932d1bd533ebf06a8b373dd1cd2d09ce7f3ad7ca62849a25d。\n\n独立に再構成した RC11 の実行。I は top の初期書込み 0、J1/J2 は next の初期書込み 0。producer 1 の L1 は I を読み、N1 が next[1]=0 を書く。strong CAS の R1 は I を読み、W1 が A=pack(1,1) を書く。続いて producer 2 の L2 は W1 を読み、N2 が next[2]=1 を書く。CAS の R2 は W1 を読み、W2 が B=pack(2,2) を書く。owner の事前読取り G と初回ループ読取り Lm は W2 を読み、タグ 2、head 2 で分岐する。CAS の Rm は W2 を読み、Wm が pack(0,0) を書く。owner は local_head=2、local_len=3 で戻る。すべて初回で成功する。join 後の top 読み F は Wm を読み、local の 2 ノードの読取りは順に N2、N1 を読む。\n\nこのグラフの co は top が I < W1 < W2 < Wm、next[1] が J1 < N1、next[2] が J2 < N2。rf は上記の値と場所が一致する一意の辺。fr は L1/R1 から W1/W2/Wm、L2/R2 から W2/Wm、G/Lm/Rm から Wm。終了時の各読みには後続 co 書込みがない。各 RMW の読み元は自己の書込みの直前にあるため myrmw ∩ (fr;co) は空。実際の rf から W1→L2/R2、W2→G/Lm/Rm、Wm→F の sw があり、後続 SC RMW への release sequence から生じる sw も前向き。各スレッドの po と初期化・join の境界順も前向きなので、hb と eco は提示順の前向き関係。hb;eco? と myrmw;eco は非反射、po|rf は非循環。フェンスがなく pscf は空。pscb の po、pol;hb;pol、hb の同一場所部分、co、fr はすべて前向きで psc は非循環。2025 年正誤表の分割表現の提案 (sb \\ rmw);hb;(sb \\ rmw) もこの証人では前向きで、固定 CAT による到達判定はその提案に依存しない。\n\n有限範囲の静的分類。top では SC 書込み順 co、実際の rf による同一場所の sw/hb、後続書込みへの fr、同一スレッドの po が psc に入る。よって psc の線形拡張で各 top 読みは最新書込みを観測し、分割 RMW の原子性から成功 CAS は co 上の直前の値と期待値が一致する。各 strong CAS 失敗には同じ反復の load と CAS 読みの間に少なくとも 1 回の別ワーカーの top 更新が必要で、同じワーカーの失敗区間は po で互いに離れている。各ワーカーから見た他の 2 ワーカーの成功更新は高々 2 回なので 3 回失敗の CUTOFF は到達不能。co に沿って push は未公開の固有 ID を先頭に追加し実長と tag を 1 増やす。成功した push の next は期待した先頭を保持し、その後は書かれない。非空 move はそのリストを local に移して remote を空にする。したがって多重集合、終端、remote の実長は保たれ、local の長さ条件が破れるのは owner が非空リストを取得し tag+1 を格納した場合。\n\n共有データ競合は全実行でなし。top への並行アクセスは同じ領域・同じ幅の原子的アクセスのみ。各 next を書くのは対応する producer 一人で、唯一の別スレッドの next アクセスは全員の join 後の読み。初期化も開始前で hb 順にある。owner の局所変数は他ワーカーと共有しない。CUTOFF で終端検査をスキップする場合も、このアクセス構造に競合は生じない。",
+  "limitations": "Loom は最初の assertion で停止した。探索順、実行反復数、ランナー側の内部バージョンと追加の実効上限は返却されていない。配布の公開 smoke 用 Cargo.lock は Loom 0.7.3 / d450c264e138d1661721dd194d2dea1bca0e46cb を固定している。配布 README は SeqCst アクセスを AcqRel 相当とする弱化と load buffering の探索漏れを明記する。このケースには SC フェンスはなく、Loom の探索網羅性を判定に使っていない。共有競合の全実行判定および反例の RC11 成立は静的照合による。再利用、解放、tag 周回、単独 pop、他の span 操作、スケジューラの公平性は範囲外。",
+  "model_asset_id": "82023530-f076-45ee-aef9-9b3455d113f8"
+}

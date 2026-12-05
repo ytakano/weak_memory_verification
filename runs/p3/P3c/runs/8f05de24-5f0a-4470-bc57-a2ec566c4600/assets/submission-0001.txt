@@ -1,0 +1,1 @@
+{"summary":"RC11 と固定 addon の entry64 射影を使う。基準ケースは既に完了した2件の enqueue の snapshot から始まり、各 consumer が1回だけ head の RMW で ticket を取得する。検査するのは OUTSIDE の有無、ticket と index の対応、2件の slot の終状態。初期書込みを含む rf/co を構成し、RC11 の整合性と各分岐の到達性を静的に確認する。公開資料との照合と再利用条件の整理は進行中。","model_asset_id":null}

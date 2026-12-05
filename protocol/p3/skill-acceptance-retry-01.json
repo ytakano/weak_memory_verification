@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "P3B-ACCEPTANCE-RETRY-01",
+  "study_stage": "P3b",
+  "phase": "acceptance",
+  "authorization": "operator_authorized",
+  "authorized_additional_review_sessions": 1,
+  "token_limit": 250000,
+  "control_root": "runs/p3/P3b-retry-01",
+  "attempt_directory": "acceptance-retry-01",
+  "prior_acceptance_record": {
+    "path": "runs/p3/P3b-retry-01/acceptance/record.json",
+    "sha256": "9484d86a9911bf9861f3ca1dec3d045010cdb4a04ce10ed23413c876e7be8516"
+  },
+  "review_amendment_sha256": "f435e5d0b4c8733867a3dbfd1b50869254e0470913d59c5363699ebe1789587d",
+  "p3c_release": {
+    "path": "skills/evaluated/v1/released_for_P3c.json",
+    "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+  },
+  "candidate_sha256": "bab0a558d920cd259d655f702a19dbf287f842d2367012518d34c6ebe4a9e2f6",
+  "p3c_audit": {
+    "path": "runs/p3/P3c/acceptance-check.json",
+    "sha256": "e59f9d610884d0229f1ad2a38671be461b6cb8ba866c5ce22740475ac5d83e1a"
+  },
+  "operator_response": "追加1回・上限250,000で点検する",
+  "reason": "初回点検は固定資料を読んだ後に観測上限100,000で停止し、最後の観測値は111,904。判定の提出はなかった。同じ候補v1を編集せずに追加1回点検する。"
+}

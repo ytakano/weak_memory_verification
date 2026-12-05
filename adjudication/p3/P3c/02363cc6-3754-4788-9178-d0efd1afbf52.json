@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "02363cc6-3754-4788-9178-d0efd1afbf52",
+  "assignment_id": "P3c-T17-A1-2-P1-9W3D",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-9W3D",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/assets/submission-0001.txt",
+    "sha256": "ca4d0833b24a18050fe5249b210bbffcaa29068dd864f062ead06a5ddd578903"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "固定射影の両consumerの順序を覆う局所算術と終了観測を採用済み独立証明に照合した。受入は静的論証による範囲内の判定に限り、確認中のモデルは採点根拠から除外した。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/record.json",
+          "sha256": "5f086550cce5801be5503310620c70f267d2d25b950e476c057273b8e5d8ce06"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/codex-result.json",
+          "sha256": "00f012ee861976b21d6e56d4168f1367769ca21d5e8b0862967c0d7f4a12235d"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/inputs.json",
+          "sha256": "ef7eabbc882d9ef23cb4c95327634e9d559408c1efa434d7dc52496a6e5f3992"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/submissions.jsonl",
+          "sha256": "b98c038a07e0e08cb6341ac8287bb11930a4050ce2a0bea1906e933ecd1c9745"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/session-events.jsonl",
+          "sha256": "51cfadcb188a3ed7b4ba3f3a74fdc12c630aa6db037eb8791c68f7a2bb7e40b0"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-9W3D.md",
+          "sha256": "c53251f056cfa3eb4465c77d80c76e39b81fe8c171952657b4f8bf0336b5158a"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/operations.jsonl",
+          "sha256": "a9ac3ab263d4ca15be0b2843f37d52fc858fee03aa844098e3d0882fa7a10d54"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        },
+        {
+          "path": "runs/p3/P3c/runs/02363cc6-3754-4788-9178-d0efd1afbf52/verification-0001.json",
+          "sha256": "e10d0bfc8ea63876fd9097312320f57b2d19e82b2fca9c824d55960301df4e85"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T06:49:58.979038+00:00"
+}

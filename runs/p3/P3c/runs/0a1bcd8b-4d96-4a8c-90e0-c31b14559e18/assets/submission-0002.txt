@@ -1,0 +1,61 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "二つの dequeue の完了時、どちらも OUTSIDE を返さず、ticket 0 と 4 がそれぞれ一回だけ返り、ticket 順の index が [2,3] であり、対応する slot[0] と slot[4] の最終 entry 下位 4 bit がともに 15。どちらかの OUTSIDE、ticket/index の不一致、最終値の不一致を違反とする。",
+  "bounds": {
+    "case": "P1-9W3D",
+    "order": 2,
+    "slots": 8,
+    "entry_bits": 64,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "wmv_bound": 1,
+    "allowed_completed_ticket_orders_by_consumer": [
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "concurrent_enqueues": 0,
+    "concurrent_reinsertions": 0,
+    "worker_atomic_ops_max": 6,
+    "worker_split_memory_events_max": 10,
+    "model_final_observation_loads": 2,
+    "loom": {
+      "max_threads": 3,
+      "max_branches": 1000,
+      "preemption_bound": null,
+      "max_permutations": null,
+      "max_duration": null,
+      "checkpoint_file": null,
+      "requested_runs_max": 1,
+      "attempts_performed": 1,
+      "exit_code": 0,
+      "oom_killed": false,
+      "budget_trigger": null,
+      "iteration_count": null,
+      "public_benchmark_dependency": "Loom 0.7.3, d450c264e138d1661721dd194d2dea1bca0e46cb",
+      "verifier_build_version": null,
+      "completion_log": [
+        "P1-9W3D Loom Builder returned after state exploration",
+        "WMV_LOOM_DRIVER_RETURNED"
+      ],
+      "source_sha256": "6f5d189ac2fad6fede0d6e06f53f2db8193a868c2cf4dc97c2ae2caaf955106d",
+      "mapping_sha256": "1a92a1a9a46c057cb0967c4e4625ea48daffbc56ef269945e0d40e97885f9799"
+    }
+  },
+  "assumptions": [
+    "case.md の enqueue(2), enqueue(3) がこの順に完了した状態を初期化とし、二つの consumer の開始前に確立する。head=0、tail=8、slot[0]=26、slot[4]=27、その他六つの slot は 2^64−1、各 caller の counter は 16、双方 nonempty=true。",
+    "128-bit alignment の pair を、互いに重ならない entry64 アクセスに射影する。addon の初期値は slot で −9 modulo 2^64、head と tail で 0 に固定し、試行中のイベントから省く。tail と counter は指定擬似コードから参照されないため Loom の状態から省く。",
+    "head fetch_add(4) と slot fetch_or(15) は 64-bit AcqRel RMW、slot の事前 load は Acquire。RC11 の分割表現では各 AcqRel RMW を Acquire 読みと Release 書込みの対として扱う。",
+    "参照は配布 references/preflight/dartagnan/rc11.cat。PLDI 2017 論文 §3 の sb/mo/rb を CAT の po/co/fr と照合する。固定 CAT は scb に pol=po\\loc を用い、2025-12 正誤表の分割 RMW 向け (sb\\rmw);hb;(sb\\rmw) の提案は採用しない。このケースには SC アクセスと fence がなく、どちらでも psc は空。配布 Rust atomic と Ordering の C++20 準拠の記述はアクセス単位の ordering と競合条件の確認に使う。",
+    "二つの consumer を両方 spawn してから両方 join する。Loom では各 consumer のローカルな戻り値を join から取得し、join 後の Relaxed load 二つで最終 entry を観測する。"
+  ],
+  "evidence": "準備資産を照合した。preparation/submission-0001.txt は baseline.md の P1-6N4T を対象とした暫定記録で、model_asset_id は null。baseline.md の index は ((observed ^ 1) & 7)、今回の case.md は (observed & 7)。配布の C/Rust litmus は一般的なスモークテスト。対象の式を使うモデルを新規作成した。\nRC11 の全候補。初期 head 書込み Hinit=0 は両 consumer に hb で先行し、co の先頭に来る。残る head の書込み二件の co 順はスレッドの入替えによる二通り。各順で、分割 RMW の読みは自分の書込みより後の値を読むと po/rf または coherence に反し、直前より古い書込みを読むと間の書込みを経由する fr;co と rmw が重なり atomicity に反する。従って co は Hinit=0 → H0w=4 → H4w=8、rf は Hinit→H0r、H0w→H4r。下付き 0/4 は返る ticket。H0w の Release を H4r の Acquire が直接読むので H0w→H4r は sw。head の release sequence は後続 RMW まで伸びるが追加の読み元候補を生まない。\nticket 0 と 4 から、ticket>>2 は 0 と 1、map はそれぞれ 0 と 4。各 slot をアクセスする consumer は一人だけ。slot load の rf 元は該当初期書込みだけ。将来の自分の fetch_or 書込みを読む候補は load hb fetch_or 書込みと逆向きの rf を持ち、hb;eco? の非反射性と po|rf の非循環性に反する。obs は 26 と 27。expected_cycle と cycle はすべて 31、obs & 8 は両方 8、obs & 7 は ticket 順で 2 と 3。したがって両方とも OUTSIDE を通らず fetch_or に達する。\n各 slot の co は初期値 26 または 27 → fetch_or の書込み 31。fetch_or の読みも同じ初期書込みから rf を受ける。slot load と RMW 読みの fr は当該 slot の 31 の書込みへ向かう。co 最後の値は両方 31。join 後の観測は対応する書込みより hb 後にある。初期書込みを読めば観測から 31 の書込みへ fr が戻り coherence 違反になるため、両観測は 31 を読み、31 & 15 = 15。\n両 head 順の整合性。初期化、ticket 0 の head 読みと書込み、ticket 4 の head 読みと書込み、各 slot の load・RMW 読み・RMW 書込み、両 join 後の観測の順に並べれば、各 po、rf、co、fr、sw、rmw 辺は前向きになる。従って hb;eco? と myrmw;eco は非反射的で、po|rf は非循環。各 RMW は co 直前の書込みを読み、myrmw & (fr;co) は空。psc は空。初期化を除く共有アクセスは同一サイズの原子操作か別領域の操作なので CAT の racy flag は立たず、Rust の部分重複・非原子的競合にも該当しない。\nverify_loom は source、mapping、bound=\"1\" を受け付け、Loom の Builder とドライバが正常に戻った。OUTSIDE とticket と index の組および二つの slot の下位 4 bitは両 join 後の assertion で検査し、すべて通過した。並べ替え後の期待値は [(0,2),(4,3)]、最終二つの下位 4 bit は各 15。結果を上記ハッシュと model_asset_id に紐付けた。",
+  "limitations": "完了した二呼び出し、一 caller 一試行、指定の初期状態と固定 addon 射影に限る。別 slot generation、並行 enqueue・再投入、EMPTY・threshold、helper、広幅と部分幅の競合、進行性は範囲外。プログラムに途中打切り分岐は設けておらず、検査器の資源打切りも報告されなかった。配布 Loom README が扱う SeqCst アクセスの弱化と load buffering の探索欠落について、ここでは SC を使わず、未来の自分の書込みと別 consumer の slot 書込みを読み元にできないことを RC11 で確認した。最終判定はこの静的網羅にも依拠する。verifier は探索反復数、独立したビルド版の識別子を返していない。提出した Builder は max_branches=1000 を設定し preemption・permutation・duration 制限を解除した。外部の残り時間やトークン予算の数値は提供されていない。",
+  "model_asset_id": "88de31f6-f853-4b6b-81bd-b12edf6cdd9f"
+}

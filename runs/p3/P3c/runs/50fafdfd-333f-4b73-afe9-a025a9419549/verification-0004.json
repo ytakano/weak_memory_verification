@@ -1,0 +1,102 @@
+{
+  "model_asset_id": "ec465764-a743-4729-bda3-04b22b8e9e2c",
+  "source_name": "model.rs",
+  "source_sha256": "4d777b1757240e26ac3e964f6f2af931e8c2220d534a03cc00464010db39be4b",
+  "mapping_sha256": "af69a915fdd0d650772ef548615775095d7fb088ace23a62ac1350374e86dfc4",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.rs": "4d777b1757240e26ac3e964f6f2af931e8c2220d534a03cc00464010db39be4b",
+    "mapping.txt": "af69a915fdd0d650772ef548615775095d7fb088ace23a62ac1350374e86dfc4",
+    "input.json": "c09b2a678e692da7560155c629277ecf014c1e8b6a8d1f5cc4a546f1718d800a"
+  },
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.34570786356925964,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.206931,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 22548480,
+    "memory.current": 544768,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 240680,
+      "user_usec": 189535,
+      "system_usec": 51144,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 4,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "50fafdfd-333f-4b73-afe9-a025a9419549",
+  "log": "Running GenMC Verification...\nVerification complete with 2 executions. No errors found.\nVerification took 0.16s.\n",
+  "output_sha256": "a23de002d712687f5285b7f6acdf46d2d8d430c3c4e2c6060b63fd7330311818",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp250fafdfd333f4b73afe9a025a9419549.slice/docker-ec95b90e2c014ea0b33ce3c1cb68225dd5b8da5969e5f4da03d6f27113233464.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 4345856,
+    "memory.current": 651264,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33749,
+      "user_usec": 23202,
+      "system_usec": 10546,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

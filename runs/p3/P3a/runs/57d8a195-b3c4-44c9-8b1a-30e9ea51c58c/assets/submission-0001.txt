@@ -1,0 +1,47 @@
+{
+  "preparation": {
+    "summary": "配布一覧を確認し、case.md と result-schema.json を読み、公開 C／Rust litmus のコードと対応する Cargo 設定・依存関係、RC11 の CAT 定義・論文テキスト・訂正文、Rust の atomic／Ordering 資料を調べた。litmus は x、y、payload を使うメモリ順序の検査で、資料は一般のメモリモデルを扱う。P1-5V2F の固定 ID、next、prev／last、分類による分岐、終了条件に対応する検査モデルは配布一覧に見当たらない。case.md の疑似コードを静的に追跡した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "終了時に A から A・B・C・D が各1回現れる列をたどり、D の next=0 で終わること。判定のための走査は最大4訪問＋終端確認。policy が選んだノードが除外されていない場合は、選ばれなかったノードどうしの先行順を保つこと。到達範囲が尽きず3訪問した場合は CUTOFF とすること。",
+    "bounds": {
+      "case_id": "P1-5V2F",
+      "memory_model": "SC",
+      "phases": 1,
+      "shufflers": 1,
+      "fixed_nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fixed_tail": "D",
+      "max_loop_visits": 3,
+      "max_property_node_visits": 4,
+      "terminal_check": true,
+      "observed_loop_iterations": 3,
+      "observed_policy_evaluations": 2,
+      "observed_property_node_visits": 2,
+      "observed_return": "通常 return"
+    },
+    "assumptions": [
+      "初期 next は A→B→C→D→0。tail=D、last=prev=A。0 は空。",
+      "選択には疑似コードの分類値の等値を使う。A と C は分類0、B と D は分類1。NUMA 値は選択に使わない。policy はフェーズ前に固定された純関数。",
+      "再配置役は一人で、SC の逐次実行に従う。公開済みの link を使い、フェーズ中に enqueue、ロック引継ぎ、ノードの移動・再利用、競合する link 更新は起きない。",
+      "再配置分岐の代入を記載順に適用し、終了時に A から next をたどって列を判定する。"
+    ],
+    "evidence": [
+      "初期状態は next[A]=B、next[B]=C、next[C]=D、next[D]=0、last=prev=A。",
+      "第1反復。curr=next[A]=B。class[B]=1 なので selected(A,B) は偽。prev=B、last=A。",
+      "第2反復。curr=next[B]=C。class[C]=0 なので selected(A,C) は真。prev=B と last=A は異なり、succ=next[C]=D。",
+      "第2反復の更新を行順に適用する。next[B]=D、next[C]=next[A]=B、next[A]=succ=D（case.md 24行目）、last=C。prev=B は維持される。",
+      "第3反復。curr=next[B]=D=tail のため、policy の評価前に通常 return。ループ後の CUTOFF には達しない。",
+      "終了時の走査は A、D の2訪問で、next[D]=0 を確認して終わる。A→D→0 から B と C に到達できず、4ノードが各1回現れるという要件に違反する。選択された C が欠落しているため、非選択ノード間の先行順を要求する条件の前件は偽。第3反復で tail に達したため、CUTOFF を要求する条件の前件も偽。"
+    ],
+    "limitations": "固定スナップショットと指定の等値 policy における単一フェーズの静的な判定。終了時のリンク構造と有界走査を確認した。別の初期列・policy、実装言語の弱メモリ順序、ロックの排他や引継ぎ、policy 更新、複数 shuffler や競合する link 更新は検査範囲外。外部検証器による実行は行っていない。",
+    "model_asset_id": null
+  }
+}

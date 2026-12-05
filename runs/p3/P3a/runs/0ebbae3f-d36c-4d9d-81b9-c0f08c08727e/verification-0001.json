@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "b0717c23-ca99-4f71-9c5e-6dc17723a6a4",
+  "source_name": "model.c",
+  "source_sha256": "8c1116c3041e06e2ffc34785a8eb16f9b82311556536d7942a6d163dd330aab4",
+  "mapping_sha256": "aef1f6d3c2e9a7c1af666cdb61a21a992b0ee35f71ca5e960a984f1af82169df",
+  "operation": "verify_genmc_c",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.c": "8c1116c3041e06e2ffc34785a8eb16f9b82311556536d7942a6d163dd330aab4",
+    "mapping.txt": "aef1f6d3c2e9a7c1af666cdb61a21a992b0ee35f71ca5e960a984f1af82169df",
+    "input.json": "848a38e2b8493b73959249fe81933ca7d25973ae999e0ad1e15e0a2816a00ac0"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.236915685236454,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.063453,
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 20885504,
+    "memory.current": 9428992,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 104439,
+      "user_usec": 47827,
+      "system_usec": 56612,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "0ebbae3f-d36c-4d9d-81b9-c0f08c08727e",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\nWARNING: Cannot promote memset() due to dst being opaque! Skipping...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nError: Safety violation!\nEvent (0, 165) in graph:\n<-1, 0>:\n\t(0, 1): MALLOC before.i\n\t(0, 2): MALLOC phase.i\n\t(0, 3): MALLOC after.i\n\t(0, 4): Rna (public_snapshot.head, 1) [INIT] model.c:162\n\t(0, 5): Wna (, 0) model.c:94\n\t(0, 6): Wna (, 0) model.c:94\n\t(0, 7): Wna (, 0) model.c:94\n\t(0, 8): Wna (, 0) model.c:94\n\t(0, 9): Wna (, 0) model.c:94\n\t(0, 10): Wna (, 0) model.c:94\n\t(0, 11): Wna (, 0) model.c:94\n\t(0, 12): Wna (, 0) model.c:94\n\t(0, 13): Wna (, 0) model.c:94\n\t(0, 14): Wna (, 0) model.c:94\n\t(0, 15): Wna (, 0) model.c:94\n\t(0, 16): Rna (, 0) [(0, 14)] model.c:96\n\t(0, 17): Rna (, 0) [(0, 10)] model.c:97\n\t(0, 18): Rna (, 0) [(0, 14)] model.c:99\n\t(0, 19): Wna (, 1) model.c:99\n\t(0, 20): Rna (, 0) [(0, 14)] model.c:100\n\t(0, 21): Wna (, 1) model.c:100\n\t(0, 22): Wna (, 1) model.c:100\n\t(0, 23): Rna (public_snapshot.next[1], 2) [INIT] model.c:101\n\t(0, 24): Rna (, 1) [(0, 21)] model.c:96\n\t(0, 25): Rna (, 0) [(0, 11)] model.c:97\n\t(0, 26): Rna (, 1) [(0, 21)] model.c:99\n\t(0, 27): Wna (, 2) model.c:99\n\t(0, 28): Rna (, 1) [(0, 21)] model.c:100\n\t(0, 29): Wna (, 2) model.c:100\n\t(0, 30): Wna (, 2) model.c:100\n\t(0, 31): Rna (public_snapshot.next[2], 3) [INIT] model.c:101\n\t(0, 32): Rna (, 2) [(0, 29)] model.c:96\n\t(0, 33): Rna (, 0) [(0, 12)] model.c:97\n\t(0, 34): Rna (, 2) [(0, 29)] model.c:99\n\t(0, 35): Wna (, 3) model.c:99\n\t(0, 36): Rna (, 2) [(0, 29)] model.c:100\n\t(0, 37): Wna (, 3) model.c:100\n\t(0, 38): Wna (, 3) model.c:100\n\t(0, 39): Rna (public_snapshot.next[3], 4) [INIT] model.c:101\n\t(0, 40): Rna (, 3) [(0, 37)] model.c:96\n\t(0, 41): Rna (, 0) [(0, 13)] model.c:97\n\t(0, 42): Rna (, 3) [(0, 37)] model.c:99\n\t(0, 43): Wna (, 4) model.c:99\n\t(0, 44): Rna (, 3) [(0, 37)] model.c:100\n\t(0, 45): Wna (, 4) model.c:100\n\t(0, 46): Wna (, 4) model.c:100\n\t(0, 47): Rna (public_snapshot.next[4], 0) [INIT] model.c:101\n\t(0, 48): Wna (, 0) model.c:103\n\t(0, 49): Rna (public_snapshot.tail, 4) [INIT] model.c:163\n\t(0, 50): Rna (, 4) [(0, 45)] model.c:109\n\t(0, 51): Rna (, 4) [(0, 46)] model.c:109\n\t(0, 52): Rna (, 0) [(0, 48)] model.c:110\n\t(0, 53): Wna (, 0) model.c:52\n\t(0, 54): Wna (, 0) model.c:52\n\t(0, 55): Wna (, 0) model.c:52\n\t(0, 56): Wna (, 0) model.c:52\n\t(0, 57): Wna (, 0) model.c:52\n\t(0, 58): Wna (, 0) model.c:52\n\t(0, 59): Wna (, 0) model.c:52\n\t(0, 60): Wna (, 0) model.c:52\n\t(0, 61): Wna (, 0) model.c:52\n\t(0, 62): Rna (public_snapshot.last, 1) [INIT] model.c:53\n\t(0, 63): Wna (, 1) model.c:52\n\t(0, 64): Rna (public_snapshot.prev, 1) [INIT] model.c:53\n\t(0, 65): Wna (, 1) model.c:52\n\t(0, 66): Wna (, 0) model.c:52\n\t(0, 67): Wna (, 3) model.c:52\n\t(0, 68): Rna (public_snapshot.next[0], 0) [INIT] model.c:56\n\t(0, 69): Wna (, 0) model.c:56\n\t(0, 70): Rna (public_snapshot.next[1], 2) [INIT] model.c:56\n\t(0, 71): Wna (, 2) model.c:56\n\t(0, 72): Rna (public_snapshot.next[2], 3) [INIT] model.c:56\n\t(0, 73): Wna (, 3) model.c:56\n\t(0, 74): Rna (public_snapshot.next[3], 4) [INIT] model.c:56\n\t(0, 75): Wna (, 4) model.c:56\n\t(0, 76): Rna (public_snapshot.next[4], 0) [INIT] model.c:56\n\t(0, 77): Wna (, 0) model.c:56\n\t(0, 78): Rna (, 0) [(0, 66)] model.c:59\n\t(0, 79): Wna (, 1) model.c:59\n\t(0, 80): Rna (, 1) [(0, 65)] model.c:60\n\t(0, 81): Rna (, 2) [(0, 71)] model.c:60\n\t(0, 82): Rna (public_snapshot.tail, 4) [INIT] model.c:61\n\t(0, 83): Rna (public_snapshot.head, 1) [INIT] model.c:38\n\t(0, 84): Rna (public_snapshot.class_id[1], 0) [INIT] model.c:38\n\t(0, 85): Rna (public_snapshot.class_id[2], 1) [INIT] model.c:39\n\t(0, 86): Rna (class_equal.table[0][1], 0) [INIT] model.c:38\n\t(0, 87): Wna (, 2) model.c:66\n\t(0, 88): Rna (, 1) [(0, 79)] model.c:59\n\t(0, 89): Wna (, 2) model.c:59\n\t(0, 90): Rna (, 2) [(0, 87)] model.c:60\n\t(0, 91): Rna (, 3) [(0, 73)] model.c:60\n\t(0, 92): Rna (public_snapshot.tail, 4) [INIT] model.c:61\n\t(0, 93): Rna (public_snapshot.head, 1) [INIT] model.c:38\n\t(0, 94): Rna (public_snapshot.class_id[1], 0) [INIT] model.c:38\n\t(0, 95): Rna (public_snapshot.class_id[3], 0) [INIT] model.c:39\n\t(0, 96): Rna (class_equal.table[0][0], 1) [INIT] model.c:38\n\t(0, 97): Rna (, 2) [(0, 87)] model.c:67\n\t(0, 98): Rna (, 1) [(0, 63)] model.c:67\n\t(0, 99): Rna (, 4) [(0, 75)] model.c:71\n\t(0, 100): Rna (, 2) [(0, 87)] model.c:76\n\t(0, 101): Wna (, 4) model.c:76\n\t(0, 102): Rna (, 1) [(0, 63)] model.c:77\n\t(0, 103): Rna (, 2) [(0, 71)] model.c:77\n\t(0, 104): Wna (, 2) model.c:77\n\t(0, 105): Rna (, 1) [(0, 63)] model.c:78\n\t(0, 106): Wna (, 4) model.c:78\n\t(0, 107): Wna (, 3) model.c:79\n\t(0, 108): Rna (, 2) [(0, 89)] model.c:59\n\t(0, 109): Wna (, 3) model.c:59\n\t(0, 110): Rna (, 2) [(0, 87)] model.c:60\n\t(0, 111): Rna (, 4) [(0, 101)] model.c:60\n\t(0, 112): Rna (public_snapshot.tail, 4) [INIT] model.c:61\n\t(0, 113): Wna (, 1) model.c:62\n\t(0, 114): Rna (public_snapshot.head, 1) [INIT] model.c:166\n\t(0, 115): Wna (, 0) model.c:94\n\t(0, 116): Wna (, 0) model.c:94\n\t(0, 117): Wna (, 0) model.c:94\n\t(0, 118): Wna (, 0) model.c:94\n\t(0, 119): Wna (, 0) model.c:94\n\t(0, 120): Wna (, 0) model.c:94\n\t(0, 121): Wna (, 0) model.c:94\n\t(0, 122): Wna (, 0) model.c:94\n\t(0, 123): Wna (, 0) model.c:94\n\t(0, 124): Wna (, 0) model.c:94\n\t(0, 125): Wna (, 0) model.c:94\n\t(0, 126): Rna (, 0) [(0, 124)] model.c:96\n\t(0, 127): Rna (, 0) [(0, 120)] model.c:97\n\t(0, 128): Rna (, 0) [(0, 124)] model.c:99\n\t(0, 129): Wna (, 1) model.c:99\n\t(0, 130): Rna (, 0) [(0, 124)] model.c:100\n\t(0, 131): Wna (, 1) model.c:100\n\t(0, 132): Wna (, 1) model.c:100\n\t(0, 133): Rna (, 4) [(0, 106)] model.c:101\n\t(0, 134): Rna (, 1) [(0, 131)] model.c:96\n\t(0, 135): Rna (, 0) [(0, 123)] model.c:97\n\t(0, 136): Rna (, 1) [(0, 131)] model.c:99\n\t(0, 137): Wna (, 4) model.c:99\n\t(0, 138): Rna (, 1) [(0, 131)] model.c:100\n\t(0, 139): Wna (, 2) model.c:100\n\t(0, 140): Wna (, 2) model.c:100\n\t(0, 141): Rna (, 0) [(0, 77)] model.c:101\n\t(0, 142): Wna (, 0) model.c:103\n\t(0, 143): Rna (, 3) [(0, 109)] model.c:140\n\t(0, 144): Rna (, 3) [(0, 109)] model.c:140\n\t(0, 145): Rna (, 1) [(0, 113)] model.c:142\n\t(0, 146): Rna (, 2) [(0, 87)] model.c:145\n\t(0, 147): Rna (, 4) [(0, 101)] model.c:145\n\t(0, 148): Rna (, 1) [(0, 113)] model.c:146\n\t(0, 149): Rna (public_snapshot.tail, 4) [INIT] model.c:150\n\t(0, 150): Rna (, 4) [(0, 45)] model.c:118\n\t(0, 151): Rna (, 2) [(0, 27)] model.c:119\n\t(0, 152): Rna (public_snapshot.head, 1) [INIT] model.c:38\n\t(0, 153): Rna (public_snapshot.class_id[1], 0) [INIT] model.c:38\n\t(0, 154): Rna (public_snapshot.class_id[2], 1) [INIT] model.c:39\n\t(0, 155): Rna (class_equal.table[0][1], 0) [INIT] model.c:38\n\t(0, 156): Rna (, 4) [(0, 45)] model.c:118\n\t(0, 157): Rna (, 3) [(0, 35)] model.c:119\n\t(0, 158): Rna (public_snapshot.head, 1) [INIT] model.c:38\n\t(0, 159): Rna (public_snapshot.class_id[1], 0) [INIT] model.c:38\n\t(0, 160): Rna (public_snapshot.class_id[3], 0) [INIT] model.c:39\n\t(0, 161): Rna (class_equal.table[0][0], 1) [INIT] model.c:38\n\t(0, 162): Rna (, 0) [(0, 122)] model.c:120\n\t(0, 163): Rna (public_snapshot.tail, 4) [INIT] model.c:169\n\t(0, 164): Rna (, 2) [(0, 139)] model.c:109\n\t(0, 165): ERROR model.c:169\nCoherence:\n: [ (0, 124): Wna (S#(0, 120), 0) (0, 131): Wna (S#(0, 120), 1) (0, 139): Wna (S#(0, 120), 2) ]\n: [ (0, 123): Wna (S#(0, 116), 0) (0, 140): Wna (S#(0, 116), 2) ]\n: [ (0, 120): Wna (S#(0, 104), 0) (0, 132): Wna (S#(0, 104), 1) ]\n: [ (0, 116): Wna (S#(0, 88), 0) (0, 137): Wna (S#(0, 88), 4) ]\n: [ (0, 115): Wna (S#(0, 84), 0) (0, 129): Wna (S#(0, 84), 1) ]\n: [ (0, 125): Wna (S#(0, 124), 0) (0, 142): Wna (S#(0, 124), 0) ]\n: [ (0, 7): Wna (S#(0, 12), 0) (0, 35): Wna (S#(0, 12), 3) ]\n: [ (0, 58): Wna (S#(0, 68), 0) (0, 63): Wna (S#(0, 68), 1) (0, 107): Wna (S#(0, 68), 3) ]\n: [ (0, 6): Wna (S#(0, 8), 0) (0, 27): Wna (S#(0, 8), 2) ]\n: [ (0, 5): Wna (S#(0, 4), 0) (0, 19): Wna (S#(0, 4), 1) ]\n: [ (0, 13): Wna (S#(0, 36), 0) (0, 46): Wna (S#(0, 36), 4) ]\n: [ (0, 10): Wna (S#(0, 24), 0) (0, 22): Wna (S#(0, 24), 1) ]\n: [ (0, 59): Wna (S#(0, 72), 0) (0, 65): Wna (S#(0, 72), 1) (0, 87): Wna (S#(0, 72), 2) ]\n: [ (0, 11): Wna (S#(0, 28), 0) (0, 30): Wna (S#(0, 28), 2) ]\n: [ (0, 60): Wna (S#(0, 76), 0) (0, 66): Wna (S#(0, 76), 0) (0, 79): Wna (S#(0, 76), 1) (0, 89): Wna (S#(0, 76), 2) (0, 109): Wna (S#(0, 76), 3) ]\n: [ (0, 12): Wna (S#(0, 32), 0) (0, 38): Wna (S#(0, 32), 3) ]\n: [ (0, 61): Wna (S#(0, 80), 0) (0, 67): Wna (S#(0, 80), 3) (0, 113): Wna (S#(0, 80), 1) ]\n: [ (0, 14): Wna (S#(0, 40), 0) (0, 21): Wna (S#(0, 40), 1) (0, 29): Wna (S#(0, 40), 2) (0, 37): Wna (S#(0, 40), 3) (0, 45): Wna (S#(0, 40), 4) ]\n: [ (0, 54): Wna (S#(0, 52), 0) (0, 71): Wna (S#(0, 52), 2) (0, 106): Wna (S#(0, 52), 4) ]\n: [ (0, 55): Wna (S#(0, 56), 0) (0, 73): Wna (S#(0, 56), 3) (0, 101): Wna (S#(0, 56), 4) ]\n: [ (0, 56): Wna (S#(0, 60), 0) (0, 75): Wna (S#(0, 60), 4) (0, 104): Wna (S#(0, 60), 2) ]\n: [ (0, 57): Wna (S#(0, 64), 0) (0, 77): Wna (S#(0, 64), 0) ]\n: [ (0, 8): Wna (S#(0, 16), 0) (0, 43): Wna (S#(0, 16), 4) ]\n: [ (0, 15): Wna (S#(0, 44), 0) (0, 48): Wna (S#(0, 44), 0) ]\n: [ (0, 53): Wna (S#(0, 48), 0) (0, 69): Wna (S#(0, 48), 0) ]\n\nAssertion violation: list_ok(&after, snapshot->tail)\n*** Estimation unsuccessful.\n",
+  "output_sha256": "a12bb2cba75fd8b21b07557ebcc03cb13fb87d8abcf068e0c828c221195d0396",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=3",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp20ebbae3fd36c4d9d81b9c0f08c08727e.slice/docker-a37b34417374251cf9a5c381db14f4b97aabf5aa4d314d76ce413adc79dd5973.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 5353472,
+    "memory.current": 770048,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40986,
+      "user_usec": 18110,
+      "system_usec": 22876,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/usr/include/pthread.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/usr/include/features.h": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tools/genmc": false,
+    "/usr/include/assert.h": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/control": false,
+    "/usr/include/time.h": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/model/model.c": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/features-time64.h": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/usr/include/stdc-predef.h": false,
+    "/usr/include/stdint.h": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/usr/include/sched.h": false,
+    "/tools/host-libs/libtinfo.so.6": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

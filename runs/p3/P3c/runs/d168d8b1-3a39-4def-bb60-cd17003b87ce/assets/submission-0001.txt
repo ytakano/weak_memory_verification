@@ -1,0 +1,18 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "2件の完了した dequeue がともに OUTSIDE に入らず、ticket 0 と 4 を各1回返し、ticket 順の index が [2,3] で、両対応 slot の最終 entry 下位4 bit が15。",
+  "bounds": {
+    "order": 2,
+    "n": 8,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "entry_bits": 64
+  },
+  "assumptions": [
+    "case.md の初期化完了状態から開始し、試行中に enqueue、再投入、addon アクセスはない。"
+  ],
+  "evidence": "ケースと提出 schema を確認済み。準備資産、参照仕様、有限モデルの照合を進める。",
+  "limitations": "探索と参照モデルの独立照合は未完了。",
+  "model_asset_id": null
+}

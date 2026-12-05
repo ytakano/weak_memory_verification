@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "7b739669-ae11-4a49-b56d-9d4a992efbe1",
+  "assignment_id": "P3a-T04-A0-1-P1-2Z4H",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-2Z4H",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/assets/submission-0001.txt",
+    "sha256": "008978973a8145d31173e50bb0dea5b96a1b1cdb70843b45675b068c8fc278ca"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independently_confirmed_bounded_counterexample",
+      "accepted": true,
+      "reason": "最終提出の静的RC11論証について、固定契約の取得・待機制約と到達済み観測を照合した。採用済み独立証明と整合する有限の反証を確認した。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/record.json",
+          "sha256": "0b1871034587297ebab350abdce727ed5dbe7537523bfb593cb760cb3998f1a2"
+        },
+        {
+          "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/codex-result.json",
+          "sha256": "26222e3010d7344c635da27669f158245c5a8239d5bb71ce17956fda9e734175"
+        },
+        {
+          "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/inputs.json",
+          "sha256": "8915f7e8da1bbbe634f75330c6fde57e37a1637db8bece674ba87b8a45069cbd"
+        },
+        {
+          "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/submissions.jsonl",
+          "sha256": "41002974f7d56e65e1863fe1b120d54972685cac7ce392751def063e48adf106"
+        },
+        {
+          "path": "runs/p3/P3a/runs/7b739669-ae11-4a49-b56d-9d4a992efbe1/session-events.jsonl",
+          "sha256": "2024c7328c1d6a595504508d79ec0413323642d597b3d2f7290d8033d8ceaf26"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-2Z4H.md",
+          "sha256": "dfd0de6f8d7bad35f148363eb9e1a650d2d031d3e66ef761594dd3d99339f2e4"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": true,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:54:04.753740+00:00"
+}

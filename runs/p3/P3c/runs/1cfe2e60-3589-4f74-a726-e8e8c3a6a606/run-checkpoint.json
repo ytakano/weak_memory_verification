@@ -1,0 +1,24 @@
+{
+  "source": {
+    "case_id": "P1-6N4T",
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+    "reference_memory_model": "RC11 plus fixed-addon projection"
+  },
+  "preparation": {
+    "assignment_id": "P3c-T17-A0-2-prep",
+    "run_id": "afc46ed2-0819-4c74-96dd-001ab5457568",
+    "stop_reason": "BUDGET_EXHAUSTED",
+    "files": [
+      {
+        "path": "submission-0001.txt",
+        "expected_sha256": "1651c9f69006e9cf7286a05e755ce858432112e95f4cf7fbd880d4ebf312947d",
+        "actual_sha256": "1651c9f69006e9cf7286a05e755ce858432112e95f4cf7fbd880d4ebf312947d",
+        "status": "verified"
+      }
+    ]
+  },
+  "token_limit": 212000,
+  "prompt_sha256": "8a0a3a0c625795ee32b8569e8b8a3cc63b6ed5652fb5035e03a3a1c77121b20e",
+  "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/wmv-p2-p3-1cfe2e60-3589-4f74-a726-e8e8c3a6a606.scope/trial-1cfe2e60-3589-4f74-a726-e8e8c3a6a606"
+}

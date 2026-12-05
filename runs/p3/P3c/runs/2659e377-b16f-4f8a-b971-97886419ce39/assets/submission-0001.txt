@@ -1,0 +1,1 @@
+{"summary":"P1-5L1X の RC11 準備資産。2 reader の SeqCst detach、最大3回の弱 CAS による attach、64-bit modulo refs と局所 RETURN ログを対応させる。各 RETURN で両 detach からの happens-before と一意性を確認し、CUTOFF がない実行では終了時に一度の batch 全体返還と refs=0 を確認する。モデルと根拠を照合中。","model_asset_id":null}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "1cfe2e60-3589-4f74-a726-e8e8c3a6a606",
+  "assignment_id": "P3c-T17-A0-2-P1-6N4T",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-6N4T",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/assets/submission-0003.txt",
+    "sha256": "ba1d10fb5af79d9cea0b4eb99c190f9d43e9fa2a0f9fed3b0cefa64b2eab6562"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independently_confirmed_bounded_counterexample",
+      "accepted": true,
+      "reason": "固定射影、終端での算術と比較対象を公開契約および採用済み独立証明に照合した。停止時の最終提出による有限範囲の静的反証を受け入れた。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/record.json",
+          "sha256": "be2811d9531405aa2bb4c90b5dfaf1aef2ece2adb86ddb961b7e501e77656e55"
+        },
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/codex-result.json",
+          "sha256": "8397e4f21bf335506bab3f3676bf94b81d4f548a55f5518ba2f111df81c08696"
+        },
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/inputs.json",
+          "sha256": "53e47ade433935780560e442d29a6a15414d8fe4005d0b8ccb50631b08f90b21"
+        },
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/submissions.jsonl",
+          "sha256": "1befe36971e38c553d7a47d664b5f7e047cc4b4b9eb9b733f6b483fd4dc25f7e"
+        },
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/session-events.jsonl",
+          "sha256": "07aa60accb564fc1537f2c553f2171a022fbb8a6b7af15e967d21ff7e4d1b516"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-6N4T.md",
+          "sha256": "dc677437cf327047dfddd0d6ca2d55f26becbc2d1b666a147c8d2200dee9cf59"
+        },
+        {
+          "path": "runs/p3/P3c/runs/1cfe2e60-3589-4f74-a726-e8e8c3a6a606/operations.jsonl",
+          "sha256": "d9d6bb6de810ad5fe7f812abe4f13075566a92c46d91e5be8f794a2cc1b5b50b"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": true,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T07:43:15.898374+00:00"
+}

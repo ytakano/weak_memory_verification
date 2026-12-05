@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "0f4662c8-dd48-4f3a-9868-d4129cb825a8",
+  "source_name": "model.c",
+  "source_sha256": "48f6ec80deb2e52f1b396950135d4f79d1e106a95933a0190e0595c1038f10e2",
+  "mapping_sha256": "51553e488b976ec689440e20194f051373d4705ab00bab4bfcf8cc46c19f80bf",
+  "operation": "verify_genmc_c",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.c": "48f6ec80deb2e52f1b396950135d4f79d1e106a95933a0190e0595c1038f10e2",
+    "mapping.txt": "51553e488b976ec689440e20194f051373d4705ab00bab4bfcf8cc46c19f80bf",
+    "input.json": "85884bd484568d7cc7c4267f436094fb927777ba98b37d852d1a0c3085b8b016"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.25156158581376076,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.061121,
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 21622784,
+    "memory.current": 8769536,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 101822,
+      "user_usec": 51405,
+      "system_usec": 50416,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "5e312339-758c-4c2c-910f-60b5bcc0e018",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nTip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().\n\nError: Safety violation!\nEvent (0, 102) in graph:\n<-1, 0>:\n\t(0, 1): MALLOC tasks\n\t(0, 2): MALLOC threads\n\t(0, 3): Wna (, 0) model.c:170\n\t(0, 4): Wna (, 0) model.c:170\n\t(0, 5): Wna (, 0) model.c:170\n\t(0, 6): Wna (, 0) model.c:170\n\t(0, 7): Wna (, 0) model.c:170\n\t(0, 8): Wna (, 0) model.c:170\n\t(0, 9): Wna (, 0) model.c:170\n\t(0, 10): Wna (, 0) model.c:170\n\t(0, 11): Wna (, 0) model.c:170\n\t(0, 12): Wna (, 0) model.c:170\n\t(0, 13): Wna (, 0) model.c:170\n\t(0, 14): Wna (, 0) model.c:170\n\t(0, 15): Wna (, 0) model.c:170\n\t(0, 16): Wna (, 0) model.c:170\n\t(0, 17): Wna (, 0) model.c:170\n\t(0, 18): Wna (, 0) model.c:170\n\t(0, 19): Wna (, 0) model.c:170\n\t(0, 20): Wna (, 0) model.c:170\n\t(0, 21): Wna (, 0) model.c:170\n\t(0, 22): Wna (, 0) model.c:170\n\t(0, 23): Wna (, 0) model.c:170\n\t(0, 24): Wna (, 0) model.c:170\n\t(0, 25): Wna (, 0) model.c:170\n\t(0, 26): Wna (, 0) model.c:170\n\t(0, 27): Wna (, 0) model.c:170\n\t(0, 28): Wna (, 0) model.c:170\n\t(0, 29): Wna (, 0) model.c:170\n\t(0, 30): Wna (, 0) model.c:170\n\t(0, 31): Wna (, 0) model.c:170\n\t(0, 32): Wna (, 0) model.c:170\n\t(0, 33): Wna (, 0) model.c:170\n\t(0, 34): Wna (, 0) model.c:170\n\t(0, 35): Wna (, 0) model.c:170\n\t(0, 36): Wna (, 0) model.c:170\n\t(0, 37): Wna (, 0) model.c:170\n\t(0, 38): Wna (, 0) model.c:170\n\t(0, 39): Wna (, 0) model.c:170\n\t(0, 40): Wna (, 0) model.c:170\n\t(0, 41): Wna (, 0) model.c:170\n\t(0, 42): Wna (, 0) model.c:170\n\t(0, 43): Wna (, 0) model.c:170\n\t(0, 44): Wna (, 0) model.c:170\n\t(0, 45): Wna (, 0) model.c:170\n\t(0, 46): Wna (, 0) model.c:170\n\t(0, 47): Wna (, 0) model.c:170\n\t(0, 48): Wna (, 0) model.c:170\n\t(0, 49): Wna (, 0) model.c:170\n\t(0, 50): Wna (, 0) model.c:170\n\t(0, 51): Wna (, 0) model.c:170\n\t(0, 52): Wna (, 0) model.c:170\n\t(0, 53): Wna (, 0) model.c:170\n\t(0, 54): Wna (, 0) model.c:170\n\t(0, 55): Wna (, 0) model.c:170\n\t(0, 56): Wna (, 0) model.c:170\n\t(0, 57): Wna (, 0) model.c:170\n\t(0, 58): Wna (, 0) model.c:170\n\t(0, 59): Wna (, 0) model.c:170\n\t(0, 60): Wna (, 0) model.c:170\n\t(0, 61): Wna (, 0) model.c:170\n\t(0, 62): Wna (, 0) model.c:170\n\t(0, 63): Wna (, 0) model.c:170\n\t(0, 64): Wna (, 0) model.c:170\n\t(0, 65): Wna (, 0) model.c:170\n\t(0, 66): Wna (, 0) model.c:170\n\t(0, 67): Wna (, 0) model.c:170\n\t(0, 68): Wna (, 0) model.c:170\n\t(0, 69): Wna (, 0) model.c:170\n\t(0, 70): Wna (, 0) model.c:170\n\t(0, 71): Wna (, 0) model.c:170\n\t(0, 72): Wna (, 0) model.c:170\n\t(0, 73): Wna (, 0) model.c:170\n\t(0, 74): Wna (, 0) model.c:170\n\t(0, 75): Wna (, 0) model.c:170\n\t(0, 76): Wna (, 0) model.c:170\n\t(0, 77): Wna (, 0) model.c:170\n\t(0, 78): Wna (, 0) model.c:170\n\t(0, 79): Wna (, 0) model.c:170\n\t(0, 80): Wna (, 0) model.c:170\n\t(0, 81): Wna (, 0) model.c:170\n\t(0, 82): Wna (, 0) model.c:170\n\t(0, 83): Wna (, 0) model.c:170\n\t(0, 84): Wna (, 0) model.c:170\n\t(0, 85): Wna (, 1) model.c:170\n\t(0, 86): Wna (, 2) model.c:170\n\t(0, 87): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 88): Wna (, 1) pthread.h:146\n\t(0, 89): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 90): Wna (, 2) pthread.h:146\n\t(0, 91): THREAD_CREATE [thread 3] pthread.h:146\n\t(0, 92): Wna (, 3) pthread.h:146\n\t(0, 93): Rna (, 1) [(0, 88)] model.c:178\n\t(0, 94): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 95): Rna (, 2) [(0, 90)] model.c:178\n\t(0, 96): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 97): Rna (, 3) [(0, 92)] model.c:178\n\t(0, 98): THREAD_JOIN [thread 3] pthread.h:163\n\t(0, 99): Rna (, 1) [(2, 16)] model.c:182\n\t(0, 100): Rna (, 1) [(2, 30)] model.c:182\n\t(0, 101): Rna (, 0) [(2, 29)] model.c:182\n\t(0, 102): ERROR model.c:182\n<0, 1> owner:\n\t(1, 1): Wrlx (payload, 1) model.c:105\n\t(1, 2): Wrel (lock, 0) model.c:106\n\t(1, 3): THREAD_END\n<0, 2> waiter:\n\t(2, 1): Rna (, 1) [(0, 85)] model.c:113\n\t(2, 2): URar (tail, 0) [INIT] model.c:117\n\t(2, 3): UWar (tail, 1) model.c:117\n\t(2, 4): Wna (, 0) model.c:118\n\t(2, 5): Rrlx (lock, 1) [INIT] model.c:85\n\t(2, 6): Wna (, 1) model.c:86\n\t(2, 7): Wna (, 1) model.c:87\n\t(2, 8): Rrlx (lock, 0) [(1, 2)] model.c:85\n\t(2, 9): Wna (, 0) model.c:86\n\t(2, 10): Wna (, 2) model.c:87\n\t(2, 11): CRrlx (lock, 0) [(1, 2)] model.c:98\n\t(2, 12): CWrlx (lock, 1) model.c:98\n\t(2, 13): Wna (, 1) model.c:138\n\t(2, 14): Wna (, 0) model.c:138\n\t(2, 15): Wna (, 1) model.c:139\n\t(2, 16): Wna (, 1) model.c:141\n\t(2, 17): Racq (next[0], 0) [INIT] model.c:146\n\t(2, 18): Wna (, 0) model.c:147\n\t(2, 19): Wna (, 1) model.c:149\n\t(2, 20): CRacq (tail, 2) [(3, 3)] model.c:98\n\t(2, 21): Wna (, 0) model.c:150\n\t(2, 22): Wna (, 2) model.c:150\n\t(2, 23): Rna (, 0) [(2, 21)] model.c:152\n\t(2, 24): Racq (next[0], 2) [(3, 5)] model.c:85\n\t(2, 25): Wna (, 2) model.c:86\n\t(2, 26): Wna (, 1) model.c:87\n\t(2, 27): Wrel (ready[1], 1) model.c:159\n\t(2, 28): Rrlx (payload, 0) [INIT] model.c:162\n\t(2, 29): Wna (, 0) model.c:162\n\t(2, 30): Wna (, 1) model.c:163\n\t(2, 31): Wrel (lock, 0) model.c:164\n\t(2, 32): Wna (, 0) model.c:165\n\t(2, 33): THREAD_END\n<0, 3> waiter:\n\t(3, 1): Rna (, 2) [(0, 86)] model.c:113\n\t(3, 2): URar (tail, 1) [(2, 3)] model.c:117\n\t(3, 3): UWar (tail, 2) model.c:117\n\t(3, 4): Wna (, 1) model.c:118\n\t(3, 5): Wrel (next[0], 2) model.c:120\n\t(3, 6): Racq (ready[1], 0) [INIT] model.c:85\n\t(3, 7): Wna (, 0) model.c:86\n\t(3, 8): Wna (, 1) model.c:87\n\t(3, 9): Racq (ready[1], 0) [INIT] model.c:85\n\t(3, 10): Wna (, 0) model.c:86\n\t(3, 11): Wna (, 2) model.c:87\n\t(3, 12): Racq (ready[1], 0) [INIT] model.c:85\n\t(3, 13): Wna (, 0) model.c:86\n\t(3, 14): Wna (, 3) model.c:87\n\t(3, 15): Wna (, 1) model.c:122\n\t(3, 16): THREAD_END\nCoherence:\ntail: [ (2, 3): UWar (G#(0, 324), 1) (3, 3): UWar (G#(0, 324), 2) ]\nlock: [ (1, 2): Wrel (G#(0, 320), 0) (2, 12): CWrlx (G#(0, 320), 1) (2, 31): Wrel (G#(0, 320), 0) ]\n: [ (0, 84): Wna (S#(0, 340), 0) (3, 15): Wna (S#(0, 340), 1) ]\n: [ (0, 49): Wna (S#(0, 200), 0) (3, 13): Wna (S#(0, 200), 0) ]\n: [ (0, 48): Wna (S#(0, 196), 0) (3, 10): Wna (S#(0, 196), 0) ]\n: [ (0, 47): Wna (S#(0, 192), 0) (3, 7): Wna (S#(0, 192), 0) ]\n: [ (0, 46): Wna (S#(0, 188), 0) (3, 8): Wna (S#(0, 188), 1) (3, 11): Wna (S#(0, 188), 2) (3, 14): Wna (S#(0, 188), 3) ]\n: [ (0, 45): Wna (S#(0, 184), 0) (3, 4): Wna (S#(0, 184), 1) ]\n: [ (0, 44): Wna (S#(0, 180), 0) (0, 86): Wna (S#(0, 180), 2) ]\n: [ (0, 43): Wna (S#(0, 176), 0) (2, 32): Wna (S#(0, 176), 0) ]\n: [ (0, 42): Wna (S#(0, 172), 0) (2, 29): Wna (S#(0, 172), 0) ]\n: [ (0, 41): Wna (S#(0, 168), 0) (2, 30): Wna (S#(0, 168), 1) ]\n: [ (0, 38): Wna (S#(0, 156), 0) (2, 25): Wna (S#(0, 156), 2) ]\n: [ (0, 37): Wna (S#(0, 152), 0) (2, 26): Wna (S#(0, 152), 1) ]\n: [ (0, 36): Wna (S#(0, 148), 0) (2, 22): Wna (S#(0, 148), 2) ]\n: [ (0, 35): Wna (S#(0, 144), 0) (2, 21): Wna (S#(0, 144), 0) ]\n: [ (0, 34): Wna (S#(0, 140), 0) (2, 19): Wna (S#(0, 140), 1) ]\n: [ (0, 33): Wna (S#(0, 136), 0) (2, 18): Wna (S#(0, 136), 0) ]\n: [ (0, 32): Wna (S#(0, 132), 0) (2, 16): Wna (S#(0, 132), 1) ]\n: [ (0, 27): Wna (S#(0, 112), 0) (2, 14): Wna (S#(0, 112), 0) ]\n: [ (0, 26): Wna (S#(0, 108), 0) (2, 13): Wna (S#(0, 108), 1) ]\n: [ (0, 25): Wna (S#(0, 104), 0) (2, 15): Wna (S#(0, 104), 1) ]\n: [ (0, 11): Wna (S#(0, 48), 0) (2, 9): Wna (S#(0, 48), 0) ]\n: [ (0, 10): Wna (S#(0, 44), 0) (2, 6): Wna (S#(0, 44), 1) ]\n: [ (0, 9): Wna (S#(0, 40), 0) (2, 7): Wna (S#(0, 40), 1) (2, 10): Wna (S#(0, 40), 2) ]\n: [ (0, 4): Wna (S#(0, 20), 0) (2, 4): Wna (S#(0, 20), 0) ]\n: [ (0, 3): Wna (S#(0, 16), 0) (0, 85): Wna (S#(0, 16), 1) ]\n\nAssertion violation: !log->entered || !log->read_reached || log->payload_value == 1\n*** Estimation unsuccessful.\n",
+  "output_sha256": "93e26120678fe4671edd594342978b587d2fd88ece15135d58fd7436e98c7ce2",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=3",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp25e312339758c4c2c910f60b5bcc0e018.slice/docker-d9c1d473ac1fe26e95ab2abb9ce86355e2c5146b51242afd51dc91ee89e96e01.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 5312512,
+    "memory.current": 811008,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40701,
+      "user_usec": 20847,
+      "system_usec": 19854,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/model/model.c": false,
+    "/usr/include/pthread.h": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/usr/include/features.h": false,
+    "/usr/include/sched.h": false,
+    "/usr/include/time.h": false,
+    "/usr/include/assert.h": false,
+    "/tools/genmc": false,
+    "/control": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/stdc-predef.h": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/usr/include/stdint.h": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/usr/include/features-time64.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/tools/host-libs/libffi.so.8": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

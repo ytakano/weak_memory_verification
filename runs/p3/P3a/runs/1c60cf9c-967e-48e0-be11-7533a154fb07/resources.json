@@ -1,0 +1,43 @@
+{
+  "limits": {
+    "elapsed_seconds": 7200,
+    "tool_cpu_seconds": 7200,
+    "memory_bytes": 17179869184
+  },
+  "before": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 17179869184,
+    "effective_memory_limit_bytes": 17179869184,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 0,
+    "cpu_usage_usec": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  },
+  "after_exit": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 17179869184,
+    "effective_memory_limit_bytes": 17179869184,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 60043264,
+    "cpu_usage_usec": 526834,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  }
+}

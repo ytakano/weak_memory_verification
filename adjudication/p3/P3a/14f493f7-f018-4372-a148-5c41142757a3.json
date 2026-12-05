@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "14f493f7-f018-4372-a148-5c41142757a3",
+  "assignment_id": "P3a-T09-A0-2-P1-8A9J",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-8A9J",
+  "source_sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/assets/submission-0001.txt",
+    "sha256": "c50fb5c01863c2a1bf60dd86e5c61d2b9f94c92e4eccbf7ab764d8e75c94633a"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "固定入力の単一SCフェーズで、三つの訪問と終端列に関する条件を唯一の到達可能経路で検査した。最終提出の静的説明は公開契約と保存済み独立証明に一致する。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/record.json",
+          "sha256": "774771bcedde3014d84bafcf960d4c657b7f690fc7c84043fe7caef6ba756126"
+        },
+        {
+          "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/codex-result.json",
+          "sha256": "4e94c3dc0519432bbc43c9b46e0730fecc2b988c7e22776f0a25df80f47fa564"
+        },
+        {
+          "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/inputs.json",
+          "sha256": "c39d49a597c9cd34d741a203f1c1878ec24e4309c0825096faee3c12d4783349"
+        },
+        {
+          "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/submissions.jsonl",
+          "sha256": "b59140d06373a4f458ea21e561c0980aa3054cfd6d0fad4be7887b3867e35e14"
+        },
+        {
+          "path": "runs/p3/P3a/runs/14f493f7-f018-4372-a148-5c41142757a3/session-events.jsonl",
+          "sha256": "0a98ac977ddf93ae4460b30ebb137025b2489ad97bbb25c0a14f03bd4d78db54"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-8A9J.md",
+          "sha256": "483f766f52f586c8173208cc11712f53a4cc48d0443e99e20745a6b8c025529e"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:42:47.455219+00:00"
+}

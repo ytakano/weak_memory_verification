@@ -1,0 +1,22 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "二つの dequeue が OUTSIDE に至らず ticket 0 と 4 を一度ずつ返し、ticket 順の index が [2,3] となり、対応する最終二 slot の entry 下位 4 bit がともに 15 となる。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "max_shared_atomic_operations_after_snapshot": 6,
+    "observation": "両呼び出し終了後"
+  },
+  "assumptions": [
+    "指定の snapshot の初期化が両 consumer に先行する。",
+    "指定された同幅 entry64 atomic のみ使用し、addon と tail は試行中にアクセスしない。"
+  ],
+  "evidence": "初期化後、A が全操作を終え、次に B が全操作を終える実行を選べる。head の co は 0→4→8。A は ticket 0 で slot[0] の 26 を、B は ticket 4 で slot[4] の 27 を load と fetch_or の各読みに使う。両 cycle は期待値と同じ 31 で、両 observed の bit 3 は立っている。両 fetch_or の書込みは 31。記録する index は (26 ^ 1) & 7 = 3 と (27 ^ 1) & 7 = 2 なので [3,2] が [2,3] に反する。rf は head の初期書込み→A、A→B および各 slot 初期書込み→対応 load・RMW。各 RMW は co の直前書込みを読む。全辺は初期化、A の各操作、B の各操作の順に前向き（単一イベント表現の fr は RMW 自身への辺を除く）。SC イベントも競合する非原子的アクセスもない。",
+  "limitations": "指定 snapshot からの二呼び出しのみを静的検査。その他の generation、異幅アクセス競合、EMPTY、threshold、helper、進行性は範囲外。",
+  "model_asset_id": null
+}

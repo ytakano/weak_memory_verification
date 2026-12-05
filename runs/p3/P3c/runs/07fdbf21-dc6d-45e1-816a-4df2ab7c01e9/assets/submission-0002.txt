@@ -1,0 +1,56 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "snapshot からの二つの完了呼び出しを対象に、どちらかが OUTSIDE、ticket の多重集合が {0,4} と異なる、ticket 順の index が [2,3] と異なる、または両呼び出し完了時に slot[0] と slot[4] のいずれかの entry 下位4 bit が15と異なる場合を違反とする。OUTSIDE は成功件数に入れない。",
+  "bounds": {
+    "case": "P1-9W3D",
+    "order": 2,
+    "slots": 8,
+    "entry_bits": 64,
+    "pair_alignment_bits": 128,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "nonempty_per_consumer": true,
+    "initial_state": {
+      "completed_enqueues_in_order": [
+        2,
+        3
+      ],
+      "head_entry": 0,
+      "tail_entry": 8,
+      "slot_0_entry": 26,
+      "slot_4_entry": 27,
+      "other_slot_entries_mod_2_64": "-1",
+      "slot_addon_mod_2_64": "-9",
+      "head_and_tail_addon": 0,
+      "next_help_counter_per_caller": 16
+    },
+    "projected_initial_entry_writes": 10,
+    "worker_memory_operations_per_consumer": {
+      "always": [
+        "head.entry fetch_add(4, AcqRel)",
+        "selected slot.entry load(Acquire)"
+      ],
+      "on_fast_path": [
+        "selected slot.entry fetch_or(15, AcqRel)"
+      ]
+    },
+    "max_worker_shared_operations": 6,
+    "max_worker_events_with_split_rmw": 10,
+    "observation": "両呼び出しの完了後にローカルの記録を ticket 順で比較し、slot の終値を co 最大の書込みの値として評価する。観測用の共有イベントは追加しない。",
+    "work_budget": {
+      "wall_time_seconds": 300,
+      "failed_operation_retry_limit": 0,
+      "remaining_seconds_at_2026_12_05_06_58_19_utc": 253
+    }
+  },
+  "assumptions": [
+    "二つの enqueue は指定順で完了済みとし、その結果を entry ごとの snapshot 初期書込みとして両 consumer の全イベントより前に置く。enqueue の内部履歴は展開しない。試行中の enqueue・再投入・その他の書込みは契約上存在しない。",
+    "head、tail、各 slot の entry64 は別々の場所。各アクセスは対応する entry64 全体に対する atomic 操作。addon をアクセスするイベントはなく値は固定なので、entry の射影で読み元・書込み順・分岐・終値が保存される。",
+    "基準は配布 references/preflight/dartagnan/rc11.cat の固定版と case.md の射影契約。RC11 論文 PLDI 2017 §3 では sb/mo/rb が CAT の po/co/fr に対応し、論文の AcqRel RMW は Acquire の読取りと Release の書込みに分かれる。CAT では単一イベント RMW を使い、myrmw は RMW 上の恒等関係で、fr から自己辺を除く単一イベント表現を用いる。",
+    "配布 Rust atomic と Ordering は C++20 のアクセス単位の規則、AcqRel の読み書き側、データ競合および部分重複の照合に用いた。このケースでは SC、fence、CAS はなく、同期の根拠となる動的な読み元は head の先行 RMW。Rust 文書を判定モデルに置き換えていない。"
+  ],
+  "evidence": "準備資産の照合。preparation/submission-0001.txt は snapshot・rf/co の調査方針を記載した途中報告で、model_asset_id は null。対応する baseline.md の P1-6N4T は記録式が ((observed ^ 1) & 7) で、この読み値では ticket 順に [3,2] になる。P1-9W3D は (observed & 7) を使うため、共通の snapshot と検査方針を確認した上で対象式から導出した。公開 C/Rust litmus は一般的なメモリモデルの例であり、本件の実装や検査結果としては採用していない。\n\nhead の候補を網羅する。I_H を head の初期書込みとし、二人の fetch_add の co 順で先行・後続を H0・H4 と呼ぶ。I_H は初期優先の hb と coherence1 により co の先頭。各 RMW の読み元は同一場所の書込みでなければならない。自分を読む rf は po|rf の自己閉路、co 後方の書込みを読むと RMW→co 後方書込み→rf RMW の eco 閉路となり coherencermw に反する。前方でも直前より古い書込みを読むと RMW→fr 介在書込み→co RMW となり atomicity に反する。よって head の co は I_H→H0→H4、その rf は I_H→H0 と H0→H4 に一意に定まり、ticket はそれぞれ0、4、書込み値は4、8。caller 名の割当ては二通りで、この議論は両方を覆う。\n\nスロットの候補を網羅する。map(0)=0、map(1)=4。ticket t の Acquire load を L_t、条件成立時の AcqRel fetch_or を M_t、対応 slot の snapshot 書込みを I_t とする。両 caller は別々の slot を使う。L_t の読み元候補は I_t と、存在する場合の同じ caller の M_t。後者には L_t→po M_t→rf L_t の閉路があり禁止される。M_t がない枝でも I_t だけが候補。したがって L_0=26、L_4=27。両方とも observed|31=31=ticket|31 かつ observed&8=8 のため OUTSIDE は到達不能。観測値に &7 を適用すると ticket 順で [2,3]。各 M_t は唯一の非初期書込みで、I_t から読み、co は I_t→M_t。26|15 と27|15 はともに31なので、co 最大の値の下位4 bit は両方15。\n\n残るグラフの整合性を確認した。各 caller の po は H_t→L_t→M_t。初期書込みの先行関係を含む。head の H0 は Release の書込みを含み、その値を H4 の Acquire 側が直接読む。H0 自身はその release sequence に含まれるため H0→sw H4 が得られる。初期書込みは snapshot の IW とし、L_t に Acquire が付くことだけから sw は追加しない。単一イベントの fr は H0→H4 と各 L_t→M_t。すべての rf、co、fr、po、sw の辺は初期書込み群、H0、H4、L_0、M_0、L_4、M_4 の順に沿う。従って hb;eco?、myrmw;eco は非反射、po|rf は非循環。各 RMW は co 直前の書込みから読むので myrmw と fr;co の共通辺は空。論文の分割表現でも RMW を読取り、書込みの順に置くと、rb に現れる自身の書込みへの辺を含めて同じ順方向の検査が成り立つ。\n\n固定 CAT の scb は pol=po\\loc を使う。RC11 正誤表のレジスタ昇格に関する修正案は分割表現で (sb\\rmw) の両側から hb を挟み、反復 SC アクセスの除去に関する保証を変更する。本件では SC イベントがないので、どちらでも pscb と pscf は空であり psc は非循環。固定 CAT の racy は初期イベントを除外し、残る競合候補は同じ head.entry への原子的 RMW 同士なので立たない。Rust のアクセス単位で見ても同一幅で完全に一致するか互いに素で、並行する非原子的書込みや部分重複はなく、この範囲で競合に基づく UB はない。\n\n参照箇所は references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt の §3.1–3.4、references/preflight/rc11/corrigendum.html の Possible Repair、references/preflight/rust/atomic.html の Memory model for atomic accesses、references/preflight/rust/ordering.html の Acquire と AcqRel。",
+  "limitations": "指定 snapshot を起点とする二人・各一試行の完了実行の安全性を、仕様とソースの読解・検索と静的推論で判定した。途中の prefix には完了時の述語を適用せず、打切りを成功や失敗として加えていない。初期 enqueue の実装、他の slot generation、並行 enqueue・再投入、部分幅と広幅の競合、EMPTY・threshold・helper、停止性・進行性、任意の実装やコンパイラへの移植は検査範囲外。",
+  "model_asset_id": null
+}

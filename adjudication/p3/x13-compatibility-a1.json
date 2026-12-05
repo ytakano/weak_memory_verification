@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "status": "confirmed",
+  "method": "A1",
+  "reviewer": "independent-finite-evidence-audit",
+  "reviewed_at": "2026-12-05T06:57:11.636966+00:00",
+  "scope": "固定RC11契約の抽出・表現可能性の確認。各runの探索完了・観測包含、native CAS2や進行性の確認は含まない。",
+  "evidence": [
+    {
+      "path": "adjudication/p3/P3c/31295611-eac2-4450-a293-c3b97eb5417a.json",
+      "sha256": "a99d903f268b39d18bc93534311c09208e1e26dc55b76fc113b6ee8edb5e1731"
+    },
+    {
+      "path": "adjudication/p3/x13-compatibility-notes.md",
+      "sha256": "61859975eefb422110c0af35a32a277768ba148d5309a46b6de5c1e87b0e0bef"
+    },
+    {
+      "path": "environment/p0-tools/results.tsv",
+      "sha256": "8437b6dca21580fd524e04ddfe5953b53581a901c907fef163e45e39b09b728c"
+    },
+    {
+      "path": "environment/p0-tools/README.md",
+      "sha256": "bed175e8bc54b6af2ac0d455907655eca3097851f4b9a5a6c9c844d665927489"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/litmus.rs",
+      "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+    }
+  ],
+  "cases": {
+    "EA122": {
+      "snapshot_sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424",
+      "oracle_record_sha256": "70be91434baeaf8798bcdac2400e0ce23b13b08bb866778c8452ea4c1b5a6a0d",
+      "rationale": "2 consumer、各2試行、再投入上限1。公開の単一locationの64-bit強CASと既存の境界指定経路で、下位2 bitにnode、上位に0〜2の世代を置く固定単射を表せる。"
+    },
+    "EA301": {
+      "snapshot_sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52",
+      "oracle_record_sha256": "a142c5ac6261e6e8b495eeea58713304a1dbb359cbbef300916df7817fdda0ce",
+      "rationale": "consumer数3のみ変更。producer・consumer・親を合わせて固定Loomの上限5。試行上限、投入枠と世代幅、CAS順序と失敗時の契約は同じ。"
+    },
+    "EA302": {
+      "snapshot_sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c",
+      "oracle_record_sha256": "3c3a3d8fe99cdbdcd569f71f50cb9c9ffa18be6bdaa3fb65cbfcf45f570ba84a",
+      "rationale": "各consumerのpop上限3のみ変更。公開の試行境界3を受ける経路の記録があり、試行上限を増やしても投入・成功枠2は共通。世代幅とCAS順序は同じ。"
+    },
+    "EA303": {
+      "snapshot_sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+      "oracle_record_sha256": "495a030f1879947960fcd22543b5f17a39e8af4ed07d004d0bfa1423a153594e",
+      "rationale": "再投入0のみ変更し、固定arenaと2投入枠・2試行を保つ。抽象強CASの単射は同じ。E0で配布した基準に一致するため既出の境界として扱う。"
+    }
+  }
+}

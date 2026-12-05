@@ -463,6 +463,13 @@ class SessionTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(run["stop_trigger"], "tool_cpu")
         self.assertGreaterEqual(run["usage"]["tool_cpu_seconds"], 1e-9)
 
+    async def test_session_without_resource_deadlines_still_records_usage(self):
+        run, _ = await self.exercise("normal", elapsed_limit_seconds=None)
+        self.assertEqual(run["stop_reason"], "REVIEW_COMPLETED")
+        self.assertGreater(run["usage"]["elapsed_seconds"], 0)
+        self.assertIsNotNone(run["usage"]["last_observed_tokens"])
+        self.assertIsNone(run["usage"]["tool_cpu_limit_seconds"])
+
     async def test_workspace_match_status_and_redaction(self):
         cases = (
             ("normal", SYNTHETIC_WORKSPACE_ID, "matched", True),

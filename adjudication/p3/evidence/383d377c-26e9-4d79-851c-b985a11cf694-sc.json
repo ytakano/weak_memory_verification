@@ -1,0 +1,54 @@
+{
+  "case_id": "P1-5V2F",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "max_relocation_visits": 3,
+  "max_postcondition_visits": 4,
+  "visits": [
+    {
+      "current": "B",
+      "previous": "A",
+      "last": "A",
+      "links": {
+        "A": "B",
+        "B": "C",
+        "C": "D",
+        "D": null
+      }
+    },
+    {
+      "current": "C",
+      "previous": "B",
+      "last": "A",
+      "links": {
+        "A": "B",
+        "B": "C",
+        "C": "D",
+        "D": null
+      }
+    },
+    {
+      "current": "D",
+      "previous": "B",
+      "last": "C",
+      "links": {
+        "A": "D",
+        "B": "D",
+        "C": "B",
+        "D": null
+      }
+    }
+  ],
+  "links": {
+    "A": "D",
+    "B": "D",
+    "C": "B",
+    "D": null
+  },
+  "end_state": "early_exit",
+  "reached": [
+    "A",
+    "D"
+  ],
+  "terminal_is_empty": true,
+  "node_conservation": false
+}

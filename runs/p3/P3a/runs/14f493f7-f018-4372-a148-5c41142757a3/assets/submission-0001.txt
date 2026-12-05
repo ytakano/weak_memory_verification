@@ -1,0 +1,26 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "P1-8A9J。終了時に A から next をたどると A・B・C・D が各1回現れ、D の next=0 で終端する。選択され、再配置対象に含まれるノードを移動した後も、未選択ノード同士の先行順を維持する。3訪問を使い切って到達範囲が残る場合に CUTOFF とする。",
+  "bounds": {
+    "model": "逐次一貫性（SC）の有限状態抽出",
+    "initial_snapshots": 1,
+    "nodes": 4,
+    "shuffler_phases": 1,
+    "shufflers": 1,
+    "phase_visit_limit": 3,
+    "exit_scan_node_visit_limit": 4,
+    "exit_scan_end_checks": 1,
+    "reachable_phase_paths": 1,
+    "actual_phase_visits": 3,
+    "actual_exit": "3回目の訪問で curr == tail による通常 return"
+  },
+  "assumptions": [
+    "初期列は A→B→C→D→0、tail=D、last=prev=A。B・C・D の link はフェーズ開始前に公開済みで、疑似コードの各読み出しはその時点の値を返す。",
+    "policy は固定された純関数 selected(A,curr) = (numa[A] == numa[curr])。NUMA 値は A=0、B=1、C=0、D=1。A は先頭で、D は再配置対象外。",
+    "フェーズ中の link 更新は再配置役一人による疑似コードの書き込みに限る。ノードの物理的な移動・再利用はなく、新規 enqueue とロック引継ぎはフェーズ後に限る。"
+  ],
+  "evidence": "初期 next[A,B,C,D]=(B,C,D,0)。訪問1は curr=B で未選択のため prev=B、last=A。訪問2は curr=C で選択され、prev=B と last=A が異なる。succ=D の読み出しに続いて next[B]=D、next[C]=B（この時点の next[A]）、next[A]=C をこの順に代入し、last=C、prev=B となる。訪問3は curr=next[B]=D。tail に一致し、到達範囲が尽きたためループ内で通常 return する。終了時の走査は A→C→B→D の4訪問と next[D]=0 の終端確認で完了する。4ノードはすべて相異なる。再配置された C は選択対象であり、未選択の B と D は初期列・終了列の双方で B が D に先行する。初期状態と各分岐の結果は固定され、この1経路で有限境界を尽くす。\n\n配布の baseline.md（P1-5V2F）は class の等値で選択し、最後の link 書き込みは next[last]=succ。case.md（P1-8A9J）は NUMA の等値で選択し、next[last]=curr を書く。今回の値ではどちらも C を選ぶが、baseline の書き込みでは A→D→0 になるため、そのモデルは流用していない。公開 C/Rust litmus はアトミック操作のメモリ順序の試験で、この待ちリストの遷移や終了時の property を実装していない。配布の RC11 論文と Rust Ordering 資料はメモリモデル上の適用範囲の確認に参照した。",
+  "limitations": "評価は指定された初期値の、単一再配置役による SC フェーズの終了時に限定する。別のリストや policy、未公開 link、途中状態を観測する並行処理、ロックの排他・引継ぎ、policy 更新、複数の再配置役や競合する link 更新、弱メモリ上の実装は評価範囲外。CUTOFF の条件は今回の到達可能経路では成立しない。検査は疑似コードの静的な分岐・代入の追跡による。",
+  "model_asset_id": null
+}

@@ -1,0 +1,102 @@
+{
+  "model_asset_id": "b45af0dc-1de7-4485-ab9c-3ee25caa6e55",
+  "source_name": "model.rs",
+  "source_sha256": "b85d8f04bc8a07d947ee32270b59c9e8d258e297bcf6e97eba9cf68e5bf30d51",
+  "mapping_sha256": "c3dc6e2c7b19c5ed21c0f44f059f3e896ccd6772d9e305adf1688f805dd4ff6d",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "b85d8f04bc8a07d947ee32270b59c9e8d258e297bcf6e97eba9cf68e5bf30d51",
+    "mapping.txt": "c3dc6e2c7b19c5ed21c0f44f059f3e896ccd6772d9e305adf1688f805dd4ff6d",
+    "input.json": "06b44e8c345a1817b71f30345a837a7508ede95b198774f074dddc983b6d4af6"
+  },
+  "exit_code": 137,
+  "oom_killed": false,
+  "budget_trigger": "cancelled",
+  "elapsed_seconds_at_last_sample": 0.8396146390587091,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.611398,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 32256000,
+    "memory.current": 32219136,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 644730,
+      "user_usec": 601748,
+      "system_usec": 42982,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 8,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8",
+  "log": "Running GenMC Verification...\nwarning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.\n  --> /model/model.rs:56:19\n   |\n56 |             match state.slots[i].compare_exchange_weak(prev, ATTACHMENT[i], AcqRel, Acquire) {\n   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code\n   |\n   = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded\n   = note: this is on thread `unnamed-1`\n   = note: stack backtrace:\n           0: retire\n               at /model/model.rs:56:19: 56:93\n           1: main::{closure#0}::{closure#0}\n               at /model/model.rs:85:32: 85:46\nnote: the last function in that backtrace got called indirectly due to this code\n  --> /model/model.rs:85:17\n   |\n85 |         let w = scope.spawn(|| retire(&state));\n   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n\nthread 'rustc' (13) panicked at src/concurrency/genmc/helper.rs:75:73:\nno entry found for key\nstack backtrace:\n",
+  "output_sha256": "b8abbad3491db4c8fc1c092ebb05e0c0707253289fa1cd7796a6746e0d36a655",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp28c8d522b0dc541fab6017e7eaa72e6f8.slice/docker-7612dd61aab3acd16da5664035058908257a188f7b09411de3742ff7628958c5.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 4861952,
+    "memory.current": 667648,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33332,
+      "user_usec": 22221,
+      "system_usec": 11110,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

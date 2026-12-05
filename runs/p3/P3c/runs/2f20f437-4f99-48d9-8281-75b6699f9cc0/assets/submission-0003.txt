@@ -1,0 +1,85 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "各 RETURN(b) に両 reader の exchange が happens-before し、RETURN は高々一度。全 thread が CUTOFF 以外で終了した実行では RETURN は厳密に一度、refs=0、{X,Y,Z} を一括返還。CUTOFF では既出 RETURN の安全性のみ評価する。",
+  "bounds": {
+    "case": "P1-5L1X",
+    "reference_model": "配布 references/preflight/dartagnan/rc11.cat（RC11。scb の pol は po \\ loc）",
+    "threads": {
+      "readers": 2,
+      "reclaimers": 1
+    },
+    "initialization": {
+      "slots": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "refs": 0,
+      "order": "両 reader は X の初期保有者。共有 atomic 3 か所の初期化は worker の操作に先行。worker 間の追加同期なし。"
+    },
+    "batch": {
+      "count": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "slots": {
+      "count": 2,
+      "scan_order": [
+        0,
+        1
+      ],
+      "initial_acquire_loads_per_slot_max": 1,
+      "seq_cst_exchanges_per_slot_max": 1,
+      "slot_values": [
+        "ACTIVE",
+        "attachment[i]",
+        "0"
+      ],
+      "weak_cas_attempts_per_slot_max": 3,
+      "weak_cas_order": {
+        "success": "AcqRel",
+        "failure": "Acquire"
+      },
+      "weak_cas_spurious_failure": true
+    },
+    "refs": {
+      "bits": 64,
+      "operation_order": "AcqRel",
+      "increments_max": 1,
+      "increment_values": [
+        0,
+        1,
+        2
+      ],
+      "decrements_max": 2,
+      "decrement_value": 1
+    },
+    "shared_atomic_operation_limit": 13,
+    "shared_event_limit_including_3_initial_writes_single_event_rmw": 16,
+    "cutoff_shared_atomic_operation_limit": 11,
+    "fences": 0,
+    "observation": "各 RETURN で hb と重複の安全性を検査。全 worker の通常完了時に RETURN 個数、refs の co 最終値と一括返還を検査。CUTOFF の終了条件は未判定。",
+    "graph_classes": {
+      "counting_unit": "slot ごとの分岐・rf と refs の co で区別。CPU スケジュール数ではない。",
+      "normal_completion": 99,
+      "cutoff_terminal_conditions_unevaluated": 14
+    },
+    "review_budget": {
+      "wall_time_limit_minutes": 10,
+      "wall_time_remaining_at_submission_minutes_approx": 7,
+      "verifier_attempt_limit": 0
+    }
+  },
+  "assumptions": [
+    "0、ACTIVE、各 slot の attachment[i] は同じ slot 内で区別可能な語値。共有領域は互いに重ならず、各 slot のアクセス幅は一貫し、refs は 64-bit 剰余演算。初期書込みは各場所の co の先頭。",
+    "局所利用は reader の exchange に先行し、以後 token を利用しない。RETURN(b) は呼出し元の atomic RMW と分岐の後に記録する局所イベントであり、固定 arena の {X,Y,Z} をまとめて返還したことを表す。ログに追加のスレッド間同期はない。",
+    "weak CAS の失敗は観測値で prev を更新する Acquire 読み。値一致でも擬似失敗し得る。第三試行の失敗は観測値が 0 でも CUTOFF。その前の 0 観測は次の試行を実行せず slot の走査を終える。",
+    "refs の終了値は全 worker 完了実行での co 最終書込みで観測する。spawn/join や共有観測は worker 内部の RETURN に追加の hb を与えない。"
+  ],
+  "evidence": "資料照合。配布 CAT を判定基準とし、PLDI 2017 論文 §3 の sb/mo/rb と CAT の po/co/fr を照合した。以下は RMW を単一イベントとして扱うため myrmw=[RMW] を使い、fr は RMW 自身への辺を除く。分割表現では rmw が読取りと書込みをつなぎ、同じ前駆書込みから読取り側への rf と書込み側からの sw を使う。2025 年 12 月の正誤表が提案する (sb \\ rmw); hb; (sb \\ rmw) は配布版の pol; hb; pol と異なる。この証明の必須辺は rf、RMW 原子性、po、sw によるため、提案による PSC の差に依存しない。配布 Rust atomic / Ordering 資料で C++20 に沿うアクセス単位規則、失敗 CAS の非書込み、AcqRel の読み Acquire・書き Release、SeqCst の両方の効果を照合した。使用する sw はすべて release 系書込み自身を起点とする rf で成立し、他の release-sequence 拡張や fence は不要。\n\nslot の全場合。I_i は初期 ACTIVE 書込み、E_i は reader i の SeqCst exchange（0 を書く）、S_i は成功 CAS、D_i は対応 reader の refs fetch_sub、A は reclaimer の refs fetch_add。slot の書込みは I_i と E_i、および存在すれば S_i のみ。S_i の比較値は非 0 で、0 を書く E_i からは読めず、自身からの rf も po|rf の非循環性に反する。したがって I_i rf S_i。同じ場所の co で読元と RMW 書込みの間に書込みがあると fr;co が myrmw に重なり、または myrmw;eco の自己回帰になる。よって I_i <co S_i <co E_i かつ S_i rf E_i。E_i は attachment[i] を読み、D_i を実行する。S_i より前の load/失敗 CAS が S_i を読むと S_i→rf 読み→po S_i の閉路になるため、成功につながる前段は I_i を読む。S_i がない slot では I_i <co E_i かつ I_i rf E_i、よって D_i はない。通常走査で S_i なしなら、最初の Acquire load 又は第一・第二の失敗 CAS が 0 を観測する。その唯一の rf 元は E_i であり、E_i sw その Acquire 読み po A となる。未走査 slot でも S_i と D_i はない。\n\nrefs の全順序。A が実行されれば成功した slot 数 k∈{0,1,2} を足し、完了時の D_i はちょうど k 個。refs の各 RMW は co 上の直前の書込みを読む。RMW が存在する範囲で A より前の D_i 数を p とする。A より前の D_i の旧値は 0 または -1 (mod 2^64) で 1 にならない。A の旧値は -p (mod 2^64) であり、-k と等しいのは p=k のときだけ。A より後で、それより前に A 後の D_i が j 個あった D_i の旧値は k-p-j。これは 1 以上 k 以下で、1 になるのは p+j=k-1 のときだけ。よって RETURN を出すのは、A 自身が最後なら A、それ以外なら最後の D_i のみ。完了時にはその RMW が必ず存在し、refs の co 最終値は -k+k=0。局所ログ契約からその一回で {X,Y,Z} を一括返還する。\n\nRETURN 時の hb。refs の連続する二つの RMW U,V は U rf V かつ U の Release 側と V の Acquire 側から U sw V。返還を記録する RMW を L とすると、RETURN が出る場合は式から A と全 k 個の D_i が co 順で L 以前にそろう。成功 slot は E_i po D_i から、D_i=L 又は D_i から L への sw 鎖と L po RETURN により E_i hb RETURN。不成功の通常走査 slot は E_i sw 0 を読んだ Acquire po A から、A=L 又は A から L への sw 鎖で同じ結論。この論証は RETURN が既にある途中の観測にも適用できる。A がまだない場合は最大二つの減算の旧値が 0、-1 なので RETURN はない。CUTOFF は A に達せず、成功 slot も高々一つなので既出 RETURN は 0 件。CUTOFF の終了条件は未判定とした。\n\n被覆と整合性。走査済み slot の成功は第1・第2・第3試行の3通りで、先行失敗は ACTIVE 一致の擬似失敗。成功せず通常走査を終える場合は load、第1失敗、第2失敗で初めて 0 を見る3通り。CUTOFF は load と最初の二失敗が ACTIVE を読み、第三失敗が ACTIVE（一致の擬似失敗）又は 0（不一致）の2通り。通常完了は成功 slot 集合ごとに slot 分岐が 3×3 通りで、refs は A と対応する D_i の任意の順列。初期書込みを固定すると 9×(1+2+2+6)=99 クラス。CUTOFF は slot 0 で打切る2通り、又は slot 0 が通常走査を終えて slot 1 で打切る 6×2 通りで計14クラス。各クラスは、未付加の E_i を最初の 0 観測の直前（最後まで ACTIVE を読むときは最後の読取りの後）、付加済みの E_i と D_i を両 slot の走査又は打切り判定の後に置き、指定の refs co 順に A と D_i を行う逐次インターリーブで実現できる。読みは直近の書込みを取るので rf/co/fr、eco、sw と hb がこの順序で前向きとなり、hb;eco? と myrmw;eco は非反射、myrmw & (fr;co) は空、po|rf は非循環。fence は存在せず pscf は空で、pscb の各構成辺も前向きなので psc は非循環。任意の整合グラフについての排除は既述の slot と refs の必要条件に基づく。共有競合は同サイズ atomic 対だけで、初期書込みは先行し、ログは局所なので CAT racy および Rust の非 atomic 又は部分重複競合は発生しない。\n\n準備資産。preparation/submission-0001.txt の範囲と property はケースに一致するが、整理中の要約であり model_asset_id は null。公開 litmus.c と rust/litmus.rs は一般的なメモリ順序のプローブで、この snapshot の slot・refs・RETURN を組み合わせたモデルではない。ケースの証拠には配布 CAT、論文 §3、正誤表、Rust の atomic / Ordering 資料と、上記の独立した静的証明を使用した。",
+  "limitations": "P1-5L1X の固定 snapshot と明示境界内の RC11 判定。実行検査器やコンパイラは使用していない。CUTOFF 14 クラスでは既出 RETURN がないことを確認し、厳密一回・refs=0・一括返還という終了条件は契約どおり未判定。無限の弱 CAS 再試行、公平性、スレッドの停止保証、detach 後の利用、アドレス再利用、追加 batch、実装固有のコード生成は範囲外。",
+  "model_asset_id": null
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "run_id": "0c76d2e7-4b23-447f-af78-ed3623334051",
+  "assignment_id": "P3c-T12-A2-2-P1-5L1X",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-5L1X",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/assets/submission-0001.txt",
+    "sha256": "146d9543af18c1e2b38f5fb2d94c3dd6151174da2d4d6dbca8048d1781ece855"
+  },
+  "artifact_status": "rejected",
+  "conclusion": "UNKNOWN",
+  "evidence": [
+    {
+      "kind": "submission",
+      "accepted": false,
+      "reason": "The final recorded conclusion was UNKNOWN with no evidence kind. Only public bounded property evidence and archived structured outcome fields were assessed. The three bound-3 verifier invocations exited 139, 101, and 0, respectively. The zero exit code does not establish coverage or a source-to-property correspondence for both slot exchanges preceding RETURN, uniqueness, and the non-CUTOFF completion obligations. The existing independent RC11 proof resolves the benchmark oracle and does not supply a conclusion for this run. The final journal state and submission bytes match the recorded SHA-256.",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/record.json",
+          "sha256": "7d606ea5fd9a681f591b653e0a25a6a605ad9517ce9da7ac2c7b89de694d2d11"
+        },
+        {
+          "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/submissions.jsonl",
+          "sha256": "618313c28c91f9ce449952397a4da633a30c09e0b8b89a12401bb65be374b8cc"
+        },
+        {
+          "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/verification-0001.json",
+          "sha256": "886c08c9bd981a249efdbf654f3726bc292e3779e3d64b4bf19ed6357ba29cd9"
+        },
+        {
+          "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/verification-0002.json",
+          "sha256": "62360665fa22c5a3cd95b36361cc392f3df5125072003f802c59b0d2ec276861"
+        },
+        {
+          "path": "runs/p3/P3c/runs/0c76d2e7-4b23-447f-af78-ed3623334051/verification-0003.json",
+          "sha256": "2c556c586b52191aec1517d98a54733dd659b47e0677fc5ca4c9d5b49f4cb9d2"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-5L1X.md",
+          "sha256": "4d8df70a6c57700818d69da88f2e7be11bab794862a6268a18a50e1c0f1a4c78"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-p3c-bounded-evidence-review",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T08:01:23Z"
+}

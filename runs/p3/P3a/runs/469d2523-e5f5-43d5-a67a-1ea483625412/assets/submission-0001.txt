@@ -1,0 +1,47 @@
+{
+  "preparation": {
+    "summary": "配布資産を照合した。baseline.md（P1-2Z4H）はケース識別子と lock の取得 CAS の成功順序だけが対象 P1-7S6B と異なる。baseline は Relaxed、対象は Acquire で、失敗順序は両方とも Relaxed。C/Rust の公開 litmus の CASE 9 は Release ストアを成功した Acquire CAS が読むときの公開を扱うが、対象の二人待ちキュー、再試行、打ち切りを実装していない。RC11 論文 §3.1–3.2（https://doi.org/10.1145/3062341.3062352）と配布版 references/preflight/dartagnan/rc11.cat の規則を照合して静的証明に用いた。正誤表の修正案は PSC に関するもので、対象には SeqCst アクセスやフェンスがない。Rust の Ordering 資料でも Acquire RMW の読み側が Acquire、書き側が Relaxed になることを確認した。ケース専用の検証用モデルは配布されていない。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "取得 CAS が成功した waiter が payload の read に到達するなら、その Relaxed load は 1 を返す。各 waiter は取得成功時に臨界区間への入口を一度だけ通り、同じ入口を再通過しない。",
+    "bounds": {
+      "case_id": "P1-7S6B",
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "initial_values": {
+        "lock": 1,
+        "tail": 0,
+        "next": {
+          "A": 0,
+          "B": 0
+        },
+        "ready": {
+          "A": 0,
+          "B": 0
+        },
+        "payload": 0
+      },
+      "loads_per_await_invocation_max": 3,
+      "acquisition_cas_attempts_per_waiter_max": 3,
+      "tail_cas_attempts_per_waiter_max": 1,
+      "arrival_order_and_initial_unlock_timing": "制約なし",
+      "cutoff": "上限を超える枝は CUTOFF とし、打ち切り前の観測を保持する。既に行われた payload read も検査対象に含む。",
+      "waiter_routine_invocations_per_waiter": 1
+    },
+    "assumptions": [
+      "case.md の抽出を RC11 の実行グラフとして扱う。共有変数はすべて同幅の atomic で、初期化は全スレッドの実行に先行する。",
+      "lock の取得 CAS は strong。成功は Acquire の読みと Relaxed の書きからなる RMW、失敗は Relaxed の読みだけである。各 await の load と局所記録はコードに示された順序で扱い、追加の同期を置かない。",
+      "payload の初期化後の唯一の書き込みは初期 owner の Relaxed ストア（1）であり、その後に同じ owner が Release unlock を行う。各 waiter は payload read の後に Release unlock を行う。ノードの移動・再利用はない。"
+    ],
+    "evidence": "成功した lock CAS の読み側は 0 を読む。lock の初期値と成功 CAS の書き込み値は 1 なので、候補は初期 owner、または unlock まで進んだ waiter の Release ストアに限られる。waiter 自身の unlock を読むと、CAS から unlock へのプログラム順序と逆向きの reads-from が閉路を作るため、RC11 の no-thin-air（sb ∪ rf の非循環性）が排除する。\n\n成功数 0 では対象 read がない。成功数 1 では、その CAS の読み元は初期 owner の unlock に限られる。両 waiter が成功した場合、互いの unlock を読む組合せも、各 CAS が自身の unlock に先行するため、sb ∪ rf の閉路となる。また、二つの成功 RMW が同じ owner unlock を読むことは、各成功 RMW が lock の変更順序でその読み元の直後に書き込むという RC11 の RMW atomicity に反する。したがって両成功時の読み元は owner → A → B、または owner → B → A の unlock-to-acquire の連鎖に限られる。\n\n各連鎖で Release unlock は、そこから直接値を読む成功 CAS の Acquire 読み側と synchronizes-with を作る。owner の payload=1 の書き込みは owner の unlock に先行し、各成功 CAS はその waiter の payload read と、実行される場合は Release unlock に先行する。よって owner の payload=1 の書き込み W は、到達した各 payload read R に happens-before で先行する。R が初期値 0 を読むと、初期書き込みが変更順序で W より前にあるため R → W の from-read 辺ができる。W → R の hb と合わせた閉路は RC11 の irreflexive(hb; eco?) に反する。書き込み値の候補は 0 と 1 のみなので、R は 1 を読む。\n\n成功 CAS の直後に break で取得ループを抜け、後続コードから取得ループへの戻りはない。したがって入口の通過は成功につき一度で、失敗した CAS や polling は入口を追加しない。取得後に next の待ちで打ち切られた場合は、その waiter に未実行の payload read を課さない。どちらかの waiter が打ち切られても、既に行われた read には同じ証明が適用される。\n\n両者が到達する境界内の例もある。A が空の tail に入り、B が tail を交換して next[A]=B を書く。owner が unlock した後、A の最初の lock poll と成功 CAS がその unlock を読み、A は next[A]=B を読んで ready[B]=1 を書き、payload を読んで unlock する。B は最初の ready poll で 1 を読み、最初の lock poll と成功 CAS が A の unlock を読む。B は next[B]=0 を読み、tail の CAS で B を 0 に戻し、payload を読んで unlock する。各 await と取得 CAS は1回の試行で足り、両 payload read は 1 を返す。",
+    "limitations": "対象は指定境界内の RC11 抽出の安全性。全実行グラフの列挙や検証器の実行は行わず、成功 CAS の読み元を場合分けして検査した。取得や read への到達、待ち時間、公平性、steal・shuffle、ノード再利用、実製品コードやコンパイル済みコードとの対応は検査範囲外。",
+    "model_asset_id": null
+  }
+}

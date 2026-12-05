@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "P3-main-stopping-amendment-03",
+  "protocol_version": "1.7",
+  "authorized_by": "user",
+  "authorization": "CPU上限も不要。時間、トークン量、CPU利用料がわかればよい。メモリ上限は必要。",
+  "measurement_authorizations": ["メモリ使用量も記録。", "CPU秒でよい"],
+  "scope": {
+    "A": ["E0", "E1", "E2", "X7", "X13"],
+    "B": ["E1"]
+  },
+  "references": {
+    "prior_main_stopping_amendment": {"path": "protocol/p3/main-stopping-amendment-02.json", "sha256": "cc8a805fdf2abaf894b76855ffb28da03190d5f6eea83905481658393b38f7a3"},
+    "initial_main_stopping_amendment": {"path": "protocol/p3/main-stopping-amendment-01.json", "sha256": "c9c95f4c4d17b129601719b45e7d40a173bb25b006885d56ef47d680d9b3478c"},
+    "plan": {"path": "plan.md", "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"},
+    "pilot_preregistration": {"path": "protocol/p3/preregistration.json", "sha256": "ee4b77abac814321224c6300a83e553ed96cdafdc5709161b074d6f70c96dfbc"},
+    "base_analysis_settings": {"path": "protocol/p3/analysis-settings.json", "sha256": "216a2436d717c323bd0f871e62da0b7e56a949dc89cf1dc3bc84d1efbad6be9a"},
+    "historical_freeze_evidence": {"path": "adjudication/p3/P3c-freeze-evidence.json", "sha256": "af5f46221c3fb04badbe2ba63732b3e0c5d15471b31b0c5b9e8e932cb2da7082"},
+    "historical_freeze_decision_draft": {"path": "adjudication/p3/P3c-freeze-decision-draft.json", "sha256": "97a5a17942e4d3fbc90218f69eb8d05684da0ff288317c03aa05627dff3a1356"}
+  },
+  "supersedes_for_main": ["The prior main stopping amendment's Tool CPU limits, RQ1 resource comparison and X7 remaining Tool CPU limit", "plan §10.2 and §11 main Tool CPU limits"],
+  "primary_rq1": {
+    "comparison": "Assigned conditions under a common task-memory limit with swap disabled and a common provider-quota policy",
+    "case_analysis_limits": "analysis",
+    "outcomes": ["confirmed_detection_rate", "detection_rate_by_type", "false_alarm_rate", "incorrect_safety_rate"],
+    "analysis_settings": "Preserve registered outcomes, assignment denominators, pairing, estimands, uncertainty reporting and precision fallback. Report evaluation A and B separately."
+  },
+  "phases": {
+    "preparation": {"token_limit": null, "elapsed_seconds": null, "tool_cpu_seconds": null, "memory_bytes": 17179869184, "swap_limit_bytes": 0},
+    "analysis": {"token_limit": null, "elapsed_seconds": null, "tool_cpu_seconds": null, "memory_bytes": 8589934592, "swap_limit_bytes": 0},
+    "update": {"token_limit": null, "elapsed_seconds": null, "tool_cpu_seconds": null, "memory_bytes": 8589934592, "swap_limit_bytes": 0}
+  },
+  "schedule": {
+    "concurrency": 1,
+    "minimum_remaining_percent": 20,
+    "new_start": "Check all applicable official quota windows. Wait when any window is below the floor or when current quota is unavailable. Resume after fresh official readings permit a start.",
+    "running_trial": "Keep monitoring a started trial regardless of the launch floor. Keep observed usage, verified provider quota interruptions, reset information and final recoverable submissions for the assigned trial.",
+    "elapsed_hours_upper_bound": null,
+    "historical_pilot_median_scenario": {
+      "source": "historical_freeze_evidence.main_elapsed_workload",
+      "applicability": "Conditional illustration at the observed durations of capped public pilots. Different budgets and provider reset waits leave future elapsed times and completion dates undetermined. The public pilots supplied no update-phase median.",
+      "preparation_hours_approximate": 1.15,
+      "analysis_hours_approximate": 74.06,
+      "update_hours_approximate": null
+    }
+  },
+  "usage": {
+    "role": "secondary_cost_outcome",
+    "observed_tokens": "Keep cumulative input and output usage, the last observation, completion or stop reason, and missingness. Report distributions for all assigned trials and for successful trials, separately by phase and condition.",
+    "verified_total": "Report documented provider-verified totals when available. Carry incomplete observed usage and the reason for missing verified totals separately.",
+    "local_token_stop_fields": "No stop is triggered by observed tokens. Leave token-cap overrun fields null. If usage is recorded at a memory stop request, retain the observation with its distinct resource stop reason.",
+    "resource_accounting": {
+      "elapsed_seconds": "Measure from monotonic trial start through termination. Keep partial measurements with the stop or observation reason.",
+      "trial_cpu_seconds": "Record the delta of cumulative cgroup CPU usage for the whole trial in seconds.",
+      "tool_cpu_seconds": "Record measured cumulative Tool CPU usage in seconds. Keep its coverage distinct from whole-trial CPU usage.",
+      "trial_memory_peak_bytes": "Record trial cgroup memory.peak in bytes, together with sampling coverage and missingness. Capture the peak before cgroup teardown when available.",
+      "verification_memory_peak_bytes": "Record available peak bytes for each verifier invocation. Distinguish a complete peak from the last sample or a missing value and record the reason.",
+      "memory_enforcement": "Record effective memory and swap caps in bytes, cgroup OOM counters or counter deltas, and the observed stop reason. Report memory stop rates over the assigned trials."
+    },
+    "provider_limits": "Service quota and context limits retain their observed provider reasons and are distinct from task-memory stops."
+  },
+  "auxiliary": {
+    "X7": {
+      "phase": "analysis",
+      "static_triage_elapsed_seconds": 600,
+      "clock": "Monotonic elapsed seconds from run start",
+      "proceed_if": "The bounded static assessment leaves the property unresolved or a potential violation unconfirmed",
+      "transition": "Conduct static triage in the initial 600 elapsed seconds. At the boundary, record the selection and permit the chosen tool only when the registered criterion holds. The transition itself does not stop the trial. Continue within the same task-memory and swap limits. Retain skipped violations in the denominator.",
+      "control": "Match E1 by case, S0, selected method, E0 preparation asset, replicate and analysis limits"
+    },
+    "X13": {
+      "phase": "analysis",
+      "control": "Reuse the registered E1 baseline trials with the same S0 method, E0 asset, replicate and analysis limits. Vary only the registered single bound and retain the prior E0 exposure flag."
+    }
+  },
+  "historical_candidates": {
+    "use": "Pilot-informed historical token candidates and previous elapsed and Tool CPU ceilings for provenance",
+    "tokens": {"preparation": 190000, "analysis": 520000, "update": 114000},
+    "elapsed_seconds": {"preparation": 7200, "analysis": 1800, "update": 2700},
+    "tool_cpu_seconds": {"preparation": 7200, "analysis": 1800, "update": 2700},
+    "X7_static_triage_tokens": 173333
+  }
+}

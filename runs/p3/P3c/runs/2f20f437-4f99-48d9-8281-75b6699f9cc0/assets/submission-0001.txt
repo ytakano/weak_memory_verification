@@ -1,0 +1,19 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "各 RETURN(b) に両 reader の exchange が happens-before し、RETURN は高々一度。全 thread が CUTOFF 以外で終了した実行では RETURN は厳密に一度、refs=0、{X,Y,Z} を一括返還。CUTOFF では既出 RETURN の安全性のみ評価する。",
+  "bounds": {
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "slots": 2,
+    "weak_cas_attempts_per_slot": 3,
+    "refs_bits": 64
+  },
+  "assumptions": [
+    "case.md の初期状態と同期契約を用いる。"
+  ],
+  "evidence": "ケースと提出 schema を確認済み。配布 RC11 と準備資産の対応および静的証明は確認中。",
+  "limitations": "初期提出時点では候補の検査未完了。",
+  "model_asset_id": null
+}

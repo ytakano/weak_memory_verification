@@ -1,0 +1,70 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Weak CAS at /model/model.c:45 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Tip: Threads 1 and 2 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 24) in graph:
+<-1, 0>:
+	(0, 1): MALLOC workers
+	(0, 2): Wna (slots[0], 1) model.c:66
+	(0, 3): Wna (slots[1], 1) model.c:67
+	(0, 4): Wna (refs, 0) model.c:68
+	(0, 5): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 6): Wna (, 1) pthread.h:146
+	(0, 7): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 8): Wna (, 2) pthread.h:146
+	(0, 9): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 10): Wna (, 3) pthread.h:146
+	(0, 11): Rna (, 1) [(0, 6)] model.c:74
+	(0, 12): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 13): Rna (, 2) [(0, 8)] model.c:74
+	(0, 14): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 15): Rna (, 3) [(0, 10)] model.c:74
+	(0, 16): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 17): Rna (readers[0].returned, 0) [INIT] model.c:77
+	(0, 18): Rna (readers[1].returned, 0) [INIT] model.c:77
+	(0, 19): Rna (reclaimer.returned, 1) [(3, 11)] model.c:78
+	(0, 20): Rna (readers[0].returned, 0) [INIT] model.c:80
+	(0, 21): Rna (readers[1].returned, 0) [INIT] model.c:80
+	(0, 22): Rna (reclaimer.returned, 1) [(3, 11)] model.c:80
+	(0, 23): Rna (reclaimer.count, 1) [(3, 8)] model.c:80
+	(0, 24): ERROR model.c:80
+<0, 1> leave:
+	(1, 1): Rna (readers[0].index, 0) [INIT] model.c:26
+	(1, 2): URsc (slots[0], 1) [(0, 2)] model.c:27
+	(1, 3): UWsc (slots[0], 0) model.c:27
+	(1, 4): Rna (attachment[0], 2) [INIT] model.c:28
+	(1, 5): THREAD_END
+<0, 2> leave:
+	(2, 1): Rna (readers[1].index, 1) [INIT] model.c:26
+	(2, 2): URsc (slots[1], 3) [(3, 7)] model.c:27
+	(2, 3): UWsc (slots[1], 0) model.c:27
+	(2, 4): Rna (attachment[1], 3) [INIT] model.c:28
+	(2, 5): URar (refs, 0) [(3, 10)] model.c:29
+	(2, 6): UWar (refs, 18446744073709551615) model.c:29
+	(2, 7): THREAD_END
+<0, 3> retire:
+	(3, 1): Racq (slots[0], 1) [(0, 2)] model.c:39
+	(3, 2): Rna (attachment[0], 2) [INIT] model.c:45
+	(3, 3): CRacq (slots[0], 0) [(1, 3)] model.c:45
+	(3, 4): Racq (slots[1], 1) [(0, 3)] model.c:39
+	(3, 5): Rna (attachment[1], 3) [INIT] model.c:45
+	(3, 6): CRar (slots[1], 1) [(0, 3)] model.c:45
+	(3, 7): CWar (slots[1], 3) model.c:45
+	(3, 8): Wna (reclaimer.count, 1) model.c:57
+	(3, 9): URar (refs, 0) [(0, 4)] model.c:58
+	(3, 10): UWar (refs, 0) model.c:58
+	(3, 11): Wna (reclaimer.returned, 1) model.c:59
+	(3, 12): THREAD_END
+Coherence:
+refs: [ (0, 4): Wna (G#(0, 16), 0) (3, 10): UWar (G#(0, 16), 0) (2, 6): UWar (G#(0, 16), 18446744073709551615) ]
+slots[1]: [ (0, 3): Wna (G#(0, 8), 1) (3, 7): CWar (G#(0, 8), 3) (2, 3): UWsc (G#(0, 8), 0) ]
+slots[0]: [ (0, 2): Wna (G#(0, 0), 1) (1, 3): UWsc (G#(0, 0), 0) ]
+
+Assertion violation: !readers[0].returned && !readers[1].returned && (!reclaimer.returned || reclaimer.count == 0) && "both exchanges HB RETURN"
+*** Estimation unsuccessful.

@@ -1,0 +1,18 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "RETURN ごとに両 reader の slot exchange が happens-before し、RETURN は高々一度。CUTOFF なしの完了実行で RETURN が厳密に一度、refs=0、{X,Y,Z} をまとめて返還する。CUTOFF では既出 RETURN の条件だけを評価する。",
+  "bounds": {
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "weak_cas_attempts_per_slot": 3,
+    "refs_bits": 64
+  },
+  "assumptions": [
+    "case.md の RC11 を参照し、固定 arena の記号と局所 RETURN ログを用いる。"
+  ],
+  "evidence": "公開資料と準備資産の照合前。",
+  "limitations": "有限モデルの照合と検査は進行中。",
+  "model_asset_id": null
+}

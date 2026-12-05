@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.7",
+  "study_stage": "P3c",
+  "status": "registered_candidate_pending_p3c_acceptance",
+  "main_seed": 2026120502,
+  "primary_outcome": "Independently confirmed target-property counterexample in the final valid submission of an assigned violation case",
+  "primary_comparisons": [
+    ["A0-S1", "A0-S0"],
+    ["A1-S1", "A1-S0"],
+    ["A2-S1", "A2-S0"],
+    ["A3-S1", "A3-S0"],
+    ["A1-S0", "A0-S0"],
+    ["A2-S0", "A0-S0"],
+    ["A3-S0", "A0-S0"]
+  ],
+  "primary_weighting": "Average outcomes over repetitions within each case, cases within each family, and families with equal weight. Keep shared family IDs across components under one family weight. Report A and B separately.",
+  "precision_interpretation": "The P1 scope has one adopted violation family per A component, with three distinct families overall. Use selected-case effect sizes, paired case differences and failure patterns as primary results. Estimate neither a family superpopulation variance nor power from this pilot.",
+  "conditional_uncertainty": {
+    "seed": 2026120503,
+    "replicates": 9999,
+    "percentile_endpoints": [2.5, 97.5],
+    "case_sampling": "Fixed selected cases for primary conditional intervals. Compare identical cases across all conditions.",
+    "asset_sampling": "Sample independently by component and condition. Share the sampled preparation assets across the cases that reused those assets. For B sample independent runs within each case and condition.",
+    "reporting_gate": "Report conditional percentile intervals only if the analysis reproduces synthetic cases with known paired effects and the pilot-informed sensitivity checks support interpretation for the selected cases. Otherwise report empirical distributions by family and asset, plus paired differences.",
+    "p_values": false
+  },
+  "accounting": {
+    "assigned_denominator": "Retain every allocated result including unsupported, no retained submission, trial caps, OOM, service quota stops and skill-read failures.",
+    "missing_usage": "Exclude missing observed values from token distributions only. Report observation and definitive-total availability separately by condition and stop reason.",
+    "reruns": "Retry only a verified infrastructure interruption that prevented an interpretable run and produced no valid submission. Preserve original record and link retry, with one primary record per allocation. Service quota interruptions remain in their allocated outcomes. A request confirmed unaccepted reuses the reserved run ID."
+  },
+  "auxiliary": {
+    "X7": "On S0, require a working tool and a supported bounded focused operation on public pilots. Rank by components with accepted runnable assets and an accepted bounded result, then lower median observed tokens among comparable accepted analyses, then A1, A2, A3. Use the first floor(analysis token cap / 3) observed tokens for static triage. Proceed to tool only if the bounded static assessment leaves the property unresolved or a potential violation unconfirmed. Record the decision and keep skipped violations in the denominator. Pair with the same case, S0 method, E0 asset and cap from E1.",
+    "X13": "Apply the X7 ranking among methods with public evidence of relevant boundary parameterization and an evaluator-confirmed route compatible with all three adopted variants. Reuse corresponding EA122 E1 trials as controls; vary only the specified bound for each variant. Preserve the EA303 prior E0 exposure flag and its interpretation.",
+    "missing_eligible_method": "Hold final freeze until a tool method can be selected from accepted public evidence and X13 compatibility can be confirmed by the evaluator. Store reason and evidence for each choice."
+  }
+}

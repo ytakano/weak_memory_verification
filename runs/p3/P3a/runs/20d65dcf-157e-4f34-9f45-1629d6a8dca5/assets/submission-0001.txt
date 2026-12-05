@@ -1,0 +1,23 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "取得用 strong CAS に成功して臨界区間へ進んだ各 waiter は、payload の読み取りに到達したとき 1 を観測する。",
+  "bounds": {
+    "initial_owner": 1,
+    "waiters": 2,
+    "critical_section_entries_per_thread_max": 1,
+    "loads_per_await_max": 3,
+    "acquisition_cas_attempts_per_waiter_max": 3,
+    "cutoff": "上限超過を CUTOFF とし、それまでの観測を保持する。",
+    "witness": "A は lock の await を1 load、B は ready[B] と lock の await をそれぞれ1 load で通過する。取得 CAS は各1回で成功する。B の tail クリア CAS も1回で成功する。next の追加 await と CUTOFF は発生せず、owner と両 waiter が完了する。"
+  },
+  "assumptions": [
+    "case.md の snapshot から始める。初期書き込みは各位置の変更順の先頭にあり、実行中のイベントに先行する。fast path は snapshot の lock=1 で表現し、snapshot より前に由来する追加同期を導入しない。",
+    "共有位置はすべて同幅の atomic とする。成功した strong CAS と exchange は不可分の RMW とし、CAS の成功判定、分岐、結果記録は局所的に扱う。polling の load は観測のみを行う。",
+    "waiter の ID は有効かつ相異なり、node は移動も再利用もしない。payload を書き換えるのは初期 owner だけとする。",
+    "RC11 論文 §3.2 の reads-from、変更順、release sequence、synchronizes-with と整合性条件を用いる。参照した 2025 年の corrigendum の変更は PSC に関わり、このケースに SC 操作や fence はない。"
+  ],
+  "evidence": "両 waiter が取得に成功して payload=0 を記録する完全実行がある。I_x は位置 x の初期書き込みを表す。下表の行順は po ∪ rf の線形拡張であり、スレッド間の追加同期は生じない。各 RMW の r は読み取り半分、w は書き込み半分を指す。\n\nOP  owner  store(payload, 1, Relaxed)\nOU  owner  store(lock, 0, Release)\nAX  A      exchange(tail, A, AcqRel) → 0 ← I_tail。A は ready 待ちを飛ばす。\nBX  B      exchange(tail, B, AcqRel) → A ← AXw\nBN  B      store(next[A], B, Release)\nAL  A      load(lock, Relaxed) → 0 ← OU\nAC  A      strong_cas(lock, 0, 1, Relaxed, Relaxed) 成功 ← OU\nAN  A      load(next[A], Acquire) → B ← BN。A は tail CAS を飛ばす。\nAH  A      store(ready[B], 1, Release)\nAP  A      load(payload, Relaxed) → 0 ← I_payload\nAU  A      store(lock, 0, Release)\nBH  B      load(ready[B], Acquire) → 1 ← AH\nBL  B      load(lock, Relaxed) → 0 ← AU\nBC  B      strong_cas(lock, 0, 1, Relaxed, Relaxed) 成功 ← AU\nBN0 B      load(next[B], Acquire) → 0 ← I_next[B]\nBT  B      strong_cas(tail, B, 0, AcqRel, Acquire) 成功 ← BXw\nBP  B      load(payload, Relaxed) → 0 ← I_payload\nBU  B      store(lock, 0, Release)\n\n変更順（mo、CAT の co）は lock が I_lock < OU < ACw < AU < BCw < BU、tail が I_tail < AXw < BXw < BTw、payload が I_payload < OP、next[A] が I_next[A] < BN、ready[B] が I_ready[B] < AH。next[B] と ready[A] は初期書き込みのみ。全 read の rf を上で指定した。各成功 RMW は変更順で自身の書き込みの直前の書き込みを読むため、rmw ∩ (fr; mo) は空である。\n\nRMW を読み取りと書き込みに分けると、sw は AXw→BXr、AXw→BTr（BXw を含む release sequence 経由）、BXw→BTr、BN→AN、AH→BH。lock を読む polling と取得 CAS は Relaxed なので、OU を起点とする sw は生じない。したがって OP から AP にも BP にも hb がなく、初期値を読んだことによる AP→OP と BP→OP の fr は hb;eco? の自己ループを作らない。この2本以外の eco 辺と全 hb 辺は、初期書き込みを先頭に置き、各 RMW を r、w の順に展開した行順に従う。よって hb;eco? と rmw;eco に自己ループはなく、po ∪ rf も非循環である。PSC は空。AP と BP はどちらも取得成功後に到達するため、観測値 0 が property に違反する。\n\n参照資料は配布された RC11 論文 §3.1–3.2（https://doi.org/10.1145/3062341.3062352）、references/preflight/dartagnan/rc11.cat、および references/preflight/rc11/corrigendum.html。",
+  "limitations": "指定境界内の完了反例1件を静的に検査した。全到着順、取得 CAS の失敗、その他の polling 値、CUTOFF 枝の全列挙は行っていない。C と Rust の配布 litmus は独立のメモリモデル試験で、この queue、snapshot、境界を実装していない。汎用 rc11.cat は関係と制約の照合に使用した。実機での再現、進行やタイミングの保証、steal、shuffle、node 再利用は対象外。",
+  "model_asset_id": null
+}

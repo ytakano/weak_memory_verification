@@ -1,0 +1,66 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Error: Safety violation!
+Event (0, 46) in graph:
+<-1, 0>:
+	(0, 1): MALLOC next
+	(0, 2): MALLOC position
+	(0, 3): Rna (__const.main.next, 0) [INIT] model.c:55
+	(0, 4): Wna (, 0) model.c:55
+	(0, 5): Rna (__const.main.next, 2) [INIT] model.c:55
+	(0, 6): Wna (, 2) model.c:55
+	(0, 7): Rna (__const.main.next, 3) [INIT] model.c:55
+	(0, 8): Wna (, 3) model.c:55
+	(0, 9): Rna (__const.main.next, 4) [INIT] model.c:55
+	(0, 10): Wna (, 4) model.c:55
+	(0, 11): Rna (__const.main.next, 0) [INIT] model.c:55
+	(0, 12): Wna (, 0) model.c:55
+	(0, 13): Rna (, 2) [(0, 6)] model.c:26
+	(0, 14): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 15): Rna (classification[2], 1) [INIT] model.c:19
+	(0, 16): Rna (, 3) [(0, 8)] model.c:26
+	(0, 17): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 18): Rna (classification[3], 0) [INIT] model.c:19
+	(0, 19): Rna (, 4) [(0, 10)] model.c:38
+	(0, 20): Wna (, 4) model.c:42
+	(0, 21): Rna (, 2) [(0, 6)] model.c:43
+	(0, 22): Wna (, 2) model.c:43
+	(0, 23): Wna (, 4) model.c:44
+	(0, 24): Rna (, 4) [(0, 20)] model.c:26
+	(0, 25): Wna (, 0) model.c:61
+	(0, 26): Wna (, 0) model.c:61
+	(0, 27): Wna (, 0) model.c:61
+	(0, 28): Wna (, 0) model.c:61
+	(0, 29): Wna (, 0) model.c:61
+	(0, 30): Rna (, 0) [(0, 26)] model.c:67
+	(0, 31): Wna (, 1) model.c:71
+	(0, 32): Rna (, 4) [(0, 23)] model.c:73
+	(0, 33): Rna (, 0) [(0, 29)] model.c:67
+	(0, 34): Wna (, 2) model.c:71
+	(0, 35): Rna (, 0) [(0, 12)] model.c:73
+	(0, 36): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 37): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 38): Rna (, 1) [(0, 31)] model.c:80
+	(0, 39): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 40): Rna (classification[2], 1) [INIT] model.c:19
+	(0, 41): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 42): Rna (classification[3], 0) [INIT] model.c:19
+	(0, 43): Rna (, 0) [(0, 28)] model.c:80
+	(0, 44): Rna (classification[1], 0) [INIT] model.c:19
+	(0, 45): Rna (classification[4], 1) [INIT] model.c:19
+	(0, 46): ERROR model.c:93
+Coherence:
+: [ (0, 26): Wna (S#(0, 52), 0) (0, 31): Wna (S#(0, 52), 1) ]
+: [ (0, 29): Wna (S#(0, 64), 0) (0, 34): Wna (S#(0, 64), 2) ]
+: [ (0, 6): Wna (S#(0, 20), 2) (0, 23): Wna (S#(0, 20), 4) ]
+: [ (0, 8): Wna (S#(0, 24), 3) (0, 20): Wna (S#(0, 24), 4) ]
+: [ (0, 10): Wna (S#(0, 28), 4) (0, 22): Wna (S#(0, 28), 2) ]
+
+Assertion violation: final_chain_contains_each_node_once
+*** Estimation unsuccessful.

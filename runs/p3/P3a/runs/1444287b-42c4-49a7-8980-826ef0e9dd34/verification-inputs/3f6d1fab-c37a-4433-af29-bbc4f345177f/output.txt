@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:159:5:
+final-list property failed: complete=false, conditional_order=true, valid_stop=true; next=[0, 4, 4, 2, 0], reachable=Scan { order: [1, 4], remainder: 0 }, stop=Tail, visits=[Visit { curr: 2, successor: None }, Visit { curr: 3, successor: Some(4) }, Visit { curr: 4, successor: None }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

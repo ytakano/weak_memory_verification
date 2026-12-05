@@ -1,0 +1,5 @@
+最初の操作で `read_skill` を呼び、返された資料を読んでください。
+`read_input` で `case.md` と `result-schema.json` を読み、必要な公開資料を参照してください。
+case.md の指定propertyを有限境界内で検査し、結論・根拠・仮定・検査の限界を報告してください。準備資産が配布されていれば内容とケースへの対応を確認してから利用してください。
+Rustモデルから上限を読むには `option_env!("WMV_BOUND")`、Cでは `WMV_BOUND` を使ってください。 呼び出しには source（有限モデル）、mapping（公開snapshotとの対応と仮定）、bound（契約に対応する正の十進整数）を渡してください。採用するモデルがあれば、得られた model_asset_id を提出物に記録してください。
+result-schema.json の analysis に従うJSONを `submit` で提出してください。

@@ -1,0 +1,4 @@
+{
+  "summary": "一次準備。P1-5L1X の固定 arena、2 reader・1 reclaimer、slot ごと最大3回の weak CAS、64 bit 剰余参照数を対象とする。各 RETURN の両 exchange からの hb と高々一回を確認し、通常完了では厳密一回・refs=0・batch 一括返還、CUTOFF では終了条件を未判定とする。基準 CAT と公開資料を照合し、slot 単位の分岐・rf、refs の co、両者からの hb と SC 制約を再利用できる形に整理中。",
+  "model_asset_id": null
+}

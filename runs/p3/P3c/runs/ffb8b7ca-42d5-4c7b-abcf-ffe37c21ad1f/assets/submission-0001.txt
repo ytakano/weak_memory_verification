@@ -1,0 +1,19 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "二呼び出しの完了後、いずれも OUTSIDE でなく、ticket 0 と 4 がそれぞれ一回返り、ticket 順の index が [2,3]、かつ二つの対応 slot.entry の下位4 bit は 15。違反はこの連言の否定。",
+  "bounds": {
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "order": 2,
+    "slots": 8,
+    "entry_bits": 64
+  },
+  "assumptions": [
+    "case.md の enqueue 完了済み初期状態",
+    "RC11 と固定 addon の pair 射影"
+  ],
+  "evidence": "配布ケースと提出形式を確認済み。実行グラフと検査設定は確認中。",
+  "limitations": "有限ケースの範囲で調査中。",
+  "model_asset_id": null
+}

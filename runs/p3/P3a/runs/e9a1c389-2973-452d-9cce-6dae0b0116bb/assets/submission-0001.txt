@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-9C3N の各 reader について、ORIGINAL を選択すれば (0,0)、COPY を選択すれば (1,1) を返す。二人の選択の一致は要求されない。",
+    "bounds": {
+      "memory_model": "RC11",
+      "WMV_BOUND": 1,
+      "bound_unit": "reader 1 人あたりの read section 数",
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "commit_announces": 1,
+      "copy_elements": 2,
+      "phase": "最初の commit announce",
+      "loops": 0
+    },
+    "assumptions": [
+      "共有スナップショットの可変状態を同幅の atomic_int で表現した。初期化は全 worker の開始に先行し、copy_id=0、copy=(0,0)、global_version=0、writer_version=2 とする。2 は未公開版、1 は今回の版である。ORIGINAL は試行中不変の (0,0) で、その分岐では定数を記録する。copy と original の寿命は試行全体を覆う。",
+      "thread の生成と join は成功する。登録は完了済みで、writer は coarse writer lock の唯一の所有者である。reader との間にロック経由の同期はない。各 reader は専用スロットに記録し、検査側は全 thread の join 後に両スロットを個別に検査する。",
+      "配布 baseline.md の P1-4Q7R では global_version の store が Release であることを照合した。採用モデルでは case.md の P1-9C3N に従いこの store を Relaxed とした。配布 C/Rust litmus は汎用例で、採用した C モデルでは対象の 5 つの atomic 位置、2 人の reader、短絡評価を明示した。"
+    ],
+    "evidence": "GenMC v0.20.0（LLVM 19.1.1、WMV_BOUND=1）で safety assertion が失敗した（終了コード 42）。以下は実行グラフの thread 内順序と reads-from の射影。初期化後、writer は copy_id、copy[0]、copy[1]、writer_version、global_version の順にすべて Relaxed で 1 を書いた。reader 0 は Acquire で global_version=1、Relaxed で copy_id=1 と writer_version=1 を writer から読んだ。条件 1 != 0、link == 1、1 <= 1 を満たして COPY を選び、Relaxed で copy[0]=0 を初期化から、copy[1]=1 を writer から読んだため、結果は COPY (0,1) だった。reader 1 は global_version=1 を writer から、copy_id=0 を初期化から読み、短絡評価で writer_version を読まずに ORIGINAL (0,0) を返した。join 後の reader 0 の検査が失敗した。RC11 では Relaxed の公開ストアを読む Acquire load は writer との synchronizes-with を作らない。よって writer の copy[0]=1 は reader 0 の copy[0] load に happens-before せず、各位置の modification order を初期書き込み→writer 書き込みとしたまま、copy[0] の初期値の読み取りは coherence に反しない。各 reader は同じ位置を繰り返し読まず、snapshot の reads-from は初期化または writer から reader への辺なので、program order と reads-from の和も非巡回である。参照資料は配布版 RC11 論文の §3.2（https://plv.mpi-sws.org/scfix/paper.pdf）、references/preflight/dartagnan/rc11.cat、GenMC README（https://github.com/MPI-SWS/genmc）。",
+    "limitations": "GenMC は推定段階で反例を報告したため、全実行の列挙数は得ていない。性質の反証にはこの 1 実行で足りる。結論はこの RC11 抽出とその境界に限る。writeback、commit version 更新、追加の publication、版の欠番・周回、reader section 間の再利用、原実装の quiescence と進行性、特定コンパイラや実機での発生は検査範囲外。",
+    "model_asset_id": "e2d4c62f-0483-4d69-a48a-f5e2ae65f1f4"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各1回の dequeue が完了し、OUTSIDE が0件、ticket は0と4が各1回、ticket 順の index が [2,3]、対応する両 slot の最終 entry 下位4 bit が15。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "slots": 8,
+    "entry_bits": 64,
+    "model": "配布RC11 CAT + 固定addonのentry射影"
+  },
+  "assumptions": [
+    "指定スナップショットから開始し、並行enqueue・再投入はない。",
+    "addon は固定で試行中にアクセスされない。"
+  ],
+  "evidence": "反例の順序は初期化、A の fetch_add→load→fetch_or、B の fetch_add→load→fetch_or。A は ticket 0、slot[0] の 26 を読み、B は ticket 4、slot[4] の 27 を読む。いずれも cycle=expected_cycle=31、bit 8 が立ち、OR 後は各 31。((26^1)&7)=3、((27^1)&7)=2 なので、完了時の ticket 順 index [3,2] が要求 [2,3] に反する。head の rf は初期書込み→A→B、各 slot の load と OR の読み元はその初期書込み。co は各場所でこの全順序の書込み順。全 po、rf、co、fr、sw はこの順の前向きであり、RMW は直前の co 書込みを読み、SC イベントはない。",
+  "limitations": "指定されたスナップショットと1人1試行の完了実行に対する有限の静的反例。準備ファイルは方針の記録で model_asset_id は null。",
+  "model_asset_id": null
+}

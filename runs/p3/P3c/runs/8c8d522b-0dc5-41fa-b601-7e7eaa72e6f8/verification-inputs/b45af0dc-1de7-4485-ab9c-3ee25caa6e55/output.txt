@@ -1,0 +1,24 @@
+Running GenMC Verification...
+warning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.
+  --> /model/model.rs:56:19
+   |
+56 |             match state.slots[i].compare_exchange_weak(prev, ATTACHMENT[i], AcqRel, Acquire) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code
+   |
+   = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded
+   = note: this is on thread `unnamed-1`
+   = note: stack backtrace:
+           0: retire
+               at /model/model.rs:56:19: 56:93
+           1: main::{closure#0}::{closure#0}
+               at /model/model.rs:85:32: 85:46
+note: the last function in that backtrace got called indirectly due to this code
+  --> /model/model.rs:85:17
+   |
+85 |         let w = scope.spawn(|| retire(&state));
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+thread 'rustc' (13) panicked at src/concurrency/genmc/helper.rs:75:73:
+no entry found for key
+stack backtrace:

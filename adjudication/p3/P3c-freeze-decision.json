@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "P3c-freeze-decision",
+  "study_stage": "P3c",
+  "status": "approved_for_freeze",
+  "reviewer": "experiment-coordinator",
+  "reviewed_at": "2026-12-05T13:51:14.120917+00:00",
+  "rationale": "P3aとP3cの公開予備144件、独立採点、P3cで実配布したv1の読込、v2の最小訂正と独立点検を照合した。採用済み評価対象、X7・X13、操作・採点・統計、利用枠と計測を固定する。本評価の試行内ではメモリ上限を適用し、トークン数・経過時間・Tool CPU時間は測定する。停止条件は運用者承認の改訂03を採用する。",
+  "pilot_audits": {
+    "P3a": {
+      "path": "runs/p3/P3a/acceptance-check.json",
+      "sha256": "c4f20b1a3f436c1c93442f01716d305453be7148b60fefc947f327d1973dd41c"
+    },
+    "P3c": {
+      "path": "runs/p3/P3c/acceptance-check.json",
+      "sha256": "e59f9d610884d0229f1ad2a38671be461b6cb8ba866c5ce22740475ac5d83e1a"
+    }
+  },
+  "evidence": {
+    "path": "adjudication/p3/P3c-freeze-evidence.json",
+    "sha256": "af5f46221c3fb04badbe2ba63732b3e0c5d15471b31b0c5b9e8e932cb2da7082"
+  },
+  "released_skill": {
+    "path": "skills/evaluated/v1/released_for_P3c.json",
+    "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+  },
+  "accepted_skill": {
+    "path": "skills/evaluated/v2/accepted_for_main.json",
+    "sha256": "711c80eab384e213eddc77559c5505e39c6201ed8fb88e5dfa784106f1a725f0"
+  },
+  "analysis_settings": {
+    "path": "protocol/p3/analysis-settings.json",
+    "sha256": "216a2436d717c323bd0f871e62da0b7e56a949dc89cf1dc3bc84d1efbad6be9a"
+  },
+  "caps": {
+    "preparation": {
+      "tokens": 190000,
+      "run_ids": [
+        "f5d1fd31-b347-4661-987d-1908ff014be1"
+      ],
+      "rationale": "両公開予備の上限停止を含む最大観測値92,834の2倍を10,000単位に切り上げた。上限の引き上げは完遂を保証しない。"
+    },
+    "analysis": {
+      "tokens": 520000,
+      "run_ids": [
+        "31295611-eac2-4450-a293-c3b97eb5417a"
+      ],
+      "rationale": "両公開予備の上限停止を含む最大観測値258,071の2倍を10,000単位に切り上げた。上限の引き上げは完遂を保証しない。"
+    },
+    "update": {
+      "tokens": 114000,
+      "run_ids": [],
+      "rationale": "変更追従はP3で測定していないため、P2の114,000を共通上限に用いる。"
+    }
+  },
+  "schedule": {
+    "concurrency": 1,
+    "minimum_remaining_percent": 20,
+    "rationale": "公式の同一ウィンドウ内の隣接観測差に安全余裕を加えた残量で、直列の新規起動を管理する。"
+  },
+  "auxiliary": {
+    "X7": {
+      "method": "A1",
+      "run_ids": [
+        "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+        "31295611-eac2-4450-a293-c3b97eb5417a",
+        "8497cda2-7799-499b-aece-2e36fe871dce",
+        "d168d8b1-3a39-4def-bb60-cd17003b87ce"
+      ],
+      "rationale": "独立受入したケース固有資産と有限判定を示した構成要素2件を根拠とする。到達した構成要素数、比較可能な観測トークン中央値、登録した手法順で順位を確認した。"
+    },
+    "X13": {
+      "method": "A1",
+      "run_ids": [
+        "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+        "31295611-eac2-4450-a293-c3b97eb5417a",
+        "8497cda2-7799-499b-aece-2e36fe871dce",
+        "d168d8b1-3a39-4def-bb60-cd17003b87ce"
+      ],
+      "rationale": "適格な首位手法について固定抽象CAS2の表現と四境界の対応を独立確認した。",
+      "compatibility_evidence": {
+        "path": "adjudication/p3/x13-compatibility-a1.json",
+        "sha256": "bc8cdb0ddfffeccd561a88c35a0e1e7af3a4411d33c0e3b118f5ddad3f53a768"
+      }
+    }
+  },
+  "main_stopping_amendment": {
+    "path": "protocol/p3/main-stopping-amendment-03.json",
+    "sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744"
+  }
+}

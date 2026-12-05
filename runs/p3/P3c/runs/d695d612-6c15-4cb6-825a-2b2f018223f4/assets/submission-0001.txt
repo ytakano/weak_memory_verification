@@ -1,0 +1,17 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "CUTOFF のない全スレッド終了時に、local と remote が最大2ノードの観測で空IDに終端し、長さが記録値に一致し、合計のID多重集合が {1,2}。共有競合は全分岐で別途判定する。",
+  "bounds": {
+    "attempts_per_call": 3,
+    "producer_count": 2,
+    "owner_count": 1,
+    "nodes_per_list": 2
+  },
+  "assumptions": [
+    "case.md の疑似コードと RC11 を参照する。"
+  ],
+  "evidence": "配布契約と提出スキーマを確認済み。",
+  "limitations": "変換、探索、独立照合は未完了。検査は初回と必要な場合の再試行2回まで、作業時間は最初の操作から15分を上限とする。",
+  "model_asset_id": null
+}

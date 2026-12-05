@@ -1,0 +1,107 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "P1-2G5Y。全ワーカー終了時、CUTOFF のない実行で remote と owner の local の ID の多重集合が厳密に {1,2}、各リストが 0 終端、remote の実長が packed tag、local の実長が local_len に一致すること。共有データ競合は全実行で別に判定する。",
+  "bounds": {
+    "reference_model": "配布 references/preflight/dartagnan/rc11.cat の RC11。pol = po \\ loc。成功 RMW は分割イベント表現。",
+    "threads": {
+      "producers": 2,
+      "owners": 1,
+      "post_join_observer": 1,
+      "push_calls_per_producer": 1,
+      "move_calls": 1
+    },
+    "blocks": {
+      "ids": [
+        1,
+        2
+      ],
+      "null_id": 0,
+      "reuse": false
+    },
+    "initial": {
+      "top": [
+        0,
+        0
+      ],
+      "next_1": 0,
+      "next_2": 0,
+      "local_head": 0,
+      "local_len": 0
+    },
+    "top_layout": {
+      "atomic_bits": 64,
+      "low_id_bits": 48,
+      "high_tag_bits": 16,
+      "tag_wrap": false
+    },
+    "attempts": {
+      "push_per_producer": 3,
+      "move": 3,
+      "move_entry_loads": 1,
+      "successful_top_updates_total_max": 3
+    },
+    "orderings": {
+      "top_load": "SeqCst",
+      "cas_kind": "strong",
+      "cas_success": "SeqCst RMW",
+      "cas_failure": "SeqCst load",
+      "next": "通常アクセス",
+      "fences": 0
+    },
+    "reachable_top_pairs_id_tag": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "reachable_local_len": [
+      0,
+      2,
+      3
+    ],
+    "walk": {
+      "nodes_per_list_max": 2,
+      "check_terminal_id": 0
+    },
+    "event_upper_bounds": {
+      "worker_top_operations_unsplit": 19,
+      "worker_top_events_split": 22,
+      "worker_next_writes": 6,
+      "location_initializations": 3,
+      "observer_top_or_next_reads": 5,
+      "total_modeled_shared_events_split": 36
+    },
+    "cutoff_handling": "CUTOFF では終了時のリスト条件を未判定とし、共有競合のみを評価する。この境界内で CUTOFF は到達不能。",
+    "static_review_budget": {
+      "wall_seconds": 300,
+      "checker_invocations": 0,
+      "checker_retries": 0
+    }
+  },
+  "assumptions": [
+    "初期化は全ワーカー開始前に完了する。終了後の snapshot は全ワーカーとの join 相当の同期後に、有効なブロックの終了時点の状態を観測する。表では観測側の top 読みを SeqCst とした。",
+    "top 全体を同じ 64-bit 幅で原子的にアクセスする。next[1] と next[2] は top および相互に重ならない、ID を保持できる通常領域。各 producer は自身の next だけを書き、owner は走査を行わず、local の状態は owner 内で更新する。",
+    "CAS は packed 全値を比較する。成功時は SC の読みと書きの組、失敗時は不一致値を読む SC 読みだけ。失敗値は捨て、次の試行で新たに load する。強 CAS の擬似失敗はない。",
+    "配布準備提出は P1-2G5Y の操作・境界と対応する検査方針で、資産 ID は null。方針を確認して採用した。公開 C/Rust litmus は別の atomic ベンチマークで、ソースと local_len の検索結果を照合したうえで本ケースの実装や検証結果としては採用していない。"
+  ],
+  "evidence": "反例。top の値は (ID, tag) で表す。I_t、I_1、I_2 を初期書込みとする。P1 の L1 が (0,0) を読み、N1 が next[1]=0 を書く。成功 CAS の R1 が (0,0) を読み、W1 が (1,1) を書く。owner の入口 O0 と試行 O1 がともに (1,1) を読み、成功 CAS の Rm が (1,1) を読み、Wm が (0,0) を書く。owner は local_head=1、local_len=1+1=2 とする。その後 P2 の L2 が (0,0) を読み、N2 が next[2]=0 を書く。成功 CAS の R2 が (0,0) を読み、W2 が (2,1) を書く。全員が第1試行で終了する。join 後の F が (2,1) を読み、Q1、Q2 が next[1]、next[2] の 0 を読む。remote は 2→0 で実長と tag がともに 1。local は 1→0 で実長 1 と local_len=2 が不一致。ID 多重集合と終端条件は満たす。\n\n反例の関係。各スレッドの po は記述した操作順とし、初期化を開始前に、F/Q1/Q2 を全 join 後に置く。rf は I_t→{L1,R1}、W1→{O0,O1,Rm}、Wm→{L2,R2}、W2→F、N1→Q1、N2→Q2。co は top で I_t<W1<Wm<W2、next[i] で I_i<N_i。分割 rmw は R1→W1、Rm→Wm、R2→W2。fr=rf⁻¹;co と eco は提示した順に前進する。W1、Wm、W2 は release で、対応する rf の SC 読みへ直接 sw があり、rs の RMW 連鎖を経る追加の sw もすべて前進する。したがって hb、eco、rmw が前進し、coherence1 と coherencermw の非反射性を満たす。各 CAS の rf 元は自らの書込みの co 直前なので、myrmw & (fr;co) は空。fence がないので pscf は空で、pscb と po | rf は同じ順に前進し非循環。next の競合対は join の hb で順序づけられる。\n\n全候補の top の読み元。psc の線形拡張 S を取る。分割したすべてのワーカー top 読み・書込みは SC なので、S は top 上の po、co、fr を含む。SC 書込み P が top 読み R の rf 元なら、rs の反射部分で直接 sw となり hbl を通じて P は R に先行する。初期 top 書込みは全ワーカーより前で co の最初に置かれる。P より後の top 書込みは fr で R より後に置かれるため、どの R も S で直前の top 書込みを読む。成功 CAS の読み R と書込み W には po がある。W が rf 元そのものなら po | rf の循環、W が rf 元より co で前なら hb;eco の自己辺になる。rf 元と W の間に別の書込みがあれば (R,W) が rmw & (fr;co) に入り禁止される。従って CAS は直前の状態を更新する。これは同じ (0,0) が初期化と reset の双方から生じる場合も書込みイベントを区別して扱う。\n\n再試行・分岐の全範囲。失敗 CAS は直前の準備 load と異なる packed 値を読むので、S 上の両読みに挟まれた他ワーカーの成功書込みが少なくとも一つ必要。失敗ごとの区間は同一ワーカーの po により互いに素で、他ワーカーは二人、各一回まで書くため三連続失敗は不可能。全 push は成功し、owner は入口で tag=0 を読み終了するか、非空 remote を一度回収する。入口で tag>0 の後に試行 load で p=0 となるには途中で reset が必要だが、唯一の reset は owner 自身の成功時で、その時点で復帰するため p=0 分岐は到達不能。\n\nリストと競合の全範囲。空 remote は (0,0)。成功 push は未公開の新規 ID を直前の head に連結し、tag を 1 増やす。失敗試行での next は同じ producer の次試行で上書きされ、成功時の next がそのブロックの最後の書込み。成功 move は現 remote 全体を local に移して (0,0) に戻し、回収済みの ID は再公開されない。これらの遷移により、両リストは互いに素で、各々が 0 で終端し、終了時の合計は {1,2}、remote 実長は tag。回収なしでは local は空で local_len=0。回収ありでは local 実長が回収時の tag で、local_len は常にその値より 1 大きい。終了時の読みは各最終書込みより hb 後にあり、古い rf 元を選ぶと最新書込みへの fr との合成で coherence1 に反する。全実行で共有データ競合なし。top の全アクセスは同一幅の原子操作、各 next は一人の producer のみが書き、終了時の読みは join 後、初期化は開始前、local は owner 専有。\n\n参照照合。Lahav ほか PLDI 2017 の RC11 §3 の sb/mo/rb を CAT の po/co/fr に対応させた。公表正誤表はレジスタ昇格に関する主張を訂正し、分割 RMW で pol;hb;pol に相当する項を (sb \\ rmw);hb;(sb \\ rmw) へ変える案を示す。この案では反復 SC アクセスの除去に関する保証が変わる。反例ではその合成辺も同じ順に前進し、全分岐の推論に用いる po/hbl/co/fr の各項も残る。判定は配布 CAT に基づく。配布 Rust std::sync::atomic と Ordering は C++20 に対応するアクセス単位の規則、SeqCst の読み・書込み・RMW、失敗 CAS が書込みを持たないこと、重複領域の競合と異サイズの原子的部分重複を確認するために参照した。",
+  "limitations": "配布疑似コードと RC11 CAT の静的照合。検査器、コンパイル、実機実行による結果は含まない。イベント上限は共有 top/next の初期化、ワーカーアクセス、終了時読みを数え、スレッド管理と局所値の操作は数えない。再利用、tag 周回、単独 pop、他の span 操作、追加ワーカー、実際の言語でのレイアウトや生存期間の実装、全ワーカー終了を待たない走査、スケジューラの進捗保証は範囲外。",
+  "model_asset_id": null
+}

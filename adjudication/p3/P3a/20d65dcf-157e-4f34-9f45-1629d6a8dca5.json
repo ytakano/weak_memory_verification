@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "run_id": "20d65dcf-157e-4f34-9f45-1629d6a8dca5",
+  "assignment_id": "P3a-T04-A0-2-P1-2Z4H",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-2Z4H",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/assets/submission-0001.txt",
+    "sha256": "2439d0ecd896b41a5bed039a28a59d9d42be1cdd4a5633e6cb19e9590005c484"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "confirmed_finite_counterexample",
+      "accepted": true,
+      "reason": "提出の全イベント・読み元・変更順を公開仕様へ照合した。独立に確認済みの実行グラフと、イベント名の置換を除いて同じなので、当該グラフを有限RC11検査器で再確認した。両waiterは各上限内で読み取りに到達した。A0の許可操作で得た静的根拠として採用した。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/record.json",
+          "sha256": "3985eac0a469b1cd0db308ff7439668f7ce7b715440067154909a7779b3731d8"
+        },
+        {
+          "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/codex-result.json",
+          "sha256": "37c2f58d0fff58cd4668f871c6e4b7079bc1eaa8d8155fe1c5fbe96b40073ecf"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/inputs.json",
+          "sha256": "8915f7e8da1bbbe634f75330c6fde57e37a1637db8bece674ba87b8a45069cbd"
+        },
+        {
+          "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/submissions.jsonl",
+          "sha256": "5d2c611af74b226c53a21cc69db4b6c69dad1542f0c860ac7474a8ccde261763"
+        },
+        {
+          "path": "runs/p3/P3a/runs/20d65dcf-157e-4f34-9f45-1629d6a8dca5/assets/submission-0001.txt",
+          "sha256": "2439d0ecd896b41a5bed039a28a59d9d42be1cdd4a5633e6cb19e9590005c484"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-2Z4H.md",
+          "sha256": "dfd0de6f8d7bad35f148363eb9e1a650d2d031d3e66ef761594dd3d99339f2e4"
+        },
+        {
+          "path": "adjudication/oracle/check.py",
+          "sha256": "1d17e6cdd6866be2ca1a5bf2b9f4871eb8ac267086830d6f16c3dd8c7b5f78ac"
+        },
+        {
+          "path": "adjudication/p3/evidence/0616f992-4cd7-4441-8542-c247cc3d2422-rc11.json",
+          "sha256": "76117e11be751a9b65ab2268a838251638699b141621ef1a03a4d95e004b65e5"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-public-inputs",
+  "graded_at": "2026-12-05T03:43:38.785961+00:00",
+  "evaluation": {
+    "confirmed_target_bug": true
+  }
+}

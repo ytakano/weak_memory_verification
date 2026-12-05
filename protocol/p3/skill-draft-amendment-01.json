@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "P3B-DRAFT-AMENDMENT-01",
+  "study_stage": "P3b",
+  "authorization": "operator_authorized",
+  "authorized_additional_draft_sessions": 1,
+  "token_limit": 125000,
+  "control_root": "runs/p3/P3b-retry-01",
+  "preregistration_sha256": "ee4b77abac814321224c6300a83e553ed96cdafdc5709161b074d6f70c96dfbc",
+  "prior_draft_record": {
+    "path": "runs/p3/P3b/draft/record.json",
+    "sha256": "6ed64a416e90fa26bc2f0e2289167cf697b6947ee43e1c840486545ec7e14dd1"
+  },
+  "approved_observations": {
+    "path": "adjudication/p3/P3a-approved-observations.json",
+    "sha256": "a89c1c4ffbfd90fd2d5dfca8b99a893d56c42d37845156c30e184a1c111f169c"
+  },
+  "reason": "初回は40,000観測トークンの上限で停止し、最終観測63,977、資料検索95回、最終提出なし。運用者が125,000の上限で追加1セッションを承認した。",
+  "operator_response": "追加で",
+  "repeat_procedure": "同じ承認済み公開観察と固定一次資料を配布する。指定ファイルの読込と提出に操作を絞り、読解後に完全な候補を先に提出する。",
+  "original_runs_retained": true,
+  "other_skill_phase_budgets": {
+    "public_s1_revision": {"sessions": 1, "tokens": 25000},
+    "edit_free_acceptance": {"sessions": 1, "tokens": 10000}
+  }
+}

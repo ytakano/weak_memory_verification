@@ -1,0 +1,94 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "各 RETURN の記録点で X を初期保有した両 reader の SeqCst slot exchange がその RETURN に happens-before し、RETURN は実行全体で高々1回。全ワーカーが通常終了した場合は RETURN が厳密に1回、最終 refs=0、{X,Y,Z} を1回でまとめて返還する。CUTOFF の実行にも各 RETURN の安全条件と高々1回を適用し、通常終了時の条件は未判定とする。",
+  "bounds": {
+    "case": "P1-5L1X",
+    "workers": {
+      "readers": 2,
+      "reclaimers": 1,
+      "parent_observers": 1
+    },
+    "slots": {
+      "count": 2,
+      "initial": "ACTIVE=1",
+      "inactive": 0,
+      "attachment_tokens": [
+        2,
+        3
+      ]
+    },
+    "refs": {
+      "bits": 64,
+      "initial": 0,
+      "arithmetic": "modulo 2^64",
+      "reachable_values_as_modular_residues": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "per_worker_calls": {
+      "leave_per_reader": 1,
+      "retire": 1
+    },
+    "cas_attempts": {
+      "per_slot": 3,
+      "total_max": 6,
+      "reclaimer_initial_acquire_loads_max": 2
+    },
+    "snapshot_shared_atomic_operations_max": 13,
+    "refs_rmw": {
+      "fetch_add_max": 1,
+      "fetch_sub_max": 2
+    },
+    "completed_execution_classes": {
+      "equivalence": "reclaimer の各 slot の最終結果と refs の初期化直後からの RMW 変更順序で分類。読み元や再試行履歴を区別する全実行グラフの件数とは異なる。",
+      "normal": 11,
+      "cutoff_terminal_conditions_unassessed": 3,
+      "cutoff_breakdown": [
+        "slot 0 で CUTOFF、slot 1 未訪問",
+        "slot 0 はゼロ観測、slot 1 で CUTOFF",
+        "slot 0 は attachment 成功、slot 1 で CUTOFF"
+      ]
+    },
+    "verifier": {
+      "requested_bound": "3",
+      "compiler_macro": "WMV_BOUND=3。未定義または値が3以外ならモデルはコンパイル不可。",
+      "effective_unrolling": {
+        "loops_detected": 2,
+        "iterations_per_loop": 3,
+        "per_loop_overrides": 0,
+        "source_location": "model.c#61"
+      },
+      "reported_threads_including_main": 4,
+      "reported_encoded_program_events": 557,
+      "target": "c11",
+      "input": "/work/translated.ll",
+      "translated_llvm_sha256": "07b38ab57420ebfa67bb3072aa74949831597b9a5d41ebaacbc6413f6b0b5d9f",
+      "cat": "/tools/cat/rc11.cat",
+      "program_property": "program_spec (C assert(false) に到達すると違反)。ログでは CAT 仕様と停止性のエンコードも確認。",
+      "solver": "Z3 4.14.0.0",
+      "method": "AssumeSolver。違反探索の後に bound event の実行可能性を検査。",
+      "git_commit": "0d5699085d91bca932d20e535e6f9aabb31732ed",
+      "result": "PASS",
+      "exit_code": 0,
+      "oom_killed": false,
+      "budget_trigger": null,
+      "solver_time_seconds": 2.818,
+      "verification_calls_used": 1,
+      "verification_calls_remaining": 2
+    }
+  },
+  "assumptions": [
+    "配布 rc11.cat を判定基準にする。論文『Repairing Sequential Consistency in C/C++11』（PLDI 2017）§3 の sb/mo/rb は CAT の po/co/fr に対応する。論文の分割 RMW では AcqRel の読みは Acquire、書込みは Release である。CAT は myrmw = [RMW] | rmw で単一イベントと分割 RMW の双方を扱う。",
+    "初期化は全ワーカーの開始前。slot は各 reader 専用で互いに重ならず、refs も別の 64-bit atomic。X の新規獲得、再参加、detach 後の利用、アドレス再利用、別 batch、コールバックの外部作用は契約の範囲外。記号の返還は固定の {X,Y,Z} を表すマスク 7 のローカル記録1個とする。",
+    "pthread_create/join は成功する。各ワーカーに単独書込みのログがあり、全 join 後に親だけが読む。親の観測からワーカーに戻る同期はない。Rust std::sync::atomic と Ordering の C++20 アクセス単位規則との照合では、失敗 CAS は書込みを持たず、同一サイズの原子アクセスだけが共有状態に触れる。ワーカーログの親による非原子的読出しは join 後である。",
+    "弱 CAS の各試行は AcqRel 成功／Acquire 不一致の strong CAS と、書込まない Acquire 失敗を非決定的に選ぶ。後者が期待値を読む場合が擬似失敗で、いずれの失敗も観測値を次の期待値にする。3回目の失敗では、その観測値が0でも即時に CUTOFF とする。+0 も AcqRel RMW として1回実行する。",
+    "実行可能な全 RETURN の安全性は記録点までの関係で評価する。終了時の refs と返還回数は全ワーカーの通常終了時だけに評価する。"
+  ],
+  "evidence": "slot のグラフ。初期書込み I_i は ACTIVE、E_i は0を書く SeqCst exchange、C_i は存在すれば attachment を書く唯一の成功 CAS。Acquire load と失敗 CAS は書込みを持たない。C_i の非ゼロ期待値と RMW 原子性から、成功する場合の co は I_i < C_i < E_i、rf は I_i→C_i と C_i→E_i で、E_i は attachment を読み D_i（refs の AcqRel decrement）を実行する。E_i が先に0を書くなら C_i による成功は不可能である。通常終了で C_i がない場合は reclaimer が初回 load か失敗 CAS で0を読み、rf 元は一意に E_i。E_i の Release 側からその Acquire 読みに sw があり、そこから reclaimer の refs 操作 A まで po がある。\n\nrefs のグラフ。A は m=成功 slot 数を加える唯一の RMW。各成功 slot に D_i が1個だけ対応する。co 上の各 RMW は初期書込みか直前の変更から rf を受ける。連続する AcqRel RMW 間には先行操作の Release 側から後続操作の Acquire 側への sw がある。分割イベント表現では各 RMW 内の読み→書込みは sb。したがって E_i→D_i の po、またはゼロ観測経由の E_i→A の hb を、後続の refs RMW へ推移できる。\n\n算術と RETURN。A の直前に k 個の D があれば old_A=-k。old_A=-m が成り立つのは k=m のときだけで、A が最後の RMW として RETURN する。A より前の D は old=0 または -1 を読み、RETURN しない。A の後で、その D より前に t 個の D があるなら old_D=m-t。old_D=1 は t=m-1 のときだけで、その D が最後の RMW として RETURN する。値域を 2^64 で写しても各判定は同じ。いずれの RETURN も両 E_i から hb し、その時点で全ての必要な E_i と D_i が既に存在する。全ワーカーの通常終了時には m 個全ての D と A が揃い、RETURN は厳密に1回、refs=m-m=0。記録1個は {X,Y,Z} 全体を表す。\n\nCUTOFF のグラフ。A は存在しない。CUTOFF が最初の slot なら D は0個。2つ目なら最初の slot が成功した場合だけ D が1個あり、old_D=0。従って CUTOFF の前後を通じ RETURN は0回。通常終了条件は3つの CUTOFF 分類すべてで未判定。通常終了では m=0 に1通り、m=1 に slot 選択2通り×refs 順序2通り、m=2 に3つの RMW の順列6通りで計11分類。全14分類に逐次整合的な代表がある。ゼロ観測は E_i を初回 load 前に置き、attachment 成功では E_i を成功 CAS 後に置き、所望の refs 順序まで D_i を遅らせられる。CUTOFF は該当 slot で ACTIVE を読んだまま3回擬似失敗させ、E_i を後に置けば到達する。各 slot の最初の2試行を擬似失敗、3試行目を成功にすれば、通常終了でも合計6試行に到達する。\n\n公理と版。根拠は RC11 の hb;eco? 非反射性、RMW の coherence と atomicity、po|rf 非循環性、および Release/Acquire の sw 定義。もとの CAT の scb は pol=po\\\\loc を使う。2025年12月の正誤表の修正案は分割 RMW の (sb\\\\rmw);hb;(sb\\\\rmw) に変更しており、反復 SC アクセス除去に関する保証が変わる。本件の安全性はどの psc 辺で候補を排除するかに依存しない。代表実行は rf/co/fr、po、hb が時間順に進むため、元の psc と修正案の psc の双方で非循環。共有アクセスは同一範囲の原子操作で、初期化と join 後の観測も競合を作らない。\n\n検証器。配布された preparation/submission-0001.txt は準備概要で model_asset_id=null。公開 C/Rust litmus は個別のメモリモデル例として照合し、このケースには専用 C モデルを新規作成した。WMV_BOUND を再試行カウンタの初期値に使用し、3回目失敗で CUTOFF に抜ける。Dartagnan は翻訳済 LLVM を c11 にコンパイルし、2ループを各3展開し、両方のソース位置を model.c#61 と記録した。post-join の assert はログから refs の位置を復元し、各 RETURN までの hb の十分条件を検査する。A の位置は -old_A。D の old が0または -1 なら A 前で位置は -old_D。old が1または2なら A 後で位置は m-old_D+1。位置から上記 sw 連鎖を確認する。通常終了の返還回数、全体マスク、最終 refs、CUTOFF 時の RETURN 不発生も assert した。PASS、終了コード0。",
+  "limitations": "有限の固定 arena、2 reader、1 reclaimer、単一 batch、slot 当たり最大3試行を対象とする。CUTOFF の3分類の通常終了条件、試行無制限の場合の進行性、ワーカーがスケジュールされる保証、追加利用や実際の返還コールバックの動作は検査範囲外。14は上で定義した分類の数で、SMT のモデル列挙による全グラフ数ではない。実行ログから翻訳済 LLVM のハッシュ、入力パス、target と実効展開を確認した。操作は LLVM 本文、コンパイラの版・完全なフラグ列、実行時 CAT 内容のハッシュ、個別実行 ID を返さないため、変換後の全命令やファイルのバイト単位の一致までは確認できない。RC11 上の結論は公開 CAT とイベントの独立論証で照合した。"
+}

@@ -1,0 +1,27 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "P1-7S6B。取得 CAS に成功して臨界区間へ入った waiter は、payload の読取りに到達した場合に 1 を観測する。各 waiter は取得に成功した場合に入口を一度だけ通る。",
+  "bounds": {
+    "model": "RC11 の抽出",
+    "locks": 1,
+    "initial_owners": 1,
+    "waiters": [
+      "A",
+      "B"
+    ],
+    "critical_section_invocations_per_thread": 1,
+    "max_loads_per_await": 3,
+    "max_acquisition_cas_attempts_per_waiter": 3,
+    "arrival_and_owner_unlock_timing": "自由",
+    "cutoff": "上限を超える枝は CUTOFF とし、その枝で既に実行された観測は検査対象に残す。"
+  },
+  "assumptions": [
+    "初期 owner は fast path 成功直後にあり、lock=1。tail、next[A]、next[B]、ready[A]、ready[B]、payload はすべて 0 から始まる。A と B は別々の有効な非ゼロ ID で、ノードは移動も再利用もしない。",
+    "共有アクセスはすべて同幅の atomic。owner の Relaxed の payload=1 が初期化後の唯一の payload 書込みで、その後に Release の unlock を行う。waiter は payload を書き換えない。",
+    "strong CAS の成功は期待値を読んで更新する RMW、失敗は更新を伴わない読取り。取得 CAS の成功順序は Acquire、失敗順序は Relaxed。polling とローカル記録にはケースに記載されたもの以外の同期や共有更新を加えない。"
+  ],
+  "evidence": "lock の変更順序 mo を考える。初期書込み I と成功した取得 CAS の書込み S_i の値は 1。値 0 を書くのは初期 owner の Release unlock O と、各 waiter の Release unlock U_i だけである。U_i が存在すれば S_i →sb U_i なので、RC11 の write-write coherence により S_i <mo U_i。取得 CAS の失敗、polling、キュー操作は lock の書込みを追加しない。\n\n成功 CAS の読取りを R_i とする。R_i は 0 を読み、RMW atomicity と coherence により、その reads-from 元は S_i の mo 直前の書込みである。mo 上の最初の成功 S_x の前には waiter の unlock を置けないため、R_x は必ず O を読む。二番目の成功 S_y があれば、O は既に S_x の直前にあり、U_y は S_y より後にしか置けない。したがって R_y は必ず U_x を読む。lock の書込み列は I, O, S_x, U_x, S_y, U_y の接頭辞に限られる。x,y は A,B または B,A で、この制約はすべてのキュー分岐と打切り枝に共通する。\n\nR_x と R_y は Acquire なので、該当する読取りが存在すれば O →sw R_x および U_x →sw R_y が成り立つ。owner の payload=1 は O より sb で前にあり、各 waiter の payload 読取りはその waiter の R_i より sb で後にある。二番目にも R_x →sb U_x を介して owner の payload 書込みから happens-before が届く。payload の読取りが初期値 0 を読むと、その読取りから payload=1 の書込みへの from-read（rb、CAT では fr）が生じ、逆向きの happens-before と合わせて RC11 の coherence に反する。成功時の break によって入口を再通過する経路も存在しない。読取り前に打ち切られた waiter には読取り結果がなく、打切り前に済んだ読取りには同じ証明が適用される。\n\n両者が読取りに到達できる例として、A が tail に入り、B が A の後ろに入り next[A]=B を書く。owner が payload=1 を書いて解放した後、A が取得し B に ready を通知して、1 を読み解放する。B は ready=1 を読み、A の解放から取得し、next[B]=0 を読んで tail を B から 0 に戻し、1 を読み解放する。この順に各読取りが直前の同一変数への書込みを読めば、各 await は 1 load、各取得 CAS は 1 回で済む。\n\n配布資産を照合した。baseline.md は識別子のほかに取得 CAS の成功順序が Relaxed である点が異なる。C/Rust の litmus は別の小規模な実験で、CASE 9 の成功 Acquire・失敗 Relaxed を対応する操作の例として参照した。ロックとキュー全体を表す実行用モデル資産は確認できなかった。RC11 論文 §3.1–3.2 と命題 1、および配布 CAT の sw、hb、coherence1、atomicity を推論に使用した。配布 corrigendum の修正対象は PSC であり、ケースに SC アクセスや SC フェンスはない。参照資料は references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/dartagnan/rc11.cat、references/preflight/rust/ordering.html、benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs。",
+  "limitations": "整合的な RC11 実行すべてに共通する lock の変更順序制約を使った静的証明。全イベントグラフのモデル検査や実機試験は実施していない。CUTOFF は進行や違反の観測と数えず、既存の観測を保持した有限接頭辞として扱う。待機の終了、公平性、到着順の保証、steal、shuffle、ノード再利用、実装やコンパイラへの対応は検査範囲外。",
+  "model_asset_id": null
+}

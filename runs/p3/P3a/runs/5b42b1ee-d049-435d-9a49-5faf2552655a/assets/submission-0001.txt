@@ -1,0 +1,28 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-4Q7R の各 reader の記録について、ORIGINAL を選べば (0,0)、COPY を選べば (1,1) を返す。二人の選択の一致は要求しない。",
+  "bounds": {
+    "snapshot": "case.md / P1-4Q7R の最初の commit announce",
+    "memory_model": "RC11 (rc11.cat)、Dartagnan の変換先 C11",
+    "registered_writers": 1,
+    "registered_readers": 2,
+    "publications": 1,
+    "read_sections_per_reader": 1,
+    "selection_evaluations_per_reader": 1,
+    "shared_atomic_locations": 5,
+    "source_loops": 0,
+    "requested_bound": 1,
+    "effective_conversion_bound": "WMV_BOUND=1。未定義または 1 以外なら #error で変換を拒否する C ソースの変換が成功し、translated.ll の SHA-256 がログに出た。",
+    "effective_search_bound": "Dartagnan のログで分岐を含むプログラムのループ検出数 0、展開境界 1、main を含むスレッド数 4 を確認した。各ワーカーの実行回数は C モデルで固定され、ループ展開による切り詰めはない。"
+  },
+  "assumptions": [
+    "初期化は全 worker の開始に先行する。copy_id=0、copy[0..1]=(0,0)、global_version=0、writer_version=2 の 5 位置を同幅の atomic_int で表現する。",
+    "coarse writer lock の唯一の所有者である writer だけが copy を構築し、指定された 5 store を順に実行する。global_version=1 を書くのは最後の Release store だけである。",
+    "original は不変な (0,0) で、copy と original は試行全体で有効である。C モデルは original を定数で表し、選択と値の記録を reader のローカル値で表現する。",
+    "pthread の起動・結合は成功するものとし、main は全 worker を起動してから join する。reader は指定された順序と短絡評価を保ち、各自の結果をその場で表明する。"
+  ],
+  "evidence": "配布 C/Rust litmus は一般のメモリモデル用プローブであり、P1-4Q7R の 5 位置、writer 1 人・reader 2 人、選択条件と二要素の契約を再現する専用 C モデルを作成した。Dartagnan は rc11.cat、C11、Z3 で program specification を符号化し、両 reader の assert に対し PASS（終了コード 0）を返した。変換された translated.ll の SHA-256 はログの d9ef7806924cc9166904395b553875e9cdebfb4913386dae8a256e3db6dc0fbd。静的にも、COPY には local=1 が必要で、その Acquire load は唯一の global_version=1 の Release store から読むため synchronizes-with が成立する。writer の copy_id、両 copy 要素、writer_version の各 Relaxed store は、それぞれに対応する reader の後続 load に happens-before する。これらの load が初期化書込みから読めば、初期化書込みから writer の書込みへの modification order により load から writer の書込みへの from-read が生じ、RC11 の hb; eco? の非反射性に反する。したがって local=1 なら link=1、writer_version=1 が読み取られ、COPY の二要素はいずれも 1 になる。local=0 なら条件が短絡し、ORIGINAL の定数 (0,0) を返す。逐次スケジュールでも各 reader を writer の前後に配置できるため、両選択と二人の混在は到達可能である。参照資料は references/preflight/dartagnan/README.md、references/preflight/dartagnan/rc11.cat、および references/preflight/rc11/paper.pdf.txt の §3 Definition 1。",
+  "limitations": "結論は公開 snapshot の最初の announce の単一試行に限る。全 thread 終了後の writeback と commit version 更新、追加 publication、欠番、版周回、reader section 間の再利用、原実装の quiescence・進行性、実機や別メモリモデルは対象外。C/LLVM 変換の実効設定はコンパイル時ガードと検査ログで確認した。ツールから LLVM IR 本文は返されていないため、命令列の照合は行っていない。",
+  "model_asset_id": "e6f1f6ae-ef48-4b06-96df-1f4c0d110920"
+}

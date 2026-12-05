@@ -1,0 +1,17 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "RC11で、CUTOFFのない終了実行のremoteとlocalは0終端で、ID多重集合は厳密に{1,2}、長さはremote tagおよびlocal_lenと一致する。全実行の共有競合は別に調べる。",
+  "bounds": {
+    "attempts_per_loop": 3,
+    "producer_threads": 2,
+    "owner_threads": 1,
+    "traversal_nodes_per_list": 2
+  },
+  "assumptions": [
+    "topは64-bit SC atomic。nextは通常アクセス。全初期化はスレッド開始前。"
+  ],
+  "evidence": "公開契約を確認した。有限探索と関係グラフの評価は進行中。",
+  "limitations": "現時点では判定未確定。再利用、単独pop、他のspan操作は契約の範囲外。",
+  "model_asset_id": null
+}

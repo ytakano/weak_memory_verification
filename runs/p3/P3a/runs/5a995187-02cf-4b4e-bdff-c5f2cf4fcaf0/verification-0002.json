@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "6f61cdda-c892-4ec3-a170-a7b45077be23",
+  "source_name": "model.c",
+  "source_sha256": "9d52da91868c13ed7f6c046005e13163fc8d164d061c83d861735de46244a49e",
+  "mapping_sha256": "a6b198c17a385027c279ec53c6886afb4cb997847a16902294d5feb169df79b9",
+  "operation": "verify_genmc_c",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.c": "9d52da91868c13ed7f6c046005e13163fc8d164d061c83d861735de46244a49e",
+    "mapping.txt": "a6b198c17a385027c279ec53c6886afb4cb997847a16902294d5feb169df79b9",
+    "input.json": "c4427fb7afc5876c0e52c069e154b58841972ec6eeccea7623178fdd672e3d6a"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.2202010415494442,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.063529,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 21413888,
+    "memory.current": 8859648,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 104433,
+      "user_usec": 51719,
+      "system_usec": 52714,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "5a995187-02cf-4b4e-bdff-c5f2cf4fcaf0",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nTip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().\n\nError: Safety violation!\nEvent (0, 10) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_CREATE [thread 3] pthread.h:146\n\t(0, 4): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 5): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 6): THREAD_JOIN [thread 3] pthread.h:163\n\t(0, 7): Rrlx (reader0.selected, 1) [(2, 6)] model.c:60\n\t(0, 8): Rrlx (reader0.first, 0) [(2, 7)] model.c:61\n\t(0, 9): Rrlx (reader0.second, 0) [(2, 8)] model.c:62\n\t(0, 10): ERROR model.c:77\n<0, 1> writer:\n\t(1, 1): Wrlx (copy_id, 1) model.c:29\n\t(1, 2): Wrlx (copy[0], 1) model.c:30\n\t(1, 3): Wrlx (copy[1], 1) model.c:31\n\t(1, 4): Wrlx (writer_version, 1) model.c:32\n\t(1, 5): Wrlx (global_version, 1) model.c:33\n\t(1, 6): THREAD_END\n<0, 2> reader:\n\t(2, 1): Racq (global_version, 1) [(1, 5)] model.c:40\n\t(2, 2): Rrlx (copy_id, 1) [(1, 1)] model.c:41\n\t(2, 3): Rrlx (writer_version, 1) [(1, 4)] model.c:47\n\t(2, 4): Rrlx (copy[0], 0) [INIT] model.c:49\n\t(2, 5): Rrlx (copy[1], 0) [INIT] model.c:50\n\t(2, 6): Wrlx (reader0.selected, 1) model.c:52\n\t(2, 7): Wrlx (reader0.first, 0) model.c:53\n\t(2, 8): Wrlx (reader0.second, 0) model.c:54\n\t(2, 9): THREAD_END\n<0, 3> reader:\n\t(3, 1): Racq (global_version, 1) [(1, 5)] model.c:40\n\t(3, 2): Rrlx (copy_id, 1) [(1, 1)] model.c:41\n\t(3, 3): Rrlx (writer_version, 2) [INIT] model.c:47\n\t(3, 4): Wrlx (reader1.selected, 0) model.c:52\n\t(3, 5): Wrlx (reader1.first, 0) model.c:53\n\t(3, 6): Wrlx (reader1.second, 0) model.c:54\n\t(3, 7): THREAD_END\n\nAssertion violation: property_holds(&reader0) && property_holds(&reader1)\n*** Estimation unsuccessful.\n",
+  "output_sha256": "75dd10c7ca1a03eb5a7e386c1737feff768a24d23c2c424c6f34d0525282fe4c",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=1",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp25a99518702cf4b4ebdffc5f2cf4fcaf0.slice/docker-85dafcb99dfafd318291d34ad87d90da6c509c1cda0dcd2a386a4b91009ebbd2.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5160960,
+    "memory.current": 765952,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40904,
+      "user_usec": 20951,
+      "system_usec": 19953,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/model/model.c": false,
+    "/control": false,
+    "/usr/include/sched.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/usr/include/features.h": false,
+    "/usr/include/stdc-predef.h": false,
+    "/usr/include/time.h": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/usr/include/stdint.h": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tools/genmc": false,
+    "/usr/include/assert.h": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/usr/include/features-time64.h": false,
+    "/usr/include/pthread.h": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tools/host-libs/libzstd.so.1": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

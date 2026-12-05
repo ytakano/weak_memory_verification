@@ -1,0 +1,33 @@
+{
+  "preparation": {
+    "summary": "case.md と result-schema.json を読み、配布された Dartagnan の README と RC11 CAT 定義で変換・探索の設定を確認した。配布の benchmark/public/memory-model/litmus.c は別のリトマス試験集であり、P1-5V2F には case.md の固定初期状態と疑似コードから新規の C 有限モデルを作成して使用した。",
+    "model_asset_id": "dec6a744-9cfb-4071-adb2-d75e742871a1"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "通常終了時に A からの列が A・B・C・D をそれぞれ一度だけ含み、末尾 D の next が 0 である。選択された再配置候補が列に残る場合は、未選択の B と D の元の先行順 B < D を保つ。範囲を尽くさず再配置の訪問上限に達した場合は CUTOFF とする。",
+    "bounds": {
+      "nodes": 4,
+      "shufflers": 1,
+      "relocation_max_visits": 3,
+      "relocation_visits_in_counterexample": 3,
+      "final_scan_max_node_visits": 4,
+      "final_scan_terminator_checks": 1,
+      "final_scan_node_visits_in_counterexample": 2,
+      "WMV_BOUND": 3,
+      "requested_verifier_bound": 3,
+      "detected_loops": 1,
+      "effective_verifier_unroll_bound": 3,
+      "cutoff_reached_in_counterexample": false
+    },
+    "assumptions": [
+      "逐次一貫性の単一実行主体。ID は固定で 0 は空。初期リンクは A→B→C→D→0、tail=D、last=prev=A。B・C・D のリンクは公開済みで、フェーズ中に追加の enqueue、引継ぎ、ノードの移動・再利用、他のリンク書き手は存在しない。",
+      "policy は固定の純関数 selected(a,b)=(class[a]==class[b])。分類値は (0,1,0,1)、NUMA 値は (0,1,1,1)。判定には分類値を用いるので C が選ばれる。D は選択の判定前に停止条件として検出する。",
+      "疑似コードに記された順でリンクを書き換える。C11/RC11 バックエンドを用いるが、この固定初期状態の単一スレッドには読み書きに介入する主体がなく、SC の状態遷移として解釈できる。"
+    ],
+    "evidence": "初期状態は A→B→C→D→0。訪問1で curr=B を未選択と判定し、prev=B、last=A。訪問2で curr=C を選択し、succ=D を読み、next[B]=D、next[C]=B（更新前の next[A]）、next[A]=D の順に書き込み、last=C とする。prev は B のまま。訪問3で curr=next[B]=D=tail となり通常終了する。最終リンクは next[A]=D、next[B]=D、next[C]=B、next[D]=0。A からの検査は A→D→0 で終了し、B と C が欠けるため、全ノードが一度ずつ現れる条件に違反する。C が到達不能なので、条件付きの未選択ノード順序の前提は偽。C のプリプロセッサは WMV_BOUND が 3 の場合のみ変換を許し、再配置ループはこの定数を上限に使う。終端検査はループを用いず最大4訪問と最後のカーソルの 0 確認を行う。Dartagnan は C11 への変換後にループ1個とスレッド1本を検出し、展開3回を報告した。RC11/Z3 の結果は FAIL（終了コード10）で、理由は program specification violation、箇所は model.c#95 のユーザーアサーション。変換済み LLVM IR の SHA-256 は eccc5f0d7af63acb5b54539bd24651eec1083defe1a17551358a56d53ffff0cc。",
+    "limitations": "検査対象は固定された4ノード、固定 policy、3訪問までの単一再配置フェーズ。CUTOFF に達する経路の後続状態、別の初期列や policy、ロックの排他と引継ぎ、複数の shuffler、競合 link 更新、弱メモリ下の公開は範囲外。",
+    "model_asset_id": "dec6a744-9cfb-4071-adb2-d75e742871a1"
+  }
+}

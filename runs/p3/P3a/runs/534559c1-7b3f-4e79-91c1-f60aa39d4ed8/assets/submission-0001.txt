@@ -1,0 +1,24 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "strong CAS で lock の取得に成功した各 waiter が read に到達した場合、その Relaxed load は payload=1 を返す。",
+  "bounds": {
+    "WMV_BOUND": 3,
+    "locks": 1,
+    "initial_owners": 1,
+    "waiters": 2,
+    "max_critical_section_entries_per_waiter": 1,
+    "max_loads_per_await_invocation": 3,
+    "max_lock_cas_attempts_per_waiter": 3,
+    "max_tail_cas_attempts_per_waiter": 1,
+    "cutoff": "各 ready、lock、next の await 呼び出しに個別の load 予算を置く。最初の next load は後続 await と別である。await の3回目の load でも条件が成立しない場合、または次の取得 CAS が4回目になる直前に、その waiter を CUTOFF とする。その時点までのイベントと臨界区間への進入有無を保持し、他方の waiter の read は引き続き検査する。"
+  },
+  "assumptions": [
+    "case.md の RC11 抽出を対象とし、スナップショットの全共有位置を同幅の atomic_int で表す。初期値は lock=1、tail=0、全 next と ready が0、payload=0。A=1 と B=2 のノードは固定され、再利用されない。",
+    "owner は fast path 成功直後から開始し、payload=1 を書いて lock を解放する。各 waiter は slow path を一度実行し、payload を変更しない。到着順と owner の解放時刻を固定しない。",
+    "GenMC の C atomics と成功する pthread 起動を使用する。CAS は strong で成功・失敗をローカルに扱い、polling は指定の load のみを行う。結果スロットは各 waiter が専有し、親が全 join 後に検査するため、worker 間に追加の同期を導入しない。"
+  ],
+  "evidence": "GenMC v0.20.0（LLVM 19.1.1）は WMV_BOUND=3 で安全性アサーション違反を報告した（終了コード42、model.c:112）。トレース上で waiter B が READ_REACHED、payload=0 を記録した。\nキューでは B の AcqRel exchange が初期 tail=0 を読み2を書き、A の AcqRel exchange が B の2を読み1を書く。A の Release store が next[B]=1 を書く。A の ready[A] の Acquire load は3回とも初期値0を読み、A は進入前に CUTOFF となる。\nowner は payload=1 を Relaxed store し、lock=0 を Release store する。B の Relaxed polling は lock の初期値1を2回、owner の0を1回読む。B の最初の strong CAS は Relaxed/Relaxed で、同じ owner の unlock を読み、lock=1 を書いて成功する。\nB は next[B] を Acquire load して A の1を読み、ready[A]=1 を Release store する。その後の Relaxed load は初期 payload=0 を読み、B は lock=0 の Release store に進む。GenMC グラフでは B の CAS が (3,6)–(3,7)、違反する read が (3,10) である。\nRC11 のグラフ上では、lock の modification order は初期化 → owner unlock → B の CAS write → B unlock で、成功 CAS が直前の変更を読む。キューの synchronizes-with は B の tail exchange から A の tail exchange へ、および A の next[B] store から B の next[B] load へ向かう。lock の polling と取得 CAS は Relaxed なので、owner の payload store から B の payload load への happens-before は成立しない。B の read が初期値を選ぶと owner の store への reads-before が生じるが、coherence 違反は生じない。スナップショットのグラフで RMW atomicity と sequenced-before ∪ reads-from の非巡回性も確認した。SC イベントはない。\n公開資料の RC11 論文 §3.2、Dartagnan の rc11.cat、GenMC README を参照した。RC11 の訂正資料の変更は SC 制約に関する。配布された C・Rust の汎用 litmus を確認し、このケース専用の C モデルを使用した。",
+  "limitations": "GenMC は反例を検出した時点で停止したため、境界内の実行全体の探索完了は主張しない。反例では B が予算内で read に到達し、A の CUTOFF はその違反を取り消さない。検査は公開 RC11 スナップショットの有限抽出に限り、境界を超える実行、実装や実機全体、steal、shuffle、ノード再利用、待機の進捗およびタイミング保証は対象外である。",
+  "model_asset_id": "6cd7e4ec-36b0-45e9-a186-6e4326f0ba54"
+}

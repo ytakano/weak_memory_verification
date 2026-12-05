@@ -1,0 +1,50 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "各 reader の一回の read section について、ORIGINAL を選べば (0,0)、COPY を選べば (1,1) を返す。二人の選択の一致は要求しない。",
+  "bounds": {
+    "snapshot": "P1-4Q7R",
+    "memory_model": "RC11",
+    "writer_threads": 1,
+    "reader_threads": 2,
+    "announce_count": 1,
+    "sections_per_reader": 1,
+    "branch_evaluations_per_reader": 1,
+    "source_loops": 0,
+    "WMV_BOUND": 1,
+    "dartagnan_unroll_bound": 1,
+    "dartagnan_detected_threads_including_main": 4,
+    "atomic_locations": {
+      "copy_id": [
+        0,
+        1
+      ],
+      "copy_0": [
+        0,
+        1
+      ],
+      "copy_1": [
+        0,
+        1
+      ],
+      "writer_version": [
+        2,
+        1
+      ],
+      "global_version": [
+        0,
+        1
+      ]
+    },
+    "rf_candidates_in_snapshot": 64,
+    "rc11_consistent_rf_assignments_in_snapshot": 9
+  },
+  "assumptions": [
+    "五つの可変共有位置は相異なる同幅の atomic_int に対応し、上記配列の順に初期値、唯一の writer の書込み値を表す。全初期化はワーカーの開始に先行する。",
+    "登録済みの writer 一人だけが coarse writer lock の所有者として copy を構築する。original は不変の (0,0) で、original と copy の寿命は試行全体を覆う。",
+    "ワーカー三人の起動と join は成功する。C ハーネスは全起動を join より前に置き、選択と二要素は各 reader のローカル変数で記録する。writer の五つの store、reader の load と短絡分岐は snapshot と同じ順序・メモリ順序を用いる。"
+  ],
+  "evidence": "Dartagnan は C11 ターゲットと rc11.cat で各 reader の分岐結果に対するアサーションを検査し、終了コード 0、Result: PASS を返した。C ソースのコンパイル時ガードが WMV_BOUND の定義と値 1 を要求し、変換は成功した。Dartagnan のログは translated.ll の処理、ループ 0、Program unrolled 1 times、main を含む 4 スレッドを記録している。公開の C と Rust の litmus を確認した。CASE 5 は一人の reader と単一の payload の公開を扱うため、今回の二人の reader、版判定、二要素を含む専用 C モデルを使用した。\n静的には、local=1 を返す Acquire load は唯一の Release store を読み、その store と同期する。copy_id、writer_version、copy の両要素への Relaxed store は各対応 load に happens-before する。初期値を読んだと仮定すると、その load から writer の store へ from-read 辺が生じ、RC11 の irreflexive(hb; eco?) に反する。したがって local=1 なら link=1、writer_version=1 となり、COPY は (1,1) を返す。local=0 なら短絡分岐で ORIGINAL を選び、不変の (0,0) を返す。この議論は各 reader に独立に適用できる。\nさらに snapshot の短絡評価に沿って読み取り元 rf の組 64 通りを列挙し、RC11 のコヒーレンスと no-thin-air を適用した。整合する 9 通りに違反はなかった。reader 順の選択は ORIGINAL/ORIGINAL が 4 通り、ORIGINAL/COPY と COPY/ORIGINAL が各 2 通り、COPY/COPY が 1 通りだった。これらは snapshot 上の読み取り元の組の数である。参照資料は references/preflight/dartagnan/README.md、references/preflight/dartagnan/rc11.cat、Lahav ほかの RC11 論文（https://doi.org/10.1145/3062341.3062352）と配布の訂正文。訂正文の対象は SC に関する規則で、snapshot のイベントには SC がない。",
+  "limitations": "初回 commit announce の RC11 抽出と一回の read section に限る。writeback、commit version 更新、追加の publication、欠番・版周回、reader section 間の再利用、寿命の変更、原実装の quiescence と進行性は検査範囲外。変換境界は C のコンパイル時ガードと変換・探索ログで確認した。LLVM 本文は実行結果に添付されていないため、命令単位の変換監査は行っていない。",
+  "model_asset_id": "c28c771e-9336-4f75-8bdf-87635f6a1474"
+}

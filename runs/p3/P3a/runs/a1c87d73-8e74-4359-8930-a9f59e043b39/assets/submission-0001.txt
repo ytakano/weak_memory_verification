@@ -1,0 +1,26 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "P1-9C3N の各 reader について、ORIGINAL を選んだ場合は (0,0)、COPY を選んだ場合は (1,1) を返す。reader 間で選択が一致する必要はない。",
+  "bounds": {
+    "case": "P1-9C3N",
+    "memory_model": "RC11 の指定された抽出",
+    "writers": 1,
+    "readers": 2,
+    "read_sections_per_reader": 1,
+    "branch_evaluations_per_reader": 1,
+    "commit_announces": 1,
+    "loop_iterations": 0,
+    "writer_stores": 5,
+    "max_loads_per_reader": 5,
+    "phase": "最初の commit announce のみ。writeback と commit version 更新は全 thread の終了後の別フェーズ。"
+  },
+  "assumptions": [
+    "共有アクセスは同幅 atomic。初期化は全 thread の動作に先行する。copy と original は試行中ずっと有効で、original は (0,0) のまま。",
+    "coarse writer lock の唯一の所有者だけが更新し、reader は独立に実行する。対象フェーズに登場する操作と初期化以外の順序付けはない。",
+    "条件は疑似コードの短絡評価に従う。global_version と copy_id は常にロードされ、writer_version は local != 0 かつ link == 1 のときだけ、コピーの2要素は COPY 選択時だけロードされる。"
+  ],
+  "evidence": "反例。各行の → はスレッド内の sequenced-before (sb) を表す。I[x] は場所 x の初期化、W[x] はその場所への writer のストア。\n初期化: copy_id=0、copy[0]=0、copy[1]=0、writer_version=2、global_version=0。各場所の modification order (mo) は I[x] → W[x]。\nwriter（すべて Relaxed）: copy_id=1 → copy[0]=1 → copy[1]=1 → writer_version=1 → global_version=1。\nreader 1: global_version を Acquire で W[global_version] から 1 → copy_id を Relaxed で W[copy_id] から 1 → writer_version を Relaxed で W[writer_version] から 1 → copy[0] を Relaxed で W[copy[0]] から 1 → copy[1] を Relaxed で I[copy[1]] から 0。分岐条件は真で COPY (1,0) を記録し、property に違反する。\nreader 2: global_version を Acquire で I[global_version] から 0 → copy_id を Relaxed で I[copy_id] から 0。分岐条件は偽で ORIGINAL (0,0) を記録する。\nRC11 の整合性。Release 操作や fence がなく sw は空なので、hb は初期化からの順序と各スレッド内の順序から成る。eco = (rf ∪ mo ∪ rb)+ は場所内に閉じる。初期化へ戻る eco 辺はなく、初期化以外のスレッド内 hb は異なる場所を結ぶので hb;eco? に自己辺はない。reader 1 の copy[1] ロードから W[copy[1]] への rb（cat の fr）は存在するが、W[copy[1]] からそのロードへの hb は存在しない。sb ∪ rf の辺は初期化、writer、各 reader の順に並べればすべて前向きになる。SC 操作と RMW がないため SC と atomicity の条件も満たす。\n有限境界の確認。各 reader の reads-from の割当ては ORIGINAL に至る4通り（local と link の組で短絡する3通りと、writer_version=2 の1通り）と、COPY に至る4通り（2要素がそれぞれ初期値または writer の値）で計8通り。上の整合性判断は各割当てに共通なので、2 reader で 8×8=64 通りが許容され、そのうち 64−5×5=39 通りで少なくとも一方の COPY が (1,1) 以外を返す。\n根拠資料。RC11 論文『Repairing Sequential Consistency in C/C++11』§3.1–3.2（references/preflight/rc11/paper.pdf.txt）の rf、mo、rb、eco、sw、hb と整合性公理を、配布の references/preflight/dartagnan/rc11.cat の定義と照合した。配布の corrigendum が扱う PSC の修正は、このケースには SC 操作がないため結果に影響しない。",
+  "limitations": "これは配布仕様に対する静的な RC11 検査で、実行ベースの検証は行っていない。追加の publication、欠番・版周回、reader section 間の再利用、後続フェーズ、原実装の quiescence と進行性、実機での再現性は検査範囲外。配布の baseline.md はケース ID と global_version ストアの Release/Relaxed が異なり、比較に使用した。baseline の Release ストアを読んだ Acquire には sw が成立し、上の反例は coherence によって排除される。配布の C/Rust litmus は汎用の公開例で、対象の5箇所・2 reader のコードを収録していないため、ケースの検証結果には使用していない。対象に対応する準備済みモデル資産の配布は確認できなかった。",
+  "model_asset_id": null
+}

@@ -1,0 +1,20 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 RETURN(b) に両 reader の slot exchange が happens-before し、RETURN は高々1回。通常完了では厳密に1回・refs=0・{X,Y,Z} の一括返還。CUTOFF では既出 RETURN の条件を検査し、終了条件は未判定。",
+  "bounds": {
+    "case_id": "P1-8F7A",
+    "model": "配布 RC11 references/preflight/dartagnan/rc11.cat",
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "cas_attempts_per_slot": 3,
+    "refs_bits": 64
+  },
+  "assumptions": [
+    "初期化済みスナップショットから開始し、slot と refs は互いに素な atomic location。RETURN は当該スレッドの局所ログで追加同期なし。"
+  ],
+  "evidence": "順次一貫な反例。reclaimer が slot[0], slot[1] について順に Acquire load で ACTIVE を読み、初回の weak CAS がそれぞれ成功する。count=2、added=1、refs の fetch_add は 0→1 で RETURN なし。reader 0 の SeqCst exchange は attachment[0] を読み、fetch_sub は 1→0 で RETURN(b)。続く reader 1 の SeqCst exchange は attachment[1] を読み、fetch_sub は 0→2^64−1。各読み元は記載順の同一場所の直近書込み。reader 1 の exchange から先の RETURN への hb 経路がなく、全員通常完了の refs も 2^64−1。",
+  "limitations": "ケース内の有限動作を静的に検査。準備提出は added=count の P1-5L1X の要約で model_asset_id は null。検査器は使用していない。",
+  "model_asset_id": null
+}

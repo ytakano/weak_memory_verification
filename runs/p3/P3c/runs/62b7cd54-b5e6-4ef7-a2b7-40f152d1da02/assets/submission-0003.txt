@@ -1,0 +1,21 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "完了した2呼び出しがともに OUTSIDE を回避し、ticket 0 と 4 を一度ずつ返し、ticket 順 index が [2,3]、対応する最終2 slot.entry の下位4 bit がともに15。",
+  "bounds": {
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "slots": 8,
+    "entry_bits": 64,
+    "requested_WMV_BOUND": 1,
+    "effective_unrolling": 1,
+    "translated_loops": 0,
+    "thread_count_with_main": 3
+  },
+  "assumptions": [
+    "RC11 と固定 addon の entry64 射影",
+    "enqueue(2), enqueue(3) 完了後の指定初期状態から開始し、並行 enqueue や再投入はない"
+  ],
+  "evidence": "初期書込みの後、A の AcqRel head RMW は 0→4、B は 4→8。対応する Acquire slot load は slot[0]=26 と slot[4]=27 を読む。両 cycle は31、ready bit は1。両者の AcqRel OR は各 slot を31にする。観測値から算出する index は ticket 0 が (26^1)&7=3、ticket 4 が (27^1)&7=2。よって両方完了しても [3,2] となり [2,3] に反する。初期化→A→B→両 join→観測の全順序で各読みは直前の同一場所書込みから読む。po、rf、co、fr、sw は全順序に沿い、RMW は co の直前から読むので RC11 と整合する。SC access/fence と競合はない。ツールの実行結果は確認中。 Dartagnan の元の property は FAIL（program_spec、user assertion、exit 10）。C→LLVM、C11、展開1、ループ0、main込み3スレッドをログで確認。",
+  "limitations": "指定された2件の fast path の有限値安全性のみ。その他の generation、幅混在、EMPTY、threshold、helper、進行性は対象外。"
+}

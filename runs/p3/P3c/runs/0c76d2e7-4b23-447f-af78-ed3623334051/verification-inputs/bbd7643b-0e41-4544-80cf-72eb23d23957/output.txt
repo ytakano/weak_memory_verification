@@ -1,0 +1,11 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+
+********************************************************************************
+INTERNAL FAILURE: Internal check failed: len <= remainingLen
+  at /tmp/weak-memory-p0-tools.KU9CQUIn/genmc/passes/passes/Transforms/PromoteMemIntrinsicPass.cpp:174:void promoteMemCpy(llvm::IRBuilder<>&, llvm::Value*, llvm::Value*, const std::vector<llvm::Value*, std::allocator<llvm::Value*> >&, llvm::Type*, uint64_t&)
+********************************************************************************

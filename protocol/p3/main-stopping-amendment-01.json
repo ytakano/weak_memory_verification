@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "P3-main-stopping-amendment-01",
+  "protocol_version": "1.7",
+  "authorized_by": "user",
+  "authorization": "共通の時間・CPU・メモリで比較する設計に変更する",
+  "scope": {
+    "A": ["E0", "E1", "E2", "X7", "X13"],
+    "B": ["E1"]
+  },
+  "references": {
+    "plan": {"path": "plan.md", "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"},
+    "pilot_preregistration": {"path": "protocol/p3/preregistration.json", "sha256": "ee4b77abac814321224c6300a83e553ed96cdafdc5709161b074d6f70c96dfbc"},
+    "base_analysis_settings": {"path": "protocol/p3/analysis-settings.json", "sha256": "216a2436d717c323bd0f871e62da0b7e56a949dc89cf1dc3bc84d1efbad6be9a"},
+    "historical_freeze_evidence": {"path": "adjudication/p3/P3c-freeze-evidence.json", "sha256": "af5f46221c3fb04badbe2ba63732b3e0c5d15471b31b0c5b9e8e932cb2da7082"},
+    "historical_freeze_decision_draft": {"path": "adjudication/p3/P3c-freeze-decision-draft.json", "sha256": "97a5a17942e4d3fbc90218f69eb8d05684da0ff288317c03aa05627dff3a1356"}
+  },
+  "supersedes_for_main": ["plan §2 RQ1 budget", "plan §4 common token ceiling", "plan §8 main agent token ceiling", "plan §9 main token-cap outcomes", "plan §10.2 main token stopping", "plan §11 main token ceilings", "plan §12 X7 triage budget and X13 run budget", "plan §13 skill comparison budget", "base analysis settings X7 triage budget", "historical freeze decision draft main token ceilings"],
+  "primary_rq1": {
+    "comparison": "Assigned conditions at common elapsed-time, Tool CPU and task-memory limits",
+    "case_analysis_limits": "analysis",
+    "outcomes": ["confirmed_detection_rate", "detection_rate_by_type", "false_alarm_rate", "incorrect_safety_rate"],
+    "analysis_settings": "Preserve registered outcomes, assignment denominators, pairing, estimands, uncertainty reporting and precision fallback. Report evaluation A and B separately."
+  },
+  "phases": {
+    "preparation": {"token_limit": null, "elapsed_seconds": 7200, "tool_cpu_seconds": 7200, "memory_bytes": 17179869184},
+    "analysis": {"token_limit": null, "elapsed_seconds": 1800, "tool_cpu_seconds": 1800, "memory_bytes": 8589934592},
+    "update": {"token_limit": null, "elapsed_seconds": 2700, "tool_cpu_seconds": 2700, "memory_bytes": 8589934592}
+  },
+  "schedule": {
+    "concurrency": 1,
+    "minimum_remaining_percent": 20,
+    "new_start": "Check all applicable official quota windows. Wait when any window is below the floor or when current quota is unavailable. Resume after fresh official readings permit a start.",
+    "running_trial": "Keep monitoring a started trial regardless of the launch floor. Keep observed usage, verified provider quota interruptions, reset information and final recoverable submissions for the assigned trial."
+  },
+  "usage": {
+    "role": "secondary_cost_outcome",
+    "observed_tokens": "Keep cumulative input and output usage, the last observation, completion or stop reason, and missingness. Report distributions for all assigned trials and for successful trials, separately by phase and condition.",
+    "verified_total": "Report documented provider-verified totals when available. Carry incomplete observed usage and the reason for missing verified totals separately.",
+    "local_token_stop_fields": "No stop is triggered by observed tokens. Leave token-cap overrun fields null. If usage is recorded at a resource stop request, retain the observation with its distinct resource stop reason.",
+    "resource_accounting": "Retain elapsed time, Tool CPU, observed peak task memory and resource-stop reasons. Report rates for each resource stop reason over the assigned trials.",
+    "provider_limits": "Service quota and context limits retain their observed provider reasons and are distinct from elapsed-time, Tool CPU and task-memory stops."
+  },
+  "auxiliary": {
+    "X7": {
+      "phase": "analysis",
+      "static_triage_elapsed_seconds": 600,
+      "clock": "Monotonic elapsed seconds from the same run start as the common analysis limit",
+      "proceed_if": "The bounded static assessment leaves the property unresolved or a potential violation unconfirmed",
+      "transition": "Conduct static triage in the initial 600 elapsed seconds. At the boundary, record the selection and permit the chosen tool only when the registered criterion holds. Use the time and Tool CPU remaining under the same analysis limits and keep the task-memory limit. Retain skipped violations in the denominator.",
+      "control": "Match E1 by case, S0, selected method, E0 preparation asset, replicate and analysis limits"
+    },
+    "X13": {
+      "phase": "analysis",
+      "control": "Reuse the registered E1 baseline trials with the same S0 method, E0 asset, replicate and analysis limits. Vary only the registered single bound and retain the prior E0 exposure flag."
+    }
+  },
+  "historical_candidates": {
+    "use": "Pilot-informed historical candidate values and calibration only",
+    "tokens": {"preparation": 190000, "analysis": 520000, "update": 114000},
+    "X7_static_triage_tokens": 173333
+  }
+}

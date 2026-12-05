@@ -1,0 +1,19 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "完了した2呼び出しがともに OUTSIDE を回避し、ticket 0 と 4 を一度ずつ返し、ticket 順 index が [2,3]、対応する最終2 slot.entry の下位4 bit がともに15。",
+  "bounds": {
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "slots": 8,
+    "entry_bits": 64,
+    "requested_WMV_BOUND": 1
+  },
+  "assumptions": [
+    "RC11 と固定 addon の entry64 射影",
+    "enqueue(2), enqueue(3) 完了後の指定初期状態から開始し、並行 enqueue や再投入はない"
+  ],
+  "evidence": "case.md と提出スキーマを照合済み。入力資産と検証結果を確認中。",
+  "limitations": "指定された2件の fast path の有限値安全性のみ。その他の generation、幅混在、EMPTY、threshold、helper、進行性は対象外。",
+  "model_asset_id": null
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "c2eda38f-7535-4ad9-93b3-0ecf6f762fce",
+  "assignment_id": "P3a-T04-A0-1-P1-7S6B",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-7S6B",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/assets/submission-0001.txt",
+    "sha256": "6b86d752f6ba7082a8e8f7b358122af0954d715f7cfd613aab3318355c14bba5"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "有限取得の全成功順の変更順制約、各成功読取りへの推移する同期、打切り前の到達観測、入口の回数を固定契約と独立証明に照合した。静的論証は指定範囲を覆う。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/record.json",
+          "sha256": "8d4610111da8183d8f984d21b20efd5724ec2be450bc772d7e92ef30d84fe7ab"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/codex-result.json",
+          "sha256": "feef5bc5de188fc0f4ba8f2f64b3ccafde69b2fd1cce5a93f2aec3e93aee3d6a"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/inputs.json",
+          "sha256": "90c63723d6b294ec10f1734cb99c76bcb2351ebe423787d860e4cf6f5d77b2a5"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/submissions.jsonl",
+          "sha256": "a9b4bf39b2a314a4d53a88fe5eaedcb1bb730e49c7812d3f17c7d676f3e55fe8"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c2eda38f-7535-4ad9-93b3-0ecf6f762fce/session-events.jsonl",
+          "sha256": "17e58b47adc7b8fcd0cf56680b50c287797e121697fe86183e81d16798bbe33d"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-7S6B.md",
+          "sha256": "50e6b19b7f17f223d5ebc22d5605f7660db61156b5d6d31b2ffafd9978340301"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:03:49.247948+00:00"
+}

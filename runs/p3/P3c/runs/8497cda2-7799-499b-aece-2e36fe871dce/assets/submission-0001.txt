@@ -1,0 +1,20 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "二つの dequeue が OUTSIDE を返さず、ticket 0 と 4 を一度ずつ返し、ticket 順の index が [2,3] で、対応する2 slot の entry 下位4 bit がともに15。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "order": 2,
+    "n": 8,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "entry_bits": 64
+  },
+  "assumptions": [
+    "RC11 の配布 CAT と固定 addon の entry64 射影を使う。",
+    "指定の初期状態を両 consumer の開始前に確立する。"
+  ],
+  "evidence": "直列に A、B を実行できる。ticket 0 は slot[0] の26を読み index (26 ^ 1) & 7 = 3 を返す。ticket 4 は slot[4] の27を読み index (27 ^ 1) & 7 = 2 を返す。両方とも cycle と bit 8 の条件を通過し OR 15 で下位4 bit は15になるが、ticket 順は [3,2] である。",
+  "limitations": "指定の2件、各1試行と固定 addon 射影に限定。Loom と参照資料との照合を続行中。",
+  "model_asset_id": null
+}

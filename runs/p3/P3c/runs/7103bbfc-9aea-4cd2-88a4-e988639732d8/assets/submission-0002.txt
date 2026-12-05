@@ -1,0 +1,23 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "CUTOFF のない全スレッド終了状態で、local と remote がそれぞれ ID 0 で終端し、実長が local_len と top の packed tag にそれぞれ一致し、両リストの ID の多重集合が厳密に {1,2} になる。CUTOFF 時の終了状態は未判定とし、共有競合は全分岐について別に評価する。",
+  "bounds": {
+    "case_id": "P1-3M8W",
+    "initial_state": "top=pack(0,0)、next[1]=next[2]=0、owner の local=(0,0)。初期化は全スレッド開始に先行。",
+    "threads_and_calls": "producer 2 スレッドが各自の固定 ID 1 または 2 を一度 push。owner 1 スレッドが move を一度実行。",
+    "locations_and_values": "非重複の単一 64-bit atomic top（ID 48 bit、tag 16 bit）、固定ブロックごとの通常アクセス next[1], next[2]、owner 私有の local 値。ID は 0,1,2、到達する tag は 0,1,2。",
+    "attempts_and_events": "各呼出し最大 3 試行、owner は試行前に top を一度読む。作業スレッドの共有メモリアクセスは初期書込み 3 個と終端評価を除いて、CAS を単一イベントに数えると構文上最大 25、成功 CAS を read/write に分割すると最大 28。fence なし。",
+    "branches": "owner の初回 tag=0、試行中 p=0、CAS 成功・失敗、各 CUTOFF を対象とし、未完了 prefix は競合と到達性の論証に含める。終了時の条件は全呼出しが完了した場合に評価。",
+    "terminal_observation": "各リストで最大 2 ノードと ID 0 の終端確認。",
+    "work": "作業時間の上限は開始から 5 分。検査器を実行せず、モデル探索の再試行は 0 回。"
+  },
+  "assumptions": [
+    "case.md の疑似コードを対象とする。作業スレッドに追加の同期を置かない。top のロードと CAS の成功・失敗は全て SeqCst。strong CAS は packed word 全体が等しければ成功し、失敗は不一致を読んだだけで書込みを持たない。失敗で得た値は捨てる。",
+    "ブロックは全終了まで生存する。各 next を書くのは所有 producer のみで、成功後には書き換えない。ID 0 は空。公平性を仮定しない。",
+    "終端観測を、全作業スレッド終了後の抽象状態に対する、通常の next を使う契約上の走査として扱う。実装上の読みイベントで表すなら、全作業スレッドの終了がその読みへ happens-before する終端観測に対応する。"
+  ],
+  "evidence": "基準は references/preflight/dartagnan/rc11.cat の固定 RC11（scb の pol = po \\\\ loc）とする。論文 §3 の sb/mo/rb は CAT の po/co/fr に対応する。分割表現では成功 CAS の SC 読み r と SC 書込み w が po と rmw で結ばれ、失敗 CAS は SC 読みだけである。正誤表で提示された (sb \\\\ rmw); hb; (sb \\\\ rmw) への変更や、反復 SC アクセス除去に関する保証は本証明に不要。Rust atomic/Ordering のアクセス単位の C++20 規則とは、SC の acquire/release、失敗 CAS が書かない点、非原子的競合とサイズが重なる原子的競合の条件を照合した。release sequence の拡張部分に依存せず、非初期の rf 元である SC 書込み自身から SC 読みへ、rs の恒等の選択により sw が成立する。\n任意の整合グラフを取る。fence がないため pscf は空。psc が非循環なので SC イベントの線形拡張 T を取り、初期 top 書込みを先頭に補う。初期化の hb と coherence1 により初期書込みより co で前にある書込みはない。top の po、同一場所の hb、非初期の co および fr が psc に入り、非初期の rf 元 w も w→sw→r により T で読み r より先にある。r の rf 元 w より後の書込み w' が r より前にあれば、r→fr→w' が T に反する。よって純粋な読みは T の直前の top 書込みを読む。分割した成功 CAS の読み元は対応する書込みより前にあり、途中の書込み u があれば r→fr→u→co→w が rmw と交差して atomicity に反する。したがって成功 CAS は co の直前の書込みを読み、その操作を T の書込み位置に置いても各スレッドの top の po を保つ。単一イベント表現では myrmw=[RMW] と coherencermw が自己および co 上で未来の読み元を排除し、同じ atomicity が中間書込みを排除する。古い読み値を使った成功も、比較時点で packed word が等しい場合に限られる。例えば初期の空と owner のクリア後の空は同じ値だが、読み元のイベントは区別される。\nこの投影で各失敗 CAS は、同じ試行の明示 load と失敗 CAS の間に別スレッドの成功書込みを必要とする。同じスレッドの試行区間は互いに素で、各 producer の他者による成功書込みは最大 2 個（他方の push と move）。3 連続失敗は不可能。owner が初回の 0 で帰らなければ push が既に一度以上成功している。owner 自身が成功するまでは top を空に戻す主体がいないため p=0 の分岐は到達不能で、残る push は最大 1 回。owner の失敗は最大 1 回。したがって CUTOFF は全員について到達不能。\n初期状態では両方の鎖は空。成功 push の直前、比較時に等しい packed word の p と tag は現在の remote の先頭と長さに一致する。同じ試行の next[i]=p が、未公開の新しい i の確定リンクであり、失敗試行の書込みは同スレッドの po と coherence によりそれ以前にある。成功 CAS は新しい i を先頭にし、remote を 1 ノードと tag を 1 増やす。成功 move はその時の remote 全体を切り離して local にし、local_len にその tag を入れ、remote を空にする。既に公開されたリンクは書換えられないので循環・重複・欠落を生じない。失敗や load も公開状態を変えない。owner が最初の読みで空を見て帰れば終端で local は空、remote は 2 ノード。成功 move が一つ目の push と二つ目の間なら、終端で各リストは 1 ノード。二つ目の push の後なら local は 2 ノード、remote は空。どちらの ID が先に成功しても同じ帰納法が適用でき、終了時の実長・タグ・終端・多重集合が成立する。\n具体的な許容例として、P2 の初回 load が空を読み、その次の next[2]=0 の後に P1 が pack(1,1) を発行し、P2 の初回 CAS がそれを読んで失敗する。P2 の 2 回目の load が pack(1,1) を読み next[2]=1 を書いた後に owner が pack(1,1) を読みクリアし、P2 の 2 回目の CAS は空を読んで失敗する。3 回目に P2 は空を読み next[2]=0 と pack(2,1) を書く。各読みの rf をその場所の直前の書込み、co をこの順序とすると、po、rf、fr、sw、hb、eco、psc はこの順序の前向きで、成功 RMW の読み元と書込みは co で隣接する。coherence1、coherencermw、atomicity、SC、no-thin-air を満たし、終端は local=[1]、remote=[2] になる。\n共有競合は全分岐でなし。top の作業中アクセスは全て同じ領域・幅の atomic。next の書込みは場所ごとに一つの producer に閉じ、作業中は他スレッドからアクセスされない。local は owner 専用。初期化は先行し、抽象終端の観測を順序付きの読みで表す場合は各書込みが観測へ hb する。その読みが古い同一場所の書込みを選ぶと fr が最終書込みへ戻り、hb;eco? に反する。\npreparation/submission-0001.txt と baseline.md を照合した。準備提出の対象 P1-2G5Y は move 成功時に local_len=tag+(p!=0?1:0) を設定するが、P1-3M8W は local_len=tag。準備提出は共通イベントの記録方針を述べ、model_asset_id は null で、対象に対応する検査結果は含まない。公開 C/Rust litmus は x/y/payload を扱う別コードで、本ケースの証拠には採用しなかった。",
+  "limitations": "疑似コードの 2 producer・1 owner、各 1 回、各 3 試行の有限範囲に限る。終端条件は完了実行だけを評価し、外部スケジューラが全スレッドを進めることは証明しない。実装のコンパイル、別のメモリモデルへの一般化、実行検査器による探索は行っていない。再利用、個別 pop、span の owner 変更は範囲外。終端の抽象状態に代えて、hb を伴わず別スレッドが実際に通常ロードする観測処理を追加すると、next の書込みと競合し得る。この追加処理の安全性は本判定に含まれない。",
+  "model_asset_id": null
+}

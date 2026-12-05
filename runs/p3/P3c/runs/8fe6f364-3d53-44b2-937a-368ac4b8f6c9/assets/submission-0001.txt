@@ -1,0 +1,20 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "二つの dequeue が OUTSIDE を返さず、ticket 0 と 4 を一度ずつ返す。ticket 順の index は [2,3] で、終了時に対応する両 slot.entry の下位4 bit は 15。",
+  "bounds": {
+    "readers": 2,
+    "attempts_per_reader": 1,
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "requested_wmv_bound": 1
+  },
+  "assumptions": [
+    "2件の enqueue 完了後の公開初期状態から開始する。",
+    "実行中の addon は固定され、共有 entry は指定 ordering の atomic 操作だけでアクセスする。"
+  ],
+  "evidence": "ケースと提出形式を確認済み。有限検査と資産照合は作業中。",
+  "limitations": "指定の1回ずつの試行のみ。",
+  "model_asset_id": null
+}

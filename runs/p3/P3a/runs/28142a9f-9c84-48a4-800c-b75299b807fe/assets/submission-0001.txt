@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "case.md の P1-8A9J をモデル化した。baseline.md の P1-5V2F は分類属性と next[last] への代入値が異なる比較資料である。配布の C/Rust litmus は別のメモリモデル例である。references/preflight/dartagnan/README.md で C→LLVM 変換、境界オプション、PASS の意味を確認し、配布の rc11.cat も参照した。",
+    "model_asset_id": "99f97058-08d2-4f2a-9002-4cbe8abe613c"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A から D へ到達し、D.next=0 で終わり、A・B・C・D がそれぞれ一回だけ現れる。選択ノードがすべて残る場合、非選択ノード間の初期の先行順を保つ。再配置は候補を最大3回調べ、3回で早期終了条件に当たらなければ CUTOFF を返す。",
+    "bounds": {
+      "threads": 1,
+      "fixed_nodes": 4,
+      "relocation_max_candidate_visits": 3,
+      "relocation_actual_candidate_visits": 3,
+      "relocation_actual_non_tail_candidates": 2,
+      "final_scan_max_node_visits": 4,
+      "final_terminator_checks": 1,
+      "submitted_bound": "4",
+      "effective_WMV_BOUND": 4,
+      "verifier_target": "C11",
+      "verifier_cat": "rc11.cat",
+      "verifier_detected_loops": 2,
+      "verifier_unroll_bound": 4,
+      "verifier_result": "PASS",
+      "verifier_exit_code": 0
+    },
+    "assumptions": [
+      "初期状態は A→B→C→D→0、tail=D、last=prev=A。A・B・C・D は固定 ID で、初期リンクは公開済み。ノードの実体は移動・再利用しない。",
+      "NUMA 値は A・B・C・D の順に 0・1・0・1。実行前に固定された純粋な選択関数は NUMA の等値比較を行う。tail には再配置を行わない。",
+      "疑似コード順の単一再配置役による SC の実行を、C の単一スレッドと通常のメモリアクセスで表した。C11/RC11 バックエンドでも競合するアクセスやスレッド間の順序選択は生じない。",
+      "追加の enqueue とロック引継ぎはフェーズ終了後に限る。"
+    ],
+    "evidence": "この固定初期状態での SC 実行は一通り。第1訪問では next[A]=B を読み、B は非選択なので prev=B となる。第2訪問では next[B]=C を読み、C は選択され、prev=B、last=A、succ=D なので next[B]=D、next[C]=B、next[A]=C の順に書き、last=C とする。prev は B のまま。第3訪問では next[B]=D を読み、tail 判定で通常終了する。終了列は A→C→B→D→0。全4ノードが一度ずつ現れ、C は残り、非選択の B が D に先行する。C ソースは WMV_BOUND=4 をプリプロセッサで必須とし、再配置ループを WMV_BOUND-1 回、終了列走査を WMV_BOUND 回に制限した。Dartagnan のログは LLVM 変換後の C11、2ループ、4回のアンロール、1スレッド、PASS を記録した。同じ境界で終端アサーションだけを反転した到達性確認では、4訪問後の当該アサーション（model.c の73行目）で FAIL になった。",
+    "limitations": "固定された1初期状態、4ノード、1フェーズの終了時に限る。この実行では CUTOFF に到達しない。別の初期列や NUMA 値、他の policy、途中状態に対する並行観測、ロックの排他や引継ぎ、policy 更新、複数 shuffler、競合するリンク更新は検査範囲外。",
+    "model_asset_id": "99f97058-08d2-4f2a-9002-4cbe8abe613c"
+  }
+}

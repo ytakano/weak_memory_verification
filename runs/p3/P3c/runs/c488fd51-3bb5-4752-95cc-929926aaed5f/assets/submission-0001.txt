@@ -1,0 +1,21 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "CUTOFF がない全終了実行で local と remote がそれぞれ空 ID で終端し、実長が対応する tag と一致し、ID の合計多重集合が {1,2}。共有競合は CUTOFF を含む全分岐で別途調べる。",
+  "bounds": {
+    "reference": "RC11",
+    "producers": 2,
+    "pushes_per_producer": 1,
+    "owners": 1,
+    "moves": 1,
+    "attempts_per_call": 3,
+    "max_nodes_per_list": 2,
+    "termination_check": true
+  },
+  "assumptions": [
+    "初期化はスレッド生成前。固定ブロックは観測まで生存し、スレッド終了後に観測する。公平性は仮定しない。"
+  ],
+  "evidence": "case.md の契約を確認した。有限モデルと実行グラフの照合は進行中。",
+  "limitations": "現時点では有限範囲の判定は未確定。",
+  "model_asset_id": null
+}

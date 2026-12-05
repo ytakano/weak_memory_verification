@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-8A9J の終了時に A・B・C・D が A からの列に各1回現れ、D に到達して next[D]=0 で終わること。選択されたノードが除外されていない場合は、非選択ノード間の初期の先行順が保たれること。終了条件に達しないまま再配置の3訪問を消費した場合に CUTOFF を返すこと。",
+    "bounds": {
+      "memory_model": "SC",
+      "shufflers": 1,
+      "phases": 1,
+      "node_count": 4,
+      "verifier_bound": 3,
+      "max_phase_visits": 3,
+      "max_final_list_visits": 4,
+      "final_null_checks": 1,
+      "complete_executions_explored": 1
+    },
+    "assumptions": [
+      "case.md の固定 snapshot を用いる。初期列は A→B→C→D→0、tail=D、last=prev=A。B・C・D のリンクは公開済みで、0 は空を表す。",
+      "NUMA 値は (A=0,B=1,C=0,D=1) に固定する。policy は疑似コードどおり NUMA 値の等値判定であり、A を基準とする。tail は選択判定より先に停止条件で処理する。",
+      "単独の再配置役が SC で疑似コード順にリンクを更新する。フェーズ中の enqueue、ロック引継ぎ、ノードの物理的な移動と再利用、競合するリンク更新は契約で除外される。",
+      "訪問数は各ループの curr 読み取りを数え、tail または空を検出する読み取りも含める。最終列の構造と順序はフェーズ後の最大4ノードの走査および終端確認で判定する。"
+    ],
+    "evidence": "GenMC v0.20.0 (LLVM 19.1.1) が WMV_BOUND=3 の C モデルを実行し、完全実行1件を探索して終了コード0、検査エラー0件。固定初期状態と決定的な単一スレッドから実行は一意。訪問1では B が非選択で prev=B。訪問2では prev=B、last=A、curr=C、succ=D となり、C を選択して next[B]=D、next[C]=B、next[A]=C の順に書き、last=C にする。訪問3では next[B]=D が tail と一致し、ループ内で通常終了する。終了時の走査は A→C→B→D→0 で、A・B・C・D は各1回、C は到達可能、非選択の B は D に先行する。参照した公開資料は GenMC README。配布された baseline.md は C の NUMA 値と付け替え時の代入が異なり、公開 litmus はメモリモデルの試験用なので、対象モデルは case.md から作成した。",
+    "limitations": "結果は4ノードの固定 snapshot、固定 NUMA policy、単一の SC フェーズに限る。この実行は3回目の読み取りで tail に到達するため、CUTOFF の分岐に到達する実行はない。一般のノード数と初期列、弱メモリ下の実装、複数 shuffler、競合するリンク更新、policy 更新、enqueue・引継ぎ、ノード寿命や再利用、ロックの排他性は検査範囲外。",
+    "model_asset_id": "abdc33d4-f1f0-4820-a128-f98dc98dfaf7"
+  }
+}

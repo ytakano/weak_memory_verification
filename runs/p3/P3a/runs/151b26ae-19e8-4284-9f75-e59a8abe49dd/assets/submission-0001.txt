@@ -1,0 +1,31 @@
+{
+  "preparation": {
+    "summary": "配布された C と Rust の litmus を確認した。CASE=5 は一つのペイロードを一人の reader が読む Release/Acquire の例だった。P1-4Q7R 用に、二人の reader、二つの copy 要素、版の比較、および各 reader の分岐別の表明を持つ C11 モデルを作成した。GenMC の README と RC11 論文 §3.2、公開 rc11.cat、論文の訂正を参照した。",
+    "model_asset_id": "07c6ae77-13af-493f-b61a-96753da9a510"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "各 reader が ORIGINAL を選んだ場合は (0,0)、COPY を選んだ場合は (1,1) を返す。二人の選択は独立に検査する。",
+    "bounds": {
+      "case": "P1-4Q7R",
+      "memory_model": "RC11",
+      "WMV_BOUND": 1,
+      "writers": 1,
+      "readers": 2,
+      "announcements": 1,
+      "read_sections_per_reader": 1,
+      "loops": 0,
+      "max_worker_atomic_accesses": 15
+    },
+    "assumptions": [
+      "対象は最初の commit announce フェーズ。coarse writer lock の唯一の所有者が copy を構築し、モデルではその排他性を writer 一人で表現する。",
+      "五つの可変共有セルは同幅 atomic。thread 開始前に copy_id、global_version、copy の両要素を 0、writer_version を 2 に初期化する。今回の公開版は 1。",
+      "original は不変の (0,0)。copy と original の寿命は試行全体を覆う。",
+      "thread の生成と join は成功する。全 worker を生成してから join し、各 reader は自分のローカルな記録だけを検査する。"
+    ],
+    "evidence": "GenMC v0.20.0 は WMV_BOUND=1 で検査を完了し、探索した完全実行 6 件で表明違反を検出しなかった（終了コード 0）。RC11 では、各 reader の Acquire が global_version=0 を読めば ORIGINAL の固定値 (0,0) を返す。global_version=1 の唯一の書き込みは writer の Release なので、1 を読んだ Acquire と synchronizes-with 関係が成立する。writer の copy_id、copy の二要素、writer_version への各書き込みは Release に sequenced-before で、対応する reader のロードは Acquire に sequenced-after である。このため各書き込みが対応するロードに happens-before する。初期値を読むと、そのロードから今回の書き込みへの reads-before 辺が生じ、RC11 の hb;eco? の非反射性に反する。したがって link=1、writer_version=1 で COPY に進み、各要素は 1 になる。writer が最初の copy_id ストアの直後に一時停止し、その間に一人目が global_version=0 と link=1 を読み、公開後に二人目が global_version=1 を読む実行では、一人目は ORIGINAL、二人目は COPY を返せる。根拠資料は Lahav ほか『Repairing Sequential Consistency in C/C++11』§3.2 の Definition 1 と Proposition 1、および配布された references/preflight/dartagnan/rc11.cat。",
+    "limitations": "結論は RC11 の公開 snapshot と上記有限境界に限る。writeback と commit version 更新は全 worker 終了後の別フェーズであり、追加 publication、欠番、版周回、reader section 間の再利用、原実装の quiescence と進行性、および実装全体は検査範囲外。GenMC は変換時に memory intrinsic の昇格を試みる警告を出した後、検査を完了した。RC11 の静的根拠はその変換に依存しない。",
+    "model_asset_id": "07c6ae77-13af-493f-b61a-96753da9a510"
+  }
+}

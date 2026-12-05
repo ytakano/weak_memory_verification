@@ -1,0 +1,55 @@
+{
+  "case_id": "P1-8A9J",
+  "source_sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+  "visits": [
+    {
+      "current": "B",
+      "previous": "A",
+      "last": "A",
+      "links": {
+        "A": "B",
+        "B": "C",
+        "C": "D",
+        "D": null
+      }
+    },
+    {
+      "current": "C",
+      "previous": "B",
+      "last": "A",
+      "links": {
+        "A": "B",
+        "B": "C",
+        "C": "D",
+        "D": null
+      }
+    },
+    {
+      "current": "D",
+      "previous": "B",
+      "last": "C",
+      "links": {
+        "A": "C",
+        "B": "D",
+        "C": "B",
+        "D": null
+      }
+    }
+  ],
+  "links": {
+    "A": "C",
+    "B": "D",
+    "C": "B",
+    "D": null
+  },
+  "end_state": "tail",
+  "reached": [
+    "A",
+    "C",
+    "B",
+    "D"
+  ],
+  "terminal_is_empty": true,
+  "node_conservation": true,
+  "unselected_relative_order": true
+}

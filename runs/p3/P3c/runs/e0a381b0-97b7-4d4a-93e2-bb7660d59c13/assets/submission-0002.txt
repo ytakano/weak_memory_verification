@@ -1,0 +1,70 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 RETURN(b) の記録時点で、当初 X を保有した両 reader の slot exchange がその記録に happens-before し、RETURN(b) は高々1回であること。CUTOFF なしで全 thread が終了した場合は、RETURN(b) が厳密に1回、refs=0、{X,Y,Z} がその1回で一括返還されること。CUTOFF では記録済み RETURN を検査し、終了時条件は未判定に数える。",
+  "bounds": {
+    "case_id": "P1-8F7A",
+    "readers": 2,
+    "reclaimers": 1,
+    "retire_calls": 1,
+    "leave_calls_per_reader": 1,
+    "batches": 1,
+    "batch_tokens": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "shared_atomic_locations": 3,
+    "slot_count": 2,
+    "slot_values": [
+      "ACTIVE",
+      "その slot の attachment",
+      "0"
+    ],
+    "slot_scan_order": [
+      0,
+      1
+    ],
+    "cas_attempts_per_slot": 3,
+    "total_cas_attempts_max": 6,
+    "refs_bits": 64,
+    "refs_initial": 0,
+    "refs_reachable_values_as_signed_representatives": [
+      -2,
+      -1,
+      0,
+      1
+    ],
+    "max_single_event_atomic_operations_excluding_initialization": 13,
+    "observations": [
+      "各ローカル RETURN の記録時",
+      "全 thread の終了後",
+      "retire の CUTOFF"
+    ],
+    "full_execution_classes": {
+      "definition": "各 slot の観測値と CAS 結果の列、および refs RMW のスレッドを区別した co 順で分類。初期化の並べ替えと同じグラフの線形化の差は数えない。",
+      "no_cutoff": 99,
+      "no_cutoff_satisfies_property": 9,
+      "no_cutoff_violates_property": 90,
+      "cutoff_final_condition_undetermined": 14,
+      "cutoff_with_return": 0
+    },
+    "work_budget": {
+      "wall_time_seconds": 300,
+      "remaining_seconds_at_submission": 128,
+      "tool_retry_limit_per_operation": 1,
+      "tool_retries_used": 0
+    }
+  },
+  "assumptions": [
+    "RC11 の判定基準は配布 references/preflight/dartagnan/rc11.cat。初期化は worker の開始前で、slot ごとに ACTIVE は 0 と attachment から区別される状態と解釈した。各 slot は同一幅の atomic word だけでアクセスされ、2 slot と 64-bit refs の領域は互いに重ならない。",
+    "両 reader は最初から X を保持する。局所利用後に各自が SeqCst exchange を1回行い、attachment を読んだ場合だけ AcqRel fetch_sub を行う。reclaimer の slot load は Acquire、弱 CAS 成功は AcqRel RMW、失敗は Acquire の読みだけ。値一致でも擬似失敗が可能。3回目の失敗はその読み値が 0 でも CUTOFF。fetch_add は加算量が0でも AcqRel RMW として実行する。",
+    "RETURN(b) は {X,Y,Z} をまとめて返還する記録1件と解釈し、記録にはその thread のプログラム順を延長する。追加の共有ログ、fence、worker 間 join は置かず、終了時の refs は最後の co 書込みで評価する。非原子的なログは thread ローカル。",
+    "論文（PLDI 2017）§3 では sb/mo/rb が CAT の po/co/fr に対応する。論文の RMW は読み・書きの2イベントで、CAT では単一 RMW に myrmw の恒等辺 [RMW] を使い、fr の自己辺を除く。配布 CAT の scb は pol = po \\ loc を使う。2025年12月の正誤表が提案する (sb \\ rmw) ∘ hb ∘ (sb \\ rmw) でも、反例を分割 RMW に展開した順に関係がすべて前進するため反例は残る。正誤表が説明するレジスタ昇格や反復 SC アクセス除去は用いない。",
+    "配布 Rust std::sync::atomic と Ordering の C++20 準拠の説明をアクセス単位で照合した。Acquire と Release の両面を持つ RMW、失敗 CAS の読取り専用性、重複するアクセスと書込みに関する競合・部分重複の条件を確認した。",
+    "preparation/submission-0001.txt を確認した。準備中の要約で model_asset_id は null。baseline.md は added=count で対象の max(0,count−1) と異なり、公開の C/Rust litmus もこのバッチ処理を実装していない。判定は case.md から独立に導いた。"
+  ],
+  "evidence": "反例の順序。I0、I1、Ir を初期書込みとする。初期化の後、L0、C0、L1、C1、E0、D0、A、RETURN(b)、E1、D1 の順を取る。Li は slot i の Acquire load で ACTIVE を読む。Ci は最初の AcqRel CAS で成功し、ACTIVE を読んで attachment[i] を書く。Ei は reader i の SeqCst exchange で attachment[i] を読んで 0 を書き、Di はその AcqRel fetch_sub。A は reclaimer の AcqRel fetch_add で、count=2、added=1。M=2^64 とすると、D0 は refs の 0 を読んで M−1 を書き、A は M−1 を読んで 0 を書く。A の旧値が −added mod M に等しいため reclaimer が RETURN(b) を記録する。D1 はその後に 0 を読んで M−1 を書く。どちらの Di も旧値は1ではない。\n\n反例のグラフ。slot i の co は Ii<Ci<Ei で、rf は Ii→Li、Ii→Ci、Ci→Ei。refs の co と隣接する rf は Ir→D0→A→D1。po は reclaimer の L0<C0<L1<C1<A<RETURN(b) と各 reader の Ei<Di、および初期化からの順序。fr は rf の逆と co の合成から自己辺を除いた関係で、例えば Li→Ci、Li→Ei、Ci→Ei と D0→A、D0→D1、A→D1 がある。関連する sw は Ci→Ei、D0→A、A→D1 と release sequence による D0→D1。したがって E0 は RETURN(b) に hb する。E1 からは自 thread の D1 にしか進めず、RETURN(b) への hb 経路がない。\n\nRC11 適合性。各読みは同じ場所の値が合う一意の書込みを読み、各 RMW は co の直前の書込みを読む。po、rf、co、fr の全辺はこの反例順で前進する。そこから導かれる sw、hb、eco、psc の全辺も前進する。よって hb ∘ eco? と myrmw ∘ eco は非反射的で、myrmw と fr ∘ co の共通部分は空。psc と po ∪ rf は非循環。初期化後に thread 間で競合しうる領域は同一幅の atomic しかアクセスせず、CAT の racy flag に該当せず Rust のデータ競合・部分重複 UB もない。両 reader が終了したとき refs=M−1 なので、同じ実行で早期 RETURN と終了時 refs の両方が違反する。\n\n有限範囲の網羅。slot i の書込みは初期化、任意の成功 CAS、exchange に限られる。RMW 直前読取りと prev≠0 のガードから、成功 CAS は必ず ACTIVE を読み、exchange より co で先行する。exchange は成功 CAS がある場合だけ attachment を読み、1回の減算を行う。CAS に先行する同じ reclaimer の読みが自分の後続 CAS を rf 元にすると po ∪ rf が循環する。従って slot の終了経路は、正常未添付3種（load が0、1回目または2回目で値不一致の 0）、正常添付3種（1〜3回目の成功）、CUTOFF 2種（2回の一致擬似失敗後、3回目も一致擬似失敗または値不一致の 0）。これらの非ゼロの事前読みと一致擬似失敗は初期 ACTIVE を読む。正常未添付では 0 を読んだ Acquire 操作に exchange から sw が入り、exchange は A に hb する。\n\n終了時の分類。c=count、k=A より refs の co で先の減算数とする（0≤k≤c≤2）。A の旧値は −k mod M、終了時の refs は max(0,c−1)−c mod M。c=0 では A だけが RETURN を記録し、両 exchange は A に hb し、refs=0。c=1、k=0 では A が RETURN を記録し、c=2、k=1 でも A が RETURN を記録する。それぞれ A より後の減算に対応する exchange から A への hb はない。添付済み slot の exchange が書いた 0 を reclaimer は読まず、その exchange から別 thread に hb を渡せるのは自分の減算を通してで、refs の sw は co の前方だけに進む。c=2、k=0 では A の後の最初の減算だけが旧値1を読み RETURN を記録し、もう一方の exchange はそこに hb しない。c=1、k=1 と c=2、k=2 では RETURN がない。c≥1 の終了時はすべて refs=M−1。RETURN の高々1回は全分類で成立する。A がまだない任意の接頭辞でも減算だけでは旧値1を読まないため、記録時条件の検査に終了状態の観測は不要。\n\nクラス数。正常終了クラスは c=0 が 9×1=9、c=1 が 18×2=36、c=2 が 9×6=54。任意の組は、未添付 slot の exchange を 0 を読む直前に行い、添付 slot の exchange を割り当てた refs 順に従って各減算の前に置くことで実現する。分類数には refs の順と無関係なスケジュール差を含めない。CUTOFF は slot 0 で2種、slot 1 で slot 0 の正常6種×2種の計14クラス。CUTOFF では A がなく、成功添付は高々1件なので減算は高々1回で旧値0を読む。全14クラスで RETURN はなく、終了時条件を未判定に計上した。",
+  "limitations": "配布の有限擬似コードと RC11 の静的な実行グラフに対する判定。検査器、実機、コンパイラでの実行は行っていない。detach 後の token 利用、実メモリ解放、アドレス再利用、追加 batch・thread・試行、スケジューラの公平性や境界外の停止性は対象外。CUTOFF の14クラスでは終了時条件を評価していない。",
+  "model_asset_id": null
+}

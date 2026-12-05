@@ -1,0 +1,20 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "各1回の dequeue が完了し、OUTSIDE が0件、ticket は0と4が各1回、ticket 順の index が [2,3]、対応する両 slot の最終 entry 下位4 bit が15。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "slots": 8,
+    "entry_bits": 64,
+    "model": "配布RC11 CAT + 固定addonのentry射影"
+  },
+  "assumptions": [
+    "指定スナップショットから開始し、並行enqueue・再投入はない。",
+    "addon は固定で試行中にアクセスされない。"
+  ],
+  "evidence": "ケースとスキーマを確認済み。関係グラフと配布資料の照合を進めている。",
+  "limitations": "指定境界内の静的検査。候補の排除と参照モデルの照合は未完了。",
+  "model_asset_id": null
+}

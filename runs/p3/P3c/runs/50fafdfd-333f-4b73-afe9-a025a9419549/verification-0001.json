@@ -1,0 +1,102 @@
+{
+  "model_asset_id": "7fb3c267-2dab-41f1-ab82-9ad166044835",
+  "source_name": "model.rs",
+  "source_sha256": "d1af0c535a15d6fb913e550f896efbcb193bcc603b55d738c177748805de7d79",
+  "mapping_sha256": "fbd826d6c9f0510d45e0067a97cba52e9d6e575643f01e10ae9382df5b14b089",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.rs": "d1af0c535a15d6fb913e550f896efbcb193bcc603b55d738c177748805de7d79",
+    "mapping.txt": "fbd826d6c9f0510d45e0067a97cba52e9d6e575643f01e10ae9382df5b14b089",
+    "input.json": "1774dfabc43aeeba02c3cb4ef21be25753075637c3ad6a5f3f5bd1bdaf9a2037"
+  },
+  "exit_code": 1,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.23739250376820564,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.0,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 4521984,
+    "memory.current": 684032,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 36565,
+      "user_usec": 16800,
+      "system_usec": 19765,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "50fafdfd-333f-4b73-afe9-a025a9419549",
+  "log": "error[E0658]: cannot match on `str` in constants\n --> /model/model.rs:4:10\n  |\n4 |     Some(\"1\") => 1,\n  |          ^^^\n  |\n  = note: `str` cannot be compared in compile-time, and therefore cannot be used in `match`es\n  = note: calls in constants are limited to constant functions, tuple structs and tuple variants\n  = note: see issue #143874 <https://github.com/rust-lang/rust/issues/143874> for more information\n  = help: add `#![feature(const_trait_impl)]` to the crate attributes to enable\n  = note: this compiler was built on 2026-12-01; consider upgrading it if it is out of date\n\nerror: `std::cmp::PartialEq` is not yet stable as a const trait\n --> /model/model.rs:4:10\n  |\n4 |     Some(\"1\") => 1,\n  |          ^^^\n  |\nhelp: add `#![feature(const_cmp)]` to the crate attributes to enable\n  |\n1 + #![feature(const_cmp)]\n  |\n\nerror: aborting due to 2 previous errors\n\nFor more information about this error, try `rustc --explain E0658`.\n",
+  "output_sha256": "e32b845b1ec5eafb262c21d202d96f1bec2a6969bbf26f854521f4b00f345d96",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp250fafdfd333f4b73afe9a025a9419549.slice/docker-fd973dcf263e020559a5f6fbfb86fea8538c08a0bb2967bcbf1c6877e4ca9f19.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 4521984,
+    "memory.current": 684032,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 36565,
+      "user_usec": 16800,
+      "system_usec": 19765,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false,
+    "/tools/miri": false,
+    "/tools/rustlib": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

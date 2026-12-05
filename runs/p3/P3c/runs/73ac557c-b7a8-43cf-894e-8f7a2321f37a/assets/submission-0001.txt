@@ -1,0 +1,20 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "各RETURNに初期2 readerのslot exchangeがhappens-beforeし、RETURNは高々1回。非CUTOFF完了時にRETURNが厳密に1回、refs=0、{X,Y,Z}を一括返還する。CUTOFFは既出RETURNのみを評価する。",
+  "bounds": {
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "slots": 2,
+    "weak_cas_attempts_per_slot": 3,
+    "refs_bits": 64
+  },
+  "assumptions": [
+    "初期化は並行操作に先行する。",
+    "RC11を基準とする。"
+  ],
+  "evidence": "公開ケースからpropertyと有限契約を特定した。",
+  "limitations": "準備資産、変換、探索、参照モデルの照合は進行中。",
+  "model_asset_id": null
+}

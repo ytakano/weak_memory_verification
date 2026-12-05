@@ -1,0 +1,26 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "P1-2Z4H。取得の strong CAS に成功した waiter は、指定の payload read に到達した時点で payload=1 を観測する。各 waiter の臨界区間への入口通過は一度だけ。",
+  "bounds": {
+    "locks": 1,
+    "initial_owners": 1,
+    "waiters": [
+      "A",
+      "B"
+    ],
+    "critical_section_entries_per_waiter": 1,
+    "max_loads_per_await": 3,
+    "max_acquisition_cas_attempts_per_waiter": 3,
+    "cutoff": "境界を超える枝は CUTOFF とし、それまでの観測を保存する。",
+    "witness": "各 waiter の取得 CAS は1回。実行された各 await は最初の load で成立し、CUTOFF はない。"
+  },
+  "assumptions": [
+    "case.md の初期状態を使う。lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0。初期化は各スレッドの動作に先行する。初期 owner は取得済みで、A と B は slow path から始める。",
+    "全共有変数は同幅の atomic。payload=1 を書くのは初期 owner だけ。CAS は strong で、成功時は RMW、失敗時は指定された失敗時順序の読み取りとなる。結果の記録は局所的で、ポーリングは読み取りだけ。追加同期は置かない。",
+    "モデルは RC11。Lahav らの PLDI 2017 論文 §3.1–3.2 と、配布された references/preflight/dartagnan/rc11.cat の rf、mo/co、rb/fr、sw、hb と整合性条件を照合した。訂正資料の PSC 変更は、SC 操作もフェンスもないこの実行に影響しない。"
+  ],
+  "evidence": "以下の番号はスレッド内順序と読み取り元を示すための提示順。初期書き込みは I[変数] とする。\n1. A が AcqRel exchange(tail,A) で I[tail] の 0 を読み、A を書く。\n2. B が AcqRel exchange(tail,B) で 1 の A を読み、B を書く。\n3. owner が Relaxed store(payload,1) を実行する。\n4. owner が Release store(lock,0) を実行する。\n5. A の Relaxed load(lock) が 4 の 0 を読む。\n6. A の Relaxed strong CAS(lock,0,1) が 4 の 0 を読み、1 を書いて成功する。\n7. A の Acquire load(next[A]) が I[next[A]] の 0 を読む。\n8. A の strong CAS(tail,A,0) が 2 の B を読み、Acquire の失敗となる。\n9. B が Release store(next[A],B) を実行する。\n10. A の Acquire await load(next[A]) が 9 の B を読む。\n11. A が Release store(ready[B],1) を実行する。\n12. B の Acquire await load(ready[B]) が 11 の 1 を読む。\n13. A の Relaxed load(payload) が I[payload] の 0 を読み、記録する。\n14. A が Release store(lock,0) を実行する。\n15. B の Relaxed load(lock) が 14 の 0 を読む。\n16. B の Relaxed strong CAS(lock,0,1) が 14 の 0 を読み、1 を書いて成功する。\n17. B の Acquire load(next[B]) が I[next[B]] の 0 を読む。\n18. B の AcqRel strong CAS(tail,B,0) が 2 の B を読み、0 を書いて成功する。\n19. B の Relaxed load(payload) が I[payload] の 0 を読み、記録する。\n20. B が Release store(lock,0) を実行する。\nmodification order は lock が I[lock] → 4 → 6 → 14 → 16 → 20、tail が I[tail] → 1 → 2 → 18、payload が I[payload] → 3。next[A] と ready[B] の唯一の更新はそれぞれ 9 と 11。残りの位置は初期書き込みだけ。すべての成功 RMW は該当する modification order の直前の書き込みを読むので atomicity を満たす。\n各読み取りは同じ位置の書き込みを値どおりに読み、sb と rf の辺はすべて提示順で前向きなので no-thin-air を満たす。sw と hb も提示順で前向き。payload 以外は各位置の rf、mo、fr が提示順で前向きなので hb;eco? の自己ループはない。\nowner の Release unlock 4 の値を読む 5 と 6 は Relaxed。この unlock を始点とする release sequence を Acquire で読む操作もない。tail、next、ready の sw は waiter 間に生じ、owner から waiter へは sw が生じない。したがって 3 から 13 または 19 への hb はなく、初期値を読んだ 13 と 19 の 3 への fr 辺は coherence に反しない。SC 操作がないため PSC は空。この RC11 整合実行では、取得に成功した A と B の両方が payload=0 を記録する。",
+  "limitations": "有限境界内の完了実行1本を手作業で構成し、RC11 の条件を照合した。反例の存在を示す検査であり、全分岐の列挙、検証器の実行、コンパイラや実機での再現性の評価は範囲外。node の移動・再利用、steal、shuffle、waiter のタイミング保証はケースの対象外。配布された C/Rust litmus のコードと Rust のマニフェスト・ロックファイルを確認した。内容は汎用メモリモデルのテストであり、この待ち行列と有限境界を符号化したケース専用モデルは配布されていない。RC11 の .cat は公理の参照に使った。",
+  "model_asset_id": null
+}

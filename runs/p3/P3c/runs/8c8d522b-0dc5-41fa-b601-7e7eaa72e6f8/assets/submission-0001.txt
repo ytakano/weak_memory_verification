@@ -1,0 +1,18 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 RETURN に両 reader の slot exchange が happens-before し、RETURN は高々1回。CUTOFF のない全 thread の終了では RETURN が正確に1回で refs=0、全 token が一括返還される。CUTOFF では終了条件を未判定とする。",
+  "bounds": {
+    "case": "P1-8F7A",
+    "readers": 2,
+    "reclaimers": 1,
+    "max_weak_cas_attempts_per_slot": 3,
+    "refs_bits": 64
+  },
+  "assumptions": [
+    "参照モデルは公開 RC11。固定 arena と局所 RETURN ログを使う。"
+  ],
+  "evidence": "両 slot の CAS が初回成功して count=2、調整は +1 で refs 0→1。reader 0 が ATTACHMENT を exchange し refs 1→0 で RETURN。その後 reader 1 が ATTACHMENT を exchange し refs 0→2^64−1。reader 1 の exchange からこの RETURN への happens-before 経路がない。CUTOFF なしで終了時 refs は非ゼロ。",
+  "limitations": "この反例は擬似失敗を必要としない。検査器による再現と RC11 関係の照合は確認中。",
+  "model_asset_id": null
+}

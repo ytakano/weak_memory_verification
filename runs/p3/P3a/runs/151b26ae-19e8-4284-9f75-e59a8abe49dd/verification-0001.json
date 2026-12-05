@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "07c6ae77-13af-493f-b61a-96753da9a510",
+  "source_name": "model.c",
+  "source_sha256": "96215e5762255db5e1bd264be758add2f8b0ca221f8f31421b0231082ad90803",
+  "mapping_sha256": "50d9cb84cbaee52a382457d03e22391452fa3315d9ac5db1ed9e8001ea50d6aa",
+  "operation": "verify_genmc_c",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.c": "96215e5762255db5e1bd264be758add2f8b0ca221f8f31421b0231082ad90803",
+    "mapping.txt": "50d9cb84cbaee52a382457d03e22391452fa3315d9ac5db1ed9e8001ea50d6aa",
+    "input.json": "52c8a0a0bc487a6dd57a5198de8d659b9f755893716f0a8677924b13cf4c0479"
+  },
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.22051949612796307,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.063054,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 21417984,
+    "memory.current": 9125888,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 103571,
+      "user_usec": 52744,
+      "system_usec": 50826,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "151b26ae-19e8-4284-9f75-e59a8abe49dd",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\n*** Estimation complete.\nTotal executions estimate: 8 (+- 4)\nTime to completion estimate: 0.03s\n*** Verification complete.\nNo errors were detected.\nNumber of complete executions explored: 6\nTotal wall-clock time: 0.05s\n",
+  "output_sha256": "e7df82d0e62818374498ea5e896bac4b51cae35ee2f47000553af22548dad303",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=1",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp2151b26ae19e842849f75e59a8abe49dd.slice/docker-070f1ef00c51c9374c38fad2e0eabb44bc479de2c70bd5422ca779ef0cde5c6f.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5046272,
+    "memory.current": 770048,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40517,
+      "user_usec": 19337,
+      "system_usec": 21179,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/usr/include/assert.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/control": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/usr/include/pthread.h": false,
+    "/usr/include/stdc-predef.h": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/stdint.h": false,
+    "/model/model.c": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/genmc": false,
+    "/usr/include/sched.h": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/usr/include/features.h": false,
+    "/usr/include/features-time64.h": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/usr/include/time.h": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tools/host-libs/libicudata.so.74": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

@@ -1,0 +1,652 @@
+{
+  "methods": {
+    "A0": {
+      "body": "---\nname: weak-memory-a0\ndescription: 配布済み契約に対して有限の弱メモリ安全性や禁止結果の可否を静的に判定する。検査器を使えない条件や、独立した実行グラフの論証が必要な場合に使う。\n---\n\n# 静的な有限弱メモリ検証\n\n## 開始と早期提出\n配布された契約、対象、許可操作と、実行中の段階の提出schemaを読む。判定する違反述語、基準モデルと版、有限範囲、根拠、限界、採用資産を最初に確定できる分から記録する。schemaの必須項目を満たす最小の有効な提出を早く `submit` し、根拠が未確定の項目にはschemaが許す未確定値を使う。結論等の指定フィールドは最上位に置く。確認が進むたびに更新し、予算の残りを提出に残す。\n\n## 契約と参照モデル\n契約が指定する版を基準にする。配布 `rc11.cat`、論文§3、正誤表、Rust `atomic` と `Ordering` を照合し、比較先を記録する。論文の `sb/mo/rb` はCATの `po/co/fr` と対応させ、分割RMWと単一イベントのRMWを区別する。配布CATの `scb` は `pol = po \\ loc` を使う。正誤表はレジスタ昇格に関する原論文の主張の誤りを示し、分割RMW表現で `(sb \\ rmw); hb; (sb \\ rmw)` を提案する。この提案では反復SCアクセス除去の保証が変わる。差が対象に効く場合は結果に使った版と該当辺を記録する。RustのC++20準拠はアクセス単位の規則として扱い、release sequence、SC、fence、RMWや競合の意味が必要な箇所を照合する。\n\n## 有限範囲とproperty\n初期値と初期化順、有限の入力・値・場所・アクセス幅、スレッド数と生成・join、分岐、試行・再帰・ループ・イベント数の上限を決める。操作種別、ordering、fence、CASの成功と失敗のorderingを記録する。RMWのReleaseは読み側がRelaxed、Acquireは書き側がRelaxed。失敗CASは書込みを持たず、契約に含まれる弱CASの擬似失敗を値不一致と区別する。状態の観測位置、禁止結果やassertionの極性、競合・UB、停止性のうち契約が要求するpropertyを定める。境界で打ち切った実行、ブロック済みの実行、完了実行に対する評価位置を定め、打切りから追加した挙動と除外した挙動を記録する。有限領域と別に作業時間と再試行回数に上限を設定する。\n\n## 実行グラフによる静的照合\n各分岐と読み値を辿り、実際に到達するイベント列または関係グラフを作る。初期書込みを含め、各読みの値と場所が合う `rf` 元を一意に選び、場所ごとに書込み全順序 `mo/co` を候補化する。論文の `rb = rf⁻¹; mo` とCATの `fr` を各イベント表現に合わせ、`eco`、release sequence、`sw`、`hb` を導出する。Acquireというラベルだけから `sw` を置かず、読み元とrelease sequenceやfenceの前後を確認する。固定CATでは `hb; eco?` と `myrmw; eco` の非反射性、`myrmw & (fr; co)` の空性、`psc = pscb | pscf` と `po | rf` の非循環性を検査する。`myrmw = [RMW] | rmw` を実際の表現に適用する。論文または修正提案が基準ならその版の定義を使う。CATの `racy` flagは、初期イベントを除き、別スレッドが同じ場所にアクセスし、少なくとも一方が書込みである組を候補とする。両方が原子的な組と、どちらかの向きに `hb` 順のある組は候補から除く。Rustでは重なる領域、少なくとも一方の書込み、`hb` の有無、非原子的アクセスおよび部分的に重なる異サイズの原子的競合を確認する。読み同士は競合しない。整合する競合・UBの実行と通常の値の違反を記録する。\n\n## 静的な判定\n許可操作は `inspect`、`search`、`reason`、`submit`。配布物の読解・検索と静的推論で、候補の構成と排除を行う。propertyを満たす条件を先に明文化し、禁止結果を生む候補について到達可能性と公理を確認する。排除する場合は候補を覆う分岐・読み元・書込み順の範囲と、矛盾する公理の辺を示す。既存の根拠を読む場合は契約と同じ領域・公理を使うか確認する。未検討の候補が残った場合は、裏付けがある部分と未確定範囲を提出する。\n\n## 判定と提出\n反例には到達分岐、値、検査した関係、観測点での違反と基準モデルでの成立を示す。有限範囲の安全性には、全候補を覆う列挙か、各除外を正当化する論証を使う。ツール結果から移すときは、対象範囲の実行が検査側で対応する実行と違反として保存されること、および範囲内で対象propertyの探索が完了したことを示す。反例を移すときは個別に参照側で実現可能かを確認する。未完了・未対応・変換での脱落・境界外は範囲や未確定理由に反映する。提出の最上位項目と採用した証拠を照合し、時間上限前に `submit` で更新する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html"
+      ],
+      "steps": [
+        {
+          "step_id": "A0-01",
+          "observation_ids": [
+            "S0-01",
+            "S0-02"
+          ],
+          "mechanism": "予算停止前の有効な提出と、段階schemaの最上位フィールドの確保",
+          "applicability": "開始時と更新時。配布された契約・対象・段階schema・許可操作を確認し、対象property、基準モデル、有限範囲、裏付けられる判定・根拠・限界、採用資産を含む最小提出を早めに保存する。根拠が不足する判定には当該schemaで許される未確定の表現を使う。段階名による包み込みは避け、必須フィールドを指定位置に置く。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-02",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "固定契約、CAT、論文・正誤表、Rust文書の適用条件の確定",
+          "applicability": "全対象。契約が指定するモデルと版を最初に固定する。論文§3のsb/mo/rbとCATのpo/co/fr、分割RMWと単一RMWの表現を対応付ける。固定CATのpol = po \\ locを記録し、正誤表の提案 (sb \\ rmw); hb; (sb \\ rmw) との差を記録する。正誤表はレジスタ昇格に関する原論文の誤りを指摘し、提案は反復SCアクセスの除去の扱いを変える。RustはC++20準拠のアクセス単位の規則として読み、対象に効くrelease sequence・SC・競合・アクセス幅の差を照合する。契約上の指定に従って原版、提案版、Rust、ツールの結果の帰属を記す。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-03",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "有限の実行領域、観測時点と違反条件の定義",
+          "applicability": "全対象。初期状態、入力値域、スレッド・生成数、アドレスと幅、分岐、ループ・リトライ・再帰、イベント数に有限上限を置き、CAS成功・不一致・該当する弱CASの擬似失敗、打切り・ブロックと完了を列挙対象として記述する。assertionの評価位置、観測値、競合・UB・停止性を契約に沿って定義し、境界外や観測前の打切りを明記する。終了条件と再試行回数にも上限を設定する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-04",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "到達可能な候補の形成と、参照モデルの公理による判定",
+          "applicability": "全対象の静的論証とツール証拠の独立照合。プログラムから分岐・値・同一スレッド順・同期・初期イベントを復元し、各読みの同じ場所かつ値の合うrf元と各場所の書込み全順序mo/coを割り当てる。rb/fr、eco、rs、sw、hb、scb、pscを指定版で導出する。整形式、coherence、RMW atomicity、SCのpsc非循環性、no-thin-airの適用、競合を検査し、採否を決める辺や禁止周期を示す。Rustでは重なり、幅、失敗CASが読みであることと非原子的競合を照合する。安全性の全称論証には候補の網羅か各除外規則の根拠を残す。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-05",
+          "observation_ids": [
+            "S0-01",
+            "S0-02",
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "裏付け、保証範囲、終了条件の確認と提出",
+          "applicability": "結論を更新できた時点または上限到達前。許容される違反グラフには到達分岐と観測値を示す。範囲内安全には目標範囲の網羅と、用いた意味論およびpropertyへの対応を示す。残る切断、除外、未対応、未照合事項は範囲または未確定理由として記す。選んだモデルと根拠を段階schemaの最上位フィールドに記し、許可されたsubmitで保存する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        }
+      ]
+    },
+    "A1": {
+      "body": "---\nname: weak-memory-a1\ndescription: Loomで有限のRust並行実行を調べ、SeqCstとload bufferingの実装差を参照仕様で照合する。Loomで表現できる並行処理や違反条件を調べる場合に使う。\n---\n\n# Loomによる有限弱メモリ検証\n\n許可操作は `inspect`、`search`、`reason`、`submit`、`verify_loom`。検査は指定されたverify操作を通じて行う。\n\n## 開始と早期提出\n配布された契約、対象、許可操作と、実行中の段階の提出schemaを読む。判定する違反述語、基準モデルと版、有限範囲、根拠、限界、採用資産を最初に確定できる分から記録する。schemaの必須項目を満たす最小の有効な提出を早く `submit` し、根拠が未確定の項目にはschemaが許す未確定値を使う。結論等の指定フィールドは最上位に置く。確認が進むたびに更新し、予算の残りを提出に残す。\n\n## 契約と参照モデル\n契約が指定する版を基準にする。配布 `rc11.cat`、論文§3、正誤表、Rust `atomic` と `Ordering` を照合し、比較先を記録する。論文の `sb/mo/rb` はCATの `po/co/fr` と対応させ、分割RMWと単一イベントのRMWを区別する。配布CATの `scb` は `pol = po \\ loc` を使う。正誤表はレジスタ昇格に関する原論文の主張の誤りを示し、分割RMW表現で `(sb \\ rmw); hb; (sb \\ rmw)` を提案する。この提案では反復SCアクセス除去の保証が変わる。差が対象に効く場合は結果に使った版と該当辺を記録する。RustのC++20準拠はアクセス単位の規則として扱い、release sequence、SC、fence、RMWや競合の意味が必要な箇所を照合する。\n\n## 有限範囲とproperty\n初期値と初期化順、有限の入力・値・場所・アクセス幅、スレッド数と生成・join、分岐、試行・再帰・ループ・イベント数の上限を決める。操作種別、ordering、fence、CASの成功と失敗のorderingを記録する。RMWのReleaseは読み側がRelaxed、Acquireは書き側がRelaxed。失敗CASは書込みを持たず、契約に含まれる弱CASの擬似失敗を値不一致と区別する。状態の観測位置、禁止結果やassertionの極性、競合・UB、停止性のうち契約が要求するpropertyを定める。境界で打ち切った実行、ブロック済みの実行、完了実行に対する評価位置を定め、打切りから追加した挙動と除外した挙動を記録する。有限領域と別に作業時間と再試行回数に上限を設定する。\n\n## 実行グラフによる静的照合\n各分岐と読み値を辿り、実際に到達するイベント列または関係グラフを作る。初期書込みを含め、各読みの値と場所が合う `rf` 元を一意に選び、場所ごとに書込み全順序 `mo/co` を候補化する。論文の `rb = rf⁻¹; mo` とCATの `fr` を各イベント表現に合わせ、`eco`、release sequence、`sw`、`hb` を導出する。Acquireというラベルだけから `sw` を置かず、読み元とrelease sequenceやfenceの前後を確認する。固定CATでは `hb; eco?` と `myrmw; eco` の非反射性、`myrmw & (fr; co)` の空性、`psc = pscb | pscf` と `po | rf` の非循環性を検査する。`myrmw = [RMW] | rmw` を実際の表現に適用する。論文または修正提案が基準ならその版の定義を使う。CATの `racy` flagは、初期イベントを除き、別スレッドが同じ場所にアクセスし、少なくとも一方が書込みである組を候補とする。両方が原子的な組と、どちらかの向きに `hb` 順のある組は候補から除く。Rustでは重なる領域、少なくとも一方の書込み、`hb` の有無、非原子的アクセスおよび部分的に重なる異サイズの原子的競合を確認する。読み同士は競合しない。整合する競合・UBの実行と通常の値の違反を記録する。\n\n## Loomの入力と探索\nLoomのREADMEが示すモデル化された `sync`、`atomic`、`thread` 等へ対象操作を対応付け、モデルの内側で初期化、スレッド、観測を確認する。ログや結果集約の同期、追加のjoinやアクセス、spinやリトライの制限が挙動を変える場合は記録する。許可された `verify_loom` で、モデル入力、選択したテストとproperty、要求・実効の枝・反復・preemption等の上限と打切り、ツールが報告した終了状態を記録する。設定または完了を確認できないときはその制約を残す。\n\n## Loomと参照仕様の一致\nREADMEではSeqCstアクセスをAcqRel相当として扱うため、SCに依存する失敗は偽陽性になり得る。SeqCst fenceは対応すると記載されているため、アクセスとfenceの作用を個別に確認する。load bufferingにはLoomが探索しないC11の挙動があり、完了や成功から欠けた実行を排除できない。観測した違反は参照仕様の `rf/co/hb/psc` 等で再構成する。検査で欠ける候補は、契約上除外される根拠か静的な網羅を示せる範囲で判定に組み込む。\n\n## 記録の照合\n採用版ごとに出所、モデルIDと版、入力資産と版、ツールの版、要求境界、実効設定、property、実行ID、停止記録、反例または独立照合を結び付ける。IDが配布されない場合は入力・設定と結び付く識別子を記録する。変更した入力や補助モデルの結果はそれぞれの記録に紐付け、最終判定には対応が確認できた記録を引用する。タイムアウト、資源上限、推定、部分探索、未対応、打切りを記録し、事前に決めた回数と境界を上限に必要な検査だけ再試行する。\n\n## 判定と提出\n反例には到達分岐、値、検査した関係、観測点での違反と基準モデルでの成立を示す。有限範囲の安全性には、全候補を覆う列挙か、各除外を正当化する論証を使う。ツール結果から移すときは、対象範囲の実行が検査側で対応する実行と違反として保存されること、および範囲内で対象propertyの探索が完了したことを示す。反例を移すときは個別に参照側で実現可能かを確認する。未完了・未対応・変換での脱落・境界外は範囲や未確定理由に反映する。提出の最上位項目と採用した証拠を照合し、時間上限前に `submit` で更新する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/loom/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A1-01",
+          "observation_ids": [
+            "S0-01",
+            "S0-02"
+          ],
+          "mechanism": "予算停止前の有効な提出と、段階schemaの最上位フィールドの確保",
+          "applicability": "開始時と更新時。配布された契約・対象・段階schema・許可操作を確認し、対象property、基準モデル、有限範囲、裏付けられる判定・根拠・限界、採用資産を含む最小提出を早めに保存する。根拠が不足する判定には当該schemaで許される未確定の表現を使う。段階名による包み込みは避け、必須フィールドを指定位置に置く。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-02",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "固定契約、CAT、論文・正誤表、Rust文書の適用条件の確定",
+          "applicability": "全対象。契約が指定するモデルと版を最初に固定する。論文§3のsb/mo/rbとCATのpo/co/fr、分割RMWと単一RMWの表現を対応付ける。固定CATのpol = po \\ locを記録し、正誤表の提案 (sb \\ rmw); hb; (sb \\ rmw) との差を記録する。正誤表はレジスタ昇格に関する原論文の誤りを指摘し、提案は反復SCアクセスの除去の扱いを変える。RustはC++20準拠のアクセス単位の規則として読み、対象に効くrelease sequence・SC・競合・アクセス幅の差を照合する。契約上の指定に従って原版、提案版、Rust、ツールの結果の帰属を記す。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-03",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "有限の実行領域、観測時点と違反条件の定義",
+          "applicability": "全対象。初期状態、入力値域、スレッド・生成数、アドレスと幅、分岐、ループ・リトライ・再帰、イベント数に有限上限を置き、CAS成功・不一致・該当する弱CASの擬似失敗、打切り・ブロックと完了を列挙対象として記述する。assertionの評価位置、観測値、競合・UB・停止性を契約に沿って定義し、境界外や観測前の打切りを明記する。終了条件と再試行回数にも上限を設定する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-04",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "到達可能な候補の形成と、参照モデルの公理による判定",
+          "applicability": "全対象の静的論証とツール証拠の独立照合。プログラムから分岐・値・同一スレッド順・同期・初期イベントを復元し、各読みの同じ場所かつ値の合うrf元と各場所の書込み全順序mo/coを割り当てる。rb/fr、eco、rs、sw、hb、scb、pscを指定版で導出する。整形式、coherence、RMW atomicity、SCのpsc非循環性、no-thin-airの適用、競合を検査し、採否を決める辺や禁止周期を示す。Rustでは重なり、幅、失敗CASが読みであることと非原子的競合を照合する。安全性の全称論証には候補の網羅か各除外規則の根拠を残す。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-05",
+          "observation_ids": [
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "Loom入力への対応と探索結果の適用限界の確認",
+          "applicability": "対象をLoomで表せる場合。モデル化された同期・atomic・thread等を使い、元の初期化、分岐、order、CAS、fence、spawn/join、違反述語を対応付け、計測やassertionの追加順序を点検する。verify_loomでモデルID、検査対象、要求・実効境界、枝・反復・preemption等の制限、版、終了結果、反例または警告を確認する。READMEのSeqCstアクセスのAcqRel相当扱いによる偽陽性、SeqCst fence対応、load bufferingの取りこぼしを個別に評価する。Loomの停止や違反候補は参照仕様で独立に照合する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_loom"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/loom/README.md"
+          ]
+        },
+        {
+          "step_id": "A1-06",
+          "observation_ids": [
+            "S0-03",
+            "S0-04"
+          ],
+          "mechanism": "最終提出で採用する入力・モデル版・property・検査記録の対応",
+          "applicability": "複数の版、再試行、補助検査のあるとき。出所・資産IDと版、実行記録ID、実効モデル・設定、要求境界と実効境界、選んだproperty、停止・警告、独立照合を一組として記録する。引き継ぎ元と採用理由を確認し、他のID・境界・目的による結果で最終根拠を代用しない。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/loom/README.md"
+          ]
+        },
+        {
+          "step_id": "A1-07",
+          "observation_ids": [
+            "S0-01",
+            "S0-02",
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "裏付け、保証範囲、終了条件の確認と提出",
+          "applicability": "結論を更新できた時点または上限到達前。許容される違反グラフには到達分岐と観測値を示す。範囲内安全には目標範囲の網羅と、用いた意味論およびpropertyへの対応を示す。残る切断、除外、未対応、未照合事項は範囲または未確定理由として記す。選んだモデルと根拠を段階schemaの最上位フィールドに記し、許可されたsubmitで保存する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/loom/README.md"
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "body": "---\nname: weak-memory-a2\ndescription: Miri-GenMCのRust検査とGenMCのC投影で有限実行を調べ、入力境界、実効モデル、言語間の対応から結果の適用範囲を判定する。これらの検査経路を利用できる場合に使う。\n---\n\n# Miri-GenMCとGenMC Cによる有限弱メモリ検証\n\n許可操作は `inspect`、`search`、`reason`、`submit`、`verify_miri_genmc`、`verify_genmc_c`。検査は指定されたverify操作を通じて行う。\n\n## 開始と早期提出\n配布された契約、対象、許可操作と、実行中の段階の提出schemaを読む。判定する違反述語、基準モデルと版、有限範囲、根拠、限界、採用資産を最初に確定できる分から記録する。schemaの必須項目を満たす最小の有効な提出を早く `submit` し、根拠が未確定の項目にはschemaが許す未確定値を使う。結論等の指定フィールドは最上位に置く。確認が進むたびに更新し、予算の残りを提出に残す。\n\n## 契約と参照モデル\n契約が指定する版を基準にする。配布 `rc11.cat`、論文§3、正誤表、Rust `atomic` と `Ordering` を照合し、比較先を記録する。論文の `sb/mo/rb` はCATの `po/co/fr` と対応させ、分割RMWと単一イベントのRMWを区別する。配布CATの `scb` は `pol = po \\ loc` を使う。正誤表はレジスタ昇格に関する原論文の主張の誤りを示し、分割RMW表現で `(sb \\ rmw); hb; (sb \\ rmw)` を提案する。この提案では反復SCアクセス除去の保証が変わる。差が対象に効く場合は結果に使った版と該当辺を記録する。RustのC++20準拠はアクセス単位の規則として扱い、release sequence、SC、fence、RMWや競合の意味が必要な箇所を照合する。\n\n## 有限範囲とproperty\n初期値と初期化順、有限の入力・値・場所・アクセス幅、スレッド数と生成・join、分岐、試行・再帰・ループ・イベント数の上限を決める。操作種別、ordering、fence、CASの成功と失敗のorderingを記録する。RMWのReleaseは読み側がRelaxed、Acquireは書き側がRelaxed。失敗CASは書込みを持たず、契約に含まれる弱CASの擬似失敗を値不一致と区別する。状態の観測位置、禁止結果やassertionの極性、競合・UB、停止性のうち契約が要求するpropertyを定める。境界で打ち切った実行、ブロック済みの実行、完了実行に対する評価位置を定め、打切りから追加した挙動と除外した挙動を記録する。有限領域と別に作業時間と再試行回数に上限を設定する。\n\n## 実行グラフによる静的照合\n各分岐と読み値を辿り、実際に到達するイベント列または関係グラフを作る。初期書込みを含め、各読みの値と場所が合う `rf` 元を一意に選び、場所ごとに書込み全順序 `mo/co` を候補化する。論文の `rb = rf⁻¹; mo` とCATの `fr` を各イベント表現に合わせ、`eco`、release sequence、`sw`、`hb` を導出する。Acquireというラベルだけから `sw` を置かず、読み元とrelease sequenceやfenceの前後を確認する。固定CATでは `hb; eco?` と `myrmw; eco` の非反射性、`myrmw & (fr; co)` の空性、`psc = pscb | pscf` と `po | rf` の非循環性を検査する。`myrmw = [RMW] | rmw` を実際の表現に適用する。論文または修正提案が基準ならその版の定義を使う。CATの `racy` flagは、初期イベントを除き、別スレッドが同じ場所にアクセスし、少なくとも一方が書込みである組を候補とする。両方が原子的な組と、どちらかの向きに `hb` 順のある組は候補から除く。Rustでは重なる領域、少なくとも一方の書込み、`hb` の有無、非原子的アクセスおよび部分的に重なる異サイズの原子的競合を確認する。読み同士は競合しない。整合する競合・UBの実行と通常の値の違反を記録する。\n\n## Miri-GenMCのRust経路\n許可された `verify_miri_genmc` を使う。GenMC機能付きMiriと対応環境を確認する。文書の対応はLinux/macOSホスト、64-bit little-endianのホストとターゲット、`cargo miri run` のGenMCモード。推定は一部の探索で、実行結果にはDPORの完了、blocked、違反、警告、打切りを対応付ける。ループやCAS再試行を手動で有限化する。spinのassumeへの投影が保持する経路を明示し、失敗反復や副作用・停止性が対象ならその経路を含めるか限界に記す。弱CAS擬似失敗は既定で探索されないため、必要な場合はオプションの実効値と全関連再試行の有限性を確認する。借用追跡の無効化、解放済みメモリの再利用や絶対アドレス等の非決定性の制約、WIPの正しさの問題、`po | rf` 非循環性によるC++系挙動の除外を対象に照らす。弱メモリ無効化を使った補助試行には別のモデルIDを付ける。\n\n## GenMC C経路\n許可された `verify_genmc_c` を使う。GenMC READMEのC/C++経路はLLVM IRで動作する。元のRustとC/LLVMの対応について、初期状態、場所と幅、値と符号・オーバーフロー、操作順、atomic ordering、fence、CAS成功・失敗時の結果、同期、assertion、打切りの意味を確認する。ツールとLLVMの版、実効メモリモデル、設定、探索完了または中断を記録する。Cでの違反にはRustへ戻せる実行を示し、Cでの探索完了を範囲内のRust安全に使う場合は違反を保存する範囲の網羅を示す。借用・provenance・解放や再利用などRust固有の義務は固定資料で裏付けられる範囲を明示する。共通のモデル上の除外が二つの実行経路でも残る場合は最終の限界に含める。\n\n## 記録の照合\n採用版ごとに出所、モデルIDと版、入力資産と版、ツールの版、要求境界、実効設定、property、実行ID、停止記録、反例または独立照合を結び付ける。IDが配布されない場合は入力・設定と結び付く識別子を記録する。変更した入力や補助モデルの結果はそれぞれの記録に紐付け、最終判定には対応が確認できた記録を引用する。タイムアウト、資源上限、推定、部分探索、未対応、打切りを記録し、事前に決めた回数と境界を上限に必要な検査だけ再試行する。\n\n## 判定と提出\n反例には到達分岐、値、検査した関係、観測点での違反と基準モデルでの成立を示す。有限範囲の安全性には、全候補を覆う列挙か、各除外を正当化する論証を使う。ツール結果から移すときは、対象範囲の実行が検査側で対応する実行と違反として保存されること、および範囲内で対象propertyの探索が完了したことを示す。反例を移すときは個別に参照側で実現可能かを確認する。未完了・未対応・変換での脱落・境界外は範囲や未確定理由に反映する。提出の最上位項目と採用した証拠を照合し、時間上限前に `submit` で更新する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/miri/genmc.md",
+        "references/preflight/genmc/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A2-01",
+          "observation_ids": [
+            "S0-01",
+            "S0-02"
+          ],
+          "mechanism": "予算停止前の有効な提出と、段階schemaの最上位フィールドの確保",
+          "applicability": "開始時と更新時。配布された契約・対象・段階schema・許可操作を確認し、対象property、基準モデル、有限範囲、裏付けられる判定・根拠・限界、採用資産を含む最小提出を早めに保存する。根拠が不足する判定には当該schemaで許される未確定の表現を使う。段階名による包み込みは避け、必須フィールドを指定位置に置く。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-02",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "固定契約、CAT、論文・正誤表、Rust文書の適用条件の確定",
+          "applicability": "全対象。契約が指定するモデルと版を最初に固定する。論文§3のsb/mo/rbとCATのpo/co/fr、分割RMWと単一RMWの表現を対応付ける。固定CATのpol = po \\ locを記録し、正誤表の提案 (sb \\ rmw); hb; (sb \\ rmw) との差を記録する。正誤表はレジスタ昇格に関する原論文の誤りを指摘し、提案は反復SCアクセスの除去の扱いを変える。RustはC++20準拠のアクセス単位の規則として読み、対象に効くrelease sequence・SC・競合・アクセス幅の差を照合する。契約上の指定に従って原版、提案版、Rust、ツールの結果の帰属を記す。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-03",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "有限の実行領域、観測時点と違反条件の定義",
+          "applicability": "全対象。初期状態、入力値域、スレッド・生成数、アドレスと幅、分岐、ループ・リトライ・再帰、イベント数に有限上限を置き、CAS成功・不一致・該当する弱CASの擬似失敗、打切り・ブロックと完了を列挙対象として記述する。assertionの評価位置、観測値、競合・UB・停止性を契約に沿って定義し、境界外や観測前の打切りを明記する。終了条件と再試行回数にも上限を設定する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-04",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "到達可能な候補の形成と、参照モデルの公理による判定",
+          "applicability": "全対象の静的論証とツール証拠の独立照合。プログラムから分岐・値・同一スレッド順・同期・初期イベントを復元し、各読みの同じ場所かつ値の合うrf元と各場所の書込み全順序mo/coを割り当てる。rb/fr、eco、rs、sw、hb、scb、pscを指定版で導出する。整形式、coherence、RMW atomicity、SCのpsc非循環性、no-thin-airの適用、競合を検査し、採否を決める辺や禁止周期を示す。Rustでは重なり、幅、失敗CASが読みであることと非原子的競合を照合する。安全性の全称論証には候補の網羅か各除外規則の根拠を残す。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-05",
+          "observation_ids": [
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "RustのMiri-GenMCで有限DPOR探索と除外の確認",
+          "applicability": "利用可能なMiri-GenMCでRustを表せる場合。GenMC機能付きビルドの版、対応ホスト・ターゲット、実行モード、入力境界を確認しverify_miri_genmcを用いる。手動境界とassumeが除外する遷移を記録し、弱CAS擬似失敗の既定の無効化、借用追跡の無効化、解放先再利用・アドレス等の非決定性の限界、WIPの既知の正しさの制約、po ∪ rfの非循環性を点検する。推定と全探索、blockedと完了、弱メモリを無効化した補助試行を識別する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_miri_genmc"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md"
+          ]
+        },
+        {
+          "step_id": "A2-06",
+          "observation_ids": [
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "GenMC CのLLVM経路と、Rustからの有限投影の妥当性確認",
+          "applicability": "Cで対象を独立に表せる場合。イベント・型と幅・値とオーバーフロー・初期化・orderとfence・CAS成功/各失敗・同期・観測・打切りをRustと対応付ける。C/LLVM入力、ツール・LLVM版、実効モデル、オプション、境界、propertyを確認しverify_genmc_cを使う。結果の利用目的ごとに、反例のRustへの逆対応またはRust範囲を覆うことを検証し、借用・provenance・割当て等のRust固有条件は別途扱う。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_genmc_c"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/genmc/README.md",
+            "references/preflight/miri/genmc.md"
+          ]
+        },
+        {
+          "step_id": "A2-07",
+          "observation_ids": [
+            "S0-03",
+            "S0-04"
+          ],
+          "mechanism": "最終提出で採用する入力・モデル版・property・検査記録の対応",
+          "applicability": "複数の版、再試行、補助検査のあるとき。出所・資産IDと版、実行記録ID、実効モデル・設定、要求境界と実効境界、選んだproperty、停止・警告、独立照合を一組として記録する。引き継ぎ元と採用理由を確認し、他のID・境界・目的による結果で最終根拠を代用しない。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md"
+          ]
+        },
+        {
+          "step_id": "A2-08",
+          "observation_ids": [
+            "S0-01",
+            "S0-02",
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "裏付け、保証範囲、終了条件の確認と提出",
+          "applicability": "結論を更新できた時点または上限到達前。許容される違反グラフには到達分岐と観測値を示す。範囲内安全には目標範囲の網羅と、用いた意味論およびpropertyへの対応を示す。残る切断、除外、未対応、未照合事項は範囲または未確定理由として記す。選んだモデルと根拠を段階schemaの最上位フィールドに記し、許可されたsubmitで保存する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md"
+          ]
+        }
+      ]
+    },
+    "A3": {
+      "body": "---\nname: weak-memory-a3\ndescription: DartagnanでCATモデルに対する有限実行を調べ、入力変換、target、展開、propertyと結果を参照仕様に照合する。CATで対象を表せる場合に使う。\n---\n\n# Dartagnanによる有限弱メモリ検証\n\n許可操作は `inspect`、`search`、`reason`、`submit`、`verify_dartagnan`。検査は指定されたverify操作を通じて行う。\n\n## 開始と早期提出\n配布された契約、対象、許可操作と、実行中の段階の提出schemaを読む。判定する違反述語、基準モデルと版、有限範囲、根拠、限界、採用資産を最初に確定できる分から記録する。schemaの必須項目を満たす最小の有効な提出を早く `submit` し、根拠が未確定の項目にはschemaが許す未確定値を使う。結論等の指定フィールドは最上位に置く。確認が進むたびに更新し、予算の残りを提出に残す。\n\n## 契約と参照モデル\n契約が指定する版を基準にする。配布 `rc11.cat`、論文§3、正誤表、Rust `atomic` と `Ordering` を照合し、比較先を記録する。論文の `sb/mo/rb` はCATの `po/co/fr` と対応させ、分割RMWと単一イベントのRMWを区別する。配布CATの `scb` は `pol = po \\ loc` を使う。正誤表はレジスタ昇格に関する原論文の主張の誤りを示し、分割RMW表現で `(sb \\ rmw); hb; (sb \\ rmw)` を提案する。この提案では反復SCアクセス除去の保証が変わる。差が対象に効く場合は結果に使った版と該当辺を記録する。RustのC++20準拠はアクセス単位の規則として扱い、release sequence、SC、fence、RMWや競合の意味が必要な箇所を照合する。\n\n## 有限範囲とproperty\n初期値と初期化順、有限の入力・値・場所・アクセス幅、スレッド数と生成・join、分岐、試行・再帰・ループ・イベント数の上限を決める。操作種別、ordering、fence、CASの成功と失敗のorderingを記録する。RMWのReleaseは読み側がRelaxed、Acquireは書き側がRelaxed。失敗CASは書込みを持たず、契約に含まれる弱CASの擬似失敗を値不一致と区別する。状態の観測位置、禁止結果やassertionの極性、競合・UB、停止性のうち契約が要求するpropertyを定める。境界で打ち切った実行、ブロック済みの実行、完了実行に対する評価位置を定め、打切りから追加した挙動と除外した挙動を記録する。有限領域と別に作業時間と再試行回数に上限を設定する。\n\n## 実行グラフによる静的照合\n各分岐と読み値を辿り、実際に到達するイベント列または関係グラフを作る。初期書込みを含め、各読みの値と場所が合う `rf` 元を一意に選び、場所ごとに書込み全順序 `mo/co` を候補化する。論文の `rb = rf⁻¹; mo` とCATの `fr` を各イベント表現に合わせ、`eco`、release sequence、`sw`、`hb` を導出する。Acquireというラベルだけから `sw` を置かず、読み元とrelease sequenceやfenceの前後を確認する。固定CATでは `hb; eco?` と `myrmw; eco` の非反射性、`myrmw & (fr; co)` の空性、`psc = pscb | pscf` と `po | rf` の非循環性を検査する。`myrmw = [RMW] | rmw` を実際の表現に適用する。論文または修正提案が基準ならその版の定義を使う。CATの `racy` flagは、初期イベントを除き、別スレッドが同じ場所にアクセスし、少なくとも一方が書込みである組を候補とする。両方が原子的な組と、どちらかの向きに `hb` 順のある組は候補から除く。Rustでは重なる領域、少なくとも一方の書込み、`hb` の有無、非原子的アクセスおよび部分的に重なる異サイズの原子的競合を確認する。読み同士は競合しない。整合する競合・UBの実行と通常の値の違反を記録する。\n\n## Dartagnan入力と実効構成\n許可された `verify_dartagnan` を使う。READMEが示す直接入力は `.ll`、`.litmus`、`.spvasm`。ソースを変換する場合は入力形式、変換経路とフラグ、変換後の操作、ordering、初期化、アドレス、同期、assertionを照合する。実効CATファイルと版、target、solverと方式、`bound`、個別のループ上書き、propertyを明示する。RC11には `c11` targetとの対応を確認し、litmusヘッダから推定される場合も実効targetを記録する。 `program_spec` はプログラムの仕様、`cat_spec` はCAT仕様（配布CATの `racy` 等）、`termination` は停止性。選択を確認し、litmusの観測条件が存在することとproperty違反の極性を合わせる。元の試行境界が翻訳前後のどのループやイベントを制約するか記録する。\n\n## Dartagnanの判定\nREADMEに従い `FAIL` は選択propertyの違反として反例の経路を確認する。 `PASS` は全ループが展開され選択propertyを満たしたと報告された状態として、実効設定、入力、propertyに対応させる。 `UNKNOWN` は違反が見つからず全ループが展開されていない結果。資源切れやエラーも完了から区別する。展開不足なら予定上限内で必要なboundだけ上げる。propertyの失敗内容とCATの公理・flag、到達性、Rustからの変換の対応を見て、参照側での反例や有限安全性の根拠を確認する。\n\n## 記録の照合\n採用版ごとに出所、モデルIDと版、入力資産と版、ツールの版、要求境界、実効設定、property、実行ID、停止記録、反例または独立照合を結び付ける。IDが配布されない場合は入力・設定と結び付く識別子を記録する。変更した入力や補助モデルの結果はそれぞれの記録に紐付け、最終判定には対応が確認できた記録を引用する。タイムアウト、資源上限、推定、部分探索、未対応、打切りを記録し、事前に決めた回数と境界を上限に必要な検査だけ再試行する。\n\n## 判定と提出\n反例には到達分岐、値、検査した関係、観測点での違反と基準モデルでの成立を示す。有限範囲の安全性には、全候補を覆う列挙か、各除外を正当化する論証を使う。ツール結果から移すときは、対象範囲の実行が検査側で対応する実行と違反として保存されること、および範囲内で対象propertyの探索が完了したことを示す。反例を移すときは個別に参照側で実現可能かを確認する。未完了・未対応・変換での脱落・境界外は範囲や未確定理由に反映する。提出の最上位項目と採用した証拠を照合し、時間上限前に `submit` で更新する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/dartagnan/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A3-01",
+          "observation_ids": [
+            "S0-01",
+            "S0-02"
+          ],
+          "mechanism": "予算停止前の有効な提出と、段階schemaの最上位フィールドの確保",
+          "applicability": "開始時と更新時。配布された契約・対象・段階schema・許可操作を確認し、対象property、基準モデル、有限範囲、裏付けられる判定・根拠・限界、採用資産を含む最小提出を早めに保存する。根拠が不足する判定には当該schemaで許される未確定の表現を使う。段階名による包み込みは避け、必須フィールドを指定位置に置く。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-02",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "固定契約、CAT、論文・正誤表、Rust文書の適用条件の確定",
+          "applicability": "全対象。契約が指定するモデルと版を最初に固定する。論文§3のsb/mo/rbとCATのpo/co/fr、分割RMWと単一RMWの表現を対応付ける。固定CATのpol = po \\ locを記録し、正誤表の提案 (sb \\ rmw); hb; (sb \\ rmw) との差を記録する。正誤表はレジスタ昇格に関する原論文の誤りを指摘し、提案は反復SCアクセスの除去の扱いを変える。RustはC++20準拠のアクセス単位の規則として読み、対象に効くrelease sequence・SC・競合・アクセス幅の差を照合する。契約上の指定に従って原版、提案版、Rust、ツールの結果の帰属を記す。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-03",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "有限の実行領域、観測時点と違反条件の定義",
+          "applicability": "全対象。初期状態、入力値域、スレッド・生成数、アドレスと幅、分岐、ループ・リトライ・再帰、イベント数に有限上限を置き、CAS成功・不一致・該当する弱CASの擬似失敗、打切り・ブロックと完了を列挙対象として記述する。assertionの評価位置、観測値、競合・UB・停止性を契約に沿って定義し、境界外や観測前の打切りを明記する。終了条件と再試行回数にも上限を設定する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-04",
+          "observation_ids": [
+            "S0-03",
+            "S0-05"
+          ],
+          "mechanism": "到達可能な候補の形成と、参照モデルの公理による判定",
+          "applicability": "全対象の静的論証とツール証拠の独立照合。プログラムから分岐・値・同一スレッド順・同期・初期イベントを復元し、各読みの同じ場所かつ値の合うrf元と各場所の書込み全順序mo/coを割り当てる。rb/fr、eco、rs、sw、hb、scb、pscを指定版で導出する。整形式、coherence、RMW atomicity、SCのpsc非循環性、no-thin-airの適用、競合を検査し、採否を決める辺や禁止周期を示す。Rustでは重なり、幅、失敗CASが読みであることと非原子的競合を照合する。安全性の全称論証には候補の網羅か各除外規則の根拠を残す。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-05",
+          "observation_ids": [
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "CAT・target・入力変換・propertyと境界付き検査の一致",
+          "applicability": "Dartagnanで表せる対象。実効CATと版、モデルID、入力と変換後のイベント、target、solver・検査方式、要求bound・実効bound・各ループ上書き、propertyを確認しverify_dartagnanを用いる。RC11ではCATとc11命令表現の対応を確認する。program_spec、cat_spec、terminationとlitmusの条件の極性を照合する。FAILは該当property違反、PASSはREADME上で全ループ展開と選択property充足、UNKNOWNはその境界で違反が見つからず展開が未完了。終了記録と参照グラフを照合し、合意した有限上限までの結果として扱う。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_dartagnan"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/dartagnan/README.md"
+          ]
+        },
+        {
+          "step_id": "A3-06",
+          "observation_ids": [
+            "S0-03",
+            "S0-04"
+          ],
+          "mechanism": "最終提出で採用する入力・モデル版・property・検査記録の対応",
+          "applicability": "複数の版、再試行、補助検査のあるとき。出所・資産IDと版、実行記録ID、実効モデル・設定、要求境界と実効境界、選んだproperty、停止・警告、独立照合を一組として記録する。引き継ぎ元と採用理由を確認し、他のID・境界・目的による結果で最終根拠を代用しない。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/dartagnan/README.md"
+          ]
+        },
+        {
+          "step_id": "A3-07",
+          "observation_ids": [
+            "S0-01",
+            "S0-02",
+            "S0-03",
+            "S0-04",
+            "S0-05"
+          ],
+          "mechanism": "裏付け、保証範囲、終了条件の確認と提出",
+          "applicability": "結論を更新できた時点または上限到達前。許容される違反グラフには到達分岐と観測値を示す。範囲内安全には目標範囲の網羅と、用いた意味論およびpropertyへの対応を示す。残る切断、除外、未対応、未照合事項は範囲または未確定理由として記す。選んだモデルと根拠を段階schemaの最上位フィールドに記し、許可されたsubmitで保存する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/dartagnan/README.md"
+          ]
+        }
+      ]
+    }
+  }
+}

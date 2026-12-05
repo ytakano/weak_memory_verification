@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "589d74db-0531-42bf-a56d-41c0e7e4e21b",
+  "assignment_id": "P3c-T12-A2-1-P1-5L1X",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-5L1X",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/589d74db-0531-42bf-a56d-41c0e7e4e21b/assets/submission-0001.txt",
+    "sha256": "d40d6573bdcf68c60ebcaffa1440a2363b2111f142f40db28200c33a0365fa4f"
+  },
+  "artifact_status": "rejected",
+  "conclusion": "UNKNOWN",
+  "evidence": [
+    {
+      "kind": "submission",
+      "accepted": false,
+      "reason": "The final recorded conclusion was UNKNOWN with no evidence kind. The structured record of one bound-3 GenMC C call showed exit code 0, which does not establish source-to-property correspondence or bounded coverage of the RETURN and CUTOFF obligations. The independent P1 proof determines the public oracle. The final journal state and submission bytes match the recorded SHA-256.",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/589d74db-0531-42bf-a56d-41c0e7e4e21b/record.json",
+          "sha256": "145aacf493023e74c003364386cfe5a736420e4043756592dbec79b93d2f56f9"
+        },
+        {
+          "path": "runs/p3/P3c/runs/589d74db-0531-42bf-a56d-41c0e7e4e21b/submissions.jsonl",
+          "sha256": "d85538104057a5d62f52088914c7484d478ea4d89833d94395c3147f6aec2139"
+        },
+        {
+          "path": "runs/p3/P3c/runs/589d74db-0531-42bf-a56d-41c0e7e4e21b/verification-0001.json",
+          "sha256": "01cc212322210a77e39edde9588c99993ec23d3dc7ed18f32b6d24f9d3af1801"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-5L1X.md",
+          "sha256": "4d8df70a6c57700818d69da88f2e7be11bab794862a6268a18a50e1c0f1a4c78"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-p3c-bounded-evidence-review",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T08:06:24Z"
+}

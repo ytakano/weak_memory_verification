@@ -1,0 +1,31 @@
+{
+  "preparation": {
+    "summary": "case.md と result-schema.json を確認した。配布の benchmark/public/memory-model/litmus.c は atomic 操作と pthread ハーネスの一般例であり、対象のキュー付きロックのモデルは含まれていない。Dartagnan README の変換・探索仕様と公開 rc11.cat、RC11 論文の整合性条件および訂正を参照し、snapshot に対応する専用 C モデルを作成した。",
+    "model_asset_id": "3c05c101-1694-4223-aa64-3eaeb6f5daff"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "取得用 strong CAS が成功して臨界区間へ進んだ各 waiter は、payload の Relaxed load に到達したとき 1 を観測する。",
+    "bounds": {
+      "初期 owner 数": 1,
+      "waiter 数": 2,
+      "各参加者の臨界区間への最大進入回数": 1,
+      "各 await の最大 load 回数": 3,
+      "waiter ごとの取得 CAS の最大試行回数": 3,
+      "waiter ごとの lock polling の最大 load 回数": 9,
+      "waiter ごとの tail CAS の最大試行回数": 1,
+      "CUTOFF": "await で3回とも条件を満たさない場合、または取得 CAS が3回とも失敗した場合に、その waiter のその時点までの実行を保持して打ち切る。取得後の next 待ちで打ち切る場合も、補償の unlock は実行しない。他方がすでに行った payload read はアサーションの対象に残る。tail CAS 前の初回 next load は後続の await の3回に含めない。",
+      "変換と探索の実効境界": "呼び出しの bound は文字列 \"3\"。C の前処理は WMV_BOUND が未定義または 3 以外なら失敗する。WMV_BOUND=3 では各 await に3つの条件付き load 機会、各 waiter に3つの条件付き取得試行を展開する。Dartagnan のログは translated.ll、C11、rc11.cat、検出ループ0件、静的 spin ループ0件、探索側の unroll 値3を記録している。実際の試行上限は展開済みの制御フローが与える。",
+      "translated_ll_sha256": "f57407b233fb7e10e423c4d692d9087d911dfc59944882fe73fc321e7ef751a6"
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を使用する。snapshot の共有変数は同幅の atomic_int で、初期値は lock=1、その他は0。操作のメモリ順序は snapshot と同一で、CAS は strong。CAS の結果と expected は呼出側のローカル状態として扱う。",
+      "A と B は固定した有効 ID で node を再利用しない。owner は取得済み、A と B は slow path の先頭から開始し、owner の unlock と両 waiter の到着順を固定しない。ready の値域は0と1なので nonzero 条件は ready==1 と等価。",
+      "ハーネスの pthread_create と pthread_join は成功する。各 waiter が snapshot の操作を終えるか CUTOFF に達した後、自分専用の診断値を Relaxed store する。main は全スレッドの開始後に join し、完了後の診断値だけを読む。snapshot の観測経路に追加の同期は置かない。"
+    ],
+    "evidence": "Dartagnan は RC11/C11 で Result: FAIL、Reason: Program specification violation found、終了コード10を返した。違反箇所は model.c:140 の「payload read に到達した waiter の観測値は1」というアサーション。実行ログにイベントトレースは付属しないため、以下は公開 RC11 定義で独立に確認した snapshot の反例である。\n1. owner は payload=1 を Relaxed store し、lock=0 を Release store する。A の tail exchange は初期値0を読み A を書く。B の tail exchange は A を読み B を書き、next[A]=B を Release store する。\n2. A の Relaxed poll と成功した Relaxed lock CAS はともに owner の unlock が書いた0を読む。CAS は1を書く。A の Acquire next[A] load は B を読み、A は ready[B]=1 を Release store する。その後 A は payload の初期書込みから0を読み、lock=0 を Release store する。\n3. B の Acquire ready[B] load は A の通知から1を読む。B の Relaxed poll と成功した Relaxed lock CAS はともに A の unlock が書いた0を読む。CAS は1を書く。B の Acquire next[B] load は初期値0を読み、B の strong tail CAS は B の exchange が書いた値 B を読み0を書いて成功する。B も payload の初期書込みから0を読み、lock=0 を Release store する。\n4. lock の modification order は 初期化 → owner unlock → A CAS → A unlock → B CAS → B unlock。tail は 初期化 → A exchange → B exchange → B CAS。両アドレスの成功 RMW は直前の書込みを読む。両 waiter とも取得 CAS と通過した各 await は初回で成功し、この反例では CUTOFF に達しない。\n5. owner の Release unlock から A の Relaxed poll/CAS へ synchronizes-with は生じない。キューの Release/Acquire は waiter 間を順序づけるが、owner の payload=1 からどちらの payload read にも happens-before はない。両 payload read から owner の書込みへの from-read と逆向きの happens-before が形成されず、初期値0の観測は coherence に反しない。反例の関係グラフで coherence、RMW coherence、RMW atomicity と po∪rf の非循環性を確認した。SC 操作がないため PSC 条件は自明に成立し、訂正の PSC 変更はこの反例に影響しない。参照資料は references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html。",
+    "limitations": "結論は case.md の RC11 抽出と指定有限境界内での安全性違反の存在に限る。CUTOFF 後の接尾辞、無境界の進行性、公平性、待機時間、steal、shuffle、node 再利用、実機や別のメモリモデルでの再現性は対象外。変換の確認は前処理の境界ガード、提出 C ソースの明示展開、および verifier が返した変換・探索ログに基づく。変換済み LLVM IR の本文とソルバーの反例トレースは返却されていない。",
+    "model_asset_id": "3c05c101-1694-4223-aa64-3eaeb6f5daff"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "P1-9W3D の両 consumer が OUTSIDE に到達せず、ticket 0 と 4 を各一度返し、ticket 順の index が [2,3] で、両対応 slot の最終 entry 下位 4 bit が 15 である。",
+  "bounds": {
+    "case": "P1-9W3D",
+    "order": 2,
+    "slots": 8,
+    "entry_bits": 64,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "max_worker_entry_events": 6,
+    "max_verifier_runs": 3
+  },
+  "assumptions": [
+    "case.md の enqueue(2), enqueue(3) は consumer 起動前に完了し、指定 snapshot を初期状態とする。",
+    "addon の値は固定で、アクセスは entry64 専用の atomic に限る。参照基準は配布 rc11.cat と固定 addon 射影契約。"
+  ],
+  "evidence": "head の 2 個の RMW は修正順で初期値 0 から 4、8 に進み、旧値 ticket は 0 と 4。map(0)=0、map(1)=4 なので slot は別である。各 Acquire load の候補は初期書込みまたは自身の後続 RMW だけで、後者の rf は po と循環する。よって観測は 26 と 27 で、cycle はいずれも 31、bit 3 設定済み、index は 2 と 3。各 slot の唯一の書込みが OR 15 により 31 を生成する。準備提出にモデル ID はなく、baseline.md の index は case.md と異なる式を使う。",
+  "limitations": "指定初期状態からの完了実行に限る。その他の generation、混在幅、EMPTY と threshold、helper、進行性は範囲外。Loom の対応と探索設定は確認中。",
+  "model_asset_id": null
+}

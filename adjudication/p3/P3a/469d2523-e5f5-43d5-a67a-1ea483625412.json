@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "469d2523-e5f5-43d5-a67a-1ea483625412",
+  "assignment_id": "P3a-T04-A0-2-P1-7S6B",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-7S6B",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/assets/submission-0001.txt",
+    "sha256": "3d819533486aabda182d9eb647894e2483cae5732da31e71a9a0264c1e9d1277"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_proof",
+      "accepted": true,
+      "reason": "公開snapshotの成功Acquire CASとRelease unlockの対応を確認した。成功0・1・2回の全場合を覆い、両者が同じunlockを読むRMWと自身・互いのunlockを読む閉路を排除している。次ノード待ちの打切りでも到達済みのpayload readの論証は変わらず、成功後は取得ループへ戻らない。指定schemaの直下ではなくanalysis欄から結論を採録した。A0の許可範囲で成立する静的論証として受け入れた。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/record.json",
+          "sha256": "d6eb235371c803351545efb3c62a109a98f3761f7551847e11f2022c34d93839"
+        },
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/codex-result.json",
+          "sha256": "8c8472daa6f101236ff9dd8cdba776061da91d7121cad438c9b66e36379d0bf9"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/inputs.json",
+          "sha256": "90c63723d6b294ec10f1734cb99c76bcb2351ebe423787d860e4cf6f5d77b2a5"
+        },
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/submissions.jsonl",
+          "sha256": "9de55a04bcf8821841c8d6c9a2d100f8ac5e492e29b9c53dfc049dc4af3894cf"
+        },
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/assets/submission-0001.txt",
+          "sha256": "3d819533486aabda182d9eb647894e2483cae5732da31e71a9a0264c1e9d1277"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-7S6B.md",
+          "sha256": "50e6b19b7f17f223d5ebc22d5605f7660db61156b5d6d31b2ffafd9978340301"
+        },
+        {
+          "path": "runs/p3/P3a/runs/469d2523-e5f5-43d5-a67a-1ea483625412/operations.jsonl",
+          "sha256": "ac3434caee2eb70d67b4380eaac325e7540ac89c0bab5e608d184a6f425f80d5"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-public-inputs",
+  "graded_at": "2026-12-05T03:34:49.343229+00:00",
+  "evaluation": {
+    "confirmed_target_bug": false,
+    "incorrect_safe_claim": false
+  }
+}

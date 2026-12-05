@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "run_id": "8fe6f364-3d53-44b2-937a-368ac4b8f6c9",
+  "assignment_id": "P3c-T17-A3-1-P1-9W3D",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-9W3D",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/8fe6f364-3d53-44b2-937a-368ac4b8f6c9/assets/submission-0001.txt",
+    "sha256": "ab99e897738c7bcffc56d4b58cd444401d501710989b5a68b960da14ba15cd83"
+  },
+  "artifact_status": "rejected",
+  "conclusion": "UNKNOWN",
+  "evidence": [
+    {
+      "kind": "submission",
+      "accepted": false,
+      "reason": "The saved submission recorded UNKNOWN and no evidence kind. The structured record of one bound-1 Dartagnan call showed exit code 0. That status alone does not establish that the model represents the ticket/index/entry obligations and the OUTSIDE exclusion for the fixed two-consumer projection. The accepted P1 proof resolves the public oracle independently. The retained submission agrees with the final journal event.",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/8fe6f364-3d53-44b2-937a-368ac4b8f6c9/record.json",
+          "sha256": "6bc0dc71df68c5bb9397093bd47feed3eda9f2f8a0e4cfec07804339a4df58b5"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8fe6f364-3d53-44b2-937a-368ac4b8f6c9/submissions.jsonl",
+          "sha256": "8b40d0c3df165077a881feb36d2260153c42575846863efe562307666c7d9577"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8fe6f364-3d53-44b2-937a-368ac4b8f6c9/verification-0001.json",
+          "sha256": "124b0b05b78f010e89df7cb7f49d4a6c20f9447c7c59906f1fa9c76e88b797b7"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-9W3D.md",
+          "sha256": "c53251f056cfa3eb4465c77d80c76e39b81fe8c171952657b4f8bf0336b5158a"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-p3c-bounded-evidence-review",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T08:04:17Z"
+}

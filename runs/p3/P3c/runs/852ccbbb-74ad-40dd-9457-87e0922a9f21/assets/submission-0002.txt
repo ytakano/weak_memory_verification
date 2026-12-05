@@ -1,0 +1,59 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "各 RETURN(b) に両 reader の slot exchange が happens-before し、RETURN は高々1回。CUTOFF なしで全スレッドが終了した場合は RETURN が厳密に1回、refs=0、X/Y/Z を一括返還。CUTOFF の場合は既出の RETURN を評価し、終了時条件は未判定。",
+  "bounds": {
+    "case_id": "P1-8F7A",
+    "reference_model": "配布 references/preflight/dartagnan/rc11.cat。PLDI 2017 RC11 §3 と 2025 年 12 月の正誤表を照合。",
+    "readers": 2,
+    "reclaimers": 1,
+    "batches": 1,
+    "tokens": [
+      "X",
+      "Y",
+      "Z"
+    ],
+    "slots": 2,
+    "slot_values_per_slot": [
+      "0",
+      "ACTIVE",
+      "当該 slot の attachment"
+    ],
+    "refs_width_bits": 64,
+    "initial_refs": 0,
+    "weak_cas_attempts_per_slot": 3,
+    "max_snapshot_atomic_operations_excluding_init": 13,
+    "counting_unit": "3 個の初期書込み、スレッド内の分岐・アクセス列、rf、場所別 co で区別する完了実行グラフ。RMW の分割表現と一体表現は同一視し、同じ関係を持つスケジュールや SC 順序は重複集計しない。",
+    "rc11_complete_graphs": 113,
+    "rc11_non_cutoff_graphs": 99,
+    "rc11_non_cutoff_passing_graphs": 9,
+    "rc11_non_cutoff_violating_graphs": 90,
+    "rc11_premature_return_graphs": 54,
+    "rc11_no_return_non_cutoff_graphs": 36,
+    "rc11_cutoff_graphs_terminal_unjudged": 14,
+    "rc11_cutoff_graphs_with_return": 0,
+    "verifier": {
+      "operation": "verify_loom",
+      "requested_bound": 3,
+      "loom_reference_version": "公開 Cargo.lock の 0.7.3、git d450c264e138d1661721dd194d2dea1bca0e46cb。実行ログにはバージョン表示なし。",
+      "max_threads": 4,
+      "max_branches": 256,
+      "preemption_bound": null,
+      "max_permutations": null,
+      "max_duration": null,
+      "checkpoint_file": null,
+      "configured_spurious_choice_masks": 64,
+      "observed_failure_mask": "0x0",
+      "stop": "反例の property assertion で停止。再試行 0 回、ツールの残り予算は報告なし。"
+    }
+  },
+  "assumptions": [
+    "固定 arena で X の新規取得経路は切り離し済み。reader 2 名は初期状態で X を保持し、各自の局所利用後に一度だけ leave。reclaimer は一度だけ retire。各 slot と refs の初期化はワーカー起動前に完了する。",
+    "ACTIVE、0、当該 slot の attachment は相異なる語。Loom では ACTIVE=1、attachment=[2,3] とし、slot も AtomicU64 で符号化。slot と refs は重なりのない原子的な場所。refs 演算は modulo 2^64。",
+    "slot の exchange は SeqCst、スキャンは Acquire、CAS は成功 AcqRel と失敗 Acquire、refs の RMW は AcqRel。値が一致しても弱 CAS は擬似失敗できる。失敗は読み取りのみで比較値を更新し、3 回目の失敗は観測値 0 でも CUTOFF。",
+    "RETURN は同じ局所記録に X/Y/Z を載せる。Loom では Arc を起動前に複製し、ワーカー内で記録した結果を全 join 後に読む。join と観測用 refs.load(Relaxed) を RETURN 時の HB 導出に含めない。",
+    "準備記録 preparation/submission-0001.txt の model_asset_id は null。基準 P1-5L1X は added=count なので、指定ケースの added=max(0,count−1) と対応する新規モデルを使用。"
+  ],
+  "evidence": "Loom の反例は両 slot が最初の CAS で成功し、CUTOFF なし。記録は reclaimer の count=2、fetch_add の旧値 0、reader 0 の exchange 旧値 2・fetch_sub 旧値 1・RETURN(X,Y,Z) あり、reader 1 の exchange 旧値 3・fetch_sub 旧値 0・RETURN なし、終値 18446744073709551615。\n\nこのログに対応する RC11 の全順序を取る。初期書込み I0=ACTIVE, I1=ACTIVE, Ir=0 の後、reclaimer が L0=load(ACTIVE), A0=CAS(ACTIVE→2), L1=load(ACTIVE), A1=CAS(ACTIVE→3), T=fetch_add(1):0→1 を実行。reader 0 が E0=exchange(2→0), D0=fetch_sub(1):1→0, RETURN(X,Y,Z) と進み、その後 reader 1 が E1=exchange(3→0), D1=fetch_sub(1):0→2^64−1 を実行する。T の旧値 0 は −1 と異なるため reclaimer は返還しない。\n\nRMW を読側 r と書側 w に分けると、co は slot i で Ii < Ai.w < Ei.w、refs で Ir < T.w < D0.w < D1.w。rf は Ii→Li と Ii→Ai.r、Ai.w→Ei.r、Ir→T.r、T.w→D0.r、D0.w→D1.r。隣接する release/acquire の rf から Ai.w→Ei.r、T.w→D0.r、D0.w→D1.r が sw となり、refs の release sequence で T.w→D1.r も成立。po と sw の推移閉包に E1→reader 0 の RETURN はなく、終了時の refs も 0 でない。\n\n各読みはその全順序で同一場所の直前の書込みを読むので co/rf/fr と eco は前向き。hb も前向きで、hb・eco? と myrmw・eco の非反射性、po∪rf の非循環性を満たす。各 RMW の読み元と書込みの間に別の書込みがなく、myrmw∩(fr・co) は空。SC は異なる slot の exchange 2 個で fence はなく、分割した exchange 内の辺を含む psc も同じ順序に従う。正誤表の (sb\\rmw)・hb・(sb\\rmw) に置き換えても辺は前向き。配布 CAT の racy に該当する競合はなく、Rust の原子的アクセスにも重なりやサイズの不一致はない。\n\n静的な数え上げでは、到達した各 slot に成功 3 形（第 1/2/3 試行で成功）、非参加確認 3 形（最初の load が 0、または第 1/2 試行が 0 を読んで失敗）、CUTOFF 2 形（第 3 失敗の観測値が ACTIVE または 0）がある。他の先行試行は ACTIVE を読んだ値一致の擬似失敗。唯一の attachment 書込みから先行する同スレッドの読みに rf を置くと po∪rf が循環する。CAS 成功時は RMW の隣接性により attachment が exchange に先行し、reader がちょうど一度減算する。各 slot の rf/co は形ごとに決まる。0 を読む場合は exchange をその読みに先行させ、成功の場合は exchange を CAS 後に置けば各形が実現する。\n\n非 CUTOFF は count=0 で 3×3=9 グラフ、count=1 で 2×3×3×2=36、count=2 で 3×3×6=54。末尾の 2 と 6 は refs 上の T と減算の全順序の数。必要な slot スキャンの後、T または各減算の前後に該当 reader を進めれば各順序が実現し、各 RMW の rf は直前の書込みに一意。count=0 の T は両 exchange の 0 を Acquire で読み、一度だけ返還して refs=0。count>0 の終値は added−count=−1。count=1 は T が先なら reclaimer が早期返還、減算が先なら返還なし。count=2 は T が最初なら先に減算した reader、T が 2 番目なら reclaimer が早期返還し、T が最後なら返還なし。早期返還時は未反映の attached reader の exchange からの HB 経路がない。このため早期返還 54、返還なし 36、重複返還 0。\n\nCUTOFF は slot 0 で 2 グラフ、slot 1 で 6×2=12 グラフ。adjust は実行されず、減算は高々 1 回で旧値 0 のため、どのグラフにも既出 RETURN はない。RETURN 時の条件と高々一度を満たし、14 グラフの終了時条件は未判定。",
+  "limitations": "Loom は最初の assertion で停止したため、全スケジュール・全マスクの探索完了や CUTOFF 件数の計測は報告しない。README が挙げる SeqCst アクセスの近似と load buffering の探索欠落を踏まえ、反例は配布 CAT と明示した全順序で独立に再構成し、件数は有限 RC11 グラフを静的に分類したもの。論文の sb/mo/rb は CAT の po/co/fr と対応させた。CUTOFF の終了時条件、未完了実行の停止性、4 回目以降の試行、detach 後の利用、アドレス再利用、追加 batch、実機での頻度は判定範囲外。"
+}

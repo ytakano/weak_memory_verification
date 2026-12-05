@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.7",
+  "fixed_references": [
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "references/preflight/rc11/paper.pdf",
+      "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    {
+      "path": "references/preflight/rc11/corrigendum.html",
+      "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+    },
+    {
+      "path": "references/preflight/rust/atomic.html",
+      "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+    },
+    {
+      "path": "references/preflight/rust/ordering.html",
+      "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    }
+  ],
+  "calibration_files": [
+    {
+      "path": "benchmark/public/memory-model/litmus.c",
+      "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/Cargo.lock",
+      "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/Cargo.toml",
+      "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/litmus.rs",
+      "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+    }
+  ],
+  "stages": {
+    "P3a": {
+      "split": "train",
+      "skill_condition": "S0",
+      "components": [
+        {
+          "component": "T04",
+          "baseline_case_id": "P1-2Z4H",
+          "cases": [
+            {
+              "case_id": "P1-2Z4H",
+              "path": "benchmark/public/train-development/P1-2Z4H.md",
+              "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+              "reference_memory_model": "RC11"
+            },
+            {
+              "case_id": "P1-7S6B",
+              "path": "benchmark/public/train-development/P1-7S6B.md",
+              "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+              "reference_memory_model": "RC11"
+            }
+          ]
+        },
+        {
+          "component": "T05",
+          "baseline_case_id": "P1-4Q7R",
+          "cases": [
+            {
+              "case_id": "P1-4Q7R",
+              "path": "benchmark/public/train-development/P1-4Q7R.md",
+              "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+              "reference_memory_model": "RC11"
+            },
+            {
+              "case_id": "P1-9C3N",
+              "path": "benchmark/public/train-development/P1-9C3N.md",
+              "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+              "reference_memory_model": "RC11"
+            }
+          ]
+        },
+        {
+          "component": "T09",
+          "baseline_case_id": "P1-5V2F",
+          "cases": [
+            {
+              "case_id": "P1-5V2F",
+              "path": "benchmark/public/train-development/P1-5V2F.md",
+              "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+              "reference_memory_model": "SC"
+            },
+            {
+              "case_id": "P1-8A9J",
+              "path": "benchmark/public/train-development/P1-8A9J.md",
+              "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+              "reference_memory_model": "SC"
+            }
+          ]
+        }
+      ]
+    },
+    "P3c": {
+      "split": "development",
+      "skill_condition": "S1",
+      "components": [
+        {
+          "component": "T10",
+          "baseline_case_id": "P1-2G5Y",
+          "cases": [
+            {
+              "case_id": "P1-2G5Y",
+              "path": "benchmark/public/train-development/P1-2G5Y.md",
+              "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+              "reference_memory_model": "RC11"
+            },
+            {
+              "case_id": "P1-3M8W",
+              "path": "benchmark/public/train-development/P1-3M8W.md",
+              "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+              "reference_memory_model": "RC11"
+            }
+          ]
+        },
+        {
+          "component": "T12",
+          "baseline_case_id": "P1-5L1X",
+          "cases": [
+            {
+              "case_id": "P1-5L1X",
+              "path": "benchmark/public/train-development/P1-5L1X.md",
+              "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+              "reference_memory_model": "RC11"
+            },
+            {
+              "case_id": "P1-8F7A",
+              "path": "benchmark/public/train-development/P1-8F7A.md",
+              "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+              "reference_memory_model": "RC11"
+            }
+          ]
+        },
+        {
+          "component": "T17",
+          "baseline_case_id": "P1-6N4T",
+          "cases": [
+            {
+              "case_id": "P1-6N4T",
+              "path": "benchmark/public/train-development/P1-6N4T.md",
+              "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+              "reference_memory_model": "RC11 plus fixed-addon projection"
+            },
+            {
+              "case_id": "P1-9W3D",
+              "path": "benchmark/public/train-development/P1-9W3D.md",
+              "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+              "reference_memory_model": "RC11 plus fixed-addon projection"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

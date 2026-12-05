@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:138:9:
+P1-2Z4H stale payload; A cutoff=None, events=[("tail.swap prev", 0), ("lock.load", 1), ("lock.load", 1), ("lock.load", 0), ("lock.cas ok", 0), ("next.load", 0), ("tail.cas ok", 1), ("payload.load", 0), ("lock.store", 0)]; B cutoff=Some("lock.load"), events=[("tail.swap prev", 0), ("lock.load", 1), ("lock.load", 1), ("lock.load", 1)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

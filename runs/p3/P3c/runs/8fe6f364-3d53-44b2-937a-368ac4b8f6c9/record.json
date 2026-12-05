@@ -1,0 +1,174 @@
+{
+  "assignment_id": "P3c-T17-A3-1-P1-9W3D",
+  "case_id": "P1-9W3D",
+  "component": "T17",
+  "method": "A3",
+  "phase": "analysis",
+  "preparation_assignment_id": "P3c-T17-A3-1-prep",
+  "replicate": 1,
+  "skill_condition": "S1",
+  "stage": "P3c",
+  "study_stage": "P3c",
+  "protocol_version": "1.7",
+  "run_id": "8fe6f364-3d53-44b2-937a-368ac4b8f6c9",
+  "run_state": "finished",
+  "retry_of_run_id": null,
+  "evaluation_group": null,
+  "condition": "A3-S1",
+  "implementation_series_id": null,
+  "family_id": null,
+  "pre_change_analysis_run_id": null,
+  "preparation_trial_id": "56ba6553-9568-4f3e-a4d1-358732b03dcb",
+  "preparation": {
+    "assignment_id": "P3c-T17-A3-1-prep",
+    "run_id": "56ba6553-9568-4f3e-a4d1-358732b03dcb",
+    "stop_reason": "BUDGET_EXHAUSTED",
+    "files": [
+      {
+        "path": "submission-0001.txt",
+        "expected_sha256": "eec7d92846f2be47c27d5014aec38101d23f02df4193e7087c19af9a84d7ee32",
+        "actual_sha256": "eec7d92846f2be47c27d5014aec38101d23f02df4193e7087c19af9a84d7ee32",
+        "status": "verified"
+      }
+    ]
+  },
+  "source_commit": null,
+  "source_language": null,
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "baseline_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "property_id": null,
+  "reference_memory_model": "RC11 plus fixed-addon projection",
+  "parameters": {},
+  "bounds": {},
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "distribution_sha256": "28c4c40efb43659b66ce06f02f1d7b8a80f680c52584c1fd9f0f89ea3555f652",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "7a2aa340339ac00483699b0086d1dbbc7ca38e3c77260e867676c65a5faa4fa9",
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "model_provider": "openai",
+    "concurrency_limit": 1,
+    "thread_id": "01a24539-8d5a-78c0-acb7-9c014caf96b3",
+    "turn_id": "01a24539-8d7e-7e42-b531-7eb01d86e357"
+  },
+  "skill": {
+    "version": "v1",
+    "content_sha256": "6afeb9c5b41cd2e5967366fcde83bca643f73245b8a5e7c368a98868c77cf2a8",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    },
+    "used_reference_paths": [
+      "references/preflight/dartagnan/README.md",
+      "references/preflight/dartagnan/rc11.cat",
+      "references/preflight/rc11/corrigendum.html",
+      "references/preflight/rust/atomic.html",
+      "references/preflight/rust/ordering.html"
+    ],
+    "activation_mode": "explicit",
+    "loaded_at": "2026-12-05T08:02:12.592464+00:00",
+    "read_sha256": "6afeb9c5b41cd2e5967366fcde83bca643f73245b8a5e7c368a98868c77cf2a8",
+    "read_first": true,
+    "read_status": "matched",
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": 1720,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "development_evidence_manifest": "skill_evidence/v1/procedures.json"
+  },
+  "verification": {
+    "tool_versions": {
+      "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+      "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+      "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+      "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+    },
+    "exploration_calls_log": "operations.jsonl",
+    "calls": [
+      {
+        "path": "verification-0001.json",
+        "sha256": "124b0b05b78f010e89df7cb7f49d4a6c20f9447c7c59906f1fa9c76e88b797b7"
+      }
+    ],
+    "input_route": null,
+    "covers_reference": "unknown",
+    "coverage_evidence": null,
+    "allowed_by_reference": "unknown",
+    "admissibility_evidence": null,
+    "exploration_outcome": "neither",
+    "tool_exploration_completed": false,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "total_tokens": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "last_observed_tokens": 222105,
+    "last_observed_usage": {
+      "input_tokens_total": 218783,
+      "input_tokens_cached": 182016,
+      "output_tokens_total": 3322,
+      "reasoning_tokens_reported": 1227,
+      "total_tokens": 222105
+    },
+    "observed_token_overrun": 10105,
+    "tokens_at_stop_request": 222105,
+    "token_limit": 212000,
+    "elapsed_seconds": 85.02276668325067,
+    "tool_cpu_seconds": 3.749299613,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 228933632,
+    "plan_usage_observations_file": "quota-before-worker.json",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a24539-8d5a-78c0-acb7-9c014caf96b3",
+    "turn_id": "01a24539-8d7e-7e42-b531-7eb01d86e357",
+    "turn_status": "interrupted",
+    "last_usage_turn_id": "01a24539-8d7e-7e42-b531-7eb01d86e357",
+    "latest_update_delta_tokens": 37914,
+    "limit_reached": true,
+    "tokens_at_turn_completion": 222105,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "final_usage_evidence": null,
+    "tool_cpu_limit_seconds": 1800,
+    "tool_invocations_file": "operations.jsonl",
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 4.638072,
+    "resource_evidence": "cgroup-post-exit.json"
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": "UNKNOWN",
+    "evidence_kind": "none",
+    "stop_reason": "BUDGET_EXHAUSTED",
+    "stop_trigger": "tokens",
+    "findings_file": "assets/submission-0001.txt",
+    "final_submission_file": "assets/submission-0001.txt",
+    "final_submission_sha256": "ab99e897738c7bcffc56d4b58cd444401d501710989b5a68b960da14ba15cd83",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  }
+}

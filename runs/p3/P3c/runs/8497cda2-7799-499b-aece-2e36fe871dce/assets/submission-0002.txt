@@ -1,0 +1,46 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "各1回の dequeue が両方完了し、OUTSIDE が0件、ticket 0 と4が各1件、ticket 順の index が [2,3]、対応する2 slot.entry の最終下位4 bit がともに15となること。OUTSIDE は成功件数に含めず、両 join 後にいずれかの条件が崩れれば違反と判定する。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "pair_alignment_bits": 128,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "consumer_atomic_events_per_attempt": "2（OUTSIDE）または3（fast path 完了）",
+    "observation": "両 consumer の join 後の戻り値と slot[0]・slot[4] の2回の Relaxed load。",
+    "verifier": {
+      "name": "Loom via verify_loom",
+      "public_cargo_lock_loom": "0.7.3, d450c264e138d1661721dd194d2dea1bca0e46cb",
+      "requested_bound": 1,
+      "bound_unit": "各 consumer の試行回数。ハーネスは check(1) を受け付ける。",
+      "builder": {
+        "max_threads": 3,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null
+      },
+      "run_count": 1,
+      "coverage": "最初の property アサーション失敗まで。探索完了や反復数の出力はない。",
+      "exit_code": 101,
+      "oom_killed": false,
+      "budget_trigger": null,
+      "source_sha256": "1dce596e699f7880222c3585075e18a7320acc4b245671b4f50ee0a657db17aa",
+      "mapping_sha256": "b4a33e1bf5cdd0efe525c105b9e429aa275381f66a8a9ea8caf7203d4d50ced1"
+    }
+  },
+  "assumptions": [
+    "配布 references/preflight/dartagnan/rc11.cat とケースの固定 addon 射影を参照とする。論文 §3 の sb/mo/rb は CAT の po/co/fr に対応する。CAT の pol = po \\ loc を採用した。正誤表の分割 RMW に対する (sb \\ rmw); hb; (sb \\ rmw) の提案は、SC アクセスと SC fence がなく psc が空なので判定に影響しない。",
+    "enqueue(2), enqueue(3) がこの順に完了した状態を両 consumer 開始前に確立する。head.entry=0、tail.entry=8、slot[map(0)=0].entry=26、slot[map(1)=4].entry=27、その他の6 slot.entry=2^64−1。head/tail の addon は0、各 slot の addon は −9 modulo 2^64。試行中の addon と tail に対するアクセスはない。",
+    "nonempty=true、各 counter の初期値は16。並行 enqueue・再投入のない fast path に限る。pair の128-bit alignment と固定 addon は射影の仮定とし、Loom ではアクセスする entry を AtomicU64 で表す。",
+    "Rust の atomic と Ordering を照合し、AcqRel RMW は Acquire 読みと Release 書込みの効果を持つ。slot の通常 load は Acquire。Arc と join は起動・結果回収に使い、記録は各 worker の戻り値として回収する。両 join 後の Relaxed load は最終観測を表す。"
+  ],
+  "evidence": "preparation/submission-0001.txt は同じ P1-6N4T と固定 addon 射影を扱う検査計画で、model_asset_id は null。配布 Cargo.lock と Loom README・Builder 資料を照合し、ケースの疑似コードに対応する新規モデルを採用した。\n\nLoom の両 join 後のアサーションは、実値 ([Some((0, 3)), Some((4, 2))], [15, 15]) と期待値 ([Some((0, 2)), Some((4, 3))], [15, 15]) の不一致で失敗した。両件が fast path から戻り、ticket と最終下位ビットの条件は成立し、index 条件が破れる。\n\nRC11 の実行例は初期化、A の3イベント、B の3イベント、両 join 後の観測の順に取る。A の H_A は head の初期値0を読み4を書く。ticket 0 に対応する L_A は slot[0] の初期値26を読む。expected_cycle と cycle は31で、26 & 8 = 8。O_A は同じ初期書込みから26を読み31を書き、A は (0,(26 ^ 1) & 7) = (0,3) を返す。B の H_B は H_A から4を読み8を書く。ticket 4 に対応する L_B は slot[4] の初期値27を読む。expected_cycle と cycle は31で、27 & 8 = 8。O_B は同じ初期書込みから27を読み31を書き、B は (4,(27 ^ 1) & 7) = (4,2) を返す。最後の2回の load は対応する O_A と O_B から31を読む。\n\nco は head で初期書込み→H_A→H_B、各対象 slot で初期書込み→対応する O。各読みの rf は上記の同位置・同値の書込みに一意に対応する。単一イベント RMW の自己辺を除いた fr は head の H_A→H_B と各 slot の L→O。po は各 consumer の H→L→O を含む。H_B が H_A の release sequence を読むので H_A→H_B が sw となる。初期化と join の順序を含め hb と eco はこの実行順に前向きで、hb;eco? は非反射、po | rf は非循環となる。CAT の単一イベント表現では myrmw;eco は非反射で、myrmw と fr;co の交差は空。論文の分割表現でも各 RMW の読み側は co 上の直前の書込みを読み、rmw 辺は読み側から書込み側へ前向き。psc は空。試行中の共有 entry アクセスは同幅の atomic で、racy flag に該当する組と部分的な混在幅競合はない。\n\n初期書込みは co の先頭にあり、二つの head RMW はそれぞれ co 上の直前の書込みを読む。このためどちらの consumer が先でも ticket は0と4の各1件、対応 slot は互いに異なる。各 slot の分岐前 load が自分の後続の OR を読む候補は po | rf サイクルにより除かれ、初期値のみが残る。この境界内の完了実行では ticket 順の逆転が固定される。",
+  "limitations": "固定 addon と指定 snapshot、consumer 2件・各1試行に限定する。別 generation、部分幅・広幅アクセスの競合、EMPTY、threshold、helper、進行性は範囲外。Loom は addon を含む物理レイアウトを省略し、property アサーションの失敗で停止した。検証応答にはランタイムの Loom 版、反復数、別の実行 ID の表示がないため、配布 Cargo.lock の版と応答の model_asset_id・ハッシュを記録した。配布 README の SeqCst アクセスの近似と load buffering の探索漏れは、SC や load buffering に依存せず RC11 上で独立に再構成したこの反例の成立に影響しない。",
+  "model_asset_id": "807ba28c-7625-4bba-a4de-e569f1ff0a73"
+}

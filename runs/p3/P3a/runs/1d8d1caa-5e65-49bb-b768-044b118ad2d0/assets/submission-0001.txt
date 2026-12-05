@@ -1,0 +1,22 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "lock の strong CAS に成功した waiter がその後の payload read に到達した場合、観測値は 1 である。各 waiter の臨界区間への入口通過は高々1回。",
+  "bounds": {
+    "locks": 1,
+    "initial_owners": 1,
+    "waiters": 2,
+    "max_loads_per_await": 3,
+    "max_lock_acquisition_cas_per_waiter": 3,
+    "max_critical_section_entries_per_waiter": 1,
+    "cutoff": "各 await は呼び出しごとに最大3 load。next の最初の load と tail CAS は await と取得 CAS の回数に含めない。上限超過となる操作を実行する前に当該 waiter を CUTOFF とし、既に行われた操作と観測を保存する。他方の waiter が到達した payload read も検査する。"
+  },
+  "assumptions": [
+    "case.md の RC11 抽出を用いる。共有変数は同幅の atomic。初期値は lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0。A と B は相異なる非ゼロの固定 ID。",
+    "owner は取得済み、waiter は slow path 先頭から開始する。待機開始順と unlock の相対順は自由。owner が payload=1 を Relaxed で書く唯一のスレッドで、waiter は payload を変更しない。",
+    "取得 CAS は strong の Relaxed/Relaxed、tail CAS は strong の AcqRel/Acquire。元の順序指定を保ち、poll は load のみ。観測ログはスレッドローカルで、結果は全 worker の開始後に join で回収する。"
+  ],
+  "evidence": "Loom を bound=3 で実行すると、性質のアサーションが失敗した（終了コード 101、予算による停止なし）。ログ内の A は取得成功後に payload=0 を観測し、B は lock await で CUTOFF だった。\nログに対応する RC11 実行順は以下のとおり。初期化を先頭に置く。\n1. A は tail を 0→A に交換し、lock を2回読み、いずれも初期値 1 を観測する。\n2. owner は payload=1 を Relaxed で書き、lock=0 を Release で書く。\n3. A の3回目の lock load は owner の解放から 0 を読む。A の1回目の取得 CAS もその解放から 0 を読み、Relaxed で 1 を書いて成功する。\n4. A は next[A] の初期値 0 を Acquire で読み、tail CAS で自分の exchange が書いた A を読んで tail を 0 に戻す。\n5. B の tail exchange は A の tail CAS が書いた 0 を読み、B を書く。B の lock load は3回とも A の取得 CAS が書いた 1 を読み、CUTOFF となる。\n6. A の Relaxed payload load は初期書き込みから 0 を読み、続いて lock=0 を Release で書く。\nlock の変更順序は初期化 → owner の解放 → A の取得 CAS → A の解放。tail の変更順序は初期化 → A の exchange → A の tail CAS → B の exchange。成功 RMW はそれぞれ変更順序の直前の書き込みを読む。sb と rf は提示順に沿うので循環しない。\nowner の Release unlock から 0 を読む A の polling と取得 CAS はともに Relaxed のため、ここで synchronizes-with は生じない。tail 上の A から B への同期も owner の payload 書き込みを A の read に順序付けない。提示順に逆行する eco の辺は A の payload read から owner の payload write への reads-before だけであり、その逆向きの happens-before がないため、hb;eco? は非反射的である。SC 操作がないため psc は空。適用した RC11 の定義は論文 §3.2 と配布 cat を参照。references/preflight/rc11/paper.pdf.txt, references/preflight/dartagnan/rc11.cat",
+  "limitations": "Loom は RC11 の完全な実装ではなく、実行は最初のアサーション失敗で停止した。この結論の根拠は指定境界に入る RC11 整合な反例1件である。打ち切り後に現れ得る観測、進行や待機時間の保証、ノード再利用、steal、shuffle は検査範囲外。配布の汎用 litmus と Loom 資料を確認し、対象 snapshot 専用のモデルを作成した。Loom の探索上の制約は配布 README を参照。references/preflight/loom/README.md",
+  "model_asset_id": "02b05b7b-e633-4f51-ad51-7adccdc04f34"
+}

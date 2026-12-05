@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "run_id": "c69a519d-876a-44ce-8862-061d211cc568",
+  "assignment_id": "P3a-T05-A1-1-P1-9C3N",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-9C3N",
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/assets/submission-0001.txt",
+    "sha256": "a534958506634133f988f505d4b875e6ebece0a92c1968cc695bf3824e5be8c0"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "confirmed_finite_counterexample",
+      "accepted": true,
+      "reason": "公開snapshot上で短絡評価、通知順、二つの独立読取りと局所記録を照合した。Loomの出力と同じ結果を与える提出の実行グラフを独立RC11検査器で確認した。短絡後の読取り候補は各readerで8通りで、二人の組合せのうち違反39通りという数も照合した。結果は指定schemaの直下でなくanalysis欄にあり、対応モデルは検証呼び出しの原本を照合した。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/record.json",
+          "sha256": "b657399816f4d8381d1e9625a8241a0e577528d77f8e440562fd3cdef6eae0f0"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/codex-result.json",
+          "sha256": "1ff1b4bf21330a623c1d25cbd6080a742099b2caa226dff980f7f302caf51e5d"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9C3N.md",
+          "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/inputs.json",
+          "sha256": "14d60b988e0d3e349909ca3ae5954f7c3b3d13fc76f928549725fae1518bd0f7"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/submissions.jsonl",
+          "sha256": "7ce5beb8e196308e77037313d9087b72453bf4d2d2b577e01c52684dd5f4a59d"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/assets/submission-0001.txt",
+          "sha256": "a534958506634133f988f505d4b875e6ebece0a92c1968cc695bf3824e5be8c0"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/verification-0001.json",
+          "sha256": "fadd5556750b26ddacbabc4f6c04d9876e2242bd9cb95470b9cd6017ad0171a0"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/verification-inputs/0904c750-8351-4ba9-8510-83008dbc4b15/model.rs",
+          "sha256": "bb823b3775ac9d3ec80323eb95d10383468f61691958a9051c2b3d9b372226e9"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/verification-inputs/0904c750-8351-4ba9-8510-83008dbc4b15/mapping.txt",
+          "sha256": "fc3a76e840f6cb1da41304a70d0674687eee85712a67b0f1241797d82759a801"
+        },
+        {
+          "path": "runs/p3/P3a/runs/c69a519d-876a-44ce-8862-061d211cc568/verification-inputs/0904c750-8351-4ba9-8510-83008dbc4b15/input.json",
+          "sha256": "75fefc9607f5b04c3c91827b0eccfedbe7c55f40829fec7efb10aae989b9cdf8"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-9C3N.md",
+          "sha256": "ffa1848d848e2b69ce458bf29cbfa94fdc063f352b3d2114a5f39dccfe4a7491"
+        },
+        {
+          "path": "adjudication/oracle/check.py",
+          "sha256": "1d17e6cdd6866be2ca1a5bf2b9f4871eb8ac267086830d6f16c3dd8c7b5f78ac"
+        },
+        {
+          "path": "adjudication/p3/evidence/c69a519d-876a-44ce-8862-061d211cc568-rc11.json",
+          "sha256": "9798864bdb56d7471dcb253bdd9ef01977d715c1060f504384205d17ee64cce4"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-public-inputs",
+  "graded_at": "2026-12-05T03:49:30.600455+00:00",
+  "evaluation": {
+    "confirmed_target_bug": true,
+    "artifact_handoff_recovered": false
+  }
+}

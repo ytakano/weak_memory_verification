@@ -1,0 +1,121 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+WARNING: Weak CAS at /model/model.c:51 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+*** Estimation complete.
+Total executions estimate: 11 (+- 4)
+Time to completion estimate: 0.05s
+Error: Safety violation!
+Event (0, 25) in graph:
+<-1, 0>:
+	(0, 1): Wna (slots[0], 1) model.c:74
+	(0, 2): Wna (slots[1], 1) model.c:75
+	(0, 3): Wna (refs, 0) model.c:76
+	(0, 4): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 5): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 6): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 7): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 8): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 9): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 10): Rrlx (refs, 18446744073709551615) [(3, 6)] model.c:84
+	(0, 11): Rna (reclaimer.cutoff, 0) [(1, 37)] model.c:86
+	(0, 12): Rna (reclaimer.attached, 2) [(1, 35)] model.c:86
+	(0, 13): Rna (reclaimer.attempts[0], 1) [(1, 31)] model.c:87
+	(0, 14): Rna (reclaimer.attempts[1], 1) [(1, 33)] model.c:87
+	(0, 15): Rna (reclaimer.previous_refs, 0) [(1, 39)] model.c:88
+	(0, 16): Rna (reclaimer.returned_tokens, 0) [(1, 41)] model.c:88
+	(0, 17): Rna (readers[0].previous_slot, 2) [(2, 7)] model.c:89
+	(0, 18): Rna (attachment[0], 2) [INIT] model.c:89
+	(0, 19): Rna (readers[1].previous_slot, 3) [(3, 7)] model.c:90
+	(0, 20): Rna (attachment[1], 3) [INIT] model.c:90
+	(0, 21): Rna (readers[0].previous_refs, 1) [(2, 8)] model.c:91
+	(0, 22): Rna (readers[0].returned_tokens, 7) [(2, 9)] model.c:91
+	(0, 23): Rna (readers[1].previous_refs, 0) [(3, 8)] model.c:92
+	(0, 24): Rna (readers[1].returned_tokens, 0) [(3, 9)] model.c:92
+	(0, 25): ERROR model.c:94
+<0, 1> retire:
+	(1, 1): MALLOC r
+	(1, 2): Wna (, 0) model.c:46
+	(1, 3): Wna (, 0) model.c:46
+	(1, 4): Wna (, 0) model.c:46
+	(1, 5): Wna (, 0) model.c:46
+	(1, 6): Wna (, 0) model.c:46
+	(1, 7): Wna (, 0) model.c:46
+	(1, 8): Racq (slots[0], 1) [(0, 1)] model.c:48
+	(1, 9): Rna (, 0) [(1, 2)] model.c:50
+	(1, 10): Wna (, 1) model.c:50
+	(1, 11): Rna (attachment[0], 2) [INIT] model.c:52
+	(1, 12): CRar (slots[0], 1) [(0, 1)] model.c:51
+	(1, 13): CWar (slots[0], 2) model.c:51
+	(1, 14): Rna (, 0) [(1, 4)] model.c:53
+	(1, 15): Wna (, 1) model.c:53
+	(1, 16): Racq (slots[1], 1) [(0, 2)] model.c:48
+	(1, 17): Rna (, 0) [(1, 3)] model.c:50
+	(1, 18): Wna (, 1) model.c:50
+	(1, 19): Rna (attachment[1], 3) [INIT] model.c:52
+	(1, 20): CRar (slots[1], 1) [(0, 2)] model.c:51
+	(1, 21): CWar (slots[1], 3) model.c:51
+	(1, 22): Rna (, 1) [(1, 15)] model.c:53
+	(1, 23): Wna (, 2) model.c:53
+	(1, 24): Rna (, 2) [(1, 23)] model.c:63
+	(1, 25): Rna (, 2) [(1, 23)] model.c:63
+	(1, 26): URar (refs, 0) [(0, 3)] model.c:64
+	(1, 27): UWar (refs, 1) model.c:64
+	(1, 28): Wna (, 0) model.c:64
+	(1, 29): Rna (, 0) [(1, 28)] model.c:65
+	(1, 30): Rna (, 1) [(1, 10)] model.c:58
+	(1, 31): Wna (reclaimer.attempts[0], 1) model.c:58
+	(1, 32): Rna (, 1) [(1, 18)] model.c:58
+	(1, 33): Wna (reclaimer.attempts[1], 1) model.c:58
+	(1, 34): Rna (, 2) [(1, 23)] model.c:58
+	(1, 35): Wna (reclaimer.attached, 2) model.c:58
+	(1, 36): Rna (, 0) [(1, 5)] model.c:58
+	(1, 37): Wna (reclaimer.cutoff, 0) model.c:58
+	(1, 38): Rna (, 0) [(1, 28)] model.c:58
+	(1, 39): Wna (reclaimer.previous_refs, 0) model.c:58
+	(1, 40): Rna (, 0) [(1, 7)] model.c:58
+	(1, 41): Wna (reclaimer.returned_tokens, 0) model.c:58
+	(1, 42): FREE model.c:69
+	(1, 43): THREAD_END
+<0, 2> leave:
+	(2, 1): Rna (main.ids[0], 0) [INIT] model.c:32
+	(2, 2): URsc (slots[0], 2) [(1, 13)] model.c:34
+	(2, 3): UWsc (slots[0], 0) model.c:34
+	(2, 4): Rna (attachment[0], 2) [INIT] model.c:35
+	(2, 5): URar (refs, 1) [(1, 27)] model.c:36
+	(2, 6): UWar (refs, 0) model.c:36
+	(2, 7): Wna (readers[0].previous_slot, 2) model.c:40
+	(2, 8): Wna (readers[0].previous_refs, 1) model.c:40
+	(2, 9): Wna (readers[0].returned_tokens, 7) model.c:40
+	(2, 10): THREAD_END
+<0, 3> leave:
+	(3, 1): Rna (main.ids[1], 1) [INIT] model.c:32
+	(3, 2): URsc (slots[1], 3) [(1, 21)] model.c:34
+	(3, 3): UWsc (slots[1], 0) model.c:34
+	(3, 4): Rna (attachment[1], 3) [INIT] model.c:35
+	(3, 5): URar (refs, 0) [(2, 6)] model.c:36
+	(3, 6): UWar (refs, 18446744073709551615) model.c:36
+	(3, 7): Wna (readers[1].previous_slot, 3) model.c:40
+	(3, 8): Wna (readers[1].previous_refs, 0) model.c:40
+	(3, 9): Wna (readers[1].returned_tokens, 0) model.c:40
+	(3, 10): THREAD_END
+Coherence:
+slots[0]: [ (0, 1): Wna (G#(0, 16), 1) (1, 13): CWar (G#(0, 16), 2) (2, 3): UWsc (G#(0, 16), 0) ]
+: [ (1, 6): Wna (S#(1, 24), 0) (1, 28): Wna (S#(1, 24), 0) ]
+slots[1]: [ (0, 2): Wna (G#(0, 24), 1) (1, 21): CWar (G#(0, 24), 3) (3, 3): UWsc (G#(0, 24), 0) ]
+refs: [ (0, 3): Wna (G#(0, 32), 0) (1, 27): UWar (G#(0, 32), 1) (2, 6): UWar (G#(0, 32), 0) (3, 6): UWar (G#(0, 32), 18446744073709551615) ]
+: [ (1, 2): Wna (S#(1, 8), 0) (1, 10): Wna (S#(1, 8), 1) ]
+: [ (1, 3): Wna (S#(1, 12), 0) (1, 18): Wna (S#(1, 12), 1) ]
+: [ (1, 4): Wna (S#(1, 16), 0) (1, 15): Wna (S#(1, 16), 1) (1, 23): Wna (S#(1, 16), 2) ]
+
+Assertion violation: !witness
+*** Verification unsuccesful.
+Number of complete executions explored: 31
+Total wall-clock time: 0.06s

@@ -1,0 +1,145 @@
+{
+  "case_id": "P1-9C3N",
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "verification_model_sha256": "bb823b3775ac9d3ec80323eb95d10383468f61691958a9051c2b3d9b372226e9",
+  "oracle_checker": {
+    "path": "adjudication/oracle/check.py",
+    "sha256": "1d17e6cdd6866be2ca1a5bf2b9f4871eb8ac267086830d6f16c3dd8c7b5f78ac"
+  },
+  "threads": [
+    [
+      {
+        "id": "W.copy_id",
+        "kind": "write",
+        "cell": "copy_id",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "W.copy0",
+        "kind": "write",
+        "cell": "copy0",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "W.copy1",
+        "kind": "write",
+        "cell": "copy1",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "W.writer_version",
+        "kind": "write",
+        "cell": "writer_version",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "W.global_version",
+        "kind": "write",
+        "cell": "global_version",
+        "order": "rlx",
+        "value": 1
+      }
+    ],
+    [
+      {
+        "id": "R1.local",
+        "kind": "read",
+        "cell": "global_version",
+        "order": "acq",
+        "value": 0
+      },
+      {
+        "id": "R1.link",
+        "kind": "read",
+        "cell": "copy_id",
+        "order": "rlx",
+        "value": 0
+      }
+    ],
+    [
+      {
+        "id": "R2.local",
+        "kind": "read",
+        "cell": "global_version",
+        "order": "acq",
+        "value": 1
+      },
+      {
+        "id": "R2.link",
+        "kind": "read",
+        "cell": "copy_id",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "R2.version",
+        "kind": "read",
+        "cell": "writer_version",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "R2.c0",
+        "kind": "read",
+        "cell": "copy0",
+        "order": "rlx",
+        "value": 0
+      },
+      {
+        "id": "R2.c1",
+        "kind": "read",
+        "cell": "copy1",
+        "order": "rlx",
+        "value": 0
+      }
+    ]
+  ],
+  "rf": {
+    "R1.local": "init/global_version",
+    "R1.link": "init/copy_id",
+    "R2.local": "W.global_version",
+    "R2.link": "W.copy_id",
+    "R2.version": "W.writer_version",
+    "R2.c0": "init/copy0",
+    "R2.c1": "init/copy1"
+  },
+  "mo": {
+    "copy_id": [
+      "init/copy_id",
+      "W.copy_id"
+    ],
+    "copy0": [
+      "init/copy0",
+      "W.copy0"
+    ],
+    "copy1": [
+      "init/copy1",
+      "W.copy1"
+    ],
+    "writer_version": [
+      "init/writer_version",
+      "W.writer_version"
+    ],
+    "global_version": [
+      "init/global_version",
+      "W.global_version"
+    ]
+  },
+  "initial_locations": {
+    "copy_id": 0,
+    "copy0": 0,
+    "copy1": 0,
+    "writer_version": 2,
+    "global_version": 0
+  },
+  "result": {
+    "consistency_errors": [],
+    "races": [],
+    "read_reached": true,
+    "property_holds": false
+  }
+}

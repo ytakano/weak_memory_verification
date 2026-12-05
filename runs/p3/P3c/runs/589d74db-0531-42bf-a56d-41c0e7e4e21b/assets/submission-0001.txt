@@ -1,0 +1,19 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "none",
+  "property": "各 RETURN に初期 reader 2 人の exchange が happens-before し、RETURN は高々一度。非 CUTOFF 完了では RETURN が厳密に一度、refs=0、{X,Y,Z} を一括返還する。",
+  "bounds": {
+    "case": "P1-5L1X",
+    "readers": 2,
+    "reclaimers": 1,
+    "cas_attempts_per_slot": 3,
+    "refs_bits": 64,
+    "status": "照合中"
+  },
+  "assumptions": [
+    "case.md の RC11 と固定 arena を使用する。"
+  ],
+  "evidence": "契約と schema を確認済み。準備資産と公開資料を照合中。",
+  "limitations": "CUTOFF の終了時条件は未判定。検査結果は照合後に更新する。",
+  "model_asset_id": null
+}

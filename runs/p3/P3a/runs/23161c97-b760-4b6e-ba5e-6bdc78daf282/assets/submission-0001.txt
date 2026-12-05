@@ -1,0 +1,43 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "フェーズ終了時に A から next をたどると A・B・C・D が各1回現れ、末尾 D の next は 0 である。選択対象が列から脱落していなければ、非選択ノード同士の相対順序が初期列と一致する。到達範囲が尽きないまま3訪問を終えたときは CUTOFF とする。",
+  "bounds": {
+    "case_id": "P1-8A9J",
+    "model": "逐次一貫性（SC）の有限状態抽出",
+    "initial_chain": [
+      "A",
+      "B",
+      "C",
+      "D",
+      0
+    ],
+    "tail": "D",
+    "shufflers": 1,
+    "phases": 1,
+    "phase_visit_limit": 3,
+    "actual_phase_visits": 3,
+    "actual_policy_evaluations": 2,
+    "terminal_scan_node_visit_limit": 4,
+    "terminal_scan_end_checks": 1,
+    "executions_covered": 1,
+    "phase_outcome": "3回目の訪問で curr == tail により通常終了"
+  },
+  "assumptions": [
+    "A・B・C・D は固定 ID で、初期リンクは公開済み。tail=D、next[D]=0、last=prev=A とする。",
+    "NUMA 値は A=0、B=1、C=0、D=1 で固定し、policy は擬似コードの selected(a,b) = (numa[a] == numa[b]) とする。",
+    "単一の再配置役が擬似コードの順にリンクを読み書きする。フェーズ中に他のリンク更新、追加 enqueue、lock 引継ぎ、ノードの物理的移動や再利用は発生しない。",
+    "訪問回数は各ループ冒頭で curr=next[prev] を評価した回数とし、tail を検出する回も含める。構造と相対順序の判定時点はフェーズ終了時とする。"
+  ],
+  "evidence": [
+    "初期状態では next[A]=B、next[B]=C、next[C]=D、next[D]=0、last=prev=A。",
+    "第1訪問では next[A]=B。B は NUMA 値が A と異なるため、prev=B とし、last=A のまま進む。リンク更新はない。",
+    "第2訪問では next[B]=C。C は選択され、prev=B と last=A は異なる。succ=next[C]=D を読み、next[B]=D、next[C]=next[A]=B、next[A]=C の順に書き込み、last=C とする。prev=B は維持される。",
+    "第3訪問では next[B]=D。curr==tail が成立するため、policy の評価前に return する。到達範囲の終了をこの訪問で検出するため CUTOFF は到達不能。",
+    "終了時のリンクは next[A]=C、next[C]=B、next[B]=D、next[D]=0。A からの4ノード訪問と終端確認で A→C→B→D→0 を得る。各 ID は1回ずつ現れ、再配置対象の C も到達可能。",
+    "固定 policy で非選択となる B と D に初期列と終了列を射影すると、ともに [B,D]。D に対する分類は固定属性から求めたもので、実行中の policy 呼び出しを意味しない。",
+    "初期状態は1つで、SC の操作順、固定 policy、単一の更新主体から各読み値と分岐が一意に決まる。上記の終端経路が指定境界内の全実行をカバーする。"
+  ],
+  "limitations": "この判定は固定スナップショットの単一 SC フェーズの終了状態に限る。切り離し直後には C が一時的に A から到達不能になるため、書き込み途中の同じ構造条件は保証しない。別の初期列や policy、ロックの排他、policy 更新、複数 shuffler、競合リンク更新、弱メモリでの実装の挙動は対象外。配布の baseline.md（P1-5V2F）は class による選択と next[last]=succ を使う別ケース。公開 C/Rust litmus は x/y のアトミック操作などの検査用で、このリストの遷移モデルや実行証跡には使っていない。SC の用語は配布の references/preflight/rc11/paper.pdf.txt §2.1 と references/preflight/rust/ordering.html の SeqCst の説明で確認した。具体的な遷移は case.md の SC 契約から静的に導いた。",
+  "model_asset_id": null
+}

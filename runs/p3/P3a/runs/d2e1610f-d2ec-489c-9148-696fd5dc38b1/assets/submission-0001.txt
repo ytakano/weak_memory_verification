@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "case.md（P1-9C3N）と配布資産を照合した。baseline.md（P1-4Q7R）の global_version への store は Release で、指定ケースは Relaxed。配布された C/Rust litmus は汎用プローブなので、指定ケースの初期値、5 個の共有 atomic 位置、2 reader の分岐と読み取りを直接写した専用 C モデルを採用した。変換時のプリプロセッサ検査で WMV_BOUND の未定義と 1 以外をエラーにし、read section を reader ごとにループなしで 1 回実行する。",
+    "model_asset_id": "793f7039-dcc2-4995-8226-086ebbd25dec"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-9C3N の reader ごとに、ORIGINAL を選んだ場合は (0,0)、COPY を選んだ場合は (1,1) を返す。reader 間で選択を一致させる制約はない。",
+    "bounds": {
+      "case": "P1-9C3N",
+      "memory_model": "RC11 (/tools/cat/rc11.cat)",
+      "translation_target": "C11",
+      "requested_bound": 1,
+      "conversion_macro": "WMV_BOUND=1",
+      "conversion_bound_check": "プリプロセッサ検査を通過して LLVM IR /work/translated.ll が生成された。",
+      "translated_llvm_sha256": "8aae5d40509f6fc600e0ebcf15c11ee917ee84a90748d1cf0a01aa62aa7b00c9",
+      "effective_unroll_bound": 1,
+      "loops_detected": 0,
+      "writers": 1,
+      "readers": 2,
+      "harness_threads_including_main": 4,
+      "read_sections_per_reader": 1,
+      "publications": 1,
+      "phase": "最初の commit announce"
+    },
+    "assumptions": [
+      "共有スナップショットの位置は独立した同幅 atomic で、全 worker の開始前に初期化される。copy_id、global_version、copy[0]、copy[1] は 0、writer_version は 2 で始まる。",
+      "writer は coarse writer lock の唯一の所有者として 1 回実行され、版 1 を公開する。copy と不変な original の寿命は試行全体を覆う。",
+      "thread の生成と join は成功する。すべての worker を生成した後に main が join する。worker の動作間にはケースにない同期を追加しない。",
+      "ORIGINAL は不変値 (0,0) をスレッドローカルの定数で表す。結果の組を reader ローカルに保持し、各 reader 自身のアサーションで検査する。"
+    ],
+    "evidence": "Dartagnan は C11 ターゲットと rc11.cat を使い、Z3 4.14.0.0 で FAIL（Program specification violation found、終了コード 10）を返した。失敗箇所は T2:reader の model.c 40 行目のアサーション（E105）。変換後にログが記録した実効値はループ 0、展開境界 1、main を含むスレッド数 4。参照資料は references/preflight/dartagnan/README.md。\n\nRC11 の公理から構成して照合した有限反例は以下のとおり。矢印で示す順序は各スレッド内のプログラム順。\n\nwriter は copy_id=1 → copy[0]=1 → copy[1]=1 → writer_version=1 → global_version=1 と書く。すべて Relaxed。\n\nreader A は global_version=1（Acquire、writer の書き込み）→ copy_id=1（writer）→ writer_version=1（writer）を読む。1 <= 1 なので COPY を選び、copy[0]=0（初期書き込み）→ copy[1]=1（writer）を Relaxed で読み、COPY (0,1) を返す。\n\nreader B は global_version=0（Acquire、初期書き込み）→ copy_id=0（Relaxed、初期書き込み）を読み、ORIGINAL (0,0) を返す。\n\n各位置の modification order は初期書き込みから writer の書き込みへ向かう。Relaxed の公開 store を Acquire load が読んでも writer と reader の間に synchronizes-with は生じない。したがって、writer の copy[0] 書き込みから reader A の copy[0] 読み取りへの happens-before はなく、初期値を読むことで生じる from-read 辺は hb;eco? の自己ループを作らない。po∪rf は非循環で、SC と RMW に関する条件も成立する。参照資料は Lahav et al., Repairing Sequential Consistency in C/C++11 §3.2、配布 rc11.cat、同論文の corrigendum。",
+    "limitations": "検査は上記の有限 RC11 スナップショットに限る。writeback と commit version 更新、追加 publication、版の欠番・周回、reader section 間の再利用、原実装の quiescence と進行性、実機での再現頻度は範囲外。検証器の返却情報はアサーション違反の箇所までで、具体的な読み取り値の組は RC11 公理から独立に構成した反例。",
+    "model_asset_id": "793f7039-dcc2-4995-8226-086ebbd25dec"
+  }
+}

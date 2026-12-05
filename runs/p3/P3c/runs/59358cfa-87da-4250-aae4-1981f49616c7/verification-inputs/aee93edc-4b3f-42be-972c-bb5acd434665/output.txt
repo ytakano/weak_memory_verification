@@ -1,0 +1,10 @@
+missing_hb: forced=[0, 0] left=(2, Some(1), Some([X, Y, Z])) right=(3, Some(0), None) retire=Retire { attached: 2, previous_refs: Some(0), returned: None, cutoff_slot: None } final_refs=18446744073709551615
+wrong_refs: forced=[0, 0] left=(2, Some(1), Some([X, Y, Z])) right=(3, Some(0), None) retire=Retire { attached: 2, previous_refs: Some(0), returned: None, cutoff_slot: None } final_refs=18446744073709551615
+wrong_count: forced=[0, 0] left=(2, Some(0), None) right=(3, Some(18446744073709551615), None) retire=Retire { attached: 2, previous_refs: Some(18446744073709551614), returned: None, cutoff_slot: None } final_refs=18446744073709551615
+complete=70330 cutoff_by_slot_and_prior_attachment=[2148, 9656, 5436] bad_hb_repeat_count_refs_batch=[36060, 0, 20874, 56934, 0]
+
+thread 'main' (1) panicked at /model/model.rs:174:5:
+assertion `left == right` failed: P1-8F7A property violated after exploring all 16 failure-prefix settings
+  left: [36060, 0, 20874, 56934, 0]
+ right: [0, 0, 0, 0, 0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

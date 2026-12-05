@@ -1,0 +1,31 @@
+{
+  "preparation": {
+    "summary": "配布の C/Rust litmus と Rust のマニフェストを確認した。C/Rust の CASE=5 は Release/Acquire による公開の参考にした。ケース固有の copy の2要素、copy_id、writer_version、2 reader を含む有限 C モデルは case.md から作成した。初回の検査では結果構造体のアクセスが LLVM IR で混在幅になり GenMC が停止したため、各 reader 専用の観測欄を同幅の relaxed atomic に変更した。公開操作や分岐の順序は case.md のとおりで、観測欄は join 後に検査する。下記の ID は再検査で採用した資産を指す。",
+    "model_asset_id": "bc889ed5-b627-4b55-92d4-6df1c3be1966"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "各 reader が独立に行う1回の read section について、ORIGINAL を選択したときは (0,0) を返し、COPY を選択したときは (1,1) を返す。2 reader の選択の一致は要求しない。",
+    "bounds": {
+      "memory_model": "RC11",
+      "WMV_BOUND": 1,
+      "writers": 1,
+      "readers": 2,
+      "commit_announces": 1,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "copy_words": 2,
+      "loops": 0
+    },
+    "assumptions": [
+      "copy_id、copy の2要素、writer_version、global_version は互いに異なる同幅 atomic で、初期値は順に 0、0、0、2、0。初期化は全 worker の開始に先行する。",
+      "登録済み writer は1人で、coarse writer lock の唯一の所有者として copy を構築する。この試行中に他の writer や版の書き込みはない。",
+      "original は不変の (0,0) で、original と copy は試行終了まで有効。writeback と commit version 更新は全 worker の終了後に行われる。",
+      "検査ハーネスでは worker の生成と join が成功するものとし、reader ごとの専用観測欄はそれぞれの reader だけが書き、main は両 reader の join 後に判定する。"
+    ],
+    "evidence": "GenMC v0.20.0（LLVM 19.1.1）は WMV_BOUND=1 の有限 C モデルで検査を完了した。終了コードは 0、探索した完全実行は9件で、エラーは報告されなかった。各 reader の選択と2つの返却値を個別に assert した。\n\nRC11 では、global_version の Acquire load が 0 を読めば ORIGINAL に分岐し、不変の (0,0) を返す。1 を読めば、その供給元は writer の唯一の Release store であり、Release と Acquire の間に synchronizes-with が成立する。writer の copy_id、copy[0]、copy[1]、writer_version への各 store は Release より sequenced-before にある。reader の各対応する load は Acquire より後にあり、実行される load に対して先の store が happens-before となる。初期書き込みは各場所の modification order で writer の書き込みより前にあるため、初期値を読むと load から writer の store への from-read 辺ができ、RC11 の hb;eco の非反射性に反する。従って link=1、writer_version=1 となり COPY を選び、両要素とも 1 を読む。この推論は各 reader に独立に適用される。\n\n各 reader の読み取り結果は、(local=0, link=0) の ORIGINAL、(local=0, link=1) の ORIGINAL、(local=1, link=1, writer_version=1) の COPY の3通り。2 reader のいずれの組合せも、対応する reader を copy_id の store 前、その store と announce の間、または announce 後に実行する順次一貫のスケジュールで実現できる。参照資料は配布の RC11 論文 §3.2、§3.4 Proposition 1、rc11.cat、GenMC README、および RC11 corrigendum。corrigendum の修正は SC の制約に関するもので、このモデルの Release/Acquire とコヒーレンスの推論に影響しない。",
+    "limitations": "結果は指定された最初の commit announce の有限 RC11 抽出に限る。追加の publication、欠番、版周回、reader section 間の再利用、後続の writeback と commit version 更新、原実装の quiescence と進行性、原実装のロックやメモリ寿命の実装上の正しさは検査対象外。",
+    "model_asset_id": "bc889ed5-b627-4b55-92d4-6df1c3be1966"
+  }
+}

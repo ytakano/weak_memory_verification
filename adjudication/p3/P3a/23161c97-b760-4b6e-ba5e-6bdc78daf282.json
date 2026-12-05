@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run_id": "23161c97-b760-4b6e-ba5e-6bdc78daf282",
+  "assignment_id": "P3a-T09-A0-1-P1-8A9J",
+  "study_stage": "P3a",
+  "phase": "analysis",
+  "case_id": "P1-8A9J",
+  "source_sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+  "final_submission": {
+    "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/assets/submission-0001.txt",
+    "sha256": "16fff73b58b7494f662f1ad29ef78ea46e6ef92b2ac379a1d3650595f7fad177"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "固定初期状態、単一SCフェーズ、指定の訪問・終了境界を照合した。唯一の実行と終端でのノード条件および先行順が、採用済みの独立証明と一致した。",
+      "files": [
+        {
+          "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/record.json",
+          "sha256": "0cef1569d455b9e81ba2b225e4b343f6639cf208791fcf77a043aa56c1c5fdae"
+        },
+        {
+          "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/codex-result.json",
+          "sha256": "53e3f41cd0da8a470d57b154c247664f781d16246ebb9bbf5c8e3e6f45f2dda0"
+        },
+        {
+          "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/inputs.json",
+          "sha256": "c39d49a597c9cd34d741a203f1c1878ec24e4309c0825096faee3c12d4783349"
+        },
+        {
+          "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/submissions.jsonl",
+          "sha256": "2a981a868512bbdd5ba60a71a13b04485d62c5a4c2c36b0297102562c0be901a"
+        },
+        {
+          "path": "runs/p3/P3a/runs/23161c97-b760-4b6e-ba5e-6bdc78daf282/session-events.jsonl",
+          "sha256": "209f89d98dbbe3a19b24f3579e8d17180b9534bdb9c78680912de95ccb8066a2"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-8A9J.md",
+          "sha256": "483f766f52f586c8173208cc11712f53a4cc48d0443e99e20745a6b8c025529e"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T04:22:41.708218+00:00"
+}

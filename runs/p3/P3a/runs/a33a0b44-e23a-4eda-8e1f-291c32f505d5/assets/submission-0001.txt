@@ -1,0 +1,45 @@
+{
+  "preparation": {
+    "summary": "配布された benchmark/public/memory-model/litmus.c、rust/litmus.rs、Cargo.toml、Cargo.lock を確認した。C と Rust のコードは原子操作のメモリモデル用 litmus test で、対象の待ちリスト、policy、三つのリンク更新を含まない。references/preflight/genmc/README.md で C の検査器の仕様を確認し、case.md の擬似コードを単一スレッドの C 有限モデルに転記した。",
+    "model_asset_id": "05519b47-c1ef-4e25-9166-b53119babf75"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A から D に到達し、D.next=0 で終わる列に A、B、C、D が各一回現れること。policy が選んだノードが保持される場合、選ばれなかったノード間の初期先行順が保たれること。範囲の終端に達さず3訪問を完了した場合は CUTOFF とすること。",
+    "bounds": {
+      "memory_model": "SC",
+      "shufflers": 1,
+      "phases": 1,
+      "fixed_nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "WMV_BOUND": 3,
+      "phase_visit_limit": 3,
+      "observed_phase_probes": 3,
+      "observed_completed_iterations": 2,
+      "final_list_visit_limit": 4,
+      "final_list_endpoint_checks": 1,
+      "observed_final_list_visits": 2
+    },
+    "assumptions": [
+      "初期列は A→B→C→D→0。tail=D、last=prev=A。A、B、C、D の ID は固定で、既存リンクはフェーズ開始時に公開済み。",
+      "分類値は A=0、B=1、C=0、D=1。policy は実行中固定で、selected(A,curr) は分類値の等値を判定する。NUMA 値 (0,1,1,1) はこの判定やリンク更新に使わない。",
+      "リンク代入は擬似コードの順に行い、非隣接の選択分岐の最後のリンク代入は next[last]=succ とする。tail は再配置せず、ノードの移動・再利用はなく、追加 enqueue と引継ぎはフェーズ終了後に限る。",
+      "フェーズ内の訪問上限は curr の読取りを含むループ反復に適用する。終了後の判定は A から最大4ノードを訪問し、終端を確認する。"
+    ],
+    "evidence": [
+      "初期状態は A→B→C→D→0、prev=last=A。",
+      "第1訪問は curr=B。分類が A と異なるので prev=B、last=A。リンク更新はない。",
+      "第2訪問は curr=C。分類が A と等しく、prev=B と last=A が異なる。succ=next[C]=D を読み、next[B]=D、next[C]=B、next[A]=D の順に書く。last=C となり、prev=B のまま。",
+      "第3訪問は next[B]=D を読む。curr が tail なので即時終了し、CUTOFF には達しない。",
+      "最終リンクは next[A]=D、next[B]=D、next[C]=B、next[D]=0。A からの判定走査は A、D の2訪問で 0 に達する。B と C が到達不能なので各一回出現する条件に違反する。選択された C が失われたため、非選択ノード間の順序保持に関する含意の前提は偽。",
+      "C 版 GenMC v0.20.0 に WMV_BOUND=3 を渡した。実行グラフのイベント (0,23)、(0,25)、(0,26) は順に next[B]=D、next[C]=B、next[A]=D に対応する。検査器は model.c:105 の list_integrity アサーション違反を報告した（終了コード 42）。擬似コードの逐次追跡でも同じ結果を確認した。"
+    ],
+    "limitations": "固定された初期列と固定 policy を持つ単一 SC フェーズの反例。GenMC のログは推定段階でアサーション違反を報告して終了したもので、網羅探索の完了を示すものではない。この実行は tail で終了するため、到達範囲が尽きず CUTOFF に至る経路や、選択ノードがすべて保持された状態での順序保持は実行上観測されない。別の初期列、別の policy、弱メモリ、ロックの排他と引継ぎ、policy 更新、複数 shuffler、競合するリンク更新は検査範囲外。",
+    "model_asset_id": "05519b47-c1ef-4e25-9166-b53119babf75"
+  }
+}

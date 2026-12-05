@@ -1,0 +1,47 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "両 consumer が各一回の dequeue を完了し、ともに OUTSIDE に入らず、ticket 0 と 4 を各一回返し、ticket 順の index が [2,3] になり、対応する slot[0] と slot[4] の最終 entry の下位4 bit がともに15になる。OUTSIDE は成功件数に含めない。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "concurrent_enqueues": 0,
+    "concurrent_reinsertions": 0,
+    "observations": "両 consumer の join 後に ticket 順で戻り値を照合し、対応する2 slot の entry を Relaxed load で観測する。",
+    "max_queue_events": {
+      "head_fetch_add": 2,
+      "slot_load": 2,
+      "slot_fetch_or": 2,
+      "post_join_slot_load": 2
+    },
+    "verifier": {
+      "operation": "verify_loom",
+      "WMV_BOUND": 1,
+      "bound_unit": "consumer あたりの試行",
+      "runs": 1,
+      "builder": {
+        "max_threads": 3,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null,
+        "expect_explicit_explore": false
+      },
+      "termination": "指定 property の assertion で停止。探索反復数は報告されていない。"
+    }
+  },
+  "assumptions": [
+    "初期化は enqueue(2)、enqueue(3) の順で両 consumer の開始前に完了する。head.entry=0、tail.entry=8、slot[map(0)]=slot[0] の entry=26、slot[map(1)]=slot[4] の entry=27、残りの entry は 2^64−1。各 caller の counter は16で nonempty=true。",
+    "契約の128-bit alignment を仮定し、固定 addon の pair を64-bit entry の通常の atomic に射影する。addon は slot で −9、head と tail で0のままで、試行中にアクセスしない。tail と counter にもこの経路からのアクセスはない。",
+    "head は AcqRel fetch_add、選択先 slot は Acquire load と成功分岐の AcqRel fetch_or を使う。結果はスレッドの戻り値を join で受け取り、join 後の観測だけを追加する。",
+    "基準は配布 references/preflight/dartagnan/rc11.cat。RC11 論文 §3.2 の sb/mo/rb は CAT の po/co/fr に対応する。CAT の単一イベント RMW には myrmw=[RMW] を使い、論文の分割形では Acquire 読みから Release 書きへの rmw 辺を使う。CAT の scb は pol=po∖loc を用いる。このケースに SC アクセスや SC fence がないため、配布正誤表の (sb∖rmw)・hb・(sb∖rmw) への修正提案でも psc は空になる。",
+    "配布の Rust atomic と Ordering で C++20 に対応するアクセス単位の ordering、AcqRel RMW の読みと書きの側、および競合条件を確認した。共有キューのアクセスはすべて同一幅の atomic で、競合し得る非 atomic アクセスや部分重複はない。"
+  ],
+  "evidence": "Loom の指定 assertion の実測値は ([Some((0, 3)), Some((4, 2))], [15, 15])。期待値は ([Some((0, 2)), Some((4, 3))], [15, 15])。両呼び出しは成功し、ticket と最終ビットの条件も成立するが、ticket 順の index 条件に違反する。\n独立に構成できる RC11 反例では、A の head RMW が初期値 0 を読み 4 を書く。A は ticket 0 で slot[0] の初期 entry 26 を読み、cycle=31 と (26 & 8)=8 で成功分岐に入り、26|15=31 を書き、(26^1)&7=3 を記録する。B の head RMW は A の 4 を読み 8 を書く。B は ticket 4 で slot[4] の初期 entry 27 を読み、cycle=31 と (27 & 8)=8 で成功分岐に入り、27|15=31 を書き、(27^1)&7=2 を記録する。expected_cycle は両 ticket で31。両 join 後に slot[0]、slot[4] の各 RMW 書込みから31を読み、下位4 bit は各15。\nhead の co は初期書込み→A RMW→B RMW。対応する rf は初期書込み→A RMW と A RMW→B RMW。各対象 slot の co は初期書込み→担当 RMW。各 Acquire load と担当 RMW の読み元はその slot の初期書込みで、各事後観測の読み元は担当 RMW。各分岐の load から同じ slot の担当 RMW に fr がある。RMW は co 上の直前の書込みを読み、間に別の書込みはない。\nA の head RMW の Release 側からその値を読む B の head RMW の Acquire 側へ sw がある。初期化は両 worker に先行し、両 join が worker の操作を事後観測に hb で結ぶ。初期化→A の head・load・fetch_or→B の head・load・fetch_or→事後観測の順に po、rf、co、fr、sw がすべて前向きになる。従って hb・eco? と myrmw・eco に自己辺がなく、myrmw ∩ (fr・co) は空、po∪rf は非循環で、psc は空。配布 CAT の racy flag に該当する組もない。\n準備提出 preparation/submission-0001.txt は同じケースの計画で、model_asset_id は null。配布の C と Rust の litmus は別の smoke test なので、この結果には case.md に対応させた新規 Loom モデルを採用した。配布の公開 Cargo.lock には Loom 0.7.3、rev d450c264e138d1661721dd194d2dea1bca0e46cb が記載されている。",
+  "limitations": "Loom は最初に観測した指定 assertion の違反で停止した。全スケジュールの探索完了、反復数、実行バイナリの Loom 版は verifier 応答から確認できない。結論は具体的な一つの RC11 整合実行で成立する。配布 README の SeqCst アクセス近似に依存せず、Loom が load buffering の全挙動を列挙するという仮定も置いていない。固定 addon 射影と指定初期状態、同一幅のアクセス、二人各一回の完了までが範囲。並行 enqueue や再投入、他 generation、異サイズ・部分重複アクセス、EMPTY、threshold、helper、停止性・進行性は対象外。"
+}

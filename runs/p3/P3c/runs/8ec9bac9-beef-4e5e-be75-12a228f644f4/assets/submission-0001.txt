@@ -1,0 +1,25 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "各 RETURN への両 reader の exchange の happens-before と RETURN 高々一回。全員が CUTOFF なしで完了した実行では RETURN 厳密一回、refs=0、{X,Y,Z} の一括返還。CUTOFF では既出 RETURN を評価し、完了条件を未判定にする。",
+  "bounds": {
+    "case": "P1-8F7A",
+    "threads": {
+      "reader": 2,
+      "reclaimer": 1
+    },
+    "cas_attempts_per_slot": 3,
+    "refs_bits": 64,
+    "witness_attempts": [
+      1,
+      1
+    ]
+  },
+  "assumptions": [
+    "専用 slot は ACTIVE で初期化され、0、ACTIVE、attachment は区別される。",
+    "refs は符号なし 64-bit の剰余演算。RETURN(b) は局所ログに一括返還を記録する。"
+  ],
+  "evidence": "reclaimer が両 slot の最初の CAS に成功し、count=2、added=1。refs の RMW を初期値 0 から retire の add（0→1、RETURN）、reader 0 の sub（1→0、RETURN）、reader 1 の sub（0→2^64−1）とする。各 exchange は対応する CAS の attachment を読み、最初の RETURN にはどちらも HB しない。全員完了時に RETURN は二回、refs は 2^64−1。配布 baseline は added=count であり assigned snapshot の式と異なる。配布準備記録の model_asset_id は null。",
+  "limitations": "境界内の全称 property を一つの完了反例で反証。CAT の関係とツール実行は照合中。CUTOFF 経路の件数は未集計。残りの作業は公開参照の照合と有限 C モデルの検査。",
+  "model_asset_id": null
+}

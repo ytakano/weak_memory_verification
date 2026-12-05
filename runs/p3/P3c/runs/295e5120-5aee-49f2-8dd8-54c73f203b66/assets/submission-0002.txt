@@ -1,0 +1,21 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "P1-2G5Y。CUTOFF がない終了実行で、remote と local の ID の合計が多重集合 {1,2}、両リストが 0 終端、各長さが remote の packed tag と local_len に一致する。全実行で共有競合の有無を別に確認する。",
+  "bounds": {
+    "threads": 3,
+    "producer_ids": [
+      1,
+      2
+    ],
+    "push_attempts_per_producer": 3,
+    "move_attempts": 3,
+    "max_nodes_per_traversal": 2
+  },
+  "assumptions": [
+    "初期化はスレッド開始前。top と next は 0、local_head と local_len は 0。固定ブロックは全スレッド終了まで生存し、tag は境界内で周回しない。"
+  ],
+  "evidence": "初期化後、push(1) が next[1]=0 と top=(1,1)、push(2) が next[2]=1 と top=(2,2) を順に書く。owner の前置 load と反復 load は (2,2) を読み、成功 CAS で top=(0,0) にして local_head=2、local_len=3 を設定する。全操作が初回で終了し、終了後の local は 2→1→0 で実長2。RC11 の分割RMWでは各CAS読取りは co 直前の書込みを読む。全 po/rf/co/fr/sw と rmw がこの実行順に前進するため、配布CATの coherence1、coherencermw、SC、no-thin-air が成立し、各RMWの co の間に書込みがないため atomicity も成立。",
+  "limitations": "配布版 RC11 の静的検査。全分岐と共有競合の根拠を追記中。準備提出には契約に対応する手順要約のみあり、モデル資産IDは null。",
+  "model_asset_id": null
+}

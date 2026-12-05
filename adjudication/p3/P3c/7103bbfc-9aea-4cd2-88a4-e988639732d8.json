@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "run_id": "7103bbfc-9aea-4cd2-88a4-e988639732d8",
+  "assignment_id": "P3c-T10-A0-1-P1-3M8W",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-3M8W",
+  "source_sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/assets/submission-0002.txt",
+    "sha256": "299a213c3c0652d3616ca7007dd8c66bd588807a9b919aabefac9c9db3431fcd"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_finite_argument",
+      "accepted": true,
+      "reason": "採用済み独立証明と照合し、固定参照モデルの全幅CASによる構造不変条件、終了観測および共有競合の有無が指定の範囲で論証されていることを確認した。観測前の進行性は区別されている。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/record.json",
+          "sha256": "c222ad82be4c63d3ce8ae5e0f9a7cb373ae32922c1a633b38876ff1a21aec412"
+        },
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/codex-result.json",
+          "sha256": "c559864789eeb76b1a2b8fe473301e2aa282f95dc72df045479218bac1b1875c"
+        },
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/inputs.json",
+          "sha256": "d4a0b1b5ac25c1fd55df7ab4644cb9548db5e53af9209dce00b8857a0265a2f2"
+        },
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/submissions.jsonl",
+          "sha256": "dabaa886189c8d6d4eed412bec98081b7683bf01ce78c56ac37d31d74cdd8181"
+        },
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/session-events.jsonl",
+          "sha256": "b80fef77358f15015cef217a2bdcff33164e31d431f341b4bebf7a2bb3f51db5"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-3M8W.md",
+          "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-3M8W.md",
+          "sha256": "9cd96b0fb2bb347a8a037424f832d53027078b278c9598460d5cc45744a49894"
+        },
+        {
+          "path": "runs/p3/P3c/runs/7103bbfc-9aea-4cd2-88a4-e988639732d8/operations.jsonl",
+          "sha256": "2e063078dec78342dd916d62319d2ef03b04570af4994cc16935b67c85a51ab1"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": false,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T06:52:25.172855+00:00"
+}

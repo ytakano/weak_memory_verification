@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "510bee92-ceb2-4b05-9f06-9bd3fae53632",
+  "source_name": "model.c",
+  "source_sha256": "95af63ff944a1ead5df677cefc0d416642765ca0057b547edc51509b1572c438",
+  "mapping_sha256": "e3f753f61dd733ceaa93b0818dd980fd005fbace2b2c8b2dfd79fe8dccc009e9",
+  "operation": "verify_genmc_c",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.c": "95af63ff944a1ead5df677cefc0d416642765ca0057b547edc51509b1572c438",
+    "mapping.txt": "e3f753f61dd733ceaa93b0818dd980fd005fbace2b2c8b2dfd79fe8dccc009e9",
+    "input.json": "59ff474acb287603a3b7ab6dc842107a152e8aa952c0fc2333463653278789a4"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.22767521440982819,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.060072,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 21377024,
+    "memory.current": 8810496,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 100324,
+      "user_usec": 43575,
+      "system_usec": 56749,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "e8b4a4bc-479d-4db8-8a5e-248a6f85b704",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nTip: Threads 1 and 2 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().\n\nError: Safety violation!\nEvent (0, 34) in graph:\n<-1, 0>:\n\t(0, 1): MALLOC left_out\n\t(0, 2): MALLOC right_out\n\t(0, 3): Wna (head.value, 0) model.c:45\n\t(0, 4): Wna (slots[0].value, 26) model.c:48\n\t(0, 5): Wna (slots[1].value, 18446744073709551615) model.c:48\n\t(0, 6): Wna (slots[2].value, 18446744073709551615) model.c:48\n\t(0, 7): Wna (slots[3].value, 18446744073709551615) model.c:48\n\t(0, 8): Wna (slots[4].value, 27) model.c:48\n\t(0, 9): Wna (slots[5].value, 18446744073709551615) model.c:48\n\t(0, 10): Wna (slots[6].value, 18446744073709551615) model.c:48\n\t(0, 11): Wna (slots[7].value, 18446744073709551615) model.c:48\n\t(0, 12): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 13): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 14): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 15): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 16): Rna (, 1) [(1, 6)] model.c:60\n\t(0, 17): Rna (, 1) [(2, 6)] model.c:60\n\t(0, 18): Rna (, 1) [(1, 6)] model.c:61\n\t(0, 19): Rna (, 4) [(1, 7)] model.c:61\n\t(0, 20): Rna (, 2) [(1, 8)] model.c:61\n\t(0, 21): Rna (, 1) [(2, 6)] model.c:62\n\t(0, 22): Rna (, 0) [(2, 7)] model.c:62\n\t(0, 23): Rna (, 3) [(2, 8)] model.c:62\n\t(0, 24): Rna (, 0) [(2, 7)] model.c:63\n\t(0, 25): Rna (, 4) [(1, 7)] model.c:63\n\t(0, 26): Rna (, 1) [(2, 6)] model.c:64\n\t(0, 27): Rna (, 0) [(2, 7)] model.c:64\n\t(0, 28): Rna (, 3) [(2, 8)] model.c:64\n\t(0, 29): Rna (, 1) [(1, 6)] model.c:65\n\t(0, 30): Rna (, 4) [(1, 7)] model.c:65\n\t(0, 31): Rna (, 2) [(1, 8)] model.c:65\n\t(0, 32): Racq (slots[0].value, 31) [(2, 5)] model.c:68\n\t(0, 33): Racq (slots[4].value, 31) [(1, 5)] model.c:69\n\t(0, 34): ERROR model.c:70\n<0, 1> dequeue:\n\t(1, 1): URar (head.value, 4) [(2, 2)] model.c:30\n\t(1, 2): UWar (head.value, 8) model.c:30\n\t(1, 3): Racq (slots[4].value, 27) [(0, 8)] model.c:33\n\t(1, 4): URar (slots[4].value, 27) [(0, 8)] model.c:39\n\t(1, 5): UWar (slots[4].value, 31) model.c:39\n\t(1, 6): Wna (, 1) model.c:40\n\t(1, 7): Wna (, 4) model.c:40\n\t(1, 8): Wna (, 2) model.c:40\n\t(1, 9): THREAD_END\n<0, 2> dequeue:\n\t(2, 1): URar (head.value, 0) [(0, 3)] model.c:30\n\t(2, 2): UWar (head.value, 4) model.c:30\n\t(2, 3): Racq (slots[0].value, 26) [(0, 4)] model.c:33\n\t(2, 4): URar (slots[0].value, 26) [(0, 4)] model.c:39\n\t(2, 5): UWar (slots[0].value, 31) model.c:39\n\t(2, 6): Wna (, 1) model.c:40\n\t(2, 7): Wna (, 0) model.c:40\n\t(2, 8): Wna (, 3) model.c:40\n\t(2, 9): THREAD_END\nCoherence:\nhead.value: [ (0, 3): Wna (G#(0, 0), 0) (2, 2): UWar (G#(0, 0), 4) (1, 2): UWar (G#(0, 0), 8) ]\nslots[0].value: [ (0, 4): Wna (G#(0, 16), 26) (2, 5): UWar (G#(0, 16), 31) ]\nslots[4].value: [ (0, 8): Wna (G#(0, 80), 27) (1, 5): UWar (G#(0, 80), 31) ]\n\nAssertion violation: first.index == 2 && second.index == 3\n*** Estimation unsuccessful.\n",
+  "output_sha256": "8db3678f0414901764ffe121d9ad5cbe03f99d5cb25559755d87ab5677170eb8",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=1",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp2e8b4a4bc479d4db88a5e248a6f85b704.slice/docker-65c4aa8ad9709fcb51bae895b2c90cb21ba08ffc283ff64f982b48e64273ad85.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5423104,
+    "memory.current": 884736,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 40252,
+      "user_usec": 21185,
+      "system_usec": 19067,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/usr/include/features-time64.h": false,
+    "/usr/include/pthread.h": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/usr/include/sched.h": false,
+    "/usr/include/time.h": false,
+    "/model/model.c": false,
+    "/usr/include/stdc-predef.h": false,
+    "/tools/host-libs/libedit.so.2": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/genmc": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/usr/include/features.h": false,
+    "/usr/include/stdint.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tools/host-libs/libzstd.so.1": false,
+    "/control": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/usr/include/assert.h": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/usr/include/x86_64-linux-gnu/bits": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

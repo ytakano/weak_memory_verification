@@ -1,0 +1,34 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "完了した二つの dequeue がともに OUTSIDE に到達せず、ticket 0 と 4 を一度ずつ返す。ticket 順の記録 index は [2,3] で、両呼び出し完了後の slot[0].entry と slot[4].entry の下位4 bit は両方とも 15。OUTSIDE で戻る呼び出しが一件でもあれば違反と数える。",
+  "bounds": {
+    "case_id": "P1-9W3D",
+    "model": "配布 references/preflight/dartagnan/rc11.cat の RC11 と case.md の固定 addon 射影契約",
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "pair_alignment_bits": 128,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "input": "enqueue(2), enqueue(3) 完了後の固定 snapshot。head=0、tail=8、slot[0]=26、slot[4]=27、他の slot は 2^64−1。nonempty=true、各 caller の初期 counter=16。",
+    "projected_locations": 10,
+    "accessed_entry_locations": [
+      "head.entry",
+      "slot[0].entry",
+      "slot[4].entry"
+    ],
+    "max_shared_events_after_snapshot_single_rmw": 6,
+    "max_shared_events_after_snapshot_split_rmw": 10,
+    "snapshot_entry_writes": 10,
+    "observation": "両呼び出しが戻った時点の ticket・記録 index と、対象 slot ごとの co 最大書き込み。OUTSIDE での戻りも評価する。未完了 prefix には最終状態の述語を適用しない。"
+  },
+  "assumptions": [
+    "完了済み enqueue の効果を snapshot の初期書き込みに集約し、初期化は両 consumer の全イベントに先行する。",
+    "各 pair の addon は試行中にアクセスされず、slot では −9 mod 2^64、head と tail では 0 に固定される。共有アクセスは整列した entry64 の通常 atomic のみで、同じ entry に対して同一幅で行う。",
+    "fetch_add と fetch_or は不可分の AcqRel RMW で、分割表現では読み側が Acquire、書き側が Release。別個の slot load は Acquire。並行 enqueue・再投入、fence、SC、CAS はない。記録は呼び出しごとの結果として扱う。"
+  ],
+  "evidence": "網羅する head の候補は、初期書き込み I_H を先頭とする二つの fetch_add の co 順の二通り。各読みの rf 元は同じ場所の書き込み一つ。先行する RMW が後続の書き込みから読むと、単一イベント表現では co と rf が eco の自己閉路を作り coherencermw に反する。分割表現でも読みから自身の書き込みへの po に続く co と rf が coherence1 に反する。自身からの rf は po ∪ rf の閉路となる。後続の RMW が I_H から読むと、読みから先行 RMW の書き込みへの fr と、そこから後続 RMW の書き込みへの co が RMW の辺と一致し atomicity に反する。したがって、どちらの consumer が先行しても、rf は直前の書き込みに一意に定まり、head の値は 0→4→8、返る ticket は 0 と 4。\n\nticket 0 は map(0)=0、ticket 4 は map(1)=4 を選ぶ。異なる slot なので、どの分岐候補でも各 Acquire load の書き込み候補は当該 slot の snapshot と、その consumer 自身の後続 fetch_or のみ。後者が存在する候補では load→fetch_or が po、逆向きが rf となり、po ∪ rf の非循環性に反する。後者が存在しない OUTSIDE 候補でも読み元は snapshot。よって ticket 順に observed は 26 と 27。どちらも observed | 31 = ticket | 31 = 31、observed & 8 = 8 なので OUTSIDE 条件は偽。case.md の observed & 7 は順に 2 と 3。各 fetch_or は当該 slot の唯一の更新で、初期書き込みを読み、それぞれ 26 | 15 = 31、27 | 15 = 31 を書く。両者とも co 最大なので最終下位4 bit は 15。\n\n成立するグラフでは、ticket t の head RMW・slot load・slot RMW を H_t・L_t・M_t とすると、po は各 t の H_t→L_t→M_t と推移辺、co は I_H→H_0→H_4 と各対象 slot の I_i→M_t および推移辺、rf は I_H→H_0、H_0→H_4、各対象 slot の I_i→L_t と I_i→M_t。単一イベント表現で自己辺を除いた fr は L_t→M_t。初期書き込みを IW として置くと、試行イベント間の sw は先行 head RMW の Release から後続 head RMW の Acquire への H_0→H_4。hb は初期化順と po・sw の推移閉包。初期書き込みの後に H_0,H_4,L_0,M_0,L_4,M_4 と並べると、po・rf・hb・eco はすべて前向きで coherence1、coherencermw、no-thin-air を満たす。分割表現でも各 RMW の読み、書きの順で並べられる。各 RMW の rf 元と書き込みの間に co 上の介在書き込みがなく atomicity を満たす。SC アクセス・fence がないので psc は空。試行中の競合アクセスは両方 atomic で同じ64-bit領域を対象とするため、CAT の racy および Rust のデータ競合・部分重複 UB は生じない。\n\n参照は配布 rc11.cat、Lahav ら PLDI 2017 論文 §3、2025年12月の正誤表、配布 Rust 1.100.1 の atomic と Ordering。論文の sb/mo/rb を CAT の po/co/fr に対応させた。配布 CAT は scb に pol = po \\ loc を使い、正誤表は分割 RMW で (sb \\ rmw); hb; (sb \\ rmw) を提案する。このケースでは psc が空なので差は結果に影響しない。Rust 文書は C++20 に対応するアクセス単位の ordering と同一幅の競合規則の確認に用いた。\n\n準備記録 preparation/submission-0001.txt は場所ごとの rf/co を照合する手順案で、model_asset_id は null。対応する baseline.md の index 式は (observed ^ 1) & 7 で、このケースの observed & 7 と異なるため、その結果は転用していない。公開の C/Rust litmus は atomic_int/AtomicU32 を使う別のテスト群で、今回の64-bit snapshot、ticket と slot の対応、最終値を保存する検査資産ではない。",
+  "limitations": "静的検査の対象は固定 snapshot から始まる各 consumer 一回の実行。別の slot generation、部分幅・広幅の競合、EMPTY、threshold、helper、進行性、実装全体、コンパイラや実機の挙動は範囲外。検査器や litmus の実行は0回。調査の自己設定上限は開始から5分と暫定提出後の更新2回で、最終提出生成時点で残り約206秒、今回の更新後の残り1回。",
+  "model_asset_id": null
+}

@@ -1,0 +1,25 @@
+{
+  "conclusion": "UNKNOWN",
+  "evidence_kind": "static",
+  "property": "P1-3M8W。全スレッド終了後、CUTOFF のない実行で local と remote がそれぞれ最大2ノードで0終端し、記録された長さに一致し、両者のID多重集合が厳密に{1,2}となる。共有競合は全分岐で別に評価する。",
+  "bounds": {
+    "producer_calls": 2,
+    "owner_calls": 1,
+    "attempts_per_operation": 3,
+    "nodes_per_list": 2,
+    "terminator_checks_per_list": 1,
+    "ids": [
+      0,
+      1,
+      2
+    ],
+    "top_bits": 64
+  },
+  "assumptions": [
+    "case.md の初期化は全スレッド開始に先行し、終了観測は全スレッド完了と同期する。",
+    "参照モデルは配布 rc11.cat。準備記録は別スナップショット P1-2G5Y に対応する。"
+  ],
+  "evidence": "固定CATと公開スナップショットの照合を開始した。P1-3M8W の local_len は tag であり、準備対象の加算処理はない。",
+  "limitations": "初期提出。参照モデル上の網羅性とLoom実行は確認中。",
+  "model_asset_id": null
+}

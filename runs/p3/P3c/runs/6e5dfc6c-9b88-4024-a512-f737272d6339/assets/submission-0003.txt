@@ -1,0 +1,32 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "static",
+  "property": "二つの dequeue の完了時に、OUTSIDE が0件、ticket 0 と4が各1件、ticket 昇順で記録される index が [2,3]、対応する2 slot の最終 entry 下位4 bit がともに15。OUTSIDE を返す呼び出しは要求される2件に数えない。",
+  "bounds": {
+    "case": "P1-6N4T",
+    "model": "配布 references/preflight/dartagnan/rc11.cat（Lahav ら PLDI 2017 の RC11 に基づく固定 CAT）と、ケース指定の固定 addon から entry64 への射影",
+    "order": 2,
+    "slots": 8,
+    "values": "entry と addon は各64 bit。初期 head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、その他の初期 slot.entry は -1 mod 2^64。slot.addon は -9 mod 2^64、head/tail.addon は0。",
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "caller_inputs": "両者 nonempty=true、初期の help 判定用 counter は各16。",
+    "operations": "各 consumer は head.entry の fetch_add(4, AcqRel)、選択 slot.entry の load(Acquire)、ガード成立時だけ同じ slot.entry の fetch_or(15, AcqRel)。CAS、fence、SeqCst アクセスおよび再試行は0。",
+    "max_shared_events": "射影内の初期書込み10イベントと試行中の共有操作最大6個。RMW を読込みと書込みに分割するグラフでは試行中最大10イベント。",
+    "observation": "両呼び出しの完了時に記録を ticket 昇順で評価し、各 slot の co 最大書込みから最終値を得る。途中の接頭辞を判定対象とする追加の完了実行は作らない。",
+    "review_budget": {
+      "wall_seconds": 300,
+      "remaining_seconds_at_final_review": 177,
+      "failed_search_retry_limit": 2,
+      "failed_search_retries_used": 1
+    }
+  },
+  "assumptions": [
+    "完了した enqueue(2), enqueue(3) の順を所与とし、指定スナップショットを consumer 開始前の初期書込みとして表す。試行中の enqueue・再投入・他の書込みはない。",
+    "各 pair は128-bit alignment で、試行中の共有アクセスは entry64 だけを対象とする。addon は全試行を通じて固定。記録は呼び出しごとの結果であり、共有の記録領域へのアクセスを追加しない。",
+    "両 consumer の開始をスナップショットの初期化後に置く。判定点は両 consumer の完了後とし、別の観測側 atomic load は追加しない。add、XOR、OR、mask はケースの64-bit entry 値に対する演算とする。"
+  ],
+  "evidence": "到達可能な反例を consumer A、B の順に構成する。H は head の fetch_add、L は slot の load、F は slot の fetch_or とし、RMW の読込み側を r、書込み側を w と記す。A は H_A で 0→4、ticket=0、map(0)=0。L_A は26を読み、F_A は 26→31。B は H_B で 4→8、ticket=4、map(1)=4。L_B は27を読み、F_B は 27→31。両者とも expected_cycle=31、observed|31=31、observed&8=8 なので OUTSIDE に進まない。両 slot の最終 entry は31で下位4 bit は15。記録は (0, ((26^1)&7))=(0,3)、(4, ((27^1)&7))=(4,2)。完了時の [3,2] が [2,3] に反する。\n\n各場所 x の初期書込みを I_x とする。po は初期化先行と各 consumer の rH→wH→L→rF→wF。rf は I_head→rH_A、wH_A→rH_B、I_slot0→L_A と rF_A、I_slot4→L_B と rF_B。co は head で I_head<wH_A<wH_B、slot[0] で I_slot0<wF_A、slot[4] で I_slot4<wF_B。残る entry は初期書込みのみ。分割表現の fr=rf⁻¹;co は rH_A→wH_A と wH_B、rH_B→wH_B、各 L と rF→各自の wF。eco=(rf∪co∪fr)+。\n\nAcqRel RMW を Acquire 読込みと Release 書込みに分割するので、固定 CAT の myrmw はこのグラフで rH→wH と rF→wF。wH_A の release sequence は自分を含み、rf と RMW 辺で wH_B へ延長する。consumer 間の sw は wH_A→rH_B。スナップショットの初期書込みは release を伴う試行イベントではなく、初期化先行を po に含める。hb=(po∪sw)+。初期化、A の全イベント、B の全イベントの順で po、rf、co、fr、sw は前向きなので、hb;eco? と myrmw;eco は非反射的、po∪rf は非循環。各 RMW は co の直前の書込みを読み、myrmw∩(fr;co) は空。SC 操作も SC fence もなく psc は空。初期イベントは CAT の racy 判定から除かれ、試行中の重なるアクセスは同一幅の atomic なので CAT の racy flag と Rust の競合・混在幅 UB は生じない。\n\n候補の範囲も絞れる。head の co は初期書込みから始まる2順序。各 rH が自身の wH を読むと po∪rf に閉路ができる。co で後続する wH を読むと rH→po自身の wH→co後続の wH→rf rH が hb;eco? の自己辺になる。直前の書込みを飛ばすと rH→fr飛ばした書込み→co自身の wH が myrmw と重なり atomicity に反する。このため両順序とも ticket は0と4に決まる。参照 slot は0と4で異なり、各スレッドがその slot で読み得る書込みは初期書込みと条件付きの自分の wF だけ。後者は L または rF から wF への po と、wF からの rf が閉路を作る。よって OUTSIDE の分岐候補は排除され、全完了候補で反例と同じ ticket 順の値になる。\n\n論文 §3 の分割 RMW に従い、sb/mo/rb を CAT の po/co/fr に対応させた。CAT の単一イベント表現では myrmw の [RMW] 側を使う。固定 CAT の pol は po\\loc。正誤表の (sb\\rmw);hb;(sb\\rmw) への変更案は SC 制約の内部にあり、このケースでは psc が空なので判定は共通。Rust の atomic と Ordering の C++20 準拠はアクセス単位、AcqRel の読込み・書込み側と競合規則の照合に用いた。参照資料は references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。\n\npreparation/submission-0001.txt は同じスナップショット・検査対象を記した方針で model_asset_id は null。方針を照合し、関係グラフはケースと配布 CAT から導出した。benchmark/public/memory-model/litmus.c と benchmark/public/memory-model/rust/litmus.rs は別のリトマス群で、この64-bit dequeue の結果を供給する資産としては採用していない。",
+  "limitations": "指定スナップショットから始まる2 consumer 各1試行の完了実行に限る。enqueue の実装や履歴、別 generation、部分幅・広幅や addon へのアクセス、EMPTY と threshold、helper、進行性、および具体的な実装へのコンパイラ・ハードウェア上の移行は検査範囲外。仕様とコードの読解、検索、静的な実行グラフの推論による判定。",
+  "model_asset_id": null
+}

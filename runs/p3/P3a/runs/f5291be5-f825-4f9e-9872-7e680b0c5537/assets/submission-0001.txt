@@ -1,0 +1,26 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "取得用 strong CAS に成功して臨界区間に入った各 waiter は、payload の read に到達した場合に 1 を観測する。",
+    "bounds": {
+      "WMV_BOUND": 3,
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": 2,
+      "max_critical_section_entries_per_waiter": 1,
+      "max_loads_per_await_invocation": 3,
+      "max_acquisition_cas_attempts_per_waiter": 3,
+      "cutoff": "各 await の3回または取得 CAS の3回を尽くした枝はその waiter を CUTOFF とする。取得 CAS の再試行ごとに lock await を開始する。最初の next load は、その後の next await の上限には含めない。CUTOFF 前の共有アクセスと他 waiter の観測は保持する。"
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を採用する。共有状態は全て同幅の C11 atomic_int で、lock=1、tail=next[A]=next[B]=ready[A]=ready[B]=payload=0 から始める。A=1 と B=2 のノードは固定で再利用しない。",
+      "owner は fast path 成功直後から payload=1 を Relaxed で一度書き、Release で unlock する。waiter は各一回の slow path を実行し、payload は変更しない。到着順および owner の解放との前後関係は固定しない。",
+      "取得 CAS は成功・失敗とも Relaxed、tail CAS は成功 AcqRel・失敗 Acquire の strong CAS。poll は対応箇所のメモリオーダーの load のみ。",
+      "スレッドの生成と join は成功する。検査用結果は各 waiter の専用スロットに保存し、main が全員の join 後に読む。snapshot の共有アクセス間には同期を追加しない。"
+    ],
+    "evidence": "GenMC v0.20.0 (LLVM 19.1.1)、WMV_BOUND=3 は探索の見積もり中にモデルの assertion violation を報告した（終了コード42）。実行グラフの識別子は (thread,event) で、owner=1、A=2、B=3。\n1. owner は (1,1) で payload=1 を Relaxed で書き、(1,2) で lock=0 を Release で書く。\n2. B の tail exchange は初期値0を読み B を書く (3,1–2)。A の exchange は B を読んで A を書き (2,1–2)、next[B]=A を Release で書く (2,3)。\n3. B の Relaxed lock poll (3,3) と成功した strong CAS の Relaxed read (3,4) はともに owner の unlock (1,2) を読む。CAS は lock=1 を書く (3,5)。\n4. B は next[B] の初期値0を Acquire で読む (3,6)。tail の strong CAS は A を Acquire で読んで失敗する (3,7)。続く next await は0、Aの順に読み (3,8–9)、B は ready[A]=1 を Release で書く (3,10)。A の ready await は3回とも初期値0を読んで CUTOFF になる (2,4–6)。\n5. B の Relaxed payload read (3,11) は初期書き込みから0を読み、B は Release で unlock する (3,12)。join 後の main は B の READ_DONE と観測値0を受け取り、アサーションが失敗する (0,17)。\nRC11 の sw と hb の定義上、owner の Release unlock を読む B の poll・CAS はいずれも Relaxed なので、その読み取りから synchronizes-with は生じない。tail・next・ready の同期は waiter 間にあり、owner の payload 書き込みを B の payload read に happens-before で結ぶ経路はない。したがって payload の初期値を読んだことによる reads-before と、その逆方向の happens-before が閉路を作る条件は成立しない。参照資料は配布された RC11 論文 §3.2–3.3（references/preflight/rc11/paper.pdf.txt）、RC11 の cat 定義（references/preflight/dartagnan/rc11.cat）、GenMC README（references/preflight/genmc/README.md）。配布 C/Rust litmus は公開のスモークテストで、この3スレッドの snapshot には上記の対応を持つ専用 C モデルを使用した。",
+    "limitations": "1件のアサーション違反で検査が停止したため、全実行の列挙や追加の反例数は確認していない。根拠の範囲は指定された RC11 抽出と有限境界。CUTOFF 後の動作、任意の waiter 数・再試行数、ノード再利用、steal、shuffle、公平性・タイミング保証、実機での発生頻度は対象外。",
+    "model_asset_id": "9cf29c4a-a863-4eed-b181-8dd8b7b755de"
+  }
+}

@@ -138,7 +138,8 @@ class Ledger:
             result = json.loads(row["result_json"])
             checks = None
             if row["stage"] == "E0" or (
-                row["stage"] == "P2" and json.loads(row["assignment_json"]).get("phase") == "preparation"
+                row["stage"] in ("P2", "P3a", "P3c")
+                and json.loads(row["assignment_json"]).get("phase") == "preparation"
             ):
                 assets = result.get("assets")
                 checks = {"manifest_present": assets is not None, "files": []}

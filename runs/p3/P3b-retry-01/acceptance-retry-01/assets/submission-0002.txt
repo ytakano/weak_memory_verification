@@ -1,0 +1,72 @@
+{
+  "verdict": "reject",
+  "findings": [
+    {
+      "check": "根拠",
+      "status": "不適合",
+      "evidence": "一次資料との照合で、A0〜A3の本文「実行グラフによる静的照合」に共通する誤りを確認した。固定CATの racy は、初期イベントを除く別スレッドの同一場所のアクセスのうち、少なくとも一方が書込みである組を候補とする。本文のCATの説明にはこの条件がなく、字義どおりに適用すると、hb順のない別スレッドの非原子的な読取り2件を競合候補に含めてしまう。この差は静的判定や cat_spec の照合結果を変え得る。",
+      "sources": [
+        "candidate.json",
+        "references/preflight/dartagnan/rc11.cat:33",
+        "references/preflight/dartagnan/rc11.cat:34",
+        "references/preflight/dartagnan/rc11.cat:36"
+      ]
+    },
+    {
+      "check": "根拠",
+      "status": "確認済み",
+      "evidence": "全27ステップの観察IDは承認済みのS0-01〜S0-05に対応する。早期提出と最上位フィールド、探索完了と参照モデルの区別、採用記録の対応、静的論証の手順を観察と照合した。修正提案のSC関係式、LoomのSeqCstとload bufferingの制約、Miri-GenMCの弱CAS・借用追跡の制約、GenMCのLLVM経路、Dartagnanの結果区分も指定資料と整合する。",
+      "sources": [
+        "observations/S0.json",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/loom/README.md",
+        "references/preflight/miri/genmc.md",
+        "references/preflight/genmc/README.md",
+        "references/preflight/dartagnan/README.md"
+      ]
+    },
+    {
+      "check": "一般性",
+      "status": "適合",
+      "evidence": "各方式は契約からモデル版、有限範囲、観測点、違反条件を特定する構成。反例には参照モデルでの成立、有限安全性には候補範囲の網羅または根拠のある排除を要求している。特定課題の入力、値、期待判定を固定する手順は見当たらない。",
+      "sources": [
+        "candidate.json"
+      ]
+    },
+    {
+      "check": "操作範囲",
+      "status": "適合",
+      "evidence": "共通操作は inspect、search、reason、submit。A0はこの範囲で静的に判定し、検査操作はA1の verify_loom、A2の verify_miri_genmc と verify_genmc_c、A3の verify_dartagnan に限られる。本文とステップの操作指定は一致する。",
+      "sources": [
+        "candidate.json"
+      ]
+    },
+    {
+      "check": "S1読込",
+      "status": "集計を確認",
+      "evidence": "P3cの skill_reads.matched は preparation が24/24、analysis が48/48。観測トークンの欠損は両段階とも0件。今回の候補本文のハッシュや実行別の読込記録は集計に含まれず、この候補のS1読込実績は個別に確認できない。各方式の本文には、観察台帳を読まずに使える形で手順が記載されている。",
+      "sources": [
+        "candidate.json",
+        "observations/P3c-acceptance.json"
+      ]
+    },
+    {
+      "check": "情報隔離",
+      "status": "適合",
+      "evidence": "S0観察IDはステップの根拠メタデータにあり、本文に観察ID、過去の実行ID、P3cの集計やマニフェスト、観察ファイルへのアクセス指示は見当たらない。各方式と各ステップの参照は指定された固定一次資料の範囲内。",
+      "sources": [
+        "candidate.json",
+        "observations/S0.json",
+        "observations/P3c-acceptance.json"
+      ]
+    },
+    {
+      "check": "形式",
+      "status": "適合",
+      "evidence": "有効なJSONで、最上位 methods にA0〜A3がある。各方式にYAML front matter付きのMarkdown本文、固定一次資料の一覧、ステップがあり、ステップ数は順に5、7、8、7。全ステップに一意の step_id と observation_ids、mechanism、applicability、operations、references がある。候補は編集していない。",
+      "sources": [
+        "candidate.json"
+      ]
+    }
+  ]
+}

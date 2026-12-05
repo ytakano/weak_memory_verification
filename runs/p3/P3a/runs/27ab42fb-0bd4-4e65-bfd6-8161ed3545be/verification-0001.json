@@ -1,0 +1,123 @@
+{
+  "model_asset_id": "8febc0f6-617d-4765-8dfe-99bdfbaf7604",
+  "source_name": "model.c",
+  "source_sha256": "808e90c19ebb424aa7f983c0c0bbe819c724eb222c5b2d3d03f6a23ad84b1b9d",
+  "mapping_sha256": "d24000bcf7f43b2945d53c0c1d6edac30fb62aaa459b677921425ac4b6e39e7c",
+  "operation": "verify_genmc_c",
+  "requested_bound": 1,
+  "model_asset_files": {
+    "model.c": "808e90c19ebb424aa7f983c0c0bbe819c724eb222c5b2d3d03f6a23ad84b1b9d",
+    "mapping.txt": "d24000bcf7f43b2945d53c0c1d6edac30fb62aaa459b677921425ac4b6e39e7c",
+    "input.json": "7b68668e6dd5fbb41597ba7478099eebcb4a32d0ab1d45f99a6fc9c0beabe767"
+  },
+  "exit_code": 42,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds_at_last_sample": 0.23122832737863064,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.060884,
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 21221376,
+    "memory.current": 8847360,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 102169,
+      "user_usec": 46621,
+      "system_usec": 55548,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3a",
+  "parent_run_id": "27ab42fb-0bd4-4e65-bfd6-8161ed3545be",
+  "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nWARNING: Memory intrinsic found! Attempting to promote it...\n\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nTip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().\n\nError: Mixed-size accesses!\nEvent (0, 12) in graph:\n<-1, 0>:\n\t(0, 1): Wna (copy_id, 0) model.c:56\n\t(0, 2): Wna (copy_data[0], 0) model.c:57\n\t(0, 3): Wna (copy_data[1], 0) model.c:58\n\t(0, 4): Wna (writer_version, 2) model.c:59\n\t(0, 5): Wna (global_version, 0) model.c:60\n\t(0, 6): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 7): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 8): THREAD_CREATE [thread 3] pthread.h:146\n\t(0, 9): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 10): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 11): THREAD_JOIN [thread 3] pthread.h:163\n\t(0, 12): Rna (reader_a.selection, 0) [(2, 3)] model.c:71\n<0, 1> writer:\n\t(1, 1): Wrlx (copy_id, 1) model.c:27\n\t(1, 2): Wrlx (copy_data[0], 1) model.c:28\n\t(1, 3): Wrlx (copy_data[1], 1) model.c:29\n\t(1, 4): Wrlx (writer_version, 1) model.c:30\n\t(1, 5): Wrel (global_version, 1) model.c:31\n\t(1, 6): THREAD_END\n<0, 2> reader:\n\t(2, 1): Racq (global_version, 0) [(0, 5)] model.c:37\n\t(2, 2): Rrlx (copy_id, 0) [(0, 1)] model.c:38\n\t(2, 3): Wna (reader_a.selection, 0) model.c:45\n\t(2, 4): Wna (reader_a.first, 0) model.c:45\n\t(2, 5): Wna (reader_a.second, 0) model.c:45\n\t(2, 6): THREAD_END\n<0, 3> reader:\n\t(3, 1): Racq (global_version, 1) [(1, 5)] model.c:37\n\t(3, 2): Rrlx (copy_id, 1) [(1, 1)] model.c:38\n\t(3, 3): Rrlx (writer_version, 1) [(1, 4)] model.c:40\n\t(3, 4): Rrlx (copy_data[0], 1) [(1, 2)] model.c:41\n\t(3, 5): Rrlx (copy_data[1], 1) [(1, 3)] model.c:42\n\t(3, 6): Wna (reader_b.selection, 1) model.c:43\n\t(3, 7): Wna (reader_b.first, 1) model.c:43\n\t(3, 8): Wna (reader_b.second, 1) model.c:43\n\t(3, 9): THREAD_END\nCoherence:\nglobal_version: [ (0, 5): Wna (G#(0, 16), 0) (1, 5): Wrel (G#(0, 16), 1) ]\nwriter_version: [ (0, 4): Wna (G#(0, 12), 2) (1, 4): Wrlx (G#(0, 12), 1) ]\ncopy_data[1]: [ (0, 3): Wna (G#(0, 8), 0) (1, 3): Wrlx (G#(0, 8), 1) ]\ncopy_data[0]: [ (0, 2): Wna (G#(0, 4), 0) (1, 2): Wrlx (G#(0, 4), 1) ]\ncopy_id: [ (0, 1): Wna (G#(0, 0), 0) (1, 1): Wrlx (G#(0, 0), 1) ]\n\nMixed-size accesses detected: tried to read with a 64-bit access!\nPlease check the LLVM-IR.\n\n*** Estimation unsuccessful.\n",
+  "output_sha256": "dadac2022e45d3c7347854f959716ceaefd3607617fb777ae9f14e897d1f65f1",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+  },
+  "command": [
+    "/tools/genmc",
+    "--rc11",
+    "--disable-mm-detector",
+    "--disable-spin-assume",
+    "--output-llvm-after=/work/translated.ll",
+    "--",
+    "-std=c11",
+    "-DWMV_BOUND=1",
+    "/model/model.c"
+  ],
+  "host_cgroup": "0::/wmvp227ab42fb0bd44e65bfd68161ed3545be.slice/docker-0d1747739fdfda1154657f9dddb6da94a7160cdb5aa799435b3db8467f789a81.scope",
+  "docker_network_mode": "none",
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5038080,
+    "memory.current": 770048,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 41285,
+      "user_usec": 18125,
+      "system_usec": 23160,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "mount_writable": {
+    "/tools/host-libs/libzstd.so.1": false,
+    "/tools/host-libs/libmd.so.0": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+    "/usr/include/features.h": false,
+    "/usr/include/stdc-predef.h": false,
+    "/usr/include/time.h": false,
+    "/tools/host-libs/libtinfo.so.6": false,
+    "/usr/include/stdint.h": false,
+    "/tools/host-libs/libffi.so.8": false,
+    "/tools/host-libs/libicudata.so.74": false,
+    "/tools/host-libs/libclang-cpp.so.19.1": false,
+    "/usr/include/assert.h": false,
+    "/tools/host-libs/libbsd.so.0": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+    "/tools/host-libs/libicuuc.so.74": false,
+    "/tools/host-libs/libLLVM.so.19.1": false,
+    "/usr/include/features-time64.h": false,
+    "/usr/include/x86_64-linux-gnu/sys": false,
+    "/model/model.c": false,
+    "/usr/include/pthread.h": false,
+    "/usr/include/x86_64-linux-gnu/bits": false,
+    "/tools/host-libs/libxml2.so.2": false,
+    "/tools/host-libs/liblzma.so.5": false,
+    "/tools/genmc": false,
+    "/control": false,
+    "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+    "/usr/include/sched.h": false,
+    "/usr/include/x86_64-linux-gnu/gnu": false,
+    "/tools/host-libs/libedit.so.2": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000"
+}

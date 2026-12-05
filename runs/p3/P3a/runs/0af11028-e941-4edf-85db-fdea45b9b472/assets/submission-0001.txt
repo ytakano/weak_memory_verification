@@ -1,0 +1,31 @@
+{
+  "preparation": {
+    "summary": "case.md の P1-8A9J と result-schema.json を確認した。baseline.md の P1-5V2F は class 等値を使い、再リンクで next[last] に succ を書く。割当ケースは NUMA 等値を使い、同じ箇所に curr を書く。配布の C/Rust litmus は別のメモリモデル用の例であるため、case.md から単一スレッドの C モデルを新規作成した。GenMC の公開 README（references/preflight/genmc/README.md）で C 入力の検査方式を確認した。",
+    "model_asset_id": "4af1b2ea-a1ed-4902-af23-ac53a0e1abfd"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A からたどる列に A・B・C・D が各一回だけ現れ、D の next が 0 である。選択された移動候補 C は列に残り、policy 上の非選択ノード B と D の先行順 B→D が保存される。早期 return に至らず 3 訪問を処理し切った場合は CUTOFF を返す。",
+    "bounds": {
+      "snapshot": "P1-8A9J",
+      "shufflers": 1,
+      "phases": 1,
+      "fixed_nodes": 4,
+      "additional_enqueues_during_phase": 0,
+      "WMV_BOUND": 3,
+      "shuffle_visit_limit": 3,
+      "final_list_node_visit_limit": 4,
+      "final_list_terminal_checks": 1,
+      "complete_executions_explored": 1
+    },
+    "assumptions": [
+      "単一再配置役の SC フェーズを疑似コードの順序で実行する。公開済みの固定 ID を用い、ノードの実体移動・再利用やフェーズ中の競合するリンク操作はない。",
+      "初期状態は A→B→C→D→0、tail=D、last=prev=A。NUMA は A=0、B=1、C=0、D=1。policy は固定の NUMA 等値で、D は policy を呼ぶ前に tail ガードで停止する。",
+      "next[prev] から curr を読むたびに走査の訪問を 1 回と数える。3 回目に早期 return のガードが成立した場合も、そのガードで終了する。最終列の検査は再配置走査と別に数える。"
+    ],
+    "evidence": "GenMC v0.20.0（LLVM 19.1.1）を C モデルと WMV_BOUND=3 で実行した。終了コード 0、完了実行 1 件、エラー検出なし。アサーションは訪問上限、CUTOFF と 3 訪問の処理完了との対応、終了列の有効 ID・重複なし・末尾 D・D の next=0、および B が D に先行することを確認する。固定初期状態と固定 policy の下で分岐は一意に決まる。第1訪問は B を選ばず prev=B。第2訪問は C を選び、succ=D として next[B]=D、next[C]=B、next[A]=C をこの順に実行し、last=C、prev=B となる。第3訪問では next[B]=D が tail ガードに該当し、通常 return する。処理完了は 2 訪問で、最終列は A→C→B→D→0。早期 return を通らず 3 訪問を処理した場合の CUTOFF はループ直後の return で確認した。",
+    "limitations": "割当 snapshot の固定 4 ノード、固定 policy、単一 SC フェーズの終了状態に限る。CUTOFF、curr=0、succ=0、選択時の prev=last の各経路はこの初期状態から実行されない。別の初期列、ノード数、policy、フェーズ中の観測や弱メモリ動作、ロックの排他、policy 更新、複数再配置役や競合するリンク更新、追加 enqueue、ロック引継ぎ、ノード再利用には結論を拡張しない。",
+    "model_asset_id": "4af1b2ea-a1ed-4902-af23-ac53a0e1abfd"
+  }
+}

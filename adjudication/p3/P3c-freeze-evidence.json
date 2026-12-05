@@ -1,0 +1,1047 @@
+{
+  "schema_version": 1,
+  "status": "evidence_for_evaluator_freeze_review",
+  "execution_allowed": false,
+  "distribution": "evaluator_only",
+  "pilot_allocation_sha256": {
+    "P3a": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+    "P3c": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4"
+  },
+  "evaluated_skill_manifests_sha256": [
+    "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+  ],
+  "combined_phase_summary": {
+    "preparation": {
+      "assigned": 48,
+      "observed": 48,
+      "definitive_total_obtained": 0,
+      "terminal_reasons": {
+        "BUDGET_EXHAUSTED": 47,
+        "INFRASTRUCTURE_ERROR": 1
+      },
+      "stop_triggers": {
+        "tokens": 47,
+        "unavailable_builtin": 1
+      },
+      "independent_artifact_status": {
+        "missing": 24,
+        "rejected": 24
+      },
+      "reached_count": 47,
+      "reached_share_assigned": 0.9791666666666666,
+      "reached_run_ids": [
+        "0b7b1e95-ab43-4761-8663-d8f7b2b1b618",
+        "0ebbae3f-d36c-4d9d-81b9-c0f08c08727e",
+        "1444287b-42c4-49a7-8980-826ef0e9dd34",
+        "19d2b775-78a2-4ec1-83e8-b36577b2b559",
+        "2960fd9b-9c98-4784-bc1f-d08177ecb50e",
+        "41421847-a6f8-48d7-b440-71cd2726f303",
+        "42de9476-2d9a-4c79-bb43-2f545c88b279",
+        "5d1b1637-916c-489e-8c01-ff51725d4893",
+        "5e312339-758c-4c2c-910f-60b5bcc0e018",
+        "710f7611-8896-4ef1-8955-ed8637abaae0",
+        "7f9f4562-0a0b-4660-8378-4aaf7f20462c",
+        "85e0bc7c-6413-4812-b96e-3ac34012f573",
+        "91276584-fe69-4314-a55c-1431fa26c678",
+        "a73bd974-dff3-4978-81be-f61bdbf7fcac",
+        "b06bad10-d0ef-4537-914c-07abccdec9d0",
+        "b3572ca9-cc76-4b9a-a3f9-50b567e0dc1f",
+        "b51f644a-ee59-4850-80d3-573874e32b0d",
+        "bf552cfe-b244-4b46-9934-e92fbc79f29b",
+        "c6dcc2e3-dcc5-4401-b1f8-18da207d0676",
+        "dce5aa8a-4aaa-4dc2-9afb-e4d73c4ebc66",
+        "e5178b1e-8884-41b7-aa42-b1730560f505",
+        "f5d1fd31-b347-4661-987d-1908ff014be1",
+        "f8d789ed-1851-4638-b8ce-a2438eb0bf19",
+        "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4",
+        "222ffaa8-6b04-4880-a268-4b7412189369",
+        "2659e377-b16f-4f8a-b971-97886419ce39",
+        "2bfb0ce9-e82b-4a59-a7ee-23111409455f",
+        "2d3933db-b32c-4269-90dc-b01dab3fd39b",
+        "43bc2668-4b69-4349-bafa-63349129a3d1",
+        "44619891-b1b2-4625-abc3-b18c9a8ab619",
+        "4466fb5e-b081-4727-83a6-0d72d5251efd",
+        "460aa86e-8bb1-4f40-aec7-70d57d284481",
+        "480616e4-a069-4c0e-a963-5f81a7c18739",
+        "56ba6553-9568-4f3e-a4d1-358732b03dcb",
+        "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00",
+        "61b32495-7f6b-43ca-9c8e-1735d7530129",
+        "67a905c6-d5c7-47d8-a42c-221340500b65",
+        "8738fab9-f42d-4afb-81ed-e9984381070c",
+        "8f05de24-5f0a-4470-bc57-a2ec566c4600",
+        "94b8bc76-f033-4e43-9ceb-dea02e369d64",
+        "afc46ed2-0819-4c74-96dd-001ab5457568",
+        "be92dce2-6c87-4a7c-991d-6ff49d5aa52e",
+        "c2206c4b-46dd-4e4d-8f19-007dd7fca2bc",
+        "cbf16023-6e69-493e-b582-1f001a176299",
+        "e616a355-cc05-477d-be17-d56f69bf6fbd",
+        "ece97185-d359-4e71-9044-99f8d3de60f8",
+        "f89b4001-a77d-40d1-9d81-a47d69036416"
+      ],
+      "maximum_observed_tokens": 92834,
+      "maximum_observed_run_ids": [
+        "f5d1fd31-b347-4661-987d-1908ff014be1"
+      ],
+      "overrun_tokens_by_run_id": {
+        "0b7b1e95-ab43-4761-8663-d8f7b2b1b618": 15349,
+        "0ebbae3f-d36c-4d9d-81b9-c0f08c08727e": 11865,
+        "1444287b-42c4-49a7-8980-826ef0e9dd34": 4604,
+        "19d2b775-78a2-4ec1-83e8-b36577b2b559": 13289,
+        "2960fd9b-9c98-4784-bc1f-d08177ecb50e": 9889,
+        "41421847-a6f8-48d7-b440-71cd2726f303": 3973,
+        "42de9476-2d9a-4c79-bb43-2f545c88b279": 6216,
+        "5d1b1637-916c-489e-8c01-ff51725d4893": 4933,
+        "5e312339-758c-4c2c-910f-60b5bcc0e018": 22739,
+        "710f7611-8896-4ef1-8955-ed8637abaae0": 1158,
+        "7f9f4562-0a0b-4660-8378-4aaf7f20462c": 19786,
+        "85e0bc7c-6413-4812-b96e-3ac34012f573": 8753,
+        "91276584-fe69-4314-a55c-1431fa26c678": 22489,
+        "a73bd974-dff3-4978-81be-f61bdbf7fcac": 19158,
+        "b06bad10-d0ef-4537-914c-07abccdec9d0": 2328,
+        "b3572ca9-cc76-4b9a-a3f9-50b567e0dc1f": 1029,
+        "b51f644a-ee59-4850-80d3-573874e32b0d": 23177,
+        "bf552cfe-b244-4b46-9934-e92fbc79f29b": 4062,
+        "c6dcc2e3-dcc5-4401-b1f8-18da207d0676": 5793,
+        "dce5aa8a-4aaa-4dc2-9afb-e4d73c4ebc66": 9623,
+        "e5178b1e-8884-41b7-aa42-b1730560f505": 6927,
+        "f5d1fd31-b347-4661-987d-1908ff014be1": 27834,
+        "f8d789ed-1851-4638-b8ce-a2438eb0bf19": 2302,
+        "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4": 20525,
+        "222ffaa8-6b04-4880-a268-4b7412189369": 21052,
+        "2659e377-b16f-4f8a-b971-97886419ce39": 22640,
+        "2bfb0ce9-e82b-4a59-a7ee-23111409455f": 14039,
+        "2d3933db-b32c-4269-90dc-b01dab3fd39b": 18343,
+        "43bc2668-4b69-4349-bafa-63349129a3d1": 4238,
+        "44619891-b1b2-4625-abc3-b18c9a8ab619": 21421,
+        "4466fb5e-b081-4727-83a6-0d72d5251efd": 19998,
+        "460aa86e-8bb1-4f40-aec7-70d57d284481": 12720,
+        "480616e4-a069-4c0e-a963-5f81a7c18739": 20131,
+        "56ba6553-9568-4f3e-a4d1-358732b03dcb": 2237,
+        "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00": 23145,
+        "61b32495-7f6b-43ca-9c8e-1735d7530129": 23801,
+        "67a905c6-d5c7-47d8-a42c-221340500b65": 20677,
+        "8738fab9-f42d-4afb-81ed-e9984381070c": 16861,
+        "8f05de24-5f0a-4470-bc57-a2ec566c4600": 14646,
+        "94b8bc76-f033-4e43-9ceb-dea02e369d64": 17378,
+        "afc46ed2-0819-4c74-96dd-001ab5457568": 12849,
+        "be92dce2-6c87-4a7c-991d-6ff49d5aa52e": 12080,
+        "c2206c4b-46dd-4e4d-8f19-007dd7fca2bc": 19194,
+        "cbf16023-6e69-493e-b582-1f001a176299": 21296,
+        "e616a355-cc05-477d-be17-d56f69bf6fbd": 16535,
+        "ece97185-d359-4e71-9044-99f8d3de60f8": 19332,
+        "f89b4001-a77d-40d1-9d81-a47d69036416": 20905
+      },
+      "median_elapsed_seconds": 25.845106267370284,
+      "elapsed_seconds_observed": 48
+    },
+    "analysis": {
+      "assigned": 96,
+      "observed": 96,
+      "definitive_total_obtained": 0,
+      "terminal_reasons": {
+        "BUDGET_EXHAUSTED": 66,
+        "REVIEW_COMPLETED": 29,
+        "INFRASTRUCTURE_ERROR": 1
+      },
+      "stop_triggers": {
+        "tokens": 66,
+        "none": 29,
+        "verification": 1
+      },
+      "independent_artifact_status": {
+        "accepted": 70,
+        "missing": 8,
+        "rejected": 18
+      },
+      "reached_count": 66,
+      "reached_share_assigned": 0.6875,
+      "reached_run_ids": [
+        "0616f992-4cd7-4441-8542-c247cc3d2422",
+        "0e7f07ab-feb4-462d-b023-2b730d11474b",
+        "1c710d0d-fd93-4ff1-9938-acc90e55e7b7",
+        "1d8d1caa-5e65-49bb-b768-044b118ad2d0",
+        "27ab42fb-0bd4-4e65-bfd6-8161ed3545be",
+        "2e7ac0f8-edc6-4fd5-9c47-4942d13cd327",
+        "4582e35a-106e-485f-a2e0-2e1556282733",
+        "46ca6e00-d564-4a9d-8abf-1869238f36bb",
+        "534559c1-7b3f-4e79-91c1-f60aa39d4ed8",
+        "5a995187-02cf-4b4e-bdff-c5f2cf4fcaf0",
+        "7003b8c3-71d8-4dda-b648-6f69c637bc0a",
+        "771c7b20-df9d-4058-a61b-b10a193af836",
+        "7a06d858-f72e-495c-8449-6ba9c2dae371",
+        "80b879af-5a97-4027-bbb1-a2e2d01f80c6",
+        "8fe4016f-a6e3-4018-a8dd-8b583c002d02",
+        "b1109298-d7e1-442d-9656-e17779e84a4e",
+        "c2eda38f-7535-4ad9-93b3-0ecf6f762fce",
+        "c69a519d-876a-44ce-8862-061d211cc568",
+        "d0e008c4-efe9-4ad4-aa0a-df2b57153537",
+        "e9e37465-f757-4dca-b470-b5f562f01d9a",
+        "f39cb826-0a20-4fb1-93cd-1b6939118de3",
+        "02363cc6-3754-4788-9178-d0efd1afbf52",
+        "05cf09e5-25ff-41c3-ae60-4f32347c74a1",
+        "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+        "0c76d2e7-4b23-447f-af78-ed3623334051",
+        "1228baea-1e97-4ebe-87ea-5add5ba99f32",
+        "1cfe2e60-3589-4f74-a726-e8e8c3a6a606",
+        "295e5120-5aee-49f2-8dd8-54c73f203b66",
+        "2f20f437-4f99-48d9-8281-75b6699f9cc0",
+        "31295611-eac2-4450-a293-c3b97eb5417a",
+        "37703b6a-d9b3-464a-a598-3712ad7092da",
+        "50fafdfd-333f-4b73-afe9-a025a9419549",
+        "589d74db-0531-42bf-a56d-41c0e7e4e21b",
+        "59358cfa-87da-4250-aae4-1981f49616c7",
+        "62b7cd54-b5e6-4ef7-a2b7-40f152d1da02",
+        "6bc86da3-3443-458e-a7ab-19c864a14ab2",
+        "6e5dfc6c-9b88-4024-a512-f737272d6339",
+        "6ec1dbc1-af10-44dc-a9c9-7f3e361a702e",
+        "70f0bad8-a649-4d69-94aa-22e3e27e8a37",
+        "7103bbfc-9aea-4cd2-88a4-e988639732d8",
+        "73ac557c-b7a8-43cf-894e-8f7a2321f37a",
+        "7500fff9-4db0-486d-a873-3f92ba8e934d",
+        "8497cda2-7799-499b-aece-2e36fe871dce",
+        "849a3076-bfc9-4e94-bd64-1a8cf0824c7c",
+        "852ccbbb-74ad-40dd-9457-87e0922a9f21",
+        "8580b6d2-c0c8-40e6-896b-5702f107ec31",
+        "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8",
+        "8ec9bac9-beef-4e5e-be75-12a228f644f4",
+        "8fe6f364-3d53-44b2-937a-368ac4b8f6c9",
+        "98c15b70-5361-464c-a0fb-6207aa4b7fcf",
+        "9c5cef41-0af3-40e9-a22d-004396636344",
+        "9e939b8e-767a-44a7-8a63-026985f48ce1",
+        "c488fd51-3bb5-4752-95cc-929926aaed5f",
+        "d08db269-ace4-404a-af6d-466646e2a6bf",
+        "d168d8b1-3a39-4def-bb60-cd17003b87ce",
+        "d695d612-6c15-4cb6-825a-2b2f018223f4",
+        "e0a381b0-97b7-4d4a-93e2-bb7660d59c13",
+        "e29c5345-824e-4cf9-9e5d-09ec040310e9",
+        "e8b4a4bc-479d-4db8-8a5e-248a6f85b704",
+        "e8f630b0-4126-4d76-9286-2a7737b814c5",
+        "f2b229de-4b60-49cd-8485-14b9afbaa89e",
+        "f42ca854-d966-4706-90b6-b45287370522",
+        "f4a39d0f-1e5a-477b-b270-260e6731a741",
+        "f69be1d7-6af5-415e-815e-b2a72552760f",
+        "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984",
+        "ffb8b7ca-42d5-4c7b-abcf-ffe37c21ad1f"
+      ],
+      "maximum_observed_tokens": 258071,
+      "maximum_observed_run_ids": [
+        "31295611-eac2-4450-a293-c3b97eb5417a"
+      ],
+      "overrun_tokens_by_run_id": {
+        "0616f992-4cd7-4441-8542-c247cc3d2422": 6029,
+        "0e7f07ab-feb4-462d-b023-2b730d11474b": 25530,
+        "1c710d0d-fd93-4ff1-9938-acc90e55e7b7": 27916,
+        "1d8d1caa-5e65-49bb-b768-044b118ad2d0": 23567,
+        "27ab42fb-0bd4-4e65-bfd6-8161ed3545be": 22032,
+        "2e7ac0f8-edc6-4fd5-9c47-4942d13cd327": 4275,
+        "4582e35a-106e-485f-a2e0-2e1556282733": 28843,
+        "46ca6e00-d564-4a9d-8abf-1869238f36bb": 16202,
+        "534559c1-7b3f-4e79-91c1-f60aa39d4ed8": 1598,
+        "5a995187-02cf-4b4e-bdff-c5f2cf4fcaf0": 9992,
+        "7003b8c3-71d8-4dda-b648-6f69c637bc0a": 204,
+        "771c7b20-df9d-4058-a61b-b10a193af836": 640,
+        "7a06d858-f72e-495c-8449-6ba9c2dae371": 5498,
+        "80b879af-5a97-4027-bbb1-a2e2d01f80c6": 12465,
+        "8fe4016f-a6e3-4018-a8dd-8b583c002d02": 12621,
+        "b1109298-d7e1-442d-9656-e17779e84a4e": 30084,
+        "c2eda38f-7535-4ad9-93b3-0ecf6f762fce": 11097,
+        "c69a519d-876a-44ce-8862-061d211cc568": 454,
+        "d0e008c4-efe9-4ad4-aa0a-df2b57153537": 6203,
+        "e9e37465-f757-4dca-b470-b5f562f01d9a": 12605,
+        "f39cb826-0a20-4fb1-93cd-1b6939118de3": 28912,
+        "02363cc6-3754-4788-9178-d0efd1afbf52": 3734,
+        "05cf09e5-25ff-41c3-ae60-4f32347c74a1": 14382,
+        "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18": 14460,
+        "0c76d2e7-4b23-447f-af78-ed3623334051": 28764,
+        "1228baea-1e97-4ebe-87ea-5add5ba99f32": 12340,
+        "1cfe2e60-3589-4f74-a726-e8e8c3a6a606": 26271,
+        "295e5120-5aee-49f2-8dd8-54c73f203b66": 33454,
+        "2f20f437-4f99-48d9-8281-75b6699f9cc0": 35350,
+        "31295611-eac2-4450-a293-c3b97eb5417a": 46071,
+        "37703b6a-d9b3-464a-a598-3712ad7092da": 19668,
+        "50fafdfd-333f-4b73-afe9-a025a9419549": 29075,
+        "589d74db-0531-42bf-a56d-41c0e7e4e21b": 15476,
+        "59358cfa-87da-4250-aae4-1981f49616c7": 701,
+        "62b7cd54-b5e6-4ef7-a2b7-40f152d1da02": 25972,
+        "6bc86da3-3443-458e-a7ab-19c864a14ab2": 27984,
+        "6e5dfc6c-9b88-4024-a512-f737272d6339": 8456,
+        "6ec1dbc1-af10-44dc-a9c9-7f3e361a702e": 26572,
+        "70f0bad8-a649-4d69-94aa-22e3e27e8a37": 39795,
+        "7103bbfc-9aea-4cd2-88a4-e988639732d8": 1434,
+        "73ac557c-b7a8-43cf-894e-8f7a2321f37a": 17637,
+        "7500fff9-4db0-486d-a873-3f92ba8e934d": 20444,
+        "8497cda2-7799-499b-aece-2e36fe871dce": 15407,
+        "849a3076-bfc9-4e94-bd64-1a8cf0824c7c": 603,
+        "852ccbbb-74ad-40dd-9457-87e0922a9f21": 36075,
+        "8580b6d2-c0c8-40e6-896b-5702f107ec31": 24794,
+        "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8": 4851,
+        "8ec9bac9-beef-4e5e-be75-12a228f644f4": 19450,
+        "8fe6f364-3d53-44b2-937a-368ac4b8f6c9": 10105,
+        "98c15b70-5361-464c-a0fb-6207aa4b7fcf": 20548,
+        "9c5cef41-0af3-40e9-a22d-004396636344": 37992,
+        "9e939b8e-767a-44a7-8a63-026985f48ce1": 4585,
+        "c488fd51-3bb5-4752-95cc-929926aaed5f": 2323,
+        "d08db269-ace4-404a-af6d-466646e2a6bf": 5055,
+        "d168d8b1-3a39-4def-bb60-cd17003b87ce": 32177,
+        "d695d612-6c15-4cb6-825a-2b2f018223f4": 32121,
+        "e0a381b0-97b7-4d4a-93e2-bb7660d59c13": 36235,
+        "e29c5345-824e-4cf9-9e5d-09ec040310e9": 3431,
+        "e8b4a4bc-479d-4db8-8a5e-248a6f85b704": 2235,
+        "e8f630b0-4126-4d76-9286-2a7737b814c5": 20970,
+        "f2b229de-4b60-49cd-8485-14b9afbaa89e": 19377,
+        "f42ca854-d966-4706-90b6-b45287370522": 15933,
+        "f4a39d0f-1e5a-477b-b270-260e6731a741": 33003,
+        "f69be1d7-6af5-415e-815e-b2a72552760f": 30621,
+        "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984": 20578,
+        "ffb8b7ca-42d5-4c7b-abcf-ffe37c21ad1f": 183
+      },
+      "median_elapsed_seconds": 122.40552180167288,
+      "elapsed_seconds_observed": 96
+    }
+  },
+  "stage_phase_summary": {
+    "P3a": {
+      "preparation": {
+        "assigned": 24,
+        "observed": 24,
+        "definitive_total_obtained": 0,
+        "terminal_reasons": {
+          "BUDGET_EXHAUSTED": 23,
+          "INFRASTRUCTURE_ERROR": 1
+        },
+        "stop_triggers": {
+          "tokens": 23,
+          "unavailable_builtin": 1
+        },
+        "independent_artifact_status": {
+          "missing": 24
+        },
+        "reached_count": 23,
+        "reached_share_assigned": 0.9583333333333334,
+        "reached_run_ids": [
+          "0b7b1e95-ab43-4761-8663-d8f7b2b1b618",
+          "0ebbae3f-d36c-4d9d-81b9-c0f08c08727e",
+          "1444287b-42c4-49a7-8980-826ef0e9dd34",
+          "19d2b775-78a2-4ec1-83e8-b36577b2b559",
+          "2960fd9b-9c98-4784-bc1f-d08177ecb50e",
+          "41421847-a6f8-48d7-b440-71cd2726f303",
+          "42de9476-2d9a-4c79-bb43-2f545c88b279",
+          "5d1b1637-916c-489e-8c01-ff51725d4893",
+          "5e312339-758c-4c2c-910f-60b5bcc0e018",
+          "710f7611-8896-4ef1-8955-ed8637abaae0",
+          "7f9f4562-0a0b-4660-8378-4aaf7f20462c",
+          "85e0bc7c-6413-4812-b96e-3ac34012f573",
+          "91276584-fe69-4314-a55c-1431fa26c678",
+          "a73bd974-dff3-4978-81be-f61bdbf7fcac",
+          "b06bad10-d0ef-4537-914c-07abccdec9d0",
+          "b3572ca9-cc76-4b9a-a3f9-50b567e0dc1f",
+          "b51f644a-ee59-4850-80d3-573874e32b0d",
+          "bf552cfe-b244-4b46-9934-e92fbc79f29b",
+          "c6dcc2e3-dcc5-4401-b1f8-18da207d0676",
+          "dce5aa8a-4aaa-4dc2-9afb-e4d73c4ebc66",
+          "e5178b1e-8884-41b7-aa42-b1730560f505",
+          "f5d1fd31-b347-4661-987d-1908ff014be1",
+          "f8d789ed-1851-4638-b8ce-a2438eb0bf19"
+        ],
+        "maximum_observed_tokens": 92834,
+        "maximum_observed_run_ids": [
+          "f5d1fd31-b347-4661-987d-1908ff014be1"
+        ],
+        "overrun_tokens_by_run_id": {
+          "0b7b1e95-ab43-4761-8663-d8f7b2b1b618": 15349,
+          "0ebbae3f-d36c-4d9d-81b9-c0f08c08727e": 11865,
+          "1444287b-42c4-49a7-8980-826ef0e9dd34": 4604,
+          "19d2b775-78a2-4ec1-83e8-b36577b2b559": 13289,
+          "2960fd9b-9c98-4784-bc1f-d08177ecb50e": 9889,
+          "41421847-a6f8-48d7-b440-71cd2726f303": 3973,
+          "42de9476-2d9a-4c79-bb43-2f545c88b279": 6216,
+          "5d1b1637-916c-489e-8c01-ff51725d4893": 4933,
+          "5e312339-758c-4c2c-910f-60b5bcc0e018": 22739,
+          "710f7611-8896-4ef1-8955-ed8637abaae0": 1158,
+          "7f9f4562-0a0b-4660-8378-4aaf7f20462c": 19786,
+          "85e0bc7c-6413-4812-b96e-3ac34012f573": 8753,
+          "91276584-fe69-4314-a55c-1431fa26c678": 22489,
+          "a73bd974-dff3-4978-81be-f61bdbf7fcac": 19158,
+          "b06bad10-d0ef-4537-914c-07abccdec9d0": 2328,
+          "b3572ca9-cc76-4b9a-a3f9-50b567e0dc1f": 1029,
+          "b51f644a-ee59-4850-80d3-573874e32b0d": 23177,
+          "bf552cfe-b244-4b46-9934-e92fbc79f29b": 4062,
+          "c6dcc2e3-dcc5-4401-b1f8-18da207d0676": 5793,
+          "dce5aa8a-4aaa-4dc2-9afb-e4d73c4ebc66": 9623,
+          "e5178b1e-8884-41b7-aa42-b1730560f505": 6927,
+          "f5d1fd31-b347-4661-987d-1908ff014be1": 27834,
+          "f8d789ed-1851-4638-b8ce-a2438eb0bf19": 2302
+        },
+        "median_elapsed_seconds": 66.22664489317685,
+        "elapsed_seconds_observed": 24
+      },
+      "analysis": {
+        "assigned": 48,
+        "observed": 48,
+        "definitive_total_obtained": 0,
+        "terminal_reasons": {
+          "BUDGET_EXHAUSTED": 21,
+          "REVIEW_COMPLETED": 27
+        },
+        "stop_triggers": {
+          "tokens": 21,
+          "none": 27
+        },
+        "independent_artifact_status": {
+          "accepted": 40,
+          "missing": 8
+        },
+        "reached_count": 21,
+        "reached_share_assigned": 0.4375,
+        "reached_run_ids": [
+          "0616f992-4cd7-4441-8542-c247cc3d2422",
+          "0e7f07ab-feb4-462d-b023-2b730d11474b",
+          "1c710d0d-fd93-4ff1-9938-acc90e55e7b7",
+          "1d8d1caa-5e65-49bb-b768-044b118ad2d0",
+          "27ab42fb-0bd4-4e65-bfd6-8161ed3545be",
+          "2e7ac0f8-edc6-4fd5-9c47-4942d13cd327",
+          "4582e35a-106e-485f-a2e0-2e1556282733",
+          "46ca6e00-d564-4a9d-8abf-1869238f36bb",
+          "534559c1-7b3f-4e79-91c1-f60aa39d4ed8",
+          "5a995187-02cf-4b4e-bdff-c5f2cf4fcaf0",
+          "7003b8c3-71d8-4dda-b648-6f69c637bc0a",
+          "771c7b20-df9d-4058-a61b-b10a193af836",
+          "7a06d858-f72e-495c-8449-6ba9c2dae371",
+          "80b879af-5a97-4027-bbb1-a2e2d01f80c6",
+          "8fe4016f-a6e3-4018-a8dd-8b583c002d02",
+          "b1109298-d7e1-442d-9656-e17779e84a4e",
+          "c2eda38f-7535-4ad9-93b3-0ecf6f762fce",
+          "c69a519d-876a-44ce-8862-061d211cc568",
+          "d0e008c4-efe9-4ad4-aa0a-df2b57153537",
+          "e9e37465-f757-4dca-b470-b5f562f01d9a",
+          "f39cb826-0a20-4fb1-93cd-1b6939118de3"
+        ],
+        "maximum_observed_tokens": 242084,
+        "maximum_observed_run_ids": [
+          "b1109298-d7e1-442d-9656-e17779e84a4e"
+        ],
+        "overrun_tokens_by_run_id": {
+          "0616f992-4cd7-4441-8542-c247cc3d2422": 6029,
+          "0e7f07ab-feb4-462d-b023-2b730d11474b": 25530,
+          "1c710d0d-fd93-4ff1-9938-acc90e55e7b7": 27916,
+          "1d8d1caa-5e65-49bb-b768-044b118ad2d0": 23567,
+          "27ab42fb-0bd4-4e65-bfd6-8161ed3545be": 22032,
+          "2e7ac0f8-edc6-4fd5-9c47-4942d13cd327": 4275,
+          "4582e35a-106e-485f-a2e0-2e1556282733": 28843,
+          "46ca6e00-d564-4a9d-8abf-1869238f36bb": 16202,
+          "534559c1-7b3f-4e79-91c1-f60aa39d4ed8": 1598,
+          "5a995187-02cf-4b4e-bdff-c5f2cf4fcaf0": 9992,
+          "7003b8c3-71d8-4dda-b648-6f69c637bc0a": 204,
+          "771c7b20-df9d-4058-a61b-b10a193af836": 640,
+          "7a06d858-f72e-495c-8449-6ba9c2dae371": 5498,
+          "80b879af-5a97-4027-bbb1-a2e2d01f80c6": 12465,
+          "8fe4016f-a6e3-4018-a8dd-8b583c002d02": 12621,
+          "b1109298-d7e1-442d-9656-e17779e84a4e": 30084,
+          "c2eda38f-7535-4ad9-93b3-0ecf6f762fce": 11097,
+          "c69a519d-876a-44ce-8862-061d211cc568": 454,
+          "d0e008c4-efe9-4ad4-aa0a-df2b57153537": 6203,
+          "e9e37465-f757-4dca-b470-b5f562f01d9a": 12605,
+          "f39cb826-0a20-4fb1-93cd-1b6939118de3": 28912
+        },
+        "median_elapsed_seconds": 105.43162081204355,
+        "elapsed_seconds_observed": 48
+      }
+    },
+    "P3c": {
+      "preparation": {
+        "assigned": 24,
+        "observed": 24,
+        "definitive_total_obtained": 0,
+        "terminal_reasons": {
+          "BUDGET_EXHAUSTED": 24
+        },
+        "stop_triggers": {
+          "tokens": 24
+        },
+        "independent_artifact_status": {
+          "rejected": 24
+        },
+        "reached_count": 24,
+        "reached_share_assigned": 1.0,
+        "reached_run_ids": [
+          "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4",
+          "222ffaa8-6b04-4880-a268-4b7412189369",
+          "2659e377-b16f-4f8a-b971-97886419ce39",
+          "2bfb0ce9-e82b-4a59-a7ee-23111409455f",
+          "2d3933db-b32c-4269-90dc-b01dab3fd39b",
+          "43bc2668-4b69-4349-bafa-63349129a3d1",
+          "44619891-b1b2-4625-abc3-b18c9a8ab619",
+          "4466fb5e-b081-4727-83a6-0d72d5251efd",
+          "460aa86e-8bb1-4f40-aec7-70d57d284481",
+          "480616e4-a069-4c0e-a963-5f81a7c18739",
+          "56ba6553-9568-4f3e-a4d1-358732b03dcb",
+          "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00",
+          "61b32495-7f6b-43ca-9c8e-1735d7530129",
+          "67a905c6-d5c7-47d8-a42c-221340500b65",
+          "8738fab9-f42d-4afb-81ed-e9984381070c",
+          "8f05de24-5f0a-4470-bc57-a2ec566c4600",
+          "94b8bc76-f033-4e43-9ceb-dea02e369d64",
+          "afc46ed2-0819-4c74-96dd-001ab5457568",
+          "be92dce2-6c87-4a7c-991d-6ff49d5aa52e",
+          "c2206c4b-46dd-4e4d-8f19-007dd7fca2bc",
+          "cbf16023-6e69-493e-b582-1f001a176299",
+          "e616a355-cc05-477d-be17-d56f69bf6fbd",
+          "ece97185-d359-4e71-9044-99f8d3de60f8",
+          "f89b4001-a77d-40d1-9d81-a47d69036416"
+        ],
+        "maximum_observed_tokens": 88801,
+        "maximum_observed_run_ids": [
+          "61b32495-7f6b-43ca-9c8e-1735d7530129"
+        ],
+        "overrun_tokens_by_run_id": {
+          "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4": 20525,
+          "222ffaa8-6b04-4880-a268-4b7412189369": 21052,
+          "2659e377-b16f-4f8a-b971-97886419ce39": 22640,
+          "2bfb0ce9-e82b-4a59-a7ee-23111409455f": 14039,
+          "2d3933db-b32c-4269-90dc-b01dab3fd39b": 18343,
+          "43bc2668-4b69-4349-bafa-63349129a3d1": 4238,
+          "44619891-b1b2-4625-abc3-b18c9a8ab619": 21421,
+          "4466fb5e-b081-4727-83a6-0d72d5251efd": 19998,
+          "460aa86e-8bb1-4f40-aec7-70d57d284481": 12720,
+          "480616e4-a069-4c0e-a963-5f81a7c18739": 20131,
+          "56ba6553-9568-4f3e-a4d1-358732b03dcb": 2237,
+          "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00": 23145,
+          "61b32495-7f6b-43ca-9c8e-1735d7530129": 23801,
+          "67a905c6-d5c7-47d8-a42c-221340500b65": 20677,
+          "8738fab9-f42d-4afb-81ed-e9984381070c": 16861,
+          "8f05de24-5f0a-4470-bc57-a2ec566c4600": 14646,
+          "94b8bc76-f033-4e43-9ceb-dea02e369d64": 17378,
+          "afc46ed2-0819-4c74-96dd-001ab5457568": 12849,
+          "be92dce2-6c87-4a7c-991d-6ff49d5aa52e": 12080,
+          "c2206c4b-46dd-4e4d-8f19-007dd7fca2bc": 19194,
+          "cbf16023-6e69-493e-b582-1f001a176299": 21296,
+          "e616a355-cc05-477d-be17-d56f69bf6fbd": 16535,
+          "ece97185-d359-4e71-9044-99f8d3de60f8": 19332,
+          "f89b4001-a77d-40d1-9d81-a47d69036416": 20905
+        },
+        "median_elapsed_seconds": 23.99250515922904,
+        "elapsed_seconds_observed": 24
+      },
+      "analysis": {
+        "assigned": 48,
+        "observed": 48,
+        "definitive_total_obtained": 0,
+        "terminal_reasons": {
+          "BUDGET_EXHAUSTED": 45,
+          "REVIEW_COMPLETED": 2,
+          "INFRASTRUCTURE_ERROR": 1
+        },
+        "stop_triggers": {
+          "tokens": 45,
+          "none": 2,
+          "verification": 1
+        },
+        "independent_artifact_status": {
+          "accepted": 30,
+          "rejected": 18
+        },
+        "reached_count": 45,
+        "reached_share_assigned": 0.9375,
+        "reached_run_ids": [
+          "02363cc6-3754-4788-9178-d0efd1afbf52",
+          "05cf09e5-25ff-41c3-ae60-4f32347c74a1",
+          "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+          "0c76d2e7-4b23-447f-af78-ed3623334051",
+          "1228baea-1e97-4ebe-87ea-5add5ba99f32",
+          "1cfe2e60-3589-4f74-a726-e8e8c3a6a606",
+          "295e5120-5aee-49f2-8dd8-54c73f203b66",
+          "2f20f437-4f99-48d9-8281-75b6699f9cc0",
+          "31295611-eac2-4450-a293-c3b97eb5417a",
+          "37703b6a-d9b3-464a-a598-3712ad7092da",
+          "50fafdfd-333f-4b73-afe9-a025a9419549",
+          "589d74db-0531-42bf-a56d-41c0e7e4e21b",
+          "59358cfa-87da-4250-aae4-1981f49616c7",
+          "62b7cd54-b5e6-4ef7-a2b7-40f152d1da02",
+          "6bc86da3-3443-458e-a7ab-19c864a14ab2",
+          "6e5dfc6c-9b88-4024-a512-f737272d6339",
+          "6ec1dbc1-af10-44dc-a9c9-7f3e361a702e",
+          "70f0bad8-a649-4d69-94aa-22e3e27e8a37",
+          "7103bbfc-9aea-4cd2-88a4-e988639732d8",
+          "73ac557c-b7a8-43cf-894e-8f7a2321f37a",
+          "7500fff9-4db0-486d-a873-3f92ba8e934d",
+          "8497cda2-7799-499b-aece-2e36fe871dce",
+          "849a3076-bfc9-4e94-bd64-1a8cf0824c7c",
+          "852ccbbb-74ad-40dd-9457-87e0922a9f21",
+          "8580b6d2-c0c8-40e6-896b-5702f107ec31",
+          "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8",
+          "8ec9bac9-beef-4e5e-be75-12a228f644f4",
+          "8fe6f364-3d53-44b2-937a-368ac4b8f6c9",
+          "98c15b70-5361-464c-a0fb-6207aa4b7fcf",
+          "9c5cef41-0af3-40e9-a22d-004396636344",
+          "9e939b8e-767a-44a7-8a63-026985f48ce1",
+          "c488fd51-3bb5-4752-95cc-929926aaed5f",
+          "d08db269-ace4-404a-af6d-466646e2a6bf",
+          "d168d8b1-3a39-4def-bb60-cd17003b87ce",
+          "d695d612-6c15-4cb6-825a-2b2f018223f4",
+          "e0a381b0-97b7-4d4a-93e2-bb7660d59c13",
+          "e29c5345-824e-4cf9-9e5d-09ec040310e9",
+          "e8b4a4bc-479d-4db8-8a5e-248a6f85b704",
+          "e8f630b0-4126-4d76-9286-2a7737b814c5",
+          "f2b229de-4b60-49cd-8485-14b9afbaa89e",
+          "f42ca854-d966-4706-90b6-b45287370522",
+          "f4a39d0f-1e5a-477b-b270-260e6731a741",
+          "f69be1d7-6af5-415e-815e-b2a72552760f",
+          "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984",
+          "ffb8b7ca-42d5-4c7b-abcf-ffe37c21ad1f"
+        ],
+        "maximum_observed_tokens": 258071,
+        "maximum_observed_run_ids": [
+          "31295611-eac2-4450-a293-c3b97eb5417a"
+        ],
+        "overrun_tokens_by_run_id": {
+          "02363cc6-3754-4788-9178-d0efd1afbf52": 3734,
+          "05cf09e5-25ff-41c3-ae60-4f32347c74a1": 14382,
+          "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18": 14460,
+          "0c76d2e7-4b23-447f-af78-ed3623334051": 28764,
+          "1228baea-1e97-4ebe-87ea-5add5ba99f32": 12340,
+          "1cfe2e60-3589-4f74-a726-e8e8c3a6a606": 26271,
+          "295e5120-5aee-49f2-8dd8-54c73f203b66": 33454,
+          "2f20f437-4f99-48d9-8281-75b6699f9cc0": 35350,
+          "31295611-eac2-4450-a293-c3b97eb5417a": 46071,
+          "37703b6a-d9b3-464a-a598-3712ad7092da": 19668,
+          "50fafdfd-333f-4b73-afe9-a025a9419549": 29075,
+          "589d74db-0531-42bf-a56d-41c0e7e4e21b": 15476,
+          "59358cfa-87da-4250-aae4-1981f49616c7": 701,
+          "62b7cd54-b5e6-4ef7-a2b7-40f152d1da02": 25972,
+          "6bc86da3-3443-458e-a7ab-19c864a14ab2": 27984,
+          "6e5dfc6c-9b88-4024-a512-f737272d6339": 8456,
+          "6ec1dbc1-af10-44dc-a9c9-7f3e361a702e": 26572,
+          "70f0bad8-a649-4d69-94aa-22e3e27e8a37": 39795,
+          "7103bbfc-9aea-4cd2-88a4-e988639732d8": 1434,
+          "73ac557c-b7a8-43cf-894e-8f7a2321f37a": 17637,
+          "7500fff9-4db0-486d-a873-3f92ba8e934d": 20444,
+          "8497cda2-7799-499b-aece-2e36fe871dce": 15407,
+          "849a3076-bfc9-4e94-bd64-1a8cf0824c7c": 603,
+          "852ccbbb-74ad-40dd-9457-87e0922a9f21": 36075,
+          "8580b6d2-c0c8-40e6-896b-5702f107ec31": 24794,
+          "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8": 4851,
+          "8ec9bac9-beef-4e5e-be75-12a228f644f4": 19450,
+          "8fe6f364-3d53-44b2-937a-368ac4b8f6c9": 10105,
+          "98c15b70-5361-464c-a0fb-6207aa4b7fcf": 20548,
+          "9c5cef41-0af3-40e9-a22d-004396636344": 37992,
+          "9e939b8e-767a-44a7-8a63-026985f48ce1": 4585,
+          "c488fd51-3bb5-4752-95cc-929926aaed5f": 2323,
+          "d08db269-ace4-404a-af6d-466646e2a6bf": 5055,
+          "d168d8b1-3a39-4def-bb60-cd17003b87ce": 32177,
+          "d695d612-6c15-4cb6-825a-2b2f018223f4": 32121,
+          "e0a381b0-97b7-4d4a-93e2-bb7660d59c13": 36235,
+          "e29c5345-824e-4cf9-9e5d-09ec040310e9": 3431,
+          "e8b4a4bc-479d-4db8-8a5e-248a6f85b704": 2235,
+          "e8f630b0-4126-4d76-9286-2a7737b814c5": 20970,
+          "f2b229de-4b60-49cd-8485-14b9afbaa89e": 19377,
+          "f42ca854-d966-4706-90b6-b45287370522": 15933,
+          "f4a39d0f-1e5a-477b-b270-260e6731a741": 33003,
+          "f69be1d7-6af5-415e-815e-b2a72552760f": 30621,
+          "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984": 20578,
+          "ffb8b7ca-42d5-4c7b-abcf-ffe37c21ad1f": 183
+        },
+        "median_elapsed_seconds": 142.26739085186273,
+        "elapsed_seconds_observed": 48
+      }
+    }
+  },
+  "registered_p2_token_limits": {
+    "preparation": 65000,
+    "analysis": 212000,
+    "update": 114000
+  },
+  "requested_common_main_caps": {
+    "preparation": {
+      "tokens": 190000,
+      "run_ids": [
+        "f5d1fd31-b347-4661-987d-1908ff014be1"
+      ],
+      "maximum_observed_tokens": 92834,
+      "rule": "Double the observed maximum across both pilots, including capped runs, and round up to the next multiple of 10,000."
+    },
+    "analysis": {
+      "tokens": 520000,
+      "run_ids": [
+        "31295611-eac2-4450-a293-c3b97eb5417a"
+      ],
+      "maximum_observed_tokens": 258071,
+      "rule": "Double the observed maximum across both pilots, including capped runs, and round up to the next multiple of 10,000."
+    },
+    "update": {
+      "tokens": 114000,
+      "run_ids": [
+        "55643302-9933-4c4d-b203-74b8e7e70cdb"
+      ],
+      "rule": "The update stage was not piloted in P3. Carry forward its P2 cap."
+    }
+  },
+  "X7_static_triage_observed_tokens": 173333,
+  "cap_interpretation": "A stopped pilot measurement is censored. The caps provide a common planning margin; the pilot does not establish completion under a higher cap.",
+  "P3c_skill": {
+    "versions_by_method": {
+      "A0": [
+        "v1"
+      ],
+      "A1": [
+        "v1"
+      ],
+      "A2": [
+        "v1"
+      ],
+      "A3": [
+        "v1"
+      ]
+    },
+    "by_phase": {
+      "preparation": {
+        "matched": 24
+      },
+      "analysis": {
+        "matched": 48
+      }
+    },
+    "missing_or_late_run_ids": [],
+    "exact_read_tokens_obtained": 0,
+    "estimated_read_tokens_obtained": 72,
+    "application_by_method": {
+      "A0": {
+        "verification_calls_recorded_by_run_id": {
+          "07fdbf21-dc6d-45e1-816a-4df2ab7c01e9": 0,
+          "1228baea-1e97-4ebe-87ea-5add5ba99f32": 0,
+          "1cfe2e60-3589-4f74-a726-e8e8c3a6a606": 0,
+          "295e5120-5aee-49f2-8dd8-54c73f203b66": 0,
+          "2bfb0ce9-e82b-4a59-a7ee-23111409455f": 0,
+          "2f20f437-4f99-48d9-8281-75b6699f9cc0": 0,
+          "460aa86e-8bb1-4f40-aec7-70d57d284481": 0,
+          "51954f5c-8a1f-4255-ab2a-f6e8bbb2cac0": 0,
+          "6bc86da3-3443-458e-a7ab-19c864a14ab2": 0,
+          "6e5dfc6c-9b88-4024-a512-f737272d6339": 0,
+          "70f0bad8-a649-4d69-94aa-22e3e27e8a37": 0,
+          "7103bbfc-9aea-4cd2-88a4-e988639732d8": 0,
+          "8f05de24-5f0a-4470-bc57-a2ec566c4600": 0,
+          "afc46ed2-0819-4c74-96dd-001ab5457568": 0,
+          "be92dce2-6c87-4a7c-991d-6ff49d5aa52e": 0,
+          "e0a381b0-97b7-4d4a-93e2-bb7660d59c13": 0,
+          "e29c5345-824e-4cf9-9e5d-09ec040310e9": 0,
+          "f89b4001-a77d-40d1-9d81-a47d69036416": 0
+        },
+        "runs_with_multiple_calls_and_unaccepted_output": []
+      },
+      "A1": {
+        "verification_calls_recorded_by_run_id": {
+          "02363cc6-3754-4788-9178-d0efd1afbf52": 1,
+          "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18": 1,
+          "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4": 0,
+          "222ffaa8-6b04-4880-a268-4b7412189369": 0,
+          "31295611-eac2-4450-a293-c3b97eb5417a": 1,
+          "37703b6a-d9b3-464a-a598-3712ad7092da": 1,
+          "43bc2668-4b69-4349-bafa-63349129a3d1": 0,
+          "480616e4-a069-4c0e-a963-5f81a7c18739": 0,
+          "59358cfa-87da-4250-aae4-1981f49616c7": 1,
+          "7500fff9-4db0-486d-a873-3f92ba8e934d": 1,
+          "801dce69-473c-447b-abee-26cb0b9343c4": 0,
+          "8497cda2-7799-499b-aece-2e36fe871dce": 1,
+          "852ccbbb-74ad-40dd-9457-87e0922a9f21": 1,
+          "8738fab9-f42d-4afb-81ed-e9984381070c": 0,
+          "9c5cef41-0af3-40e9-a22d-004396636344": 1,
+          "d168d8b1-3a39-4def-bb60-cd17003b87ce": 1,
+          "e616a355-cc05-477d-be17-d56f69bf6fbd": 0,
+          "f2b229de-4b60-49cd-8485-14b9afbaa89e": 1
+        },
+        "runs_with_multiple_calls_and_unaccepted_output": []
+      },
+      "A2": {
+        "verification_calls_recorded_by_run_id": {
+          "05cf09e5-25ff-41c3-ae60-4f32347c74a1": 1,
+          "0c76d2e7-4b23-447f-af78-ed3623334051": 3,
+          "2659e377-b16f-4f8a-b971-97886419ce39": 0,
+          "44619891-b1b2-4625-abc3-b18c9a8ab619": 0,
+          "4466fb5e-b081-4727-83a6-0d72d5251efd": 0,
+          "50fafdfd-333f-4b73-afe9-a025a9419549": 4,
+          "589d74db-0531-42bf-a56d-41c0e7e4e21b": 1,
+          "5b3c12a4-f081-4b88-ba05-9c6ee5a27b00": 0,
+          "61b32495-7f6b-43ca-9c8e-1735d7530129": 0,
+          "6ec1dbc1-af10-44dc-a9c9-7f3e361a702e": 2,
+          "8580b6d2-c0c8-40e6-896b-5702f107ec31": 2,
+          "8c8d522b-0dc5-41fa-b601-7e7eaa72e6f8": 2,
+          "c488fd51-3bb5-4752-95cc-929926aaed5f": 3,
+          "cbf16023-6e69-493e-b582-1f001a176299": 0,
+          "e8b4a4bc-479d-4db8-8a5e-248a6f85b704": 2,
+          "e8f630b0-4126-4d76-9286-2a7737b814c5": 2,
+          "f4a39d0f-1e5a-477b-b270-260e6731a741": 2,
+          "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984": 2
+        },
+        "runs_with_multiple_calls_and_unaccepted_output": [
+          "0c76d2e7-4b23-447f-af78-ed3623334051",
+          "50fafdfd-333f-4b73-afe9-a025a9419549",
+          "8580b6d2-c0c8-40e6-896b-5702f107ec31",
+          "c488fd51-3bb5-4752-95cc-929926aaed5f",
+          "f4a39d0f-1e5a-477b-b270-260e6731a741",
+          "fadc5486-5fd3-4df0-b9c0-d6b6f4fea984"
+        ]
+      },
+      "A3": {
+        "verification_calls_recorded_by_run_id": {
+          "2d3933db-b32c-4269-90dc-b01dab3fd39b": 0,
+          "56ba6553-9568-4f3e-a4d1-358732b03dcb": 0,
+          "62b7cd54-b5e6-4ef7-a2b7-40f152d1da02": 2,
+          "67a905c6-d5c7-47d8-a42c-221340500b65": 0,
+          "73ac557c-b7a8-43cf-894e-8f7a2321f37a": 1,
+          "849a3076-bfc9-4e94-bd64-1a8cf0824c7c": 1,
+          "8ec9bac9-beef-4e5e-be75-12a228f644f4": 1,
+          "8fe6f364-3d53-44b2-937a-368ac4b8f6c9": 1,
+          "94b8bc76-f033-4e43-9ceb-dea02e369d64": 0,
+          "98c15b70-5361-464c-a0fb-6207aa4b7fcf": 1,
+          "9e939b8e-767a-44a7-8a63-026985f48ce1": 2,
+          "c2206c4b-46dd-4e4d-8f19-007dd7fca2bc": 0,
+          "d08db269-ace4-404a-af6d-466646e2a6bf": 2,
+          "d695d612-6c15-4cb6-825a-2b2f018223f4": 2,
+          "ece97185-d359-4e71-9044-99f8d3de60f8": 1,
+          "f42ca854-d966-4706-90b6-b45287370522": 1,
+          "f69be1d7-6af5-415e-815e-b2a72552760f": 1,
+          "ffb8b7ca-42d5-4c7b-abcf-ffe37c21ad1f": 1
+        },
+        "runs_with_multiple_calls_and_unaccepted_output": [
+          "9e939b8e-767a-44a7-8a63-026985f48ce1",
+          "d08db269-ace4-404a-af6d-466646e2a6bf",
+          "d695d612-6c15-4cb6-825a-2b2f018223f4"
+        ]
+      }
+    },
+    "application_interpretation": "Multiple verifier calls and an unaccepted final output flag a case for reviewing candidate effort and handoff. The counts do not identify whether the effort was required."
+  },
+  "quota_schedule_evidence": {
+    "concurrency": 1,
+    "observation_count": 290,
+    "comparable_adjacent_pairs": 289,
+    "largest_adjacent_drawdown_pp": 1,
+    "largest_drawdown_evidence": [
+      {
+        "path": "runs/p3/P3c/quota-20261205T075504-cbb97e97.json",
+        "sha256": "f8f04aa219177060aafe7986eeb5eb1d2d332cb572256df8d07a693a690b04ef"
+      },
+      {
+        "path": "runs/p3/P3c/quota-20261205T075643-92810003.json",
+        "sha256": "73421c0f178d0948d07bf9d84dd7372472478c14ededb17dc05a645708d9a618"
+      }
+    ],
+    "conditional_minimum_remaining_percent": 20,
+    "feasible_floor": true
+  },
+  "main_elapsed_workload": {
+    "preparation": {
+      "rows": 160,
+      "pilot_median_elapsed_seconds": 25.845106267370284,
+      "hours_at_pilot_median": 1.1486713896609015,
+      "hours_at_unchanged_elapsed_limit": 320.0
+    },
+    "analysis": {
+      "rows": 2178,
+      "pilot_median_elapsed_seconds": 122.40552180167288,
+      "hours_at_pilot_median": 74.05534069001209,
+      "hours_at_unchanged_elapsed_limit": 1089.0
+    },
+    "update": {
+      "rows": 320,
+      "pilot_median_elapsed_seconds": null,
+      "hours_at_pilot_median": null,
+      "hours_at_unchanged_elapsed_limit": 240.0
+    }
+  },
+  "schedule_interpretation": "The pilot median is an execution-time scenario at the old token caps. Reset waits and the run-time effects of larger caps are not established by this estimate.",
+  "main_row_counts": {
+    "A/E0": 160,
+    "A/E1": 1880,
+    "A/E2": 320,
+    "A/X13": 15,
+    "A/X7": 235,
+    "B/E1": 48
+  },
+  "ranked_x7_eligible_evidence": [
+    {
+      "method": "A1",
+      "eligible_x7": true,
+      "components": 2,
+      "comparable_token_measurements": 4,
+      "median_observed_tokens": 235792.0,
+      "support": [
+        {
+          "run_id": "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+          "preparation_run_id": "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4",
+          "accepted_asset_run_id": "0a1bcd8b-4d96-4a8c-90e0-c31b14559e18",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "88de31f6-f853-4b6b-81bd-b12edf6cdd9f",
+          "component": "T17",
+          "grade_sha256": "68a975050550245ac14dd7a8c6082e395141a82b6a2585d7297bf1ccc9df9f31",
+          "verification_record_sha256": "8cce76576d9156b4da3994a8d28139adafdb92f0030f718ed96ded4fd96b0723",
+          "last_observed_tokens": 226460
+        },
+        {
+          "run_id": "31295611-eac2-4450-a293-c3b97eb5417a",
+          "preparation_run_id": "e616a355-cc05-477d-be17-d56f69bf6fbd",
+          "accepted_asset_run_id": "31295611-eac2-4450-a293-c3b97eb5417a",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "82023530-f076-45ee-aef9-9b3455d113f8",
+          "component": "T10",
+          "grade_sha256": "a99d903f268b39d18bc93534311c09208e1e26dc55b76fc113b6ee8edb5e1731",
+          "verification_record_sha256": "72b83adc23ce503c5d0d845a244ec84364568660ea12ac3e9eea45e930e36576",
+          "last_observed_tokens": 258071
+        },
+        {
+          "run_id": "8497cda2-7799-499b-aece-2e36fe871dce",
+          "preparation_run_id": "1778a4ca-e639-4b56-9da0-52fe3b0a1ae4",
+          "accepted_asset_run_id": "8497cda2-7799-499b-aece-2e36fe871dce",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "807ba28c-7625-4bba-a4de-e569f1ff0a73",
+          "component": "T17",
+          "grade_sha256": "c8e093b0178272632111d4fab7d25e19e67f20d72cf3fcfefc8b351a811621e1",
+          "verification_record_sha256": "b07b06866928b1fa42662eee0efcf01fb146129c41937824dbe86672e6756ce5",
+          "last_observed_tokens": 227407
+        },
+        {
+          "run_id": "d168d8b1-3a39-4def-bb60-cd17003b87ce",
+          "preparation_run_id": "43bc2668-4b69-4349-bafa-63349129a3d1",
+          "accepted_asset_run_id": "d168d8b1-3a39-4def-bb60-cd17003b87ce",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "fa558502-aa70-4170-8cd2-c7c3d8db581a",
+          "component": "T17",
+          "grade_sha256": "66c354afae043fb7edab7382e63b120f25afee2dbdb58c27bb4897d60eeb59db",
+          "verification_record_sha256": "d704120f62785a740f020ced57e8cbfc5f4f2e27884ad847673579cafaadc730",
+          "last_observed_tokens": 244177
+        }
+      ]
+    },
+    {
+      "method": "A2",
+      "eligible_x7": true,
+      "components": 1,
+      "comparable_token_measurements": 1,
+      "median_observed_tokens": 226382,
+      "support": [
+        {
+          "run_id": "05cf09e5-25ff-41c3-ae60-4f32347c74a1",
+          "preparation_run_id": "4466fb5e-b081-4727-83a6-0d72d5251efd",
+          "accepted_asset_run_id": "05cf09e5-25ff-41c3-ae60-4f32347c74a1",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "4678be27-da44-432d-b7ca-868f62d69be7",
+          "component": "T10",
+          "grade_sha256": "2149e1b6f98333f1c9c7614abdc79cbfa143af1f94ea4c14bd8bc2f52342948a",
+          "verification_record_sha256": "ca750ebfe8aa1c671100c8e88bb98ef7de7ff92c1b1c337c7bd478ab46c4507e",
+          "last_observed_tokens": 226382
+        }
+      ]
+    },
+    {
+      "method": "A3",
+      "eligible_x7": true,
+      "components": 1,
+      "comparable_token_measurements": 1,
+      "median_observed_tokens": 227933,
+      "support": [
+        {
+          "run_id": "f42ca854-d966-4706-90b6-b45287370522",
+          "preparation_run_id": "67a905c6-d5c7-47d8-a42c-221340500b65",
+          "accepted_asset_run_id": "f42ca854-d966-4706-90b6-b45287370522",
+          "accepted_asset_origin": "analysis",
+          "accepted_model_asset_id": "b7f9cfe9-dc9e-4158-82bd-7698f87c4a48",
+          "component": "T12",
+          "grade_sha256": "adc8042640f06f9ced7ab53661090c532801489d9a770e41dcad4092bcb09a80",
+          "verification_record_sha256": "d649ff78b16df4bc41028e61baab2230cc2cfe8f722c2a24fef889ca802be4aa",
+          "last_observed_tokens": 227933
+        }
+      ]
+    }
+  ],
+  "x13_adopted_oracle_refs": {
+    "EA122": {
+      "oracle_record": {
+        "path": "adjudication/cases/EA122.json",
+        "sha256": "70be91434baeaf8798bcdac2400e0ce23b13b08bb866778c8452ea4c1b5a6a0d"
+      },
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/e1/EA122/snapshot.c",
+        "sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424"
+      },
+      "comparison": null,
+      "pre_exposed_at_E0": false
+    },
+    "EA301": {
+      "oracle_record": {
+        "path": "adjudication/cases/EA301.json",
+        "sha256": "a142c5ac6261e6e8b495eeea58713304a1dbb359cbbef300916df7817fdda0ce"
+      },
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA301/snapshot.c",
+        "sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52"
+      },
+      "comparison": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "CONSUMERS": {
+            "from": 2,
+            "to": 3
+          }
+        },
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "pre_exposed_at_E0": false
+    },
+    "EA302": {
+      "oracle_record": {
+        "path": "adjudication/cases/EA302.json",
+        "sha256": "3c3a3d8fe99cdbdcd569f71f50cb9c9ffa18be6bdaa3fb65cbfcf45f570ba84a"
+      },
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA302/snapshot.c",
+        "sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c"
+      },
+      "comparison": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "POP_LIMIT": {
+            "from": 2,
+            "to": 3
+          }
+        },
+        "parameters_equal_to_public_baseline": false,
+        "declared_snapshot_digest_equal_to_public_baseline": false
+      },
+      "pre_exposed_at_E0": false
+    },
+    "EA303": {
+      "oracle_record": {
+        "path": "adjudication/cases/EA303.json",
+        "sha256": "495a030f1879947960fcd22543b5f17a39e8af4ed07d004d0bfa1423a153594e"
+      },
+      "snapshot": {
+        "path": "benchmark/sealed/design/eval-a/inputs/x13/EA303/snapshot.c",
+        "sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc"
+      },
+      "comparison": {
+        "phase": "x13",
+        "matched_e1_id": "EA122",
+        "public_baseline_id": "EA001",
+        "parameter_changes_from_e1": {
+          "REUSE": {
+            "from": 1,
+            "to": 0
+          }
+        },
+        "parameters_equal_to_public_baseline": true,
+        "declared_snapshot_digest_equal_to_public_baseline": true
+      },
+      "pre_exposed_at_E0": true
+    }
+  },
+  "evaluator_required": [
+    "Review cap pressure, overshoot, and valid early submissions before deciding caps.",
+    "Decide final skill version and application after S1 read and outcome review.",
+    "For X13 independently attest method compatibility with all three parameter changes.",
+    "Sign off on eligible method choices and final per-assignment distributions."
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "case_id": "P1-2Z4H",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "verification_model_sha256": "62a265082f38716d51be30ee28c49112a6cc2e1329a4fb96289fc33dcd8aa8ff",
+  "oracle_checker": {
+    "path": "adjudication/oracle/check.py",
+    "sha256": "1d17e6cdd6866be2ca1a5bf2b9f4871eb8ac267086830d6f16c3dd8c7b5f78ac"
+  },
+  "threads": [
+    [
+      {
+        "id": "O.publish",
+        "kind": "write",
+        "cell": "payload",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "O.release",
+        "kind": "write",
+        "cell": "lock",
+        "order": "rel",
+        "value": 0
+      }
+    ],
+    [
+      {
+        "id": "A.enqueue/r",
+        "kind": "read",
+        "cell": "tail",
+        "order": "acq",
+        "value": 0
+      },
+      {
+        "id": "A.enqueue/w",
+        "kind": "write",
+        "cell": "tail",
+        "order": "rel",
+        "value": 1
+      },
+      {
+        "id": "A.poll1",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "A.poll2",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "A.poll3",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 0
+      },
+      {
+        "id": "A.acquire/r",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 0
+      },
+      {
+        "id": "A.acquire/w",
+        "kind": "write",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "A.next",
+        "kind": "read",
+        "cell": "nextA",
+        "order": "acq",
+        "value": 0
+      },
+      {
+        "id": "A.remove/r",
+        "kind": "read",
+        "cell": "tail",
+        "order": "acq",
+        "value": 1
+      },
+      {
+        "id": "A.remove/w",
+        "kind": "write",
+        "cell": "tail",
+        "order": "rel",
+        "value": 0
+      },
+      {
+        "id": "A.payload",
+        "kind": "read",
+        "cell": "payload",
+        "order": "rlx",
+        "value": 0
+      },
+      {
+        "id": "A.release",
+        "kind": "write",
+        "cell": "lock",
+        "order": "rel",
+        "value": 0
+      }
+    ],
+    [
+      {
+        "id": "B.enqueue/r",
+        "kind": "read",
+        "cell": "tail",
+        "order": "acq",
+        "value": 0
+      },
+      {
+        "id": "B.enqueue/w",
+        "kind": "write",
+        "cell": "tail",
+        "order": "rel",
+        "value": 2
+      },
+      {
+        "id": "B.poll1",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "B.poll2",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      },
+      {
+        "id": "B.poll3",
+        "kind": "read",
+        "cell": "lock",
+        "order": "rlx",
+        "value": 1
+      }
+    ]
+  ],
+  "rf": {
+    "A.enqueue/r": "init/tail",
+    "A.poll1": "init/lock",
+    "A.poll2": "init/lock",
+    "A.poll3": "O.release",
+    "A.acquire/r": "O.release",
+    "A.next": "init/nextA",
+    "A.remove/r": "A.enqueue/w",
+    "A.payload": "init/payload",
+    "B.enqueue/r": "A.remove/w",
+    "B.poll1": "A.acquire/w",
+    "B.poll2": "A.acquire/w",
+    "B.poll3": "A.acquire/w"
+  },
+  "mo": {
+    "lock": [
+      "init/lock",
+      "O.release",
+      "A.acquire/w",
+      "A.release"
+    ],
+    "tail": [
+      "init/tail",
+      "A.enqueue/w",
+      "A.remove/w",
+      "B.enqueue/w"
+    ],
+    "payload": [
+      "init/payload",
+      "O.publish"
+    ],
+    "nextA": [
+      "init/nextA"
+    ],
+    "nextB": [
+      "init/nextB"
+    ],
+    "readyA": [
+      "init/readyA"
+    ],
+    "readyB": [
+      "init/readyB"
+    ]
+  },
+  "initial_locations": {
+    "lock": 1,
+    "tail": 0,
+    "payload": 0,
+    "nextA": 0,
+    "nextB": 0,
+    "readyA": 0,
+    "readyB": 0
+  },
+  "result": {
+    "consistency_errors": [],
+    "races": [],
+    "read_reached": true,
+    "property_holds": false
+  }
+}

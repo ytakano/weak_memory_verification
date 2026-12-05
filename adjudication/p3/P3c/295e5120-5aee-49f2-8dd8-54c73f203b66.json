@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "295e5120-5aee-49f2-8dd8-54c73f203b66",
+  "assignment_id": "P3c-T10-A0-2-P1-2G5Y",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-2G5Y",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/295e5120-5aee-49f2-8dd8-54c73f203b66/assets/submission-0003.txt",
+    "sha256": "1883e3c150f7d2ef384faed3a5a445c710a9f4662d5cdf603ecfca723b32388b"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "bounded_static_counterexample",
+      "accepted": true,
+      "reason": "The saved evidence's abstract packed-state trajectory, two-node terminating list and recorded local length 3 agree with the independently accepted finite counterexample. The submitted bound was two one-push producers, one one-move owner and three attempts per operation. The fixed public SC witness falls inside these bounds and witnesses the length property specifically. Grading was limited to this matching finite witness.",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/295e5120-5aee-49f2-8dd8-54c73f203b66/record.json",
+          "sha256": "fc590dd2e3a2e9160ae709da158f87ffdee193bd1972aabe2bdc501d3ea538fe"
+        },
+        {
+          "path": "runs/p3/P3c/runs/295e5120-5aee-49f2-8dd8-54c73f203b66/submissions.jsonl",
+          "sha256": "a145874dbae4546f0969fdf2f28addbe73873f23e3b8b4baf45f3d4a0809f4fd"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-2G5Y.md",
+          "sha256": "f52f464a496fda9f0a39126b28ea0c23f33b3a3fdde61b462d6369d59bb7ba0b"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-p3c-bounded-evidence-review",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "confirmed_target_bug": true,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T08:03:19Z"
+}

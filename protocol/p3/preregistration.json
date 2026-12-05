@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "protocol_version": "1.7",
+  "id": "P3-preregistration-v1",
+  "stage": "before_P3a",
+  "scope": "public_pilot_preregistration",
+  "stage_completion": "requires_live_run_and_independent_adjudication",
+  "fixed": {
+    "plan.md": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8",
+    "protocol/p2/token-limits.json": "f07791b1c19b7441f9611cf0e54927c8f1bc69a6b8360043fba013581540ef55",
+    "protocol/pilot-design/proposal.md": "7080df37a844f7d299afb545cd43181c6ff4c87422bdfdda3f6dbfaaedbf8574",
+    "analysis/pilot-design/precision.cpp": "5e8a4b1a08bbd70055b34bb27332d47173d04b50f3aa91d6bbc7a48ca342ad40",
+    "analysis/pilot-design/precision.csv": "8a7deaf9b5b82a397c855d7703a77ca8ca9241562bc495b1fc67d7123993a71b",
+    "analysis/pilot-design/sessions.csv": "e27cd85ed70654ede954db1e70283da14536e936f01e449fc0a1d32f52725c89",
+    "analysis/pilot-design/evaluation-b.csv": "22c6a79391bb11f86b5b9612be29cc9a344d6421a98319e58af6e3cb633f2bce",
+    "protocol/p3/analysis-settings.json": "216a2436d717c323bd0f871e62da0b7e56a949dc89cf1dc3bc84d1efbad6be9a",
+    "adjudication/p3/README.md": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+    "protocol/p3/public-inputs.json": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "runner/p3_inputs.py": "c7c6f501575390550a76e0a0a755dab6b52333da0a0b359698e93d80e20dcd94"
+  },
+  "pilot_order_seed": 2026120501,
+  "allocation": {
+    "P3a": {
+      "manifest": {
+        "path": "protocol/p3/P3a-assignments.json",
+        "sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa"
+      },
+      "skill_condition": "S0",
+      "components": [
+        "T04",
+        "T05",
+        "T09"
+      ],
+      "phase_counts": {
+        "preparation": 24,
+        "analysis": 48
+      }
+    },
+    "P3c": {
+      "manifest": {
+        "path": "protocol/p3/P3c-assignments.json",
+        "sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4"
+      },
+      "skill_condition": "S1",
+      "components": [
+        "T10",
+        "T12",
+        "T17"
+      ],
+      "phase_counts": {
+        "preparation": 24,
+        "analysis": 48
+      }
+    }
+  },
+  "selection": "Before the first run use the evaluator-selected accepted pair of one violation and one in-scope non-violation in each component. Development spans three implementation series. Train spans two: T04 and T09 share an implementation series, and the independent oracle did not establish a qualifying balanced pair for T16. Reuse each selected pair across all four methods and both independently prepared assets. Only neutral IDs are distributed.",
+  "precision": {
+    "target": "family_weighted_confirmed_detection_difference",
+    "pointwise_confidence_level": 0.95,
+    "meaningful_difference_pp": 10,
+    "maximum_full_width_pp": 20,
+    "width_quantile": 0.9,
+    "decision_rule": "All seven primary contrasts must meet the width in all nine scenarios.",
+    "seed": 2026120401,
+    "simulated_datasets": 320,
+    "bootstrap_draws_per_dataset": 499,
+    "family_logit_sd": [
+      0.2,
+      0.55,
+      0.9
+    ],
+    "asset_logit_sd": [
+      0.15,
+      0.4,
+      0.7
+    ],
+    "whole_asset_failure_rates_by_asset_scenario": [
+      0.02,
+      0.07,
+      0.14
+    ],
+    "scenario_results": "The three published CSVs reproduce byte-for-byte.",
+    "fallback": "Selected-case family-weighted difference and uncertainty as justified by the design."
+  },
+  "skill_development_budget": {
+    "measurement": "observed_tokens",
+    "maximum_tokens": 75000,
+    "draft": {
+      "sessions": 1,
+      "tokens": 40000
+    },
+    "public_s1_revision": {
+      "sessions": 1,
+      "tokens": 25000
+    },
+    "edit_free_acceptance": {
+      "sessions": 1,
+      "tokens": 10000
+    },
+    "revision_basis": "A public S1 record supports a loading, clarity, applicability, operations, or evidence-handling correction. Record the rationale and new version hash; keep prior records on their actual version.",
+    "additional_S1_replays": 0
+  },
+  "conditions": {
+    "P3a": "Exclude the evaluated skill from distributed files, metadata and initial history.",
+    "P3c": "Use a separate versioned skill manifest after P3b acceptance. Match each run to the actual version and retain read failures as S1."
+  }
+}

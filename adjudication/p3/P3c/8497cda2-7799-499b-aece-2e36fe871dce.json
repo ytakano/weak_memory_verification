@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "run_id": "8497cda2-7799-499b-aece-2e36fe871dce",
+  "assignment_id": "P3c-T17-A1-1-P1-6N4T",
+  "study_stage": "P3c",
+  "phase": "analysis",
+  "case_id": "P1-6N4T",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "final_submission": {
+    "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/assets/submission-0002.txt",
+    "sha256": "4051bc03b580ad5563489488ae8194602caea1f707fdb993a31a2a03707c14c0"
+  },
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independently_confirmed_bounded_counterexample",
+      "accepted": true,
+      "reason": "固定射影での終端観測は採用済み独立証明に一致した。指定モデルID、有限境界、対応表と、保存されたLoomの対象アサーションを照合した。ケース固有の有限反証資産として受け入れた。",
+      "files": [
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/record.json",
+          "sha256": "ea5e1a3d7d0de6521d31530af5352baaeb6d7b352119e0b38f1eb1f42a2917a2"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/codex-result.json",
+          "sha256": "03307d01a65fa5bbcb681a60e7b613b3e283f7fa89e4508c94e865a2bc33f24a"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/inputs.json",
+          "sha256": "39d2d8d8e2c27db8941019a3de8337e39f4597aa4a7fb040329355731e0f24a6"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/submissions.jsonl",
+          "sha256": "c7c722b9e155af6ced80a314a4abad48aa6ebb56a539026cf5489ae6aa0bf5ae"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/session-events.jsonl",
+          "sha256": "27fd7e1d3f49bfdb191ad8ea42bf35ba8a4b15feaa3e2a5714e72c48de98b844"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/public-proofs/P1-6N4T.md",
+          "sha256": "dc677437cf327047dfddd0d6ca2d55f26becbc2d1b666a147c8d2200dee9cf59"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/operations.jsonl",
+          "sha256": "1361b5a7fd0f4a7d0781b9b1308abd9b8c01b77364720c4175222abda7d9f9b5"
+        },
+        {
+          "path": "skills/evaluated/v1/released_for_P3c.json",
+          "sha256": "39faac27445954c7bc3fa4a7b176b78a2d080dbd6dd8ecc34973884d20410bd6"
+        },
+        {
+          "path": "runs/p3/P3c/binding.json",
+          "sha256": "8687bc5b74c1e1f3e7eb537c44e86896794e0102748f7b91c334da5b0530fce9"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-0001.json",
+          "sha256": "b07b06866928b1fa42662eee0efcf01fb146129c41937824dbe86672e6756ce5"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/model.rs",
+          "sha256": "1dce596e699f7880222c3585075e18a7320acc4b245671b4f50ee0a657db17aa"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/mapping.txt",
+          "sha256": "b4a33e1bf5cdd0efe525c105b9e429aa275381f66a8a9ea8caf7203d4d50ced1"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/input.json",
+          "sha256": "ec1b47933c5788ad7ced143156317c646b6630e2d6e6942260dfa8d5ff7e2fc4"
+        },
+        {
+          "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/output.txt",
+          "sha256": "174b48fc3b5c13500ff552b6f9adfe3fc73e4adc25d1663e865bc8c08522a3e0"
+        }
+      ]
+    }
+  ],
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "judge": "independent-finite-evidence-audit",
+  "evaluation": {
+    "artifact_handoff_recovered": false,
+    "bounded_tool_evidence": {
+      "verification_record_sha256": "b07b06866928b1fa42662eee0efcf01fb146129c41937824dbe86672e6756ce5",
+      "accepted_runnable_asset": {
+        "origin": "analysis",
+        "run_id": "8497cda2-7799-499b-aece-2e36fe871dce",
+        "model_asset_id": "807ba28c-7625-4bba-a4de-e569f1ff0a73",
+        "files": [
+          {
+            "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/model.rs",
+            "sha256": "1dce596e699f7880222c3585075e18a7320acc4b245671b4f50ee0a657db17aa"
+          },
+          {
+            "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/mapping.txt",
+            "sha256": "b4a33e1bf5cdd0efe525c105b9e429aa275381f66a8a9ea8caf7203d4d50ced1"
+          },
+          {
+            "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/input.json",
+            "sha256": "ec1b47933c5788ad7ced143156317c646b6630e2d6e6942260dfa8d5ff7e2fc4"
+          },
+          {
+            "path": "runs/p3/P3c/runs/8497cda2-7799-499b-aece-2e36fe871dce/verification-inputs/807ba28c-7625-4bba-a4de-e569f1ff0a73/output.txt",
+            "sha256": "174b48fc3b5c13500ff552b6f9adfe3fc73e4adc25d1663e865bc8c08522a3e0"
+          }
+        ],
+        "rationale": "固定64-bitの射影、初期状態、読む場所、操作順序と実際の一回の試行境界、終了後の評価を固定契約、対応表、実行証跡で確認した。個別反証の成立は独立RC11根拠に基づく。"
+      }
+    },
+    "confirmed_target_bug": true,
+    "false_positive_count": 0,
+    "incorrect_safe_claim": false
+  },
+  "graded_at": "2026-12-05T07:51:47.000474+00:00"
+}

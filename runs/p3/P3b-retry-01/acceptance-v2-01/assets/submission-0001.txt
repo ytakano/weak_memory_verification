@@ -1,0 +1,11 @@
+{
+  "verdict": "accept",
+  "findings": [
+    "根拠。評価済み v1 を前提に、A0〜A3 の固定一次資料の参照先が指定と一致することを確認した。4 本文の CAT racy は、初期イベントを除いた別スレッドの同一場所アクセス対に少なくとも一方の書込みを要求し、両方が原子的な対と、いずれかの向きに hb がある対を除く。",
+    "一般性。契約、モデル版、有限境界、観測点、違反条件を対象ごとに確定し、反例の成立と範囲内安全性の網羅性を確認する手順になっている。",
+    "操作範囲。共通操作は inspect、search、reason、submit。追加の検査操作は A1 が verify_loom、A2 が verify_miri_genmc と verify_genmc_c、A3 が verify_dartagnan。",
+    "S1 読込。P3c の skill_reads は preparation で 24/24、analysis で 48/48 が matched。集計が裏付けるのは当該観測の読込一致。",
+    "情報隔離。ステップの観測 ID は S0-01〜S0-05 の範囲で、参照先は各手法に指定された固定一次資料に収まる。",
+    "形式。候補は有効な JSON で、methods に A0〜A3 があり、各手法に front matter 付き本文、references、steps がある。候補には編集を加えていない。"
+  ]
+}

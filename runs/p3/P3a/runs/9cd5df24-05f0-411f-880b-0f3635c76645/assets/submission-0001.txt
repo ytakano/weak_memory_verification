@@ -1,0 +1,43 @@
+{
+  "preparation": {
+    "summary": "配布された C/Rust の litmus.c、litmus.rs と Rust の Cargo 設定を照合した。これらは x/y などのアトミック変数を使うメモリ順序の試験であり、P1-5V2F のリスト状態・再配置操作・終了時の property をモデル化していない。Dartagnan の rc11.cat、RC11 論文と訂正文、および Rust の atomic/Ordering 文書は言語のアトミック操作とメモリ順序を扱う資料である。RC11 論文 §2 の SC に関する記述を背景として参照し、ケースの判定には case.md の SC 操作順を使った。ケースに対応する配布済みモデル資産は確認できなかった。https://doi.org/10.1145/3062341.3062352",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "フェーズ終了時に A から D に到達し、next[D]=0 で終わり、A・B・C・D が各1回だけ現れること。policy が選んだノードが除外されていない場合は、選ばれなかったノードどうしの先行順も保存されること。到達範囲が尽きずに3訪問を終えた場合は CUTOFF を返すこと。",
+    "bounds": {
+      "snapshot_nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "shufflers": 1,
+      "phases": 1,
+      "max_phase_visits": 3,
+      "max_end_check_node_visits": 4,
+      "end_check_terminator": 0,
+      "phase_visits_in_witness": 3,
+      "end_check_nodes_in_witness": [
+        "A",
+        "D"
+      ]
+    },
+    "assumptions": [
+      "初期列は A→B→C→D→0、tail=D、last=prev=A とする。B・C・D の link は公開済みで、D は再配置しない。",
+      "指定された固定の純関数 selected(A,curr) = (class[A] == class[curr]) を使う。分類値は A=0、B=1、C=0、D=1 であり、記載の NUMA 値はこの比較に使わない。",
+      "SC の下で疑似コードの読取りと代入を記載順に適用し、フェーズ中は他の link 更新、enqueue、ロック引継ぎ、ノードの移動や再利用が発生しない。"
+    ],
+    "evidence": [
+      "初期状態は (next[A], next[B], next[C], next[D])=(B,C,D,0)、(last,prev)=(A,A)。",
+      "訪問1では curr=next[A]=B。B の分類値は A と異なるので prev=B とし、last=A のまま進む。",
+      "訪問2では curr=next[B]=C。C の分類値は A と等しく、prev=B と last=A が異なる。succ=next[C]=D を読み、順に next[B]=D、next[C]=next[A]=B、next[A]=succ=D を書き、last=C とする。prev=B のままで、link は (D,D,B,0) になる。",
+      "訪問3では curr=next[B]=D=tail。ループ内のガードで通常 return する。3回目の読取りで tail に達したため、CUTOFF の条件は成立しない。",
+      "終了時に A→D→0 を走査する。2ノード訪問と終端確認で D への到達と next[D]=0 を確認できるが、B と C の出現回数はともに0で、各1回の要件に違反する。選択された C が A から到達不能なので、非選択ノードの先行順に関する含意の前提は成立しない。"
+    ],
+    "limitations": "結論は固定スナップショットと指定された policy に対する単一の SC フェーズの静的反例に基づく。実装コードの実行や検証器による検査は行っていない。別の初期列や policy、弱いメモリ順序、ロックの排他、policy 更新、複数 shuffler や競合する link 更新には結論を広げない。",
+    "model_asset_id": null
+  }
+}
