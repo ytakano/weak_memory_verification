@@ -1,0 +1,374 @@
+{
+  "release": {
+    "observations": {
+      "different_sequence_values_skip_local_cas": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "issue owner.2.seq2",
+          "drain owner.2.seq2",
+          "owner.2.publish success=True",
+          "owner.2.fix_local success=True",
+          "helper.locked_load addon,entry",
+          "owner.2.clear success=True",
+          "owner.3.reserve success=True",
+          "owner.3.seq1 success=True",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=False local_CAS=False",
+          "helper.clear_CAS2=False"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq2"
+          },
+          {
+            "generation": 2,
+            "value": 6,
+            "writer": "owner.2.local"
+          },
+          {
+            "generation": 2,
+            "value": 0,
+            "writer": "owner.2.cnt"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq1"
+          }
+        ]
+      },
+      "old_addon_new_descriptor_local_cas_succeeds_old_clear_fails": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "issue owner.2.seq2",
+          "drain owner.2.seq2",
+          "owner.2.publish success=True",
+          "owner.2.fix_local success=True",
+          "helper.locked_load addon,entry",
+          "owner.2.clear success=True",
+          "owner.3.reserve success=True",
+          "owner.3.seq1 success=True",
+          "issue owner.3.local",
+          "drain owner.3.local",
+          "issue owner.3.cnt",
+          "drain owner.3.cnt",
+          "issue owner.3.seq2",
+          "drain owner.3.seq2",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=True local_CAS=True",
+          "helper.clear_CAS2=False"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq2"
+          },
+          {
+            "generation": 3,
+            "value": 6,
+            "writer": "owner.3.local"
+          },
+          {
+            "generation": 3,
+            "value": 1,
+            "writer": "owner.3.cnt"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq1"
+          }
+        ]
+      },
+      "same_addon_and_descriptor_generation_local_cas_succeeds": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "issue owner.2.seq2",
+          "drain owner.2.seq2",
+          "owner.2.publish success=True",
+          "helper.locked_load addon,entry",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=True local_CAS=True",
+          "helper.clear_CAS2=True"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq2"
+          },
+          {
+            "generation": 2,
+            "value": 6,
+            "writer": "owner.2.local"
+          },
+          {
+            "generation": 2,
+            "value": 0,
+            "writer": "owner.2.cnt"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq1"
+          }
+        ]
+      }
+    },
+    "states": 397
+  },
+  "seq_cst": {
+    "observations": {
+      "different_sequence_values_skip_local_cas": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "owner.2.seq2 success=True",
+          "owner.2.publish success=True",
+          "owner.2.fix_local success=True",
+          "helper.locked_load addon,entry",
+          "owner.2.clear success=True",
+          "owner.3.reserve success=True",
+          "owner.3.seq1 success=True",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=False local_CAS=False",
+          "helper.clear_CAS2=False"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq2"
+          },
+          {
+            "generation": 2,
+            "value": 6,
+            "writer": "owner.2.local"
+          },
+          {
+            "generation": 2,
+            "value": 0,
+            "writer": "owner.2.cnt"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq1"
+          }
+        ]
+      },
+      "old_addon_new_descriptor_local_cas_succeeds_old_clear_fails": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "owner.2.seq2 success=True",
+          "owner.2.publish success=True",
+          "owner.2.fix_local success=True",
+          "helper.locked_load addon,entry",
+          "owner.2.clear success=True",
+          "owner.3.reserve success=True",
+          "owner.3.seq1 success=True",
+          "issue owner.3.local",
+          "drain owner.3.local",
+          "issue owner.3.cnt",
+          "drain owner.3.cnt",
+          "owner.3.seq2 success=True",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=True local_CAS=True",
+          "helper.clear_CAS2=False"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq2"
+          },
+          {
+            "generation": 3,
+            "value": 6,
+            "writer": "owner.3.local"
+          },
+          {
+            "generation": 3,
+            "value": 1,
+            "writer": "owner.3.cnt"
+          },
+          {
+            "generation": 3,
+            "value": 3,
+            "writer": "owner.3.seq1"
+          }
+        ]
+      },
+      "same_addon_and_descriptor_generation_local_cas_succeeds": {
+        "events": [
+          "owner.2.reserve success=True",
+          "owner.2.seq1 success=True",
+          "issue owner.2.local",
+          "drain owner.2.local",
+          "issue owner.2.cnt",
+          "drain owner.2.cnt",
+          "owner.2.seq2 success=True",
+          "owner.2.publish success=True",
+          "helper.locked_load addon,entry",
+          "helper.load seq2",
+          "helper.load local",
+          "helper.load cnt",
+          "helper.load seq1",
+          "helper.local_check=True local_CAS=True",
+          "helper.clear_CAS2=True"
+        ],
+        "reads": [
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 1,
+            "writer": "owner.2.publish"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq2"
+          },
+          {
+            "generation": 2,
+            "value": 6,
+            "writer": "owner.2.local"
+          },
+          {
+            "generation": 2,
+            "value": 0,
+            "writer": "owner.2.cnt"
+          },
+          {
+            "generation": 2,
+            "value": 2,
+            "writer": "owner.2.seq1"
+          }
+        ]
+      }
+    },
+    "states": 331
+  },
+  "split": {
+    "observations": {
+      "split_pair_never_existed_validation_fails": {
+        "events": [
+          "reader.load_half_at_offset_0",
+          "writer.change_note_CAS2",
+          "writer.change_entry_CAS64",
+          "reader.load_half_at_offset_8",
+          "reader.validate_CAS2=False"
+        ],
+        "reads": [
+          {
+            "generation": 0,
+            "value": 0,
+            "writer": "init"
+          },
+          {
+            "generation": 0,
+            "value": 129,
+            "writer": "writer.entry_CAS64"
+          }
+        ]
+      }
+    },
+    "states": 29
+  }
+}

@@ -7,22 +7,26 @@
 | 項目 | 実績 |
 | --- | --- |
 | 変更なし版 | 15/15件 |
-| 弱化版 | 10/15件 |
-| 両版受入 | 10/15組 |
-| 入力受入 | 25/30件、15/15対象 |
+| 弱化版 | 12/15件 |
+| 両版受入 | 12/15組 |
+| 入力受入 | 27/30件、15/15対象 |
 | 受入待ちの配布候補 | 0件 |
-| 配布入力がない予約枠 | 5件（うち弱化不適用2件） |
-| 独立参照判定 | 25件受領。違反あり9件、範囲内に違反なし14件、判定未確定2件 |
+| 配布入力がない予約枠 | 3件（うち弱化不適用2件） |
+| 独立参照判定 | 27件受領。違反あり11件、範囲内に違反なし14件、判定未確定2件 |
 | 受入済み・判定待ち | 0件 |
+
+## wCQ の評価上の扱い
+
+SeqCst 版 `R01-4dba891c965e` と Release 版 `R01-45adeff04b28` はテスト集合に残し、当面は「参照判定未確定」の事例として扱う。両版をテスト対象のケース数と参照判定未確定の件数に含める。検出率・誤警報率・安全性確認率の分母には、計画2.0に従い、各指標に対応する参照判定が確定したケースだけを含める。wCQ の既存の観測は、到達を確認した経路と証拠が不足している経路を示すために使う。 [集計方針](../../plan-v2.0.md#5-未見対象のテスト) [独立参照判定](../../adjudication/restart-01/reference-review.md#wcq-の固定入力と-fifo-履歴判定の再確認)
 
 ## 対象別の作成状況
 
 | 対象 | 固定版 | 系列・割付 | 共通契約の性質 | 変更なし版 | 弱化版 | 作成記録 |
 | --- | --- | --- | --- | --- | --- | --- |
 | OS01 | [`00e054f01d82746c50e07f218b3f001a714602b9`](https://github.com/nwtnni/arctic/commit/00e054f01d82746c50e07f218b3f001a714602b9) | `arctic`・トレーニング | lookupが新edgeを読んだ場合の新ノード初期化の可視性 | [`R01-9b404dcadd0a`](../../benchmark/public/restart-01/R01-9b404dcadd0a/contract.md) 受入済み | [`R01-69fc33c65613`](../../benchmark/public/restart-01/R01-69fc33c65613/contract.md) 受入済み | [担当報告](case-authoring-os.md#os01) |
-| OS02 | [`0f3273ecfb4311ef9722fbd4e0881c00740e9e66`](https://github.com/sslab-gatech/shfllock/commit/0f3273ecfb4311ef9722fbd4e0881c00740e9e66) | `queue-lock`・トレーニング | AQSの次の取得者から前保持者の保護書込みが見える | [`R01-0d3f8f370b97`](../../benchmark/public/restart-01/R01-0d3f8f370b97/contract.md) 受入済み | `R01-1b87cd2e51b1` 未作成 | [担当報告](case-authoring-os.md#os02) |
+| OS02 | [`0f3273ecfb4311ef9722fbd4e0881c00740e9e66`](https://github.com/sslab-gatech/shfllock/commit/0f3273ecfb4311ef9722fbd4e0881c00740e9e66) | `queue-lock`・トレーニング | AQSの次の取得者から前保持者の保護書込みが見える | [`R01-0d3f8f370b97`](../../benchmark/public/restart-01/R01-0d3f8f370b97/contract.md) 受入済み | [`R01-1b87cd2e51b1`](../../benchmark/public/restart-01/R01-1b87cd2e51b1/contract.md) 受入済み | [担当報告](case-authoring-os.md#os02とos04の弱化版) |
 | OS03 | [`ae47f5b7d13f31909209f2c20bf1187055794934`](https://github.com/rlu-sync/rlu/commit/ae47f5b7d13f31909209f2c20bf1187055794934) | `rlu`・テスト | RLUの読取り側が選んだログコピーは初期化済み | [`R01-cd46f75e18b6`](../../benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md) 受入済み | [`R01-d8d4cd90e8b0`](../../benchmark/sealed/restart-01/R01-d8d4cd90e8b0/contract.md) 受入済み | [担当報告](case-authoring-os.md#os03) |
-| OS04 | [`bbfb9f00a12af51dff6ca291cb9829a82960c2ef`](https://github.com/rs3lab/TCLocks/commit/bbfb9f00a12af51dff6ca291cb9829a82960c2ef) | `queue-lock`・トレーニング | 代理実行の完了を確認した依頼元から結果が見える | [`R01-5b25ba7be145`](../../benchmark/public/restart-01/R01-5b25ba7be145/contract.md) 受入済み | `R01-f4d144611875` 未作成 | [担当報告](case-authoring-os.md#os04) |
+| OS04 | [`bbfb9f00a12af51dff6ca291cb9829a82960c2ef`](https://github.com/rs3lab/TCLocks/commit/bbfb9f00a12af51dff6ca291cb9829a82960c2ef) | `queue-lock`・トレーニング | 代理実行の完了を確認した依頼元から結果が見える | [`R01-5b25ba7be145`](../../benchmark/public/restart-01/R01-5b25ba7be145/contract.md) 受入済み | [`R01-f4d144611875`](../../benchmark/public/restart-01/R01-f4d144611875/contract.md) 受入済み | [担当報告](case-authoring-os.md#os02とos04の弱化版) |
 | OS05 | [`5d8367899b229502628db00d76b65e490481dd89`](https://github.com/travis1829/linux/commit/5d8367899b229502628db00d76b65e490481dd89) | `interval-vm`・テスト | RCU区間内で探索側が参照しているノードの回収を防ぐ | [`R01-7b9241297fac`](../../benchmark/sealed/restart-01/R01-7b9241297fac/contract.md) 受入済み | `R01-d97a2fa49128` 未作成・弱化条件未確定 | [担当報告](case-authoring-os.md#os05) |
 | OS06 | [`cc11ca1ea949ef266ee12a9b1c310392519d9e3b`](https://github.com/stephentu/silo/commit/cc11ca1ea949ef266ee12a9b1c310392519d9e3b) | `silo-tuple`・テスト | 版検査に成功した読取りでTIDとpayloadが一致する | [`R01-8085ec0a2929`](../../benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md) 受入済み | [`R01-ff4461421acc`](../../benchmark/sealed/restart-01/R01-ff4461421acc/contract.md) 受入済み | [担当報告](case-authoring-os.md#os06) |
 | OS07 | [`0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532`](https://github.com/rs3lab/SynCord-linux/commit/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532)<br>[`a2641f3cc403514c16b24e29035736f538952e99`](https://github.com/rs3lab/SynCord/commit/a2641f3cc403514c16b24e29035736f538952e99) | `queue-lock`・トレーニング | 登録済み待機者が待機列または引渡し先から欠落しない | [`R01-9e6d1c179698`](../../benchmark/public/restart-01/R01-9e6d1c179698/contract.md) 受入済み | [`R01-106ed64d97b6`](../../benchmark/public/restart-01/R01-106ed64d97b6/contract.md) 受入済み | [担当報告](case-authoring-os.md#os07) |
@@ -42,7 +46,9 @@
 | 対象 | モデル上の指定 | 変更なし版 | 弱化版 |
 | --- | --- | --- | --- |
 | OS01 | `model.json:/participants/writer/8/success_ordering` | `AcqRel` | `Acquire` |
+| OS02 | `model.json:/participants/holder/1/compiler_ordering` | `Release` | `None` |
 | OS03 | `model.json:/writer/10/order` | `lock_full` | `locked_rmw_without_compiler_memory_order` |
+| OS04 | `model.json:/participants/requester/5/compiler_ordering` | `Acquire` | `None` |
 | OS06 | `model.json:/participants/reader/7/ordering` | `CompilerMemory` | `None` |
 | OS07 | `model.json:/shuffle/9/order` | `smp_wmb` | `compiler_only_barrier` |
 | EX02 | `model.py:20` | `PUBLICATION_FENCE = "compiler"` | `PUBLICATION_FENCE = "none"` |
@@ -54,7 +60,6 @@
 
 ## 未作成・保留の理由
 
-- OS02・OS04。保全済みの変更なし版候補を再検査して受け入れた。弱化版は今回の候補再検査の範囲外で、2枠とも未作成。 [再検査記録](case-authoring-os.md#os02とos04の候補検査の再実行)
 - OS05。弱化版は未作成。論理削除CASとunlink CASの各3候補（Acquire、Release、Relaxed）を個別に照合した。固定したLinux 6.8の契約では、旧リンクの観測からgrace periodまでの順序制約が維持され、対象性質に関わる有効な単一の順序変更は確定しなかった。 [CAS順序の追加照合](case-authoring-os.md#cas順序の追加照合)
 - EX01・EX06。弱化版は不適用。初期状態と境界を固定すると、同じ旧owner世代からの移譲や同一slabの取得は、原子的な成功CASの一意性で決まる。 [scalloc](case-authoring-ex.md#ex01-scalloc) [Cxlalloc](case-authoring-ex.md#ex06-cxlalloc)
 
@@ -71,10 +76,12 @@ wCQの公開論文を独立に再照合した。Theorem 5.9 の適用には、�
 | --- | --- | --- |
 | `R01-9b404dcadd0a` | [`contract.md`](../../benchmark/public/restart-01/R01-9b404dcadd0a/contract.md) `65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b`<br>[`model.json`](../../benchmark/public/restart-01/R01-9b404dcadd0a/model.json) `66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md)<br>証拠 `3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d` |
 | `R01-69fc33c65613` | [`contract.md`](../../benchmark/public/restart-01/R01-69fc33c65613/contract.md) `65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b`<br>[`model.json`](../../benchmark/public/restart-01/R01-69fc33c65613/model.json) `1a5532e87dd9f52068c18ea0bf3c37661e12ef0be4fa9e6218c9e56b7bd00eed` | [違反あり](../../adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md)<br>証拠 `0433a314d0785d2c56a1ec4e0d1dac1a750a6b8cda26dc48b04ddc379790bd1b` |
-| `R01-0d3f8f370b97` | [`contract.md`](../../benchmark/public/restart-01/R01-0d3f8f370b97/contract.md) `187c4bcfa7e060eabd91050be016a5c3cbc136cb849baa26480a6902f7c22859`<br>[`model.json`](../../benchmark/public/restart-01/R01-0d3f8f370b97/model.json) `6803c60fedd6bc6ec8f0b9fcf42841920d59206900d5d3d6100848c2c6a89d7e` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md)<br>証拠 `e2ca1f626ef6f34b51ef517601788fb4253a9d1f89ba7ec366261353af4f3ffc` |
+| `R01-0d3f8f370b97` | [`contract.md`](../../benchmark/public/restart-01/R01-0d3f8f370b97/contract.md) `5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71`<br>[`model.json`](../../benchmark/public/restart-01/R01-0d3f8f370b97/model.json) `ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md)<br>証拠 `5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22` |
+| `R01-1b87cd2e51b1` | [`contract.md`](../../benchmark/public/restart-01/R01-1b87cd2e51b1/contract.md) `5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71`<br>[`model.json`](../../benchmark/public/restart-01/R01-1b87cd2e51b1/model.json) `830c6ef3d33fedaa5e3b2b45edde0b24a6432cff0929a65be2a26183e161a182` | [違反あり](../../adjudication/restart-01/reference-cases/R01-1b87cd2e51b1/evidence.md)<br>証拠 `5a17186a4150c615d0a813e5ed641d5c563f3e774763ded1a773d820e8e5042f` |
 | `R01-cd46f75e18b6` | [`contract.md`](../../benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md) `b6e2a31f7ffca8575e6298ffe268ed043606b144d93760c371d00212100117a5`<br>[`model.json`](../../benchmark/sealed/restart-01/R01-cd46f75e18b6/model.json) `5ae1a034e793e3f03cbf7de824ffae712275adb36804058f5839f94adc5b00d6` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-cd46f75e18b6/evidence.md)<br>証拠 `92fea2fbaa5f96dc38c2a9f1c3aec6ea9eec4c7dd4d551dd14843390223c79f6` |
 | `R01-d8d4cd90e8b0` | [`contract.md`](../../benchmark/sealed/restart-01/R01-d8d4cd90e8b0/contract.md) `b6e2a31f7ffca8575e6298ffe268ed043606b144d93760c371d00212100117a5`<br>[`model.json`](../../benchmark/sealed/restart-01/R01-d8d4cd90e8b0/model.json) `b8e637fbbb5474cfcba511382ceac6b41420d9ead9d6485ad212db8c0139838f` | [違反あり](../../adjudication/restart-01/reference-cases/R01-d8d4cd90e8b0/evidence.md)<br>証拠 `550ba44e4a38f4e19185bf05dca231c6ac110fce692c4a05d0895d16518c5c4e` |
-| `R01-5b25ba7be145` | [`contract.md`](../../benchmark/public/restart-01/R01-5b25ba7be145/contract.md) `a01e24b0ba1d11761ec6f7543a70569e675ea6d49506218c6832b59707fc4683`<br>[`model.json`](../../benchmark/public/restart-01/R01-5b25ba7be145/model.json) `40166cd7436158a2b6565d92c213ca93151fd9c6112ebb3b3f4570576beecd0f` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md)<br>証拠 `38972d372d3ec139debe337c8824e367668641de7cf632d0c1054447c2168a8b` |
+| `R01-5b25ba7be145` | [`contract.md`](../../benchmark/public/restart-01/R01-5b25ba7be145/contract.md) `59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc`<br>[`model.json`](../../benchmark/public/restart-01/R01-5b25ba7be145/model.json) `b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md)<br>証拠 `5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3` |
+| `R01-f4d144611875` | [`contract.md`](../../benchmark/public/restart-01/R01-f4d144611875/contract.md) `59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc`<br>[`model.json`](../../benchmark/public/restart-01/R01-f4d144611875/model.json) `fbae4e7985cb58ee1f4990fd034dcc8bdf6bc574c151d22803e2ebce4287fa9b` | [違反あり](../../adjudication/restart-01/reference-cases/R01-f4d144611875/evidence.md)<br>証拠 `dbcceeb89a09d2af3965766d8e09787b261624284a95ee1df4cc82fb2f97e58a` |
 | `R01-7b9241297fac` | [`contract.md`](../../benchmark/sealed/restart-01/R01-7b9241297fac/contract.md) `d0308509aa2767ede4587a71021581770fd1b6a210f586c16e1acee3856f99d1`<br>[`model.json`](../../benchmark/sealed/restart-01/R01-7b9241297fac/model.json) `6565aa38a263eed43b099b73faa7d1947fb1d53950d016e7d6a82ca6e80bb75c` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md)<br>証拠 `4fb68b6edcaa3a09ce52e463764738c7d207fec2722c77861ffc8ef78d56da05` |
 | `R01-8085ec0a2929` | [`contract.md`](../../benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md) `f1ccc7e0869311fe4b9b6b8c68bda4d4f08b663f0535222f30e47cfed8b86aef`<br>[`model.json`](../../benchmark/sealed/restart-01/R01-8085ec0a2929/model.json) `c87bc2bb83441b3068494024b1d2f43e6ad6a02bb1e4f9c00f4f45e242d95240` | [範囲内に違反なし](../../adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md)<br>証拠 `7fc372a64798f101400cde86e8736c3ac89fab97de1fd6ac093491d44f8e02cf` |
 | `R01-ff4461421acc` | [`contract.md`](../../benchmark/sealed/restart-01/R01-ff4461421acc/contract.md) `f1ccc7e0869311fe4b9b6b8c68bda4d4f08b663f0535222f30e47cfed8b86aef`<br>[`model.json`](../../benchmark/sealed/restart-01/R01-ff4461421acc/model.json) `89903ecaa6e15c601e80a7e1ec8a44b36f25cb71f79c61b367585f4b2aa0b332` | [違反あり](../../adjudication/restart-01/reference-cases/R01-ff4461421acc/evidence.md)<br>証拠 `5cbc383a633da2ec8dcff3012e256cc5d99dda00005be889a0d77c32cdf2b36f` |
