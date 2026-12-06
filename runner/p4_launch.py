@@ -204,7 +204,7 @@ async def run_session(*, run_id, run_directory, cwd, command, prompt, broker, cg
     ):
         raise ValueError("P4 requires the 16 GiB trial cgroup with swap disabled")
 
-    evidence = RunEvidence(run_directory, run_id, study_stage)
+    evidence = RunEvidence(run_directory, run_id, study_stage, submission_phase="preparation")
     started = time.monotonic()
     boot_id = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
     evidence.event("session_start", monotonic_seconds=started, boot_id=boot_id)

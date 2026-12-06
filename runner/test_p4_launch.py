@@ -51,17 +51,35 @@ def fake_server(scenario):
         assert read() is None
         return
 
-    def tool(sequence, name, arguments):
+    def tool_result(sequence, name, arguments):
         emit(id=sequence, method="item/tool/call",
              params={"threadId": "t", "turnId": "u", "tool": name, "callId": str(sequence),
                      "arguments": arguments})
-        return read()["result"]["success"]
+        return read()["result"]
+
+    def tool(sequence, name, arguments):
+        return tool_result(sequence, name, arguments)["success"]
 
     if scenario == "skill":
         assert not tool(6, "submit", {"text": "denied before skill"})
         assert tool(7, "read_skill", {})
-        assert tool(8, "submit", {"text": "after skill"})
+        assert tool(8, "submit", {"text": '{"summary":"after skill","model_asset_id":null}'})
         assert tool(9, "retract", {})
+    if scenario == "submission":
+        for sequence, payload, expected in (
+            (6, "{", "line 1, column 2"),
+            (7, '{"summary":3}', "Missing required field `model_asset_id`."),
+        ):
+            result = tool_result(sequence, "submit", {"text": payload})
+            assert not result["success"] and expected in result["contentItems"][0]["text"]
+        assert "Field `summary` must be a nonempty string." in result["contentItems"][0]["text"]
+        corrected = '{"preparation":{"summary":"public fixture","model_asset_id":null}}'
+        result = tool_result(8, "submit", {"text": corrected})
+        assert result["success"] and json.loads(result["contentItems"][0]["text"])["sequence"] == 1
+        assert not tool(9, "submit", {"text": "{}"})
+        emit(method="turn/completed", params={"threadId": "t", "turn": {"id": "u", "status": "completed"}})
+        assert read() is None
+        return
     emit(method="thread/tokenUsage/updated", params={"threadId": "t", "turnId": "u", "tokenUsage": {
         "total": {"inputTokens": 9, "outputTokens": 3, "cachedInputTokens": 1, "reasoningOutputTokens": 1,
                   "totalTokens": 12},
@@ -143,6 +161,13 @@ class P4LaunchTest(unittest.TestCase):
         result, requested, _, _ = self.execute("provider")
         self.assertEqual(requested, [True])
         self.assertEqual(result["stop_reason"], "PLAN_LIMIT_REACHED")
+
+    def test_submission_diagnostics_allow_correction_and_keep_last_valid_submission(self):
+        result, requested, _, history = self.execute("submission")
+        self.assertEqual(requested, [True])
+        self.assertEqual(result["stop_reason"], "REVIEW_COMPLETED")
+        self.assertEqual(result["final_submission_file"], "assets/submission-0001.txt")
+        self.assertEqual([json.loads(line)["operation"] for line in history], ["submit"])
 
     def test_trial_oom_stops_with_the_cgroup_reason(self):
         result, requested, _, _ = self.execute("oom")

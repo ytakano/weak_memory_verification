@@ -17,6 +17,7 @@ from environment.read_codex_quota import observe, read_response, send, stop
 
 from .app_usage import TURN_COMPLETED, USAGE_UPDATED, UsageMonitor
 from .recovery import QuotaObservation
+from .submission_feedback import SubmissionFormatError, validate_submission
 
 
 CLI_VERSION = "0.174.0"
@@ -229,11 +230,14 @@ def tool_specs(broker):
 
 
 class RunEvidence:
-    def __init__(self, directory, run_id, study_stage="P2"):
+    def __init__(self, directory, run_id, study_stage="P2", *, submission_phase=None):
         self.directory = directory
+        self.submission_phase = submission_phase
         self.identity = {"run_id": run_id, "study_stage": study_stage, "thread_id": None, "turn_id": None,
                          "cli_version": CLI_VERSION, "model_id": MODEL,
                          "settings": {"model_reasoning_effort": EFFORT}, "concurrency_limit": 1}
+        if submission_phase is not None:
+            self.identity["submission_validation"] = {"version": 1, "phase": submission_phase}
         self.submission = None
         self.sequence = 0
         self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -255,11 +259,15 @@ class RunEvidence:
         self.append("session-events.jsonl", {"at_utc": utc_now(), "event": name, **fields})
 
     def edit_submission(self, operation, arguments, call_id):
-        self.sequence += 1
         if operation == "submit":
             payload = arguments["text"].encode()
             if not payload.strip() or len(payload) > 128 * 1024:
-                raise ValueError("submission must have 1–131072 bytes")
+                error = ValueError if self.submission_phase is None else SubmissionFormatError
+                raise error("Submit between 1 and 131072 bytes of nonblank UTF-8 text.")
+            if self.submission_phase is not None:
+                validate_submission(payload, self.submission_phase)
+        self.sequence += 1
+        if operation == "submit":
             name = f"submission-{self.sequence:04d}.txt"
             with (self.directory / "assets" / name).open("xb") as output:
                 output.write(payload)
@@ -287,6 +295,10 @@ class Session:
         self.evidence = evidence
         self.broker = broker
         self.tools = tool_specs(broker)
+        if getattr(evidence, "submission_phase", None) is not None:
+            self.tools["submit"]["description"] = (
+                "Submit JSON matching result-schema.json. Correct any reported format errors and submit again."
+            )
         self.token_limit = token_limit
         self.resource_stop = resource_stop
         self.deadline = deadline
@@ -470,6 +482,7 @@ class Session:
         start_cpu = time.thread_time()
         dispatch_cpu = 0.0
         verification = None
+        submission_error = None
         admitted, admission_evidence = self.operation_admission(message)
         try:
             if (message.get("method") != "item/tool/call" or not isinstance(tool, str)
@@ -520,6 +533,11 @@ class Session:
             self.calls[call_id] = signature, answer
             text = answer if isinstance(answer, str) else json.dumps(answer, ensure_ascii=False)
             response = {"success": True, "contentItems": [{"type": "inputText", "text": text}]}
+        except SubmissionFormatError as error:
+            submission_error = str(error)
+            response = {"success": False, "contentItems": [
+                {"type": "inputText", "text": f"Submission format error. Correct and resubmit.\n{submission_error}"}
+            ]}
         except (ValueError, LookupError, PermissionError):
             response = {"success": False, "contentItems": [{"type": "inputText", "text": "Operation denied."}]}
         known_operations = TOOL_PARAMETERS.keys() | self.tools.keys()
@@ -533,6 +551,8 @@ class Session:
             "tool_cpu_measurement": "dispatch_thread_cpu",
             **admission_evidence,
         }
+        if submission_error is not None:
+            evidence["submission_format_error"] = submission_error
         if tool == "read_input" and isinstance(arguments, dict):
             path = arguments.get("name")
             if isinstance(path, str) and path in PUBLIC_FIXTURE_PATHS:
