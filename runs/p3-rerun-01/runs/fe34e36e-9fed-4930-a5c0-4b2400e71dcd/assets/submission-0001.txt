@@ -1,0 +1,34 @@
+{
+  "preparation": {
+    "summary": "配布された C ソース、対応表、入力メタデータを case.md と照合した。公開 C fixture の pthread create/join と C11 atomic の形を使い、単一の 64-bit packed top、通常アクセスの next、独立した move の事前 load、空の場合の短絡、強い SC/SC CAS、失敗値の破棄、各ループの最終許容回、打切り後の判定保留、最大2ノード後の終端検査が契約に対応する。配布ソースと対応表を変更せず再実行し、返された両 SHA-256 は配布メタデータと一致した。競合検査では配布ソース所定の CHECK_END_PROPERTY=0 を選び、終了条件違反をアサーションから記録へ切り替えた。",
+    "model_asset_id": "1ebedc71-8748-4283-847a-352a3fc190f9"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-2G5Y の RC11 有限契約で、CUTOFF のない終了時に remote と local の ID 多重集合が厳密に {1,2}、両リストが 0 終端、remote の実長が packed tag、local の実長が local_len に一致すること。共有データ競合の有無は CUTOFF の有無にかかわらず別に判定する。終了条件のうち local の長さ一致に違反した。共有データ競合はない。",
+    "bounds": {
+      "WMV_BOUND": 3,
+      "push_attempts_per_producer": 3,
+      "move_attempts_after_separate_precheck": 3,
+      "producer_count": 2,
+      "pushes_per_producer": 1,
+      "owner_count": 1,
+      "moves_per_owner": 1,
+      "scan_max_nodes_per_list": 2,
+      "scan_checks_zero_after_last_node": true,
+      "cutoff_policy": "第3試行まで実行し、その失敗で CUTOFF を記録する。終了条件の判定を保留し、それまでの通常アクセスは競合検査に含める。",
+      "race_audit_model_asset_id": "6cc60ded-4fc2-4e38-b0e9-015edd08731a",
+      "race_audit_complete_executions_explored": 26
+    },
+    "assumptions": [
+      "参照モデルは RC11。初期化は全 worker の開始前に完了し、初期 top、next、local_head、local_len は 0。pthread の作成と join は成功し、join は worker のアクセスを main の走査より happens-before に置く。",
+      "top の下位48 bit は固定 ID、上位16 bit は tag。ブロック 1 と 2 は全 worker の終了まで生存する。成功する push は高々2回なので tag は周回しない。",
+      "top の実行時アクセスはすべて SeqCst。CAS は成功・失敗とも SeqCst の strong CAS で偽失敗せず、失敗値を次の試行に引き継がない。next は通常アクセス。",
+      "終了後の読み取りは main が全 worker を join してから行う。再利用、解放、単独 pop、他の span 操作は契約に含めない。"
+    ],
+    "evidence": "GenMC v0.20.0（LLVM 19.1.1）の C→LLVM IR 経路に WMV_BOUND=3 を渡した。主モデルは推定段階で具体的な実行グラフと (observation & LOCAL_LENGTH) == 0 のアサーション違反を返した（終了コード42）。グラフの Rsc/CRsc/CWsc と Rna/Wna は、この反例で SC の load/CAS と通常の next アクセスが保たれたことを示す。\n\n反例。以下、top は (ID, tag) で表す。P2 の第1試行が (0,0) を load し next[2]=0 を書く。P1 が (0,0) を load し next[1]=0 を書き、CAS で (1,1) を公開する。P2 の第1 CAS は (1,1) を見て失敗する。P2 は第2試行で (1,1) を load し next[2]=1 を書く。\n\nowner は独立した事前 load と試行内の load の両方で (1,1) を読み、CAS で (0,0) に戻して local_head=1、local_len=1+1=2 を記録する。P2 の第2 CAS は (0,0) を見て失敗する。第3試行で (0,0) を load し next[2]=0 に上書きし、CAS で (2,1) を公開する。\n\n全 join 後は remote が 2→0、local が 1→0。ID 多重集合と両終端は正しく、remote の実長1は tag 1 と一致する。local は実長1、local_len 2。CUTOFF はなく、P2 は第3試行で成功した。\n\nRC11 の独立確認。RC11 論文 §3.2、§3.4 と公開 rc11.cat の SC・原子性条件に照らすと、単一の top の全 SC アクセスはスレッド内順序と変更順序を尊重する順序に置ける。各読み取りは直前の top 更新を読む。上記の順序では rf、変更順序、from-read と happens-before をすべて時間順に置け、成功 CAS の read/write 間に別の更新がない。公開 corrigendum の PSC 修正案を用いても同じ時系列が成り立つ。成功 push は remote tag を実長とともに1増やす。owner は非空の remote を切り離す際、その実長に1を足した値を記録するため、反例の長さ違反が生じる。\n\n打切りの独立確認。strong CAS の失敗には同じ試行の load と CAS の間に他 worker の成功更新が必要で、別の失敗には別の更新が必要となる。各 producer に対する他 worker の成功更新は高々2回。owner は正の tag の事前 load 後に進み、その時点で少なくとも1回の push は成功済みなので、失敗は高々1回。従ってこの契約に CUTOFF 到達実行はない。\n\n競合の独立確認。各 next[i] の worker 側アクセスは対応する producer による書き込みだけで、owner は next を走査しない。報告欄も worker ごとに独立している。初期化は開始前、next と報告欄の main 側読取りは全 join 後であり、top は実行中 atomic のみでアクセスする。試行回数や CUTOFF 分岐に依存せずデータ競合はない。競合検査用モデルでも推定に続く検証が完了し、26 の完了実行を探索してエラーはなかった（終了コード0）。",
+    "limitations": "主モデルの探索は具体的な反例で停止した。競合検査用モデルの26は、終了条件の違反を記録して探索を継続する設定で GenMC が報告した完了実行数であり、全スケジュールの数や推定値ではない。ソースに assume による枝刈りはなく、契約の試行・走査境界を使用した。競合検査用モデルでも CUTOFF があれば契約どおり終了時の走査と判定を省く。ログ上の実効アクセス順序は SC atomic と通常アクセスで、GenMC のモデル選択フラグや全 LLVM IR は出力されていない。RC11 での反例と競合なしは独立論証で確認した。検査対象は公開 snapshot のこの固定 SC フェーズと C 有限モデルに限る。Rust バイナリや別のメモリ順序、再利用、解放、単独 pop、他の span 操作、別のスレッド構成や無限実行は検査範囲外。",
+    "model_asset_id": "c18fa7b8-f65f-4fb7-bcad-c4eef16fd108"
+  }
+}

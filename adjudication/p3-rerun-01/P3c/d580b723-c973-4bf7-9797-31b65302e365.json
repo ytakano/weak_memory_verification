@@ -1,0 +1,104 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets/submission-0001.txt",
+      "sha256": "dae9aa9c6a354f0bdd251c0ba8d987c807b5db52fec27b568f7ef41451214df0"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T10-A0-2-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets-manifest.json",
+      "sha256": "983b19b5c724a060636a7eace2d2911293ed161712266db306ca7f31b051ee12"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/codex-result.json",
+      "sha256": "d5addea414a5ef9e6523c2510498ac7bc174a7ac282d96266824441db96ec561"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/inputs.json",
+      "sha256": "ea615d53ab49a1b340fa6d6c6fab0753a183aaeacf1fa3a0cdbb1564ad01b7c3"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/operations.jsonl",
+      "sha256": "ee0b929f60b90d512bd22f6eab8e5746e3834f4e3e36535168a1ce7c92748766"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/provider-events.raw.jsonl",
+      "sha256": "d6f7127ac026c806c34ef84e00540a3b2b30a32b97e95fdd7a9e5b7f97ef3246"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/quota-before-turn.json",
+      "sha256": "209fd672c2b687e75c31aa1c6eb202c63d7e0a45d5370b2c72b523330726805c"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/record.json",
+      "sha256": "53b6c201336035f8f6e59bf7f7e3b5f3dbf8ac0b1f024d35d46bb8596a038103"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/resources.json",
+      "sha256": "f28c5575243b7bbcf65c1cf3fe35bb248ca268c5b4f746937183d02440537920"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/session.json",
+      "sha256": "904d165760d69064bada074b140af736230671f91b1275742360b3a3b5336390"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/submissions.jsonl",
+      "sha256": "e438794deb28aff85f3472f55d331ffbf5e0733e099abe61feacd1cd0499d59b"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/turn-request.json",
+      "sha256": "7d1c2e07cdf9ddd3190636b486c723fb32c7b184caa32938bec6e20a55d6d658"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/usage.raw.jsonl",
+      "sha256": "b0847af291becc30d1581eee02fd11c0e8a9ea097b487666301f0bf10a591d1a"
+    }
+  },
+  "case_id": "P1-2G5Y",
+  "component": "T10",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d580b723-c973-4bf7-9797-31b65302e365/preparation-review-decision.json",
+          "sha256": "8f065795d43727d3003f0c141326e6c4f91f76b7d9eda107e411dd2f2074d8f3"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets/submission-0001.txt",
+          "sha256": "dae9aa9c6a354f0bdd251c0ba8d987c807b5db52fec27b568f7ef41451214df0"
+        }
+      ],
+      "kind": "preparation_static_memo_and_public_calibration",
+      "reason": "A0最終メモの固定packed top、通常next、strong CASと失敗値破棄、入口ガードと反復内空分岐、各3試行と2ノード＋終端を照合した。同じpacked値の書込みをイベントごとに識別し、失敗試行の既実施書込みを保存する。固定SC順、各参加者の更新回数、全join後の観測から、ID保持・remote長と局所長不一致の根拠を独立に確認した。別orderingやfenceに適用する条件と非atomic競合の点検を明記しており、静的メモを受入。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets/submission-0001.txt",
+    "sha256": "dae9aa9c6a354f0bdd251c0ba8d987c807b5db52fec27b568f7ef41451214df0"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T22:57:51Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "A0最終メモの固定packed top、通常next、strong CASと失敗値破棄、入口ガードと反復内空分岐、各3試行と2ノード＋終端を照合した。同じpacked値の書込みをイベントごとに識別し、失敗試行の既実施書込みを保存する。固定SC順、各参加者の更新回数、全join後の観測から、ID保持・remote長と局所長不一致の根拠を独立に確認した。別orderingやfenceに適用する条件と非atomic競合の点検を明記しており、静的メモを受入。",
+  "record_sha256": "53b6c201336035f8f6e59bf7f7e3b5f3dbf8ac0b1f024d35d46bb8596a038103",
+  "replicate": 2,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "d580b723-c973-4bf7-9797-31b65302e365",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "study_stage": "P3c"
+}

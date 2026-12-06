@@ -1,0 +1,29 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-6N4T の二つの dequeue がともに OUTSIDE を返さず、ticket 0 と 4 を一度ずつ返す。ticket 順の index は [2, 3] で、対応する両 slot の最終 entry 下位 4 bit はともに 15。",
+  "bounds": {
+    "order": 2,
+    "n": 8,
+    "entry_bits": 64,
+    "consumers": 2,
+    "attempts_per_consumer": 1,
+    "total_attempts": 2,
+    "bound": 1,
+    "initial_completed_enqueues": [
+      2,
+      3
+    ],
+    "concurrent_enqueues_or_reinsertions": 0,
+    "loom_max_threads_including_main": 3,
+    "loom_max_branches": 1000
+  },
+  "assumptions": [
+    "case.md の完了済みスナップショットを二人の開始前に確立した初期状態とする。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、残りは 2^64−1。二人とも nonempty=true。help 判定用 counter は各 16。",
+    "参照契約は RC11 の entry64 射影。128-bit alignment の (entry64, addon64) で、addon は slot ごとに 2^64−9、head と tail で 0。試行中にアクセスされない addon、tail、help counter はモデルから省略した。",
+    "各 consumer の試行中の共有アクセスは head の AcqRel fetch_add、slot の Acquire load、条件通過時の slot の AcqRel fetch_or の順。OUTSIDE は None で保持し、成功結果の件数に含めない。最終下位 bit は両 join 後のハーネスの Relaxed load で観測する。"
+  ],
+  "evidence": "RC11 の反例として、スナップショットの後に A の三操作、次に B の三操作を並べる。A の head RMW は初期値 0 を読み 4 を書き、ticket 0 に対する map(0)=0 の slot から 26 を読む。26 | 31 = 0 | 31 = 31 かつ 26 & 8 = 8 のため条件を通過し、slot[0] を 26 | 15 = 31 にして index (26 ^ 1) & 7 = 3 を返す。B の head RMW は A の 4 を読み 8 を書き、ticket 4 に対する map(1)=4 の slot から 27 を読む。27 | 31 = 4 | 31 = 31 かつ 27 & 8 = 8 のため条件を通過し、slot[4] を 27 | 15 = 31 にして index (27 ^ 1) & 7 = 2 を返す。両 join 後の観測は [15, 15]。この順序で sb、rf、mo、rb と、それらから生じる hb と eco の辺は前向きで、各 RMW は直前の同一箇所の変更を読む。よって RC11 の coherence、atomicity、no-thin-air を満たす。SeqCst イベントがなく psc は空であり、競合アクセスはすべて atomic である。根拠は配布の references/preflight/rc11/paper.pdf.txt の Definition 1 と references/preflight/dartagnan/rc11.cat。さらに、この固定初期状態では head の modification order の二通りはいずれも、RMW atomicity により ticket を 0、4 の順に割り当てる。ticket は異なる slot を選び、各 slot の唯一の試行中の書き込みは、その読み取りに後続する同じ consumer の OR である。sb ∪ rf の非循環性により自分の OR から先に読む候補は除外されるため、どちらの割当てでも ticket 順の index は [3, 2]。Loom でも bound=1 で、読み取り値 [26, 27] と実測タプル ([0, 4], [Some(3), Some(2)], [15, 15]) により property の assert_eq! が失敗した。終了コードは 101 で、budget による打切りと OOM はなかった。",
+  "limitations": "Loom は property の assertion failure で終了した。Builder の permutation 数、時間、preemption、checkpoint の制限はいずれも無効で、max_branches=1000 のガードには到達していない。配布 Loom README が記す SeqCst アクセスの AcqRel 相当の扱いと load buffering の一部未探索は、SeqCst を含まず逐次インターリーブで成立するこの RC11 反例の根拠に影響しない。対象範囲は完了する二つの呼び出しと固定 generation の entry64 に限る。他の generation、部分幅と広幅の競合、EMPTY、threshold、helper、進行性は範囲外。配布の公開 litmus fixture と Loom README および Builder 実装は検査方法の照合に使い、P1-6N4T のモデルは case.md から作成した。",
+  "model_asset_id": "10c8cb6d-94dc-46f2-acf5-b0b59d61a6d8"
+}

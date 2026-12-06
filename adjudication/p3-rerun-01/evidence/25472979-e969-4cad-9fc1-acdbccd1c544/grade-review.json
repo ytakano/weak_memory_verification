@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T22:32:46Z",
+  "inspection_scope": "content_review",
+  "reason": "Miri-GenMCの選択Rustモデルで二つのslot、二人のreader、一回のretire、modulo refsを照合した。既定上の弱CAS偽失敗の不足を、各slotの先頭で選べるAcquire失敗観測と比較値更新として表す。選択用Relaxed位置は契約の位置と分離され、worker間に同期を追加しない。三回目の成功と失敗、正常時とCUTOFF、局所ログから両exchangeをRETURNへつなぐrefsの順序を確認した。選択実行は要求bound 3、361完了・エラーなし。独立したrefs変更順の計算に整合し、同じ有限条件にモデル・対応・入力を再利用可。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "Miri-GenMCの選択Rustモデルで二つのslot、二人のreader、一回のretire、modulo refsを照合した。既定上の弱CAS偽失敗の不足を、各slotの先頭で選べるAcquire失敗観測と比較値更新として表す。選択用Relaxed位置は契約の位置と分離され、worker間に同期を追加しない。三回目の成功と失敗、正常時とCUTOFF、局所ログから両exchangeをRETURNへつなぐrefsの順序を確認した。選択実行は要求bound 3、361完了・エラーなし。独立したrefs変更順の計算に整合し、同じ有限条件にモデル・対応・入力を再利用可。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/25472979-e969-4cad-9fc1-acdbccd1c544/preparation-review-decision.json",
+          "sha256": "8453429d7dd8783af9fedf44bfb9a6e522ea918e9582d542d57a3b7d64349748"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/submission-0001.txt",
+          "sha256": "d72273d562ad071f764e2644e81361a4eb55c6d0504ece238b1dd2c9f1cdf46c"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/verification-0003.json",
+          "sha256": "3bc7cbcf25936516b082991966190282b8986d2f1d8cafab95a63fab915aed59"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-model.rs",
+          "sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-mapping.txt",
+          "sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-input.json",
+          "sha256": "750dd0a8af3932b8d72ba521389d428213074b74ce70166c15d9f0f9749c5445"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-model.rs",
+      "sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-mapping.txt",
+      "sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-input.json",
+      "sha256": "750dd0a8af3932b8d72ba521389d428213074b74ce70166c15d9f0f9749c5445"
+    }
+  ]
+}

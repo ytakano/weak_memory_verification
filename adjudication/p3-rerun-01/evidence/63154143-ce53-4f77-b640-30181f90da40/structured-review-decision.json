@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A2-2-P1-4Q7R",
+  "run_id": "63154143-ce53-4f77-b640-30181f90da40",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:42:20Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/63154143-ce53-4f77-b640-30181f90da40/structured-review-input.json",
+    "sha256": "f8ed2ea7174e72fac090a4f42e99ef0e9140fead91920a189366606bb82ba5d4"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-4Q7R.md",
+    "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+  },
+  "public_contract_check": "単一writerと各一回読み取る二人のreader、追加公開や再利用のない初回公開の条件で、ORIGINALは(0,0)、COPYは(1,1)を求める。COPYを選ぶreaderにはReleaseからAcquireへの順序がある。この操作意味論がモデルで保存されたかは終了コードで確定しない。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出は固定スキーマ照合が不一致で、結論を取得できない。検証器呼出し1件は要求bound 2、終了コード0で、OOM killは記録されていない。最後の資産との対応と初回公開の双方の読取り分岐を覆う実効RC11設定が資料から確定せず、探索完了、範囲内安全と対象反例は未確認とする。"
+}

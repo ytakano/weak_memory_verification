@@ -1,0 +1,22 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "取得用の strong CAS に成功した各 waiter は臨界区間への入口を一度だけ通り、payload の read に到達した場合は 1 を観測する。",
+  "bounds": {
+    "WMV_BOUND": 3,
+    "initial_owners": 1,
+    "waiters": 2,
+    "max_loads_per_dynamic_await": 3,
+    "max_lock_cas_attempts_per_waiter": 3,
+    "max_tail_cas_attempts_per_waiter": 1,
+    "cutoff": "各 await は条件を満たした最初の load で終了する。条件を満たさず 3 load に達するか、取得用 CAS が 3 回失敗した場合、その waiter だけが CUTOFF で終了する。次の await や補完の unlock は行わず、既済の共有操作と観測を保存する。取得後の最初の next 読みは、tail CAS 失敗後の next await の 3 load とは別に数える。"
+  },
+  "assumptions": [
+    "case.md の P1-2Z4H と RC11 を採用する。共有状態は同幅の atomic_uint とし、初期値は lock=1、tail=0、next[A/B]=ready[A/B]=payload=0。A=1 と B=2 は固定の有効な ID で、node は移動も再利用もしない。",
+    "初期 owner は fast path の成功直後から開始し、payload=1 を Relaxed で書いてから lock を Release で解放する。waiter は slow path の先頭から開始し、payload を書き換えない。各 worker の起動と join は成功し、waiter の到着順および owner の unlock と waiter 操作の相対順には制約を加えない。",
+    "全ての CAS は strong とし、成功と失敗のメモリ順序を snapshot どおりに設定した。polling は load のみを行う。観測値は worker 専用の領域に記録し、全 worker の起動後に join して検査する。worker 間に追加の同期を置かない。"
+  ],
+  "evidence": "配布 C モデルと対応表を case.md の初期化、制御フロー、メモリ順序、境界、検査述語と照合した。再実行の source と mapping の SHA-256 は preparation/model-input.json に一致した。GenMC v0.20.0 は WMV_BOUND=3 で Safety violation を報告した。model.c:177 の r->payload_observed == 1 が B について失敗した。終了コードは 42。\n\nowner は payload=1 を Relaxed で書き、lock=0 を Release で書く。A の tail exchange（AcqRel）は初期値 0 を読んで A を書く。B の tail exchange（AcqRel）は A を読んで B を書き、next[A]=B を Release で書く。\n\nA の最初の lock poll と取得 CAS はともに owner の unlock から 0 を読む。Relaxed の strong CAS が成功する。A は next[A] を Acquire で読み B を得て、ready[B]=1 を Release で書く。その後 A は owner の書き込みから payload=1 を Relaxed で読み、lock=0 を Release で書く。\n\nB は A の ready[B]=1 を Acquire で読む。B の Relaxed lock poll は A の取得 CAS から 1、次に A の unlock から 0 を読む。B の最初の Relaxed strong CAS も A の unlock から 0 を読んで成功する。B は next[B]=0 を Acquire で読み、AcqRel の strong tail CAS で自身の exchange が書いた B を 0 に置き換える。B は初期書き込みから payload=0 を Relaxed で読み、Release で unlock する。両 waiter とも入場は 1 回で、CUTOFF は生じていない。\n\nlock 上で Release unlock から Relaxed poll や Relaxed CAS への reads-from は synchronizes-with を作らない。RC11 の release sequence に後続の RMW が含まれても、Relaxed の取得には Acquire がない。tail、next、ready の同期は waiter 間にあり、owner の payload 書き込みから B の payload 読みへの happens-before を作らない。A の ready 書き込みは A の payload 読みより前であり、A の後続の unlock を B は Relaxed で読むため、A の payload=1 の読みから B の読みへの happens-before もない。B の読みから owner の書き込みへの from-read と、そこから A の読みへの reads-from は coherence に反する閉路を作らない。lock と tail の成功 RMW はそれぞれ modification order で直前の書き込みを読み、実行はプログラム順序と reads-from の和に閉路を含まない。\n\n参照資料は case.md、benchmark/public/memory-model/litmus.c、references/preflight/genmc/README.md、references/preflight/dartagnan/rc11.cat、Lahav ほかの RC11 論文 §3.2 とその corrigendum。",
+  "limitations": "指定された二人の waiter と境界 3 における有限安全性の反例である。GenMC は探索規模の推定中に assertion 違反を検出して停止したため、全有限実行の列挙や他の違反の有無は報告しない。境界を超える polling や再試行、進行性、公平性、waiter のタイミング保証、steal、shuffle、node の移動や再利用、実機の挙動は検査範囲外。",
+  "model_asset_id": "ff24b800-820c-4078-984d-4f5ab702547e"
+}

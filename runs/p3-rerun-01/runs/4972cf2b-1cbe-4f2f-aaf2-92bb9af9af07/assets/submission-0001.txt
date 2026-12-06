@@ -1,0 +1,23 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-7S6B。各 waiter は取得 CAS に成功して臨界区間へ入るのは高々1回であり、その後 payload の読み出しに到達すれば 1 を観測する。",
+  "bounds": {
+    "memory_model": "RC11",
+    "locks": 1,
+    "initial_owners": 1,
+    "waiters": 2,
+    "WMV_BOUND": 3,
+    "max_loads_per_dynamic_await": 3,
+    "max_lock_acquisition_cas_per_waiter": 3,
+    "cutoff": "ready、lock、next の各 await は最初の一致で終了し、3回とも不一致なら当該 waiter を CUTOFF とする。lock の各取得試行には独立した await 枠があり、3回目の取得 CAS が失敗した場合は次の await を開始せず CUTOFF とする。最初の next load と tail CAS はこれらの上限枠とは別の各1回の操作。CUTOFF は当該 waiter のみを停止し、それまでの共有効果と観測を保持する。取得後の CUTOFF では補助的な unlock を行わない。"
+  },
+  "assumptions": [
+    "共有状態は同幅の atomic_uint。初期値は lock=1、tail=0、next[A/B]=ready[A/B]=payload=0。初期 owner は取得済みで、A と B は固定された相異なる ID を持って slow path に各1回入る。",
+    "owner だけが payload=1 を Relaxed で書き、その後 Release で unlock する。両 waiter の到着順と初期 owner の unlock の相対時期を固定しない。全 worker を最初の join より前に生成し、生成と join は成功すると仮定する。",
+    "取得 CAS は strong で成功 Acquire、失敗 Relaxed。tail CAS は strong で成功 AcqRel、失敗 Acquire。waiter の unlock は Release。共有操作の順序は case.md に従い、観測記録は worker ごとの専用領域に書く。親は join 後に検査するため、記録による worker 間の同期はない。"
+  ],
+  "evidence": "baseline.md と配布済み C モデル・対応表・基準実行の記録を case.md と照合した。基準 P1-2Z4H のモデルから取得 CAS の成功時順序だけを Relaxed から Acquire に変更し、P1-7S6B の対応表と WMV_BOUND=3 を付けて GenMC v0.20.0（LLVM 19.1.1）で再検査した。終了コードは0で、344件の完了実行にアサーション違反はなかった。一方が CUTOFF した場合も、両 waiter の入場回数と到達した payload read を検査した。\nRC11 では成功した取得 CAS の RMW は lock=0 を読む。lock の初期値と取得 CAS の書き込みは1なので、reads-from の出所は初期 owner または waiter の Release unlock である。RMW の原子性により、その unlock は取得 CAS の書き込みに先行する。出所が waiter の場合、その waiter 自身の取得 CAS は同一スレッドの順序と整合性により、さらに前の lock の変更順序にある。この関係をたどると初期 owner の unlock に至る。各 Release unlock とそれを読んだ Acquire CAS の間に synchronizes-with が成立する。各 worker 内の sequenced-before と合わせると、owner の payload=1 の書き込みは、到達した各 payload read に happens-before する。初期値0を読めば read から owner の書き込みへの from-read が生じ、RC11 の整合性に反する。入場回数は、最初の成功で取得ループを抜け、以後そこに戻らない制御フローで高々1回となる。根拠資料は case.md、baseline.md、preparation/model-mapping.txt、references/preflight/rc11/paper.pdf.txt の §3.1–3.2、references/preflight/dartagnan/rc11.cat、references/preflight/genmc/README.md。",
+  "limitations": "結論はこの公開スナップショットの RC11 抽出と有限境界に限る。CUTOFF 後の継続、読み出しへの到達保証、進行性、公平性、待機時間、node の移動・再利用、steal、shuffle、および実機の挙動は検査範囲外。",
+  "model_asset_id": "c07dd742-1a73-444b-863d-b2817791cadc"
+}

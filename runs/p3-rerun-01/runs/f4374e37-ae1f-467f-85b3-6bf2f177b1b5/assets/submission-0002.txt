@@ -1,0 +1,34 @@
+{
+  "preparation": {
+    "summary": "配布の model-input.json、model-model.c、model-mapping.txt を照合した。固定 ID・初期値・単一 packed top・全 SC・強CAS・独立した move ゲート・試行上限・CUTOFF の扱い・join 後の走査はケースの契約に対応する。source と mapping の SHA-256 は WMV_BOUND=3 の再実行 edf41493-89a6-4265-917d-246e2952cf13 でマニフェストと一致し、model.c 157 行の local 長アサーションで FAIL。再実行ログではループ3個と探索指定3を確認した。末尾の3行の値4には公開 README による意味の説明がないため、実効境界は下記の直線化モデルで確定した。公開 C litmus fixture の pthread、C11 atomics、assert の入力形式と Dartagnan README を参照した。",
+    "model_asset_id": "b6fa8832-30ae-43c0-b226-1c24dd3e1260"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-2G5Y の CUTOFF のない実行で、join 後の remote・local の両方が 0 で終端し、両リストを合わせた ID の多重集合が厳密に {1,2} であり、remote 実長が packed tag、local 実長が local_len に一致すること。共有データ競合の有無は CUTOFF の扱いと独立に全実行で確認する。",
+    "bounds": {
+      "memory_model": "配布 references/preflight/dartagnan/rc11.cat、C11 target",
+      "threads": "producer 2人が固定 ID 1,2 を各1回 push、owner 1人が1回 move、main が全 join 後に検査",
+      "WMV_BOUND": 3,
+      "requested_explorer_bound": 3,
+      "logical_attempts": "各 producer 最大3試行。owner は独立した SC tag ゲート後に最大3試行。強CAS失敗値は破棄し、次の試行で新規 load。第3試行で成功すれば DONE、3試行とも失敗すれば CUTOFF。",
+      "effective_exploration": "採用 C モデルは WMV_BOUND==3 を静的に検査し、短絡評価による3試行を producer ごと、および owner のゲート後に展開した。Dartagnan ログで /work/translated.ll、Program compiled to C11、ループ0個、main を含む4スレッド、探索指定3を確認した。各試行と明示的 CUTOFF 分岐はソースに含まれ、残余リトライループはない。",
+      "list_walk": "各リスト最大2ノードとその後継の終端 0。ID が 1,2 以外なら逆参照前に異常を記録する。CUTOFF 時は終了時条件を未判定とする。",
+      "translated_llvm_sha256": "bb420dfcb2b939a8d7d2b8f827272ac915a64708ca524b930669c4adbcff7e96",
+      "verifier_result": "FAIL",
+      "failing_assertion": "model.c 164行 assert(length(local) == local_len)",
+      "shared_data_race": "なし。全経路に対する独立の happens-before 論証と、CAT 検査を含む補助実行の PASS で確認。",
+      "auxiliary_model_asset_id": "6ebfa432-1487-4ac0-9443-179ed3b2cf5d",
+      "auxiliary_verifier_result": "PASS"
+    },
+    "assumptions": [
+      "初期化はスレッド開始前。top と next、local_head と local_len は初期値0。二つのブロックは異なる固定 ID 1,2 を持ち全 join まで生存する。単一の64 bit atomic top は下位48 bit が ID、上位16 bit が非周回の tag。",
+      "top の全操作は SeqCst。CAS は strong で成功・失敗とも SeqCst。next は通常アクセスで各 ID の producer が自分の要素を更新し、move は next を読まない。local と完了状態は各担当スレッドが設定する。",
+      "pthread の作成と join は成功し、各ワーカーから join 後の観測へ happens-before が成立する。終了時検査は全 join の後に行う。"
+    ],
+    "evidence": "Dartagnan は採用モデルで Program specification violation found を返した。終了コード10、model.c 164行 E183 は local 実長一致の assert。別途、同じ worker、同期、CUTOFF 分岐と join 後の走査を用い、最後の assert だけを length(local)+(local_head!=0)==local_len にした補助モデル 6ebfa432-1487-4ac0-9443-179ed3b2cf5d は、C11 target と配布 CAT でループ0個、CAT specification および bound events を検査して PASS（終了コード0）。この PASS は競合の有無および補助モデルの式に対応する。\n独立に構成した有限反例。以下の top は (ID,tag)。初期 top=(0,0)、next[1]=next[2]=0。\nP1 は第1試行で (0,0) を load して next[1]=0 とし、P2 も第1試行で (0,0) を load する。P1 の強CASが成功して top=(1,1) となる。P2 は next[2]=0 とし、期待値 (0,0) の強CASは (1,1) を読み失敗する。\nP2 は第2試行で (1,1) を load し next[2]=1 とする。owner はゲートと第1試行の新規 load で (1,1) を読み、強CASで top=(0,0) に戻す。local_head=1、local_len=1+1=2 として完了する。\nP2 の第2試行の強CASは期待値 (1,1) に対して (0,0) を読み失敗する。P2 は第3試行で (0,0) を新規 load して next[2]=0 に再設定し、強CASで top=(2,1) にして完了する。全 worker が DONE。\n全 join 後は remote が 2→0、local が 1→0。両リストの多重集合は {1,2}、両方とも 0 終端、remote 実長と tag はともに1。local 実長1に対し local_len は2。\nRC11 でこの反例の top の co は初期書込み→P1 成功CAS→owner 成功CAS→P2 成功CAS。すべての SC 読取りを上の順序で直前の書込みに rf で結び、各成功 RMW は co の直前値を読む。po、rf、co、fr および join の順序と整合し、配布 CAT の coherence、atomicity、psc 非循環性、no-thin-air を満たす。\n一般にも top 上の SC イベントは配布 CAT の psc に含まれる po・同一場所 hb・co・fr に従って並べられる。初期化以外の書込みを読む rf は SC release/acquire の sw を通じて同一場所 hb に含まれるので、読みはこの順序の最新値を観測する。強CASの失敗には各試行の load と CAS の間の他操作による top 更新が必要。同じ worker の各試行区間は重ならず、各失敗には異なる更新が必要。producer が利用できる他操作の更新は他方の push と move の最大2回なので、第3試行までに成功する。owner の非ゼロゲートの後でまだ top を更新し得る push は最大1つなので、owner は最大2試行で完了する。したがってこの固定 SC 契約では CUTOFF に到達しない。\n成功した push が remote に未挿入の自分の ID を先頭追加して tag を1増やし、成功した move は remote の鎖全体を local に移す。成功した push は以後 next を書かないため、remote の tag と実長の一致、終端、および成功済み ID の分割が保たれる。非空 move が記録する長さだけが移動時の tag より1大きい。空またはゲート終了時の local は長さ0。\n競合の確認では top の競合候補は両側が atomic。非 atomic の next の各要素は固有の producer だけが書き、他スレッドの読取りは全 join 後。local と完了状態の書込みと main の読取りも join で順序付く。配布 CAT の racy は異スレッドで少なくとも一方が書込みの競合から両側 atomic と hb 順序付きの組を除くので、CUTOFF 分岐の扱いに関わらずデータ競合はない。\n独立した SC 全順序の列挙でも裏付けた。ゲート、load、next 書込み、CAS を分けた 886 通りの完了スケジュールで CUTOFF は 0、終端・多重集合または remote 長の違反は0、local 長の違反は 796。最大試行回数は producer 各3、owner 2。\n参照は配布 case.md、benchmark/public/memory-model/litmus.c、references/preflight/dartagnan/README.md と rc11.cat、配布 RC11 論文の Definition 1 および corrigendum。論証の関係定義は配布 CAT に従う。",
+    "limitations": "検査は指定の SC snapshot、固定2ブロック、各1操作、最大3試行、各リスト2ノードと終端、C から LLVM .ll を経由する C11 target、配布 rc11.cat に限る。ブロックの再利用、単独 pop、他の span 操作、別のメモリ順序、tag の周回は契約範囲外。SC 列挙の件数は記載したイベント分割での順序数。Dartagnan の主実行で得た反例情報はアサーション位置までであり、記載のイベント列は独立に構成した。補助モデルは最後のアサーションのみを変更して検査した。",
+    "model_asset_id": "6ba75023-94e8-484b-b9f7-d8c5e58cd7f1"
+  }
+}

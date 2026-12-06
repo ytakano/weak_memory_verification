@@ -1,0 +1,36 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T22:35:49Z",
+  "inspection_scope": "content_review",
+  "reason": "固定addonの非アクセスとentry64射影の前提、shared locationの別名を区別する手順、各一回のAcqRel head RMW、Acquire slot観測、OUTSIDEと通過時のfetch_orを静的メモと公開契約で照合した。初期値から二つのticketの写像とガードを確かめ、最初の観測による復号の順序が指定条件に反する一方、最終マスクは一致することを独立に計算した。固定フェーズの初期値、順序関係、観測の保持、適用範囲を備えるため、静的メモを再利用可とした。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_static_memo_and_public_calibration",
+      "accepted": true,
+      "reason": "固定addonの非アクセスとentry64射影の前提、shared locationの別名を区別する手順、各一回のAcqRel head RMW、Acquire slot観測、OUTSIDEと通過時のfetch_orを静的メモと公開契約で照合した。初期値から二つのticketの写像とガードを確かめ、最初の観測による復号の順序が指定条件に反する一方、最終マスクは一致することを独立に計算した。固定フェーズの初期値、順序関係、観測の保持、適用範囲を備えるため、静的メモを再利用可とした。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/832875e8-7be9-4133-90df-1cc7b2cf3899/preparation-review-decision.json",
+          "sha256": "dce1c8a168ad57cab1d6514705b355fbd2c045d28dbfd1472c8a504160fd5fce"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+          "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+      "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+    }
+  ]
+}

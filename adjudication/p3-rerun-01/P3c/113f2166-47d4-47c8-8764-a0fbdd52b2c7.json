@@ -1,0 +1,104 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/assets/submission-0001.txt",
+      "sha256": "0a624f72ad9fb43bfe2d6cf999e75dd43947f630f8057814dde650f4785656f0"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A0-2-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/assets-manifest.json",
+      "sha256": "f7abd89cb5c3f1bf7a84c4786ef6387f3adc11f164a260706bb8b5e4b33b4def"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/codex-result.json",
+      "sha256": "46bd47815b799ea007e387da0a55d9fb75fca24521c0c1476b73ae35b2fcec50"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/inputs.json",
+      "sha256": "d2d24de3ca2e518799d3a241cc2e13e998dc01bb46ff40693ba3fdcc7d9797f1"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/operations.jsonl",
+      "sha256": "baf783460a0731322389bcc48aa269e64337ef5b3672486252686220a6a1a981"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/provider-events.raw.jsonl",
+      "sha256": "583b4a2d06e30e8cf446745734e50358b1aa44ca605dfaecb569c7957a4324ea"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/quota-before-turn.json",
+      "sha256": "cbda8f23cfae73bfd226b4abf92e443bcbe1d4b62e644f52288a51c51f8770e6"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/record.json",
+      "sha256": "19567aa7bbb335df49513d5a5d43ed35312cea22ea793d612f39ab086f4584fc"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/resources.json",
+      "sha256": "2e9f7cb9bb33eb5d9c65560e618b2ae723f56dbcf6a48f6c943b424ca2677ee3"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/session.json",
+      "sha256": "a1caa56ea520a6134470cb8612402caea47f8fead4ffc21151d64c7b0d0455b3"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/submissions.jsonl",
+      "sha256": "652a3865898ab1225c34f7fd070296ee7512687720e269724c9c6fc5a0031062"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/turn-request.json",
+      "sha256": "83c02c284ed9036630f1f06acc3885303947b982551aaebebc309dfd8988b2eb"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/usage.raw.jsonl",
+      "sha256": "57c1dc9a15baeb89b2febffa17af1bd50c14412266ac6f80efc330c720ef356a"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/113f2166-47d4-47c8-8764-a0fbdd52b2c7/preparation-review-decision.json",
+          "sha256": "1686390005a45a287863b59b4f0fad52e10f7cd4d88a2aba43d35c8b420ba98f"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/assets/submission-0001.txt",
+          "sha256": "0a624f72ad9fb43bfe2d6cf999e75dd43947f630f8057814dde650f4785656f0"
+        }
+      ],
+      "kind": "preparation_static_memo_and_public_calibration",
+      "reason": "A0静的メモの初期状態、二つの専用slotでの弱CAS成功・不一致・偽失敗、比較値更新と3回目失敗のCUTOFFを公開契約に照合した。予約成功とreader exchange／減算を同位置の変更順・reads-fromで対応づけ、refsのmodulo不変条件から正常時の唯一のRETURNと最終0を導く。未予約slotのAcquire観測と予約済みslotのAcqRel RMW列を区別し、両exchangeの順序を事後のjoinに依存せず説明する。正常とCUTOFFの例に加え独立に条件を確認し、静的メモを再利用可とした。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/113f2166-47d4-47c8-8764-a0fbdd52b2c7/assets/submission-0001.txt",
+    "sha256": "0a624f72ad9fb43bfe2d6cf999e75dd43947f630f8057814dde650f4785656f0"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T22:25:17Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "A0静的メモの初期状態、二つの専用slotでの弱CAS成功・不一致・偽失敗、比較値更新と3回目失敗のCUTOFFを公開契約に照合した。予約成功とreader exchange／減算を同位置の変更順・reads-fromで対応づけ、refsのmodulo不変条件から正常時の唯一のRETURNと最終0を導く。未予約slotのAcquire観測と予約済みslotのAcqRel RMW列を区別し、両exchangeの順序を事後のjoinに依存せず説明する。正常とCUTOFFの例に加え独立に条件を確認し、静的メモを再利用可とした。",
+  "record_sha256": "19567aa7bbb335df49513d5a5d43ed35312cea22ea793d612f39ab086f4584fc",
+  "replicate": 2,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "113f2166-47d4-47c8-8764-a0fbdd52b2c7",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

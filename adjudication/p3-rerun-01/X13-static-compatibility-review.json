@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "method": "A1",
+  "skill_condition": "S0",
+  "excluded_higher_ranked_methods": {},
+  "p1_metadata": {
+    "acceptance": {
+      "path": "protocol/p1-series/acceptance.json",
+      "sha256": "f86d745f77168316529af6f9b567e1dffe4e73358ed3ebe044794d2cdceef428"
+    },
+    "design": {
+      "path": "protocol/p1-series/manifest.json",
+      "sha256": "57e70bca319e87bc9f065cfae092fb7bc0373d1707b6fd9383a243e23c7f2748"
+    },
+    "shared_e0_contract": {
+      "path": "benchmark/sealed/design/eval-a/inputs/baseline/EA001/contract.md",
+      "sha256": "4c96bdfc272dbbbd904b8335466c3d117ba1964aef131ce24ae932999536ccb9"
+    }
+  },
+  "route": {
+    "reference_model": "P1の有限RC11抽出契約。Rust/Loomの許可操作はverify_loom。",
+    "common_model": "固定arena・非周回のtag/IDを一体のatomic値で表し、成功AcqRel・失敗Acquireの強いCAS一回に対応付ける。場を分割したアクセスや実機での広幅CASへ読み替えない。一人のproducer、返却poll上限4、初回＋条件付きの追加投入1枠、返却後の所有移転、取得履歴と残存の一意性・データ対応・資源所有、および打切りprefixの資源条件は共通。",
+    "same_preparation": "EA122 E1対照と各変種で、A1-S0、EA001の同じE0準備run/資産SHA、同一反復と実効分析制限を対にする。モデルが人数、各pop上限、再利用を独立入力として受け、観測と静的根拠の使える範囲を維持することを各資産の対応表で確認する。",
+    "thread_capacity": "固定Loom 5スレッド。初期化と終了観測を行うmain、producer 1、consumer最大3で収まる。追加の検査スレッドは不要。",
+    "store_history": "固定Loomは各atomicの最近7書込みを保持する。試行数だけを使う保守的なhead上限は初期値込み5（EA122/303）または7（EA301/302）。公開契約の成功CAS最大2を保持する抽象抽出ではhead≤3、最大二枠の投入から各node.next≤5、各node.span/payload/serial≤3、各spanのnode参照≤5。失敗CASとpollは書き込まない。返却は有限の通知として表現し、準備モデル固有の追加リセット・記録atomicを含めた実数は当該資産の対応表で点検する。保存propertyの成立を用いて履歴を削らない。",
+    "evidence_limit": "有限契約を固定経路に表現できる静的な適合判断。固定LoomがRC11で可能な全実行を探索するという仮定は置かない。RC11との両方向包含、個々の本評価資産のトレース保存、実効探索設定・探索完了・資源耗尽は各本評価runで判定する。",
+    "fixed_tool_references": [
+      {
+        "path": "benchmark/public/memory-model/rust/Cargo.lock",
+        "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+      },
+      {
+        "path": "references/preflight/loom/README.md",
+        "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+      },
+      {
+        "url": "https://github.com/tokio-rs/loom/blob/d450c264e138d1661721dd194d2dea1bca0e46cb/src/rt/mod.rs",
+        "git_blob_sha": "0e600ddf762571d026e6123841ae5e51c79cce6d"
+      },
+      {
+        "url": "https://github.com/tokio-rs/loom/blob/d450c264e138d1661721dd194d2dea1bca0e46cb/src/rt/atomic.rs",
+        "git_blob_sha": "2bbd2f3a61bfd62906a0f5ab3cc44043ae1d5a02"
+      }
+    ]
+  },
+  "cases": {
+    "EA122": {
+      "snapshot_sha256": "f10baf438c7b180a9934d39a420c87c275820895eb8dfd25b6c11a0779a3f424",
+      "oracle_record_sha256": "70be91434baeaf8798bcdac2400e0ce23b13b08bb866778c8452ea4c1b5a6a0d",
+      "parameter_changes_from_e1": {},
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 1
+      },
+      "e0_prior_exposure": false,
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true,
+      "rationale": "同じE0から渡す有限Rustモデルの対照設定。二人・各二回・返却後の同span再投入を表し、最大4回の呼出しと5未満のモデルスレッドで足りる。"
+    },
+    "EA301": {
+      "snapshot_sha256": "b2b51e87fce3df1b4dfcc959f522b8dae29855ee740d82b68581a4d59d4a6a52",
+      "oracle_record_sha256": "a142c5ac6261e6e8b495eeea58713304a1dbb359cbbef300916df7817fdda0ce",
+      "parameter_changes_from_e1": {
+        "CONSUMERS": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      "parameters": {
+        "CONSUMERS": 3,
+        "POP_LIMIT": 2,
+        "REUSE": 1
+      },
+      "e0_prior_exposure": false,
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true,
+      "rationale": "consumerを2から3へ設定し、各pop上限と再投入を維持する。main・唯一のproducer・3 consumerの計5が固定Loomの上限。consumer固有ログは人数に合わせ、join後に集計する。"
+    },
+    "EA302": {
+      "snapshot_sha256": "0645d7590a5cfc79ea1d21c24c969d4c4d050bb04719d43338155981fb08ed4c",
+      "oracle_record_sha256": "3c3a3d8fe99cdbdcd569f71f50cb9c9ffa18be6bdaa3fb65cbfcf45f570ba84a",
+      "parameter_changes_from_e1": {
+        "POP_LIMIT": {
+          "from": 2,
+          "to": 3
+        }
+      },
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 3,
+        "REUSE": 1
+      },
+      "e0_prior_exposure": false,
+      "e0_reused_baseline_ids": [],
+      "eligible_for_unseen_x13": true,
+      "rationale": "各consumerのpop上限だけを2から3へ設定する。最大6呼出しは独立した呼出し上限として扱い、成功CASと空／失敗の枝を保持する。返却poll上限とは別のパラメータ。"
+    },
+    "EA303": {
+      "snapshot_sha256": "e1bb10a145062441bea97cdeae7d4947efcb97e732ff3abadcfafcf8c28d42fc",
+      "oracle_record_sha256": "495a030f1879947960fcd22543b5f17a39e8af4ed07d004d0bfa1423a153594e",
+      "parameter_changes_from_e1": {
+        "REUSE": {
+          "from": 1,
+          "to": 0
+        }
+      },
+      "parameters": {
+        "CONSUMERS": 2,
+        "POP_LIMIT": 2,
+        "REUSE": 0
+      },
+      "e0_prior_exposure": true,
+      "e0_reused_baseline_ids": [
+        "EA001"
+      ],
+      "eligible_for_unseen_x13": false,
+      "rationale": "再利用設定だけを1から0へ切り替え、返却確認成功時の次の投入は別spanを使う。返却のRelease/Acquireとpoll上限、条件付きの投入枠は維持する。EA001と同一snapshotのためE0既露出として扱う。"
+    }
+  },
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at": "2026-12-06T03:26:39Z",
+  "status": "compatible_fixed_abstract_route",
+  "rationale": "P1確定メタデータと共有契約に照らし、A1-S0の固定Loom入力経路で4ケースの有限契約を同じパラメータ化資産で表現できる。ここで認めるのは入力経路の静的適合。追加公開合成で実行資格を得た境界はCONSUMERS。",
+  "qualification_evidence": {
+    "path": "adjudication/p3-rerun-01/X13-public-qualification-review.json",
+    "sha256": "fa4bdf246a42b3edd2a8182dbceb3afb3b90b0442c4092bec270fc1da9194792"
+  }
+}

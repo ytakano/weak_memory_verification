@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "scope": "Fixed public inputs for P3a ordinal 40",
+  "allocation": {
+    "ordinal": 40,
+    "stage": "P3a",
+    "method": "A0",
+    "skill_condition": "S0",
+    "component": "T04",
+    "replicate": 1,
+    "assignment_id": "P3a-T04-A0-1-P1-7S6B",
+    "case_id": "P1-7S6B",
+    "phase": "analysis",
+    "preparation_assignment_id": "P3a-T04-A0-1-prep",
+    "split": "train",
+    "preparation_ordinal": 15,
+    "paired_analysis_ordinal": 70
+  },
+  "binding_sha256": {
+    "protocol/p3/P3a-assignments.json": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+    "runs/p3-rerun-01/operator/distribution/allowlist.json": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2",
+    "runs/p3-rerun-01/operator/distribution/verification.json": "21c51608450fec3675b7bf8019d01c6668054739c066096760079e0dfb4aa10f",
+    "protocol/p3/rerun-01/preregistration.json": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "protocol/p3/public-inputs.json": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "runner/p3_inputs.py": "c7c6f501575390550a76e0a0a755dab6b52333da0a0b359698e93d80e20dcd94"
+  },
+  "public_inputs": [
+    {
+      "source": "benchmark/public/train-development/P1-7S6B.md",
+      "destination": "case.md",
+      "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+      "status": "verified_locally"
+    },
+    {
+      "source": "benchmark/public/train-development/P1-2Z4H.md",
+      "destination": "baseline.md",
+      "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+      "status": "verified_locally"
+    },
+    {
+      "source": "references/preflight/dartagnan/rc11.cat",
+      "destination": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "status": "verified_locally"
+    },
+    {
+      "source": "references/preflight/rc11/paper.pdf",
+      "destination": "references/preflight/rc11/paper.pdf",
+      "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "status": "pinned_in_existing_fixture"
+    },
+    {
+      "source": "references/preflight/rc11/corrigendum.html",
+      "destination": "references/preflight/rc11/corrigendum.html",
+      "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "status": "verified_locally"
+    },
+    {
+      "source": "references/preflight/rust/atomic.html",
+      "destination": "references/preflight/rust/atomic.html",
+      "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "status": "verified_locally"
+    },
+    {
+      "source": "references/preflight/rust/ordering.html",
+      "destination": "references/preflight/rust/ordering.html",
+      "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "status": "verified_locally"
+    },
+    {
+      "source": "benchmark/public/memory-model/litmus.c",
+      "destination": "benchmark/public/memory-model/litmus.c",
+      "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+      "status": "verified_locally"
+    },
+    {
+      "source": "benchmark/public/memory-model/rust/Cargo.lock",
+      "destination": "benchmark/public/memory-model/rust/Cargo.lock",
+      "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb",
+      "status": "verified_locally"
+    },
+    {
+      "source": "benchmark/public/memory-model/rust/Cargo.toml",
+      "destination": "benchmark/public/memory-model/rust/Cargo.toml",
+      "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534",
+      "status": "verified_locally"
+    },
+    {
+      "source": "benchmark/public/memory-model/rust/litmus.rs",
+      "destination": "benchmark/public/memory-model/rust/litmus.rs",
+      "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+      "status": "verified_locally"
+    }
+  ],
+  "derived_pdf_text": {
+    "source": "references/preflight/rc11/paper.pdf",
+    "source_sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+    "path": "references/preflight/rc11/paper.pdf.txt",
+    "conversion": [
+      "pdftotext",
+      "-layout",
+      "-",
+      "-"
+    ],
+    "fixture_sha256": "208995d6a20c80baf5dfe6ef72a9f9d083b0078c3701245b26bdb720dd8a12a2",
+    "fixture_converter": "pdftotext version 24.02.0",
+    "status": "pinned_from_existing_local_fixture"
+  },
+  "result_schema": {
+    "path": "result-schema.json",
+    "sha256": "120466d9a7579f93daf27af44d969a298f0f42953b69f121d15277c1bab7ea8d",
+    "status": "verified_from_pinned_schema_definition"
+  },
+  "method_specific_references": [],
+  "verifier_operations": [],
+  "skill_distributed": false,
+  "pending": [
+    "Original PDF file SHA-256 recalculation and derived text verification on hx90",
+    "Run-bound approved preparation asset receipts and actual distribution manifest"
+  ],
+  "recheck": [
+    "Load the registered P3a allocation and binding digests with runner.p3_rerun_inputs.load_registered. Match the generation, ordinal 40, assignment ID and ordinal 15 parent against the reservation.",
+    "Stage an offline public fixture with runner.p3_rerun_inputs.stage, without a skill manifest or preparation assets. Match the exact destination set, fixed file digests and derived PDF provenance. Record the host converter version and actual derived digest.",
+    "For live distribution, permit preparation files only from the matching terminal primary parent in P3-rerun-01 with independent reuse approval and matching receipts. Preserve the absence reason when the expected asset is unavailable.",
+    "Check the actual per-run distribution against the fixed entries and eligible parent receipts. Hold admission on unexpected destinations, digest failures, links, or provenance mismatches. Preserve prior manifests and record any discrepancy."
+  ]
+}

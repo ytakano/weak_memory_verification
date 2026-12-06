@@ -1,0 +1,24 @@
+warning: field `0` is never read
+   --> /model/model.rs:187:12
+    |
+187 |     Cutoff(Cutoff),
+    |     ------ ^^^^^^
+    |     |
+    |     field in this variant
+    |
+    = note: `End` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+187 -     Cutoff(Cutoff),
+187 +     Cutoff(()),
+    |
+
+warning: 1 warning emitted
+
+
+thread 'main' (1) panicked at /model/model.rs:224:21:
+assertion `left == right` failed: waiter 1 read stale payload; A/B records: [(Complete, [(TailExchange, 0), (LockPoll, 1), (LockPoll, 1), (LockPoll, 0), (LockCasSuccess, 0), (NextLoad, 0), (TailCasSuccess, 1), (Payload, 0)]), (Cutoff(LockPoll), [(TailExchange, 0), (LockPoll, 1), (LockPoll, 1), (LockPoll, 1)])]
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

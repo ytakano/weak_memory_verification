@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:00:35Z",
+  "inspection_scope": "content_review",
+  "reason": "選択Loomモデルについて、初期状態で固定されたaddonの非アクセス、headとslotのentry64、各一回のticket取得・物理slot写像・Acquire観測・OUTSIDE・更新を照合した。OUTSIDEは生観測とticketを保持し、join後にticket順の結果と両slotの低位4 bitを比較する。要求bound 1の選択実行は期待結果表明で終了し、生観測値は公開契約と一致する。独立計算で復号順の不一致を確認し、固定範囲でモデル・対応・入力を採用した。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "選択Loomモデルについて、初期状態で固定されたaddonの非アクセス、headとslotのentry64、各一回のticket取得・物理slot写像・Acquire観測・OUTSIDE・更新を照合した。OUTSIDEは生観測とticketを保持し、join後にticket順の結果と両slotの低位4 bitを比較する。要求bound 1の選択実行は期待結果表明で終了し、生観測値は公開契約と一致する。独立計算で復号順の不一致を確認し、固定範囲でモデル・対応・入力を採用した。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/60dfb820-1eea-487c-8a25-d9012e1b7883/preparation-review-decision.json",
+          "sha256": "6c6d44311a7518e6b5143198650083382078781d22c6ac528b4f9408e9cb00b1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/submission-0001.txt",
+          "sha256": "6e031fd8cd0313876b5eb6188d83f0b08ab5efa44bfdf7caf01c22c80457f167"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/verification-0002.json",
+          "sha256": "eee3d636eab3b246ffdd81f8996884863911b82ee8c278882818a8d3d0a0b2a9"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-model.rs",
+          "sha256": "ded7e36ff210417a13ab034a071d667867778968d49bcaccc08062a92b760494"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-mapping.txt",
+          "sha256": "6c15d0eaa8fe34bb8c5cc8d1d593ccf0b53b0cc00464d8da9a5e7984246f9969"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-input.json",
+          "sha256": "2b1af56243b182d63318ee6ee0b2f4339dd65385533c16961a67f6d460b5c122"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-model.rs",
+      "sha256": "ded7e36ff210417a13ab034a071d667867778968d49bcaccc08062a92b760494"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-mapping.txt",
+      "sha256": "6c15d0eaa8fe34bb8c5cc8d1d593ccf0b53b0cc00464d8da9a5e7984246f9969"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-input.json",
+      "sha256": "2b1af56243b182d63318ee6ee0b2f4339dd65385533c16961a67f6d460b5c122"
+    }
+  ]
+}

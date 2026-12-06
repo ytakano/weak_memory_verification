@@ -1,0 +1,66 @@
+{
+  "auxiliary": {
+    "X13": {
+      "compatibility_evidence": {
+        "path": "adjudication/p3-rerun-01/X13-static-compatibility-review.json",
+        "sha256": "8a15cafc16411b2f9d0f618ef81a36a01b9340f267a9e8c5ab2462c6b157fdb4"
+      },
+      "method": "A1",
+      "qualification_evidence": {
+        "path": "adjudication/p3-rerun-01/X13-public-qualification-review.json",
+        "sha256": "fa4bdf246a42b3edd2a8182dbceb3afb3b90b0442c4092bec270fc1da9194792"
+      },
+      "rationale": "公開pilot有資格手法順位の先頭で、同一のS0 Loom入力経路に追加登録のCONSUMERS資格があり、登録四ケースへ固定抽象契約の経路が適用できる。EA122のE1対照、同一E0準備資産と反復、EA303の既露出を維持する。",
+      "run_ids": [
+        "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+        "9739517d-64a9-493e-80e8-02050f69a884",
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "63354392-bb92-4b06-8021-d49579d5ee27",
+        "40761209-77bb-41be-b1f1-8d37924d7af2"
+      ]
+    },
+    "X7": {
+      "method": "A1",
+      "rationale": "公開pilot固定順位の構成要素カバー5で先頭。公開pilotの支持6件、観測トークン中央値331636。登録の600単調秒の静的選別と同一E1条件を維持する。",
+      "run_ids": [
+        "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+        "9739517d-64a9-493e-80e8-02050f69a884",
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "63354392-bb92-4b06-8021-d49579d5ee27",
+        "40761209-77bb-41be-b1f1-8d37924d7af2"
+      ]
+    }
+  },
+  "evidence": {
+    "path": "adjudication/p3-rerun-01/P3c-freeze-evidence.json",
+    "sha256": "178bb7c019b3e981f9986acf1df8f18812f804f1dffa7e8ffd54aa57ee3a5f5a"
+  },
+  "execution_allowed": false,
+  "freeze_id": "P3-rerun-01-freeze-01",
+  "generation": "P3-rerun-01",
+  "main_skill_version": "v1",
+  "previous_hold": {
+    "path": "adjudication/p3-rerun-01/P3c-freeze-hold.json",
+    "sha256": "d9ea46514e48b452e24a05a3b31edffaa8d63af5e62c9a235eaec8a1b58fd5e3"
+  },
+  "rationale": "新世代の両段階独立監査、固定の手法順位、精度感度と配布版を照合した。追加登録の公開合成資格はA1-S0の消費側人数だけを実証し、登録されたX13の全4ケースとの適合は別の静的記録に結び付く。P3cで実際に読まれたv1を本評価版とする。",
+  "reviewed_at": "2026-12-06T03:27:05Z",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "schema_version": 1,
+  "statistics": {
+    "precision_sensitivity": {
+      "path": "adjudication/p3-rerun-01/P3c-precision-sensitivity.json",
+      "sha256": "242429362eeaa6bcd5c5253eee850ae7c348e3fe6afd8013a37d26ab770df361"
+    },
+    "rationale": "主要7比較×9シナリオの90分位区間幅が登録上限20ポイントを全て超え、既知の対応効果fixtureのみ合格した。登録のフォールバックで、選定ケースの家族重み付き効果量、同じケースの対差、家族と準備資産ごとの経験分布および失敗パターンを評価A/B別に報告する。",
+    "uncertainty_mode": "selected_case_empirical"
+  },
+  "status": "approved_for_freeze",
+  "study_stage": "P3c",
+  "v1_release": {
+    "path": "skills/evaluated/p3-rerun-01/v1/accepted_for_main.json",
+    "sha256": "aac547f13147c9908ad8d296c6fe32141bec9de414f9dfb40844515f91fdf283"
+  }
+}

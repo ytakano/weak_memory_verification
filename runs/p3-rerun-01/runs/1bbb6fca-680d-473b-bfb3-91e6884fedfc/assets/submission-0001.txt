@@ -1,0 +1,25 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-8A9J の終了時に、A から A・B・C・D がそれぞれちょうど1回到達可能で、末尾が D、next[D]=0 である。policy が選択したノードがすべて残る場合、非選択ノードの初期先行順が保たれる。3訪問中に停止条件に達せず訪問枠を使い切れば CUTOFF とする。",
+    "bounds": {
+      "phase_visit_limit": 3,
+      "phase_visits_observed": 3,
+      "phase_stop": "AT_TAIL",
+      "postcondition_node_visit_limit": 4,
+      "postcondition_endpoint_checks": 1,
+      "fixed_node_count": 4,
+      "shufflers": 1,
+      "complete_executions_explored": 1
+    },
+    "assumptions": [
+      "公開 snapshot の逐次一貫性（SC）抽出。再配置役は A のみで、B・C・D のリンクは事前公開済み。初期列 A→B→C→D→0、tail=D、last=prev=A。ノード ID は固定。",
+      "NUMA 値は A=0、B=1、C=0、D=1 で固定。selected(A,curr) は純粋な NUMA 等値判定。tail に達した訪問は policy 判定に進まず終了する。",
+      "フェーズ中にノード移動・再利用、追加 enqueue、lock 引継ぎ、リンクの並行更新は起きない。"
+    ],
+    "evidence": "配布 C モデルとマッピングを baseline.md および case.md に照合した。配布資産の P1-5V2F は分類値の等値と next[last]=succ を使用する。固定 ID、状態表、有限走査を再利用し、P1-8A9J の NUMA 等値と next[last]=curr をモデル化した。GenMC v0.20.0（LLVM 19.1.1）に C の WMV_BOUND=3 を渡し、唯一の完全実行で AT_TAIL への到達、列の完全性、非選択ノードの順序の各アサーションが成立した。疑似コードの逐次再生では、訪問1で B が非選択のため prev=B。訪問2で C が選択され、succ=D。next[B]=D、next[C]=B、next[A]=C の順で書き、last=C、prev=B となる。訪問3で next[B]=D を読んで通常終了する。事後走査は A→C→B→D→0。全4 ID が一度ずつ現れ、D の次は 0。選択対象の C は残り、非選択の B は初期列と同様に D に先行する。参照資料は case.md、baseline.md、preparation/model-mapping.txt、preparation/model-model.c、references/preflight/genmc/README.md。",
+    "limitations": "結論は固定 snapshot と指定訪問境界での単一 SC 実行に限る。CUTOFF を返す分岐はモデル化したが、この実行では到達しない。別の初期列、policy、訪問境界、並行実行、弱いメモリ順序、再配置途中の観測、ロック排他・引継ぎ、policy 更新、複数 shuffler、競合するリンク更新、ノード移動・再利用は検査範囲外。",
+    "model_asset_id": "048964c0-8abf-4876-96bc-0475d5195515"
+  }
+}

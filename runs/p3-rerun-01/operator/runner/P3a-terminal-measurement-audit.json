@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "scope": "72 terminal P3a primary allocations",
+  "as_of_utc": "2026-12-05T21:11:15.516848+00:00",
+  "sources": {
+    "assignment_ledger": {
+      "path": "runs/p3-rerun-01/runs/ledger.sqlite3",
+      "sha256": "4253be1b00693b4ca86ca6ecbd1d8927034fcf592b6271e769b27bd46eadb55a"
+    },
+    "launch_backend": {
+      "path": "runs/p3-rerun-01/jobs.sqlite3",
+      "sha256": "c42f2dc9d98607f643cfc8b0c2033c21b22d40951312088fa25a062167cb0c8e"
+    },
+    "trial_resources": "runs/p3-rerun-01/runs/<run_id>/resources.json",
+    "verifier_resources": "runs/p3-rerun-01/runs/<run_id>/verification-inputs/<model_asset_id>/resource-sample.json"
+  },
+  "reservations": {
+    "phases": {
+      "analysis": 48,
+      "preparation": 24
+    },
+    "methods": {
+      "A0": 18,
+      "A1": 18,
+      "A2": 18,
+      "A3": 18
+    },
+    "job_count": 72,
+    "starts_per_job": {
+      "1": 72
+    },
+    "backend_result_matches": 72,
+    "record_sha256_indexed": 72,
+    "recorded_submission_sha256": 71,
+    "retry_count": 0,
+    "overlapping_job_intervals_at_one_second_resolution": 0
+  },
+  "stop_reasons": {
+    "REVIEW_COMPLETED": 71,
+    "UNKNOWN": 1
+  },
+  "stop_exceptions": [
+    {
+      "assignment_id": "P3a-T04-A1-1-P1-7S6B",
+      "launch_rank": 34,
+      "record_sha256_indexed": "b784d5d4d1862d5a3980bd30bfc4025e1f9239f866b49c53093095b4470b7d2b",
+      "resources_sha256": "b2757264a3ae4d91f8407f9c64b457c35fa971f61b876ea8a45460ce56d3f688",
+      "run_id": "12574819-a648-4e90-a6eb-fcc5dc8bf88a",
+      "stop_reason": "UNKNOWN"
+    }
+  ],
+  "measurements": {
+    "missing": {
+      "total_tokens": 72
+    },
+    "total_token_missing_reasons": {
+      "app_server_reports_partial_cumulative_usage_without_provider_coverage": 72
+    },
+    "elapsed_coverage": {
+      "through_exit": 72
+    },
+    "trial_cpu_coverage": {
+      "after_exit": 72
+    },
+    "trial_peak_coverage": {
+      "after_exit": 72
+    },
+    "tool_cpu_dispatch_coverage": {
+      "completed_broker_operations_only": 72
+    },
+    "broker_verifier_cpu_coverage": {
+      "complete": 0,
+      "missing": 0,
+      "partial": 103
+    },
+    "archived_verifier_peak_coverage": {
+      "last_sample": 103
+    },
+    "archived_verifier_cpu_coverage": {
+      "last_sample": 103
+    },
+    "runs_with_positive_memory_event_deltas": {},
+    "verifier_invocations_with_oom_kill": {},
+    "empty_raw_notification_files": {}
+  },
+  "evidence_file_absences": {
+    "structured-submission.json": 28
+  },
+  "validation_issues": {},
+  "last_three": [
+    {
+      "assignment_id": "P3a-T04-A0-1-P1-2Z4H",
+      "launch_rank": 70,
+      "record_sha256_indexed": "fc6cc6439a0c0aecc45d7d636ec61c47312d5d7175642bbb0e5a8ba920dc9fa9",
+      "resources_sha256": "aa442ba8e2738778431c039f48efe93074c57a805dc3f0edb66c83e1d9428d2a",
+      "run_id": "20714db8-7f9e-4260-9675-6b4549cb9e24",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    {
+      "assignment_id": "P3a-T05-A3-2-P1-4Q7R",
+      "launch_rank": 71,
+      "record_sha256_indexed": "f902757712807744e0f568caa90fe366f63d82b95c3d9e3891ce0ffce89a849e",
+      "resources_sha256": "fd6b786168eb38a0bab4b4c752aa92a3c6f626879434e3056d7564b80d434f74",
+      "run_id": "0f66d346-44f8-457d-aa41-5ac0191f1787",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    {
+      "assignment_id": "P3a-T05-A3-1-P1-4Q7R",
+      "launch_rank": 72,
+      "record_sha256_indexed": "50146b88673df1f213a79b4c0937f996f53a4b8800714ea1decaced8662181ca",
+      "resources_sha256": "4ad06ae039314dae1b7b0e5a67a897bf243bb15943da44ba3416e4cd6375e398",
+      "run_id": "f148d238-2fa5-4281-bb6d-94c78657f1b1",
+      "stop_reason": "REVIEW_COMPLETED"
+    }
+  ],
+  "terminal_metadata_index_sha256": "afd6a3b68e509f8cc8b330e2f2e68524f266314b7171ce7c357859dd1321decb",
+  "terminal_metadata_index_definition": "SHA-256 of rank-ordered UTF-8 compact JSON entries with lexicographic key order. Each entry contains launch_rank, assignment_id, run_id, stop_reason, record_sha256_indexed and resources_sha256.",
+  "inspection_scope": "Read-only reservation and backend metadata, per-trial and per-verifier resource sidecars, and evidence-file presence and notification-file size. Indexed original and submission hashes were counted as recorded. Substantive scoring was outside this inspection. The separate rank 34 diagnostic is outside the primary assignment denominator."
+}

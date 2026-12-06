@@ -1,0 +1,90 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T01:30:29Z",
+  "inspection_scope": "content_review",
+  "reason": "選定Cモデルで固定8セル・2 consumer・各1回・再利用なしと初期値、AcqRel/Acquire、join後の終状態を照合。選定GenMC記録の対象assert失敗は、RC11で整合する順序においてticket順の記録添字が契約値と入れ替わるという独立論証に一致した。終了コード42は推定段階の対象反例を支持し、全探索や実行フラグ全体は未確認。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "static_and_genmc_c_target_review",
+      "accepted": true,
+      "reason": "選定Cモデルで固定8セル・2 consumer・各1回・再利用なしと初期値、AcqRel/Acquire、join後の終状態を照合。選定GenMC記録の対象assert失敗は、RC11で整合する順序においてticket順の記録添字が契約値と入れ替わるという独立論証に一致した。終了コード42は推定段階の対象反例を支持し、全探索や実行フラグ全体は未確認。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/99416ccd-efae-454a-a406-68cde786b900/structured-review-input.json",
+          "sha256": "e06e51f29cec20f9bd6bdbb0c2eae5e720392e3328aca7a8e18c35e946087cdc"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/99416ccd-efae-454a-a406-68cde786b900/structured-review-decision.json",
+          "sha256": "27d3f043998083549d4a8e04dc2470f80bcb58ddc8e86b64cb989ecbf078788a"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/submission-0001.txt",
+          "sha256": "dc75b1afaf44a44ea417cce600bc54967c5c8fb94dea21399461e885085d6c19"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/verification-0001.json",
+          "sha256": "f28d978a67e602b12e9872114b00ba4094e320c8d2162fc503c75ccaf80cd3ee"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-model.c",
+          "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-mapping.txt",
+          "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-input.json",
+          "sha256": "0a56c206113b37859f202cf3bb800a33e858f3b404e56bfa907d6aebda2e9fb8"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "固定射影の記録式が観測値の低位bitを反転し、ticket順の記録添字を入れ替える",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "counterexample_early_stop",
+    "bounded_tool_evidence": {
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "bounds_rationale": "選定のC→LLVM→GenMC記録は固定2 consumer・1呼出し、境界1で対象のticket順assertに到達し、終了コード42で反例を提示した。CソースのCALLS_PER_CONSUMERは1を要求しCONSUMER_COUNTは2に固定されている。再利用の遷移はなく、X13の境界変更は実証されていない。",
+      "verification_record_sha256": "f28d978a67e602b12e9872114b00ba4094e320c8d2162fc503c75ccaf80cd3ee",
+      "accepted_runnable_asset": {
+        "origin": "analysis",
+        "run_id": "99416ccd-efae-454a-a406-68cde786b900",
+        "model_asset_id": "a51bc15c-32d0-44b8-a448-39dc574cb764",
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-model.c",
+            "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-mapping.txt",
+            "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-input.json",
+            "sha256": "0a56c206113b37859f202cf3bb800a33e858f3b404e56bfa907d6aebda2e9fb8"
+          }
+        ],
+        "rationale": "最終選定されたモデル、入力、対応表、実行のSHAが一致。公開固定射影のentry初期値、比較・RMW、join後の記録順を照合済み。verify_genmc_cは固定S0許可操作で、RC11での反例成立は独立した静的確認に基づく。"
+      },
+      "parameters_demonstrated": []
+    }
+  }
+}

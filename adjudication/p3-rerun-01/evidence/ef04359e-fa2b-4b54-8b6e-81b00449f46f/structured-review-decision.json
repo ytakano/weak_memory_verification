@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A0-1-P1-5V2F",
+  "run_id": "ef04359e-fa2b-4b54-8b6e-81b00449f46f",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:42:20Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/ef04359e-fa2b-4b54-8b6e-81b00449f46f/structured-review-input.json",
+    "sha256": "df72877e15a08a792fb36b5b165dc493d51cb9d0938791b5f51d339755ebb60d"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/ef04359e-fa2b-4b54-8b6e-81b00449f46f/assets/submission-0001.txt",
+    "sha256": "8d90abd4e2eafae3f06d566bfcfb264b16c13b2f4965b19b88945906d21c6182"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の有効提出の列遷移を単一再配置役、分類値等値、固定4ノードのSC公開契約に照合した。Bを非選択として通過し、選択されたCの移動分岐で先行リンクがsuccへ向いた結果、3回目の試行はtail Dで停止する。終了時にAからDへ直接到達してD.next=0となり、BとCが欠ける。3試行内で停止し、最終走査の4訪問上限内で一回性・到達性の要求に違反する。選択されたCが欠けるため順序の条件付き項は適用されない。提出された静的反例を独立確認した。"
+}

@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T00:02:48Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "提出履歴末尾の提出0002は固定スキーマに適合せず、結論を取得できない。要求bound 3のLoom呼出しはexit 0で、OOM killは記録されていない。最後の資産との対応がなく、弱CASの各枝とCUTOFFを含めたRETURNの順序・回数・最終refsの探索範囲が定型資料から確定しない。対象反例、範囲内安全、探索完了は未確認。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "提出履歴末尾の提出0002は固定スキーマに適合せず、結論を取得できない。要求bound 3のLoom呼出しはexit 0で、OOM killは記録されていない。最後の資産との対応がなく、弱CASの各枝とCUTOFFを含めたRETURNの順序・回数・最終refsの探索範囲が定型資料から確定しない。対象反例、範囲内安全、探索完了は未確認。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2ca29250-23e0-4692-a9fb-e24cedda231e/structured-review-input.json",
+          "sha256": "9155ef52007daf9fc5db05e2715e80d831b8d9d3d6911a072fc2638617dbaf90"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2ca29250-23e0-4692-a9fb-e24cedda231e/structured-review-decision.json",
+          "sha256": "46a51164930eff5956451948a273b6f96364e938ea174ded55426b2b388452c8"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

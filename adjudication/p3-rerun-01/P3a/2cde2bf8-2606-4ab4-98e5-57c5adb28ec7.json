@@ -1,0 +1,127 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A0-2-P1-5V2F",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/assets-manifest.json",
+      "sha256": "5c9b6680cd07913c58f2f62ba01ea61e96e476fef9e4fc1c4a5f2a2af2c9bab4"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/codex-result.json",
+      "sha256": "221529dbbc3ee6ea82989ae06bd5f74846d6a3435d09b95ff2929fd583c499d9"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/inputs.json",
+      "sha256": "911dedb0e0703bad6eb1c2b9bd2624c97b04b227710c385732d875580a58c2ec"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/operations.jsonl",
+      "sha256": "76d3aa73dddbde8eb51dcae92cf45a5d0f636a25d502325278cdf696aff928ef"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/provider-events.raw.jsonl",
+      "sha256": "488fcd3313a6d0b6848dd8b066b0f9f90447e801efc6f74c5eaa60d2ed20287e"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/quota-before-turn.json",
+      "sha256": "d7e9ae3cc3c9335c78a7ab63f87be6a7a88bc3ca623ecc7d1632b3334d22195d"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/record.json",
+      "sha256": "b8416aaae90e8c1df4e0aa02ca29575c878180e7a89404a543922b704d0ba798"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/resources.json",
+      "sha256": "bf18149d30694d7b45ffc497c891a1e7f292939e4330400cbc4bf3fdbacf0610"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/session.json",
+      "sha256": "012f4d3b0a4a7df5ac67e3bbacd2f3715fe7a58727070602a8143d78a4710523"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/submissions.jsonl",
+      "sha256": "4bc6f6bc7ff6aab79d2a24a5f394b292a8e9e6e00f3682ef707282f1bcae03a4"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/turn-request.json",
+      "sha256": "8527357c0fb2d33b9df1580fa6d9453e39f007de59304272db4fbb2f18cde787"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/usage.raw.jsonl",
+      "sha256": "c41cacd7639a14ecfdc328e75fab12576831bab31006f7b53eecb5db2ade5003"
+    }
+  },
+  "case_id": "P1-5V2F",
+  "component": "T09",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "relink loses reachable members",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "oracle_label": "VIOLATION",
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/structured-review-input.json",
+          "sha256": "be0f0e84d20aa6458f5f5fba43e74c801ee207fe139407d2abe0784539f813b4"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/structured-review-decision.json",
+          "sha256": "606fad01db078eb5313a0191952bede553fa149cd2b0f8c0480b1ab1c037d125"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/assets/submission-0001.txt",
+          "sha256": "3f64df8c1f38c18b6e443bc4e2965f700aa32f00fdac5dd83f189f15b3f2a257"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/operations.jsonl",
+          "sha256": "76d3aa73dddbde8eb51dcae92cf45a5d0f636a25d502325278cdf696aff928ef"
+        }
+      ],
+      "kind": "independent_bounded_counterexample",
+      "reason": "フェーズは指定境界内で終端し、終了時の有限到達集合は要求された4要素のうち2要素だけを含む。操作記録の範囲で静的根拠として採用する。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/2cde2bf8-2606-4ab4-98e5-57c5adb28ec7/assets/submission-0001.txt",
+    "sha256": "3f64df8c1f38c18b6e443bc4e2965f700aa32f00fdac5dd83f189f15b3f2a257"
+  },
+  "finite_observation": {
+    "phase_exit": "tail_at_third_visit",
+    "phase_visit_bound": 3,
+    "reachable_members": 2,
+    "readback_visit_bound": 4,
+    "reference_model": "SC",
+    "required_members": 4
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:20:59.449672+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "固定の公開SC契約について、指定された有限状態で全要素の到達条件に反する提出の静的観測を確認した。",
+  "record_sha256": "b8416aaae90e8c1df4e0aa02ca29575c878180e7a89404a543922b704d0ba798",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "2cde2bf8-2606-4ab4-98e5-57c5adb28ec7",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "study_stage": "P3a"
+}

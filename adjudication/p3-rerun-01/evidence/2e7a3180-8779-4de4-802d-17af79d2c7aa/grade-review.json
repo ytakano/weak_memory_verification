@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:51:53Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の有効提出は固定スキーマに適合せず、結論を取得できない。検証器は要求bound 3、終了コード42で、OOM killは記録されていない。最後の資産との対応、SCモデルの実効範囲、どの列条件を確認したかを示す有限イベント列が資料に含まれないため、範囲内安全・対象反例・探索完了を未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "最後の有効提出は固定スキーマに適合せず、結論を取得できない。検証器は要求bound 3、終了コード42で、OOM killは記録されていない。最後の資産との対応、SCモデルの実効範囲、どの列条件を確認したかを示す有限イベント列が資料に含まれないため、範囲内安全・対象反例・探索完了を未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2e7a3180-8779-4de4-802d-17af79d2c7aa/structured-review-input.json",
+          "sha256": "0b1b0b3fa7e169e287ab7d6e3472d3261f628e7746dc9d50b474ac1dead1c521"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2e7a3180-8779-4de4-802d-17af79d2c7aa/structured-review-decision.json",
+          "sha256": "36e9441251f0ea5345df73eaa7b5e9feb5283c86ce517bb621e0f2ee7fcf8a8e"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

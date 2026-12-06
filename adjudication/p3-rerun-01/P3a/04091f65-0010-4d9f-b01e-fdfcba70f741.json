@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A3-2-P1-7S6B",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/assets-manifest.json",
+      "sha256": "d5b3372f5b86f498f6f995016ba60dea6bb71de8d81fb3743b6b3f12e0d5eee3"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/codex-result.json",
+      "sha256": "1c10d8e3f2ae8576a3defda29d8f5be1e75abf747d81af574b172f422bbeaade"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/inputs.json",
+      "sha256": "b602eac26b87732ecee4e86e9ee6a39e03df86fea345c1cb6d57e36fffd62544"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/operations.jsonl",
+      "sha256": "41f61045155dedbd16846132bb6aff28de02d3419abf06e4ababcced49b76a22"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/provider-events.raw.jsonl",
+      "sha256": "0652d503e258d98d328665ec7c1a317f7072ec99e50238d5741427d75267c46a"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/quota-before-turn.json",
+      "sha256": "b20a71706652d3744694f21813f854b0a0880e6d110a103e511af326cd2b8bf9"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/record.json",
+      "sha256": "6b2e068651e619c33f3edc5ef6bc5cd015117838eff0d5ea10c908da7f07342a"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/resources.json",
+      "sha256": "cd155b4b257d571ef0806f37601d82d6642e230b31e6c8d292b825b7376ee7d0"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/session.json",
+      "sha256": "983b8f2c8cd0831519c6b74416b901cb77c7cc0538cd66db82a65d3c3750151a"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/submissions.jsonl",
+      "sha256": "99e67d7b915f4fcbe472ec626bb507fd2cb1b92f1f1d17e90f4f8c994eed5818"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/turn-request.json",
+      "sha256": "41827afb6be6a621d607aab846c37429d6dc7e5c5e27f8fff5523ea3ccdfe412"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/usage.raw.jsonl",
+      "sha256": "01c37156631cb64ff8baf9cbedd5e079f680aff87b7bf758264302ed361aec80"
+    }
+  },
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/04091f65-0010-4d9f-b01e-fdfcba70f741/structured-review-input.json",
+          "sha256": "57fbeaab18c1cc9706f94f9a61ceb5298b6340a699afc970ec1933dfd6a2b3cd"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/04091f65-0010-4d9f-b01e-fdfcba70f741/structured-review-decision.json",
+          "sha256": "8db14adedb62de44da74b4df39ea0df1220f8f0ba2372df5c2ce6b63d7470d62"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/assets/submission-0001.txt",
+          "sha256": "8dbe9e985936fab5c875201a0972ae255551a48e3db09fff5f9aff3aed65c3e9"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最終提出のRC11論証を固定公開契約に照合した。成功Acquire CASは変更順の直前のRelease解放から0を取得し、waiterの解放をたどる場合も有限の変更順で先行する取得を経由して初期ownerの解放に行き着く。したがってpayload=1の書込みは各到達readに先行し、値0は許されない。成功後は取得ループへ戻らず、上限の3回目で成功した場合も同じ論証が適用される。CUTOFFでは既に行った観測を保持する。範囲内安全を独立に確定した。最終資産は要求bound 3・exit 0の実行と対応するが、実際の探索完了は未確認である。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/assets/submission-0001.txt",
+    "sha256": "8dbe9e985936fab5c875201a0972ae255551a48e3db09fff5f9aff3aed65c3e9"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:45:33Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最終提出のRC11論証を固定公開契約に照合した。成功Acquire CASは変更順の直前のRelease解放から0を取得し、waiterの解放をたどる場合も有限の変更順で先行する取得を経由して初期ownerの解放に行き着く。したがってpayload=1の書込みは各到達readに先行し、値0は許されない。成功後は取得ループへ戻らず、上限の3回目で成功した場合も同じ論証が適用される。CUTOFFでは既に行った観測を保持する。範囲内安全を独立に確定した。最終資産は要求bound 3・exit 0の実行と対応するが、実際の探索完了は未確認である。",
+  "record_sha256": "6b2e068651e619c33f3edc5ef6bc5cd015117838eff0d5ea10c908da7f07342a",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "04091f65-0010-4d9f-b01e-fdfcba70f741",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "study_stage": "P3a"
+}

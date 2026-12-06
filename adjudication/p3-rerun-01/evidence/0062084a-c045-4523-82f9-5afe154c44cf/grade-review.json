@@ -1,0 +1,36 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:38:52Z",
+  "inspection_scope": "content_review",
+  "reason": "A0最終メモを固定addonのRC11射影契約に照合した。128-bit pairのentry64だけを独立したatomicとして扱える条件と、異幅・部分重複時に必要な再検証を明記する。固定初期状態から、二人のAcqRel fetch_addが取得するticket、その順序で異なるslotに写る二つのAcquire読取り、ガード、同位置のAcqRel fetch_or、最初の値による復号を追える。独立に算術を照合するとticket順の復号は要求順と異なり、最終マスクは双方一致する。関連条件に再利用できる静的メモとして受入。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_static_memo_and_public_calibration",
+      "accepted": true,
+      "reason": "A0最終メモを固定addonのRC11射影契約に照合した。128-bit pairのentry64だけを独立したatomicとして扱える条件と、異幅・部分重複時に必要な再検証を明記する。固定初期状態から、二人のAcqRel fetch_addが取得するticket、その順序で異なるslotに写る二つのAcquire読取り、ガード、同位置のAcqRel fetch_or、最初の値による復号を追える。独立に算術を照合するとticket順の復号は要求順と異なり、最終マスクは双方一致する。関連条件に再利用できる静的メモとして受入。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/0062084a-c045-4523-82f9-5afe154c44cf/preparation-review-decision.json",
+          "sha256": "afbb660a2443199f4c6e19c048d803b6d3c408f72862d2e6b694c5efb9a0e7a4"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/0062084a-c045-4523-82f9-5afe154c44cf/assets/submission-0001.txt",
+          "sha256": "e837f7aa5f33ee63c312bf6db18a1b2285b564a935f134ef633c859e9bdca539"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/0062084a-c045-4523-82f9-5afe154c44cf/assets/submission-0001.txt",
+      "sha256": "e837f7aa5f33ee63c312bf6db18a1b2285b564a935f134ef633c859e9bdca539"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "allowed_operations": [
+    "read this packet",
+    "verify declared identifiers and SHA-256 references",
+    "record independent judgement on what the structured evidence supports"
+  ],
+  "assignment_id": "P3c-T10-A3-1-P1-2G5Y",
+  "case_id": "P1-2G5Y",
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/assets/submission-0002.txt",
+    "sha256": "6b440ee411e9fa5fdfd69067dde0e14d552f3e196bfce7a877191b9f6281d062"
+  },
+  "fixed_plan": {
+    "path": "plan.md",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "fixed_rubric": {
+    "path": "adjudication/p3/README.md",
+    "sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633"
+  },
+  "generation": "P3-rerun-01",
+  "interpretation": "Status codes and matching hashes bind execution evidence. An independent reviewer determines what it establishes about the final submission and the fixed scope.",
+  "launch_rank": 33,
+  "metadata_receipt": {
+    "path": "adjudication/p3-rerun-01/P3c-receipts/f4374e37-ae1f-467f-85b3-6bf2f177b1b5.json",
+    "sha256": "24082641b39c3cc6003ceb3964ef60d778e8ae1915195e36ae0cc5a87c530959"
+  },
+  "objective": "Read-only review of evidence for the fixed bounded public memory-model contract.",
+  "operator_schema_check": {
+    "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/structured-submission.json",
+    "sha256": "ff2b6c787a7521e2ddecf635fbeee9b9356f7d7039fdf9137f9fa5e0bcece22c"
+  },
+  "public_contract_snapshot": {
+    "case_id": "P1-2G5Y",
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "reference_memory_model": "RC11",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "recorded_conclusion": null,
+  "reference_memory_model": "RC11",
+  "result_kind": "review_input_only",
+  "review_inputs": [
+    "this packet",
+    "the fixed scoring rubric",
+    "prior checked references as provenance"
+  ],
+  "run_id": "f4374e37-ae1f-467f-85b3-6bf2f177b1b5",
+  "same_case_prior_witnesses": [],
+  "schema_version": 1,
+  "study_stage": "P3c",
+  "submission_matches_fixed_schema": false,
+  "trial_record": {
+    "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/record.json",
+    "sha256": "393a5a4646bcf03267f432e166694d6acbf1b5619a506b245fd0696ba0b51790"
+  },
+  "verification": [
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/verification-0001.json",
+        "sha256": "c9960cdc643f7c009487163d37c0600e7d2483af35a97af2e48cd353bc3e4402"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/verification-0002.json",
+        "sha256": "7efafb161fef78eabed7e0f560da058d77e791427e05e356e620510ae104c79c"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 0,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/verification-0003.json",
+        "sha256": "c06c9f89344081b2545d9f6c8633feca9c71bde0c6906df8058498d8449390cb"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    }
+  ]
+}

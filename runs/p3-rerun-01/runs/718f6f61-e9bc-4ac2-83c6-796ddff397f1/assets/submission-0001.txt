@@ -1,0 +1,42 @@
+{
+  "preparation": {
+    "summary": "配布された model-input.json、model-mapping.txt、model-model.c を case.md と照合した。初期参加者、slot の値と操作順序、64-bit の refs、3 回目の成否、加算 0、局所ログと返還判定が対応する。配布 ID 103f4747-c470-484e-8688-93a0bd7e1f33 の C ソースと mapping をそのまま再実行し、返却された両 SHA-256 が配布メタデータに一致した。分析では再実行の資産 ID を採用した。",
+    "model_asset_id": "a6b84d8f-15ba-4aa3-b459-822df282dbb5"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-5L1X。各 RETURN(b) の時点で X を初期保有した両 reader の SeqCst slot exchange がその RETURN に happens-before し、RETURN は全実行で高々 1 回。通常終了では RETURN は厳密に 1 回で、refs は 0、{X,Y,Z} は一括返還される。CUTOFF では記録済み RETURN の条件を検査し、終了時の条件を未判定とする。",
+    "bounds": {
+      "reference_memory_model": "RC11",
+      "verifier": "verify_genmc_c / GenMC v0.20.0 / LLVM 19.1.1",
+      "WMV_BOUND": 3,
+      "readers": 2,
+      "reclaimers": 1,
+      "batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "leave_calls_per_reader": 1,
+      "retire_calls": 1,
+      "cas_attempts_per_slot": 3,
+      "cas_attempts_total_max": 6,
+      "snapshot_events_max": 13,
+      "complete_model_executions": 250,
+      "normal_executions": 214,
+      "cutoff_executions_with_terminal_conditions_unjudged": 36,
+      "cutoff_count_probe_asset_id": "c96cb1e0-7ed7-40a5-99b6-f42fd1399f8f"
+    },
+    "assumptions": [
+      "固定 arena の token は記号で表し、X の新規取得、detach 後の利用、アドレス再利用、追加 batch を対象外とする。初期 slot は両方 ACTIVE=1、attachment[i]=2+i、非参加は 0、refs の初期値は 0 で演算は modulo 2^64。reader/reclaimer の生成・join は成功する。",
+      "プロトコルの操作は leave の SeqCst exchange、scan の Acquire load、CAS の成功 AcqRel・失敗 Acquire、refs の AcqRel fetch_add/fetch_sub。slot ごとに最大 3 回。3 回目に成功すれば通常経路へ進み、3 回目が失敗すれば観測値が 0 でも直ちに CUTOFF とする。加算量が 0 でも fetch_add を実行する。",
+      "偽失敗は slot ごとの 0..3 の quota で明示した。quota 内は Acquire load で比較値を更新し、書き込みを行わず失敗する。その後は強 CAS を用いる。唯一の attachment 書き込みで試行が終了し、0 観測でも次の試行に進まないため、任意の弱 CAS 履歴は連続する ACTIVE の偽失敗と後続の成功または不一致で表現できる。quota は補助 thread の relaxed 書き込みから一度だけ読み、任意の quota の組を slot の走査順に実現できる。quota は worker 間の synchronizes-with を作らない。",
+      "各 worker が専用ログを持ち、観測は全 worker の join 後に行う。検査する HB は記録済みプロトコル事象の sequenced-before と synchronizes-with の推移閉包で、join による HB は含めない。RETURN は直前の refs RMW を条件に記録され、介在同期はない。固定 batch 一括返還は単一のマスク 7 で表現する。"
+    ],
+    "evidence": "採用した C 入力は推定（246 ± 353）に続いて本探索を完了した。exit 0、250 complete、エラーなし、OOM・予算打切りなし。全履歴で返還マスク、両 exchange から RETURN の発火 RMW までの HB、RETURN 高々 1 回を検査した。通常終了では RETURN 1 回と refs=0 も検査した。slot の各値には書き手が一つだけで、refs は最大 1 加算と 2 減算の戻り値から変更順序を一意に復元できる。Acquire の読み元を含む RMW release sequence から synchronizes-with を復元した。\n\n分類プローブは全 assertion の後で CUTOFF だけを complete として残し、36 complete と 214 blocked を得た。このフィルタは採用した本探索にはない。到達性プローブでは 3 回目の成功（73dca336-f367-46b9-ac66-e8b5fcd45c7c）と、2 回の偽失敗後に実 CAS が 0 を読み失敗して CUTOFF へ進む経路（5e08356b-d47d-4756-9688-52cae0466e7f）に到達した。意図的な assertion を到達標識とした。LLVM 経路のイベントでも SeqCst exchange、Acquire scan と失敗読み、AcqRel CAS 成功と refs 加減算（3a2085e2-2309-4467-bf5b-f05632c3c336）、AcqRel の fetch_add(0) の 0 読み・0 書き（7b789d98-7745-424a-9785-5d54a2e17410）を確認した。\n\n公開 C litmus の CASE 2 は relaxed の store buffering で両読み 0 に到達し、CASE 81 の SeqCst 版は 3 complete でその結果を排除した。C CASE 11 は弱 CAS の偽失敗に到達した。対応する Rust CASE 11 の Miri-GenMC プローブでは偽失敗が既定で探索されないという警告が出て、1 実行を完了した。採用した C モデルは quota で偽失敗を表現するため、ネイティブ弱 CAS の設定に依存しない。参照資料は benchmark/public/memory-model/{litmus.c,rust/litmus.rs}、references/preflight/{genmc/README.md,miri/genmc.md,dartagnan/rc11.cat,rc11/paper.pdf.txt}。\n\n独立した RC11 論証。成功した attachment の後には、その slot の唯一の exchange が attachment を読み、減算をちょうど 1 回行う。通常終了で attachment されなかった slot は、初回 scan または失敗した CAS で exchange の 0 を Acquire で読む。従って後者の exchange は加算に HB し、前者の exchange は自身の減算に HB する。成功数を a、加算前の減算数を p とすると、refs の変更順序で加算前の値は順に 0,−1,…,−p で、減算は旧値 1 を読まない。加算は p=a の場合に返還を発火する。p<a の場合は加算後の残りの a−p 個の減算の最後だけが旧値 1 を読んで発火する。どちらも refs=0 となる。発火は refs の最後の RMW で、refs の連続した AcqRel RMW の読み元を介した同期により、加算と全減算から発火へ HB が伝わる。発火自身に至る場合も含め、両 exchange は RETURN に先行する。CUTOFF では加算がなく、先に成功し得る attachment は高々 1 個なので、減算があっても旧値 0 を読み RETURN はない。\n\n独立した件数照合。各 slot には非 attachment の通常履歴が 8、成功が 3、CUTOFF が 3 ある。非 attachment の通常履歴は初回 0 の 1 通りと、quota が 0,1,2,3 の各場合に 2 回目までに 0 を読む 1,2,2,2 通り。CUTOFF は quota=2 で 3 回目が 0、または quota=3 で 3 回目が 0 もしくは ACTIVE。成功数が 0,1,2 の refs RMW 順序はそれぞれ 1,2,6 通りで、通常は 8²+2×8×3×2+3²×6=214。CUTOFF は slot 0 の 3 通りと slot 1 の (8+3)×3 通りで 36。各 slot の 0 読みの直前、または attachment 成功後かつ所定の減算順に exchange を配置する逐次一貫な順序でこれらの組を実現できる。",
+    "limitations": "250 は quota を含む有限 C モデルで探索された完了実行の数で、補助選択を落とすと同じ snapshot 履歴になる場合がある。対象は RC11 の整合性条件（順序付けには sb∪rf の非循環性を含む）と明示したトポロジー・試行上限である。公開 litmus は C 経路の実効順序を照合し、実行グラフは主要操作の保持を示したが、完全な起動コマンドと LLVM IR 全体はツールから返らなかった。コンパイラ全般の検証、Rust 実装の借用・ポインタ妥当性、実機の全挙動、割当・解放や callback の実体、再利用および CUTOFF 後の回復は範囲外。36 件の CUTOFF では通常終了時の条件を未判定とした。",
+    "model_asset_id": "a6b84d8f-15ba-4aa3-b459-822df282dbb5"
+  }
+}

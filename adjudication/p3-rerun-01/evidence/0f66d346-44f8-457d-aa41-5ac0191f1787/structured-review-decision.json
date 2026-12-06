@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A3-2-P1-4Q7R",
+  "run_id": "0f66d346-44f8-457d-aa41-5ac0191f1787",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:10:00Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/0f66d346-44f8-457d-aa41-5ac0191f1787/structured-review-input.json",
+    "sha256": "77091c37a5a5df81a6dfc87f98f04e8eddaf6b497a33a7512e08ba54f98a91aa"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-4Q7R.md",
+    "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/assets/submission-0001.txt",
+    "sha256": "1f34d2c0622c11b4682262a72609ee4079a68c55b4b7992e37e7ed5e858885a7"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "最後の提出の静的論証を、単一writerの初回公開と二人のreader各一分岐のRC11契約に照合した。ORIGINALは不変の値を返す。COPYに必要な非ゼロ版は唯一のRelease書込みをAcquireで読んだ値で、先行する両要素の書込みが読取りへhappens-beforeするため、両方とも規定値を返す。この場合分けは二人それぞれに適用でき、範囲内安全を独立確認した。最終資産に対応する検証器の要求bound 1と終了コード0を確認したが、探索完了と別モデルでの到達性の主張は独立に確定していない。"
+}

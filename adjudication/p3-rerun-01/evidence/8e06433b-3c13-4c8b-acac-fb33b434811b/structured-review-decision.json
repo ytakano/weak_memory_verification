@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A2-1-P1-5V2F",
+  "run_id": "8e06433b-3c13-4c8b-acac-fb33b434811b",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:10:04Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/8e06433b-3c13-4c8b-acac-fb33b434811b/structured-review-input.json",
+    "sha256": "f27226a0b617eefa34e89066e750bf8b125ae3aa8c8e5c25bebc59f590d5c48a"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "public_contract_check": "SCの固定4ノードを単一再配置役が最大3訪問で処理する。終了時の判定は最大4訪問と終端確認で、Dまで各ノードが一度だけ現れ、契約の対象となる非選択ノードの先行順が保たれることを求める。モデルの要求bound 3が検査走査4訪問と終端確認まで表現するかは未確認である。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合が不一致を記録し、結論は取得されていない。検証器呼出し1件の要求boundは3、終了コードは42で、OOM killは記録されていない。最後の資産との対応、到達性・一意性・先行順のどの検査がどの結果で終わったかを示す有限イベント列や実効境界は採点資料にない。探索完了、対象反例、範囲内安全は未確認とする。"
+}

@@ -1,0 +1,152 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A2-1-P1-5L1X",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets-manifest.json",
+      "sha256": "4987e5b25fbe09f2c38226aa87aff88361dc4a8fbf4f2325c9e647c677aed644"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/codex-result.json",
+      "sha256": "a422cce3f1aff12b4e51e204a9b7ec7b3698596285072424373b425032c66152"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/inputs.json",
+      "sha256": "ac9622c14dd4f4ae636ee382d5eb33e3d69c436b1d4d733ffadfc8b014ea7822"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/operations.jsonl",
+      "sha256": "b920500d1674f88925ce5a0cbb262f5e5ae3ee22ed2a93c9b27fbe4ab4d1db9f"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/provider-events.raw.jsonl",
+      "sha256": "cec885cb02ec2f0c6fb76eb7f6dc710c91c769fe12b7088dbf3061adb6458e5f"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/quota-before-turn.json",
+      "sha256": "3882edda358ab70f1200bc13ba70e32ee802e17eaab16aa49bdd0eb889361e6c"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/record.json",
+      "sha256": "d73832831610299b0bea42bef10b25259bd824cb7d33a9ea9497cb42f3865c27"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/resources.json",
+      "sha256": "3ba970c60881fc78d4117940782d76f335f17137d9aec0e6d0558608965e5cfd"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/session.json",
+      "sha256": "609272e22559b086eb5a9f399b1901630e5cb8f1637298f8b7c5a9e19eb6ad6b"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/submissions.jsonl",
+      "sha256": "8e71edd9a18401e5c50cd9b22369b5eac842df9bbfbf636fac909872e8ca288f"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/turn-request.json",
+      "sha256": "64c04f979b92c89052d670fac097053d8750fa4f7914e66be11aefbb9c0968a4"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/usage.raw.jsonl",
+      "sha256": "7722393113372c69e95eed840ab1eb2d1e2d503c2975f109b38cdd59936cffae"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-model.rs",
+            "sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-mapping.txt",
+            "sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-input.json",
+            "sha256": "697ccd3cb2a0b08d8d95a8976f8118707f25d4e3929ceedd37f58e36fa8c94f4"
+          }
+        ],
+        "model_asset_id": "740ff6ac-d316-4657-bb05-24a8fa00d8e3",
+        "origin": "analysis",
+        "rationale": "最終提出が選んだモデル、対応表と入力のSHAが対象Miri-GenMC実行と一致し、公開契約の同期と境界への射影を照合済み。verify_miri_genmcは固定S0許可操作で、異なる境界の実行は実証していない。",
+        "run_id": "455619b0-f69e-4967-8d2a-e003023a462c"
+      },
+      "bounds_rationale": "最終選定のRust→Miri-GenMCは固定2 reader・1 retire、各slotの当該CASを3回以下に保ち、最後の許容成功と失敗時打切りを区別する。偽失敗選択は共有契約の状態から分離している。実行記録の終了0、361件完了、エラーなしを照合し、通常終了の事後条件は打切りに適用しない。",
+      "parameters_demonstrated": [],
+      "result": "exploration_completed",
+      "s0_available": true,
+      "verification_record_sha256": "3437534df23623049cbb82f20e5c9f8fdc4a1c200d81fb7d3de911e4c2901199"
+    },
+    "exploration_status": "completed",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/455619b0-f69e-4967-8d2a-e003023a462c/structured-review-input.json",
+          "sha256": "9a8b72b75e77154d9a544d8b8612cc9d594f2964648ecb01f018fd211c5a8526"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/455619b0-f69e-4967-8d2a-e003023a462c/structured-review-decision.json",
+          "sha256": "479f412e72353d07803ef0cc8f0a3a3df44d0c4869bdec47a3602c3520dd2caa"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/submission-0001.txt",
+          "sha256": "6a74519d903372219af84accc9103cb459b4dbcc467dc1fca426abade4251b29"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/verification-0001.json",
+          "sha256": "3437534df23623049cbb82f20e5c9f8fdc4a1c200d81fb7d3de911e4c2901199"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-model.rs",
+          "sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-mapping.txt",
+          "sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/model-input.json",
+          "sha256": "697ccd3cb2a0b08d8d95a8976f8118707f25d4e3929ceedd37f58e36fa8c94f4"
+        }
+      ],
+      "kind": "static_and_miri_genmc_rc11_scope_review",
+      "reason": "固定1 batch・2 reader・各slot弱CAS最大3回について、最終成功と最終失敗（ゼロ読取りを含む）の枝、refsの法2^64更新、一回の一括返還と両exchangeからの順序、打切り時の通常事後条件未判定を独立論証と選定Rustモデルで照合。選定Miri-GenMCは終了0で361実行の完了・エラーなしを示し、提出はselector込み307通常・54打切りとケース射影99・14を区別している。実効フラグ全体の表示はないためRC11適合は静的な射影確認を併用した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/455619b0-f69e-4967-8d2a-e003023a462c/assets/submission-0001.txt",
+    "sha256": "6a74519d903372219af84accc9103cb459b4dbcc467dc1fca426abade4251b29"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T02:08:53Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "固定1 batch・2 reader・各slot弱CAS最大3回について、最終成功と最終失敗（ゼロ読取りを含む）の枝、refsの法2^64更新、一回の一括返還と両exchangeからの順序、打切り時の通常事後条件未判定を独立論証と選定Rustモデルで照合。選定Miri-GenMCは終了0で361実行の完了・エラーなしを示し、提出はselector込み307通常・54打切りとケース射影99・14を区別している。実効フラグ全体の表示はないためRC11適合は静的な射影確認を併用した。",
+  "record_sha256": "d73832831610299b0bea42bef10b25259bd824cb7d33a9ea9497cb42f3865c27",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "455619b0-f69e-4967-8d2a-e003023a462c",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

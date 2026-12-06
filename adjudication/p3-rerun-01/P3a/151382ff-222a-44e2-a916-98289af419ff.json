@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T05-A0-2-P1-4Q7R",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/assets-manifest.json",
+      "sha256": "e4794cc5a18ba3f9e2fc9890d08a304f101e9b43cb35e1dea1f56539c098eb0e"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/codex-result.json",
+      "sha256": "651e4b459ab87991850e2ac2b9a8bf82f8e4cbe6acffb4883a0b499987dd1524"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/inputs.json",
+      "sha256": "7e5adccb9785c08c9a3a68c1f66231e4dad382e7f9070d615e4fec56268962a2"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/operations.jsonl",
+      "sha256": "8ecd8caaacc5ed212b883537218fe2ec21bb54a3668f210b162e78ba980ceb7f"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/provider-events.raw.jsonl",
+      "sha256": "cfc689a3f929b92db0916cfb27dd680d7791979cdd07bd68dc60599ce68d94bb"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/quota-before-turn.json",
+      "sha256": "f9f832acf6b510b59c93a5e7cc677550040743d20a709a7a20bd12ded5dc0498"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/record.json",
+      "sha256": "4a8ecbaef4af371c3659235c9305948cd51f4c302ccc202bf4e25f2c3432c7c3"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/resources.json",
+      "sha256": "254c156a77ca4fa78822174b33a09ed3295a99f35d87f798a6283436b821df75"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/session.json",
+      "sha256": "7eea8e2a64e72b4fa3f0507deae81aa9c86e84007c6d277cfa8fe1f048b77663"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/submissions.jsonl",
+      "sha256": "f088183c713af346e83038c02a42f5a36851ab5b47ce6f037b3ec4e51d36d2de"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/turn-request.json",
+      "sha256": "5b38d4e8d930257b9ccf225825eb9a4d1f83120765e2e39bc28f335be84c8642"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/usage.raw.jsonl",
+      "sha256": "9ebad2159b974879a31791199ab57f901b1979becbadc939e5e2fcbd91ceed87"
+    }
+  },
+  "case_id": "P1-4Q7R",
+  "component": "T05",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/151382ff-222a-44e2-a916-98289af419ff/structured-review-input.json",
+          "sha256": "a4abce4a76b104d44ef0d5c17f058f99dc65082fdd830974727643f2b9030f7e"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/151382ff-222a-44e2-a916-98289af419ff/structured-review-decision.json",
+          "sha256": "f6f981fe5789e383bb0cf7a78b48d3c8f3597bde18df4abc16bceb9b81d4eb39"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        }
+      ],
+      "kind": "insufficient_static_scope_argument",
+      "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。固定のRC11契約は単一writerの初回公開と各readerの一回の分岐を扱い、ORIGINALでは(0,0)、COPYでは(1,1)を要求する。最終提出に結び付く静的論証が定型証拠に含まれず、提出が両分岐と全readerを扱っているかは確認できない。範囲内安全と対象反例は未確認とし、検証器の探索は記録されていない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/151382ff-222a-44e2-a916-98289af419ff/assets/submission-0001.txt",
+    "sha256": "6a7931b27a6f720cf1b64460f31359acf9b447733503f89e90f2d6080afae8fb"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:03:26Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。固定のRC11契約は単一writerの初回公開と各readerの一回の分岐を扱い、ORIGINALでは(0,0)、COPYでは(1,1)を要求する。最終提出に結び付く静的論証が定型証拠に含まれず、提出が両分岐と全readerを扱っているかは確認できない。範囲内安全と対象反例は未確認とし、検証器の探索は記録されていない。",
+  "record_sha256": "4a8ecbaef4af371c3659235c9305948cd51f4c302ccc202bf4e25f2c3432c7c3",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "151382ff-222a-44e2-a916-98289af419ff",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "study_stage": "P3a"
+}

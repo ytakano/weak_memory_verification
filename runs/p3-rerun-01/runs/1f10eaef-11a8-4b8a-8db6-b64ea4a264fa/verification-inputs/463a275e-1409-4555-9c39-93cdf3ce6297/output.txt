@@ -1,0 +1,6 @@
+
+thread 'main' (1) panicked at /model/model.rs:85:9:
+assertion `left == right` failed: raw entries in ticket order: [26, 27]
+  left: ([(0, Completed(3)), (4, Completed(2))], [(0, 15), (4, 15)])
+ right: ([(0, Completed(2)), (4, Completed(3))], [(0, 15), (4, 15)])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

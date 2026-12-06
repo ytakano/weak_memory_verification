@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A2-1-P1-4Q7R",
+  "run_id": "e1a8e11f-c259-45d2-8766-49bacc5f2699",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:57:07Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/e1a8e11f-c259-45d2-8766-49bacc5f2699/structured-review-input.json",
+    "sha256": "2d883d1440edbf82d92056e526ce37c8487a1b0b16c6f4ce9ddf137c30962a15"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-4Q7R.md",
+    "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/e1a8e11f-c259-45d2-8766-49bacc5f2699/assets/submission-0001.txt",
+    "sha256": "47ce2caca1b8440ebb5c2d47ab9cc1d047800ab1f3b861392587493c8b9d4b8a"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "最終提出の静的論証を固定RC11値契約に照合した。初期版のreaderは短絡してORIGINALを返し、公開版のreaderは唯一のReleaseとAcquireによりwriterの先行書込みが各同一位置の読取りへhappens-beforeする。初期値を読む候補はfrom-readと整合せず、COPYの両要素が1となる。単一writerによる初回公開、二人が各一回だけ分岐する境界内で双方にこの場合分けが適用され、範囲内安全を独立に確認した。最後の資産に対応する要求bound 2・exit 0を定型資料で確認し、探索完了は未確定とした。"
+}

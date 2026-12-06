@@ -1,0 +1,6 @@
+
+thread 'main' (1) panicked at /model/model.rs:264:5:
+assertion `left == right` failed: P1-8F7A property violation: Summary { complete: 3317, cutoff: 779, prefixes_at_visit_cap: 16, missing_hb: 1955, inconclusive_hb: 0, multiple_returns: 0, bad_batch: 0, wrong_complete_return_count: 1019, nonzero_complete_refs: 2974, third_attempt_attachment: 1583, third_failure_observed_zero: 366, hb_example: Some("readers=[ReaderLog { previous: 2, sub_old: Some(1), returned: Some(['X', 'Y', 'Z']) }, ReaderLog { previous: 3, sub_old: Some(0), returned: None }]; retire=RetireLog { slots: [SlotLog { initial: 1, failures: [], attached: true }, SlotLog { initial: 1, failures: [], attached: true }], cutoff: false, adjust: Some((1, 0)), returned: None }; refs=18446744073709551615; (E0,E1) hb D0=(true,false)"), no_return_example: Some("readers=[ReaderLog { previous: 2, sub_old: Some(0), returned: None }, ReaderLog { previous: 3, sub_old: Some(18446744073709551615), returned: None }]; retire=RetireLog { slots: [SlotLog { initial: 1, failures: [], attached: true }, SlotLog { initial: 1, failures: [], attached: true }], cutoff: false, adjust: Some((1, 18446744073709551614)), returned: None }; refs=18446744073709551615") }
+  left: 5948
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

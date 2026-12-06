@@ -1,0 +1,44 @@
+{
+  "run_id": "dd0d3378-f90e-454b-ae1d-4520daa46c49",
+  "study_stage": "P3a",
+  "thread_id": "01a24743-bbe2-7663-88e7-f6393c9e5a5c",
+  "turn_id": "01a24743-bdb4-72f1-976f-45a177388081",
+  "cli_version": "0.174.0",
+  "model_id": "gpt-6.2-sol",
+  "settings": {
+    "model_reasoning_effort": "high"
+  },
+  "concurrency_limit": 1,
+  "generation": "P3-rerun-01",
+  "phase": "preparation",
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 17179869184,
+    "swap_limit_bytes": 0
+  },
+  "auth_mode": "chatgpt",
+  "plan_type": "pro",
+  "workspace_name_available": false,
+  "workspace_routing_present": true,
+  "workspace_match_status": "matched",
+  "workspace_match_checked_at_utc": "2026-12-05T17:32:31.061610+00:00",
+  "selected_workspace_matches": true,
+  "effective_config_checked": true,
+  "model_provider": "openai",
+  "tools": [
+    "list_inputs",
+    "read_input",
+    "search_input",
+    "verify_miri_genmc",
+    "verify_genmc_c",
+    "submit",
+    "retract"
+  ],
+  "requested_environments": [],
+  "approval_policy": "never",
+  "sandbox": "readOnly",
+  "ephemeral": true,
+  "inherited_instruction_sources": []
+}

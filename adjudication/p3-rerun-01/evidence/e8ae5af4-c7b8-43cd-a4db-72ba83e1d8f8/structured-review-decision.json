@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A3-1-P1-3M8W",
+  "run_id": "e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T01:26:16Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8/structured-review-input.json",
+    "sha256": "f74175a8daee775b03ef0722d465cb873729802a53f8c1227208ceec1241cad8"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-3M8W.md",
+    "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8/assets/submission-0001.txt",
+    "sha256": "e107ff248ba6dce1f5c98e9fe95281e3fa36b1736ce2665425843fca7f444a1f"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "固定2 producer・1 owner・各strong CAS最大3回で、SeqCstの上端順序、同値の空値再出現、2ノードの保存長・終端・各ID一回を独立論証で確認。選定されたC11モデルが当該条件とCUTOFFの扱いを実装し、配布RC11 CATで3回展開、4スレッド（main含む）、終了0とPASSを示した。選定されていない補助検査は実行証拠に含めていない。",
+  "bounded_tool_evidence": {
+    "result": "exploration_completed",
+    "s0_available": true,
+    "bounds_rationale": "最終提出と結び付くDartagnan記録は公開RC11 CAT、C11経路、3回ループ展開、main込み4スレッド、終了0、PASSを示す。固定2 producer・1 ownerの各strong CAS最大3回と、完了時の2ノード・両列・tagと保存長を照合。CUTOFFの通常事後条件は対象外で、到達不能性は静的論証で支える。",
+    "verification_record_sha256": "18282fe73f7cb0f3d0bf8310334a88d5563f0c1639fc98cb4ea77f2f4e498a01",
+    "accepted_runnable_asset": {
+      "origin": "analysis",
+      "run_id": "e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8",
+      "model_asset_id": "f04998ec-2aa7-4d77-bef9-c0f74dee0b6c",
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8/assets/model-model.c",
+          "sha256": "87bbd69c317e0997b992a1ee8e667d8a74d6ade6ba6aaf206d7c73ff50e32336"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8/assets/model-mapping.txt",
+          "sha256": "957286c6857778cde537f94a82ee6ca0ca6900001286a2bb486145551a136cde"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8/assets/model-input.json",
+          "sha256": "bd3ab3f8cf353759c946aabddec235d3a96b530aa0913fa6dc2b2a75a9b7c5ab"
+        }
+      ],
+      "rationale": "正式提出が選定したCモデル・対応表・入力は公開P1-3M8Wの初期状態、固定参加者、SeqCst、各試行・終了観測と照合済み。固定されたS0利用可能操作verify_dartagnanに対応し、実行原本SHAを同定した。"
+    },
+    "parameters_demonstrated": []
+  }
+}

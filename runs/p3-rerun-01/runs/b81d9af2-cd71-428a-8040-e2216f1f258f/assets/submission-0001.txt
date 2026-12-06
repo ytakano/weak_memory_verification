@@ -1,0 +1,32 @@
+{
+  "preparation": {
+    "summary": "公開入力 case.md の P1-8A9J をモデル化した。baseline.md の P1-5V2F は分類値の等値判定を使い、再連結の最後が next[last]=succ となる別スナップショットである。配布の Rust/C litmus はメモリ順序の確認用で、この待ちリストのモデルには使っていない。公開の references/preflight/loom/README.md と model.rs.txt で Builder の実行方法と探索設定を確認した。",
+    "model_asset_id": "66301458-ed97-4ff1-b1ad-be8c5f6a0e34"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A から A・B・C・D を各1回たどり、末尾 D の next が 0 である。policy で選択されたノードが列に残る場合、非選択ノード間の初期先行順が保持される。再配置は最大3訪問で、停止条件に達せず上限を消費した場合は CUTOFF となる。",
+    "bounds": {
+      "memory_model": "SC",
+      "initial_snapshots": 1,
+      "nodes": 4,
+      "shufflers": 1,
+      "shuffle_visit_limit": 3,
+      "loom_bound": 3,
+      "final_node_visit_limit": 4,
+      "final_termination_checks": 1,
+      "in_scope_sc_executions": 1,
+      "observed_shuffle_visits": 3,
+      "observed_stop": "3訪問目に tail=D を読み、通常終了"
+    },
+    "assumptions": [
+      "固定 ID と公開済み link の初期状態は A→B→C→D→0。tail=D、last=prev=A。",
+      "実行前に固定された純関数 selected(a,b) は NUMA 値の等値判定。NUMA(A,B,C,D)=(0,1,0,1)。A と C が選択側、B と D が非選択側であり、tail は再配置しない。",
+      "フェーズ内の実行主体は単独の再配置役だけで、読み書きは疑似コード順に実行される。ノードの物理移動や再利用はなく、追加 enqueue とロック引継ぎはフェーズ後に限る。"
+    ],
+    "evidence": "唯一の SC 実行。訪問1で curr=B は非選択なので prev=B。訪問2で curr=C は選択され、last=A、prev=B、succ=D のため、順に next[B]=D、next[C]=next[A]=B、next[A]=C と更新し、last=C、prev=B となる。訪問3で next[B]=D が tail に一致して通常終了し、CUTOFF には到達しない。終了列 A→C→B→D→0 では全4 ID が各1回現れ、D の next は 0。選択側の A と C がともに残り、非選択側の B は D に先行する。Loom の pub fn check(bound: usize) を bound=3 で実行し、4ノードと終端、非選択順、3訪問目の tail 停止の全アサーションが通過した。終了コードは 0、ログは WMV_LOOM_DRIVER_RETURNED。",
+    "limitations": "この判定は固定された4ノード・単独再配置・1フェーズの終了時点に限る。CUTOFF の分岐はモデル化したが、この初期状態では実行されない。途中状態の観測、別の初期列・属性・policy、ロックの排他性、policy 更新、複数の再配置役、競合する link 更新、弱メモリ挙動は対象外。Loom の単一スレッド内の通常の配列操作で SC の状態遷移を表現したため、弱メモリの読み取り候補やスレッド間順序はモデルに含まれない。",
+    "model_asset_id": "66301458-ed97-4ff1-b1ad-be8c5f6a0e34"
+  }
+}

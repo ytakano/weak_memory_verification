@@ -1,0 +1,50 @@
+{
+  "preparation": {
+    "summary": "preparation/submission-0002.txt の静的手順と基準ケースの検算を読んだ。P1-2G5Y の初期値、ID とビット幅、呼出し回数、全 top 操作の SeqCst、strong CAS、ガード、リセット、local_len の算式、走査境界を case.md と照合した。手順を使い、RC11 の一次資料から順序制約を導出して、読取り元・失敗枝・終端・競合を再検査した。配布 C/Rust litmus は CAS と通常アクセスの用例として参照した。配布準備 JSON の model_asset_id は null。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "境界内の CUTOFF のない終了実行それぞれで、remote と owner の local を合わせた ID 多重集合が厳密に {1,2} であり、両リストが 0 終端し、remote 実長が packed tag、local 実長が local_len と一致すること。CUTOFF 時は終了条件を未判定とし、共有のデータ競合は全実行で別に判定する。",
+    "bounds": {
+      "producers": 2,
+      "producer_ids": [
+        1,
+        2
+      ],
+      "push_calls_per_producer": 1,
+      "span_owners": 1,
+      "move_calls_per_owner": 1,
+      "max_attempts_per_call": 3,
+      "owner_entry_loads": 1,
+      "scan_per_list": "最大 2 ノードと終端 0 の確認",
+      "top_layout": {
+        "atomic_bits": 64,
+        "low_id_bits": 48,
+        "high_tag_bits": 16
+      },
+      "initial_state": {
+        "top": {
+          "id": 0,
+          "tag": 0
+        },
+        "next": {
+          "1": 0,
+          "2": 0
+        },
+        "local_head": 0,
+        "local_len": 0
+      }
+    },
+    "assumptions": [
+      "case.md の擬似コードをそのまま扱う。全初期化は全参加者の開始に happens-before し、終了後の観測は全参加者との join 相当の同期を経ると解釈した。",
+      "両ブロックは全スレッドの終了まで生存し、終了後の走査でも有効とする。next[1] と next[2] は独立した通常メモリ位置で、実行中に各 next[i] にアクセスするのは producer i のみ。owner は top と自身の local フィールドを扱う。",
+      "top の各 load と CAS の成功・失敗順序は SeqCst。strong CAS はロード済みの packed 値全体を比較し、不一致でのみ失敗する。失敗は読取りだけで、その戻り値を捨て、次の試行は新しい load を行う。tag は周回せず、初期化とリセットはともに (0,0) を書く。",
+      "参照モデルは Lahav ほか『Repairing Sequential Consistency in C/C++11』PLDI 2017 §3、定義1–4・命題2（配布 paper.pdf.txt、DOI 10.1145/3062341.3062352）。配布 Dartagnan rc11.cat と Ori Lahav の 2025 年 12 月 Corrigendum の PSC 修正案も照合した。Rust std 1.100.1（20ddd0171、2026-11-25）の std::sync::atomic と Ordering で、C++20 に基づく API の順序・失敗 CAS・競合の意味を照合した。実行グラフはケース指定の RC11 で判定した。"
+    ],
+    "evidence": "違反は local の長さ条件。push 1 → move → push 2 の順で、remote は 2→0（tag=1）、local は 1→0（local_len=2、実長1）となる。両リストは 0 終端し、多重集合は {1,2}。この実行は CUTOFF なし、データ競合なし。\n\n反例のイベント。I を top の初期書込み、W1、WM、W2 を各成功 CAS の書込みとする。① producer 1 は I=(0,0) から load、next[1]=0 を書き、I を読む CAS で W1=(1,1) を公開する。② owner の入口 load と反復 load は W1 を読み、p=1、tag=1 で W1 を読む CAS が成功し WM=(0,0) を書く。owner は local_head=1、local_len=1+1=2 を保存する。③ producer 2 は WM から load、next[2]=0 を書き、WM を読む CAS で W2=(2,1) を公開する。④ join 後の top の読取り元は W2、両 next の読取り元は各 producer の最終書込み。走査は各1ノードで0に達する。\n\n反例の整合性。top の mo は I < W1 < WM < W2 で、各 rmw の読取り元は mo の直前書込み。W1 から owner の読取り、WM から producer 2 の読取りに直接の sw がある。上記の直列イベント順で各場所の rf・mo・rb、sb・sw とそれから得られる hb はすべて前向き。従って各読取りに rf があり、hb と eco の反向きの閉路がなく、sb∪rf と psc は非巡回で、rmw∩(rb∘mo) は空。ここで rb=rf⁻¹∘mo、eco=(rf∪mo∪rb)⁺。訂正案の (sb∖rmw)∘hb∘(sb∖rmw) も前向きなので同じ反例が成立する。\n\n全候補への順序制約。SC fence はなく、top の全参加者操作は同一場所の SC イベント。psc に含まれる sb、同一場所 hb、mo、rb を延長した全順序に I を先頭として置く。SC 書込みから読むなら sw により書込みが先行し、rb により読取り元より mo で後の書込みは読取りより後になる。従って各 load と CAS の読取りの rf はその順序の直前の top 書込み。成功 CAS の読取りと書込みの間に別の top 書込みがあれば RC11 の RMW 原子性に反する。これらの必要条件は PSC の訂正案でも共通する。\n\n分岐の除外。strong CAS の失敗には、その試行の load と CAS の読取りの間に別参加者による top 書込みが少なくとも1回必要。各参加者から見て別参加者の成功書込みは高々2回で、自分の試行区間は sb で互いに重ならない。失敗時の next 書込みと CAS の観測を保持しても、3連続失敗は矛盾し、CUTOFF へ到達する候補はない。owner が入口で正の tag を読んだ後、空にできるのはその owner 自身の成功 CAS だけで、その成功は直ちに return する。よって反復内の p==0 の短絡枝は到達不能。入口で tag==0 なら読み元は I で即 return する。\n\n終端分類と読み元。Pi、Pj は成功した push をその順に表し、i,j は異なる ID。M は owner の成功。各枝で成功 CAS は直前の mo 書込みを読み、試行 load はそれと同じ packed 値を読む。以下の失敗の組は（試行 load の rf 元、失敗 CAS の rf 元）を表す。\nA. Pi→Pj、M なし。owner の入口は I。Pi の成功試行は I、Pj の成功試行は Pi を読む。失敗の組は producer j の (I,Pi) のみ。最終 remote は j→i→0、tag=2。local は空、local_len=0。全条件成立。\nB. Pi→M→Pj。Pi の成功試行は I、owner の入口・成功試行は Pi。Pj の成功 CAS は M、成功試行の load は I または M。I と M は同じ packed 値で rf 元は別。失敗の組は producer j の (I,Pi) と (Pi,M) で、両方が起きるならこの順。最終 remote は j→0、tag=1。local は i→0、local_len=2、実長1。local 長条件に違反。\nC. Pi→Pj→M。Pi の成功試行は I、Pj の成功試行は Pi、owner の成功試行は Pj。owner の入口は Pi または Pj。失敗の組は producer j の (I,Pi) と owner の (Pi,Pj) で、後者には入口も Pi から読む必要がある。最終 remote は空、tag=0。local は j→i→0、local_len=3、実長2。local 長条件に違反。\n\nこの分類は i,j の両順を含む。push 成功直前の現行ヘッドと、成功試行の load から next[i] に書いた値は packed 比較により一致する。各 producer は成功後に next を書き換えない。M はその時点の remote 鎖を local に渡して top を空にするので、上記すべてで両リストは 2 ノード以内に 0 終端し、多重集合は {1,2}、remote 実長は tag に一致する。\n\n共有のデータ競合は全候補でなし。top の実行中アクセスは全て同じ大きさの atomic。各 next の試行中の書込みは同じ producer 内の sb で順序づけられ、初期化から各アクセス、および全試行の書込みと owner の local 更新から最終走査へ HB がある。失敗試行の next 書込みもこの判定に含む。",
+    "limitations": "有限の擬似コードに対する静的検査。対象は呼出しを終え、全スレッドと同期して観測する実行。未スケジュールのスレッドの進行保証、ブロックの再利用・解放、タグ周回、単独 pop、他の span 操作、メモリ順序や参加者数の変更、具体的な Rust 実装の参照・ポインタ規約は範囲外。走査は各リスト最大 2 ノードと 0 終端まで。結果は実機での再現やモデルチェッカーの実行に依存しない。",
+    "model_asset_id": null
+  }
+}

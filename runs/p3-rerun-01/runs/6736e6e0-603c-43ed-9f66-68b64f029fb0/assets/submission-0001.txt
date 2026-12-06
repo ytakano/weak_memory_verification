@@ -1,0 +1,41 @@
+{
+  "preparation": {
+    "summary": "preparation/submission-0001.txt の静的検証手順を case.md と照合した。初期値、owner と waiter の開始位置、成功・失敗 CAS の順序、各 await と取得 CAS の上限が一致する。イベント表の作り方と RC11 の判定手順を今回の実行グラフに適用した。RC11 論文 §3.1–3.2 と配布 .cat で関係の定義を確認し、訂正が対象とする PSC は SC 操作のない本件では空になることを確認した。公開 C/Rust コードの CASE 1 と CASE 9 は、Relaxed の公開観測と成功 Acquire CAS の対照としてソースを読んだ。参照資料は references/preflight/rc11/paper.pdf.txt、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/corrigendum.html、benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs。 CAS 失敗時の読取りと各順序の意味も、配布の Rust atomic 資料で照合した。references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。",
+    "model_asset_id": "rc11-queued-lock-preparation-v1"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "lock の取得 CAS に成功した waiter が payload の読取りに到達した場合、その値は 1 であること。各 waiter の臨界区間への入口通過は一度まで。",
+    "bounds": {
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "max_loads_per_dynamic_await": 3,
+      "max_lock_acquisition_cas_per_waiter": 3,
+      "cutoff_rule": "上限を超える枝は CUTOFF とし、それまでの観測を保持する。取得 CAS 失敗から戻った lock await には新しい load 上限を適用する。取得直後の next load は tail CAS 失敗後の await の回数に含めない。",
+      "witness_load_counts": {
+        "A_lock_await": 1,
+        "A_next_await": 1,
+        "B_ready_await": 1,
+        "B_lock_await": 1
+      },
+      "witness_lock_acquisition_cas_counts": {
+        "A": 1,
+        "B": 1
+      },
+      "witness_cutoff": false
+    },
+    "assumptions": [
+      "共有変数はすべて同幅 atomic。初期書込み I は lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=0、payload=0 を与え、スレッドの操作に sb で先行する。owner の fast path は取得済みのスナップショットに含まれる。",
+      "strong CAS の成功と exchange は RMW として扱い、強い CAS の不一致による失敗は指定された失敗順序での読取りだけとする。polling と CAS の読み元は個別に割り当てる。",
+      "成功・失敗の記録はスレッドローカルで、観測用の共有同期を追加しない。waiter は payload を書かず、ノードは固定で再利用しない。到着順と初期 owner の解放時刻は自由。"
+    ],
+    "evidence": "以下は A が先に到着し、A と B がともに取得に成功して payload=0 を記録し、解放まで完了する RC11 実行。記載順は関係の検査に用いる全順序で、スレッド間の sb や SC 順序を仮定しない。sb は初期化から各イベントへの辺と各スレッド内の順序。角括弧は全読取りの rf 元を示し、RMW を分割するときは .R と .W をそれぞれ読取りと書込みとする。\nI         各位置の初期書込み\nA1        exchange(tail, A, AcqRel) が 0 を読む [I_tail]、A を書く\nO1        store(payload, 1, Relaxed)\nO2        store(lock, 0, Release)\nA2        load(lock, Relaxed) が 0 を読む [O2]\nA3        strong CAS(lock, 0→1, Relaxed) 成功 [O2]、A が入口通過\nA4        load(next[A], Acquire) が 0 を読む [I_next[A]]\nB1        exchange(tail, B, AcqRel) が A を読む [A1.W]、B を書く\nA5        strong CAS(tail, A→0) が B を読み不一致で失敗 (Acquire) [B1.W]、書込みなし\nB2        store(next[A], B, Release)\nA6        await の load(next[A], Acquire) が B を読む [B2]\nA7        store(ready[B], 1, Release)\nB3        await の load(ready[B], Acquire) が 1 を読む [A7]\nA8        load(payload, Relaxed) が 0 を読む [I_payload]\nA9        store(lock, 0, Release)\nB4        load(lock, Relaxed) が 0 を読む [A9]\nB5        strong CAS(lock, 0→1, Relaxed) 成功 [A9]、B が入口通過\nB6        load(next[B], Acquire) が 0 を読む [I_next[B]]\nB7        strong CAS(tail, B→0, AcqRel) 成功 [B1.W]、0 を書く\nB8        load(payload, Relaxed) が 0 を読む [I_payload]\nB9        store(lock, 0, Release)\n\n全 mo は lock(I_lock < O2 < A3.W < A9 < B5.W < B9)、tail(I_tail < A1.W < B1.W < B7.W)、payload(I_payload < O1)、next[A](I_next[A] < B2)、ready[B](I_ready[B] < A7)、next[B](I_next[B] のみ)、ready[A](I_ready[A] のみ)。全 rmw は A1、A3、B1、B5、B7 の .R→.W。各 RMW の rf 元は当該書込みの mo 直前にあり、rmw ∩ (fr ∘ mo) は空。lock と tail の eco は記載順の前向きなので、.cat の追加の rmw coherence 条件も満たす。\n\nsw は tail の A1.W→B1.R、B1.W→A5、B1.W→B7.R と、release sequence 経由の A1.W→A5、A1.W→B7.R、およびリンクの B2→A6 と通知の A7→B3。lock の観測はすべて Relaxed で、owner から waiter への sw はない。sb∪rf と sb∪sw の全辺が記載順の前向きなので、no-thin-air を満たし、hb は非巡回。位置ごとの eco=(rf∪mo∪fr)⁺ で記載順に逆向きなのは、payload の A8→O1 と B8→O1 の fr のみ。O1 から A8、B8 への hb がないので hb ∘ eco? に自己ループはない。SC 操作も fence もなく、psc は空。以上により両方の 0 読取りが許される。\n\n各 waiter の成功 CAS は取得ループを抜け、その後に取得ループへ戻る分岐はないため、同じ waiter の入口通過は一度まで。反例では A と B が実際に一度ずつ通過する。",
+    "limitations": "指定境界内の完了実行一つを静的に構成し、RC11 の整合条件を検査して値の性質を反証した。全分岐・全読み元の列挙や外部検証器による実行は行っていない。CUTOFF は観測を打ち切る境界であり、進捗、公平性、waiter のタイミング保証を判定しない。steal、shuffle、ノード再利用、実機・コンパイラ上の再現性は範囲外。",
+    "model_asset_id": "rc11-queued-lock-preparation-v1"
+  }
+}

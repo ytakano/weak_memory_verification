@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A0-2-P1-5L1X",
+  "run_id": "d1715054-d91d-46fc-ab5b-b781de4ca896",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:56:03Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/d1715054-d91d-46fc-ab5b-b781de4ca896/structured-review-input.json",
+    "sha256": "b6149e5e79fe8dea6776e582b2d042f7bebe0523e440ae19c415b213fa5eda11"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/assets/submission-0001.txt",
+    "sha256": "afa46c8890e67aab54544846da93092c78237bf67bf1b15014f94a03a56015ef"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "最後の提出の静的論証を、二つの専用slot、弱CAS最大3回、単一batchの固定RC11契約に照合した。各付加に一回の減算が対応し、moduloの旧値ガードから正常時は最後のrefs RMWだけが一括返還し、refsが0になる。付加なしのexchangeはAcquireのゼロ観測、付加ありのexchangeは自分の減算とAcqRel RMW列を経由してRETURNに先行する。CUTOFFでadjustがない場合に既出RETURNがないことと終了判定を区別しており、範囲内安全を採用した。"
+}

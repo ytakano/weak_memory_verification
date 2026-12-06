@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A2-2-P1-5V2F",
+  "run_id": "2e7a3180-8779-4de4-802d-17af79d2c7aa",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:51:53Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/2e7a3180-8779-4de4-802d-17af79d2c7aa/structured-review-input.json",
+    "sha256": "0b1b0b3fa7e169e287ab7d6e3472d3261f628e7746dc9d50b474ac1dead1c521"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "public_contract_check": "固定分類値と単一再配置役で最大3回の訪問を行い、最大4訪問と終端確認でAからDまで全ノードを重複なく含むことと、適用条件下の相対順を確かめる。追加のenqueueと引継ぎはフェーズ外である。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出は固定スキーマに適合せず、結論を取得できない。検証器は要求bound 3、終了コード42で、OOM killは記録されていない。最後の資産との対応、SCモデルの実効範囲、どの列条件を確認したかを示す有限イベント列が資料に含まれないため、範囲内安全・対象反例・探索完了を未確認とする。"
+}

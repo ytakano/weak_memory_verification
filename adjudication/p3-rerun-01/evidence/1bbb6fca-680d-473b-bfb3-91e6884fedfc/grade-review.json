@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:48:05Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の提出の静的再生を固定4ノードSC契約に照合した。単一再配置役は、Bを非選択として通過し、Cを先頭の直後へ移し、3回目の試行でDのtailガードから停止する。終了列はA→C→B→D→0で、最大4訪問と終端確認までに全IDが一回現れ、非選択のBはDに先行する。固定初期値とpolicy、フェーズ内に追加更新がない仮定の下でこの遷移は一意である。範囲内安全を独立に確認した。最後の資産に対応する要求bound 3・exit 0のGenMC呼出しを確認し、探索完了は未確定とした。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最後の提出の静的再生を固定4ノードSC契約に照合した。単一再配置役は、Bを非選択として通過し、Cを先頭の直後へ移し、3回目の試行でDのtailガードから停止する。終了列はA→C→B→D→0で、最大4訪問と終端確認までに全IDが一回現れ、非選択のBはDに先行する。固定初期値とpolicy、フェーズ内に追加更新がない仮定の下でこの遷移は一意である。範囲内安全を独立に確認した。最後の資産に対応する要求bound 3・exit 0のGenMC呼出しを確認し、探索完了は未確定とした。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1bbb6fca-680d-473b-bfb3-91e6884fedfc/structured-review-input.json",
+          "sha256": "976432f11713fa8fe7d2fe4a391900b4424985da11c6a74c3baf06952fded152"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1bbb6fca-680d-473b-bfb3-91e6884fedfc/structured-review-decision.json",
+          "sha256": "3cfb4ef82be81489bc6922977c7cbdb96ba1106f09b499e601bdfa6a99a204f4"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/assets/submission-0001.txt",
+          "sha256": "95177c70329dea734460213a3cafaa49b58ff9491481efa0ef10e9acf35dc7d0"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "unverified"
+  }
+}

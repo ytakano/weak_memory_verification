@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:35:41Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の有効提出の固定スキーマ照合は不一致で、結論を取得できない。検証器呼出し1件は要求bound 1、終了コード0で、OOM killは記録されていない。呼出しと最後の資産の対応、および二人のreaderと両分岐を覆うRC11の実効設定を確かめる証跡が資料に含まれず、探索完了、対象反例および範囲内安全は未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "最後の有効提出の固定スキーマ照合は不一致で、結論を取得できない。検証器呼出し1件は要求bound 1、終了コード0で、OOM killは記録されていない。呼出しと最後の資産の対応、および二人のreaderと両分岐を覆うRC11の実効設定を確かめる証跡が資料に含まれず、探索完了、対象反例および範囲内安全は未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/b8076661-b6fc-44db-b65e-653735d90940/structured-review-input.json",
+          "sha256": "9961af0be834d5e94a464e3ff91169e8f3930b50ef00e1e793f1db3117287859"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/b8076661-b6fc-44db-b65e-653735d90940/structured-review-decision.json",
+          "sha256": "36e87a3de1a0a5d4efa00e4df69263b8886af8a99193629b689e6a7ed0fc0d66"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

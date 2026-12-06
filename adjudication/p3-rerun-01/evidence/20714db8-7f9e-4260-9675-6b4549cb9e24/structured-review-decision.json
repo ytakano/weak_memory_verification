@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T04-A0-1-P1-2Z4H",
+  "run_id": "20714db8-7f9e-4260-9675-6b4549cb9e24",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:10:00Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/20714db8-7f9e-4260-9675-6b4549cb9e24/structured-review-input.json",
+    "sha256": "b99c080418a4aa167e22f535498463d936ce262f50bb75e29ece7e7850f3c16c"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2Z4H.md",
+    "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/assets/submission-0001.txt",
+    "sha256": "7040bb8ff6d8bee7d1f51e693fa3969d3d5172985d17398a02ef20a4c30a39c9"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の提出のイベント関係を、二人のwaiter、各awaitと取得CAS最大3回の固定RC11契約に照合した。両取得CASは変更順の直前のRelease解放から読んで各一回成功する。取得とpollingはRelaxedのため、ownerのpayload書込みは到達した読取りにhappens-beforeせず、初期値を読むfrom-readが整合性を破らない。tail、next、readyの順序、RMW原子性、sbとreads-fromの非巡回性を確認した。打切りなしで初回取得後の監視値が条件に違反し、提出の静的反例を採用した。"
+}

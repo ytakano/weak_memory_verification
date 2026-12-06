@@ -1,0 +1,28 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "指定の固定スナップショットと分類値の等値policyについて、フェーズ終了時に A からたどる列が A・B・C・D を各1回含み、D→0 で終わること。選択されたノードがすべて到達可能なら、非選択ノード B・D の相対順序が初期列と同じであること。停止ガードに当たらず3訪問を完了した場合は CUTOFF とする。",
+    "bounds": {
+      "memory_model": "SC",
+      "shufflers": 1,
+      "node_ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "max_relocation_attempts": 3,
+      "max_final_scan_node_visits": 4,
+      "final_scan_terminator_check": true
+    },
+    "assumptions": [
+      "初期列は A→B→C→D→0、tail=D、last=prev=A。全リンクは既に公開済みで、ID とノードの生存期間は固定される。",
+      "NUMA 値は (A=0, B=1, C=1, D=1)。policy は固定された純関数で、比較には分類値 (A=0, B=1, C=0, D=1) の等値を使う。",
+      "単一の再配置役が疑似コードの順に操作し、tail は移動しない。フェーズ中の追加 enqueue、ロック引継ぎ、競合するリンク書込みはない。"
+    ],
+    "evidence": "case.md の疑似コードと配布資産 preparation/submission-0001.txt を照合した。資産の初期値、分類値を使うpolicy、ガード、代入順、走査上限、終了時の判定は本件と一致する。以下は疑似コードから独立に導出した唯一の実行である。\n1. curr=next[A]=B。class[A]=0 と class[B]=1 は等しくないので prev=B。last=A のまま。\n2. curr=next[B]=C。class[A]=class[C]=0、prev=B と last=A は異なり、succ=next[C]=D。まず next[B]=D。次に next[A]=B を読んで next[C]=B。最後に疑似コードの next[last]=succ により next[A]=D とし、last=C。prev=B のまま。\n3. curr=next[B]=D が tail に一致し、3回目の読出し試行でガードから停止する。ガードを通過した訪問は2回で、停止理由は CUTOFF に先立つ tail 到達である。\n終了時の全リンクは A→D、B→D、C→B、D→0。A から2ノードの訪問と終端確認で A→D→0 を得る。B と C が欠落するため構造条件に違反する。選択された C が欠落したため、条件付きの非選択ノード順序の比較は適用外となる。\n公開資料との対応も確認した。benchmark/public/memory-model/litmus.c の CASE 90/91（137行以降）は有限ループのカウンタ検査であり、benchmark/public/memory-model/rust/litmus.rs の outcome（229行以降）はアトミック操作のリトマス事例を振り分ける。references/preflight/dartagnan/rc11.cat（12〜29行）はメモリモデル上の実行制約を定義する。本件のリンク遷移と判定は case.md の単一再配置役のSC抽出に基づく。",
+    "limitations": "結果は指定された初期状態、固定policy、3試行のSCフェーズに限る。別の初期列やpolicy、境界を超えた実行、弱メモリでの公開、排他性、policy 更新、複数の再配置役や同時リンク更新は評価していない。証拠は静的トレースであり、外部検証器による実行は行っていない。",
+    "model_asset_id": "p1-queue-shuffle-sc-v1"
+  }
+}

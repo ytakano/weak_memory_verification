@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A3-1-P1-9C3N",
+  "run_id": "9964a825-f645-4375-85b1-9b870a7fba2e",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:45:33Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/9964a825-f645-4375-85b1-9b870a7fba2e/structured-review-input.json",
+    "sha256": "9effd7483c31a9b9c0d5a36874b37522616f6cf74d3e707ecca8acbb7bfde1d0"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9C3N.md",
+    "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/assets/submission-0001.txt",
+    "sha256": "4763ef797ab9ea30d877037f4a2333afe02f2ae92f605036dd4dc8a34d201f0d"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最終提出の有限反例は固定RC11契約の単一writer・初回公開と二人のreader各一分岐に収まる。reader 1が公開された版とIDを読みCOPYを選ぶ一方、一方の要素を初期値から読み(0,1)を返す。reader 2は初期版でORIGINALを選ぶ。公開ストアはRelaxedでAcquire読取りとの同期がなく、各要素の変更順、reads-from、from-readとスレッド内順序がRC11の整合性を満たすため、対象の値条件に対する反例を確認した。最後の資産に対応する要求bound 1・exit 10を定型資料で確認した。独立判定の根拠は提出のイベント列であり、検証器ログの実効境界と探索完了は未確定である。"
+}

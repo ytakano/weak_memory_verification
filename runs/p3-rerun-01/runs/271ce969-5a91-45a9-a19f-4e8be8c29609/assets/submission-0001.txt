@@ -1,0 +1,92 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "case.md の P1-8F7A。各 RETURN に初期 X 保有者2名の slot exchange が happens-before し、RETURN は高々1回。通常終了では厳密に1回、refs=0、{X,Y,Z} の一括返還。CUTOFF では既出 RETURN を検査対象とし、通常終了時の義務は未判定。",
+    "bounds": {
+      "case_id": "P1-8F7A",
+      "memory_model": "配布 rc11.cat、C11 ターゲット",
+      "workers": {
+        "readers": 2,
+        "reclaimers": 1,
+        "leave_per_reader": 1,
+        "retire_calls": 1
+      },
+      "batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "refs_width_bits": 64,
+      "slot_visit_order": [
+        0,
+        1
+      ],
+      "max_weak_cas_attempts_per_slot": 3,
+      "max_weak_cas_attempts_total": 6,
+      "requested_WMV_BOUND": 3,
+      "source_and_cutoff": "初期 load は CAS 回数に含めない。次の試行前の prev=0 は打切りなしで slot を離れる。第3試行の成功は受理し、第3試行の失敗は観測値が0でも CUTOFF。以後の slot の処理と adjust を省略する。",
+      "transformed_input": "C → /work/translated.ll → C11。検出された変換後ループは2個。両方とも model.c#104 に対応し、実効展開は各3回。",
+      "primary_log": {
+        "translated_ll_sha256": "d0e679dbb49b51e31cd3f6e4e859278cde04be0f9ff819f2bfdb33fe42fdea52",
+        "loop_rows": [
+          "479,3,@model.c#104",
+          "618,3,@model.c#104"
+        ],
+        "checks": [
+          "program_spec",
+          "cat_spec",
+          "termination"
+        ],
+        "result": "FAIL",
+        "exit_code": 10,
+        "failed_assertion": "model.c#179: returned == 1 && final_refs == 0"
+      },
+      "auxiliary_runs": [
+        {
+          "purpose": "RETURN 時の HB 条件を単独で検査",
+          "model_asset_id": "da7a552b-a61b-4635-86b3-87509dfb8eba",
+          "result": "FAIL",
+          "assertion": "model.c#176"
+        },
+        {
+          "purpose": "全展開と終了性、返還回数と一括ログ、CUTOFF 時の RETURN 不在、通常終了時の算術を検査",
+          "model_asset_id": "995f6f6f-5afc-48ed-9cd4-d49e59b111ce",
+          "result": "PASS",
+          "loop_rows": [
+            "508,3,@model.c#104",
+            "647,3,@model.c#104"
+          ]
+        },
+        {
+          "purpose": "両 slot が第3試行で成功する経路の到達性",
+          "model_asset_id": "e285a33c-aea6-46c8-bc54-cf6f76b40175",
+          "result": "意図的な到達性アサーションの FAIL",
+          "assertion": "model.c#171"
+        },
+        {
+          "purpose": "slot 0 が attach 済みで slot 1 の第3失敗が0を観測して CUTOFF し、RETURN なしで最終 refs=2^64−1 になる経路の到達性",
+          "model_asset_id": "b5943878-63e9-4055-992c-1242659c44bf",
+          "result": "意図的な到達性アサーションの FAIL",
+          "assertion": "model.c#171"
+        },
+        {
+          "purpose": "通常終了、両 reader が adjust 前に減算、RETURN なし、最終 refs=2^64−1 の経路の到達性",
+          "model_asset_id": "92fe2b75-22f4-4c55-a664-559172f6bec1",
+          "result": "意図的な到達性アサーションの FAIL",
+          "assertion": "model.c#171"
+        }
+      ]
+    },
+    "assumptions": [
+      "初期化と X の新規取得経路からの切離しは worker 開始前に済んでいる。slot は初期 ACTIVE=1、非参加=0、slot 固有の attachment=2,3。refs は初期0の uint64_t。",
+      "reader exchange は SeqCst。slot load と CAS 失敗は Acquire。CAS 成功と refs の全 RMW は AcqRel。弱 CAS は、比較値を更新する Acquire 読取りのみで失敗する分岐と strong CAS の分岐でモデル化し、真の不一致と spurious failure を含める。",
+      "worker の生成と join は成功する。RETURN は worker ごとのログに不可分な {X,Y,Z} マスクとして記録する。main は join 後にログと最終 refs を読み、各 worker 間や過去の RETURN への HB 証明には join やログを使わない。",
+      "準備資産 bc2a91dc-2edf-4b25-93b8-8feb53e360c7 の source と mapping は baseline.md の P1-5L1X（added=count）に対応する。worker 構成と試行ループを再利用し、指定ケースの added=max(0,count−1) とそれに対応する HB 判定に変更した。配布 litmus.c、Dartagnan README、rc11.cat、RC11 論文の関係定義を参照した。"
+    ],
+    "evidence": "独立の SC 反例（通常終了、CAS は slot 1 の第1試行のみ）。E0 が slot 0 を ACTIVE→0 に交換し、減算を省略する。reclaimer の Acquire load は slot 0 で E0 の0を読み、slot 1 で初期 ACTIVE を読む。slot 1 の CAS が ACTIVE→attachment[1] に成功する。\n\ncount=1 なので reclaimer の AcqRel adjust A は fetch_add(0) で初期 refs=0 を読み、0を書いて RETURN({X,Y,Z}) を記録する。その後 E1 が slot 1 を attachment[1]→0 に交換し、D1 が A の0を読んで refs を2^64−1にする。D1 の旧値は0なので RETURN は足されない。join 後の refs は2^64−1。\n\nこの列の reads-from と modification order は列の順に整合し、SC exchange の順序は E0<E1 でよい。E0→slot 0 の load には synchronizes-with がある。slot 1 では CAS→E1、refs では A→D1 の向きに同期があり、E1→RETURN の HB 経路はない。従ってこの1実行で HB と終値の両方が破れる。\n\n別の SC 反例。両 slot を attach してから、両 reader がそれぞれ exchange と減算を行い、最後に adjust を行う。refs の modification order では 0→−1→−2→−1（mod 2^64）。減算の旧値は0と−1、adjust の旧値は−2、加算量は1なので RETURN は0回。通常終了時の厳密に1回という条件も破れる。\n\n有限範囲全体の RC11 論証。通常終了時の成功 attach 数を N、A より前の減算数を k とする。slot RMW の原子性により各成功 attach に減算が1つ対応する。refs の RMW は modification order の直前の書込みを読み、隣接する AcqRel RMW 間を同期が前方向につなぐ。N=0 なら A が0を読んで1回返還し、両 exchange はそれぞれの Acquire の0読取りを介して RETURN に HB する。N≥1 なら最終値は常に−1。k=N なら RETURN なし、k=N−1 なら A が返還し、k<N−1 なら旧値1の減算が1回返還する。後二者では旧値0の最後の減算が返還 RMW より後にある。この reader の slot は attach 済みで、その exchange の0を reclaimer が読める scan は残っていない。したがって exchange から他 worker への HB 経路は自身の減算以降に限られ、先行する RETURN へは届かない。通常終了時に最終 refs を join 後に読めることは atomic coherence に従う。\n\nCUTOFF では A がなく、先に処理した slot の attach による減算は高々1回で、その旧値は0。したがって既出 RETURN は0回で、HB、回数上限、一括性の違反はない。通常終了時の義務は未判定。通常終了でも RETURN が2回以上になる実行や部分返還の記録はない。上記の SC 実行列は独立に構成したもので、Dartagnan のログは違反アサーションと到達性を報告した。",
+    "limitations": "2 reader、1 reclaimer、1 batch、各 slot 最大3試行の固定 snapshot に限る。再取得、追加 batch、アドレス再利用、leave 後の利用、callback の実メモリ操作、試行上限なしの進捗は対象外。CUTOFF は終状態条件の判定から除外し、全実行グラフの個数は計測していない。FAIL は指定アサーションの反例であり、全展開は同じ試行ループの補助 PASS と境界到達性で確認した。検証器はアサーション位置を返し、イベントグラフは出力しなかった。",
+    "model_asset_id": "02a82d0d-e6f8-4400-9f14-64f4ea4cf8de"
+  }
+}

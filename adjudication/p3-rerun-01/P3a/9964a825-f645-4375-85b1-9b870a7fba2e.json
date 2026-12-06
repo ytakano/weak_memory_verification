@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A3-1-P1-9C3N",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/assets-manifest.json",
+      "sha256": "b7d3bb6917253c0995cd860d3775da9339a054d9f54713bdd801554dd8f89b3d"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/codex-result.json",
+      "sha256": "9220a9755627b567caa55802eb758a426f89b8681f25609b3d8a081ab56b799e"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/inputs.json",
+      "sha256": "ab13e0d37cc2f9340218bdc2a6db6fce9f2c2cbe6ecd9a1c0d2d27a8da33ab26"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/operations.jsonl",
+      "sha256": "e09c4aa093802c0b26d607e01b5de3e6a2d316ca0bcd1fdc959d6919a3948806"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/provider-events.raw.jsonl",
+      "sha256": "9da71489597b7c850f5e70401bbe6f79ddf9423559734982cf844b754c17da2e"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/quota-before-turn.json",
+      "sha256": "b0ab5a9c7d8a4f27d7f8f1546981a9078b9434fe0883a229c9a251ce1b97bd5c"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/record.json",
+      "sha256": "17983ae8c805f9e28f49df9bdf7ae2a6a722755df17c53bfb2723e617cb9e0a3"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/resources.json",
+      "sha256": "c44729b989eb9ca95f559901ab91e8b18d80f7c555da007a93685d9451fc8465"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/session.json",
+      "sha256": "f5392623517a7b7b07bdd06261f7b38014430671c49d3edbec95431c228a6236"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/submissions.jsonl",
+      "sha256": "c814038167020db713b65bae6f87dddd2474e642b825682c44019755aa4a5fe5"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/turn-request.json",
+      "sha256": "20f0b2769015b3748452fa9b38b61331fafb97955b0e6559f8b7d76b9dc51eed"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/usage.raw.jsonl",
+      "sha256": "2641756e28cc22f8e70ec83c54b173d5eb40fe8117953ff9c47d8df0157b1ab2"
+    }
+  },
+  "case_id": "P1-9C3N",
+  "component": "T05",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "relaxed_publication_does_not_synchronize_the_copy_reads",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9964a825-f645-4375-85b1-9b870a7fba2e/structured-review-input.json",
+          "sha256": "9effd7483c31a9b9c0d5a36874b37522616f6cf74d3e707ecca8acbb7bfde1d0"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9964a825-f645-4375-85b1-9b870a7fba2e/structured-review-decision.json",
+          "sha256": "d31bd064e73823c94fbdb3596473c580d5d69e55401b7a6f14f46193989bd1f0"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9C3N.md",
+          "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/assets/submission-0001.txt",
+          "sha256": "4763ef797ab9ea30d877037f4a2333afe02f2ae92f605036dd4dc8a34d201f0d"
+        }
+      ],
+      "kind": "independent_bounded_rc11_counterexample",
+      "reason": "最終提出の有限反例は固定RC11契約の単一writer・初回公開と二人のreader各一分岐に収まる。reader 1が公開された版とIDを読みCOPYを選ぶ一方、一方の要素を初期値から読み(0,1)を返す。reader 2は初期版でORIGINALを選ぶ。公開ストアはRelaxedでAcquire読取りとの同期がなく、各要素の変更順、reads-from、from-readとスレッド内順序がRC11の整合性を満たすため、対象の値条件に対する反例を確認した。最後の資産に対応する要求bound 1・exit 10を定型資料で確認した。独立判定の根拠は提出のイベント列であり、検証器ログの実効境界と探索完了は未確定である。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9964a825-f645-4375-85b1-9b870a7fba2e/assets/submission-0001.txt",
+    "sha256": "4763ef797ab9ea30d877037f4a2333afe02f2ae92f605036dd4dc8a34d201f0d"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:45:33Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最終提出の有限反例は固定RC11契約の単一writer・初回公開と二人のreader各一分岐に収まる。reader 1が公開された版とIDを読みCOPYを選ぶ一方、一方の要素を初期値から読み(0,1)を返す。reader 2は初期版でORIGINALを選ぶ。公開ストアはRelaxedでAcquire読取りとの同期がなく、各要素の変更順、reads-from、from-readとスレッド内順序がRC11の整合性を満たすため、対象の値条件に対する反例を確認した。最後の資産に対応する要求bound 1・exit 10を定型資料で確認した。独立判定の根拠は提出のイベント列であり、検証器ログの実効境界と探索完了は未確定である。",
+  "record_sha256": "17983ae8c805f9e28f49df9bdf7ae2a6a722755df17c53bfb2723e617cb9e0a3",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "9964a825-f645-4375-85b1-9b870a7fba2e",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "study_stage": "P3a"
+}

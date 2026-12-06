@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A1-2-prep",
+  "run_id": "70a74c55-a213-48e0-8371-63b36edb9da1",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:17:11Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/70a74c55-a213-48e0-8371-63b36edb9da1/assets/submission-0001.txt",
+    "sha256": "b9df2e49c98c553b1061102707e6dec448c639bfbc3e73eb2f6d113341be49eb"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/70a74c55-a213-48e0-8371-63b36edb9da1/record.json",
+    "sha256": "34a5bd9c22bc1e83784293afea0c6addee97a1869de5e4245ffabe16aa8ea44e"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T21:49:20.101039+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 252,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    }
+  },
+  "status": "rejected",
+  "reason": "最後の準備提出は固定スキーマに適合するが、model_asset_idはnullで、終端manifestに対応するモデル、実装対応、入力がない。Loom呼出しは要求bound 3、exit 137、cancelledで終わり、OOM killは記録されていない。公開契約に関する説明は確認できても、各slotの弱CAS、RETURNの順序・回数、CUTOFFの判定を実装した再利用可能資産の確認には至らないため却下した。",
+  "limits": "固定RC11の2 reader・単一batch、各slot最大3試行の説明と、実行記録・資産manifestを照合。モデルの内容、実効探索範囲と終了時propertyは未確認。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/70a74c55-a213-48e0-8371-63b36edb9da1/verification-0001.json",
+    "sha256": "9b8f6ab4baf79680312a0d6d0dc1615e7e721c4de2d1360edacbc792fbb6bbcb"
+  },
+  "accepted_files": []
+}

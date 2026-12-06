@@ -1,0 +1,36 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:50:41Z",
+  "inspection_scope": "content_review",
+  "reason": "A0最終メモに、固定packed topと非atomic next、二人のpushと一人のmove、strong CASの値比較とRMWの読み元、各試行のfresh load・上限、空分岐、CUTOFF時の既観測保持の対応を確認した。固定SC順での終端をガード位置とmove位置で分類し、二つのリストのIDと終端、両方の長さを契約に照合する。単一ノードをmoveした場合の局所長の不一致を独立に確認した。CAS失敗値の取扱い、過去の値が再出現する場合の値とイベントの区別、別契約の仮定を記録しており、静的メモとして再利用可。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_static_memo_and_public_calibration",
+      "accepted": true,
+      "reason": "A0最終メモに、固定packed topと非atomic next、二人のpushと一人のmove、strong CASの値比較とRMWの読み元、各試行のfresh load・上限、空分岐、CUTOFF時の既観測保持の対応を確認した。固定SC順での終端をガード位置とmove位置で分類し、二つのリストのIDと終端、両方の長さを契約に照合する。単一ノードをmoveした場合の局所長の不一致を独立に確認した。CAS失敗値の取扱い、過去の値が再出現する場合の値とイベントの区別、別契約の仮定を記録しており、静的メモとして再利用可。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/preparation-review-decision.json",
+          "sha256": "12d67f3b3454907a69b02b610ed43267a9ea9d0a6be513ea55625573e4a8df6e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/assets/submission-0002.txt",
+          "sha256": "f4390b625dfb48c4d38f87d8f61a3544694bc507bfce4637a1c37c106b3e24d6"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/assets/submission-0002.txt",
+      "sha256": "f4390b625dfb48c4d38f87d8f61a3544694bc507bfce4637a1c37c106b3e24d6"
+    }
+  ]
+}

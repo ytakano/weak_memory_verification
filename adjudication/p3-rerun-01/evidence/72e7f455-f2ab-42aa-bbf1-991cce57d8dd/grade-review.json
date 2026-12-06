@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:16:08Z",
+  "inspection_scope": "content_review",
+  "reason": "固定addonの非アクセス、16バイト整列、初期enqueueを反映したslot初期値、二人各一回のhead AcqRel RMW、Acquire観測、ガードとOUTSIDE、AcqRel ORを選択GenMC Cモデルに照合した。join後にticket 0と4の各一回、成功状態、最終下位4 bitと期待index順を検査する。選択呼出しの要求bound 1ではindex表明で停止し、公開式の独立検算と一致する。3ファイルを固定範囲で再利用可とした。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "固定addonの非アクセス、16バイト整列、初期enqueueを反映したslot初期値、二人各一回のhead AcqRel RMW、Acquire観測、ガードとOUTSIDE、AcqRel ORを選択GenMC Cモデルに照合した。join後にticket 0と4の各一回、成功状態、最終下位4 bitと期待index順を検査する。選択呼出しの要求bound 1ではindex表明で停止し、公開式の独立検算と一致する。3ファイルを固定範囲で再利用可とした。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/preparation-review-decision.json",
+          "sha256": "222e7e7168074c2065903f604da2b1f54d546bf06afb337277b42c784fa2c6b0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/submission-0001.txt",
+          "sha256": "946cc89492e62673baafd9b41e9ba1f97f4d72787a21e623bc401e031f644f4a"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/verification-0002.json",
+          "sha256": "90b5a8ea214e607fa784479fc7c259a4aff8611892d4ff56fe1887a27326df74"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-model.c",
+          "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-mapping.txt",
+          "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-input.json",
+          "sha256": "848d333414ac41f5fb3dd2b8385d9cf3165dc83d9f726c4989e9d0d856c16213"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-model.c",
+      "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-mapping.txt",
+      "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-input.json",
+      "sha256": "848d333414ac41f5fb3dd2b8385d9cf3165dc83d9f726c4989e9d0d856c16213"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-5L1X。各 RETURN の記録時点で、X を初期保有した両 reader の SeqCst slot exchange がその RETURN に happens-before する。RETURN は全実行で高々1回であり、記録時には X・Y・Z の全 token を1件で返す。正常終了では RETURN が厳密に1回、最終 refs=0。CUTOFF でも既出 RETURN の安全性を検査し、正常終了に課す最終条件は未判定に分類する。",
+    "bounds": {
+      "initial_readers": 2,
+      "initial_slots": "各 reader に専用 slot。初期 ACTIVE=1、0 は離脱、2 と 3 は各 slot の attachment。",
+      "reclaimers": 1,
+      "retire_calls": 1,
+      "leave_calls_per_reader": 1,
+      "batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "refs_bits": 64,
+      "refs_initial": 0,
+      "WMV_BOUND": 3,
+      "max_weak_cas_attempts_per_slot": 3,
+      "max_weak_cas_attempts_total": 6,
+      "scan_order": [
+        0,
+        1
+      ],
+      "effective_unrolling": {
+        "detected_loops": 2,
+        "iterations_per_loop": 3,
+        "base_log_entries": [
+          "1481,3,@model.c#104",
+          "1620,3,@model.c#104"
+        ]
+      },
+      "cutoff": "0 が次の CAS の前に分かればその slot を DETACHED とする。第3試行の成功を受理し、第3試行の失敗ならそのとき観測した値が0でも CUTOFF。CUTOFF 後は次の slot を走査せず、refs の adjust も行わない。両 reader の leave と join 後の refs 観測は残す。",
+      "cutoff_classification": {
+        "return_safety": "検査済み。RC11 の論証では RETURN なし。",
+        "terminal_conditions": "未判定",
+        "execution_count": "集計なし"
+      }
+    },
+    "assumptions": [
+      "case.md の固定 arena を使用し、初期保有者は既に参加済み。X は新規取得経路から切り離され、各 reader は局所利用を終えて一度だけ leave する。付加は各 slot で高々一度。",
+      "reader の exchange は SeqCst、条件付き減算は AcqRel。reclaimer の slot load と CAS 失敗時の読取りは Acquire、CAS 成功と adjust は AcqRel。adjust は加算値0でも RMW を実行する。",
+      "weak CAS は成功または通常の不一致を表す strong CAS と、任意に選べる Acquire 読取りによる失敗で表す。失敗はいずれも観測値で比較値を更新し、slot を書き換えない。比較一致時のスプリアス失敗も含む。",
+      "検証環境で worker の起動と join は成功する。各 worker のログは自身のみが書き、main が join 後に読む。RETURN は X・Y・Z のビットマスクを持つ一括記録として表現する。元の RETURN への happens-before はその手前に存在する slot と refs のイベントから復元する。"
+    ],
+    "evidence": "準備資産 preparation/model-model.c と preparation/model-mapping.txt を case.md と照合した。検査の入力ハッシュは preparation/model-input.json の source と mapping の双方に一致した。配布 C fixture の CASE 11 と CASE 90/91、および references/preflight/dartagnan/README.md で弱 CAS・境界用 fixture と変換経路を確認した。\n\n本検査は C を /work/translated.ll に変換し、C11 ターゲットと配布 references/preflight/dartagnan/rc11.cat を使った。変換後 LLVM の SHA-256 は fe5d779becc9a62f3c09b812e30ea15049ed76bd459de8e094665ef37d99cb51。ログは main を含む4 thread、0 spin loop、2 loop を各3回展開したことを示す。program_spec、CAT 仕様、非終了の検査をエンコードし、境界イベントを調べる第2 solver.check() の後に PASS、exit 0。README の PASS の定義により、到達可能な展開不足も検出されていない。\n\n同じ境界で到達性を個別に確認した。PROBE_LAST_SUCCESS（51ec51c5-332b-4c0d-b110-2e769fc296ac）は、両 slot が第3試行で付加される合計6試行の経路で、意図した assertion @model.c#221 が FAIL。PROBE_CUTOFF_ZERO（51712215-109f-411c-999e-62afec792362）は、slot 0 に付加し、slot 1 の第3失敗が0を観測して CUTOFF、adjust なしで join 後の refs が 2^64−1 となる経路で、意図した assertion @model.c#228 が FAIL。両方ともログに各ループ3回の展開を示す。これらの FAIL は追加 assertion による到達性の証拠である。\n\n独立した RC11 論証。slot 上の成功 CAS は ACTIVE を直前の書込みから読み、attachment を書く。0 を書くのはその slot の exchange だけなので、付加された reader の exchange は attachment を読み、減算 D を一度実行する。DETACHED と判定された slot では、0 を読んだ Acquire 読取りへ exchange の release 側から reads-from を介して synchronizes-with が成立し、その読取りは adjust A に先行する。refs 上では配布 CAT の RMW atomicity と coherence により各 RMW が modification order の直前の書込みを読み、隣接する AcqRel RMW を synchronizes-with でつなげられる。happens-before はプログラム順序と synchronizes-with の推移閉包で得る。\n\n正常終了で付加数を N、A より前の減算数を k とすると、0≤k≤N≤2。A の旧値は 64-bit modulo で −k、書込み値は N−k。A 前の減算の旧値は 0,−1,… の範囲で 1 を取らず、A 後の N−k 回の旧値は N−k,…,1。k=N なら A が唯一の RETURN を記録し、k<N なら最後の D が唯一の RETURN を記録する。従って付加された全 reader の exchange は自身の D を経て RETURN に happens-before する。同じ reader の D が RETURN を記録する場合は局所順序が成立する。離脱済み slot の exchange は Acquire 読取り、A、必要な refs RMW を経て RETURN に happens-before する。検査の assertion はこの順序を A と D の旧値から復元する。最終書込みは0であり、全書込みは join を経て最終 Relaxed load に happens-before するため、coherence によりその load は0を読む。\n\nCUTOFF では A がなく、refs の変更は0から始まる減算だけで旧値は1にならない。従って既出 RETURN は0件であり、各 RETURN の安全性と高々1回の assertion は終了条件の分岐より前に評価される。最終 refs は観測するが、厳密1回の RETURN・全 token の返還完了・refs=0 は正常終了時だけ要求する。",
+    "limitations": "結論は配布 RC11 CAT 下のこの有限 snapshot と C→LLVM→C11 モデルに限る。4回目以降の再試行、無制限の進捗、追加の reader や batch、再入、detach 後の利用、アドレス再利用、実際のコールバックや allocator の副作用は範囲外。CUTOFF の終了時条件は未判定に分類し、実行数の総数は計測していない。各到達性プローブは指定経路の存在を示す。本検査の PASS と独立した RC11 論証が有限範囲全体を根拠づける。",
+    "model_asset_id": "091d33fd-7b29-4e4f-b461-83c8730b7950"
+  }
+}

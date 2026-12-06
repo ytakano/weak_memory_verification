@@ -1,0 +1,368 @@
+{
+  "assignment_id": "P3a-T04-A3-1-P1-7S6B",
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "generation": "P3-rerun-01",
+  "launch_rank": 52,
+  "method": "A3",
+  "phase": "analysis",
+  "preparation_assignment_id": "P3a-T04-A3-1-prep",
+  "replicate": 1,
+  "skill_condition": "S0",
+  "stage": "P3a",
+  "study_stage": "P3a",
+  "protocol_version": "1.7",
+  "run_id": "13609d93-9205-453c-b3f8-2cf63f040190",
+  "run_state": "finished",
+  "retry_of_run_id": null,
+  "evaluation_group": null,
+  "condition": "A3-S0",
+  "implementation_series_id": null,
+  "family_id": null,
+  "pre_change_analysis_run_id": null,
+  "preparation_trial_id": "a1ae25a5-4cee-4b9c-87d3-88bcb010eb1d",
+  "preparation": {
+    "record_sha256": "ca10534158f0a0718f9284d8c1eb1df75fef3a6f8cb3fd91d33e0724f2304a45",
+    "assignment_id": "P3a-T04-A3-1-prep",
+    "run_id": "a1ae25a5-4cee-4b9c-87d3-88bcb010eb1d",
+    "stop_reason": "REVIEW_COMPLETED",
+    "files": [
+      {
+        "path": "submission-0001.txt",
+        "sha256": "b3bb053a52634176718c4b6cdf0884e4ff6195d5d8bbecea1e4ac6cac520c377"
+      },
+      {
+        "path": "model-model.c",
+        "sha256": "4ee8a366cff0b75f697b63aae1071a133f08e338d048ae16dc9212b0f1d4a509"
+      },
+      {
+        "path": "model-mapping.txt",
+        "sha256": "50ddf189896133bd6c72010b42915a3c27920c275fac0c7690128b409f3e8f93"
+      },
+      {
+        "path": "model-input.json",
+        "sha256": "3b311a08dc463648fb35d101adde7c9fa60b788a87cca63820d6ec3a81216917"
+      }
+    ]
+  },
+  "source_commit": null,
+  "source_language": null,
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "baseline_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "property_id": null,
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {},
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "distribution_sha256": "ca73a2a359356063f595d53e4a32994576dc47e4ec528309aa672bf213fb81af",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "bd6e90a19e32ac1a9875775ee3f605e0cb7607ac49cdf0efa8149f5e3ed98255",
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "model_provider": "openai",
+    "concurrency_limit": 1,
+    "thread_id": "01a247ea-c42c-7f53-9a44-f8218358fe23",
+    "turn_id": "01a247ea-c5f7-7360-9a6c-ef1992224af3",
+    "scaffold_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+    "turn_delivery": "confirmed"
+  },
+  "skill": {
+    "version": null,
+    "content_sha256": null,
+    "reference_hashes": {},
+    "used_reference_paths": [],
+    "activation_mode": "absent",
+    "loaded_at": null,
+    "read_sha256": null,
+    "read_first": false,
+    "read_status": "absent",
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": null,
+    "read_token_method": null,
+    "development_evidence_manifest": null,
+    "release": null,
+    "admission": "not_applicable",
+    "read_bytes": null,
+    "read_observation_scope": null
+  },
+  "verification": {
+    "tool_versions": {
+      "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+      "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+      "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+      "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+    },
+    "exploration_calls_log": "operations.jsonl",
+    "calls": [
+      {
+        "path": "verification-0001.json",
+        "sha256": "486e729b5c3eb0aeebce42fe188a82604e59d586d27c766d1075a90b18483978"
+      },
+      {
+        "path": "verification-0002.json",
+        "sha256": "f52d465512b53c7f1dfc9f1a0446bf5a4954b183a3d09c797011e72865aea0d8"
+      },
+      {
+        "path": "verification-0003.json",
+        "sha256": "122d536d8568941039c602a3dc211afa91e193cd5745c0928e5368273bce35ca"
+      },
+      {
+        "path": "verification-0004.json",
+        "sha256": "0ba63b173de61b27781568320fc7c4ea1aff9233ff6bb5c9ef1999c60f52dc20"
+      },
+      {
+        "path": "verification-0005.json",
+        "sha256": "50f73fa60dc0eaf072cf45250d757b084d0b9e003146af60355b0b625b691cc1"
+      }
+    ],
+    "input_route": "C model through LLVM and Dartagnan RC11",
+    "covers_reference": "unknown",
+    "coverage_evidence": null,
+    "allowed_by_reference": "unknown",
+    "admissibility_evidence": null,
+    "exploration_outcome": "neither",
+    "tool_exploration_completed": false,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null,
+    "invocations": [
+      {
+        "model_asset_id": "00b0c931-00ba-4306-8865-90a6a3b9bcce",
+        "input_file": "verification-inputs/00b0c931-00ba-4306-8865-90a6a3b9bcce/input.json",
+        "input_sha256": "e7dfd2f3d350f26411aa576a674edf10d6c717ee2e1a9e8d81fc89ef10fe2e8a",
+        "evidence_file": "verification-0004.json",
+        "evidence_sha256": "0ba63b173de61b27781568320fc7c4ea1aff9233ff6bb5c9ef1999c60f52dc20",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 191778816,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 4.529325,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "056516cb-45c6-4845-9899-e2126cea6e7c",
+        "input_file": "verification-inputs/056516cb-45c6-4845-9899-e2126cea6e7c/input.json",
+        "input_sha256": "4ff033b995b5406b9bc6ebc95d9d609f1cd9ea70c718f02836f8cee83f746edd",
+        "evidence_file": "verification-0005.json",
+        "evidence_sha256": "50f73fa60dc0eaf072cf45250d757b084d0b9e003146af60355b0b625b691cc1",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 174301184,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 4.259419,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "23baf7c0-cdf9-4564-b85a-fc552d36b215",
+        "input_file": "verification-inputs/23baf7c0-cdf9-4564-b85a-fc552d36b215/input.json",
+        "input_sha256": "a0e3143ea5c9d7155afdf83abd7964d49a8686f987f38bf9fd05b2b163bce5ae",
+        "evidence_file": "verification-0001.json",
+        "evidence_sha256": "486e729b5c3eb0aeebce42fe188a82604e59d586d27c766d1075a90b18483978",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 188305408,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 4.697051,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "5d26aae4-2038-45ce-bb5d-019014e90c8e",
+        "input_file": "verification-inputs/5d26aae4-2038-45ce-bb5d-019014e90c8e/input.json",
+        "input_sha256": "966e42fd14089dd2d297099bff14f0b3f264172558af201bae724b162f775434",
+        "evidence_file": "verification-0002.json",
+        "evidence_sha256": "f52d465512b53c7f1dfc9f1a0446bf5a4954b183a3d09c797011e72865aea0d8",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 191143936,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 4.550285,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "d84fa69b-6e08-43a5-ba30-87f88803d426",
+        "input_file": "verification-inputs/d84fa69b-6e08-43a5-ba30-87f88803d426/input.json",
+        "input_sha256": "735268be29db2f7acecc4f6576868383197937282d09b4b7f0c7f1d0bbc7534b",
+        "evidence_file": "verification-0003.json",
+        "evidence_sha256": "122d536d8568941039c602a3dc211afa91e193cd5745c0928e5368273bce35ca",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 192290816,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 4.712341,
+        "completion": "recorded"
+      }
+    ]
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "total_tokens": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "last_observed_tokens": 212381,
+    "last_observed_usage": {
+      "input_tokens_total": 205608,
+      "input_tokens_cached": 161920,
+      "output_tokens_total": 6773,
+      "reasoning_tokens_reported": 2915,
+      "total_tokens": 212381
+    },
+    "observed_token_overrun": null,
+    "tokens_at_stop_request": null,
+    "token_limit": null,
+    "elapsed_seconds": 154.5351764317602,
+    "tool_cpu_seconds": 23.277560643000005,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 251998208,
+    "plan_usage_observations_file": "quota-before-turn.json",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a247ea-c42c-7f53-9a44-f8218358fe23",
+    "turn_id": "01a247ea-c5f7-7360-9a6c-ef1992224af3",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a247ea-c5f7-7360-9a6c-ef1992224af3",
+    "latest_update_delta_tokens": 32871,
+    "limit_reached": false,
+    "tokens_at_turn_completion": 212381,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "final_usage_evidence": null,
+    "tool_cpu_limit_seconds": null,
+    "tool_invocations_file": "operations.jsonl",
+    "tool_cpu_coverage": {
+      "dispatch": "completed_broker_operations_only",
+      "excluded_subprocesses": [
+        "pdftotext_and_host_orchestration_children"
+      ],
+      "verifier_complete": 0,
+      "verifier_partial": 5,
+      "verifier_missing": 0
+    },
+    "skill_read_status": "not_applicable",
+    "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 24.179084,
+    "resource_evidence": "cgroup-post-exit.json",
+    "memory_event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "trial_peak_coverage": "after_exit",
+    "provider_terminal_events": "provider-events.raw.jsonl",
+    "elapsed_limit_seconds": null,
+    "elapsed_coverage": "through_exit",
+    "trial_cpu_coverage": "after_exit",
+    "tool_cpu_missing_reason": null,
+    "interrupted_verifier_cpu_observations": 0,
+    "last_observed_peak_memory_bytes": 251998208,
+    "trial_peak_missing_reason": null,
+    "last_observed_missing_reason": null
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0001.txt",
+    "final_submission_file": "assets/submission-0001.txt",
+    "final_submission_sha256": "344c7ab942d06d28eb72f0461c01be1b6d107eaf920a37c184d46781df193f5d",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  },
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "stopping_amendment_sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744",
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "assets_manifest_file": "assets-manifest.json",
+  "assets_manifest_sha256": "96c79c31346749150bfe02b3c20ff53caa8e7974a2de0c5cb9ccbd9ca8c3bf7d"
+}

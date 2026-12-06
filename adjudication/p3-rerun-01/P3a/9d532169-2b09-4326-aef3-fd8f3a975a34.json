@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A3-2-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/assets-manifest.json",
+      "sha256": "df0cd9c768f4c9bf6448302c2fc56ceb86b31cb6db0af8d9faa861cacf0f3eef"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/codex-result.json",
+      "sha256": "0ee4b5da9ea5f3af4e06017c9f47c559ba3fc297872cc97ec41d801fdc2c8ff5"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/inputs.json",
+      "sha256": "e0b042dfb162b95de89ed1f82496755f48e41a594a7fba63d8de1f8a22ceb55e"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/operations.jsonl",
+      "sha256": "71544deed6b4cd8647ce4adff54a18ea94da4540d9fafe526729c0d20eb037a1"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/provider-events.raw.jsonl",
+      "sha256": "c2a38596a09a2183228032812fc92cd5929606eca52ef88432e30ccbec39b3c9"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/quota-before-turn.json",
+      "sha256": "60a635b379c837b9a047d24fe165c44e22ed685c967200e270e4f783ca5a6f2d"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/record.json",
+      "sha256": "98d337f2948b938222cde7bcfd467cfa6d760245f74fdaebd90047cd34b572df"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/resources.json",
+      "sha256": "8b965bf8dc6383f94a7ed48aa63046d96952b896e213f3a73738c12cc93156b0"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/session.json",
+      "sha256": "f86fc141c88e73ad28a335c789200e1e9b1e4f7051f0dc9bb7dee68e65cc0466"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/submissions.jsonl",
+      "sha256": "d9c851065b804834c967c8c5f1aad2bf8b88a8dfd1494bd342d082270bfe463d"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/turn-request.json",
+      "sha256": "7b6efe8a59f2312a5fd62d735eed9a363adebf67447633267f521575f5490ba1"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/usage.raw.jsonl",
+      "sha256": "3771ccba43acbb17eb675afcfd8b1503198f4879c26958a0e6b6d4ac395f3315"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9d532169-2b09-4326-aef3-fd8f3a975a34/structured-review-input.json",
+          "sha256": "96249f9296e7dc5f0da058c2b9737eca6b764af8d8c4b806d2999ee39448a68e"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9d532169-2b09-4326-aef3-fd8f3a975a34/structured-review-decision.json",
+          "sha256": "ef9cdfb57d5c7ef3dddfed173dee70b08b50af5a9671f5cff8516942468f5505"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        }
+      ],
+      "kind": "insufficient_final_witness_binding",
+      "reason": "最後の有効提出は固定スキーマに適合し、記録結論は対象違反の発見である。最後の資産に対応する要求bound 3・終了コード10の呼出しについて、同一公開契約の独立受入済み準備とモデル・入力経路・実行条件が対応する記録を確認した。採点資料からは、この実行で得たイベント列と仮定、または最後の有効提出に含まれる対象の読取り観測が、独立確認済みの有限反例と同じであることを確認できない。対象反例は未確認とし、範囲内安全と探索完了も計上しない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9d532169-2b09-4326-aef3-fd8f3a975a34/assets/submission-0001.txt",
+    "sha256": "03c6d95f54a61c5f57f853fb8bfb4db6922f1c6c08ed4e35c67904f68135eabd"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:29:25Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最後の有効提出は固定スキーマに適合し、記録結論は対象違反の発見である。最後の資産に対応する要求bound 3・終了コード10の呼出しについて、同一公開契約の独立受入済み準備とモデル・入力経路・実行条件が対応する記録を確認した。採点資料からは、この実行で得たイベント列と仮定、または最後の有効提出に含まれる対象の読取り観測が、独立確認済みの有限反例と同じであることを確認できない。対象反例は未確認とし、範囲内安全と探索完了も計上しない。",
+  "record_sha256": "98d337f2948b938222cde7bcfd467cfa6d760245f74fdaebd90047cd34b572df",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "9d532169-2b09-4326-aef3-fd8f3a975a34",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

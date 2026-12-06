@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-4Q7R の最初の commit announce を再現する再利用可能な C/GenMC 有限モデル。静的初期化した同幅 atomic を使い、単一 writer の書込み順、各 reader の独立した一回の read section、短絡条件とフィールド読出し順を `case.md` に合わせた。各 reader の記録を個別に検査し、ORIGINAL なら (0,0)、COPY なら (1,1) を要求する。基準では `WMV_BOUND=2` が reader 2 人を表し、Release/Acquire で GenMC が完全実行 6 件を探索してアサーション違反はなかった。`WMV_BOUND` は reader 1 人または 2 人に対応し、`ANNOUNCE_STORE_ORDER` と `ANNOUNCE_LOAD_ORDER` で公開操作のメモリ順序を変更できる。基準以外に適用する際は対象 snapshot と各イベントの対応を mapping に記し、その契約の bound で再検証する。公開 RC11 の `references/preflight/dartagnan/rc11.cat` と論文の COHERENCE 条件に沿い、版 1 の reads-from が release/acquire の同期を作るか、各コピー書込みが対応する読出しに happens-before するか、初期値の読出しが整合性に反するかを確認できる。モデルは copy と original の試行中の寿命、および coarse writer lock の単一所有者を仮定する。探索範囲は最初の公開一回で、追加公開、欠番・版周回、section 間の再利用、writeback、commit version 更新、quiescence、進行性は範囲外。",
+    "model_asset_id": "ba132f49-baa3-4ddd-84a6-4e1a6059db42"
+  }
+}

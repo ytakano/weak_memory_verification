@@ -1,0 +1,48 @@
+{
+  "preparation": {
+    "summary": "preparation/submission-0001.txt のタグ付き freelist 静的検査テンプレートを baseline.md と照合した。初期状態、参加者、packed word 全体を比較する strong CAS とその SeqCst 順序、各3試行、観測境界は共通。基準 P1-2G5Y の move は非空時に local_len=tag+1、対象 P1-3M8W は local_len=tag。基準ケースの長さ違反は流用せず、対象の代入式で終状態を導出した。資産の単一場所 SC への縮約、書込みイベントの区別、競合の検査方法を一次資料と照合して使用した。",
+    "model_asset_id": "p1-tagged-freelist-rc11-static-v1"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "P1-3M8W。全参加者終了後、CUTOFF がなければ local と remote はそれぞれ空 ID 0 で終端し、実長が local_len と top の packed tag にそれぞれ一致し、両リストの ID の多重集合が厳密に {1, 2} となる。CUTOFF の場合は終状態の判定を保留し、共有データ競合の有無はいずれの分岐でも別に判定する。",
+    "bounds": {
+      "case_id": "P1-3M8W",
+      "initial": {
+        "top_packed_as_pair": [
+          0,
+          0
+        ],
+        "next_1": 0,
+        "next_2": 0,
+        "local_head": 0,
+        "local_len": 0
+      },
+      "calls": {
+        "push_1": 1,
+        "push_2": 1,
+        "move": 1
+      },
+      "max_attempts_per_call": 3,
+      "top_word_bits": 64,
+      "id_bits": 48,
+      "tag_bits": 16,
+      "max_concurrent_phase_top_operations_by_syntax": 19,
+      "max_top_writes_excluding_initialization": 3,
+      "max_next_writes_excluding_initialization_by_syntax": 6,
+      "max_nodes_per_list": 2,
+      "confirm_terminal_zero": true,
+      "max_reachable_tag": 2,
+      "counting_note": "19 は move の入口 load 1 回と3参加者の最大3組の load/CAS。CAS はここでは1操作と数える。next の6書込みは push の各3試行から得られる構文上の上限。"
+    },
+    "assumptions": [
+      "初期化は参加者のアクセスすべてに happens-before する。実行中の top は同一の64-bit atomic word としてのみアクセスし、load と strong CAS の成功・失敗順序はすべて SeqCst。pack/unpack は逆関数で、比較は ID と tag を含む packed word 全体に行う。",
+      "各 producer は異なる生存中の固定ブロックを1個所有し、対応する next だけに書く。各 next、top、owner の local の記憶域は重ならない。push に成功した producer はそのブロックを以後変更しない。owner だけが実行中の local を扱う。",
+      "『全スレッド終了後』の通常観測は全参加者を join した後と同等と解釈し、各参加者の全アクセスが終端観測に happens-before すると置いた。並行フェーズにはケース記載外の同期を置かない。公平性は仮定しない。"
+    ],
+    "evidence": "参照。Lahav ほか、Repairing Sequential Consistency in C/C++11、PLDI 2017、DOI 10.1145/3062341.3062352、§3.1–3.3（references/preflight/rc11/paper.pdf.txt）の RC11 を用いた。2025年12月の corrigendum.html は scb の交差場所項を (sb \\ rmw);hb;(sb \\ rmw) に置き換える提案で、以下に使う同一場所の辺は両版に共通。Dartagnan の rc11.cat でも同じ辺と RMW 原子性を確認した。Rust は固定資料 std 1.100.1 (20ddd0171, 2026-11-25) の atomic.html と ordering.html を参照した。Rust はアクセス単位で C++20 の atomic 規則を適用し、SeqCst の読取りと書込みはそれぞれ acquire と release を含み、失敗 CAS は読取りのみ。公開 C/Rust litmus の CASE 10、11、12を失敗 CAS、weak CAS の擬似失敗、通常データの同期の照合に用いた。\n\n読取り元の縮約。並行フェーズの top に対し、初期書込み I=(0,0) を先頭とし、SC イベントを psc の位相順に置く。psc は top 上の SC 同士の sb、mo、rb と hb を含む。任意の top 読取り r の rf 元 w が SC 書込みなら release/acquire により w sw→r。w=I なら初期化によって先行する。w より mo で後の全書込み v に r rb→v があり、w より前の書込みは mo で w より前。従って明示 load、入口 load、失敗 CAS のいずれも、その順序で直前の top 書込みを読む。成功 CAS の読取り半分の rf 元 w は書込み半分 w' の mo 直前。coherence により mo が w'→w となる場合を排除し、自己読取りは sb∪rf の巡回なので排除し、中間書込みは rmw∩(rb;mo)=∅ で排除する。読取り半分と書込み半分の間に他の top 書込みがないため、成功 CAS は w' の位置に一操作として置ける。\n\n分岐と rf の網羅。I の後に、実際に成功する push(1)、push(2)、高々1回の clear D の書込みイベントを置く。各書込みから次の書込み直前までの区間で、任意の入口 load、試行 load、失敗 CAS が選べる rf 元はその区間を始める書込みのみ。成功 CAS は直前の書込みを読む。参加者ごとのプログラム順を守り、各 CAS は直前の packed word が試行 load の保存値と一致すれば成功、一致しなければ失敗。失敗の rf と先行した next 書込みを保持し、失敗 CAS の読取り値は以降の expected に使わない。owner の入口条件は読んだ tag が0かどうか。非ゼロならそれより前の push が一つ以上あり、owner 自身の成功より先に clear できる操作はないので、ループ内の load が p=0 を読む枝は到達不能。順序に還元できない rf 選択は上記の整合性条件により棄却される。\n\n打切り。失敗には試行 load と失敗 CAS の間に他参加者の top 書込みが少なくとも1つ必要。ある参加者内でその区間は互いに重ならず、自身の成功は以後の試行を起こさない。他参加者による書込みは最大2回なので、3回の不一致は不可能。従って終了した両 producer は必ず成功し、owner は入口 return または clear 成功で終了する。CAS の不一致はあり得る。例えば2 producer が I を読み、一方が成功した直後に他方が同じ I を期待して CAS すると失敗する。\n\n状態遷移。未公開の ID i の next[i] への試行書込みは公開済みリストに影響しない。初期 remote は空・tag 0。push 成功時にその試行の next[i] は CAS 時点の remote head p を指し、top=(i,tag+1) として新しい ID を先頭に加える。初期 I と D はどちらも (0,0) を書く別イベントで、試行 load が I を読んで CAS が D を読んで成功する候補もある。この場合 next[i]=0 は CAS 時点の空リストと一致する。move の CAS が成功すると top=(0,0) になり、その時点の remote 鎖を取得した (p,tag) が指し続ける。local への代入がクリア直後より遅れても、その鎖のノードは以後変更されない。入口の早期 return では local=(0,0) のまま。\n\n全終状態。a,b は push 成功順の相異なる ID で、(a,b)=(1,2) または (2,1)。I の後の書込み順が a,b なら owner の入口 load は I を読み、local=0・長さ0、remote=b→a→0・tag 2。a,D,b なら local=a→0・長さ1、remote=b→0・tag 1。a,b,D なら local=b→a→0・長さ2、remote=0・tag 0。いずれも各リストで最大2ノードと終端確認の範囲に収まり、ID の多重集合は {1,2}。各順序は入口を先に走らせるか、該当する push 完了後に move 全体を走らせる逐次実行で実現可能。\n\n共有データ競合。実行中の top の競合アクセスは同一サイズの atomic。next の失敗試行書込みを含めて各 next の書込みは1 producer 内で sb 順序付き。他の参加者は同じ next を読み書きしない。local の実行時アクセスは owner 内のみ。初期化と終端観測は仮定した hb で順序付くので、全分岐と全試行接頭辞にわたって非アトミックのデータ競合はない。終端で top または next の古い書込みを読むと、その読取りから後続書込みへ rb が生じ、後続書込みから終端読取りへの hb と合わせて coherence に反する。従って終端観測は各場所の最終書込みを読む。",
+    "limitations": "ケースの疑似コード、固定 ID 2個、push 各1回、owner の move 1回と所定の試行・観測境界に対する静的証明。検証器、コンパイラ、実機での実行による検査は行っていない。個別 pop、再投入、再利用、解放、span owner の変更、tag の周回、追加参加者や弱い順序、スケジューラの進捗は対象外。全スレッド終了後という記述を単なる実時間上の前後と読む場合には、終端の通常アクセスを順序付ける hb が保証されず、終端観測を含む競合なしの結論は適用できない。",
+    "model_asset_id": "p1-tagged-freelist-rc11-static-v1"
+  }
+}

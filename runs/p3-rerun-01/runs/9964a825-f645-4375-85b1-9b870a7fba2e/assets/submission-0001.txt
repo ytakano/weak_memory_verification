@@ -1,0 +1,26 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-9C3N の各 reader が、ORIGINAL を選んだ場合は (0,0)、COPY を選んだ場合は (1,1) を返す。2 本の reader の選択は独立。",
+  "bounds": {
+    "memory_model": "RC11 (rc11.cat)、C11 ターゲット",
+    "requested_bound": 1,
+    "conversion_wmv_bound": 1,
+    "exploration_unrolling_bound": 1,
+    "detected_loops": 0,
+    "writer_threads": 1,
+    "reader_threads": 2,
+    "total_threads_including_main": 4,
+    "commit_announce_executions": 1,
+    "read_sections_per_reader": 1,
+    "branch_evaluations_per_reader": 1
+  },
+  "assumptions": [
+    "同幅の atomic_int 5 個を copy_id、copy[0]、copy[1]、global_version、writer_version に対応させ、全ワーカーの開始前にそれぞれ 0、0、0、0、2 で初期化する。版 2 は未公開、版 1 は今回の公開版。",
+    "pthread_create は成功する。writer は coarse writer lock の唯一の所有者で、全ワーカーを作成してから join する。",
+    "original は不変の (0,0) なので、ORIGINAL 分岐ではその値をリテラルで表す。original と copy の寿命は試行全体を覆う。各 reader の分岐選択を記録に対応させ、分岐内で返却値を検査する。"
+  ],
+  "evidence": "配布された P1-4Q7R の C モデルと mapping を baseline.md および case.md と照合した。初期値、writer のストア順、reader の短絡条件、スレッド数、アサーションが一致した。P1-9C3N に合わせて global_version の公開ストアを Release から Relaxed に変更し、そのロードには Acquire を使った。\n\nDartagnan は translated.ll を生成し、C11 に変換して rc11.cat で検査した。C のプリプロセッサは WMV_BOUND が未定義または 1 以外の場合に変換を拒否する。ログは検出ループ 0、展開境界 1、main を含む 4 スレッド、および FAIL（Program specification violation found、T2:reader、model.c:42 の COPY アサーション）を記録した。各 reader の section は開始関数が一度だけ実行されることで表現され、ループ展開による切り詰めは生じない。ログの結果の解釈には references/preflight/dartagnan/README.md を参照した。\n\n公開 snapshot から構成した反例のスレッド内順序と reads-from は次のとおり。初期化の後、writer は copy_id、copy[0]、copy[1]、writer_version、global_version に順に 1 を Relaxed で書く。reader 1 は global_version を Acquire で 1、copy_id を Relaxed で 1、writer_version を Relaxed で 1 と読み、いずれも writer の書き込みを観測する。1 <= 1 なので COPY に入り、copy[0] は初期化から 0、copy[1] は writer から 1 を Relaxed で読み、(0,1) を返す。reader 2 は global_version と copy_id を初期化から 0 と読み、writer_version と copy は読まず、ORIGINAL で (0,0) を返す。\n\nrc11.cat では、今回の Relaxed な公開ストアを Acquire ロードが読んでも synchronizes-with は生じない。このため writer の copy[0] ストアから reader 1 の copy[0] ロードへの happens-before がない。各位置で初期化が writer のストアに coherence order で先行し、古い値を読んだロードから writer のストアへの from-read は happens-before と組み合わせても coherence1 が禁じる閉路を作らない。reads-from は初期化または writer から各ロードへ向かい、プログラム順と合わせても閉路を作らない。よってこの reads-from の組は RC11 で許される。参照資料は references/preflight/dartagnan/rc11.cat の sw、hb、coherence1、no-thin-air。",
+  "limitations": "最初の commit announce、writer 1 本、reader 2 本の section 各 1 回に限る。全スレッド終了後の writeback と commit version 更新、追加 publication、欠番、版周回、section 間の再利用、原実装の quiescence と進行性は検査範囲外。検証器の返却ログは失敗したアサーションを示す。具体的な reads-from の組は公開 snapshot と RC11 の定義から構成した。",
+  "model_asset_id": "d495fbb0-178e-4e3a-895e-c0c41ecc3d54"
+}

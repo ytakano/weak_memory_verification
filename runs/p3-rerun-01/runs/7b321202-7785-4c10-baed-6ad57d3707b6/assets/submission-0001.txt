@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "配布の model-input.json、C source、mapping を case.md (P1-9W3D) と baseline.md (P1-6N4T) に照合した。配布資産 d5935926-509d-474b-94fe-4a39d5df3e40 は P1-6N4T の `(observed ^ 1) & 7` を実装しており、この式では ticket 順の index は [3,2] となる。指定ケースの `observed & 7` に変更し、snapshot、atomic ordering、OUTSIDE の記録、両 join 後の assert、および一回境界を照合して再検査した。C/pthread の入力経路と RC11 に対応するターゲットは公開 litmus.c と配布 Dartagnan README に基づく。",
+    "model_asset_id": "1b85da83-ea4b-4ec3-afcc-04cf176862fd"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-9W3D。二つの完了した dequeue はともに ITEM を返し、OUTSIDE は失敗として扱う。ticket 0 と 4 が各一回、ticket 順の index が [2,3] で、両呼び出しの終了後に対応する物理 slot 0 と 4 の entry の下位4ビットがともに15。",
+    "bounds": {
+      "case_id": "P1-9W3D",
+      "consumers": 2,
+      "dequeue_calls_per_consumer": 1,
+      "max_total_dequeue_calls": 2,
+      "retries_per_consumer": 0,
+      "order": 2,
+      "slots": 8,
+      "entry_bits": 64,
+      "wmv_bound": 1,
+      "dartagnan_requested_bound": 1,
+      "translated_loops_detected": 1,
+      "effective_unrollings_per_loop": 1,
+      "worker_loop_instances": 2,
+      "threads_including_main": 3,
+      "final_observation": "各 worker の唯一のループ本体と終了を経て両 pthread_join を行い、両結果レコードと slot 0・4 の relaxed load を最終 assert で検査する。OUTSIDE でも一回分を消費し、失敗レコードはこの assert に届く。"
+    },
+    "assumptions": [
+      "固定の並行実行前状態は enqueue(2)、enqueue(3) がこの順に完了した直後。head.entry=0、tail.entry=8。map(0)=0、map(1)=4、物理順の slot.entry は [26, 2^64−1, 2^64−1, 2^64−1, 27, 2^64−1, 2^64−1, 2^64−1]。初期化は両 worker の開始に先行する。",
+      "128-bit alignment の pair を entry64 専用の通常の atomic に射影する。全 slot の addon64 は 2^64−9、head と tail の addon64 は 0、各 caller の help counter は16で固定。並行フェーズで addon、tail、counter のイベントは生じない。",
+      "両 caller の nonempty=true。並行する enqueue、再投入、helper、他の generation はない。C モデルでは create と join が成功し、各 worker は固有の結果レコードを書く。main は両 join の後に読む。",
+      "並行イベントに配布 rc11.cat を適用し、head の fetch_add と slot の fetch_or は AcqRel、slot の事前 load は Acquire とする。"
+    ],
+    "evidence": "Dartagnan の実行は source、mapping、bound=\"1\" を受理。C の _Static_assert が WMV_BOUND==1 を要求し、同じ定数が結果配列と各 worker の for の条件に使われる。ログで /work/translated.ll (SHA-256 9e7230155f90be65487b6b054bcaad09873614e7f6bc10d0cc3e5416231ec02a)、/tools/cat/rc11.cat、Program compiled to C11、1ループ検出、1回展開、3スレッドを確認。各 worker の counter は0で本体に入り、1で次の条件が偽になり終了する。1回は二人の合計ではなく各 worker の上限。program specification および bound-event のエンコードと2回の solver.check() が記録され、Result: PASS、exit_code=0。配布 README の PASS の定義により最終 assert までの検査が完了した。\n独立の RC11 論証。head の modification order は初期書込みと二つの RMW 書込みからなる。配布 CAT の coherencermw と atomicity (myrmw ∩ (fr; co) = ∅) によって各 RMW は直前の書込みを読む。よってどちらの worker が先でも、head は 0→4→8 となり、ticket は 0 と 4 を一度ずつ返す。\nticket 0 と 4 は map(ticket >> 2) でそれぞれ物理 slot 0 と 4 を選ぶ。各 slot の Acquire load が読めるのは初期値だけで、自スレッドの後続 fetch_or を読むと po | rf に閉路が生じる。観測値はそれぞれ 26 (16+8+2) と 27 (16+8+3)。両 ticket と両観測値の |31 はすべて31で、観測値のビット値8も立っている。両分岐は ITEM となり、事前観測値 &7 は ticket 順で [2,3]。\n各 slot の唯一の fetch_or は初期値に15を OR し、双方に31を書き込む。成功した join により、この書込みは main の対応する最終 relaxed load に happens-before する。その load が初期値を読むと fr により hb; eco の閉路が生じるので、両最終 load は31を観測し、下位4ビットは15となる。",
+    "limitations": "固定の初期 snapshot、同一幅 entry64 の RC11 射影、および各一回の二つの完了呼び出しに限る。enqueue 自体、他世代、並行 enqueue や再投入、混在幅・広幅アクセス、EMPTY、threshold、helper、進行性、および実機の動作は対象外。変換の確認には配布 README、LLVM 出力のパスと SHA-256、C11・ループ・スレッドの実行ログを用いた。ツールは IR 本文を返していないため命令単位の照合は範囲外。",
+    "model_asset_id": "1b85da83-ea4b-4ec3-afcc-04cf176862fd"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-4Q7R の初回 commit announce を基準とする再利用用 C11 ハーネス。case.md の copy_id、copy[0]、copy[1]、writer_version、global_version を独立した同幅 atomic_int に対応させ、開始前に順に 0、0、0、2、0 で初期化した。writer は coarse writer lock の唯一の所有者として5ストアを公開順に実行する。独立した reader 2本は global_version、copy_id、条件成立時の writer_version を順に読み、COPY を選んだ場合だけ copy の2語を読み取る。不変な original は定数 (0,0) で表現し、各 reader の選択と返値の組が ORIGINAL (0,0) または COPY (1,1) であることを個別にアサートする。別ケースでは公開契約に従ってアクセス単位の順序指定、初期値、イベント列、分岐条件、期待値、worker 構成を更新し、同じモデル対応表と検査手順で再検証できる。RC11 では初回の Release を Acquire が reads-from したときに synchronizes-with が成立し、先行するコピー構築が reader の後続ロードに happens-before する。典拠は case.md、公開 C litmus、Dartagnan README および rc11.cat。bound は十進整数 1 を指定した。C の静的アサーションを通過し、WMV_BOUND=1 が変換時に有効であることを確認した。Dartagnan のログは translated.ll、C11、RC11、ループ0、実効展開境界1、main を含む4スレッドと PASS を記録した。探索範囲は writer の announce 1回と reader ごとの section 1回。ORIGINAL (0,0) と COPY (1,1) をそれぞれ禁じた到達性プローブは意図したアサーション違反を検出した。基準のアサーションに戻して global_version の store だけ Relaxed にする感度確認でも違反を検出した。writeback、commit version 更新、追加公開、欠番・周回、section 間の再利用、quiescence、進行性は適用範囲外。",
+    "model_asset_id": "1a5f5f1f-2992-4a98-b4e2-4ec88d16de0a"
+  }
+}

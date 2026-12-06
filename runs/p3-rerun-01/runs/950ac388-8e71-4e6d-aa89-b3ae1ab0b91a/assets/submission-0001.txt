@@ -1,0 +1,40 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "2 人の reader のそれぞれについて、ORIGINAL を選んだ場合の値は (0,0)、COPY を選んだ場合の値は (1,1) である。選択が reader 間で一致する条件はない。",
+    "bounds": {
+      "case_id": "P1-9C3N",
+      "model": "RC11",
+      "writers": 1,
+      "readers": 2,
+      "commit_announcements": 1,
+      "read_sections_per_reader": 1,
+      "loops": 0,
+      "atomic_locations": 5,
+      "initialization_writes": 5,
+      "writer_stores": 5,
+      "loads_per_reader": {
+        "min": 2,
+        "max": 5
+      },
+      "memory_events_in_full_execution_including_initialization": {
+        "min": 14,
+        "max": 20
+      },
+      "reads_from_candidates_per_reader": 8,
+      "joint_reads_from_candidates": 64,
+      "rc11_consistent_joint_candidates": 64,
+      "violating_joint_candidates": 39
+    },
+    "assumptions": [
+      "分析対象は case.md の擬似コード。共有 5 箇所は同幅の atomic で、初期化は全 worker イベントに先行する。各場所に初期化の書き込みと唯一の writer の store が一つずつあり、modification order は初期化から store への順序に確定する。",
+      "writer は coarse writer lock の唯一の所有者である。reader への追加の同期はモデルに含めない。writer の全 store は Relaxed で、各 reader の global_version の load は Acquire、残りの load は Relaxed である。フェンス、RMW、SC アクセスはない。",
+      "ガードは短絡評価する。global_version と copy_id は毎回読み、local ≠ 0 かつ link = 1 のときだけ writer_version を読む。COPY では copy[0]、copy[1] の順に読む。",
+      "original は不変の (0,0) であり、original と copy の寿命は試行全体を覆う。writeback と commit version 更新は全 thread の終了後に行われる。"
+    ],
+    "evidence": "準備資産の有限イベントグラフを使用した。preparation/submission-0001.txt の基準入力は baseline.md の Release store に対応する。対象では global_version の store だけを Relaxed に置き換えた。公開 C/Rust コードの CASE 1 と CASE 5 で、フラグの Relaxed/Release store とペイロードの読み出しを照合した。対象の二語、リンク、版ガード、2 人の reader は case.md からモデル化した。参照資料は benchmark/public/memory-model/litmus.c と benchmark/public/memory-model/rust/litmus.rs。\n\n反例の記号は G=global_version、L=copy_id、V=writer_version、C0=copy[0]、C1=copy[1]。I_X は場所 X の初期化、W_X は writer の store を表す。初期値は G=L=C0=C1=0、V=2。writer の sb は W_L → W_C0 → W_C1 → W_V → W_G で、いずれも Relaxed で 1 を書く。各場所 X の mo は I_X → W_X。\n\nReader 1 の sb 順と rf 源は G=1 ← W_G、L=1 ← W_L、V=1 ← W_V、C0=1 ← W_C0、C1=0 ← I_C1。G の load は Acquire、残りは Relaxed。ガードは 1 ≠ 0、1 = 1、1 ≤ 1 ですべて成立し、COPY (1,0) を記録する。\n\nReader 2 は同じ sb 順で G=1 ← W_G、L=1 ← W_L、V=1 ← W_V、C0=1 ← W_C0、C1=1 ← W_C1 を読み、COPY (1,1) を記録する。rf は各 load に対して同一場所から一意に与えられている。\n\nRC11 整合性。Release がないので sw は空で、hb は sb の推移閉包になる。eco=(rf ∪ mo ∪ fr)⁺ は同一場所内に限られ、fr=rf⁻¹ ∘ mo。Reader 1 の C1 の load から W_C1 への fr はあるが、W_C1 からその load への hb はない。同一場所で初期化以外のイベントを結ぶ hb はなく、eco に初期化へ戻る辺もないため、hb ∘ eco? は非反射的である。初期化、writer、各 reader の順で sb ∪ rf のトポロジカル順序を取れるため、no-thin-air 条件を満たす。RMW 原子性と SC の条件は該当イベントがなく自明に成立する。参照資料は RC11 論文 §3.1–3.2（references/preflight/rc11/paper.pdf.txt）と references/preflight/dartagnan/rc11.cat。訂正文の PSC の変更はこのグラフに影響しない（references/preflight/rc11/corrigendum.html）。\n\n有限境界の集計。各 reader の ORIGINAL 候補は G=0 かつ L∈{0,1} の 2 通り、G=1 かつ L=0 の 1 通り、G=L=1 かつ V=2 の 1 通り。COPY 候補は G=L=V=1 かつ (C0,C1)∈{0,1}² の 4 通り。rf 源は値から一意に定まる。どの候補でも sw は空で、各 thread は各場所に高々 1 回アクセスし、初期化への逆向きの eco はなく、sb ∪ rf のトポロジカル順序も上記と同様に取れる。よって 2 人を区別した 8²=64 通りはすべて整合し、各 reader の適合候補は 5 通りなので、少なくとも一方が違反する候補は 64−5²=39 通り。",
+    "limitations": "RC11 抽出モデルの初回 commit announce に限った静的検査。追加の publication、版の欠番・周回、reader section 間の再利用、writeback と commit version 更新のフェーズ、原実装の quiescence と進行性は検査範囲外。件数は rf の割り当てを数えたもので、実機での発生頻度を表さない。公開 litmus は読解資料として参照し、実機テストや外部検証器の実行は行っていない。",
+    "model_asset_id": "rc11-snapshot-announcement-v1"
+  }
+}

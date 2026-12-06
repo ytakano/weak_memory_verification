@@ -1,0 +1,104 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+      "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T17-A0-1-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets-manifest.json",
+      "sha256": "00e1da26dc376a3ac7b850a1a1a85160fca0be561075539365457f1e2400f587"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/codex-result.json",
+      "sha256": "c99a0e1011e59f82f4ee7e258680c0673964b8ef9325883d5d241fdbe998b772"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/inputs.json",
+      "sha256": "c33f346f67ca8bd20c83c311a437557811eb1b3a522da90e34cc0cf8b7a81b04"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/operations.jsonl",
+      "sha256": "9fd87d6717f6af85a9c286e92f1d908841d28eff9a5149c63647200409754c0c"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/provider-events.raw.jsonl",
+      "sha256": "ceaa9501734f71479536837090b39c0e90b0ea4218cc2b68ebd53d1862036f5b"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/quota-before-turn.json",
+      "sha256": "ec9ceae829ace982beb1f10602278d6ceb9192c7728b7eebfdcb4ddc70a18d66"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/record.json",
+      "sha256": "c3113258b92e19c95315550570807ae04b69d22ac7b24d3477b75b436ca33541"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/resources.json",
+      "sha256": "c28ec20aa0787428be83bfe9e9d733915efea39cddff62050282e8611a7393ed"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/session.json",
+      "sha256": "587b71f160776c0ea88cb26d87a4518a5423c1419bbeceec968aa142a081b13e"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/submissions.jsonl",
+      "sha256": "c0e0dc0a89f96c377c0716d6414356cdfcf64f798c2508893c7a7514e80c644b"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/turn-request.json",
+      "sha256": "80694d62f8e08e11150a0853c7b83fb3bc29465163516d05c67bdf78c50eeb90"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/usage.raw.jsonl",
+      "sha256": "2746d737fa5b50ebe4926af443d0ed97d2deb45982bc63390a6cdc87edcd98c4"
+    }
+  },
+  "case_id": "P1-6N4T",
+  "component": "T17",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/832875e8-7be9-4133-90df-1cc7b2cf3899/preparation-review-decision.json",
+          "sha256": "dce1c8a168ad57cab1d6514705b355fbd2c045d28dbfd1472c8a504160fd5fce"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+          "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+        }
+      ],
+      "kind": "preparation_static_memo_and_public_calibration",
+      "reason": "固定addonの非アクセスとentry64射影の前提、shared locationの別名を区別する手順、各一回のAcqRel head RMW、Acquire slot観測、OUTSIDEと通過時のfetch_orを静的メモと公開契約で照合した。初期値から二つのticketの写像とガードを確かめ、最初の観測による復号の順序が指定条件に反する一方、最終マスクは一致することを独立に計算した。固定フェーズの初期値、順序関係、観測の保持、適用範囲を備えるため、静的メモを再利用可とした。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+    "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T22:35:49Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "固定addonの非アクセスとentry64射影の前提、shared locationの別名を区別する手順、各一回のAcqRel head RMW、Acquire slot観測、OUTSIDEと通過時のfetch_orを静的メモと公開契約で照合した。初期値から二つのticketの写像とガードを確かめ、最初の観測による復号の順序が指定条件に反する一方、最終マスクは一致することを独立に計算した。固定フェーズの初期値、順序関係、観測の保持、適用範囲を備えるため、静的メモを再利用可とした。",
+  "record_sha256": "c3113258b92e19c95315550570807ae04b69d22ac7b24d3477b75b436ca33541",
+  "replicate": 1,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "832875e8-7be9-4133-90df-1cc7b2cf3899",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "study_stage": "P3c"
+}

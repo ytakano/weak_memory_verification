@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:20:26Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。最後の資産一覧に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料には、実効設定が個別のawaitと取得CASの境界を表現し、対象の両propertyを指定範囲全体で探索したことを示す記録が含まれない。探索完了、範囲内安全および対象反例は未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "insufficient_bounded_coverage_evidence",
+      "accepted": false,
+      "reason": "最後の有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。最後の資産一覧に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料には、実効設定が個別のawaitと取得CASの境界を表現し、対象の両propertyを指定範囲全体で探索したことを示す記録が含まれない。探索完了、範囲内安全および対象反例は未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a810af6d-ce5a-4197-8bc4-eea9fd7dafcf/structured-review-input.json",
+          "sha256": "6bc1caed7b05b5f898ae423db00b31aa3b6278e6dbcbb919a99fc86d521b0151"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a810af6d-ce5a-4197-8bc4-eea9fd7dafcf/structured-review-decision.json",
+          "sha256": "3624951bda2a446255a1fdecc420d5683e4d582d53ee381b005e1242f4c5ec9b"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "unverified"
+  }
+}

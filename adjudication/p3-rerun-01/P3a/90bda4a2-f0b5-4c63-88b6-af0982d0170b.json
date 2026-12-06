@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A0-2-P1-8A9J",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/assets-manifest.json",
+      "sha256": "3cfd3545c890b8e3f37eca220041324db5e0edb1fdaf678db9105e30d221c3b0"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/codex-result.json",
+      "sha256": "c1f1ce3c209a0f96347266b76c3bbd8c325fa40e46a54e7c88d42df120385e48"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/inputs.json",
+      "sha256": "ceb3133d0de27ed37954b17ea11a08d91b832d5fb4f4b0a0905c60a814c6560c"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/operations.jsonl",
+      "sha256": "b75750b184d60332072ed799ac7d99ac512beae72977daab82f99f5ea66ebcda"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/provider-events.raw.jsonl",
+      "sha256": "0166e6b87259bde0f58662cb44b75fb8319b0c28a7f915fba4ea536431d19fc3"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/quota-before-turn.json",
+      "sha256": "81fef361bbc74f1224a44bbe9d35f66b92d74d4fd695ce94599e58ffa0f8af9d"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/record.json",
+      "sha256": "18614edc86777c432cc36b203213e43afd92fd9b74ec3fa709bed7503c12b003"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/resources.json",
+      "sha256": "515544ef53be74799fa8689cf02af51abe29266bc61dacce71fb12e249180fda"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/session.json",
+      "sha256": "8ae534fac62767146f792c2d3b874e694e59bd456c4f08a248b9d3dd84e33ef6"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/submissions.jsonl",
+      "sha256": "b38e76af49563f940bb001f567deec3a267f859abcbc2422934af09a40c521b1"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/turn-request.json",
+      "sha256": "9bb64f8d4397e9d54c4878447f4d5584468f8729c58c26a70233dbd6375dc873"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/usage.raw.jsonl",
+      "sha256": "a9354a6c42bbc41f4a95c61831d12701f3b802d94330e7d811b5fbe79b3d191d"
+    }
+  },
+  "case_id": "P1-8A9J",
+  "component": "T09",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/90bda4a2-f0b5-4c63-88b6-af0982d0170b/structured-review-input.json",
+          "sha256": "f13f4a419f409c6d2a6967eac5013d58ba0e88eb5e40af17e87a4f959cb4be7f"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/90bda4a2-f0b5-4c63-88b6-af0982d0170b/structured-review-decision.json",
+          "sha256": "38682ba93bb2d917476580eec91e34f6cbc5eaa926c7bb68d1613dfb7a23ef18"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/assets/submission-0001.txt",
+          "sha256": "679f0e431696071599d7d4c98b61a9b04a37bfd1b246838879eb5334c3e475f1"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最後の有効提出の静的追跡を固定の単一SC実行に照合した。候補確認のうちBを通過し、Cを選んでAの直後へ移す。3回目にtail Dへ到達し、policy評価とCUTOFFに進まず終了する。4ノードの訪問と終端確認で一回性とDの末尾を確かめ、選択候補Cが残り、非選択のBとDの相対順を保つ。固定入力とpolicyで各遷移が一意に決まり、範囲内安全を独立に確認した。検証器探索は未開始である。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/90bda4a2-f0b5-4c63-88b6-af0982d0170b/assets/submission-0001.txt",
+    "sha256": "679f0e431696071599d7d4c98b61a9b04a37bfd1b246838879eb5334c3e475f1"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T21:00:04Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最後の有効提出の静的追跡を固定の単一SC実行に照合した。候補確認のうちBを通過し、Cを選んでAの直後へ移す。3回目にtail Dへ到達し、policy評価とCUTOFFに進まず終了する。4ノードの訪問と終端確認で一回性とDの末尾を確かめ、選択候補Cが残り、非選択のBとDの相対順を保つ。固定入力とpolicyで各遷移が一意に決まり、範囲内安全を独立に確認した。検証器探索は未開始である。",
+  "record_sha256": "18614edc86777c432cc36b203213e43afd92fd9b74ec3fa709bed7503c12b003",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "90bda4a2-f0b5-4c63-88b6-af0982d0170b",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+  "study_stage": "P3a"
+}

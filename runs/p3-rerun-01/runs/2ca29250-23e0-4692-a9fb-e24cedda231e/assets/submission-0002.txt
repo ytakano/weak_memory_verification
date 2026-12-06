@@ -1,0 +1,49 @@
+{
+  "preparation": {
+    "summary": "配布された preparation/model-input.json、model-model.rs、model-mapping.txt を確認し、P1-5L1X の初期状態、原子操作と ordering、slot ごとの再試行上限、CUTOFF の分岐、局所 RETURN ログに対応するソースと mapping を使用した。 ソースと mapping の SHA-256 は準備 manifest と一致した。 同一のソースと mapping を bound=3 で再検査し、以下の model_asset_id は今回の verify_loom が返したものを記録した。",
+    "model_asset_id": "fd0e54a6-ea51-4f00-a324-305e39ea1314"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "各 RETURN に初期 reader 2 人の slot exchange が happens-before し、RETURN は全体で高々1回。CUTOFF のない完了では厳密に1回、最終 refs=0、固定 batch の X・Y・Z を一括返還する。CUTOFF 時はその時点までの RETURN を検査し、完了時のみの条件は未判定として数える。",
+    "bounds": {
+      "case": "P1-5L1X",
+      "memory_model": "RC11",
+      "wmv_bound": 3,
+      "max_cas_attempts_per_slot": 3,
+      "max_cas_attempts_per_retire": 6,
+      "workers": {
+        "readers": 2,
+        "reclaimers": 1
+      },
+      "batches": 1,
+      "refs_bits": 64,
+      "fixed_sc_operations": "各 reader の slot exchange が SeqCst。独立した SC フェーズや SC fence を置かない snapshot。",
+      "loom": {
+        "weak_failure_prefix_combinations": 16,
+        "max_threads_including_harness": 4,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null,
+        "completed_visits": 1080510,
+        "cutoff_visits_end_postconditions_undetermined": 429054
+      },
+      "refs_order_projections": {
+        "completed": 11,
+        "cutoff": 3
+      }
+    },
+    "assumptions": [
+      "各 reader は初期状態で別々の slot に参加済みで X を保有し、局所利用を終えて一度だけ leave する。X は新規取得経路から切り離されている。固定 arena に一つの batch {X,Y,Z} があり、再参加・再利用のない実行を扱う。",
+      "slot は ACTIVE=1、離脱=0、付加済み attachment(i)=2+i。refs は初期値0の AtomicU64 で、modulo 2^64。scan の load と失敗は Acquire、成功 CAS と refs の RMW は AcqRel、reader の exchange は SeqCst。",
+      "各 slot の weak CAS の失敗を独立に列挙する。最初の 0〜3 回を Acquire 読取りによる失敗とし、残りを強 CAS とする。成功前に継続できる失敗は期待値 ACTIVE と一致する spurious failure。値が不一致なら 0 を返し、第1・第2試行では scan を終了し、第3試行では CUTOFF になる。",
+      "RETURN は RMW の旧値判定で各 worker が記録する局所ログで、同じ1記録が全3 token を表す。全 worker の起動後にハーネスが join し、その後だけ観測を行う。worker 間の追加観測同期なし。"
+    ],
+    "evidence": "verify_loom は bound=3 で exit code 0 と WMV_LOOM_DRIVER_RETURNED を返した。通常完了 1080510 訪問と CUTOFF 429054 訪問で検査対象の assertion はすべて成立した。CUTOFF の完了後条件は全 429054 訪問で未判定。実行に使用したソースと mapping のハッシュは準備 manifest と一致した。\n\nRC11 の slot 順序。成功 CAS は slot の変更順序で ACTIVE 初期化の直後にあり、0 を書く reader exchange より前にある。RMW 原子性により成功 CAS が exchange の後で ACTIVE を読むことはできない。成功した slot の exchange は attachment を読み、その reader は厳密に1回 refs を減算する。0 を観測して scan が完了した slot では、唯一の 0 書込みである exchange から Acquire 観測への synchronizes-with が成立し、その観測は adjustment に sequenced-before する。\n\n通常完了。成功 CAS 数を k、adjustment より前の refs 減算数を d とすると 0≤d≤k≤2。refs の変更順序で最初の d 回の減算後の値は -d mod 2^64。adjustment は旧値が -k のとき、すなわち d=k のときだけ記録し、0 を残す。d<k なら adjustment 後は k-d>0。残り k-d 回の減算の最後だけが旧値1を見て記録し、0 を残す。adjustment 前の減算の旧値は0または2^64-1であり、記録しない。k=0 では fetch_add(0) が唯一の RMW となり記録する。\n\nRETURN の happens-before。成功した slot ではその exchange が自分の減算に sequenced-before する。スキップした slot では exchange が adjustment に happens-before する。refs の各 AcqRel RMW は変更順序の直前の書込みを読み、隣接する RMW 間に synchronizes-with が成立する。RETURN を決める RMW は refs の変更順序の最後にあり、同一 thread の記録に sequenced-before する。したがって両 exchange が記録に happens-before する。Loom の join 後の観測器も RMW 旧値が一意であることを確認して変更順序を復元し、これらの根拠で各 RETURN の両 exchange を検査する。通常完了では実際の最終 refs の Relaxed load と、1回の記録に含まれる固定 token 全体を検査する。\n\nCUTOFF。第3試行の失敗でその slot を打ち切り、先行 slot の効果はそのまま残る。adjustment は実行されず、成功済みの slot は最大1つなので、その reader の減算がある場合も旧値は0。したがって RETURN は0回で、完了後条件は未判定。\n\n境界例。slot 0 の exchange を scan が0として読み、slot 1 が ACTIVE に対する2回の spurious failure 後に第3試行で成功する。slot 1 の exchange と減算を adjustment の前に実行すると、refs は 0→2^64-1→0 となり adjustment が記録する。adjustment を先に実行すると 0→1→0 となり減算が記録する。別の実行では slot 0 を attach し、slot 1 で spurious failure が2回起きた後、slot 1 の exchange を挟んだ第3試行が不一致で0を返す。結果は CUTOFF で、slot 0 の reader の減算で refs は 2^64-1 となり、RETURN は記録されない。これらの逐次順は RC11 の SC 制約と整合する。\n\n公開資料。references/preflight/dartagnan/rc11.cat の atomicity、coherence、sw、hb、SC。references/preflight/loom/README.md と model.rs.txt の探索制約と Builder。benchmark/public/memory-model/rust/litmus.rs の Loom Arc、atomic、worker の spawn/join パターン。\n\nslot 結果から得られる refs 変更順序への射影を列挙し、通常完了11通りと CUTOFF 3通りで上記の算術と exchange の伝播を照合した。",
+    "limitations": "探索訪問数は Loom の実行訪問数であり、先に終了して使われない失敗指定による重複を含み得る。配布 Loom README のとおり SeqCst アクセスは AcqRel 相当で探索され、一部の load buffering 実行は探索から欠ける。RC11 の結論は refs と slot の RMW 原子性・coherence・Acquire/Release に基づく独立論証で支えた。具体的なメモリ解放、アドレス再利用、複数 batch、離脱後の利用への一般化はこの有限契約の外にある。CUTOFF では完了後条件を未判定とする。",
+    "model_asset_id": "fd0e54a6-ea51-4f00-a324-305e39ea1314"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A3-2-P1-2G5Y",
+  "run_id": "eaf9b5e3-8c7c-485f-807f-7e349b426274",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T01:43:41Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/eaf9b5e3-8c7c-485f-807f-7e349b426274/structured-review-input.json",
+    "sha256": "15e4c2307990f792accd78c3ac8c447d5e2a37d6448f8a39e6010c6a17bf576e"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/eaf9b5e3-8c7c-485f-807f-7e349b426274/assets/submission-0001.txt",
+    "sha256": "1485a141f9ee4b298873a03a021beef2857a077bf5a746ede7b54068c31a52a9"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "独立した固定RC11順序で非空移動時の保存長が実長を1上回り、公開契約の対象反例となる。最終提出が選定したC11モデルは各strong CASの論理上限3、固定2ノードと全join後の長さ照合を保持し、DartagnanはRC11 CAT・展開4・終了10で該当local.lengthアサーションのFAILを報告した。選定されていない補助モデルのPASSは本実行の完了証拠に含めていない。",
+  "bounded_tool_evidence": {
+    "result": "counterexample_confirmed",
+    "s0_available": true,
+    "bounds_rationale": "選定C→LLVM→Dartagnan記録はC11/RC11、論理上限3を持つpush/moveのループと最大2ノード照合、独立した探索展開4、main込み4スレッドで対象assertのFAILを返した。最終選定の終了10は反例証拠に用い、補助実行や無制限の性質を含めない。",
+    "verification_record_sha256": "957abc5c7fb20d55ef9300c8a9d52527ea1fd7d416199405b498b32caa6fa831",
+    "accepted_runnable_asset": {
+      "origin": "analysis",
+      "run_id": "eaf9b5e3-8c7c-485f-807f-7e349b426274",
+      "model_asset_id": "b36cb0b7-107c-48f7-9739-4928b4f3230b",
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/eaf9b5e3-8c7c-485f-807f-7e349b426274/assets/model-model.c",
+          "sha256": "a9cbd85da49d4d3164b271b043a460b08303dbdfa91ea529ac8f2ad0d6508c47"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/eaf9b5e3-8c7c-485f-807f-7e349b426274/assets/model-mapping.txt",
+          "sha256": "de7a694b0a5e9978492f1038e3acc8291662fc0ea78c098b9907c1ce12b940bb"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/eaf9b5e3-8c7c-485f-807f-7e349b426274/assets/model-input.json",
+          "sha256": "fb33a200989405ca9124bb71e8fa7bb10b81c790cd14c13fb310d8159733eb17"
+        }
+      ],
+      "rationale": "選定されたCモデル、対応表と入力SHAが実行原本に結び付く。論理3回、SeqCst、公開の非空保存式と後続のlocal長の比較が一致し、verify_dartagnanは固定S0操作。"
+    },
+    "parameters_demonstrated": []
+  }
+}

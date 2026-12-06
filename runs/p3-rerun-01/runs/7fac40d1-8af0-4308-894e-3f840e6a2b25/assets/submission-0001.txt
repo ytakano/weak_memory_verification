@@ -1,0 +1,34 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "P1-8F7A。各 RETURN(b) に初期保有者 2 人の slot exchange がともに happens-before し、RETURN は高々 1 回。全 thread の通常終了時には厳密に 1 回の RETURN、refs=0、および b={X,Y,Z} の一括返還を要求する。CUTOFF の枝では既出 RETURN の happens-before と回数を検査し、通常終了時の条件は未判定とする。",
+    "bounds": {
+      "case_id": "P1-8F7A",
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "initial_state": "X は新規取得経路から切離し済み。2 人の reader は各自の slot で参加済みで X を保有する。両 slot は ACTIVE、refs=0、局所ログは空。",
+      "threads": "reader 2 人がそれぞれ leave を 1 回。reclaimer 1 人が retire を 1 回。",
+      "operations": "slot は 0、1 の順に走査し、訪問 slot ごとに Acquire load 1 回、weak CAS 0～3 回、成功は高々 1 回。各 reader の SeqCst exchange は 1 回、AcqRel 減算は高々 1 回。reclaimer の AcqRel 加算は通常終了時に 1 回、CUTOFF では 0 回。初期化を除く原子操作は高々 13 回。",
+      "refs_modulus": "2^64",
+      "classification_unit": "各 slot の分岐と読取り元を区別し、refs の modification order を区別したクラス。同じクラス内の総順序や局所ログの配置の違いはまとめる。",
+      "normal_classes": 99,
+      "cutoff_classes": 14,
+      "cutoff_classes_with_return": 0,
+      "cutoff_classes_with_terminal_conditions_undetermined": 14
+    },
+    "assumptions": [
+      "各 slot で初期の非ゼロ ACTIVE は付加済みを示す非ゼロ attachment[i] と区別できる。初期化は全参加者の操作に先行する。slot と refs は独立した場所で、各場所には同じ幅の原子アクセスだけがある。",
+      "A の差分 max(0,count−1) は数学的に評価してから refs の剰余算術に使う。差分 0 の fetch_add も読取りと書込みを持つ RMW。失敗 CAS は観測値を prev に入れる Acquire 読取りで、値が一致していても偽失敗を許す。3 回目の失敗で 0 を観測した場合もその場で CUTOFF。",
+      "RETURN(b) は記録した thread の局所イベントであり、1 件で {X,Y,Z} の一括返還を表す。観測用の追加同期はない。reader は自分の exchange より前に X の局所利用を終える。",
+      "整合性の判定には Lahav ほか、PLDI 2017『Repairing Sequential Consistency in C/C++11』§3.1–3.3 の分割 RMW 版 RC11 を採用する。2025 年 12 月の corrigendum が提案する SC 項の置換でも、以下の全構成で整合性と結論は同じ。Rust std 1.100.1 (20ddd0171、2026-11-25) の std::sync::atomic と Ordering は、失敗 CAS と原子操作のメモリ順序および競合条件の写像に使う。資料は references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。",
+      "配布済み preparation/submission-0002.txt は baseline.md の P1-5L1X 用テンプレートで model_asset_id は null。初期状態、走査順、操作順序、試行上限、成功と失敗の読み分けは case.md と一致する。基準の added=count は対象の added=max(0,count−1) と異なるため、slot の分類手順を再確認したうえで refs の値とガードを対象の式から再計算した。"
+    ],
+    "evidence": "記号と初期状態。I_i は slot[i]=ACTIVE の初期書込み、J は refs=0 の初期書込み。L_i は Acquire load、H_i は成功した AcqRel CAS、E_i は SeqCst exchange、D_i は対応する AcqRel 減算、A は reclaimer の AcqRel 加算、M=2^64。W と R の添字は RMW の書側・読側を表す。初期化から slot は付加成功時に ACTIVE→attachment[i]→0、付加がない場合に ACTIVE→0 と遷移する。\n\nslot の候補。L_i・失敗 CAS・成功 CAS の読側は、自身より sb で後ろの H_i の書側を読めない。そうすると sb∪rf に閉路ができる。prev=0 なら CAS を行わず、RMW は mo 直前を読むので、H_i が成功する場合の mo は I_i<H_i.W<E_i.W、rf は I_i→H_i.R と H_i.W→E_i.R。E_i が attachment を読み D_i を行う。H_i がなければ I_i<E_i.W、I_i→E_i.R で D_i はない。したがって、先行 load と失敗 CAS の読取り元は ACTIVE の I_i または 0 の E_i.W に限る。訪問 slot の通常分岐は 6 通り。L_i が 0 を読む 1 通り、L_i が ACTIVE を読んだ後に 1 回目または 2 回目の失敗 CAS が 0 を読む 2 通り、L_i が ACTIVE を読んだ後に 0～2 回の一致偽失敗を経て成功する 3 通り。CUTOFF は L_i が ACTIVE を読み、最初の 2 回が一致偽失敗で、3 回目の失敗が ACTIVE または 0 を読む 2 通り。\n\n通常終了の refs。付加成功集合を S、n=|S|、a=max(0,n−1) とする。J の後には A と各 i∈S の D_i だけがあり、どの RMW も mo 直前の書込みを読む。接頭辞の状態は A を含むかを q∈{0,1}、減算数を p として qa−p (mod M)。次の行は全クラスを覆う。列は n / refs の mo（J 省略） / refs 推移（初期値から、負値は mod M） / RETURN 記録者 / クラス数。\n\n0 / A / 0→0 / A の thread / 9\n1 / A,D_i / 0→0→−1 / A の thread / 18\n1 / D_i,A / 0→−1→−1 / なし / 18\n2 / A,D_i,D_j / 0→1→0→−1 / reader i / 18\n2 / D_i,A,D_j / 0→−1→0→−1 / A の thread / 18\n2 / D_i,D_j,A / 0→−1→−2→−1 / なし / 18\n\nクラス数は、各 slot で付加あり 3 通り・付加なし 3 通りなので、n=0 は 3²、n=1 は S の選び方 2×3² に A と D_i の 2 順序、n=2 は 3² に A と D_i,D_j の 6 順序。各行でその RMW の旧値にガードを適用した。通常終了の 99 クラスのうち、9 クラスは全条件を満たし、54 クラスは片方の exchange の happens-before を欠いて RETURN し、36 クラスでは RETURN がない。後二者の 90 クラスでは最終 refs=M−1。記録がある各行では 1 件の RETURN(b) に {X,Y,Z} 全体が対応する。\n\nRETURN の happens-before。付加なしの slot では E_i.W→sw 0 を読んだ Acquire load または失敗 CAS→sb A。付加済みの slot では E_i→sb D_i。refs で連続する RMW の Release 書側から次の Acquire 読側への sw が、この経路を後続の RMW と記録点へつなぐ。n=0 の RETURN には両方の E_i が到達する。RETURN がある n=1,2 の行では、最後の D の reader の E が欠ける。その E の 0 を読む slot 操作はなく、最後の D の書側を読む refs 操作もないため、その E から記録点に至る sb/sw 経路がない。PSC の順序は hb の生成辺ではない。\n\n反例を具体化する。初期化の後、reclaimer が L_0,H_0,L_1,H_1,A をこの順で実行する。L_i と H_i.R は I_i の ACTIVE を読み、各 H_i は最初の試行で attachment[i] を書く。count=2 なので A は J の 0 を読んで 1 を書き、旧値 0 は −1 (mod M) と一致せず、記録しない。reader 0 が局所利用の後に E_0 で H_0.W の attachment[0] を読み 0 を書く。続く D_0 は A.W の 1 を読んで 0 を書く。旧値 1 により reader 0 は RETURN(b) を記録する。reader 1 はその後に局所利用を終え、E_1 が H_1.W の attachment[1] を読み 0 を書き、D_1 が D_0.W の 0 を読んで M−1 を書く。D_1 は記録しない。mo は各 slot で I_i<H_i.W<E_i.W、refs で J<A.W<D_0.W<D_1.W。sb は reclaimer の上記 5 操作、reader 0 の E_0→D_0→RETURN(b)、reader 1 の E_1→D_1 および各 RMW の読側→書側を含む。sw には H_i.W→E_i.R、A.W→D_0.R、D_0.W→D_1.R がある。E_0 は記録に hb するが、E_1 はしない。全員通常終了し、ログは reader 0 の 1 件のみ、最終 refs=M−1。\n\nCUTOFF の照合。slot 0 で 2 通り、slot 0 が通常分岐の後に slot 1 で 6×2=12 通り。以後の走査と A はない。両 reader の leave を最後まで追う。slot 0 で打ち切るか、slot 1 で打ち切る前に slot 0 を付加しなかった 8 クラスは D なし。先に slot 0 を付加した残り 6 クラスは D_0 が J の 0 を読んで M−1 を書くだけで、旧値 1 のガードは偽。全 14 クラスで RETURN は 0 件なので、既出 RETURN の hb と高々 1 回を満たす。厳密に 1 回、終了時 refs、および一括返還はこの 14 クラスすべてで未判定。\n\n整合性と網羅性。各クラスは具体的な総順序で実現できる。reclaimer の走査順を保ち、付加なしで 0 を観測する slot の E を最初の 0 の読取り直前に置く。CUTOFF で ACTIVE のままか未訪問の slot の E は走査後に置ける。付加済みの E と D は走査後に置き、E を各 D より前に置いて指定した refs の順序を作る。偽失敗は分類した読取り位置で許可される。RMW を読側と書側が隣り合う形で並べ、各場所で直近の書込みを読むので rf、mo、rb はすべてこの総順序の前向き。sb、sw、hb、eco も前向きで hb;eco? に自己ループがなく、sb∪rf と PSC に閉路がない。corrigendum の置換項 (sb∖rmw);hb;(sb∖rmw) も前向き。mo 直前を読むため rmw∩(rb;mo) は空。共有アクセスは同幅の原子操作と先行する初期化で、データ競合や部分重複はない。逆に、各 slot の rf 制約と refs の mo 直前読取りから、他の分岐・読取り元・refs 順序は生じない。ログ時点の hb はその必須の sb/sw 辺を追って判定した。\n\n公開コードとの照合。Dartagnan の references/preflight/dartagnan/rc11.cat で po/co/fr と sb/mo/rb の対応、および PSC と RMW 原子性を確認した。benchmark/public/memory-model/rust/litmus.rs と benchmark/public/memory-model/litmus.c の CASE 10 は不一致の失敗 Acquire CAS が観測値を返す分岐、CASE 11 は一致した値でも weak CAS が偽失敗する分岐、CASE 6 は RMW を含む release sequence の対応例。ケースの値・ガード・hb は上記の実行グラフで判定した。",
+    "limitations": "静的検査の対象はこの固定初期状態、参加者 3 人、1 batch、各 slot 最大 3 試行、および記載の原子アクセスに限る。集計は実行の総順序数ではなく、分岐・rf・refs の mo で分類した数である。ACTIVE と attachment の区別は集計の前提であり、両 slot を先に付加する具体的反例はその区別に依存しない。CUTOFF の終了時の事後条件は 14 クラスで未判定。detach 後の利用、アドレス再利用、追加 batch、実際のメモリ解放、無制限再試行の進行性、処理系固有の挙動は境界外。公開 litmus や検証器の実行による測定は行っていない。",
+    "model_asset_id": null
+  }
+}

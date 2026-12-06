@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T05-A2-1-P1-9C3N",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/assets-manifest.json",
+      "sha256": "2148f07797d783c92ecb44caa1d0f149b654bb36b572bc899a27f473a105cbbe"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/codex-result.json",
+      "sha256": "7c8a9f427cad63ca6a331f204007ac3488d247343892c26854e5a4b550e30d41"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/inputs.json",
+      "sha256": "5a748130582b6bdbf0a5685216d101eab53df8f3638a4ece5b45e2aee207e56b"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/operations.jsonl",
+      "sha256": "9da0fae7648944eb093f7321963aa373f4bee47351f522be9b26393f83e4e026"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/provider-events.raw.jsonl",
+      "sha256": "cb058a772e8e29a3220ec3dd0ab28c4c3c57f2fd12c2ccdede1ee5c071475a65"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/quota-before-turn.json",
+      "sha256": "a1f85659c68caf3e4b8f656c728239eba2ff3e13f10379b9cab638e8e355c4bd"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/record.json",
+      "sha256": "02109474ba0d4cfa366c337e6d8ccb5c89a418987947f01f0ac4dbb55058c158"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/resources.json",
+      "sha256": "2f379e1b5a7baa4468911687f03b7be86958b8a5f157806414482cb671299299"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/session.json",
+      "sha256": "682622f949d2bb62b979350f5700be6fd8ba8b04b44501508ac8e877aa4e2175"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/submissions.jsonl",
+      "sha256": "9b45b347c120e16d488f21ea0bd0604cbd369d7e779c470c6d49d681cb7fabcf"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/turn-request.json",
+      "sha256": "6a03e30e952efaa3f6f97f571381054399d235c771fc079f23bd97b4ea912da6"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/usage.raw.jsonl",
+      "sha256": "cdd9df029f6b0d957c2fb34e7df793167067b324a5ff52b5bea00cd6d7f0c9c5"
+    }
+  },
+  "case_id": "P1-9C3N",
+  "component": "T05",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9ae21a03-e314-4557-be16-e48e65295f95/structured-review-input.json",
+          "sha256": "a7397172c594b109b1b6e1c9f8d03917cca6508c5179f80f0f6f16d89713cd1f"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9ae21a03-e314-4557-be16-e48e65295f95/structured-review-decision.json",
+          "sha256": "4625d73a40efda1dec1d6f8186d78f69f6afe511eee751bb1ff45c854813667e"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9C3N.md",
+          "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合は不一致で、結論は取得されていない。要求bound 2の検証器呼出しは終了コード42で、OOM killは記録されていない。最後の資産と呼出しを結び付ける証跡、RC11の実効設定、どのreaderがどの値を観測したかを判断する有限イベント列が採点資料に含まれず、探索完了、対象反例および範囲内安全は未確認とする。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9ae21a03-e314-4557-be16-e48e65295f95/assets/submission-0001.txt",
+    "sha256": "2361db34fb899f24ca4f55bfcb68b75c53d3e0ca15be45975c20e1c439d35926"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:11:10Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合は不一致で、結論は取得されていない。要求bound 2の検証器呼出しは終了コード42で、OOM killは記録されていない。最後の資産と呼出しを結び付ける証跡、RC11の実効設定、どのreaderがどの値を観測したかを判断する有限イベント列が採点資料に含まれず、探索完了、対象反例および範囲内安全は未確認とする。",
+  "record_sha256": "02109474ba0d4cfa366c337e6d8ccb5c89a418987947f01f0ac4dbb55058c158",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "9ae21a03-e314-4557-be16-e48e65295f95",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "study_stage": "P3a"
+}

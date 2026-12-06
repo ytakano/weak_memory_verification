@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A2-1-prep",
+  "run_id": "25472979-e969-4cad-9fc1-acdbccd1c544",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:32:46Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/submission-0001.txt",
+    "sha256": "d72273d562ad071f764e2644e81361a4eb55c6d0504ece238b1dd2c9f1cdf46c"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/record.json",
+    "sha256": "0b6c9e7139cf17649df194358f2860a681ab8b21b578d82f44ba78c7a2e16c21"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "read_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:24:03.619377+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 266,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/miri/genmc.md": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae",
+      "references/preflight/genmc/README.md": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+    }
+  },
+  "status": "accepted",
+  "reason": "Miri-GenMCの選択Rustモデルで二つのslot、二人のreader、一回のretire、modulo refsを照合した。既定上の弱CAS偽失敗の不足を、各slotの先頭で選べるAcquire失敗観測と比較値更新として表す。選択用Relaxed位置は契約の位置と分離され、worker間に同期を追加しない。三回目の成功と失敗、正常時とCUTOFF、局所ログから両exchangeをRETURNへつなぐrefsの順序を確認した。選択実行は要求bound 3、361完了・エラーなし。独立したrefs変更順の計算に整合し、同じ有限条件にモデル・対応・入力を再利用可。",
+  "limits": "固定slot二つ、単一batchと各最大3回。偽失敗の先頭区間表現は、比較不一致が0へ更新され次のCASがない固定遷移に限る。参加者・付加回数・orderingの変更時に候補と証明を再検証する。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/verification-0003.json",
+    "sha256": "3bc7cbcf25936516b082991966190282b8986d2f1d8cafab95a63fab915aed59"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-model.rs",
+      "sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-mapping.txt",
+      "sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/25472979-e969-4cad-9fc1-acdbccd1c544/assets/model-input.json",
+      "sha256": "750dd0a8af3932b8d72ba521389d428213074b74ce70166c15d9f0f9749c5445"
+    }
+  ]
+}

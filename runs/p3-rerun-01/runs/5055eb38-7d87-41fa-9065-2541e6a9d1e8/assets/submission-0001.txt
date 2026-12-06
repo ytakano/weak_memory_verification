@@ -1,0 +1,31 @@
+{
+  "preparation": {
+    "summary": "case.md をケース固有の公開 SC スナップショットと契約の根拠とした。配布の Loom README と model.rs.txt を参照し、モデルの実行 API と探索設定を確認した。配布の C・Rust litmus は原子操作のスモークテストで、このケースの待ちリストや再配置手順に対応しないため、case.md から専用モデルを作成した。",
+    "model_asset_id": "dbdf43c3-5acd-44f6-9dab-f805d4e6b834"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "終了時に A からの走査が D に達して next[D]=0 で終わり、A・B・C・D がそれぞれ一度だけ現れる。選択ノードがすべて到達可能なら、非選択ノードどうしの元の先行順を保つ。早期終了条件に達せず再配置の3訪問を使い切った場合は CUTOFF を返す。",
+    "bounds": {
+      "verifier_bound": 3,
+      "relocation_visit_limit": 3,
+      "final_walk_visit_limit": 4,
+      "final_walk_terminal_checks": 1,
+      "nodes": 4,
+      "shufflers": 1,
+      "phases": 1,
+      "initial_snapshots": 1,
+      "fixed_policies": 1
+    },
+    "assumptions": [
+      "SC の単一再配置フェーズで、A が case.md の疑似コードを記載順に実行する。B・C・D の link は公開済みで、フェーズ中の競合 link 更新はない。",
+      "初期状態は A→B→C→D→0、tail=D、last=prev=A。0 は空を表し、ID は固定で、tail は再配置しない。",
+      "分類値は (A=0,B=1,C=0,D=1) で、policy は固定された分類値の等値判定。NUMA 値は (A=0,B=1,C=1,D=1) で、疑似コードの判定に使われるのは分類値。",
+      "フェーズ中に追加 enqueue、lock 引継ぎ、policy 更新、ノード自体の移動・再利用は起こらない。"
+    ],
+    "evidence": "初期列は A→B→C→D→0。第1訪問で curr=B は非選択なので prev=B、last=A。第2訪問で curr=C は選択され、prev≠last、succ=next[C]=D。記載順に next[B]=D、next[C]=next[A]=B、next[A]=succ=D を書き、last=C とする。prev は B のまま。第3訪問で curr=next[B]=D=tail を検出して早期 return する。終了時のリンクは next[A]=D、next[B]=D、next[C]=B、next[D]=0。A からの走査は A→D→0 で、D と終端は確認できるが B と C が現れない。選択ノード C が到達不能なため、非選択ノードの先行順に関する含意の前件は偽。この実行は tail で早期終了するため CUTOFF の条件も成立しない。独立に追跡した状態と Loom の報告が一致した。Loom は bound=3 で終了時のアサーションに失敗し、exit=Tail、visits=[2,3,4]、walk=[1,4]、terminator=0、ends_at_tail=true、every_node_once=false を出力した。終了コードは 101 で、OOM や予算による停止は報告されなかった。",
+    "limitations": "固定された4ノード、1つの初期状態、1つの policy、1人の再配置役による1フェーズの SC 抽出に限る。検査対象は終了時の到達性・出現回数・条件付き順序で、再配置中の観測、弱メモリ、公平性、ロック排他、複数 shuffler、競合する link 更新、フェーズ後の操作や別の初期状態への一般化は対象外。この実行では CUTOFF 分岐に到達しない。",
+    "model_asset_id": "dbdf43c3-5acd-44f6-9dab-f805d4e6b834"
+  }
+}

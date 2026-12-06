@@ -1,0 +1,22 @@
+df07ad07811c8234fef7b0eafc3dbd13487a458dd705592f44c4d00f188734e8  /work/translated.ll
+[05.12.2026] 21:34:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 21:34:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 21:34:39 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic
+[05.12.2026] 21:34:39 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat
+[05.12.2026] 21:34:39 [INFO] Dartagnan.main - Program path: /work/translated.ll
+[05.12.2026] 21:34:40 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC
+[05.12.2026] 21:34:40 [INFO] Compilation.run - Program compiled to C11
+[05.12.2026] 21:34:40 [INFO] LoopFormVerification.run - Detected 5 loops in the program.
+[05.12.2026] 21:34:41 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.
+[05.12.2026] 21:34:41 [INFO] LoopUnrolling.run - Program unrolled 4 times
+[05.12.2026] 21:34:41 [INFO] ThreadCreation.run - Number of threads (including main): 4
+Test: /work/translated.ll
+Result: ERROR
+Reason: IndexOutOfBoundsException
+Details:
+	index (1) must be less than size (1)
+414,4,@model.c#75
+234,4,@model.c#123
+150,4,@model.c#123
+514,4,@model.c#75
+602,4,@model.c#101

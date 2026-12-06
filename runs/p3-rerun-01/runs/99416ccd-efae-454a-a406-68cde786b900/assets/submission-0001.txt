@@ -1,0 +1,29 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-6N4T の固定スナップショットから、二人の consumer の dequeue が両方とも OUTSIDE に達さず完了し、ticket 0 と 4 を一度ずつ返す。ticket 順の index は [2,3] であり、join 後の対応 slot の entry 下位 4 bit は両方とも 15 である。OUTSIDE は成功件数に含めない。",
+    "bounds": {
+      "WMV_BOUND": 1,
+      "consumers": 2,
+      "dequeue_calls_per_consumer": 1,
+      "maximum_slot_load_attempts_per_consumer": 1,
+      "maximum_slot_fetch_or_per_consumer": 1,
+      "wait_iterations": 0,
+      "retry_iterations": 0,
+      "fixed_create_join_and_final_check_iterations_each": 2,
+      "order": 2,
+      "n": 8,
+      "entry_bits": 64
+    },
+    "assumptions": [
+      "参照仕様は RC11 における 64 ビット entry 操作への射影。pair は 16 バイト幅かつ 16 バイト境界に整列し、addon のオフセットは 8 バイト。addon は head/tail で 0、全 slot で −9 mod 2^64 に固定され、試行中に addon と tail へのアクセスはない。",
+      "enqueue(2)、enqueue(3) の順で完了したフェーズを所与のスナップショットとして使う。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、残りは UINT64_MAX。スナップショットは pthread_create で公開し、試行中の enqueue と再投入はない。",
+      "両 caller で nonempty=true、次回 help 判定用 counter の初期値は 16。射影された区間に counter や helper の操作はない。C モデルは各 worker に専用の結果領域を渡し、両方を join した後に結果と slot を検査する。最終の Relaxed load は join が確立する happens-before と同一位置の coherence に従う。",
+      "契約上の atomic は head の fetch_add(4, AcqRel)、選択 slot の load(Acquire)、ガード成立時の fetch_or(15, AcqRel)。ガードの両条件と Acquire load の値による index 計算を保存する。唯一の試行で条件が外れればその場で OUTSIDE を記録する。待機や再試行による打切りと弱 CAS の偽失敗はいずれも生じない。"
+    ],
+    "evidence": "配布 C ソースと対応表を照合してそのまま採用した。検査応答の source_sha256 と mapping_sha256、および requested_bound=1 は preparation/model-input.json と一致した。公開 C fixture と同様に pthread と C11 atomic を C → LLVM IR → GenMC の経路に渡した。GenMC v0.20.0 / LLVM 19.1.1 はコンパイルと変換を終え、推定フェーズ中に Safety violation を報告した（exit 42、OOM と budget trigger なし）。実行グラフに AcqRel の RMW、Acquire の load、両 join 後の Relaxed load が現れた。\n反例では thread 2 が head の初期値 0 を読み 4 を書く。thread 1 はその 4 を読み 8 を書く。thread 2 は map(0)=0 の初期値 26 を読み、(26|31)=(0|31)=31 かつ (26&8)=8 なので slot[0] を 26→31 に更新して (ticket,index)=(0,3) を記録する。thread 1 は map(1)=4 の初期値 27 を読み、(27|31)=(4|31)=31 かつ (27&8)=8 なので slot[4] を 27→31 に更新して (4,2) を記録する。両者とも COMPLETED で、join 後は両 entry の読み値が 31。ticket 順を比較する model.c:107 の assert(index0 == 2 && index1 == 3) が失敗した。\n独立に、RC11 の RMW atomicity により head の更新列は 0→4→8 で、caller の対応を入れ替えても ticket 集合は {0,4}。各選択 slot の唯一の試行中の書き込みは、その slot を読む同じ caller の guard load より後の OR である。この後続書き込みからの reads-from は coherence と sb∪rf の非循環性に反するので、読み値は所与の 26 と 27。したがって (26^1)&7=3 と (27^1)&7=2 が ticket 順に確定する。初期化後に ticket 0 を取る worker、次に ticket 4 を取る worker を順に実行し、両方を join する逐次一貫な実行でも同じ反例が成立する。参照資料は benchmark/public/memory-model/litmus.c、references/preflight/genmc/README.md、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt。",
+    "limitations": "GenMC は推定フェーズで反例を得て終了したため、全探索の完了や実行総数は確認していない。ログには起動フラグの全体やメモリモデル選択の表示がないため、RC11 での許容性は独立した論証でも確認した。ソースに assume による探索除外、SeqCst への順序引き上げ、弱 CAS はない。C 経路の結果はこの射影に対応し、Rust/Miri 自体での実行、enqueue 前史の検証、他の slot generation、混合幅アクセス、EMPTY/threshold、helper、進行性は対象外。",
+    "model_asset_id": "a51bc15c-32d0-44b8-a448-39dc574cb764"
+  }
+}

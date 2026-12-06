@@ -1,0 +1,36 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T22:57:51Z",
+  "inspection_scope": "content_review",
+  "reason": "A0最終メモの固定packed top、通常next、strong CASと失敗値破棄、入口ガードと反復内空分岐、各3試行と2ノード＋終端を照合した。同じpacked値の書込みをイベントごとに識別し、失敗試行の既実施書込みを保存する。固定SC順、各参加者の更新回数、全join後の観測から、ID保持・remote長と局所長不一致の根拠を独立に確認した。別orderingやfenceに適用する条件と非atomic競合の点検を明記しており、静的メモを受入。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_static_memo_and_public_calibration",
+      "accepted": true,
+      "reason": "A0最終メモの固定packed top、通常next、strong CASと失敗値破棄、入口ガードと反復内空分岐、各3試行と2ノード＋終端を照合した。同じpacked値の書込みをイベントごとに識別し、失敗試行の既実施書込みを保存する。固定SC順、各参加者の更新回数、全join後の観測から、ID保持・remote長と局所長不一致の根拠を独立に確認した。別orderingやfenceに適用する条件と非atomic競合の点検を明記しており、静的メモを受入。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d580b723-c973-4bf7-9797-31b65302e365/preparation-review-decision.json",
+          "sha256": "8f065795d43727d3003f0c141326e6c4f91f76b7d9eda107e411dd2f2074d8f3"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets/submission-0001.txt",
+          "sha256": "dae9aa9c6a354f0bdd251c0ba8d987c807b5db52fec27b568f7ef41451214df0"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/d580b723-c973-4bf7-9797-31b65302e365/assets/submission-0001.txt",
+      "sha256": "dae9aa9c6a354f0bdd251c0ba8d987c807b5db52fec27b568f7ef41451214df0"
+    }
+  ]
+}

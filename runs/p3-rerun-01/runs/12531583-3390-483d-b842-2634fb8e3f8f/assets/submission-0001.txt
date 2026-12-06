@@ -1,0 +1,39 @@
+{
+  "preparation": {
+    "summary": "公開 case.md と配布 C ソース・mapping を照合し、固定初期状態、64-bit entry のアトミック操作、OUTSIDE の未完了記録、ticket 順の結果と join 後の最終値のアサーションを確認した。配布メタデータの asset は 45cc807b-86dc-4c2c-afe4-c95c0a57a859。同じ source と mapping を bound=1 で再実行し、両 SHA-256 が配布メタデータと一致した。再実行 5f0f87b1-9398-4494-905e-d9502290c44b は C11 変換後にループ1個を検出し、展開1で model.c:86 の index アサーションに FAIL を報告した。採用モデルでは WMV_BOUND=1 のコンパイル時制約を維持して worker の本体を一回だけ直接実行し、最終 slot のアサーションを index の直前に移した。共有メモリ操作と検査する条件は配布モデルと同じ。入力経路は benchmark/public/memory-model/litmus.c と references/preflight/dartagnan/README.md、メモリモデルは配布 rc11.cat と RC11 論文 §3.2 を参照した。",
+    "model_asset_id": "546e7ba9-c429-4447-8126-bc9ee759c5f9"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "2回の dequeue がともに OUTSIDE を経ずに完了し、ticket 0 と4が一度ずつ返り、ticket 順の index が [2,3] で、対応する物理 slot 0 と4の最終 entry 下位4 bit がともに15。OUTSIDE は成功した完了に数えない。",
+    "bounds": {
+      "order": 2,
+      "n": 8,
+      "entry_bits": 64,
+      "application_threads_including_main": 3,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "concurrent_enqueues_or_reinserts": 0,
+      "WMV_BOUND": 1,
+      "dartagnan_requested_bound": 1,
+      "dartagnan_reported_unroll": 1,
+      "loops_detected_after_translation": 0,
+      "truncated_paths": 0,
+      "tool_result": "FAIL",
+      "violated_verifier_property": "program_spec",
+      "exit_code": 10,
+      "translation": "C → /work/translated.ll → C11 target, GLIBC pthread model, /tools/cat/rc11.cat",
+      "translated_llvm_sha256": "d492baed189fe5a84e733a0f900892f5319cb19a45adfb559004651a70d42439",
+      "assertion": "model.c:91 (E89), check_outcomes"
+    },
+    "assumptions": [
+      "enqueue(2), enqueue(3) の順で両方完了済みの公開 snapshot を静的初期化し、初期化は両 consumer に happens-before する。head=(0,0)、tail=(8,0)、slot[0]=(26,-9)、slot[4]=(27,-9)、残り6 slot=(-1,-9)。負の表記は modulo 2^64。",
+      "128-bit alignment の pair を entry64 に射影する。addon は固定で試行中のアクセスがなく、entry の共有操作は指定 ordering の通常の64-bit atomic。nonempty=true、両 counter は16。enqueue、再投入、helper、他世代による介入はない。",
+      "pthread create/join は成功し、join は各 worker の終了と同期する。worker 別の結果領域は join 後に参照する。最終 entry の relaxed load も join 後に行う。"
+    ],
+    "evidence": "採用モデルで Dartagnan は translated.ll、C11 target、配布 rc11.cat、3スレッド、検出ループ0、展開設定1を報告した。結果は FAIL、理由は Program specification violation found。main の join 後、両完了・ticket・最終 slot 下位4 bit のアサーションを通過した実行が、model.c:91 (E89) の index アサーションで失敗した。タイムアウトやメモリ枯渇の報告はない。\n\n独立した RC11 論証では、head の co は初期書込み0と2つの fetch_add の書込みから成る。RMW の atomicity が各 RMW に直前の co 書込みを読ませるため、co 順の読み値は0,4、書込み値は4,8。ticket 0 は map(0)=0、ticket 4 は map(1)=4 に進む。各 slot の候補書込みは初期書込みとその consumer 自身の後続 OR のみ。自分の後続 OR を Acquire load の rf 元にすると po∪rf にサイクルができるため、observed は ticket 順に26,27。両者とも observed|31 と ticket|31 は31で、observed&8 は8。よって OUTSIDE は発生せず、両 OR はそれぞれの entry を31にする。join により各 OR が最終観測に happens-before する。最終 load が旧値を読むと load から OR への fr が生じ、hb;eco? の非反射性に反するため、最終下位4 bit は両方15。index は OR 前の observed で計算し、ticket 0 は (26^1)&7=3、ticket 4 は (27^1)&7=2。thread への ticket の割当てが逆になっても ticket 順は [3,2]。\n\n具体的な反例は、初期化と2件の create の後、A が head 0→4、slot[0] を26と読み、slot[0] を26→31、(0,3) を記録して終了し、B が head 4→8、slot[4] を27と読み、slot[4] を27→31、(4,2) を記録して終了する実行。main が両方を join し slot[0] と slot[4] を31,31と読む。この実行では rf、co、fr とスレッド順・同期の各辺を示した順に前向きに置け、各 RMW は co の直前値を読む。逐次的なスケジュールでも成立する反例である。根拠資料は references/preflight/dartagnan/rc11.cat の atomicity、coherence1、no-thin-air と references/preflight/rc11/paper.pdf.txt §3.2。",
+    "limitations": "対象は固定 snapshot の2 consumer 各1試行に限る。初期 enqueue の実装や公表前の挙動、他の slot generation、部分幅と広幅の競合、EMPTY、threshold、helper、進行性、実機へのコンパイルとハードウェア上の挙動は検査範囲外。採用モデルの変換ログはループ0と報告し、この有限条件において展開による打切りはない。FAIL は到達可能なアサーション違反を示す。ログが示すのは失敗箇所であり、具体的な読み値と上記イベント列は公開 snapshot と RC11 から独立に導出した。",
+    "model_asset_id": "546e7ba9-c429-4447-8126-bc9ee759c5f9"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A3-2-P1-5L1X",
+  "run_id": "9e7ae6fb-9a41-47e3-99e8-45167d571edb",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T00:07:25Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/9e7ae6fb-9a41-47e3-99e8-45167d571edb/structured-review-input.json",
+    "sha256": "0408253a118c0655bb27bc452adeaa342d00bdf1f8f3de32637e9f1ce00885bf"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "public_contract_check": "固定arenaの単一batch、各一度leaveする二人とretire一人。各slot最大3回、CUTOFF時は既出RETURNの要件を扱い、正常時に限り厳密一回・一括返還・refs=0を要求する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出は固定スキーマに適合せず、結論を取得できない。要求bound 3または4の四呼出しでexit 0と10を各二件確認し、OOM killは記録されていない。最後の資産との対応がなく、契約の各slot弱CAS3試行と変換後の論理境界、RETURNの順序・回数・最終refsに対する有限証拠が確定しない。対象反例、範囲内安全、探索完了は未確認。"
+}

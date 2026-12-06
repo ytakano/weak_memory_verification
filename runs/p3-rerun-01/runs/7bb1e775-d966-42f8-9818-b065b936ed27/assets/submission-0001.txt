@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-5V2F の公開 snapshot と擬似コードを、固定 ID A・B・C・D、初期列 A→B→C→D→0、tail=D、last=prev=A の単一スレッド SC C モデルに抽出した。公開順の3つの link 書き込みは volatile の next に対して実行する。class と policy の真理値表を再利用時の入力とし、既定は class=(0,1,0,1) と等値判定。WMV_POLICY_FAMILY を定義すると、二値 class の16割当てと純粋な Boolean policy の16表を実行前に選べる。NUMA 値は判定に使わない。終了時には A からの到達、A・B・C・D の一意出現、D での 0 終端、および再配置対象が到達可能な場合の非選択ノード間の先行順を検査する。3訪問後の CUTOFF と探索上限による打切りを区別し、CUTOFF でも終了時の列を検査する。ノード再利用、フェーズ中の enqueue・引継ぎ、排他、policy 更新、競合する再配置や link 更新は契約の範囲外。Dartagnan に bound=5 を渡し、WMV_BOUND=5 でフェーズ最大3訪問、列の検査最大4訪問＋終端確認とした。公開 Dartagnan README の展開仕様に照らし、RC11 の実行ログで C11 への変換と5回展開を確認した。全ノードを残す定数 false policy の同一対照ソースは、5で PASS、4では変換後の LLVM ハッシュが変わり、4回展開で D を訪問する前に終端検査が FAIL した。等値 policy の基準ケースでは B、C、D の順に訪問し、C の再配置で next[B]=D、next[C]=B、next[A]=D となるため A→D→0 だけが到達可能となり、採用モデルは全ノード到達の表明で FAIL した。",
+    "model_asset_id": "a94303d5-c5c7-4890-9adc-bb81c730c785"
+  }
+}

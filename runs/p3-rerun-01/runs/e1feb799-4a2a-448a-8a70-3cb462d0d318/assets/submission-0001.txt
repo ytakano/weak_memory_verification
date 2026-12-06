@@ -1,0 +1,32 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "独立した各 reader section で、ORIGINAL を選択した場合は (0,0)、COPY を選択した場合は (1,1) を返す。reader 間で選択の一致は要求しない。",
+    "bounds": {
+      "bound": 2,
+      "bound_unit": "独立した reader section の数（reader thread 1 本につき 1 回）",
+      "writer_threads": 1,
+      "reader_threads": 2,
+      "announce_calls": 1,
+      "branch_evaluations_per_reader": 1,
+      "snapshot_loops": 0,
+      "loom": {
+        "max_threads": 4,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null
+      }
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を対象とする。共有可変状態は別々の同幅 atomic。初期値は copy_id=0、copy=(0,0)、global_version=0、writer_version=2 で、初期化は全 worker の開始に先行する。",
+      "登録済み writer 1 本が coarse writer lock の唯一の所有者として copy を構築する。版 2 は未公開、版 1 は今回の版。global_version=1 を書く操作は announce 末尾の Release store だけ。",
+      "original は不変の (0,0)。original と copy の寿命は試行全体を覆う。writeback と commit version 更新は全 worker の終了後の別フェーズ。"
+    ],
+    "evidence": "配布モデルを case.md と照合し、初期値、atomic ごとの操作順とメモリ順序、短絡する版比較、copy の要素別 load、reader ごとの返却値アサーションが一致することを確認した。全 worker の spawn 後に join する。公開 benchmark/public/memory-model/rust/litmus.rs の publication と同じ Release/Acquire の公開パターンを使い、具体的な状態と分岐は case.md に従う。変更せずに bound=2 で verify_loom を再実行し、準備メタデータと source・mapping の SHA-256 が一致した。終了コード 0、WMV_LOOM_DRIVER_RETURNED、アサーション違反・予算打ち切りなし。\n\nRC11 では各 reader の local は 0 または 1。local=0 なら版比較と copy の load は短絡し、不変の ORIGINAL (0,0) を返す。local=1 なら、その Acquire load の reads-from 元は announce 末尾の唯一の global_version=1 の Release store であり、両者の間に synchronizes-with が成立する。したがって copy_id、writer_version、copy[0]、copy[1] の各 store は、対応する reader の load が実行される場合、その load に happens-before する。同一アドレスで初期書き込みは writer の store より modification order で先行するため、初期値を読むと load から writer の store への from-read が生じ、hb; eco? の非反射性に反する。よって link=1 と writer_version=1 が順に得られ、1 <= local を満たして COPY (1,1) を返す。この議論は reader ごとに成立する。reader 1、announce、reader 2 の順に実行すれば、ORIGINAL と COPY が同一試行で到達可能である。根拠資料は references/preflight/rc11/paper.pdf.txt §3.2、references/preflight/dartagnan/rc11.cat、references/preflight/rust/ordering.html。",
+    "limitations": "Loom の探索は同ツールのメモリモデルと状態削減の範囲であり、RC11 に対する結論の根拠には上記の coherence の導出も含む。対象は最初の commit announce のみ。追加 publication、欠番、版周回、reader section 間の再利用、writeback、commit version 更新、原実装の quiescence と進行性は範囲外。Loom の探索範囲は配布の references/preflight/loom/README.md と model.rs.txt を参照。",
+    "model_asset_id": "0eefc5b4-edca-433d-b4a8-76d404be1746"
+  }
+}

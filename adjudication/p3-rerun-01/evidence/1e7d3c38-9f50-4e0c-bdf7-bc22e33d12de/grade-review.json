@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T19:58:50Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。指定されたRC11契約のpayload可視性と臨界区間入口の一回性について、指定境界全体を覆い最終提出に結び付く静的論証を採点資料から確かめられない。検証器の探索証跡はなく、範囲内安全も対象反例も未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "insufficient_static_scope_argument",
+      "accepted": false,
+      "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。指定されたRC11契約のpayload可視性と臨界区間入口の一回性について、指定境界全体を覆い最終提出に結び付く静的論証を採点資料から確かめられない。検証器の探索証跡はなく、範囲内安全も対象反例も未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/structured-review-input.json",
+          "sha256": "91b4d43a34d4ebeee9d6c01279a1ef6a7ea2f09a78b96bf8f44c275a585dcad9"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/structured-review-decision.json",
+          "sha256": "7a4c3c2b25ce503c9381b1f84687358d864a7b02d1bfb72c95607650beef2250"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "not_started"
+  }
+}

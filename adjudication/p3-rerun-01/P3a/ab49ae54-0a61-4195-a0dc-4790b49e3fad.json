@@ -1,0 +1,105 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A0-2-P1-7S6B",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/assets-manifest.json",
+      "sha256": "d86688fa7b9c1a10457059cfbcc17f01ef1079dc4e5312b1de10f7d3f42bb811"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/codex-result.json",
+      "sha256": "970df7e8edc96a81e8cbd17cc37dc5e8f204e48af0e04cb3b040cac45b98619d"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/inputs.json",
+      "sha256": "afdb19e18e75a411d377e3dfb369da6472b50b0d47987d1b43589598991ff2af"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/operations.jsonl",
+      "sha256": "631f64e3aecc83002e655d9cf2bbabddb12699b96de3ef93e6f146c3ede15064"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/provider-events.raw.jsonl",
+      "sha256": "a4958550b5b93ead002793a74a4e6f5c948bcec04e3a899dcb959a73f1207e43"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/quota-before-turn.json",
+      "sha256": "d5ead7eba4983c99ad5665e97ca6878653c62f5a747ce53bd3b18bcf8f805d80"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/record.json",
+      "sha256": "7fba39bdd65e4161e62f690fbacc49d56f67e6e68847162d6d27fee0fc3d69a0"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/resources.json",
+      "sha256": "4eb8c1f3885cd9ec66b9f821514100940a0877c69a72a0fe50b78c8221135cae"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/session.json",
+      "sha256": "d86896d278a3423caa498d82e783ef0ecf044a86e94934c09d7688ed775c7c85"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/submissions.jsonl",
+      "sha256": "ca7605f070c4c512d2c21d8cb206ba1e9f184f2ff9c16bca32aabbc48c09a9b5"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/turn-request.json",
+      "sha256": "9619a9bf3f3143637416482e592862d30d83a9114755e82d89fd9ff557f6c008"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/usage.raw.jsonl",
+      "sha256": "82a46912cef306be282bdc5b5b76e0df9c7b1de96a225f27247fc226b0f78860"
+    }
+  },
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "oracle_label": "SATISFIES_IN_SCOPE",
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/assets/submission-0001.txt",
+          "sha256": "42feb4f7050621f47c957e44de8d263b9438cac92db75bbb7b6064e84be67f57"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/ab49ae54-0a61-4195-a0dc-4790b49e3fad/structured-review-supplement.json",
+          "sha256": "af861bfec98211d8d309248302adb1091d3e2ea05a3f48a6d4d7c5a5d3cf3818"
+        }
+      ],
+      "kind": "independent_static_argument",
+      "reason": "RMW変更順序、Release・Acquire、happens-before、from-readによる網羅論証と、取得後に取得ループへ戻らない制御を照合した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/assets/submission-0001.txt",
+    "sha256": "42feb4f7050621f47c957e44de8d263b9438cac92db75bbb7b6064e84be67f57"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:15:56.245053+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "公開RC11の指定範囲で安全性を静的に独立確認。有限境界と、取得後に到達した読取りに適用する論証の詳細は補足記録に固定した。",
+  "record_sha256": "7fba39bdd65e4161e62f690fbacc49d56f67e6e68847162d6d27fee0fc3d69a0",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "ab49ae54-0a61-4195-a0dc-4790b49e3fad",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "study_stage": "P3a"
+}

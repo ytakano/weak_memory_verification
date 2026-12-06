@@ -2,16 +2,31 @@
 
 ## 現在地
 
-2026-12-06（JST）のユーザー指示で旧P3・P4の結果を採用対象から除外し、旧P3の凍結と旧P4の予約を失効とした。次はセッションを新しくしてP3a〜P3cを再試行する。新P3ではトークン・経過時間・Tool CPU秒の停止上限を無効にし、メモリ上限を適用する。P4以降は新P3の受入と再凍結後に実施する。 [再試行の決定](p3/rerun-01.md) [新セッション用指示](../prompt.md) [引き渡し台帳](handoffs.jsonl)
+`P3-rerun-01` の公開予備実験144件は終端・独立採点済み。X13の追加公開証拠と独立適合確認を受け、本評価2,658割付を再凍結した。新世代のP4は未起動。2026-12-06（JST）のユーザー指示で失効とした旧P3・P4は履歴に保全している。 [再試行の決定](p3/rerun-01.md) [凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) [実験統括の指示](../prompt.md) [引き渡し台帳](handoffs.jsonl)
 
 | 段階 | 状態 | 最終判定の根拠 |
 |---|---|---|
 | P0 | 完了 | [対象仕様](p0-spec/README.md)・[検証器の経路と制約](../environment/p0-tools/README.md) |
 | P1 | 完了 | [系列・分割・採否の確定台帳](p1-series/acceptance.json)・[配布範囲](p1-series/distribution.md) |
 | P2 | 完了 | [runnerの受入台帳](p2/acceptance.json)・[判定の再照合](../runs/p2-local/resume-08/acceptance-checks.json) |
-| P3a〜P3c | 旧結果は失効・再試行予定 | [再試行の決定](p3/rerun-01.md) |
-| P4 | 旧実行は停止・結果と予約は失効 | [旧P4停止記録](../runs/p4/operator/runner/operator-stop.json) |
-| P5〜P9 | 新P3の再凍結後に実施 | [本評価・集計・論文化の完了条件](../plan.md#16-実施段階と完了条件) |
+| P3a | 72件終端・独立受入済み | [P3a独立監査](../adjudication/p3-rerun-01/P3a-audit.json) |
+| P3b | v1を本評価用skillとして受入 | [v1受入版](../skills/evaluated/p3-rerun-01/v1/accepted_for_main.json) |
+| P3c | 72件終端・独立受入済み | [P3c独立監査](../adjudication/p3-rerun-01/P3c-audit.json) |
+| 本評価の再凍結 | 完了。X7・X13はA1、本評価用skillはv1 | [独立承認](../adjudication/p3-rerun-01/P3c-freeze-decision.json)・[凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) |
+| P4 | 新世代は未起動。旧実行結果と予約は失効 | [旧P4停止記録](../runs/p4/operator/runner/operator-stop.json) |
+| P5〜P9 | 未着手 | [本評価・集計・論文化の完了条件](../plan.md#16-実施段階と完了条件) |
+
+## P3-rerun-01の結果
+
+両段階とも準備24件中22件を再利用可とした。解析はP3aで対象反例11件・範囲内安全11件、P3cで対象反例11件・範囲内安全13件を確認した。停止理由は `REVIEW_COMPLETED` 143件、`UNKNOWN` 1件。全144件で最終観測トークンと試行資源を取得し、確定総トークンは提供元の全量を確認できず欠損とした。検証器292呼出のCPUとピークは最終標本を保存した。 [P3a計測監査](../runs/p3-rerun-01/operator/runner/P3a-terminal-measurement-audit.json) [P3c計測監査](../runs/p3-rerun-01/operator/runner/P3c-terminal-measurement-audit.json)
+
+P3cの全72件でv1の先頭読込と配布SHA-256が一致した。読込トークンは本文の概算を記録した。改訂候補は配布本文がv1と一致し、別履歴の点検runは有効な判定を提出する前に基盤エラーで終端した。本評価用skillは独立受入済みv1を維持した。 [P3c配布版](../skills/evaluated/p3-rerun-01/v1/released_for_P3c.json) [本評価用v1](../skills/evaluated/p3-rerun-01/v1/accepted_for_main.json) [改訂候補の独立判定](../adjudication/p3-rerun-01/P3b/v2-nonacceptance.json)
+
+公開予備実験後の独立判定は、X7にA1を選定し、X13は境界変更を実証する公開根拠が不足していたため凍結を保留した。主要7比較×9シナリオの区間全幅の90分位は24.46〜40.26ポイントで、目標の20ポイントを上回った。事前登録に従い、選定ケースの経験分布と対応差を用いる。 [公開予備実験の凍結根拠](../adjudication/p3-rerun-01/P3c-freeze-evidence.json) [精度感度](../adjudication/p3-rerun-01/P3c-precision-sensitivity.json) [当初の独立保留判断](../adjudication/p3-rerun-01/P3c-freeze-hold.json)
+
+別枠で事前登録した公開合成FIFOを固定LoomのA1・S0経路で検証し、`CONSUMERS=2` と `CONSUMERS=3` の実効設定および正常完了を独立照合した。EA122と3変更（EA301・EA302・EA303）は静的に適合すると判定され、X13もA1を採用した。この資格判定の実行証拠は公開合成モデルの `CONSUMERS` に限る。EA303はE0既露出として記録した。 [追加登録](p3/rerun-01/x13-qualification.json) [公開資格の独立判定](../adjudication/p3-rerun-01/X13-public-qualification-review.json) [4ケースの静的適合判定](../adjudication/p3-rerun-01/X13-static-compatibility-review.json)
+
+凍結IDは `P3-rerun-01-freeze-01`。2,658割付にはX13の15件を含み、同じ手法・skill条件・準備・反復のEA122 E1を対照に使う。manifestのSHA-256は `1c0b9743131b7f7453291ed5f43357214f52f26e24bf08af5cc82120de78e158`。 [独立承認](../adjudication/p3-rerun-01/P3c-freeze-decision.json) [凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json)
 
 ## 旧P3の凍結記録
 

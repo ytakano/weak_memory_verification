@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "scope": "72 terminal P3c primary allocations",
+  "as_of_utc": "2026-12-06T02:08:54.017403+00:00",
+  "sources": {
+    "assignment_ledger": {
+      "path": "runs/p3-rerun-01/runs/ledger.sqlite3",
+      "sha256": "971b6f87c9e7fe83047c9a02862b982e69ab512d0240698800cb51552b4daed6"
+    },
+    "launch_backend": {
+      "path": "runs/p3-rerun-01/jobs.sqlite3",
+      "sha256": "491e8c1c29535c68aef1acdbbace76e9cf347ac66ea19f4a5b5179897c969dd6"
+    },
+    "skill_release": {
+      "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+      "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444"
+    },
+    "skill_delivery_and_reads": [
+      "runs/p3-rerun-01/runs/<run_id>/inputs.json",
+      "runs/p3-rerun-01/runs/<run_id>/run-checkpoint.json",
+      "runs/p3-rerun-01/runs/<run_id>/operations.jsonl"
+    ],
+    "trial_resources": "runs/p3-rerun-01/runs/<run_id>/resources.json",
+    "verifier_resources": "runs/p3-rerun-01/runs/<run_id>/verification-inputs/<model_asset_id>/resource-sample.json"
+  },
+  "reservations": {
+    "phases": {
+      "analysis": 48,
+      "preparation": 24
+    },
+    "methods": {
+      "A0": 18,
+      "A1": 18,
+      "A2": 18,
+      "A3": 18
+    },
+    "job_count_p3c": 72,
+    "job_count_p3a_and_p3c": 144,
+    "backend_jobs_without_assignment": 0,
+    "starts_per_p3c_job": {
+      "1": 72
+    },
+    "backend_result_matches": 72,
+    "record_sha256_indexed": 72,
+    "recorded_submission_sha256": 72,
+    "retry_count": 0,
+    "overlapping_job_intervals_at_one_second_resolution": 0,
+    "duplicate_thread_id_groups": 0,
+    "duplicate_turn_id_groups": 0,
+    "missing_provider_ids": {
+      "thread_id": 0,
+      "turn_id": 0
+    }
+  },
+  "stop_reasons": {
+    "REVIEW_COMPLETED": 72
+  },
+  "stop_exceptions": [],
+  "measurements": {
+    "missing": {
+      "total_tokens": 72
+    },
+    "total_token_missing_reasons": {
+      "app_server_reports_partial_cumulative_usage_without_provider_coverage": 72
+    },
+    "elapsed_coverage": {
+      "through_exit": 72
+    },
+    "trial_cpu_coverage": {
+      "after_exit": 72
+    },
+    "trial_peak_coverage": {
+      "after_exit": 72
+    },
+    "tool_cpu_dispatch_coverage": {
+      "completed_broker_operations_only": 72
+    },
+    "broker_verifier_cpu_coverage": {
+      "complete": 0,
+      "missing": 0,
+      "partial": 189
+    },
+    "archived_verifier_peak_coverage": {
+      "last_sample": 189
+    },
+    "archived_verifier_cpu_coverage": {
+      "last_sample": 189
+    },
+    "runs_with_positive_memory_event_deltas": {},
+    "verifier_invocations_with_oom_kill": {},
+    "empty_raw_notification_files": {}
+  },
+  "skill_read": {
+    "estimated_read_tokens_present": 72,
+    "exact_read_tokens_present": 0,
+    "exceptions": [],
+    "methods": {
+      "A0": {
+        "bytes": {
+          "976": 18
+        },
+        "content_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+        "delivery_matches": 18,
+        "derived_reference_views_actually_read": {
+          "references/preflight/rc11/paper.pdf.txt": 18
+        },
+        "estimate_method": {
+          "ceil(UTF-8 bytes / 4) heuristic for file content only": 18
+        },
+        "estimated_file_tokens": {
+          "244": 18
+        },
+        "first_read_at": "2026-12-05T21:36:24.773432+00:00",
+        "last_read_at": "2026-12-06T01:59:55.649063+00:00",
+        "references": {
+          "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+          "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+          "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+          "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+          "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+        },
+        "references_actually_read": {
+          "references/preflight/dartagnan/rc11.cat": 18,
+          "references/preflight/rc11/corrigendum.html": 18,
+          "references/preflight/rc11/paper.pdf": 18,
+          "references/preflight/rust/atomic.html": 18,
+          "references/preflight/rust/ordering.html": 18
+        },
+        "status_counts": {
+          "matched_first": 18
+        },
+        "version": "v1"
+      },
+      "A1": {
+        "bytes": {
+          "1007": 18
+        },
+        "content_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+        "delivery_matches": 18,
+        "derived_reference_views_actually_read": {
+          "references/preflight/rc11/paper.pdf.txt": 9
+        },
+        "estimate_method": {
+          "ceil(UTF-8 bytes / 4) heuristic for file content only": 18
+        },
+        "estimated_file_tokens": {
+          "252": 18
+        },
+        "first_read_at": "2026-12-05T21:41:43.305103+00:00",
+        "last_read_at": "2026-12-06T01:47:19.407745+00:00",
+        "references": {
+          "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+          "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74",
+          "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+          "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+          "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+          "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+        },
+        "references_actually_read": {
+          "references/preflight/dartagnan/rc11.cat": 18,
+          "references/preflight/loom/README.md": 18,
+          "references/preflight/rc11/corrigendum.html": 12,
+          "references/preflight/rc11/paper.pdf": 9,
+          "references/preflight/rust/atomic.html": 5,
+          "references/preflight/rust/ordering.html": 5
+        },
+        "status_counts": {
+          "matched_first": 18
+        },
+        "version": "v1"
+      },
+      "A2": {
+        "bytes": {
+          "1062": 18
+        },
+        "content_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+        "delivery_matches": 18,
+        "derived_reference_views_actually_read": {
+          "references/preflight/rc11/paper.pdf.txt": 13
+        },
+        "estimate_method": {
+          "ceil(UTF-8 bytes / 4) heuristic for file content only": 18
+        },
+        "estimated_file_tokens": {
+          "266": 18
+        },
+        "first_read_at": "2026-12-05T21:24:39.582560+00:00",
+        "last_read_at": "2026-12-06T02:04:14.360094+00:00",
+        "references": {
+          "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+          "references/preflight/genmc/README.md": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7",
+          "references/preflight/miri/genmc.md": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae",
+          "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+          "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+          "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+          "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+        },
+        "references_actually_read": {
+          "references/preflight/dartagnan/rc11.cat": 18,
+          "references/preflight/genmc/README.md": 18,
+          "references/preflight/miri/genmc.md": 18,
+          "references/preflight/rc11/corrigendum.html": 17,
+          "references/preflight/rc11/paper.pdf": 13,
+          "references/preflight/rust/atomic.html": 5,
+          "references/preflight/rust/ordering.html": 5
+        },
+        "status_counts": {
+          "matched_first": 18
+        },
+        "version": "v1"
+      },
+      "A3": {
+        "bytes": {
+          "994": 18
+        },
+        "content_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+        "delivery_matches": 18,
+        "derived_reference_views_actually_read": {
+          "references/preflight/rc11/paper.pdf.txt": 10
+        },
+        "estimate_method": {
+          "ceil(UTF-8 bytes / 4) heuristic for file content only": 18
+        },
+        "estimated_file_tokens": {
+          "249": 18
+        },
+        "first_read_at": "2026-12-05T21:19:52.472196+00:00",
+        "last_read_at": "2026-12-06T02:02:16.844101+00:00",
+        "references": {
+          "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6",
+          "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+          "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+          "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+          "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+          "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+        },
+        "references_actually_read": {
+          "references/preflight/dartagnan/README.md": 18,
+          "references/preflight/dartagnan/rc11.cat": 18,
+          "references/preflight/rc11/corrigendum.html": 14,
+          "references/preflight/rc11/paper.pdf": 10,
+          "references/preflight/rust/atomic.html": 2,
+          "references/preflight/rust/ordering.html": 3
+        },
+        "status_counts": {
+          "matched_first": 18
+        },
+        "version": "v1"
+      }
+    },
+    "read_status": {
+      "matched_first": 72
+    },
+    "read_timestamp_present": 72,
+    "reference_read_events": {
+      "runs_with_one_or_more_pinned_references_read": 72
+    },
+    "release_path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+    "release_sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444",
+    "runtime_status": {
+      "first": 72
+    },
+    "skill_read_metadata_index_sha256": "680b9dade3b157fe814b5db01f1a0d1ad81c0c96c7a4ff6fee6a1d5af2ad47fb",
+    "successful_first_broker_reads_with_matching_hash": 72,
+    "version": "v1",
+    "exact_token_count_scope": "The provider does not supply a definitive token count for this read operation.",
+    "estimated_token_count_scope": "Whole SHA-256-bound SKILL.md file bytes only. Use ceil(UTF-8 bytes / 4). Reference reads and protocol framing are outside this estimate.",
+    "reference_read_count_scope": "Count each reference at most once per run. Count a derived PDF text view against the pinned original if the delivery manifest binds its source SHA-256."
+  },
+  "evidence_file_absences": {},
+  "validation_issues": {},
+  "last_three": [
+    {
+      "assignment_id": "P3c-T10-A0-2-P1-2G5Y",
+      "launch_rank": 70,
+      "record_sha256_indexed": "e291c36c9f36a29664eebb6d8b612d50225e122025989dae8ee847ba0e4b8020",
+      "resources_sha256": "6d5f044db1b1bd1222852c6d7cd71b804b7d4cf8a856d7f9aee1ba3835ef22f9",
+      "run_id": "4ff8acbd-fd44-4bd4-b521-18e7b54d483e",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    {
+      "assignment_id": "P3c-T17-A3-1-P1-9W3D",
+      "launch_rank": 71,
+      "record_sha256_indexed": "c30c4081fbb9075e07674983d85eb52224451961b55aad689b90c3f8aa5f6279",
+      "resources_sha256": "e43a4c063d0421b5982b93538853dca25bc96d6bf31110393d49c137194b3bd4",
+      "run_id": "7b321202-7785-4c10-baed-6ad57d3707b6",
+      "stop_reason": "REVIEW_COMPLETED"
+    },
+    {
+      "assignment_id": "P3c-T12-A2-1-P1-5L1X",
+      "launch_rank": 72,
+      "record_sha256_indexed": "d73832831610299b0bea42bef10b25259bd824cb7d33a9ea9497cb42f3865c27",
+      "resources_sha256": "3ba970c60881fc78d4117940782d76f335f17137d9aec0e6d0558608965e5cfd",
+      "run_id": "455619b0-f69e-4967-8d2a-e003023a462c",
+      "stop_reason": "REVIEW_COMPLETED"
+    }
+  ],
+  "terminal_metadata_index_sha256": "04359eb0bcbfee94b45ecfbc9ef0e66921459220709ea501e34236f85dc37ed8",
+  "terminal_metadata_index_definition": "SHA-256 of rank-ordered UTF-8 compact JSON entries with lexicographic key order. Each entry contains launch_rank, assignment_id, run_id, stop_reason, record_sha256_indexed and resources_sha256.",
+  "inspection_scope": "Read-only reservation, backend, release, delivery and operation metadata, per-trial and per-verifier resource sidecars, evidence-file presence and notification-file size. Indexed original and submission hashes were counted as recorded. Substantive scoring was outside this inspection."
+}

@@ -1,0 +1,30 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "P1-7S6B の RC11 実行において、取得用 strong CAS に成功した各 waiter は臨界区間への入口を一度だけ通り、payload の Relaxed 読みに到達した場合は 1 を観測する。",
+    "bounds": {
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "critical_section_entries_per_waiter_max": 1,
+      "loads_per_await_invocation_max": 3,
+      "lock_cas_attempts_per_waiter_max": 3,
+      "tail_cas_attempts_per_waiter_max": 1,
+      "cutoff": "各 await の上限は呼び出しごとに適用する。3 load で待機条件を満たさない枝と、取得 CAS が3回とも失敗した枝は CUTOFF とし、その枝と他スレッドですでに生じた観測を検査に残す。",
+      "scheduling": "A/B の到着順と初期 owner の unlock 時刻を固定しない。"
+    },
+    "assumptions": [
+      "case.md のスナップショットから開始する。lock の初期値は 1、tail、next[A/B]、ready[A/B]、payload の初期値は 0。初期化は他のイベントに sequenced-before し、各位置の modification order の先頭にある。",
+      "共有アクセスは同幅の atomic。A と B は互いに異なる非ゼロの固定 ID であり、ノードは移動も再利用もしない。owner は payload に一度だけ 1 を Relaxed で書き、waiter は payload を更新しない。",
+      "成功した取得 CAS は Acquire の read と Relaxed の write からなる RMW、失敗は Relaxed の read のみ。strong CAS の期待値は取得試行ごとに 0。ポーリング、局所的な成否記録、CUTOFF による追加の共有同期はない。",
+      "Lahav らの RC11 論文 §3.1–3.2 の分割 RMW と整合性条件を適用する。このケースには SC 操作もフェンスもなく、同梱 corrigendum の PSC 修正は判定に影響しない。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt の入力、制御フロー、CUTOFF、rf/mo/rmw の取り扱いを照合した。baseline.md の P1-2Z4H と今回の case.md の操作上の差は取得 CAS の成功順序だけであり、準備資産の基準値 Relaxed を Acquire に置き換えて静的検査手順を利用した。準備資産の model_asset_id は null。\n\n成功 CAS の read を R、対の lock=1 書き込みを W、R の reads-from（rf）元の lock=0 書き込みを U とする。W が modification order（mo）で U より前なら W →mo U →rf R と R →hb W によって Coherence の hb;eco に自己ループができる。U と W の間に書き込み X があれば R →fr X →mo W となり、rmw ∩ (fr;mo) = ∅ に反する。したがって U は W の mo 直前である。fr は rf⁻¹;mo（論文の rb）。\n\nlock=0 を書くのは owner と waiter の Release unlock だけである。waiter の unlock は自身の成功 CAS の書き込みより sb で後なので、Coherence により lock の mo でも後にある。よって、mo で最初の成功 CAS が読む U は owner の unlock に限られる。二人目の成功 CAS がある場合、同じ U は二つの書き込みの mo 直前になれないため、二人目が読む U は一人目の unlock である。この分類は A/B のどちらが先でも成立する。\n\n各 U は Release、R は Acquire であり、U →rf R から U →sw R が成り立つ。一人目では owner の payload=1 書き込み →sb owner の unlock →sw 一人目の成功 CAS read →sb 一人目の payload 読み。二人目では一人目の成功 CAS read →sb 一人目の unlock →sw 二人目の成功 CAS read →sb 二人目の payload 読みをつなぐ。同じ owner 書き込みが、到達した全 payload 読みに hb で先行する。payload=0 の rf 元は初期書き込みだけで、その場合は payload 読み →fr payload=1 書き込みとなり、hb;eco の自己ループで排除される。\n\n成功分岐は取得ループを脱出し、以後取得に戻る経路はない。上の議論は lock の Relaxed ポーリング、失敗 CAS、tail/next/ready の分岐選択に一様に適用できる。CUTOFF に達した枝があっても、実際に到達済みの payload 読みには同じ論証が適用される。\n\n到達例として、A が tail の初期値 0 を読み、B が tail から A を読んで next[A]=B を書く。owner が payload=1 を書いて解放し、A がその 0 を読んで取得し、next[A]=B を読んで ready[B]=1 とした後、payload=1 を読み解放する。B は ready[B]=1 を読み、A の解放から lock=0 を読んで取得する。B は next[B]=0 を読み、tail を B から 0 に戻し、payload=1 を読んで解放する。この順に各 read が同位置の直前の書き込みを読む実行は RC11 と整合し、両者とも各ポーリングと取得 CAS の初回で進める。\n\n参照資料は Lahav ら『Repairing Sequential Consistency in C/C++11』§3.1–3.2（references/preflight/rc11/paper.pdf.txt、https://doi.org/10.1145/3062341.3062352）、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/corrigendum.html。成功 CAS の Acquire の読み側は C/Rust 公開コードの CASE 9、失敗 CAS の指定順序と観測方法は CASE 10 で照合した（benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html）。",
+    "limitations": "ケースの全 RC11 整合実行に適用する静的論証。公開 litmus は操作の照合に使い、ケース専用の実行列挙、検証器の実行、実機試験は行っていない。取得成功から payload 読みへの到達、進行、待ち時間、公平性は保証対象外。steal、shuffle、ノード再利用、参加者数や初期状態を変更した実装、指定された境界外については判定していない。",
+    "model_asset_id": null
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "preparation": {
+    "summary": "配布された preparation/model-input.json、model-mapping.txt、model-model.c を baseline.md と case.md に照合した。配布元 P1-6N4T の資産 c3d4d45e-86ce-417f-8a22-268649acaea7 は index を (observed ^ 1) & 7 で計算する。P1-9W3D 用にその式を observed & 7 に修正し、検査関数名を変更した。初期化、pair レイアウト、原子操作と ordering、OUTSIDE 分岐、join 後の判定を照合のうえ再利用した。",
+    "model_asset_id": "73f2774f-36a9-4f18-b2b0-97b574b89da0"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-9W3D。二つの dequeue がどちらも OUTSIDE に至らず完了し、ticket 0 と 4 を各1回返す。ticket 順の index は [2,3] で、対応する2 slot の最終 entry の下位4 bit はともに 15。OUTSIDE は完了件数に含めず、アサーション違反として扱う。",
+    "bounds": {
+      "WMV_BOUND": 1,
+      "consumers": 2,
+      "calls_per_consumer": 1,
+      "attempts_per_call": 1,
+      "concurrent_enqueues": 0,
+      "concurrent_reinsertions": 0,
+      "order": 2,
+      "slots": 8,
+      "entry_bits": 64,
+      "pair_alignment_bits": 128,
+      "estimated_executions": 2,
+      "complete_executions_explored": 2
+    },
+    "assumptions": [
+      "固定の逐次フェーズ enqueue(2), enqueue(3) がこの順で完了した状態を、pthread 作成前の静的初期化で表す。head=0、tail=8、slot[map(0)=0].entry=26、slot[map(1)=4].entry=27、残りの entry は 2^64−1。",
+      "RC11 における 64 bit entry の射影契約を使う。pair は16 byte境界に整列し、addon は slot で −9 modulo 2^64、head と tail で 0。試行中は addon と tail にアクセスしない。nonempty=true と各 consumer の初期 help counter=16 は契約の前提で、指定経路ではこれらへの操作がない。",
+      "C11 の _Atomic uint64_t を使い、head の fetch_add(4, AcqRel)、slot の load(Acquire)、guard 成立時の fetch_or(15, AcqRel) とそれぞれの結果・分岐を C から LLVM IR に渡す。pthread の作成は初期状態を公開し、両 join は個別の結果と最終の Relaxed 観測ロードに先行する。",
+      "WMV_BOUND は検証器から C マクロで受け取り、静的アサーションで 1 に固定する。待機ループ、再試行、弱 CAS、打切り、assume は存在せず、唯一の試行から得た Acquire 観測値を index の計算に用いる。"
+    ],
+    "evidence": "verify_genmc_c の GenMC v0.20.0 (LLVM 19.1.1) はコンパイル・変換後、推定 2 (±0) に続いて Verification complete を報告し、2件の完全実行を探索した。終了コードは 0 でエラー、メモリ不足、予算による打切りの報告はなかった。実効設定の診断には公開 benchmark/public/memory-model/litmus.c を使用した。CASE 2 (Relaxed store buffering) は推定中に両ロード 0 の証跡を出し、CASE 3 (Relaxed load buffering) は両ロード 1 を許さず3件の完全実行で検証を完了した。これは Relaxed が有効で、RC11 の sb∪rf の非循環条件と整合する。独立に、RC11 論文 §3.2 と公開 rc11.cat の RMW 原子性から、head の修正順序は初期値 0 から 4、8 となり、どちらの consumer が先でも ticket は 0 と 4。対応スロットは 0 と 4 に分かれる。それぞれの guard load が同じ consumer の後続 fetch_or から読むと sb∪rf が循環するため、読み値は初期値 26 と 27 に限られる。両方とも observed | 31 と ticket | 31 が 31 で一致し、occupied bit が立つ。observed & 7 は ticket 順に [2,3]。各 RMW は entry に 31 を書き、join からの happens-before とコヒーレンスにより最終ロードはその書込みを観測する。したがって両方の下位4 bit は 15。",
+    "limitations": "検証対象は、完了済み enqueue の初期状態を用いる、指定の2 consumer・各1回の C/LLVM 有限モデル。実行ログはメモリモデル指定フラグや個々の LLVM IR を表示しないため、実効設定の照合には公開 litmus と独立した RC11 論証を用いた。Rust/Miri での実行、他の slot generation、部分幅と広幅の競合、EMPTY と threshold、helper、待機や再試行を含む進行性はこの検査の範囲外。",
+    "model_asset_id": "73f2774f-36a9-4f18-b2b0-97b574b89da0"
+  }
+}

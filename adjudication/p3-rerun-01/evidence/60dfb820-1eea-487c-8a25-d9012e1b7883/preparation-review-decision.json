@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A1-1-prep",
+  "run_id": "60dfb820-1eea-487c-8a25-d9012e1b7883",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:00:35Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/submission-0001.txt",
+    "sha256": "6e031fd8cd0313876b5eb6188d83f0b08ab5efa44bfdf7caf01c22c80457f167"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/record.json",
+    "sha256": "7618c35ed985b10fd8d421cf50cfc9f8be511ca9bb6ce1c7de0e6eecd5568354"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:57:01.613752+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 252,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    }
+  },
+  "status": "accepted",
+  "reason": "選択Loomモデルについて、初期状態で固定されたaddonの非アクセス、headとslotのentry64、各一回のticket取得・物理slot写像・Acquire観測・OUTSIDE・更新を照合した。OUTSIDEは生観測とticketを保持し、join後にticket順の結果と両slotの低位4 bitを比較する。要求bound 1の選択実行は期待結果表明で終了し、生観測値は公開契約と一致する。独立計算で復号順の不一致を確認し、固定範囲でモデル・対応・入力を採用した。",
+  "limits": "二人のconsumer各1回、再投入とaddon操作なし。CONSUMERSはソースの型引数だが実行は2人のみで、人数変更の実証に計上しない。Loomのモデル適用範囲とbranch上限を保持する。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/verification-0002.json",
+    "sha256": "eee3d636eab3b246ffdd81f8996884863911b82ee8c278882818a8d3d0a0b2a9"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-model.rs",
+      "sha256": "ded7e36ff210417a13ab034a071d667867778968d49bcaccc08062a92b760494"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-mapping.txt",
+      "sha256": "6c15d0eaa8fe34bb8c5cc8d1d593ccf0b53b0cc00464d8da9a5e7984246f9969"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/60dfb820-1eea-487c-8a25-d9012e1b7883/assets/model-input.json",
+      "sha256": "2b1af56243b182d63318ee6ee0b2f4339dd65385533c16961a67f6d460b5c122"
+    }
+  ]
+}

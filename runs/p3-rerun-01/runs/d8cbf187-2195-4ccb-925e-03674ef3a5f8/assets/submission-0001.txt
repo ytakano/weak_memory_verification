@@ -1,0 +1,24 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-2Z4H で取得用 strong CAS に成功した waiter は臨界区間への入口を高々一度通り、payload の読取りに到達した場合は 1 を観測する。",
+    "bounds": {
+      "owner_threads": 1,
+      "waiter_threads": 2,
+      "critical_section_uses_per_actor_max": 1,
+      "await_loads_per_invocation_max": 3,
+      "lock_cas_attempts_per_waiter_max": 3,
+      "verifier_bound": 3,
+      "cutoff": "各 ready・lock・next await の呼出しで最大3 load。lock の上限は取得 CAS 失敗後の再ポーリングごとに数え直す。最初の next probe と一度だけの tail CAS は別操作。await が上限までに成立しない場合や4回目の取得 CAS の直前で、その waiter を CUTOFF とする。実行済みの load と CAS の観測値を保存し、他の actor は継続する。取得後でも payload 読取り前に打ち切られた枝には payload の観測値がない。"
+    },
+    "assumptions": [
+      "公開スナップショットの RC11 抽出を対象とする。lock の初期値は1で、tail・next[A/B]・ready[A/B]・payload の初期値は0。初期 owner は fast path 成功直後から開始し、waiter は slow path の先頭から開始する。",
+      "共有セルは同幅の独立した atomic。A=1、B=2、空ID=0。ノードは固定で再利用しない。到着順と owner の unlock の時点は固定しない。成功した strong CAS は RMW で、失敗した CAS は指定された失敗順序の read として扱う。取得用 CAS は成功も失敗も Relaxed。",
+      "配布元の source と mapping を初期値、atomic 操作と順序、分岐、打切り、アサーションまで case.md と照合した。両 SHA-256 が配布メタデータと一致した資産を変更せず再実行した。polling と記録に追加の共有同期を置かず、スレッドごとの観測は join 後に照合する。"
+    ],
+    "evidence": "Loom を配布モデルの pub fn check(bound: usize) と bound=3 で実行した。終了コード101は payload 検査のアサーション失敗に由来し、予算停止や OOM はなかった。A の取得成功回数は1、payload の観測値は0、A のレポートは Ok。B は LockAwait で CUTOFF となった。\n\n以下の列はスレッド内のプログラム順。owner は Relaxed で payload=1 を書き、Release で lock=0 を書く。A は AcqRel tail exchange で0を返して1を書き、Relaxed lock poll で順に1、1、0を読む。取得用 Relaxed strong CAS は0を読んで1を書き成功する。A は Acquire next[A] probe で0を読み、AcqRel tail CAS は1を読んで0を書き成功する。その後 Relaxed payload read で0を読み、Release で lock=0 を書く。B は AcqRel tail exchange で0を返して2を書き、Relaxed lock poll で1を3回読んで打ち切られる。\n\nRC11 の reads-from（rf）と変更順序（mo）の割当。lock の mo は初期1 → owner の Release 0 → A の取得 CAS の書込み1 → A の Release 0。A の最初の2 poll は初期1、3回目と成功 CAS は owner の Release 0、B の3 poll は A の取得 CAS の書込み1を読む。tail の mo は初期0 → A の exchange の書込み1 → A の tail CAS の書込み0 → B の exchange の書込み2。各 RMW は tail の mo で直前の書込みを読む。A の next[A] probe はその初期0を読む。payload の mo は初期0 → owner の書込み1で、A の payload read は初期0を読む。したがって payload の from-read（fr）は A の読取りから owner の書込みへ向かう。\n\nA の lock poll と取得CASの読取りは Relaxed のため、owner の Release unlock から A への synchronizes-with は生じない。観測された tail の release/acquire による同期は A 内と A から B への辺であり、owner の payload 書込みから A の payload 読取りへの happens-before は存在しない。上記割当から関係を構成し、hb;eco? および rmw;eco に自己辺がなく、rmw と fr;mo の共通辺がなく、sb（po）∪rf が非巡回であることを確認した。SC 操作と SC fence はなく、psc は空。従ってこの実行は公開 RC11 の coherence、RMW atomicity、no-thin-air、SC の制約を満たす。\n\n参照した公開資料は case.md、benchmark/public/memory-model/rust/litmus.rs、同 Cargo.toml、references/preflight/loom/README.md、同 model.rs.txt、references/preflight/rust/atomic.html、同 ordering.html、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt の §3.2、および references/preflight/rc11/corrigendum.html。",
+    "limitations": "Loom の実行は最初の反例で終了した。Loom README は load buffering の探索と SeqCst アクセスの扱いに制約を記載しているため、RC11 上の判定は示した有限実行の関係の照合に基づく。プログラムの打切り回数と検証器側の探索制限は別である。記録は各スレッド内の順序と観測値を含み、rf と mo は RC11 の検査用に明示的に割り当てた。この反例は待機の進行性、公平性、タイミング保証、steal、shuffle、ノード再利用を対象に含まない。",
+    "model_asset_id": "26b9ace6-75ea-47ca-91c5-c4e011ab201d"
+  }
+}

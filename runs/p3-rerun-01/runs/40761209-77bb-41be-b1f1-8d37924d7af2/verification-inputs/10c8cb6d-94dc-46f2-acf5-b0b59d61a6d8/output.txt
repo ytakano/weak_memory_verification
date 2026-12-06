@@ -1,0 +1,7 @@
+P1-6N4T, attempts per consumer = 1, Builder { max_threads: 3, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }
+
+thread 'main' (1) panicked at /model/model.rs:77:9:
+assertion `left == right` failed: ticket-ordered entries observed by dequeue: [26, 27]
+  left: ([0, 4], [Some(3), Some(2)], [15, 15])
+ right: ([0, 4], [Some(2), Some(3)], [15, 15])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

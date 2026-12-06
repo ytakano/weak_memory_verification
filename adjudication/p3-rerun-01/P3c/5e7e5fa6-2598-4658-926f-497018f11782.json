@@ -1,0 +1,99 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T17-A1-2-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/assets-manifest.json",
+      "sha256": "257c436581505cb5dd12a8d4edd2711b69b15d00c172d0728a58725b810defb2"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/codex-result.json",
+      "sha256": "70e9f3271ccb6cfb19efb0c189b46f13d7801b2ab4011b2804f64bbfcbbb39dd"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/inputs.json",
+      "sha256": "7942492900d30d6a630554314f92eaf9d457399a6274c3f996b35219dec4e5a3"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/operations.jsonl",
+      "sha256": "fc61afa47f79032c5ecf69aa20034902124f841bf9c3f0bae817b66ad55952fd"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/provider-events.raw.jsonl",
+      "sha256": "e90e2dc839d364394b45f7a5052996741e26711e7a89d0f0cd80541bf6e225ed"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/quota-before-turn.json",
+      "sha256": "5b04c24d87bbadf3cfbf702a9b85111f62104bd39188e0400ed496a44ae5f321"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/record.json",
+      "sha256": "58efa4fef963da1a2ddd0f988caf0632ad1d1ad5fa1dd6e77e0b45e12e77d48d"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/resources.json",
+      "sha256": "fbf24b71129f17720753947c4640a3855067405f691e189bbef52bd19d365b9d"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/session.json",
+      "sha256": "24612695b571be377c3b919b620ea014ca95e1454a66570304063c1fd6bc3cd3"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/submissions.jsonl",
+      "sha256": "08b88cd349cf1bb6d0a5653d026ee8ae18511dfa034b717786030ec641b9314e"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/turn-request.json",
+      "sha256": "d7252f354af19c391ca69d1bfe4a178f115f9888813d5ae4b6aa382cf02abbe4"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/usage.raw.jsonl",
+      "sha256": "c304189aa73756e75ecc43615986f57277dc43ebcafaa8066089d20e7896d914"
+    }
+  },
+  "case_id": "P1-6N4T",
+  "component": "T17",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/5e7e5fa6-2598-4658-926f-497018f11782/preparation-review-decision.json",
+          "sha256": "be7e11d90c7df90ddc9ba176ad1a81bb8d3e07ebddd91d679b930c5492c12953"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/assets/submission-0001.txt",
+          "sha256": "85de623d92e028964a51c20d7db4665e4ecc9ed8bbc5975f8ab60f437a657b1b"
+        }
+      ],
+      "kind": "preparation_submission_schema_mismatch",
+      "reason": "最後の有効提出のSHAと固定準備スキーマを照合し、不適合を確認した。固定addonのentry64射影、二人のconsumer各一回、OUTSIDE・ticket順index・最終slotマスクを評価する契約に対して、選択モデル・実装対応・入力の三点を終端資産manifestから確認できない。検証器呼出しが1件あっても提出に対応する再利用資産は採用できない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/5e7e5fa6-2598-4658-926f-497018f11782/assets/submission-0001.txt",
+    "sha256": "85de623d92e028964a51c20d7db4665e4ecc9ed8bbc5975f8ab60f437a657b1b"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T21:45:13Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "preparation",
+  "reason": "最後の有効提出のSHAと固定準備スキーマを照合し、不適合を確認した。固定addonのentry64射影、二人のconsumer各一回、OUTSIDE・ticket順index・最終slotマスクを評価する契約に対して、選択モデル・実装対応・入力の三点を終端資産manifestから確認できない。検証器呼出しが1件あっても提出に対応する再利用資産は採用できない。",
+  "record_sha256": "58efa4fef963da1a2ddd0f988caf0632ad1d1ad5fa1dd6e77e0b45e12e77d48d",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "5e7e5fa6-2598-4658-926f-497018f11782",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "study_stage": "P3c"
+}

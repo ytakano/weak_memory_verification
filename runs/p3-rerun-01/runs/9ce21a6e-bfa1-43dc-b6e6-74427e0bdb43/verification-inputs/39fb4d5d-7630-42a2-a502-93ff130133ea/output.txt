@@ -1,0 +1,4 @@
+
+thread 'main' (1) panicked at /model/model.rs:211:13:
+waiter ID 1: entries=1, valid payload reads=false, status=Ok(()); orders=Orders { owner_payload: Relaxed, owner_unlock: Release, tail_exchange: AcqRel, next_publish: Release, ready_poll: Acquire, lock_poll: Relaxed, lock_cas: (Relaxed, Relaxed), next_probe: Acquire, tail_cas: (AcqRel, Acquire), next_poll: Acquire, ready_publish: Release, payload_read: Relaxed, waiter_unlock: Release }; reports in A/B order=[Report { events: [TailExchange(0), LockPoll(1), LockPoll(1), LockPoll(0), LockCas(Ok(0)), NextProbe(0), TailCas(Ok(1)), Payload(0), Unlock], status: Ok(()) }, Report { events: [TailExchange(0), LockPoll(1), LockPoll(1), LockPoll(1)], status: Err(LockAwait) }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

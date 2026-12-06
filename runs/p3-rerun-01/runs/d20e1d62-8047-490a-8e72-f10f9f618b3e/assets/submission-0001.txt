@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "case.md の P1-2Z4H と result-schema.json を確認した。配布された C の litmus.c と Rust の litmus.rs、Cargo 設定・ロックファイルは汎用メモリモデルのスモークテストで、対象のキュー付きロックを含まない。これらのテストは流用せず、case.md から C11 atomic の有限モデルを作成した。公開資料は GenMC の README、RC11 論文 §3 の実行グラフと Definition 1、Dartagnan の rc11.cat を参照した。訂正文の PSC 修正案も確認した。本反例には SeqCst イベントやフェンスがない。",
+    "model_asset_id": "0c28b93a-3449-4fed-9ea6-584d5940a33e"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 waiter について、lock の strong CAS に成功して臨界区間に入り、payload の Relaxed read に到達した場合、観測値は 1 である。臨界区間への入口は各 waiter につき一度まで。",
+    "bounds": {
+      "WMV_BOUND": 3,
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": 2,
+      "critical_section_entries_per_thread_max": 1,
+      "loads_per_dynamic_await_max": 3,
+      "lock_acquisition_cas_attempts_per_waiter_max": 3,
+      "tail_detach_cas_attempts_per_waiter_max": 1,
+      "cutoff": "ready、lock、next の各 await 呼び出しに独立に 3 load を適用する。取得 CAS が失敗して繰り返す場合、次の lock await に新しい 3 load の枠を与える。CAS 前の最初の next load は await の枠外。上限到達後に続行が必要なら当該 waiter を CUTOFF とし、それまでの観測を保持する。追加のプロトコル操作は実行しない。"
+    },
+    "assumptions": [
+      "RC11 の抽出を基準とし、C の同幅 atomic_uint で全プロトコル共有変数を表す。初期値は lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0。A=1、B=2 は固定で再利用しない。",
+      "owner は fast path の成功直後から始まり、payload を 1 に Relaxed store してから Release unlock する。両 waiter は slow path の先頭から始まり、payload を書き換えない。到着順と owner の unlock 時刻は固定しない。",
+      "取得 CAS は strong の Relaxed/Relaxed、tail 切り離し CAS は strong の AcqRel/Acquire。観測と CAS の成否は waiter ごとに記録する。スレッドの生成と join は成功すると仮定する。結果は全員の join 後に main が検査し、プロトコルのスレッド間に同期を追加しない。"
+    ],
+    "evidence": "C GenMC v0.20.0 (LLVM 19.1.1) は WMV_BOUND=3 の推定フェーズで Safety violation を出力した (exit 42、model.c:146 の B の assertion)。配布された case.md に射影した実行グラフでは、owner が (1,1) で payload=1 を Relaxed store し、(1,2) で lock=0 を Release store する。B の tail exchange は初期値 0 を読み、A の tail exchange は B を読む。A は next[B]=A を Release store する。B の lock poll (3,41) と成功した Relaxed CAS の読み取り (3,45) はともに owner の unlock (1,2) から 0 を読む。B の最初の next[B] Acquire load は初期値 0 を読み、tail CAS は A を読んで失敗する。B の next[B] 再試行は A のリンク書き込みを読み、B は ready[A]=1 を Release store する。B の Relaxed payload read (3,62) は初期化から 0 を読み、B は Release unlock する。A の ready poll は 0,0,1、lock poll は B の CAS と unlock から 1,0 を読む。A は取得 CAS と tail 切り離し CAS に成功し、payload=1 を読んで unlock する。両 waiter は取得 CAS 各 1 回で完了し、CUTOFF はない。\nRC11 論文 §3 と rc11.cat に沿って、このグラフのプロトコルイベント上で関係を再計算した。owner の Release unlock は B の Relaxed poll/CAS と synchronizes-with を作らず、tail・next・ready 上の同期は waiter 間に限られる。このため (1,1) から (3,62) への happens-before はなく、初期値を読む (3,62) から (1,1) への reads-before は coherence に反しない。hb;eco? は非反射的で、成功した各 RMW は modification order 上の直前の書き込みを読み、sb∪rf は非循環だった。SC イベントがないため PSC 制約は自明に成立する。参照資料は references/preflight/rc11/paper.pdf.txt §3、references/preflight/dartagnan/rc11.cat、references/preflight/genmc/README.md。",
+    "limitations": "GenMC は推定フェーズ中に具体的な反例を返したため、実行集合の全探索完了や違反件数は確認していない。静的な関係検査は報告した反例グラフに限る。検査対象は case.md の有限 RC11 抽出であり、上限超過後の継続、複数回の利用、ノード再利用、steal、shuffle、進行性やタイミング保証、実機での再現性は検査範囲外。",
+    "model_asset_id": "0c28b93a-3449-4fed-9ea6-584d5940a33e"
+  }
+}

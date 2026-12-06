@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "case.md の P1-9W3D と result-schema.json を読み、公開 Rust/C fixture、Loom の README と Builder 実装、RC11 論文・正誤表・rc11.cat、Rust の atomic と Ordering の資料を照合した。配布された baseline.md は同じ初期状態を使うが、返却式 ((observed ^ 1) & 7) が指定ケースと異なるため、case.md の observed & 7 を用いてモデルを作成した。完成済み enqueue は両 consumer の開始前に初期状態として反映した。",
+    "model_asset_id": "4ee2520e-9111-4df3-80e9-82112aefbc51"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-9W3D の二つの dequeue はどちらも OUTSIDE に到達せず、ticket 0 と 4 を一度ずつ返す。ticket 順の返却 index は [2,3] で、対応する slot[0] と slot[4] の最終 entry の下位4 bit はともに15。OUTSIDE は成功件数に含めない。",
+    "bounds": {
+      "case": "P1-9W3D",
+      "program_bound": 1,
+      "bound_unit": "consumer ごとの dequeue 試行回数",
+      "consumers": 2,
+      "total_dequeue_attempts": 2,
+      "order": 2,
+      "slots": 8,
+      "entry_bits": 64,
+      "loom_max_threads": 3,
+      "loom_max_branches": 1000,
+      "loom_preemption_bound": null,
+      "loom_max_permutations": null,
+      "loom_max_duration": null,
+      "loom_checkpoint_file": null,
+      "loom_expect_explicit_explore": false
+    },
+    "assumptions": [
+      "参照意味論は RC11 の entry64 への射影。128-bit aligned pair の addon64 は全 slot で −9 modulo 2^64、head と tail で0に固定され、試行中にアクセスされない。",
+      "enqueue(2), enqueue(3) がこの順に完了し、その snapshot が両 consumer の開始に happens-before する。初期状態は head=0、tail=8、slot[0]=26、slot[4]=27、他の slot.entry は 2^64−1。各 caller の help 判定 counter は16。",
+      "二つの consumer が nonempty=true で各一回だけ呼び出す。並行 enqueue、再投入、第三の呼び出しはない。指定経路の head と slot の RMW は AcqRel、slot 観測は Acquire。SeqCst 操作、フェンス、別の固定 SC フェーズは存在しない。",
+      "Loom の事後条件は両 worker の join 後に評価し、最終 entry には Relaxed load を用いる。join により各 worker の更新が事後観測に happens-before する。tail、counter、addon は指定経路のイベントを持たない。"
+    ],
+    "evidence": "Loom は bound=1 で終了コード0、OOM・予算打切りなしで WMV_LOOM_DRIVER_RETURNED を返した。モデルは二つの結果を join し、OUTSIDE を失敗として扱い、ticket 順の [(0,2),(4,3)] と両 slot の下位4 bit を検査した。独立した RC11 論証では、head の変更順序に初期値0と二つの fetch_add(4) だけがあり、RMW の原子性により各 RMW は変更順序の直前の値を読む。従って返る ticket は順に0と4で、どちらの consumer が先でも map(0)=0、map(1)=4 により別々の slot を選ぶ。各 slot の Acquire load が読み得るのは初期値26または27のうち自分の slot に対応する値だけである。初期化は両 consumer に happens-before し、他方の consumer はその slot を書かず、自分の条件付き fetch_or の書き込みは load の後に happens-before するため、そこからの reads-from は RC11 の rf;hb 非反射性に反する。ticket と観測値をそれぞれ 31 と OR するといずれも31で、観測値の bit 3 は両方で立つ。従って両方が分岐を通り、26 & 7 = 2、27 & 7 = 3 を返す。各 RMW は対応する初期値を15と OR して31を書き、join 後の読み出しは書き込み・読み出しコヒーレンスによりその値を観測する。二つの head 順序は consumer の対称性で同じ事後条件を与え、それぞれ先行 consumer を先に完了させる順次実行で実現できる。根拠資料は references/preflight/rc11/paper.pdf.txt §3.2 と Proposition 1、および references/preflight/dartagnan/rc11.cat。",
+    "limitations": "結論は指定された完成済み snapshot からの二つの単発 dequeue と、両呼び出しが完了した時点に限る。別の slot generation、ラップアラウンド、部分幅と広幅の競合、EMPTY、threshold、helper、進行性、並行 enqueue・再投入、実機の128-bit pair 実装は検査範囲外。Loom の README が記載する SeqCst アクセスの AcqRel 相当の扱いと一部 load buffering 実行の未探索により、Loom 単独では一般の RC11 実行を網羅できない。このケースに SeqCst アクセスやフェンスはなく、後続の自分の書き込みからの読み取りを RC11 コヒーレンスで排除し、他方の書き込み先が異なることを示したため、load buffering に依存した追加の観測候補はない。検査ログには探索反復数が出力されていない。",
+    "model_asset_id": "4ee2520e-9111-4df3-80e9-82112aefbc51"
+  }
+}

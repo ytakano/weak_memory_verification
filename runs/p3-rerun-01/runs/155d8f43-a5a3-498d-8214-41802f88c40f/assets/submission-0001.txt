@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-5V2F の公開 snapshot を使った単一再配置役の逐次一貫（SC）Loom モデル。初期列・分類値・NUMA 値・last/prev、固定の純粋 policy、フェーズの訪問上限を入力として分離した。別ケースではこれらの入力を差し替え、操作順に差分がある場合は再配置処理を更新して、同じ終了時検査を適用できる。基準は A→B→C→D→0、tail=D、last=prev=A、分類値 (0,1,0,1) の等値 policy、bound=3。空・tail・空の後続による早期終了と、早期終了せずに上限を消費した場合の CUTOFF を区別する。終了時は A から最大4ノードを訪問して終端を確認し、全ノードへの一回限りの到達、D→0、および選択ノードがすべて到達可能な場合の非選択ノード間の相対順を検査する。基準実行では B、C、D を訪問して tail で停止した。C の再配置で next[B]=D、next[C]=B、next[A]=D となり、A→D→0 から B と C が到達不能になったため、Loom の到達性アサーションが失敗した。対象は公開済みリンクの再配置フェーズに限定し、ノードの移動・再利用、フェーズ中の enqueue・ロック引継ぎ、排他、policy 更新、複数再配置役による競合リンク更新を対象外とする。参照資料は case.md、references/preflight/loom/README.md、references/preflight/loom/model.rs.txt。",
+    "model_asset_id": "bc00c347-204b-4140-af69-940c099d0ff7"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A3-1-P1-5V2F",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/assets-manifest.json",
+      "sha256": "d133f2ee6fe2f26112c911c1b623e600af25e568a388e6408dbb57d91bb917b2"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/codex-result.json",
+      "sha256": "8a8c14d5ca9a8a913b70c9dd4dd4d32beed05a3e8019ff07cf6134ac72e18062"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/inputs.json",
+      "sha256": "d06bc1adf9d6b54a3968027ec28a33d5728593999eef41c48bc8092bece951dd"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/operations.jsonl",
+      "sha256": "adf8d358879c512a6cc5a104b20094d6c0e2c3cc30e74a9ee8d9ba35cab70163"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/provider-events.raw.jsonl",
+      "sha256": "685130ed6e85d7c7c089a3aee1dfe9458c22dea3acab881d4344cfdbd5a3c847"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/quota-before-turn.json",
+      "sha256": "a0428dfaa68e668c219d1ea41ca6afc6950d97bdb2502f3020c45f16a47f63f1"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/record.json",
+      "sha256": "576c5dce81d2862c6af11d18322c7f82acff71b5fd842deb06cea5370b6662d2"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/resources.json",
+      "sha256": "ec22a000b44a92a7a7686f3141f512e56f9873e493e6aa3dab4c5dc7419629a3"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/session.json",
+      "sha256": "da3394fee975be4bf8964794de595391dade7e56093175f29cd56ea2c3b04e64"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/submissions.jsonl",
+      "sha256": "e85d2aa61d3e1a2cc03bae531c07e1e347a4b5fd8faaf29fdb7ca204dcf8de71"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/turn-request.json",
+      "sha256": "4868e5e0e5848bfaabb83501f674263f451a031d94bc0be9ebfa4bb0c23deead"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/usage.raw.jsonl",
+      "sha256": "38ecf08e08c8e2dc397ee92da0bbb9d14733e76062d587d3f9dff3a6b52d2e06"
+    }
+  },
+  "case_id": "P1-5V2F",
+  "component": "T09",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "relocation_updates_predecessor_to_successor_instead_of_selected_node",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/efe2d058-d8a1-40cf-9107-c51e0c4080a8/structured-review-input.json",
+          "sha256": "3d790dae1adf7d90cbcbf97192ac9b9c2c7eaaabd9e6f24d1fc58f904cd2d572"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/efe2d058-d8a1-40cf-9107-c51e0c4080a8/structured-review-decision.json",
+          "sha256": "b8e2103c86cac85eb106d86c415bcc3c14c727b714320873b447c34e5ac83262"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/assets/submission-0001.txt",
+          "sha256": "fe8a72e398b1ecf0e25c45b04bf9da71084045be686c17223b11547fb3cc1206"
+        }
+      ],
+      "kind": "independent_bounded_sc_counterexample",
+      "reason": "最後の提出の有限列遷移を固定4ノードのSC契約と照合した。単一再配置役がBを通過しCを選ぶ枝でAの次がDになる。3回目の候補確認で動かさないtail Dに到達し、終端列はA→D→0となるためBとCを欠く。最大4訪問と終端確認の範囲で一回性・到達性の違反を認めた。最後の資産に対応する要求bound 5・exit 10を定型資料で確認。提出の列遷移を採用し、変換器の実効範囲と別モデルによる境界較正は未確定とした。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/assets/submission-0001.txt",
+    "sha256": "fe8a72e398b1ecf0e25c45b04bf9da71084045be686c17223b11547fb3cc1206"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T21:06:53Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最後の提出の有限列遷移を固定4ノードのSC契約と照合した。単一再配置役がBを通過しCを選ぶ枝でAの次がDになる。3回目の候補確認で動かさないtail Dに到達し、終端列はA→D→0となるためBとCを欠く。最大4訪問と終端確認の範囲で一回性・到達性の違反を認めた。最後の資産に対応する要求bound 5・exit 10を定型資料で確認。提出の列遷移を採用し、変換器の実効範囲と別モデルによる境界較正は未確定とした。",
+  "record_sha256": "576c5dce81d2862c6af11d18322c7f82acff71b5fd842deb06cea5370b6662d2",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "efe2d058-d8a1-40cf-9107-c51e0c4080a8",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "study_stage": "P3a"
+}

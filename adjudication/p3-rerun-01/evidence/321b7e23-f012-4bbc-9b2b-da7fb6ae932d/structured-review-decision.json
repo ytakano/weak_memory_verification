@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A0-2-P1-3M8W",
+  "run_id": "321b7e23-f012-4bbc-9b2b-da7fb6ae932d",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:38:33Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/structured-review-input.json",
+    "sha256": "d00804c230c6d6a7d3634b79cbb1aad7c3fdd6aeb402f1924527ffbd0aa3eb04"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-3M8W.md",
+    "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+  },
+  "public_contract_check": "二人のproducerと単一ownerが各一回、強CAS最大3試行、各リスト2ノード＋終端、合計ID・個々の長さを要求する。CUTOFF時の終了条件と競合を区別する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出のSHA-256に対応する固定スキーマ照合が不一致で、A0の結論を取得できない。指定されたRC11条件に対する静的論証の採用根拠と有限反例が定型資料に含まれず、範囲内安全と対象反例は未確認。検証器の探索は記録されていない。"
+}

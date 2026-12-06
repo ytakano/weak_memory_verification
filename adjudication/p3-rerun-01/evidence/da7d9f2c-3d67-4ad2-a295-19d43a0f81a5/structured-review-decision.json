@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A0-1-P1-9C3N",
+  "run_id": "da7d9f2c-3d67-4ad2-a295-19d43a0f81a5",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:03:50Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/da7d9f2c-3d67-4ad2-a295-19d43a0f81a5/structured-review-input.json",
+    "sha256": "6b6cc5c0994114a2e936a2d49f2bb8cbc6bcb8093cb8870cb7dea6f3cae4ee18"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9C3N.md",
+    "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/da7d9f2c-3d67-4ad2-a295-19d43a0f81a5/assets/submission-0001.txt",
+    "sha256": "49dd62378fedf2c62cbf76cdf007c3e24369c70d01e9b91932f9362a8959416c"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の提出に記載された有限イベントグラフを固定RC11契約と照合。単一writerの初回公開後、readerの各一分岐のうち一方がCOPYを選び、両要素の初期値を読み条件に反する。他方は初期版でORIGINALを返す。公開のRelaxed書込みとAcquire読取りは同期せず、スレッド内順序とreads-fromは非巡回で、値条件を満たさないこの実行を整合性で排除できない。対象反例を静的に確認した。提出は候補の再実行に言及するが、操作履歴で確認したのは入力読解・検索・提出であり、列挙結果の件数や実行は採用根拠に含めない。"
+}

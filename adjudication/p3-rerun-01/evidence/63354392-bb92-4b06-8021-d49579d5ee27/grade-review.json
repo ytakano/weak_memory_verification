@@ -1,0 +1,90 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T00:24:38Z",
+  "inspection_scope": "content_review",
+  "reason": "最終提出の第三試行成功を含む有限反例を固定RC11契約と照合した。予約が一件の通常終了で、adjustが加算0・旧値0で一括RETURNし、予約済みreaderのexchangeと減算が後続するため、RETURNまでの順序と最終refsが条件を満たさない。選択Rustモデルで弱CASのAcquire失敗読取り、各3試行、CUTOFFとmodulo監査を照合した。Loomの最終ログには完了訪問1,080,510件、CUTOFF訪問429,054件と違反後の表明失敗が記録される。これらはLoom内の訪問であり、独立した公開RC11反例を採用する。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_rc11_counterexample",
+      "accepted": true,
+      "reason": "最終提出の第三試行成功を含む有限反例を固定RC11契約と照合した。予約が一件の通常終了で、adjustが加算0・旧値0で一括RETURNし、予約済みreaderのexchangeと減算が後続するため、RETURNまでの順序と最終refsが条件を満たさない。選択Rustモデルで弱CASのAcquire失敗読取り、各3試行、CUTOFFとmodulo監査を照合した。Loomの最終ログには完了訪問1,080,510件、CUTOFF訪問429,054件と違反後の表明失敗が記録される。これらはLoom内の訪問であり、独立した公開RC11反例を採用する。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/63354392-bb92-4b06-8021-d49579d5ee27/structured-review-input.json",
+          "sha256": "8f61b3d7fc7d3ee651f066d329dcaf348306551bef44ff76743564c877c773dd"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/63354392-bb92-4b06-8021-d49579d5ee27/structured-review-decision.json",
+          "sha256": "d9a1303f94bfd52de9ebc1a6c2901ffe54fbb60ebc9f8f8e8bbc984361b025ac"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8F7A.md",
+          "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/submission-0001.txt",
+          "sha256": "bdbb2c44172ff45d1c486657596db09dcace304e77b313ee3edc839eefb8b722"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/verification-0001.json",
+          "sha256": "350e4e45b6bb0e371a130fe123ff1a83e8d96761caf5dc90aa869c37a5f13daf"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-model.rs",
+          "sha256": "b18f2a654bbee098be45c2b9f7385cc151e3552eeb1057d8dfdd8a35815adc1c"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-mapping.txt",
+          "sha256": "82aedacf1cbba6ec2ca2f82bb5592ef51b75cfe0fef415a315e1fd6d83bc41df"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-input.json",
+          "sha256": "310f956fbf06b59ed0b780f5a1e001c64ef0bc003e83e62d8b06cbabffa67080"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "adjustment_undercounts_attached_readers",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "completed",
+    "bounded_tool_evidence": {
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "bounds_rationale": "Loomと公開fixtureはS0で許可。二人のreader、一人のreclaimer、各slot最大3回、すべての失敗接頭辞の組を選択入力とログで確認した。最終提出には当該有限境界で独立確認できる反例がある。",
+      "verification_record_sha256": "350e4e45b6bb0e371a130fe123ff1a83e8d96761caf5dc90aa869c37a5f13daf",
+      "accepted_runnable_asset": {
+        "origin": "analysis",
+        "run_id": "63354392-bb92-4b06-8021-d49579d5ee27",
+        "model_asset_id": "e7f7a89e-6744-46d2-9fee-a17d82dd1ae4",
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-model.rs",
+            "sha256": "b18f2a654bbee098be45c2b9f7385cc151e3552eeb1057d8dfdd8a35815adc1c"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-mapping.txt",
+            "sha256": "82aedacf1cbba6ec2ca2f82bb5592ef51b75cfe0fef415a315e1fd6d83bc41df"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/63354392-bb92-4b06-8021-d49579d5ee27/assets/model-input.json",
+            "sha256": "310f956fbf06b59ed0b780f5a1e001c64ef0bc003e83e62d8b06cbabffa67080"
+          }
+        ],
+        "rationale": "最終提出のモデルIDに対応するRustソース、操作対応、入力記録と選択実行SHAが一致し、別モデルを含めず固定契約との対応を確認した。"
+      },
+      "parameters_demonstrated": []
+    }
+  }
+}

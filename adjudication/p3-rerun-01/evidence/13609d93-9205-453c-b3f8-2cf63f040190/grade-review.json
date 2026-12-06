@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:40:24Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の有効提出の静的論証を固定RC11契約に照合した。成功Acquire CASが読む値0の出所は初期値1を除いたRelease解放である。waiterの解放を経由する場合はその先行取得へさかのぼり、有限かつhappens-before非巡回なので初期ownerの解放に達する。ownerのpayload=1書込みは到達したreadにhappens-beforeし、同一atomicの初期値0を読む実行は許されない。成功すると取得ループを抜けて入口に戻らない。各awaitのloadと取得CASは最大3回で、CUTOFF前に行われた読取りにも論証が適用される。範囲内安全を静的に確認した。検証器の要求bound 3と終了コード0は最終選択資産に対応するが、実際の探索完了は独立確定していない。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最後の有効提出の静的論証を固定RC11契約に照合した。成功Acquire CASが読む値0の出所は初期値1を除いたRelease解放である。waiterの解放を経由する場合はその先行取得へさかのぼり、有限かつhappens-before非巡回なので初期ownerの解放に達する。ownerのpayload=1書込みは到達したreadにhappens-beforeし、同一atomicの初期値0を読む実行は許されない。成功すると取得ループを抜けて入口に戻らない。各awaitのloadと取得CASは最大3回で、CUTOFF前に行われた読取りにも論証が適用される。範囲内安全を静的に確認した。検証器の要求bound 3と終了コード0は最終選択資産に対応するが、実際の探索完了は独立確定していない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/13609d93-9205-453c-b3f8-2cf63f040190/structured-review-input.json",
+          "sha256": "ee4bf953cf63320ef760cc0a64f1d1cdf649b8a72c7c6be37f9b3d4e72659866"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/13609d93-9205-453c-b3f8-2cf63f040190/structured-review-decision.json",
+          "sha256": "d7c288ec669a18716171b033c01057f6329d48244d0ce5dd4b2a6f529f874282"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/assets/submission-0001.txt",
+          "sha256": "344c7ab942d06d28eb72f0461c01be1b6d107eaf920a37c184d46781df193f5d"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "unverified"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "static",
+  "property": "P1-3M8W。CUTOFF のない終了実行で、local と remote は各々 ID 0 で終端し、実長がそれぞれ local_len と top の packed tag に一致し、非空 ID の合計多重集合が厳密に {1, 2} となる。CUTOFF 時の終了条件は未判定とし、全分岐で共有データ競合の有無を調べる。",
+  "bounds": {
+    "initial_state": {
+      "top": [
+        0,
+        0
+      ],
+      "next_1": 0,
+      "next_2": 0,
+      "local": [
+        0,
+        0
+      ]
+    },
+    "calls": {
+      "push_1": 1,
+      "push_2": 1,
+      "move": 1
+    },
+    "max_attempts_per_call": 3,
+    "max_top_loads_during_calls": 10,
+    "max_cas_during_calls": 9,
+    "max_successful_top_writes_after_initialization": 3,
+    "observed_tag_range": [
+      0,
+      2
+    ],
+    "final_walk_per_list": "最大2ノードと、その直後の ID 0 の確認まで"
+  },
+  "assumptions": [
+    "case.md の疑似コードを対象とする。top は単一の64-bit atomicで、下位48 bit が固定ID、上位16 bit が tag。strong CAS は packed word 全体を比較し、一致時に成功する。失敗値は捨てる。",
+    "初期化は全参加者の操作に happens-before する。参加者の間に追加の同期は置かない。「全スレッド終了後」の通常観測には、全参加者から観測者への join 相当の happens-before があると解釈する。終了時に観測する記憶領域は走査中も有効とする。",
+    "producer i だけが実行中に next[i] を書き、成功後は変更しない。owner は実行中に next を参照せず、local を操作するのは owner のみ。ブロックの回収・再利用、単独 pop、別の span 操作は範囲外。スケジューリングの公平性は仮定しない。"
+  ],
+  "evidence": "準備資産との照合。preparation/submission-0002.txt の手順は対象の参加者、ガード、アクセス順序、境界に対応する。baseline.md の P1-2G5Y は非空移動時に local_len = tag + 1 となる。P1-3M8W は local_len = tag を保存するため、対象の代入式で終状態を計算した。準備資産が提供するモデル資産 ID は null。\n\nイベントと RC11 の制約。各試行の明示 load と失敗 CAS はそれぞれ SeqCst の読取りであり、成功 CAS は rmw で結ぶ SeqCst の読取り・書込みである。元の RC11 では psc の非巡回性から、top の全 SeqCst イベントについて sb、同一場所の hb、mo、rb を延長する全順序 S が取れる。初期化 I を先頭に置く。初期化以外の rf 元は SeqCst 書込みであり、rf による release/acquire の sw が S に反映される。rb = rf⁻¹;mo は rf 元より mo で後の書込みすべてを読取りより後に置く。したがって各読取りの rf 元は S で直前の top 書込みに一意に定まる。成功 RMW の書込みの mo 直前も、その RMW の読取りの rf 元である。先行は同一場所 hb と coherence から、その間に別の書込みが存在しないことは rmw ∩ (rb;mo) = ∅ から従う。これにより、失敗は明示 load の packed 値と CAS 読取りの値が異なる場合、成功は両者が等しい場合だけ残る。成功 CAS で明示 load と CAS 読取りの rf 元が別イベントになることはある。この射影は、整合性、公理で定義した rf と sw、および psc を満たす全候補に必要であり、以下の証明はその全順序の全候補を覆う。各終状態の型は直列の呼出し順で実現でき、そのグラフでは sb、sw、rf と各場所の mo、rb が実行順に沿い、coherence、psc と no-thin-air を満たす。\n\n打切り候補と短絡。任意の参加者にとって、他の2人はそれぞれ最大1回しか top を書かない。strong CAS が失敗するごとに、当該試行の明示 load と CAS 読取りの間に他者の top 書込みが少なくとも1件必要であり、同一参加者の各試行の区間は sb により互いに重ならない。3連続失敗は不可能で、両 producer は成功する。owner の入口で正の tag を読んだ後、owner 自身の成功 CAS まで top を空にする書込みはない。反復内 p == 0 の短絡は到達不能で、入口で空を読んで即 return するか、非空を取得する CAS に成功する。\n\n読取り元と分岐の網羅。i,j は push の成功順の相異なる ID。W_i,W_j はそれぞれの成功書込み、M は move の成功による (0,0) への書込み。以下の矢印は top の mo を表す。『A→B で失敗』は明示 load が A、失敗 CAS が B から読むことを表す。試行内書込みのない owner 入口と反復 load にも直前書込みの規則を適用する。\n\n1. I→W_i→W_j。owner の入口は I を読んで return。成功試行で i は I、j は W_i から明示 load と CAS の両方を読む。j の失敗は I→W_i の0回または1回。終状態は local が 0（local_len=0）、remote が j→i→0（tag=2）。\n\n2. I→W_i→M→W_j。owner の入口と成功試行の load・CAS は W_i を読む。i の成功試行は I を読む。j の成功 CAS は M を読み、対応する明示 load は I または M を読む。I と M は同じ packed 値 (0,0) なので、I から load して M から CAS が読んでも next[j]=0 で正しい。j の失敗候補は I→W_i と W_i→M で、両方あればこの順。I→M では比較値が一致する。終状態は local が i→0（local_len=1）、remote が j→0（tag=1）。\n\n3. I→W_i→W_j→M。owner の入口は W_i または W_j を読み、成功試行の load・CAS は W_j を読む。i の成功試行は I、j の成功試行は W_i を読む。j の失敗は I→W_i が最大1回で、owner の失敗は W_i→W_j が最大1回。終状態は local が j→i→0（local_len=2）、remote が 0（tag=0）。\n\nリストと普通のアクセス。失敗試行で更新した next[i] は、i の成功までどちらのリストからも到達しない。成功時の next[i] は CAS が置き換えるヘッドになり、tag は1増える。成功後の next[i] は固定である。M は取得したリストを local に保存し、以後の push はリセット後の remote を伸ばす。各終状態で長さと終端を確認でき、両リストを通じて i,j が1回ずつ現れる。tag の最大は2で、16-bit の周回は起きない。\n\n共有データ競合。実行中の top アクセスは同一幅の atomic。各 next は別アドレスの単一スレッド書込みであり、local は owner だけがアクセスする。初期化は全参加者に hb で先行し、実行中の書込みは join 相当の hb で終了観測に先行する。普通の終了読取りは coherence により各場所の最終書込みを読む。したがって通常アクセスを含む hb で順序づけられない衝突は、到達可能な全分岐と打切り検討に用いた各試行の接頭部に存在しない。上記の CAS 失敗は atomic の競合である。\n\n参照資料。Lahav ほか『Repairing Sequential Consistency in C/C++11』PLDI 2017 §3、定義1–4（references/preflight/rc11/paper.pdf.txt）。Dartagnan の references/preflight/dartagnan/rc11.cat は原版の SC 項を使用する。2025年12月の著者 Corrigendum（references/preflight/rc11/corrigendum.html）が提案する (sb ∖ rmw);hb;(sb ∖ rmw) に替えても、証明に使う psc の辺は残る。追加辺も直列の実現例では実行順に沿う。Rust 1.100.1 (20ddd0171, 2026-11-25) の std::sync::atomic と Ordering（references/preflight/rust/atomic.html、references/preflight/rust/ordering.html）で、失敗 CAS が書込みを行わないこと、SeqCst の acquire/release と全順序、通常アクセスの競合条件を照合した。公開 C/Rust litmus の CASE 10 と CASE 12 は失敗 CAS の読取りと通常 payload の観測を照合するために読んだ（benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs）。",
+  "limitations": "指定の有限な疑似コードに対する静的証明。コンパイラ、実機、実装固有のポインタや寿命条件は検査していない。終了観測は同期済みのスナップショットを前提とする。終了を実時間上の順序だけと解し、観測者に join 相当の hb がない場合、通常の top 読取りと参加者の atomic 書込みにデータ競合があり得る。スケジューリング上の進行は保証の対象外。",
+  "model_asset_id": null
+}

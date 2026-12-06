@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3b",
+  "version": "v2",
+  "status": "not_accepted",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at": "2026-12-06T02:15:24Z",
+  "candidate": {
+    "path": "runs/p3-rerun-01/P3b/revision/candidate.json",
+    "sha256": "c8b4fdc772c5f4daa276f94f7576d38eceb32e441944e192bde88fd252cf811a"
+  },
+  "tested_v1_release": {
+    "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+    "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444"
+  },
+  "v2_authoring": {
+    "run_id": "e664ac6e-61d8-4077-92a5-4d6ba04e3779",
+    "record": {
+      "path": "runs/p3-rerun-01/P3b/revision/record.json",
+      "sha256": "1691c9ef35e0b4fcc4e198650a6887a5d67d1d45fdef314e46cef7e2e3980fa3"
+    },
+    "inputs": {
+      "path": "runs/p3-rerun-01/P3b/revision/inputs.json",
+      "sha256": "1d2b3c3fadf2b68657a3fcf99e05cd946557c121d06d57f58185bcaa88be66e5"
+    },
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "subject_sha256": "a8385679860328f4cb75765007326a3cbfd34b300006ff1440375e17ca23820e",
+    "final_submission": {
+      "path": "runs/p3-rerun-01/P3b/revision/attempts/0001/assets/submission-0001.txt",
+      "sha256": "c8b4fdc772c5f4daa276f94f7576d38eceb32e441944e192bde88fd252cf811a"
+    },
+    "usage": {
+      "last_observed_tokens": 267634,
+      "total_tokens": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "elapsed_seconds": 102.83494402095675,
+      "trial_cpu_seconds": 1.081923,
+      "tool_cpu_seconds": 0.0013324689999993922,
+      "peak_memory_bytes": 65875968,
+      "trial_peak_coverage": "complete"
+    },
+    "registered_limits": {
+      "token_limit": null,
+      "elapsed_seconds": null,
+      "tool_cpu_seconds": null,
+      "memory_bytes": 17179869184,
+      "swap_limit_bytes": 0
+    }
+  },
+  "v2_independent_review": {
+    "run_id": "9b1ecc54-7bf1-483f-8a0d-a8bb44e902a4",
+    "record": {
+      "path": "runs/p3-rerun-01/P3b/revision-review/record.json",
+      "sha256": "a3f5baab19de919368ae51de0c30497b610fafe32c1adbb64a5b2e28a3b324a3"
+    },
+    "inputs": {
+      "path": "runs/p3-rerun-01/P3b/revision-review/inputs.json",
+      "sha256": "5b905cbea175e54ed33472a236de29fce340b27d227df39777f8e8a955a4d229"
+    },
+    "stop_reason": "INFRASTRUCTURE_ERROR",
+    "stop_trigger": "unavailable_builtin",
+    "subject_sha256": "c8b4fdc772c5f4daa276f94f7576d38eceb32e441944e192bde88fd252cf811a",
+    "final_submission": null,
+    "usage": {
+      "last_observed_tokens": 142330,
+      "total_tokens": null,
+      "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+      "elapsed_seconds": 42.25522705167532,
+      "trial_cpu_seconds": 0.86945,
+      "tool_cpu_seconds": 0.0009461239999999371,
+      "peak_memory_bytes": 63012864,
+      "trial_peak_coverage": "complete"
+    },
+    "registered_limits": {
+      "token_limit": null,
+      "elapsed_seconds": null,
+      "tool_cpu_seconds": null,
+      "memory_bytes": 17179869184,
+      "swap_limit_bytes": 0
+    },
+    "verdict": null
+  },
+  "observation_sources": {
+    "P3a": {
+      "path": "adjudication/p3-rerun-01/P3a-public-observations.json",
+      "sha256": "4382831b10c9cd9d343091ce2ef97cdc36810ddacc9981fe605938c05bb653ad"
+    },
+    "P3c": {
+      "path": "adjudication/p3-rerun-01/P3c-public-observations.json",
+      "sha256": "8b6d6a22920f2162e4f683da1bf71c834d01b45c0a44ce037657b045fc242d68"
+    }
+  },
+  "method_comparison": {
+    "A0": {
+      "v1_body_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+      "v2_body_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+      "delivery_bytes_changed": false,
+      "references_changed": false,
+      "changed_procedure_steps": []
+    },
+    "A1": {
+      "v1_body_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+      "v2_body_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+      "delivery_bytes_changed": false,
+      "references_changed": false,
+      "changed_procedure_steps": [
+        "A1-06"
+      ]
+    },
+    "A2": {
+      "v1_body_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+      "v2_body_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+      "delivery_bytes_changed": false,
+      "references_changed": false,
+      "changed_procedure_steps": [
+        "A2-07"
+      ]
+    },
+    "A3": {
+      "v1_body_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+      "v2_body_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+      "delivery_bytes_changed": false,
+      "references_changed": false,
+      "changed_procedure_steps": [
+        "A3-06"
+      ]
+    }
+  },
+  "public_inputs_validation": "両役割の13点について固定一次資料・派生PDF・S0/S1公開観察行と、当該役割の候補SHAを収録した許可リストに一致。別の履歴、独立したrun ID、固定の無上限設定を確認。候補の形式、手法別許可操作と出典は既存の方法検査を通過した。",
+  "unmet_requirements": [
+    "別履歴の無編集点検は基盤障害 unavailable_builtin で停止した。固定の受入入口に必要な REVIEW_COMPLETED と候補SHAに対応する最終verdictが得られていない。",
+    "A1-06・A2-07・A3-06の開発用手順には改訂観察を反映したが、配布の元になるbodyと一次資料参照は4手法ともv1と一致する。実際に読むSKILL.mdに、採用した実行と探索終了状態の記録手順は増えていない。"
+  ],
+  "main_skill_candidate": {
+    "version": "v1",
+    "reason": "正式に受入・配布済みでP3c全72件に読込が結び付くv1を、本評価の候補として維持する。v2の本評価採用根拠は未達。"
+  },
+  "freeze_status": {
+    "status": "held",
+    "reference": {
+      "path": "adjudication/p3-rerun-01/P3c-freeze-hold.json",
+      "sha256": "d9ea46514e48b452e24a05a3b31edffaa8d63af5e62c9a235eaec8a1b58fd5e3"
+    }
+  }
+}

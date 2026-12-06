@@ -1,0 +1,98 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-8F7A。各 RETURN(b) に初期 X 保有者2名の slot exchange が happens-before し、RETURN は高々1回。CUTOFF なしで全員が終了すると RETURN は厳密に1回、refs=0、X/Y/Z は同一コールバックで返還される。CUTOFF では既出 RETURN の条件を検査し、終了時の条件は未判定として扱う。",
+    "bounds": {
+      "case_id": "P1-8F7A",
+      "memory_model": "配布 rc11.cat、Dartagnan target=c11",
+      "readers": 2,
+      "reclaimers": 1,
+      "leaves_per_reader": 1,
+      "retires": 1,
+      "batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "slot_scan_order": [
+        0,
+        1
+      ],
+      "max_weak_cas_attempts_per_slot": 3,
+      "max_weak_cas_attempts_total": 6,
+      "refs_bits": 64,
+      "WMV_BOUND": 4,
+      "input": "C11 atomics/pthread → LLVM の /work/translated.ll → Dartagnan C11",
+      "translated_sha256": "987480e0e5056db444669b60c7f857ed8726ddd3d2fd8fe211352094044f09ce",
+      "model_source_sha256": "e93e01adfb55c0a5942d44583ee8dcb510ede6ed528ca4b30e081563a84ca7c4",
+      "model_mapping_sha256": "847edf4f1ac7b3729940206dbcca3dc6ff8451897e5e6d592746f04da4cfffe8",
+      "verifier_git_commit": "0d5699085d91bca932d20e535e6f9aabb31732ed",
+      "loops_detected": 2,
+      "effective_unroll_by_scan": [
+        4,
+        4
+      ],
+      "loop_log_rows": [
+        "481,4,@model.c#71",
+        "582,4,@model.c#71"
+      ],
+      "workers_plus_audit": 4,
+      "aggregate_result": "FAIL, exit 10, program specification violation, model.c:162 assert(returns == 1)",
+      "cutoff_terminal_status": "UNCLASSIFIED",
+      "cutoff_reachable_at_scan_indices": [
+        0,
+        1
+      ],
+      "checks": {
+        "return_hb": {
+          "model_asset_id": "2df5366b-7f69-4b8d-b21f-8362ab82c8b7",
+          "result": "FAIL",
+          "assertion": "157"
+        },
+        "noncutoff_exact_once": {
+          "model_asset_id": "95e9a351-6ad9-4574-b946-79688a7c186f",
+          "result": "FAIL",
+          "assertion": "162"
+        },
+        "noncutoff_final_refs": {
+          "model_asset_id": "1619ddb9-767a-4546-b87b-ae171a678e72",
+          "result": "FAIL",
+          "assertion": "165"
+        },
+        "at_most_once_whole_batch_and_cutoff": {
+          "model_asset_id": "1093af13-7e99-4cb6-947a-42e572c8ff41",
+          "result": "PASS"
+        },
+        "third_success_both_slots": {
+          "model_asset_id": "5817bcda-2cf1-46f5-84a7-33c924f9c70d",
+          "result": "FAIL",
+          "probe": "意図した到達性アサーションの失敗",
+          "assertion": "119"
+        },
+        "third_failure_zero_second_slot": {
+          "model_asset_id": "8bb8b480-1e93-4991-9678-1611746c0663",
+          "result": "FAIL",
+          "probe": "意図した到達性アサーションの失敗",
+          "assertion": "123"
+        },
+        "third_failure_zero_first_slot_skips_second": {
+          "model_asset_id": "63e709bb-722e-463e-aef0-eaad09e54f52",
+          "result": "FAIL",
+          "probe": "意図した到達性アサーションの失敗",
+          "assertion": "127"
+        }
+      }
+    },
+    "assumptions": [
+      "固定 arena の記号 X/Y/Z。X は新規取得経路から切り離され、初期の2 reader が保持する。各専用 slot は ACTIVE=1、非参加は0、attachment は slot ごとに2と3。初期 refs=0。",
+      "C11 の SeqCst exchange、Acquire load、成功 AcqRel・失敗 Acquire のネイティブ weak CAS。比較値は失敗時の実観測値で更新し、spurious failure を許す。各 slot の成功は高々1回。3回目の成功は採用し、3回目の失敗は更新値が0でも CUTOFF とする。",
+      "refs は uint64_t の剰余演算。加算値は max(0,count−1)。0 を加える場合も AcqRel RMW を実行する。",
+      "RETURN は worker 自身のログに X|Y|Z のマスクを一度記録するイベント。各ログは所有 worker のみが書き、main は全 join 後にだけ読む。join から各 RETURN に至る inter-worker HB 辺は加えない。"
+    ],
+    "evidence": "準備資産 model_asset_id=0b669990-11a6-4218-8f65-8b3b0f22088b の input・mapping・C ソースを baseline.md と照合した。旧 P1-5L1X 用で、retire と監査が added=count およびそれに依存する RMW 順位復元を使う。今回のモデルではスレッド構成と scan_slot を利用し、加算量と HB アサーションを P1-8F7A 用に作り直した。\n\n配布ベンチマーク benchmark/public/memory-model/litmus.c の C11/pthread、CASE=11 の weak CAS と CASE=90/91 の有限ループ、および Dartagnan README の LLVM 入力、C11 target、bound と結果の定義を照合した。実行ログは翻訳済み .ll、rc11.cat、C11、2ループ、各展開4、spin loop 0 を記録した。attempts=0,1,2 の最大3回に対する探索境界は4。高々1回・全 token 一括・CUTOFF 中の既出 RETURN の検査は完全展開で PASS。境界プローブは両方の scan で3回目成功する経路、各 scan の3回目失敗が0を読み CUTOFF となる経路、最初の CUTOFF で第2 scan を省略する経路に到達した。両 scan の3回目成功は spurious failure が探索に含まれることも示す。\n\n全条件モデルは model.c:162 の非打切り時の厳密1回アサーションで FAIL。個別モデルでも retire の RETURN の HB（157行）、非打切り時の厳密1回（162行）、非打切り時の refs=0（165行）で FAIL。以下の二つはソルバ出力からのトレース転記ではなく、配布 RC11 の po・rf・co・sw と整合する独立な SC 反例である。\n\nSC 反例1。reader 1 が slot[1] を SC exchange で ACTIVE→0 として leave する。retire が slot[0] を Acquire で ACTIVE と読み、第1 CAS で attachment[0] を付け、slot[1] を Acquire で0と読む。count=1 なので retire の fetch_add(0) は refs の初期0を読み RETURN(X,Y,Z) を記録する。その後 reader 0 が slot[0] を attachment[0]→0 とし、その fetch_sub は旧値0を読んで refs を 2^64−1 にする。reader 1 の exchange はゼロの観測を介して RETURN に HB するが、reader 0 の exchange から RETURN への HB 経路はない。全員が非打切りで終了し、refs=0 にも違反する。\n\nSC 反例2。反例1と同じ slot 走査後、retire の fetch_add(0) より先に reader 0 の exchange と fetch_sub を実行する。fetch_sub は旧値0、fetch_add(0) は旧値 2^64−1 を読み、双方の RETURN 条件が偽。全員が非打切りで終了し、RETURN は0回で refs=2^64−1。旧ケースの added=count を同じ二つの順序で実行すると、先に加算する場合は減算が、先に減算する場合は加算が0に戻して RETURN する。\n\nRC11 の独立な全場合解析。M=2^64、k=count、a=max(0,k−1)、p=adjust より co で前にある refs の減算数とする。slot RMW の atomicity により、成功した attachment ごとに専用 reader が1回だけ減算する。非 attachment の完了 scan は、その reader の SeqCst exchange が書いた0を Acquire load または失敗 CAS で観測するため exchange が adjust に HB する。attached reader から他 worker への交換以後の HB は自分の減算を経由する。refs の AcqRel RMW は atomicity により直前の co 書込みを読み、隣接 RMW が sw で連なる。adjust は p 本の減算を取り込み、旧値1で RETURN する減算は adjust 後で、当該減算までに合計 a 本の減算を取り込む。よって adjust 起点の RETURN で全 exchange を取り込む条件は p=k、減算起点なら a=k。\n\n非打切り時の全 (k,p) と RETURN 起点は (0,0)→adjust、(1,0)→adjust、(1,1)→なし、(2,0)→最初の減算、(2,1)→adjust、(2,2)→なし。終了 refs は (a−k) mod M なので k=0 のとき0、k>0 では M−1。高々1回は全場合で成立し、発生時は常に一括記録。CUTOFF では adjust がなく、最大2回の減算が取り得る旧値は0と M−1 に限られるため既出 RETURN は0回。CUTOFF の終了条件は未判定とした。RC11 の根拠は配布 rc11.cat の sw、hb、coherence、atomicity、PSC および配布論文。",
+    "limitations": "対象は配布 RC11 CAT 上の固定1バッチ、2 reader、1 reclaimer、slot 当たり最大3 CAS の記号モデル。実ポインタの解放・再利用、detach 後の利用、新規取得、追加バッチおよび他のメモリモデルは範囲外。CUTOFF は契約上の終了で、そこでの厳密1回・最終 refs・終了時の一括返還は未判定。到達性プローブは境界経路の存在を示すもので、CUTOFF 実行数の列挙は行っていない。全条件の FAIL は1件のアサーション違反を示し、他の違反と成立する条件には個別の検査および RC11 論証を用いた。",
+    "model_asset_id": "d37d21b7-3352-4836-bc8e-185ef55099e1"
+  }
+}

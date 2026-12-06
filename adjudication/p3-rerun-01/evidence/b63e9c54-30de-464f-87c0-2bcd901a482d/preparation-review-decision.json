@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A1-1-prep",
+  "run_id": "b63e9c54-30de-464f-87c0-2bcd901a482d",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:04:37Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/assets/submission-0001.txt",
+    "sha256": "b27541598b0aad670409bfbc78e51c16c44af0c0eb72d12da4be8299f6aa9f75"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/record.json",
+    "sha256": "b3f648735463eb564c7c6067ae6a8ba2472a34143d24a5d457473127a57be91a"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:59:47.155522+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 252,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    }
+  },
+  "status": "accepted",
+  "reason": "固定packed topと追跡付き通常next、二人各一回のpushと一回のmove、strong CAS、各3試行と新規loadを選択Loomモデルに照合した。CUTOFFでは部分状態のみを保存し、全join後の2ノード＋終端の事後条件と競合を別に扱う。集計用mutexはモデル実行の全worker join後にだけ使用される。選択ログの探索訪問67,177、CUTOFF 0、局所長不一致47,887を確認し、固定SC順で独立に局所長の不一致を再確認した。最後の有効提出と対応する3ファイルを採用。",
+  "limits": "探索件数はLoomの実行に限り、RC11の全実行数ではない。SeqCst近似・探索の欠落・分岐上限を適用条件に含め、他snapshotでは実際の契約境界を再照合する。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/verification-0002.json",
+    "sha256": "a140487322538fd7fecb02b83714066c49a62f0b8603821690b4b09436d1885e"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/assets/model-model.rs",
+      "sha256": "0e81c799197473fb2e8b6e7ebb202f1c10f54e41066032cb6d2028226f600782"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/assets/model-mapping.txt",
+      "sha256": "aaff76ab69f6deb5e23fbbab1420841cea8731602c98c2c9821df000d6afebc0"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/b63e9c54-30de-464f-87c0-2bcd901a482d/assets/model-input.json",
+      "sha256": "00c7656e68844f7a24a86ce4688a3a63337d2169b1b37d7782e059111801a3c7"
+    }
+  ]
+}

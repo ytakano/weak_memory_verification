@@ -1,0 +1,27 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "取得の strong CAS に成功して臨界区間に入った waiter は、payload の read に到達した時点で 1 を読む。各 waiter の臨界区間への入口は高々一回。",
+    "bounds": {
+      "WMV_BOUND": 3,
+      "initial_owners": 1,
+      "waiters": 2,
+      "slow_path_calls_per_waiter": 1,
+      "max_loads_per_await": 3,
+      "max_lock_acquisition_cas_per_waiter": 3,
+      "max_tail_detach_cas_per_waiter": 1,
+      "polling_scope": "ready、lock、next の各 await 呼び出しに個別の 3 load 枠を適用する。取得 CAS の失敗後は新しい lock await として数える。await 前の next の単発 load は別に行う。",
+      "cutoff": "上限に達しても条件を満たせない枝はその waiter を CUTOFF とし、それまでの観測を保持する。他方は自身の境界まで進める。CUTOFF は補助の解放や引き渡しを生成しない。"
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を使う。初期 lock=1、tail、next[A/B]、ready[A/B]、payload は 0。共有変数は同幅の atomic で、A/B は固定 ID の再利用されない node を持つ。",
+      "初期 owner の fast path 成功は初期状態で表す。owner は payload=1 を Relaxed で書いた後、lock=0 を Release で書く。waiter は payload を変更しない。",
+      "取得の strong CAS は成功・失敗とも Relaxed、tail の strong CAS は成功 AcqRel、失敗 Acquire。enqueue は AcqRel、リンク書込みと ready 引き渡しは Release、next と ready の読取りは Acquire。lock の polling と payload の読取りは Relaxed、解放は Release。",
+      "両 waiter の spawn 後に owner の二つの store を配置する。プロトコル内の観測はローカルに記録し、アサーションは両 waiter の join 後に実行する。到着順と解放時刻は固定しない。"
+    ],
+    "evidence": "配布の model-model.rs と model-mapping.txt を case.md と照合した。AtomicUsize、順序、waiter ごとの入口計数、await/CAS の上限および CUTOFF 時の記録保持を確認した。両ファイルをそのまま pub fn check(bound: usize) の Loom 入力に使って bound=3 で再実行し、返却された source と mapping の SHA-256 が model-input.json と一致した。採用した資産 ID は今回の再実行で返されたもの。\n\nLoom は waiter A の payload アサーションで停止した（exit_code 101）。A の局所記録は tail.exchange→0、lock polling→1,1,0、lock CAS 成功→旧値0、next[A]→0、tail CAS 成功→旧値A、payload→0。B は tail.exchange→0、lock polling→1,1,1 で CUTOFF。A の入口は一回であり、B の CUTOFF 後も A の read は検査された。\n\n同じ局所観測を持つ RC11 証人を構成した。① A が tail に A を書く exchange で初期 0 を読み、lock の最初の二つの poll は初期 1 を読む。② owner が payload=1 を Relaxed で書き、lock=0 を Release で書く。③ A の 3 回目の poll と成功した取得 CAS は owner の lock=0 を読む。CAS は lock=1 を書く。④ A は next[A] の初期 0 を読み、tail CAS は A の exchange が書いた A を読んで 0 を書く。⑤ B の exchange はこの tail=0 を読んで B を書く。B の三つの poll はすべて A の取得 CAS が書いた lock=1 を読み、B は CUTOFF。⑥ A は payload の初期 0 を読み、lock=0 を Release で書く。\n\n変更順序 co は lock が初期 1 → owner の解放 → A の取得 → A の解放、tail が初期 0 → A の exchange → A の切り離し → B の exchange、payload が初期 0 → owner の書込み。各 RMW の rf 元は co 上の直前の書込みで、po∪rf は非循環。A の切り離しから B の exchange へ sw がある。owner の解放を読む A の lock 操作はともに Relaxed なので、owner から A への sw が生じず、owner の payload 書込みから A の payload read への hb は存在しない。A の payload read から owner の書込みへの fr は hb と循環を作らない。hb;eco? と rmw;eco の非反射性を確認した。SC イベントはゼロ。\n\n参照資料は references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/rust/ordering.html、references/preflight/rust/atomic.html、references/preflight/loom/README.md、references/preflight/loom/model.rs.txt、benchmark/public/memory-model/rust/litmus.rs。",
+    "limitations": "Loom の探索は最初のアサーション違反で停止した。Loom の C11 近似には探索されない挙動があるため、結論は個別に RC11 の整合性を照合した境界内の反例の存在に限る。対象は指定 snapshot の初期 owner 1 人と waiter 2 人、各試行上限 3。境界超過の継続、ノード再利用、steal、shuffle、公平性、待ち時間の保証、実機での発生頻度は検査範囲外。",
+    "model_asset_id": "d3893b76-59f5-4142-8a23-a74103874dee"
+  }
+}

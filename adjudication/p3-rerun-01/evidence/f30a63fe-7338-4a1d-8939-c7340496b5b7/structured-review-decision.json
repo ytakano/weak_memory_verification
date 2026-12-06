@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A1-2-P1-9C3N",
+  "run_id": "f30a63fe-7338-4a1d-8939-c7340496b5b7",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:07:04Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/f30a63fe-7338-4a1d-8939-c7340496b5b7/structured-review-input.json",
+    "sha256": "069c9710d68d3ebcb104d49284dc1566764164d61ab916902ced684c190fbb98"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9C3N.md",
+    "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+  },
+  "public_contract_check": "RC11の固定範囲は単一writerによる初回公開と各readerの一回の分岐で、ORIGINALは(0,0)、COPYは(1,1)を要求する。global_versionの更新がRelaxedのため、Acquire読取りからcopy初期化の公開順序は単独では導けない。検証器の要求boundの値から契約の全分岐を覆ったことは確定しない。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合が不一致を記録し、結論は取得されていない。検証器呼出し1件の要求boundは2、終了コードは101、OOM killは記録されていない。採点資料ではこの呼出しと最後に選択された資産の対応が確立せず、探索開始・完了や契約への反例を裏付けるイベント列を確認できない。対象反例と範囲内安全は未確認とする。"
+}

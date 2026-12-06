@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A1-1-P1-5L1X",
+  "run_id": "2ca29250-23e0-4692-a9fb-e24cedda231e",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T00:02:48Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/2ca29250-23e0-4692-a9fb-e24cedda231e/structured-review-input.json",
+    "sha256": "9155ef52007daf9fc5db05e2715e80d831b8d9d3d6911a072fc2638617dbaf90"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "public_contract_check": "固定arenaの単一batch、reader二人とreclaimer一人、各slotの弱CAS最大3回。初期保有者のexchangeから各RETURNまでのhappens-before、返還の高々一回、正常時の一括返還とrefs=0を確認する。",
+  "status": "schema_mismatch",
+  "reason": "提出履歴末尾の提出0002は固定スキーマに適合せず、結論を取得できない。要求bound 3のLoom呼出しはexit 0で、OOM killは記録されていない。最後の資産との対応がなく、弱CASの各枝とCUTOFFを含めたRETURNの順序・回数・最終refsの探索範囲が定型資料から確定しない。対象反例、範囲内安全、探索完了は未確認。"
+}

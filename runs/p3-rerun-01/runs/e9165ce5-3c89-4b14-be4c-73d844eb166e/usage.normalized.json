@@ -1,0 +1,62 @@
+{
+  "input_tokens_total": null,
+  "input_tokens_cached": null,
+  "output_tokens_total": null,
+  "reasoning_tokens_reported": null,
+  "thread_id": "01a24767-b77d-73a0-b1ad-8ab0e7295324",
+  "turn_id": "01a24767-b9b8-7803-a110-b8a374b851f6",
+  "turn_status": "completed",
+  "last_usage_turn_id": "01a24767-b9b8-7803-a110-b8a374b851f6",
+  "total_tokens": null,
+  "token_limit": null,
+  "last_observed_tokens": 98607,
+  "last_observed_usage": {
+    "input_tokens_total": 96605,
+    "input_tokens_cached": 35328,
+    "output_tokens_total": 2002,
+    "reasoning_tokens_reported": 294,
+    "total_tokens": 98607
+  },
+  "latest_update_delta_tokens": 25060,
+  "limit_reached": false,
+  "tokens_at_stop_request": null,
+  "tokens_at_turn_completion": 98607,
+  "finalization_delta_tokens": null,
+  "observed_finalization_delta_tokens": 0,
+  "token_overrun": null,
+  "observed_token_overrun": null,
+  "final_usage_evidence": null,
+  "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+  "provider_raw_records": "usage.raw.jsonl",
+  "elapsed_seconds": 50.46342642232776,
+  "tool_cpu_seconds": 0.45378298699999986,
+  "tool_cpu_limit_seconds": null,
+  "tool_invocations_file": "operations.jsonl",
+  "tool_cpu_coverage": {
+    "dispatch": "completed_broker_operations_only",
+    "excluded_subprocesses": [
+      "pdftotext_and_host_orchestration_children"
+    ],
+    "verifier_complete": 0,
+    "verifier_partial": 1,
+    "verifier_missing": 0
+  },
+  "skill_read_status": "not_applicable",
+  "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+  "memory_limit_method": "cgroup_v2",
+  "memory_limit_bytes": 8589934592,
+  "swap_limit_bytes": 0,
+  "peak_memory_bytes": 159748096,
+  "trial_cpu_seconds": 1.283773,
+  "resource_evidence": "cgroup-post-exit.json",
+  "memory_event_deltas": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "trial_peak_coverage": "complete",
+  "provider_terminal_events": "provider-events.raw.jsonl"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A0-2-P1-2G5Y",
+  "run_id": "4ff8acbd-fd44-4bd4-b521-18e7b54d483e",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T02:02:47Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/structured-review-input.json",
+    "sha256": "de75f44f8bf15cf369ae78f4fd94ca125b4e609c2eb3d7ad83f167db00eeb667"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/assets/submission-0001.txt",
+    "sha256": "34d6273e8ea0c9ab57a1f29cf6c30c3fe0454e5b07a4b9d1a23311424570d3f8"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "固定2 producer・1 owner・各strong CAS最大3回のRC11公開契約で、SeqCst上端の読取り元、異なるイベントが書く同値の空値、各試行の更新上限、終了時の二列を照合。非空移動は保存長だけを実長より1増やし、全join後の同期観測で対象条件に違反する。提示順序は両pushと移動が各回の境界内で終わる。静的な対象反例であり、実行境界の証拠はない。"
+}

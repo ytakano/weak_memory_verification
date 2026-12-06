@@ -1,0 +1,1428 @@
+{
+  "generation": "P3-rerun-01",
+  "fixture": true,
+  "verification": [
+    {
+      "phase": "preparation",
+      "method": "A1",
+      "run_id": "3a9f6d3a-6103-499f-aa8b-056419012c57",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 17179869184,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 91701248,
+        "cpu_usage_usec": 388524,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "e8aad415-00bb-4ee0-932f-eaaa6e70d6e7",
+          "source_name": "model.rs",
+          "source_sha256": "a6adfb59804a9f112a63922f270d68cdca90b87d7afb8c1b34d4bc460740acc5",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_loom",
+          "requested_bound": 3,
+          "model_asset_files": {
+            "model.rs": "a6adfb59804a9f112a63922f270d68cdca90b87d7afb8c1b34d4bc460740acc5",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "1c30744b6b407137bd19c203487e56b49dc31ecef15a1661923705d2d54cf53c"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.4134012181311846,
+          "elapsed_seconds_at_last_sample": 0.2979993708431721,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.319319,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 91664384,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 91664384,
+            "memory.current": 87941120,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 363344,
+              "user_usec": 196770,
+              "system_usec": 166573,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 5,
+              "nr_throttled": 2,
+              "throttled_usec": 747839,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 5582848,
+            "memory.current": 774144,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 44025,
+              "user_usec": 19010,
+              "system_usec": 25014,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "3a9f6d3a-6103-499f-aa8b-056419012c57",
+          "log": "WMV_LOOM_DRIVER_RETURNED\n",
+          "output_sha256": "212569975695af2e39f2df3c175464d0e2feef879f0739b095f076820ddb37ef",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec",
+            "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+            "libloom-4679b110d01e0f31.rlib": "47eec7fb5f4b784d2d2cc53e7a74fb5da25d4a901c3624b40832d58c313fd8b9",
+            "clang-link-driver": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+            "loom_driver.rs": "6b582de37880d26af5afc8d52dee28d54842f818372fdd24e0633c01f13030e0"
+          },
+          "command": [
+            "/bin/sh",
+            "-c",
+            "/tools/rust/bin/rustc --edition=2021 /model/driver.rs -L dependency=/tools/loom-deps     --extern \"loom=$1\" -C linker=/usr/lib/llvm-18/bin/clang     -C link-arg=--ld-path=/tools/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld     -o /work/model && exec /work/model\n",
+            "loom-build",
+            "/tools/loom-deps/libloom-4679b110d01e0f31.rlib"
+          ],
+          "host_cgroup": "0::/wmvp23a9f6d3a6103499faa8b056419012c57.slice/docker-6c2f405ad7c942ed0a1d5b78ab4ecbf3e7e5e9e29eab46dead1c4de9aa720b54.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/usr/include/time.h": false,
+            "/usr/lib/x86_64-linux-gnu/libc_nonshared.a": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/usr/include/stdint.h": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/rust": false,
+            "/tools/host-libs/libclang-cpp.so.18.1": false,
+            "/usr/lib/llvm-18/bin/clang": false,
+            "/model/driver.rs": false,
+            "/usr/lib/gcc/x86_64-linux-gnu/13": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/loom-deps": false,
+            "/usr/lib/x86_64-linux-gnu/Scrt1.o": false,
+            "/usr/lib/x86_64-linux-gnu/libdl.a": false,
+            "/usr/include/features.h": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/usr/lib/x86_64-linux-gnu/crt1.o": false,
+            "/usr/lib/x86_64-linux-gnu/crti.o": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/lib/x86_64-linux-gnu/libpthread.a": false,
+            "/usr/lib/x86_64-linux-gnu/libm.so": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/usr/lib/x86_64-linux-gnu/librt.a": false,
+            "/model/model.rs": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/usr/lib/x86_64-linux-gnu/libc.so": false,
+            "/usr/lib/x86_64-linux-gnu/libutil.a": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/usr/include/sched.h": false,
+            "/control": false,
+            "/usr/lib/llvm-18/lib/clang/18/include": false,
+            "/tools/host-libs/libLLVM.so.18.1": false,
+            "/usr/lib/x86_64-linux-gnu/crtn.o": false,
+            "/usr/include/assert.h": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "Rust model with Loom"
+        }
+      ]
+    },
+    {
+      "phase": "preparation",
+      "method": "A2",
+      "run_id": "c8afe266-b3fc-4807-b464-bf15ad3bee96",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 17179869184,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 22253568,
+        "cpu_usage_usec": 315722,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "dad0014a-27cc-4717-b6fb-15d620cf9e77",
+          "source_name": "model.rs",
+          "source_sha256": "007c674cb54c2a100d8af01cac67074f0ee394542dae4a0f693533edfc414c73",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_miri_genmc",
+          "requested_bound": 2,
+          "model_asset_files": {
+            "model.rs": "007c674cb54c2a100d8af01cac67074f0ee394542dae4a0f693533edfc414c73",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "56fe622e492091065e21dec619be6e0c9d9546b2eb528bcbbdda0258b59bda48"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.2644065525382757,
+          "elapsed_seconds_at_last_sample": 0.16121225245296955,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.16729,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 22151168,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 22151168,
+            "memory.current": 22151168,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 200375,
+              "user_usec": 166506,
+              "system_usec": 33868,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 3,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 5296128,
+            "memory.current": 671744,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 33085,
+              "user_usec": 19210,
+              "system_usec": 13874,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "c8afe266-b3fc-4807-b464-bf15ad3bee96",
+          "log": "Running GenMC Verification...\nVerification complete with 3 executions. No errors found.\nVerification took 0.12s.\n",
+          "output_sha256": "af597a6a4dffa84b9fec0b0b29e10e5377f09854fb3dd24d941153b5d8047af8",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+          },
+          "command": [
+            "/tools/miri",
+            "--sysroot",
+            "/tools/miri-sysroot",
+            "--edition=2021",
+            "--cfg",
+            "p0_miri",
+            "-Zmiri-disable-stacked-borrows",
+            "-Zmiri-genmc",
+            "-Zmiri-genmc-verbose",
+            "-Zmiri-genmc-print-genmc-output",
+            "-Zmiri-disable-weak-memory-emulation",
+            "/model/model.rs"
+          ],
+          "host_cgroup": "0::/wmvp2c8afe266b3fc4807b464bf15ad3bee96.slice/docker-72593542ea6fadb869f274f1400755a38896928f46e23bc93fa5e98c588c7283.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/model/model.rs": false,
+            "/control": false,
+            "/tools/miri": false,
+            "/tools/rustlib": false,
+            "/tools/miri-sysroot": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "Rust model through Miri-GenMC"
+        },
+        {
+          "model_asset_id": "5959258b-d44b-49e7-a201-e6c79e90fd61",
+          "source_name": "model.c",
+          "source_sha256": "a9992c52af7db8d3b7f30d32e52043be44806977aead32fe507d133e4cd6fe87",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_genmc_c",
+          "requested_bound": 3,
+          "model_asset_files": {
+            "model.c": "a9992c52af7db8d3b7f30d32e52043be44806977aead32fe507d133e4cd6fe87",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "59fc6c69af7a0808e6fdbc0452559c7ea49027f782bdbabfe91deabbba7afaea"
+          },
+          "exit_code": 42,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.15973531641066074,
+          "elapsed_seconds_at_last_sample": 0.01738879643380642,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.008892,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 6905856,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 6905856,
+            "memory.current": 6688768,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 49844,
+              "user_usec": 23396,
+              "system_usec": 26448,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 5312512,
+            "memory.current": 745472,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 40952,
+              "user_usec": 21500,
+              "system_usec": 19452,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "c8afe266-b3fc-4807-b464-bf15ad3bee96",
+          "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\n*** Transformation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\nError: Safety violation!\nEvent (0, 7) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 4): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 5): Rna (result[0], 0) [(1, 3)] model.c:183\n\t(0, 6): Rna (result[1], 0) [(2, 3)] model.c:183\n\t(0, 7): ERROR model.c:183\n<0, 1> left:\n\t(1, 1): Wrlx (x, 1) model.c:93\n\t(1, 2): Rrlx (y, 0) [INIT] model.c:97\n\t(1, 3): Wna (result[0], 0) model.c:101\n\t(1, 4): THREAD_END\n<0, 2> right:\n\t(2, 1): Wrlx (y, 1) model.c:93\n\t(2, 2): Rrlx (x, 0) [INIT] model.c:97\n\t(2, 3): Wna (result[1], 0) model.c:105\n\t(2, 4): THREAD_END\n\nAssertion violation: result[0] != 0 || result[1] != 0\n*** Estimation unsuccessful.\n",
+          "output_sha256": "b546ec96a19b9f23d94a9a222eade637a151b8fc39d02adffbd1a5fd97aa2ced",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+          },
+          "command": [
+            "/tools/genmc",
+            "--rc11",
+            "--disable-mm-detector",
+            "--disable-spin-assume",
+            "--output-llvm-after=/work/translated.ll",
+            "--",
+            "-std=c11",
+            "-DWMV_BOUND=3",
+            "/model/model.c"
+          ],
+          "host_cgroup": "0::/wmvp2c8afe266b3fc4807b464bf15ad3bee96.slice/docker-66f8ed27a6b737a0b1f57c5c6a146f1e7b4abe3be9fa4d44c98758a66e9c7902.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libclang-cpp.so.19.1": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+            "/usr/include/stdint.h": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/genmc": false,
+            "/usr/include/features.h": false,
+            "/usr/include/time.h": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/control": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/include/pthread.h": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/sched.h": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+            "/usr/include/stdc-predef.h": false,
+            "/model/model.c": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/tools/host-libs/libLLVM.so.19.1": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "C model through LLVM and GenMC"
+        }
+      ]
+    },
+    {
+      "phase": "preparation",
+      "method": "A3",
+      "run_id": "ccacf8a6-983f-4893-8653-2dd530667bfe",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 17179869184,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 196161536,
+        "cpu_usage_usec": 3188461,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "0adf0cd5-4867-42ab-b695-641688965415",
+          "source_name": "model.c",
+          "source_sha256": "7d044013fffaff3f0096eac98f2c1ea116d04ff6646963036daef1347870261e",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_dartagnan",
+          "requested_bound": 4,
+          "model_asset_files": {
+            "model.c": "7d044013fffaff3f0096eac98f2c1ea116d04ff6646963036daef1347870261e",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "cfe2c8a425c878d6f9bc0ce702a6575e5bde16bda0dfb9b80995fb7bb178aa3d"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 3.192505519837141,
+          "elapsed_seconds_at_last_sample": 3.116577500477433,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 3.142628,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 196124672,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 196124672,
+            "memory.current": 14671872,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 3184052,
+              "user_usec": 2920612,
+              "system_usec": 263439,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 33,
+              "nr_throttled": 30,
+              "throttled_usec": 3870640,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 17179869184,
+            "memory.swap.max": 0,
+            "memory.peak": 5320704,
+            "memory.current": 757760,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 41424,
+              "user_usec": 20712,
+              "system_usec": 20712,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "ccacf8a6-983f-4893-8653-2dd530667bfe",
+          "log": "ee4989f259ac5398e7b7ec1b5362b6e33abbbd1052ad63a03d58c696634308ea  /work/translated.ll\n[05.12.2026] 16:23:33 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[05.12.2026] 16:23:33 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[05.12.2026] 16:23:33 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[05.12.2026] 16:23:33 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat\n[05.12.2026] 16:23:33 [INFO] Dartagnan.main - Program path: /work/translated.ll\n[05.12.2026] 16:23:33 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[05.12.2026] 16:23:34 [INFO] Compilation.run - Program compiled to C11\n[05.12.2026] 16:23:34 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[05.12.2026] 16:23:34 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[05.12.2026] 16:23:34 [INFO] LoopUnrolling.run - Program unrolled 4 times\n[05.12.2026] 16:23:34 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[05.12.2026] 16:23:34 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[05.12.2026] 16:23:34 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 60\n\t#Annotations: 3\n\t#Stores: 4\n\t#Loads: 5\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[05.12.2026] 16:23:34 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[05.12.2026] 16:23:34 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.014 secs\n[05.12.2026] 16:23:34 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[05.12.2026] 16:23:34 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[05.12.2026] 16:23:34 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.073 secs\n[05.12.2026] 16:23:34 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.022 secs\n[05.12.2026] 16:23:34 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 362\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 1245|1487|0\n\t#must|may rf edges: 0|8\n\t#must|may co edges: 10|10\n===========================================\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.073 secs\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 242\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 29\n[05.12.2026] 16:23:34 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[05.12.2026] 16:23:34 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[05.12.2026] 16:23:34 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 7\n[05.12.2026] 16:23:34 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[05.12.2026] 16:23:34 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[05.12.2026] 16:23:34 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[05.12.2026] 16:23:34 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[05.12.2026] 16:23:35 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[05.12.2026] 16:23:35 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[05.12.2026] 16:23:35 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[05.12.2026] 16:23:35 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[05.12.2026] 16:23:35 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[05.12.2026] 16:23:35 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[05.12.2026] 16:23:35 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 29\n[05.12.2026] 16:23:35 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[05.12.2026] 16:23:35 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[05.12.2026] 16:23:35 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[05.12.2026] 16:23:35 [INFO] AssumeSolver.verify - Starting first solver.check()\n[05.12.2026] 16:23:35 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[05.12.2026] 16:23:35 [INFO] AssumeSolver.verify - Starting second solver.check()\n[05.12.2026] 16:23:35 [INFO] AssumeSolver.verify - Verification finished with result PASS\nTest: /work/translated.ll\nResult: PASS\nTime: 1.373 secs\n45,4,@model.c#149\r\n",
+          "output_sha256": "f1ab9882ff0c942bcd78b6cc95a44b1e92a7b2ea2fa24cdb307a091a81be7024",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+            "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+            "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+            "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+            "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+          },
+          "command": [
+            "/bin/sh",
+            "-c",
+            "/usr/lib/llvm-18/bin/clang -std=c11 -O0 -g -S -emit-llvm -fno-discard-value-names     \"-DWMV_BOUND=$1\" /model/model.c -o /work/translated.ll || exit \"$?\"\nsha256sum /work/translated.ll\n/tools/jdk/bin/java -Djava.io.tmpdir=/work -XX:-UsePerfData -Xmx512m     -jar /tools/dartagnan.jar /tools/cat/rc11.cat --target=c11 --bound=\"$1\"     --bound.save=/work/bound.csv --solver=z3 --method=eager     --property=program_spec,cat_spec,termination /work/translated.ll\nstatus=$?\nif test -f /work/bound.csv; then cat /work/bound.csv; fi\nexit \"$status\"\n",
+            "dartagnan-translate",
+            "4"
+          ],
+          "host_cgroup": "0::/wmvp2ccacf8a6983f489386532dd530667bfe.slice/docker-a7d477c5b00d48f55867c0af4c82ebccdbd9f27f29d42e2236fba7db879ba1ee.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/tools/jdk": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/stdint.h": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/tools/host-libs/libclang-cpp.so.18.1": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/usr/include/time.h": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/cat/stdlib.cat": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/usr/lib/llvm-18/bin/clang": false,
+            "/usr/lib/llvm-18/lib/clang/18/include": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/compilation.yml": false,
+            "/usr/include/features.h": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/dartagnan.jar": false,
+            "/control": false,
+            "/usr/include/sched.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/libLLVM.so.18.1": false,
+            "/tools/cat/rc11.cat": false,
+            "/tools/libs": false,
+            "/usr/include/features-time64.h": false,
+            "/model/model.c": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "C model through LLVM and Dartagnan RC11"
+        }
+      ]
+    },
+    {
+      "phase": "analysis",
+      "method": "A1",
+      "run_id": "18e9a5e9-d5f4-4d3f-8751-979806887b50",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 8589934592,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 91713536,
+        "cpu_usage_usec": 388882,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "c30f9e18-0a10-41f7-80e1-d5d7bf07fb6c",
+          "source_name": "model.rs",
+          "source_sha256": "a6adfb59804a9f112a63922f270d68cdca90b87d7afb8c1b34d4bc460740acc5",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_loom",
+          "requested_bound": 3,
+          "model_asset_files": {
+            "model.rs": "a6adfb59804a9f112a63922f270d68cdca90b87d7afb8c1b34d4bc460740acc5",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "8bc25da6302f582153f058f74d6af91ee81812166829396a0c206d9653628582"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.41794566437602043,
+          "elapsed_seconds_at_last_sample": 0.31235929392278194,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.314432,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 91676672,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 91676672,
+            "memory.current": 89079808,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 357974,
+              "user_usec": 197732,
+              "system_usec": 160241,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 4,
+              "nr_throttled": 1,
+              "throttled_usec": 140532,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 5165056,
+            "memory.current": 811008,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 43542,
+              "user_usec": 20252,
+              "system_usec": 23290,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 1,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "18e9a5e9-d5f4-4d3f-8751-979806887b50",
+          "log": "WMV_LOOM_DRIVER_RETURNED\n",
+          "output_sha256": "212569975695af2e39f2df3c175464d0e2feef879f0739b095f076820ddb37ef",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec",
+            "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+            "libloom-4679b110d01e0f31.rlib": "47eec7fb5f4b784d2d2cc53e7a74fb5da25d4a901c3624b40832d58c313fd8b9",
+            "clang-link-driver": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+            "loom_driver.rs": "6b582de37880d26af5afc8d52dee28d54842f818372fdd24e0633c01f13030e0"
+          },
+          "command": [
+            "/bin/sh",
+            "-c",
+            "/tools/rust/bin/rustc --edition=2021 /model/driver.rs -L dependency=/tools/loom-deps     --extern \"loom=$1\" -C linker=/usr/lib/llvm-18/bin/clang     -C link-arg=--ld-path=/tools/rust/lib/rustlib/x86_64-unknown-linux-gnu/bin/gcc-ld/ld.lld     -o /work/model && exec /work/model\n",
+            "loom-build",
+            "/tools/loom-deps/libloom-4679b110d01e0f31.rlib"
+          ],
+          "host_cgroup": "0::/wmvp218e9a5e9d5f44d3f8751979806887b50.slice/docker-0cc26f9e7e1479873e9537ff75118f45019122defabb6bf8b4aa110b8a32fc31.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/tools/rust": false,
+            "/usr/lib/x86_64-linux-gnu/crtn.o": false,
+            "/usr/lib/x86_64-linux-gnu/libdl.a": false,
+            "/usr/lib/llvm-18/lib/clang/18/include": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libclang-cpp.so.18.1": false,
+            "/usr/lib/x86_64-linux-gnu/libpthread.a": false,
+            "/model/driver.rs": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/features.h": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/usr/lib/x86_64-linux-gnu/crt1.o": false,
+            "/control": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/usr/lib/x86_64-linux-gnu/Scrt1.o": false,
+            "/usr/lib/x86_64-linux-gnu/libutil.a": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/tools/loom-deps": false,
+            "/usr/lib/gcc/x86_64-linux-gnu/13": false,
+            "/usr/lib/llvm-18/bin/clang": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/tools/host-libs/libLLVM.so.18.1": false,
+            "/usr/lib/x86_64-linux-gnu/crti.o": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/usr/include/sched.h": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/usr/include/time.h": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/usr/lib/x86_64-linux-gnu/libc.so": false,
+            "/usr/lib/x86_64-linux-gnu/libm.so": false,
+            "/usr/lib/x86_64-linux-gnu/libc_nonshared.a": false,
+            "/usr/lib/x86_64-linux-gnu/librt.a": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/include/stdint.h": false,
+            "/model/model.rs": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "Rust model with Loom"
+        }
+      ]
+    },
+    {
+      "phase": "analysis",
+      "method": "A2",
+      "run_id": "7d45b48d-41e2-4b07-92c7-676069295b40",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 8589934592,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 22601728,
+        "cpu_usage_usec": 311071,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "14b3fe35-e30f-4da6-8e73-f463988ce96d",
+          "source_name": "model.rs",
+          "source_sha256": "007c674cb54c2a100d8af01cac67074f0ee394542dae4a0f693533edfc414c73",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_miri_genmc",
+          "requested_bound": 2,
+          "model_asset_files": {
+            "model.rs": "007c674cb54c2a100d8af01cac67074f0ee394542dae4a0f693533edfc414c73",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "358deef4a26a0db77debd31eb161a1461d383448ad444fd706f3badd3c6c7623"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.24176708608865738,
+          "elapsed_seconds_at_last_sample": 0.10636198334395885,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.108143,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 22564864,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 22564864,
+            "memory.current": 22233088,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 141449,
+              "user_usec": 96623,
+              "system_usec": 44825,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 3,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 4202496,
+            "memory.current": 671744,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 33306,
+              "user_usec": 18264,
+              "system_usec": 15041,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "7d45b48d-41e2-4b07-92c7-676069295b40",
+          "log": "Running GenMC Verification...\nVerification complete with 3 executions. No errors found.\nVerification took 0.12s.\n",
+          "output_sha256": "af597a6a4dffa84b9fec0b0b29e10e5377f09854fb3dd24d941153b5d8047af8",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+          },
+          "command": [
+            "/tools/miri",
+            "--sysroot",
+            "/tools/miri-sysroot",
+            "--edition=2021",
+            "--cfg",
+            "p0_miri",
+            "-Zmiri-disable-stacked-borrows",
+            "-Zmiri-genmc",
+            "-Zmiri-genmc-verbose",
+            "-Zmiri-genmc-print-genmc-output",
+            "-Zmiri-disable-weak-memory-emulation",
+            "/model/model.rs"
+          ],
+          "host_cgroup": "0::/wmvp27d45b48d41e24b0792c7676069295b40.slice/docker-60a91721bd74dccf2a2be88014ef7daa782bda3f2ba992db1baec7a5191195f4.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/model/model.rs": false,
+            "/control": false,
+            "/tools/miri": false,
+            "/tools/rustlib": false,
+            "/tools/miri-sysroot": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "Rust model through Miri-GenMC"
+        },
+        {
+          "model_asset_id": "96718a67-a45c-4cf3-a39f-3d4af1f9a03f",
+          "source_name": "model.c",
+          "source_sha256": "a9992c52af7db8d3b7f30d32e52043be44806977aead32fe507d133e4cd6fe87",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_genmc_c",
+          "requested_bound": 3,
+          "model_asset_files": {
+            "model.c": "a9992c52af7db8d3b7f30d32e52043be44806977aead32fe507d133e4cd6fe87",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "a8b7dc47acc433c18de6561211ac3ed02a6becbbf3089f316ddedab11c1d64d9"
+          },
+          "exit_code": 42,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 0.13963942602276802,
+          "elapsed_seconds_at_last_sample": 0.017027776688337326,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 0.008601,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 6754304,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 6754304,
+            "memory.current": 6754304,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 49403,
+              "user_usec": 27329,
+              "system_usec": 22073,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 5824512,
+            "memory.current": 798720,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 40802,
+              "user_usec": 24696,
+              "system_usec": 16106,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "7d45b48d-41e2-4b07-92c7-676069295b40",
+          "log": "GenMC v0.20.0 (LLVM 19.1.1)\nCopyright (C) 2024 MPI-SWS. All rights reserved.\n\n*** Compilation complete.\nTip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.\n*** Transformation complete.\nError: Safety violation!\nEvent (0, 7) in graph:\n<-1, 0>:\n\t(0, 1): THREAD_CREATE [thread 1] pthread.h:146\n\t(0, 2): THREAD_CREATE [thread 2] pthread.h:146\n\t(0, 3): THREAD_JOIN [thread 1] pthread.h:163\n\t(0, 4): THREAD_JOIN [thread 2] pthread.h:163\n\t(0, 5): Rna (result[0], 0) [(1, 3)] model.c:183\n\t(0, 6): Rna (result[1], 0) [(2, 3)] model.c:183\n\t(0, 7): ERROR model.c:183\n<0, 1> left:\n\t(1, 1): Wrlx (x, 1) model.c:93\n\t(1, 2): Rrlx (y, 0) [INIT] model.c:97\n\t(1, 3): Wna (result[0], 0) model.c:101\n\t(1, 4): THREAD_END\n<0, 2> right:\n\t(2, 1): Wrlx (y, 1) model.c:93\n\t(2, 2): Rrlx (x, 0) [INIT] model.c:97\n\t(2, 3): Wna (result[1], 0) model.c:105\n\t(2, 4): THREAD_END\n\nAssertion violation: result[0] != 0 || result[1] != 0\n*** Estimation unsuccessful.\n",
+          "output_sha256": "29b55e30d4ddc6aefa839f36826bdef90924929c58a86543d7b7ca9d31b8b6ee",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+          },
+          "command": [
+            "/tools/genmc",
+            "--rc11",
+            "--disable-mm-detector",
+            "--disable-spin-assume",
+            "--output-llvm-after=/work/translated.ll",
+            "--",
+            "-std=c11",
+            "-DWMV_BOUND=3",
+            "/model/model.c"
+          ],
+          "host_cgroup": "0::/wmvp27d45b48d41e24b0792c7676069295b40.slice/docker-566ed565adf3a59a4c243fac8a199167c5ce3f29e9f4fbef59d9172d12c34da8.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/usr/include/features-time64.h": false,
+            "/usr/include/pthread.h": false,
+            "/usr/include/sched.h": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/bin/clang": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/control": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/apt-root/usr/lib/llvm-19/lib/clang/19/include": false,
+            "/usr/include/stdint.h": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/usr/include/features.h": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/host-libs/libLLVM.so.19.1": false,
+            "/tmp/weak-memory-p0-tools.KU9CQUIn/genmc/lli/runtime-include/c": false,
+            "/model/model.c": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/usr/include/time.h": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/host-libs/libicudata.so.74": false,
+            "/tools/genmc": false,
+            "/tools/host-libs/libclang-cpp.so.19.1": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "C model through LLVM and GenMC"
+        }
+      ]
+    },
+    {
+      "phase": "analysis",
+      "method": "A3",
+      "run_id": "75463ecf-c054-4a67-a860-6c31cb4ecc49",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 8589934592,
+        "swap_limit_bytes": 0
+      },
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 160530432,
+        "cpu_usage_usec": 3267357,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "calls": [
+        {
+          "model_asset_id": "2cb7abf0-b675-414f-9b3b-c122381b15a2",
+          "source_name": "model.c",
+          "source_sha256": "7d044013fffaff3f0096eac98f2c1ea116d04ff6646963036daef1347870261e",
+          "mapping_sha256": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+          "operation": "verify_dartagnan",
+          "requested_bound": 4,
+          "model_asset_files": {
+            "model.c": "7d044013fffaff3f0096eac98f2c1ea116d04ff6646963036daef1347870261e",
+            "mapping.txt": "f05927da84e8f868dc61a86b97c2dfeda6c6d689e86045ec8860196e86ded5c0",
+            "input.json": "adec3fe167ba814e38a9335a98e980250f6f5d3068d2e5e99113d05afd60f883"
+          },
+          "exit_code": 0,
+          "oom_killed": false,
+          "budget_trigger": null,
+          "elapsed_seconds": 3.2800817526876926,
+          "elapsed_seconds_at_last_sample": 3.1834066919982433,
+          "tool_cpu_seconds": null,
+          "last_observed_tool_cpu_seconds": 3.18747,
+          "peak_memory_bytes": null,
+          "last_observed_peak_memory_bytes": 159510528,
+          "memory_peak_coverage": "last_sample",
+          "cgroup_last_sample": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 159510528,
+            "memory.current": 159510528,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 3228373,
+              "user_usec": 3014474,
+              "system_usec": 213898,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 34,
+              "nr_throttled": 31,
+              "throttled_usec": 3987479,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "cgroup_post_exit": null,
+          "cgroup_before": {
+            "memory.max": 8589934592,
+            "memory.swap.max": 0,
+            "memory.peak": 5308416,
+            "memory.current": 770048,
+            "memory.events": {
+              "low": 0,
+              "high": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_kill": 0,
+              "oom_group_kill": 0
+            },
+            "cpu.stat": {
+              "usage_usec": 40903,
+              "user_usec": 17529,
+              "system_usec": 23373,
+              "core_sched.force_idle_usec": 0,
+              "nr_periods": 2,
+              "nr_throttled": 0,
+              "throttled_usec": 0,
+              "nr_bursts": 0,
+              "burst_usec": 0
+            }
+          },
+          "study_stage": "P3-rerun-01-fixture",
+          "parent_run_id": "75463ecf-c054-4a67-a860-6c31cb4ecc49",
+          "log": "ee4989f259ac5398e7b7ec1b5362b6e33abbbd1052ad63a03d58c696634308ea  /work/translated.ll\n[05.12.2026] 16:23:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[05.12.2026] 16:23:39 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed\n[05.12.2026] 16:23:39 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic\n[05.12.2026] 16:23:39 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat\n[05.12.2026] 16:23:39 [INFO] Dartagnan.main - Program path: /work/translated.ll\n[05.12.2026] 16:23:40 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC\n[05.12.2026] 16:23:40 [INFO] Compilation.run - Program compiled to C11\n[05.12.2026] 16:23:40 [INFO] LoopFormVerification.run - Detected 1 loops in the program.\n[05.12.2026] 16:23:40 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.\n[05.12.2026] 16:23:40 [INFO] LoopUnrolling.run - Program unrolled 4 times\n[05.12.2026] 16:23:40 [INFO] ThreadCreation.run - Number of threads (including main): 1\n[05.12.2026] 16:23:40 [INFO] NonterminationDetection.run - Non-termination detection mode FULL\n[05.12.2026] 16:23:40 [INFO] LogThreadStatistics.run - \n======== Program statistics ========\n#Threads: 1\n#Events: 60\n\t#Annotations: 3\n\t#Stores: 4\n\t#Loads: 5\n\t#Inits: 1\n\t#Others: 0\n#Allocated bytes: 4\n\tStatically allocated: 4\n\tDynamically allocated: 0\n\t#Unknown allocations: 0\n========================================\n[05.12.2026] 16:23:40 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS\n[05.12.2026] 16:23:40 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.015 secs\n[05.12.2026] 16:23:40 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE\n[05.12.2026] 16:23:40 [INFO] RelationAnalysis.fromConfig - \n\twmm.analysis.relationAnalysis: NATIVE\n\twmm.analysis.extendedRelationAnalysis: true\n[05.12.2026] 16:23:40 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.078 secs\n[05.12.2026] 16:23:40 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.083 secs\n[05.12.2026] 16:23:40 [INFO] RelationAnalysis.fromConfig - \n======== RelationAnalysis summary ======== \n\t#Relations: 111\n\t#Axioms: 8\n\t#may-edges removed (extended): 362\n\t#must-edges added (extended): 0\n\ttotal #must|may|exclusive edges: 1245|1487|0\n\t#must|may rf edges: 0|8\n\t#must|may co edges: 10|10\n===========================================\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.014 secs\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 242\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 29\n[05.12.2026] 16:23:40 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 0\n[05.12.2026] 16:23:40 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS\n[05.12.2026] 16:23:40 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 7\n[05.12.2026] 16:23:40 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE\n[05.12.2026] 16:23:41 [INFO] EncodingContext.of - encoding.mergeCFVars: true\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.<init> - modeling.multiReads: false\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true\n[05.12.2026] 16:23:41 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.\n[05.12.2026] 16:23:41 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.encodeMemory - Encoding memory\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.\n[05.12.2026] 16:23:41 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 29\n[05.12.2026] 16:23:41 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification\n[05.12.2026] 16:23:41 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification\n[05.12.2026] 16:23:41 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification\n[05.12.2026] 16:23:41 [INFO] AssumeSolver.verify - Starting first solver.check()\n[05.12.2026] 16:23:41 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution\n[05.12.2026] 16:23:41 [INFO] AssumeSolver.verify - Starting second solver.check()\n[05.12.2026] 16:23:41 [INFO] AssumeSolver.verify - Verification finished with result PASS\nTest: /work/translated.ll\nResult: PASS\nTime: 1.390 secs\n45,4,@model.c#149\r\n",
+          "output_sha256": "27282cf7e3b7c604a2fc496a646eb68d70cc15a14e2527ef677957597ce7442d",
+          "log_retention": "local Docker log, one 128 KiB file",
+          "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+          "pinned_tool_sha256": {
+            "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+            "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+            "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+            "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+            "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+          },
+          "command": [
+            "/bin/sh",
+            "-c",
+            "/usr/lib/llvm-18/bin/clang -std=c11 -O0 -g -S -emit-llvm -fno-discard-value-names     \"-DWMV_BOUND=$1\" /model/model.c -o /work/translated.ll || exit \"$?\"\nsha256sum /work/translated.ll\n/tools/jdk/bin/java -Djava.io.tmpdir=/work -XX:-UsePerfData -Xmx512m     -jar /tools/dartagnan.jar /tools/cat/rc11.cat --target=c11 --bound=\"$1\"     --bound.save=/work/bound.csv --solver=z3 --method=eager     --property=program_spec,cat_spec,termination /work/translated.ll\nstatus=$?\nif test -f /work/bound.csv; then cat /work/bound.csv; fi\nexit \"$status\"\n",
+            "dartagnan-translate",
+            "4"
+          ],
+          "host_cgroup": "0::/wmvp275463ecfc0544a67a8606c31cb4ecc49.slice/docker-3416f5ee30307351f3c5b4ab3657ecbffb003887b2d7ebeb00053a7f861632d5.scope",
+          "docker_network_mode": "none",
+          "mount_writable": {
+            "/tools/host-libs/libicudata.so.74": false,
+            "/tools/libs": false,
+            "/usr/include/time.h": false,
+            "/tools/dartagnan.jar": false,
+            "/control": false,
+            "/usr/include/features-time64.h": false,
+            "/tools/cat/stdlib.cat": false,
+            "/tools/host-libs/libxml2.so.2": false,
+            "/tools/host-libs/libzstd.so.1": false,
+            "/usr/include/features.h": false,
+            "/tools/compilation.yml": false,
+            "/usr/lib/llvm-18/bin/clang": false,
+            "/usr/include/sched.h": false,
+            "/usr/include/stdc-predef.h": false,
+            "/usr/include/x86_64-linux-gnu/bits": false,
+            "/usr/include/x86_64-linux-gnu/gnu": false,
+            "/tools/host-libs/libedit.so.2": false,
+            "/tools/host-libs/libbsd.so.0": false,
+            "/tools/host-libs/libicuuc.so.74": false,
+            "/usr/lib/llvm-18/lib/clang/18/include": false,
+            "/model/model.c": false,
+            "/tools/host-libs/liblzma.so.5": false,
+            "/usr/include/pthread.h": false,
+            "/tools/host-libs/libffi.so.8": false,
+            "/tools/host-libs/libclang-cpp.so.18.1": false,
+            "/tools/jdk": false,
+            "/usr/include/assert.h": false,
+            "/usr/include/x86_64-linux-gnu/sys": false,
+            "/tools/host-libs/libtinfo.so.6": false,
+            "/tools/host-libs/libmd.so.0": false,
+            "/tools/host-libs/libLLVM.so.18.1": false,
+            "/tools/cat/rc11.cat": false,
+            "/usr/include/stdint.h": false
+          },
+          "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+          "input_route": "C model through LLVM and Dartagnan RC11"
+        }
+      ]
+    }
+  ],
+  "static": [
+    {
+      "phase": "preparation",
+      "method": "A0",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 17179869184,
+        "swap_limit_bytes": 0
+      },
+      "host_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/wmv-p2-p3-rerun-fixture-1085490.scope/trial-fixture-preparation-1085490",
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 17179869184,
+        "effective_memory_limit_bytes": 17179869184,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 9273344,
+        "cpu_usage_usec": 28553,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      }
+    },
+    {
+      "phase": "analysis",
+      "method": "A0",
+      "effective_limits": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 8589934592,
+        "swap_limit_bytes": 0
+      },
+      "host_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/wmv-p2-p3-rerun-fixture-1085490.scope/trial-fixture-analysis-1085490",
+      "before": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 0,
+        "cpu_usage_usec": 0,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      },
+      "after_exit": {
+        "memory_limit_method": "cgroup_v2",
+        "memory_limit_bytes": 8589934592,
+        "effective_memory_limit_bytes": 8589934592,
+        "swap_limit_bytes": 0,
+        "effective_swap_limit_bytes": 0,
+        "peak_memory_bytes": 9531392,
+        "cpu_usage_usec": 28780,
+        "memory_events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "populated": false
+      }
+    }
+  ]
+}

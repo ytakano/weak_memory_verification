@@ -1,0 +1,209 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+WARNING: Cannot promote memset() due to dst being opaque! Skipping...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Error: Safety violation!
+Event (0, 171) in graph:
+<-1, 0>:
+	(0, 1): MALLOC before
+	(0, 2): MALLOC state
+	(0, 3): MALLOC after
+	(0, 4): Wna (, 0) model.c:76
+	(0, 5): Wna (, 0) model.c:76
+	(0, 6): Wna (, 0) model.c:76
+	(0, 7): Wna (, 0) model.c:76
+	(0, 8): Wna (, 0) model.c:76
+	(0, 9): Wna (, 0) model.c:76
+	(0, 10): Wna (, 0) model.c:76
+	(0, 11): Wna (, 0) model.c:76
+	(0, 12): Wna (, 0) model.c:76
+	(0, 13): Wna (, 0) model.c:76
+	(0, 14): Wna (, 0) model.c:76
+	(0, 15): Rna (baseline.head, 1) [INIT] model.c:77
+	(0, 16): Rna (, 0) [(0, 13)] model.c:78
+	(0, 17): Rna (, 0) [(0, 9)] model.c:79
+	(0, 18): Rna (, 0) [(0, 13)] model.c:81
+	(0, 19): Wna (, 1) model.c:81
+	(0, 20): Rna (, 0) [(0, 13)] model.c:82
+	(0, 21): Wna (, 1) model.c:82
+	(0, 22): Rna (, 1) [(0, 21)] model.c:83
+	(0, 23): Wna (, 1) model.c:83
+	(0, 24): Rna (baseline.next[1], 2) [INIT] model.c:84
+	(0, 25): Rna (, 1) [(0, 21)] model.c:78
+	(0, 26): Rna (, 0) [(0, 10)] model.c:79
+	(0, 27): Rna (, 1) [(0, 21)] model.c:81
+	(0, 28): Wna (, 2) model.c:81
+	(0, 29): Rna (, 1) [(0, 21)] model.c:82
+	(0, 30): Wna (, 2) model.c:82
+	(0, 31): Rna (, 2) [(0, 30)] model.c:83
+	(0, 32): Wna (, 2) model.c:83
+	(0, 33): Rna (baseline.next[2], 3) [INIT] model.c:84
+	(0, 34): Rna (, 2) [(0, 30)] model.c:78
+	(0, 35): Rna (, 0) [(0, 11)] model.c:79
+	(0, 36): Rna (, 2) [(0, 30)] model.c:81
+	(0, 37): Wna (, 3) model.c:81
+	(0, 38): Rna (, 2) [(0, 30)] model.c:82
+	(0, 39): Wna (, 3) model.c:82
+	(0, 40): Rna (, 3) [(0, 39)] model.c:83
+	(0, 41): Wna (, 3) model.c:83
+	(0, 42): Rna (baseline.next[3], 4) [INIT] model.c:84
+	(0, 43): Rna (, 3) [(0, 39)] model.c:78
+	(0, 44): Rna (, 0) [(0, 12)] model.c:79
+	(0, 45): Rna (, 3) [(0, 39)] model.c:81
+	(0, 46): Wna (, 4) model.c:81
+	(0, 47): Rna (, 3) [(0, 39)] model.c:82
+	(0, 48): Wna (, 4) model.c:82
+	(0, 49): Rna (, 4) [(0, 48)] model.c:83
+	(0, 50): Wna (, 4) model.c:83
+	(0, 51): Rna (baseline.next[4], 0) [INIT] model.c:84
+	(0, 52): Rna (, 4) [(0, 48)] model.c:78
+	(0, 53): Wna (, 0) model.c:86
+	(0, 54): Rna (, 4) [(0, 48)] model.c:92
+	(0, 55): Rna (, 4) [(0, 46)] model.c:93
+	(0, 56): Rna (baseline.tail, 4) [INIT] model.c:93
+	(0, 57): Rna (, 0) [(0, 53)] model.c:94
+	(0, 58): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 59): Wna (, 0) model.c:122
+	(0, 60): Rna (__const.main.state, 2) [INIT] model.c:122
+	(0, 61): Wna (, 2) model.c:122
+	(0, 62): Rna (__const.main.state, 3) [INIT] model.c:122
+	(0, 63): Wna (, 3) model.c:122
+	(0, 64): Rna (__const.main.state, 4) [INIT] model.c:122
+	(0, 65): Wna (, 4) model.c:122
+	(0, 66): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 67): Wna (, 0) model.c:122
+	(0, 68): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 69): Wna (, 0) model.c:122
+	(0, 70): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 71): Wna (, 0) model.c:122
+	(0, 72): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 73): Wna (, 1) model.c:122
+	(0, 74): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 75): Wna (, 0) model.c:122
+	(0, 76): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 77): Wna (, 1) model.c:122
+	(0, 78): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 79): Wna (, 1) model.c:122
+	(0, 80): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 81): Wna (, 0) model.c:122
+	(0, 82): Rna (__const.main.state, 0) [INIT] model.c:122
+	(0, 83): Wna (, 0) model.c:122
+	(0, 84): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 85): Wna (, 1) model.c:122
+	(0, 86): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 87): Wna (, 1) model.c:122
+	(0, 88): Rna (__const.main.state, 4) [INIT] model.c:122
+	(0, 89): Wna (, 4) model.c:122
+	(0, 90): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 91): Wna (, 1) model.c:122
+	(0, 92): Rna (__const.main.state, 1) [INIT] model.c:122
+	(0, 93): Wna (, 1) model.c:122
+	(0, 94): Rna (, 1) [(0, 93)] model.c:42
+	(0, 95): Rna (, 2) [(0, 61)] model.c:42
+	(0, 96): Rna (, 4) [(0, 89)] model.c:45
+	(0, 97): Rna (, 1) [(0, 87)] model.c:34
+	(0, 98): Rna (, 0) [(0, 71)] model.c:34
+	(0, 99): Rna (, 1) [(0, 73)] model.c:34
+	(0, 100): Rna (, 0) [(0, 81)] model.c:34
+	(0, 101): Wna (, 2) model.c:48
+	(0, 102): Rna (, 2) [(0, 101)] model.c:42
+	(0, 103): Rna (, 3) [(0, 63)] model.c:42
+	(0, 104): Rna (, 4) [(0, 89)] model.c:45
+	(0, 105): Rna (, 1) [(0, 87)] model.c:34
+	(0, 106): Rna (, 0) [(0, 71)] model.c:34
+	(0, 107): Rna (, 0) [(0, 75)] model.c:34
+	(0, 108): Rna (, 1) [(0, 79)] model.c:34
+	(0, 109): Rna (, 2) [(0, 101)] model.c:51
+	(0, 110): Rna (, 1) [(0, 91)] model.c:51
+	(0, 111): Rna (, 4) [(0, 65)] model.c:56
+	(0, 112): Rna (, 2) [(0, 101)] model.c:59
+	(0, 113): Wna (, 4) model.c:59
+	(0, 114): Rna (, 1) [(0, 91)] model.c:60
+	(0, 115): Rna (, 2) [(0, 61)] model.c:60
+	(0, 116): Wna (, 2) model.c:60
+	(0, 117): Rna (, 1) [(0, 91)] model.c:61
+	(0, 118): Wna (, 4) model.c:61
+	(0, 119): Wna (, 3) model.c:62
+	(0, 120): Rna (, 2) [(0, 101)] model.c:42
+	(0, 121): Rna (, 4) [(0, 113)] model.c:42
+	(0, 122): Rna (, 4) [(0, 89)] model.c:45
+	(0, 123): Wna (, 0) model.c:76
+	(0, 124): Wna (, 0) model.c:76
+	(0, 125): Wna (, 0) model.c:76
+	(0, 126): Wna (, 0) model.c:76
+	(0, 127): Wna (, 0) model.c:76
+	(0, 128): Wna (, 0) model.c:76
+	(0, 129): Wna (, 0) model.c:76
+	(0, 130): Wna (, 0) model.c:76
+	(0, 131): Wna (, 0) model.c:76
+	(0, 132): Wna (, 0) model.c:76
+	(0, 133): Wna (, 0) model.c:76
+	(0, 134): Rna (, 1) [(0, 87)] model.c:77
+	(0, 135): Rna (, 0) [(0, 132)] model.c:78
+	(0, 136): Rna (, 0) [(0, 128)] model.c:79
+	(0, 137): Rna (, 0) [(0, 132)] model.c:81
+	(0, 138): Wna (, 1) model.c:81
+	(0, 139): Rna (, 0) [(0, 132)] model.c:82
+	(0, 140): Wna (, 1) model.c:82
+	(0, 141): Rna (, 1) [(0, 140)] model.c:83
+	(0, 142): Wna (, 1) model.c:83
+	(0, 143): Rna (, 4) [(0, 118)] model.c:84
+	(0, 144): Rna (, 1) [(0, 140)] model.c:78
+	(0, 145): Rna (, 0) [(0, 131)] model.c:79
+	(0, 146): Rna (, 1) [(0, 140)] model.c:81
+	(0, 147): Wna (, 4) model.c:81
+	(0, 148): Rna (, 1) [(0, 140)] model.c:82
+	(0, 149): Wna (, 2) model.c:82
+	(0, 150): Rna (, 2) [(0, 149)] model.c:83
+	(0, 151): Wna (, 2) model.c:83
+	(0, 152): Rna (, 0) [(0, 67)] model.c:84
+	(0, 153): Rna (, 2) [(0, 149)] model.c:78
+	(0, 154): Wna (, 0) model.c:86
+	(0, 155): Rna (, 4) [(0, 48)] model.c:105
+	(0, 156): Rna (, 2) [(0, 28)] model.c:106
+	(0, 157): Rna (, 0) [(0, 129)] model.c:107
+	(0, 158): Rna (baseline.head, 1) [INIT] model.c:34
+	(0, 159): Rna (baseline.class_of[1], 0) [INIT] model.c:34
+	(0, 160): Rna (baseline.class_of[2], 1) [INIT] model.c:34
+	(0, 161): Rna (baseline.policy[0][1], 0) [INIT] model.c:34
+	(0, 162): Rna (, 4) [(0, 48)] model.c:105
+	(0, 163): Rna (, 3) [(0, 37)] model.c:106
+	(0, 164): Rna (, 0) [(0, 130)] model.c:107
+	(0, 165): Rna (baseline.head, 1) [INIT] model.c:34
+	(0, 166): Rna (baseline.class_of[1], 0) [INIT] model.c:34
+	(0, 167): Rna (baseline.class_of[3], 0) [INIT] model.c:34
+	(0, 168): Rna (baseline.policy[0][0], 1) [INIT] model.c:34
+	(0, 169): Rna (, 4) [(0, 48)] model.c:105
+	(0, 170): Rna (, 2) [(0, 149)] model.c:92
+	(0, 171): ERROR model.c:129
+Coherence:
+: [ (0, 133): Wna (S#(0, 148), 0) (0, 154): Wna (S#(0, 148), 0) ]
+: [ (0, 132): Wna (S#(0, 144), 0) (0, 140): Wna (S#(0, 144), 1) (0, 149): Wna (S#(0, 144), 2) ]
+: [ (0, 131): Wna (S#(0, 140), 0) (0, 151): Wna (S#(0, 140), 2) ]
+: [ (0, 63): Wna (S#(0, 56), 3) (0, 113): Wna (S#(0, 56), 4) ]
+: [ (0, 61): Wna (S#(0, 52), 2) (0, 118): Wna (S#(0, 52), 4) ]
+: [ (0, 65): Wna (S#(0, 60), 4) (0, 116): Wna (S#(0, 60), 2) ]
+: [ (0, 128): Wna (S#(0, 128), 0) (0, 142): Wna (S#(0, 128), 1) ]
+: [ (0, 11): Wna (S#(0, 32), 0) (0, 41): Wna (S#(0, 32), 3) ]
+: [ (0, 10): Wna (S#(0, 28), 0) (0, 32): Wna (S#(0, 28), 2) ]
+: [ (0, 9): Wna (S#(0, 24), 0) (0, 23): Wna (S#(0, 24), 1) ]
+: [ (0, 4): Wna (S#(0, 4), 0) (0, 19): Wna (S#(0, 4), 1) ]
+: [ (0, 5): Wna (S#(0, 8), 0) (0, 28): Wna (S#(0, 8), 2) ]
+: [ (0, 6): Wna (S#(0, 12), 0) (0, 37): Wna (S#(0, 12), 3) ]
+: [ (0, 7): Wna (S#(0, 16), 0) (0, 46): Wna (S#(0, 16), 4) ]
+: [ (0, 12): Wna (S#(0, 36), 0) (0, 50): Wna (S#(0, 36), 4) ]
+: [ (0, 13): Wna (S#(0, 40), 0) (0, 21): Wna (S#(0, 40), 1) (0, 30): Wna (S#(0, 40), 2) (0, 39): Wna (S#(0, 40), 3) (0, 48): Wna (S#(0, 40), 4) ]
+: [ (0, 14): Wna (S#(0, 44), 0) (0, 53): Wna (S#(0, 44), 0) ]
+: [ (0, 124): Wna (S#(0, 112), 0) (0, 147): Wna (S#(0, 112), 4) ]
+: [ (0, 91): Wna (S#(0, 100), 1) (0, 119): Wna (S#(0, 100), 3) ]
+: [ (0, 93): Wna (S#(0, 104), 1) (0, 101): Wna (S#(0, 104), 2) ]
+: [ (0, 123): Wna (S#(0, 108), 0) (0, 138): Wna (S#(0, 108), 1) ]
+
+Assertion violation: complete_list(&state, &after)
+*** Estimation unsuccessful.

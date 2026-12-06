@@ -1,0 +1,13 @@
+Running GenMC Verification...
+warning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.
+  --> /model/model.rs:11:8
+   |
+11 |     if slot.compare_exchange_weak(1, 2, Ordering::AcqRel, Ordering::Acquire) == Err(1) {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code
+   |
+   = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded
+
+Verification complete with 1 executions. No errors found.
+Verification took 0.01s.
+warning: 1 warning emitted
+

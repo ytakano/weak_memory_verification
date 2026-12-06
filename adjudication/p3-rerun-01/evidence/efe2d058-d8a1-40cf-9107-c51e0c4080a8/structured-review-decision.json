@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A3-1-P1-5V2F",
+  "run_id": "efe2d058-d8a1-40cf-9107-c51e0c4080a8",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:06:53Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/efe2d058-d8a1-40cf-9107-c51e0c4080a8/structured-review-input.json",
+    "sha256": "3d790dae1adf7d90cbcbf97192ac9b9c2c7eaaabd9e6f24d1fc58f904cd2d572"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/efe2d058-d8a1-40cf-9107-c51e0c4080a8/assets/submission-0001.txt",
+    "sha256": "fe8a72e398b1ecf0e25c45b04bf9da71084045be686c17223b11547fb3cc1206"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の提出の有限列遷移を固定4ノードのSC契約と照合した。単一再配置役がBを通過しCを選ぶ枝でAの次がDになる。3回目の候補確認で動かさないtail Dに到達し、終端列はA→D→0となるためBとCを欠く。最大4訪問と終端確認の範囲で一回性・到達性の違反を認めた。最後の資産に対応する要求bound 5・exit 10を定型資料で確認。提出の列遷移を採用し、変換器の実効範囲と別モデルによる境界較正は未確定とした。"
+}

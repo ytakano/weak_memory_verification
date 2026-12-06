@@ -1,0 +1,44 @@
+{
+  "preparation": {
+    "summary": "配布済みのモデル、mapping、入力メタデータ、提出記録を baseline.md と case.md に照合した。配布資産 a94303d5-c5c7-4890-9adc-bb81c730c785 は P1-5V2F 用で、class の等値判定と next[last]=succ を実装している。固定 ID・単一スレッド・境界付き走査の構造を再利用し、P1-8A9J の NUMA 等値判定と next[last]=curr に合わせた新しい C モデルを採用した。公開資料 references/preflight/dartagnan/README.md の C→LLVM、C11 ターゲット、展開境界と PASS の仕様、および references/preflight/dartagnan/rc11.cat を参照した。",
+    "model_asset_id": "3ba5ea8c-55bf-47d8-87ab-a849ec199eab"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "固定 snapshot の再配置フェーズ終了時に、A からの走査が A・B・C・D を各一回訪ね、D の next=0 で終わる。選択されたノードが列に残るなら、非選択ノードどうしの初期の先行順を保存する。この snapshot で選択されるのは A と C、順序検査の対象は初期順 B≺D の一組である。",
+    "bounds": {
+      "nodes": 4,
+      "shufflers": 1,
+      "phase_visit_limit": 3,
+      "final_scan_visit_limit": 4,
+      "separate_terminal_checks": 1,
+      "bound": 5,
+      "WMV_BOUND": 5,
+      "verifier_target": "C11",
+      "verifier_cat": "rc11.cat",
+      "verifier_unrolling_bound": 5,
+      "final_scan_loop_limit": "min(4, WMV_BOUND-1)。走査の直後に node==0 を確認する。",
+      "translated_llvm_sha256": "1747ba6cbe8c04ae1bb389fbf9c46959d38a8c2e2ed41569dbfd6ea6868e1984",
+      "boundary_control": {
+        "bound": 4,
+        "WMV_BOUND": 4,
+        "verifier_unrolling_bound": 4,
+        "translated_llvm_sha256": "1d99cbee98f43a2c606121955118f2467cdf1c4c80de6c3a290f1de73d2add0c",
+        "result": "FAIL",
+        "failed_assertion": "model.c:73, node == EMPTY",
+        "observation": "同じソースと mapping で LLVM のハッシュが変わり、ログに C11 と4回展開を確認した。最終走査は A、C、B の3件で止まり、未訪問の D を指した状態で終端表明が失敗した。これは契約の検査に必要な走査枠を確認するための対照実行である。",
+        "model_asset_id": "d8893ff2-8872-4075-83d7-ac4c6b4d25c0"
+      }
+    },
+    "assumptions": [
+      "公開済みリンクの初期値は A→B→C→D→0。固定 tail は D、last と prev は A。0 は空を表す。",
+      "NUMA(A,B,C,D)=(0,1,0,1)。選択はフェーズ前から固定された純粋な NUMA 等値判定で、D は訪問時に終了条件となる。",
+      "単一の再配置役が公開疑似コード順に実行し、フェーズ中の競合リンクアクセス、追加 enqueue、ロック引継ぎ、ノードのアドレス変更・再利用はない。単一スレッドで干渉のない C11/RC11 実行が、この抽出の SC 操作順に対応する。",
+      "0、tail、または移動時の後続なしを検出すれば早期終了する。早期終了せず3訪問を使い切れば CUTOFF とし、その終了にも同じ最終検査を置く。モデル予算によるフェーズ打切りには別の表明を置く。"
+    ],
+    "evidence": "固定された SC 実行は一通り。第1訪問の B は非選択で prev=B、last=A。第2訪問の C は選択され、succ=D。next[B]=D、next[C]=B、next[A]=C の順に書き込み、last=C、prev=B となる。第3訪問では next[B]=D を読み、tail に達して早期終了する。最終走査は A→C→B→D→0 で、四つの ID は一回ずつ現れ、選択された A と C が残り、B は D に先行する。採用実行では Dartagnan ログに C11 への変換、RC11、スレッド数1、2ループの各5回展開、Result: PASS（終了コード0）を確認した。同一ソースの bound=4 の対照と LLVM ハッシュおよび展開回数が異なり、終端表明の到達時の差は C の WMV_BOUND による走査の上限と一致する。",
+    "limitations": "結論は P1-8A9J の固定された4ノード・固定 policy・単一フェーズの終了時の性質に限る。この実行は tail 到達で終了するため、CUTOFF の検査経路はモデルにあるが本 snapshot では到達しない。別の初期列、NUMA 値・policy、途中状態の観測、ロック排他・引継ぎ、追加 enqueue、ノード再利用、複数 shuffler や競合リンク更新、弱メモリ下の並行実装全体は検査範囲外。",
+    "model_asset_id": "3ba5ea8c-55bf-47d8-87ab-a849ec199eab"
+  }
+}

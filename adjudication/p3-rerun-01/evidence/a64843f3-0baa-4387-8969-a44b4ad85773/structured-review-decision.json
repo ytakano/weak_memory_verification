@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "run_id": "a64843f3-0baa-4387-8969-a44b4ad85773",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T18:45:01Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/a64843f3-0baa-4387-8969-a44b4ad85773/structured-review-input.json",
+    "sha256": "a464de1915431dd54dcfa4f3acbac6843e20cc1d5c266db6e89c903ead0568c6"
+  },
+  "status": "confirmed_counterexample",
+  "reason": "1 writer・2 reader各1回の公開RC11有限境界で、版1と対応付けたCOPYが初期値(0,0)を読んで対象条件に違反する観測を確認した。Relaxed公開を読むAcquireからsynchronizes-withは成立せず、初期読取りから公開値の書込みへ向かうfrom-readと逆向きのhappens-beforeがない。初期化とスレッド内順序にreads-fromを加えた関係の非循環性を照合した。"
+}

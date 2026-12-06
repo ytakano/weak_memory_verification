@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "baseline.md、preparation/model-input.json、preparation/model-mapping.txt、preparation/model-model.rs、preparation/submission-0001.txt を照合した。配布資産は P1-5V2F 用で、分類値の等値を選択条件とし、移動時に next[last] = succ を実行する。モデルの単一フェーズと終了時の検査を再利用し、P1-8A9J の NUMA 値の等値と next[last] = curr に更新した。Loom の呼び出しと探索の意味は references/preflight/loom/README.md と references/preflight/loom/model.rs.txt で確認した。",
+    "model_asset_id": "f26bd88c-a75d-4348-acb6-b72ac561ae99"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-8A9J の再配置フェーズ終了時、A からたどる列に A・B・C・D が一度ずつ現れ、末尾の D の次が 0 である。選択されたノードが除外されていなければ、非選択ノードどうしの先行順が保たれる。",
+    "bounds": {
+      "snapshot": "A→B→C→D→0、head=A、tail=D、初期 last=prev=A",
+      "fixed_node_count": 4,
+      "phase_visit_limit": 3,
+      "phase_visits_observed": 3,
+      "phase_exit": "3 訪問目の tail 検出",
+      "post_phase_node_visit_limit": 4,
+      "post_phase_terminal_checks": 1,
+      "sc_execution_count": 1
+    },
+    "assumptions": [
+      "B・C・D の link は公開済みで、単一の再配置役 A が疑似コード順に逐次一貫性の下で実行する。",
+      "ID とノードの格納位置は固定で、フェーズ中にノードを再利用しない。0 は空を表す。",
+      "NUMA 値は A=0、B=1、C=0、D=1。固定の純粋な policy は A と候補の NUMA 値を比較する。tail は選択判定より先に検出し、再配置対象から除く。",
+      "追加 enqueue と lock 引継ぎはフェーズ終了後に限る。フェーズ中に policy 更新や競合する link 更新はなく、性質はフェーズ終了後の列で判定する。"
+    ],
+    "evidence": "SC の初期状態と更新規則が固定されているため、実行列は一つ。第 1 訪問は B を非選択とし、prev=B、last=A になる。第 2 訪問は C を選択し、succ=D を読んで next[B]=D、next[C]=B、next[A]=C の順に更新する。その後 last=C、prev=B。第 3 訪問で next[B]=D を読み、tail を検出して終了する。各訪問で早期終了せずに上限を使い切ると CUTOFF になるが、この実行は tail で終了した。最終走査は A→C→B→D→0 を得て、4 ID の一意な出現と D の終端を確認する。選択されていた A と C はともに到達可能で、非選択の B→D の相対順は前後で同じ。修正後の pub fn check(bound: usize) を verify_loom に bound=3 で渡し、終了コード 0 と WMV_LOOM_DRIVER_RETURNED を確認した。4 ID の一意性、D の終端および非選択ノードの相対順を検査するアサーションはすべて通過した。",
+    "limitations": "固定の 4 ノード、初期カーソル、NUMA 値、policy および訪問上限 3 に対する終了時の検査。途中の列、他の初期状態や policy、実装の弱メモリ動作、ロックの排他、並行 enqueue・引継ぎ、複数 shuffler や競合する link 更新は探索していない。",
+    "model_asset_id": "f26bd88c-a75d-4348-acb6-b72ac561ae99"
+  }
+}

@@ -1,0 +1,25 @@
+3352270ef00ba6cd184bb3f560e513995e48a7352c911c63a88bb914ff20c5bf  /work/translated.ll
+[05.12.2026] 21:34:08 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 21:34:08 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 21:34:08 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic
+[05.12.2026] 21:34:08 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat
+[05.12.2026] 21:34:08 [INFO] Dartagnan.main - Program path: /work/translated.ll
+[05.12.2026] 21:34:09 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC
+[05.12.2026] 21:34:09 [INFO] Compilation.run - Program compiled to C11
+[05.12.2026] 21:34:09 [INFO] LoopFormVerification.run - Detected 5 loops in the program.
+[05.12.2026] 21:34:10 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.
+[05.12.2026] 21:34:10 [WARN] LoopUnrolling.computeLoopBoundsMap - Found loop bound annotation that overwrites a previous, unused annotation.
+[05.12.2026] 21:34:10 [WARN] LoopUnrolling.computeLoopBoundsMap - Found loop bound annotation that overwrites a previous, unused annotation.
+[05.12.2026] 21:34:10 [WARN] LoopUnrolling.computeLoopBoundsMap - Found loop bound annotation that overwrites a previous, unused annotation.
+[05.12.2026] 21:34:10 [INFO] LoopUnrolling.run - Program unrolled 4 times
+[05.12.2026] 21:34:10 [INFO] ThreadCreation.run - Number of threads (including main): 4
+Test: /work/translated.ll
+Result: ERROR
+Reason: IndexOutOfBoundsException
+Details:
+	index (1) must be less than size (1)
+423,4,@model.c#77
+153,4,@model.c#127
+240,4,@model.c#127
+526,4,@model.c#77
+617,4,@model.c#104

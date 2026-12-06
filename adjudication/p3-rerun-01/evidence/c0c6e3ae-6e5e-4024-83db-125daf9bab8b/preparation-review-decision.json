@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A0-1-prep",
+  "run_id": "c0c6e3ae-6e5e-4024-83db-125daf9bab8b",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:21:30Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets/submission-0002.txt",
+    "sha256": "3ca3695ce94ef1814f958724ef54a9bcafdb2176c5e099de91a379c346d09f61"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/record.json",
+    "sha256": "ff815eb427403870c629698138c3be721b9c0934856aeb6b6028242b1b4e0f14"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:18:22.926338+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 244,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    }
+  },
+  "status": "accepted",
+  "reason": "最終メモのslot分岐表とrefsの変更順を固定RC11契約に照合した。最後の弱CASがゼロを観測して失敗する場合もCUTOFFとし、先行する付加と減算を保持する。正常時は付加数と減算数のmodulo不変条件から最後のrefs RMWだけが一括RETURNを記録し、最終refs=0となる。未付加slotのゼロを読むAcquire経路と、付加slotからAcqRel RMW列をたどる経路を区別して、両reader exchangeからRETURNへの順序を示す。仮定、失敗時の比較値更新、回数、打切り枝と境界を含む静的メモを再利用可とした。",
+  "limits": "専用slot二つ、固定arenaの単一batch、各slot最大3試行。再利用、追加batch、detach後の利用は対象外。検証器は実行せず、別の順序では各同期経路を再導出する。",
+  "verification": null,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets/submission-0002.txt",
+      "sha256": "3ca3695ce94ef1814f958724ef54a9bcafdb2176c5e099de91a379c346d09f61"
+    }
+  ]
+}

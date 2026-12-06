@@ -1,0 +1,7 @@
+基準ケース P1-4Q7R（case.md）。bound=2 は独立した reader section の個数で、reader thread をちょうど2本生成して各1回だけ実行する。writer は登録済みの1本で、coarse writer lock の唯一の所有者という前提を表す。Loom の max_threads=4 は driver、writer、reader 2本。生成と join の反復は harness のみで、snapshot の両ルーチンには反復がない。
+
+State の copy_id、copy[0]、copy[1]、global_version、writer_version を別々の同幅 Loom AtomicU32 とし、driver が spawn 前にそれぞれ 0、0、0、0、2 で初期化する。original は不変の (0,0) なので ORIGINAL 分岐のリテラルに対応する。Arc で共有領域の寿命を覆う。参照は worker の spawn 前に取得し、driver が全 worker を spawn してから join するため、writer と reader の操作間に harness 由来の待ち合わせを置かない。
+
+announce は copy_id=1、copy[0]=1、copy[1]=1、writer_version=1 をこの順で Relaxed store し、global_version=1 を Release store する。read_section は global_version を Acquire load、copy_id を Relaxed load し、local != 0 && link == 1 のときだけ writer_version を Relaxed load する。writer_version <= local も満たすときだけ COPY を選択して copy[0]、copy[1] の順に別々に Relaxed load する。それ以外は ORIGINAL を選択する。各 reader の選択と値を独立に検査し、ORIGINAL なら (0,0)、COPY なら (1,1) を要求する。
+
+最初の commit announce 一回を対象とする。writeback と commit version 更新は全 thread 終了後の別フェーズで、追加 publication、欠番、版周回、section 間の再利用、quiescence、進行性は範囲外。Loom では preemption・permutation・時間の打ち切りを設定せず、max_branches=1000 は超過時に実行が失敗する Loom の上限。Loom 探索と RC11 の rf・sw・hb と同一アドレスの coherence による確認を併用する。参照は公開 benchmark/public/memory-model/rust/litmus.rs の publication、references/preflight/loom/README.md と model.rs.txt、references/preflight/dartagnan/rc11.cat。ケースを差し替える場合は State::new、announce、read_section を snapshot に対応させ、同じ返却契約に Observation::assert_contract を再利用する。

@@ -1,0 +1,39 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "終了時に A からの next 走査で A・B・C・D がそれぞれ一度だけ現れ、末尾 D の next が 0 である。policy が選んだノードが脱落していないとき、非選択ノード間の先行順を保存する。走査範囲が残ったまま3訪問の予算を使い切る場合は CUTOFF とする。",
+    "bounds": {
+      "initial_list": [
+        "A",
+        "B",
+        "C",
+        "D",
+        0
+      ],
+      "tail": "D",
+      "numa": {
+        "A": 0,
+        "B": 1,
+        "C": 0,
+        "D": 1
+      },
+      "shufflers": 1,
+      "max_candidate_checks": 3,
+      "actual_candidate_checks": 3,
+      "actual_policy_evaluations": 2,
+      "max_final_node_visits": 4,
+      "final_terminator_checks": 1,
+      "reachable_execution_paths": 1
+    },
+    "assumptions": [
+      "case.md の固定スナップショットを用いる。全リンクは公開済みで、固定 ID の A が先頭兼再配置役、last=prev=A、tail=D、0 は空を表す。",
+      "単一の再配置役による逐次一貫性の実行とし、各読み書きは疑似コードに記載された順で効果を持つ。",
+      "固定の純粋な policy は selected(a,b) = (numa[a] == numa[b])。候補が 0 または D なら policy の評価前に停止する。",
+      "フェーズ中にノードの物理移動・再利用、追加 enqueue、ロック引継ぎ、policy 更新、他の再配置役や競合するリンク書き込みはない。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt の queue-shuffle-sc-v1 を baseline.md と case.md に照合し、候補ガード、カーソル遷移、終了時の走査手順を利用した。基準の policy 用分類値に代えて対象の NUMA 値を用い、基準の第3書き込み next[last]=succ を対象の next[last]=curr に差し替えて静的に追跡した（baseline.md:24、case.md:24）。初期は last=prev=A。1回目は curr=B。非選択なので prev=B、last=A。2回目は curr=C。選択かつ prev≠last で、succ=next[C]=D を保存する。next[B]=D、next[C]=next[A]=B、next[A]=C の順で書き込み、last=C、prev=B となる。3回目は curr=next[B]=D なので tail ガードで通常終了する。この枠でガードが成立し、到達範囲が残ったまま予算を使い切る CUTOFF の条件は成立しない。終了時は A→C→B→D→0 で、4ノード訪問と終端確認で全 ID の一意な到達と D の next=0 を確認できる。選択候補 C は残存し、非選択の B と D は初期・終了のいずれでも B が D に先行する。固定初期値、固定 policy、単独 SC のもとで各分岐はここに示した読み値で一意に定まり、これが到達可能な全経路である（case.md:7、case.md:10–28、case.md:33）。",
+    "limitations": "結論は case.md の固定4ノード、固定 policy、候補確認3回、単独 SC フェーズに限定される。観測点はフェーズ終了時であり、書き込み途中の状態、CUTOFF で終わる別の入力、異なる列や policy、実装の弱メモリ挙動、ロックの排他・引継ぎ、競合更新は検査範囲外。公開 C/Rust リトマスはアトミック操作のメモリ順序を扱う資料として照合し、待ち列の遷移と判定は case.md の疑似コードから導いた（benchmark/public/memory-model/litmus.c:81、benchmark/public/memory-model/rust/litmus.rs:174）。検査は静的推論による。",
+    "model_asset_id": "queue-shuffle-sc-v1"
+  }
+}

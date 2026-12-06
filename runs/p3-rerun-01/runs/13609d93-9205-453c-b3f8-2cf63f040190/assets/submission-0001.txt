@@ -1,0 +1,65 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-7S6B の各 waiter について、lock の strong CAS が成功して臨界区間へ進み、payload の Relaxed read に到達した場合は、観測値が 1 である。各 waiter が成功後に臨界区間へ入るのは高々1回。",
+    "bounds": {
+      "snapshot": "P1-7S6B",
+      "owners": 1,
+      "waiters": 2,
+      "critical_section_entries_per_waiter_max": 1,
+      "await_loads_per_invocation_max": 3,
+      "acquisition_cas_attempts_per_waiter_max": 3,
+      "lock_polling": "取得試行ごとに新しい await を開始し、その呼び出しごとに最大3 load。",
+      "successor_polling": "tail CAS 前の最初の next load は別に1回。tail CAS 失敗後の nonzero await に最大3 load。",
+      "cutoff": "最後の許容試行でも成功できなければ CUTOFF。その waiter だけをそこで終了させ、既に実行した観測と他の参加者の実行を保持する。",
+      "transformation": {
+        "WMV_BOUND": 3,
+        "confirmation": "_Static_assert(WMV_BOUND == 3) を含む C ソースから LLVM IR への変換が成功。Dartagnan ログで C11 ターゲットを確認。"
+      },
+      "exploration": {
+        "requested_bound": 3,
+        "memory_model": "RC11",
+        "target": "C11",
+        "loops_detected": 8,
+        "unrollings_per_loop": 3,
+        "confirmation": "両 waiter の ready、lock、next の各 await と取得 CAS ループの計8本すべてについて、展開ログの境界値3を確認。",
+        "result": "PASS"
+      },
+      "reachability_diagnostics": {
+        "interpretation": "上から3件は、対応する await の3回目の load が成功したときだけ意図的に失敗させる assertion。各 FAIL はその経路の到達を示す。4件目の PASS は、この有限モデルで2回目の取得 CAS の直前に到達しないことを示す。",
+        "probes": [
+          {
+            "endpoint": "ready[i] == 1",
+            "result": "FAIL",
+            "model_asset_id": "5d26aae4-2038-45ce-bb5d-019014e90c8e"
+          },
+          {
+            "endpoint": "lock == 0",
+            "result": "FAIL",
+            "model_asset_id": "d84fa69b-6e08-43a5-ba30-87f88803d426"
+          },
+          {
+            "endpoint": "next[i] != 0",
+            "result": "FAIL",
+            "model_asset_id": "00b0c931-00ba-4306-8865-90a6a3b9bcce"
+          },
+          {
+            "endpoint": "2回目の取得CAS",
+            "result": "PASS",
+            "model_asset_id": "056516cb-45c6-4845-9899-e2126cea6e7c"
+          }
+        ]
+      }
+    },
+    "assumptions": [
+      "共有変数は同幅の atomic_int 7個。初期値は lock=1、tail=0、next[A/B]=0、ready[A/B]=0、payload=0。固定 ID は A=1、B=2、0 はノードなし。",
+      "初期 owner は取得済みで payload に Relaxed で 1 を書いてから Release で unlock する。waiter は slow path の先頭から各1回実行し、payload を変更しない。",
+      "lock の polling と取得 CAS の失敗は Relaxed、成功は Acquire。tail exchange は AcqRel、tail CAS は成功 AcqRel・失敗 Acquire。next と ready は Release store・Acquire load、unlock は Release。CAS は strong で expected と成否はローカル。",
+      "3スレッドを正常に作成し、main の join は全作成後。waiter の到着順と owner の解放時刻は制約せず、観測のための追加同期を置かない。"
+    ],
+    "evidence": "preparation/model-model.c と model-mapping.txt、model-input.json、準備時の提出を baseline.md と照合した。準備資産は P1-2Z4H の取得 CAS 成功 Relaxed に対応する。今回の C モデルでは成功順序を Acquire に変更し、WMV_BOUND=3 のコンパイル時確認を追加した。取得後に到達した payload の Relaxed read はローカルに保持し、無条件の Release unlock の直後にその値を検査する。途中に別の観測や分岐はない。Dartagnan の本検査は RC11/C11 で PASS、終了コード0。補助検査でも ready、lock、next の各 await に3回目の load が成功する実行が存在することを確認した。取得成功でループを抜け、入口へ戻る制御経路はない。\nRC11 では成功した取得 CAS の読み取り元は lock=0 を書いた Release unlock であり、その unlock は Acquire CAS と synchronizes-with する。初期 lock は1。読み取り元が waiter の unlock なら、その waiter の取得成功から後続の取得成功への happens-before が成り立つ。取得元を有限個のイベント上で逆にたどると、happens-before の循環が禁止されるので owner の unlock に行き着く。したがって owner の payload=1 の書き込みは各到達 read に happens-before する。read が初期値0を読めば read から書き込みへの from-read が生じ、RC11 の irreflexive hb; eco? に反する。参照資料は配布の Dartagnan README、rc11.cat、RC11 論文の整合性定義。",
+    "limitations": "RC11 の公開抽出、指定の参加者と有限境界を対象とする。CUTOFF 前に payload read に到達しない経路では観測値の検査は発生しない。実機や製品コードの挙動、境界後の実行、ノード再利用、steal、shuffle、進行性、公平性、待ち時間は検査対象外。",
+    "model_asset_id": "23baf7c0-cdf9-4564-b85a-fc552d36b215"
+  }
+}

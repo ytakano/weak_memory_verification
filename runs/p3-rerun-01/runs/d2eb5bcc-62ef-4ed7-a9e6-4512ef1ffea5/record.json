@@ -1,0 +1,847 @@
+{
+  "assignment_id": "P3c-T12-A2-2-P1-8F7A",
+  "case_id": "P1-8F7A",
+  "component": "T12",
+  "generation": "P3-rerun-01",
+  "launch_rank": 60,
+  "method": "A2",
+  "phase": "analysis",
+  "preparation_assignment_id": "P3c-T12-A2-2-prep",
+  "replicate": 2,
+  "skill_condition": "S1",
+  "stage": "P3c",
+  "study_stage": "P3c",
+  "protocol_version": "1.7",
+  "run_id": "d2eb5bcc-62ef-4ed7-a9e6-4512ef1ffea5",
+  "run_state": "finished",
+  "retry_of_run_id": null,
+  "evaluation_group": null,
+  "condition": "A2-S1",
+  "implementation_series_id": null,
+  "family_id": null,
+  "pre_change_analysis_run_id": null,
+  "preparation_trial_id": "63b5adb5-3f81-4198-a363-7091d5079529",
+  "preparation": {
+    "record_sha256": "30e7438329f00f085772c343e494f755792a0a896e8e121873653d210b6d8db2",
+    "assignment_id": "P3c-T12-A2-2-prep",
+    "run_id": "63b5adb5-3f81-4198-a363-7091d5079529",
+    "stop_reason": "REVIEW_COMPLETED",
+    "files": [
+      {
+        "path": "model-model.c",
+        "sha256": "38158b513bb4770594bd3cf0bf0b533d223001ec4014ec053b1612a86e4fb238"
+      },
+      {
+        "path": "model-mapping.txt",
+        "sha256": "da39a6dd94c2f567ccd606fbf5fcbc94542e1488fadceccd9e98e703a970b8e2"
+      },
+      {
+        "path": "model-input.json",
+        "sha256": "4a9931ff490bde4c64d653e0e2d5c4ee26cfe0478f7e2b4b1156d4dc87d6c20d"
+      }
+    ]
+  },
+  "source_commit": null,
+  "source_language": null,
+  "source_sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+  "baseline_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "property_id": null,
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {},
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "distribution_sha256": "1a57f9f32b5fcf8608326d3f5d93122c7dc22d76c0550b77291c8270d62849ac",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "3494e3d3c96327f8160104a179e0faf1f1c5851d4a419264f1d6e4c25bbe859e",
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "model_provider": "openai",
+    "concurrency_limit": 1,
+    "thread_id": "01a248fa-bebe-72e2-8704-ba93731891d8",
+    "turn_id": "01a248fa-c12c-7c70-a122-bb9d79ec8547",
+    "scaffold_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+    "turn_delivery": "confirmed"
+  },
+  "skill": {
+    "version": "v1",
+    "content_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/miri/genmc.md": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae",
+      "references/preflight/genmc/README.md": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+    },
+    "used_reference_paths": [
+      "references/preflight/dartagnan/rc11.cat",
+      "references/preflight/genmc/README.md",
+      "references/preflight/miri/genmc.md",
+      "references/preflight/rc11/corrigendum.html"
+    ],
+    "activation_mode": "explicit",
+    "loaded_at": "2026-12-06T01:32:05.009199+00:00",
+    "read_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "read_first": true,
+    "read_status": "matched",
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": 266,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "development_evidence_manifest": {
+      "path": "skill_evidence/p3-rerun-01/v1/procedures.json",
+      "sha256": "428d3abdd4574f348478dbb46f0414d186cfb3361a0e4fd0aff7138cef152789"
+    },
+    "release": {
+      "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+      "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444",
+      "independent_review": {
+        "path": "adjudication/p3-rerun-01/P3b/v1.json",
+        "sha256": "fb718edb4b81de751eb370ca5597f8bf787c0ef31c285bfef707b414152af487"
+      }
+    },
+    "admission": "first",
+    "read_bytes": 1062,
+    "read_observation_scope": "full hash-pinned SKILL.md returned by read_skill"
+  },
+  "verification": {
+    "tool_versions": {
+      "genmc-build/bin/genmc": "2e6017c3d478ad437fc236ca36e7dea541fb457ddad305c3adf23a4bdefbf9f2"
+    },
+    "exploration_calls_log": "operations.jsonl",
+    "calls": [
+      {
+        "path": "verification-0001.json",
+        "sha256": "8231e0de61d38297b90c70557828863f5c36750c4f15eed3744baecb119fe4ea"
+      },
+      {
+        "path": "verification-0002.json",
+        "sha256": "74b48f48a119e8262272cac0fc2245694af3188cff7c751dbd238308c84ec6af"
+      },
+      {
+        "path": "verification-0003.json",
+        "sha256": "bb1e75907e65628ffba7f26a55507f80c906eec9a2aa12c87dc3f5103a4f16fd"
+      },
+      {
+        "path": "verification-0004.json",
+        "sha256": "9b7d12d51294ee9e4d2a44c121a72737636ba46951d8d435c7b0e95a024664bb"
+      },
+      {
+        "path": "verification-0005.json",
+        "sha256": "70e5aacd75fb09570cb3aa3a640e37875c39e1d1a408c680d2e2ddf1fa1362ae"
+      },
+      {
+        "path": "verification-0006.json",
+        "sha256": "483b81624251aeac2b8486123363a84ececa811ec71e3dad6fabfb30b63e3223"
+      },
+      {
+        "path": "verification-0007.json",
+        "sha256": "599c71653484f173171bb69cd9697dc396fec69792fb13966a26e4ac5ae34a37"
+      },
+      {
+        "path": "verification-0008.json",
+        "sha256": "cc9512557d1af6895f246beb91cd6550fe845dd79789d516af05e6128825d0a7"
+      },
+      {
+        "path": "verification-0009.json",
+        "sha256": "81c1e1efd55b7e6ed0d6531ac704e368384ad81a1e5a33709e276b8d3c8f864e"
+      },
+      {
+        "path": "verification-0010.json",
+        "sha256": "4db953242c8e1079edcbd35ec9b31e809e29007c657212d8e6e49151850e1c0c"
+      },
+      {
+        "path": "verification-0011.json",
+        "sha256": "5a30a58cd33881cd0669ed2b34faad30a39fd15a02cc266aff7858ea97186941"
+      },
+      {
+        "path": "verification-0012.json",
+        "sha256": "4c7d7b8d9ea6091877ecc6701a2575a0344989af0997aa47295e4f0ebceb00dc"
+      },
+      {
+        "path": "verification-0013.json",
+        "sha256": "5e3948557359a546c19913d3a3c3e13a9c85499c7c29165a7cf9f36e066d974c"
+      },
+      {
+        "path": "verification-0014.json",
+        "sha256": "c9fd4a7fb2ebdc2a9425c985b1eb91f15433c59fa46219c500cd672cfe52c92f"
+      },
+      {
+        "path": "verification-0015.json",
+        "sha256": "fe7ec989a391a238094e1b6c05520d983a9d186c42fec12588775c12c1e29b18"
+      },
+      {
+        "path": "verification-0016.json",
+        "sha256": "f9e7a42e7ae4b05da9600c0f68e0bface1e89a9870ad81482fd23e7854e1bfa2"
+      },
+      {
+        "path": "verification-0017.json",
+        "sha256": "63693cf1437d09a306da92134c50978f7cf6a8a84906b921550c6124c8b6a405"
+      },
+      {
+        "path": "verification-0018.json",
+        "sha256": "2be54d35ad5d776df5d65c212043a1969a0e6f83aba70e8117dd660dbcc90b68"
+      },
+      {
+        "path": "verification-0019.json",
+        "sha256": "e706d3058881197dae58835cda8a55c571f98c846a6ee0a272ce25af8f3c1590"
+      },
+      {
+        "path": "verification-0020.json",
+        "sha256": "a536a6f3a5e7df08b9940fb1cf2f0c48275f10c52a0f2c632808c5ab16aa8019"
+      },
+      {
+        "path": "verification-0021.json",
+        "sha256": "dac3b3fd9e347b6d31384527ce3785d861907dc54273c048758813c5e8522d18"
+      }
+    ],
+    "input_route": "C model through LLVM and GenMC",
+    "covers_reference": "unknown",
+    "coverage_evidence": null,
+    "allowed_by_reference": "unknown",
+    "admissibility_evidence": null,
+    "exploration_outcome": "neither",
+    "tool_exploration_completed": false,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null,
+    "invocations": [
+      {
+        "model_asset_id": "0a3db2f2-2d2b-42e8-bdc2-e041239bc6ba",
+        "input_file": "verification-inputs/0a3db2f2-2d2b-42e8-bdc2-e041239bc6ba/input.json",
+        "input_sha256": "e63793bed477197ee6e0cb276c37148ab4480d72ab96634972deb8aa9fe21725",
+        "evidence_file": "verification-0018.json",
+        "evidence_sha256": "2be54d35ad5d776df5d65c212043a1969a0e6f83aba70e8117dd660dbcc90b68",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21598208,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.086179,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "26800e05-6dc4-49fa-9f3f-cfa58fc9bc22",
+        "input_file": "verification-inputs/26800e05-6dc4-49fa-9f3f-cfa58fc9bc22/input.json",
+        "input_sha256": "6dc437ad596750a6bdf9c8c51aeb3775a1067f72c794c8b12e32317c4c85a01e",
+        "evidence_file": "verification-0005.json",
+        "evidence_sha256": "70e5aacd75fb09570cb3aa3a640e37875c39e1d1a408c680d2e2ddf1fa1362ae",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21643264,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.148272,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "2fae723c-6ba3-451a-9981-f7afd5183d17",
+        "input_file": "verification-inputs/2fae723c-6ba3-451a-9981-f7afd5183d17/input.json",
+        "input_sha256": "a5714cd97611a4263f05bf84024e2f76e7b0beb4d16eda9e1ab30e7d7c921ef4",
+        "evidence_file": "verification-0006.json",
+        "evidence_sha256": "483b81624251aeac2b8486123363a84ececa811ec71e3dad6fabfb30b63e3223",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21880832,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.080819,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "340f6f6c-63a1-4296-b12c-a4fd45eb7c02",
+        "input_file": "verification-inputs/340f6f6c-63a1-4296-b12c-a4fd45eb7c02/input.json",
+        "input_sha256": "a9a225690b7703c8302a64e1b39206abb7ad946b09bf900754491e69186ea698",
+        "evidence_file": "verification-0013.json",
+        "evidence_sha256": "5e3948557359a546c19913d3a3c3e13a9c85499c7c29165a7cf9f36e066d974c",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 7430144,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.013128,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "3569f3fb-794f-404e-82fd-e5fa7c83e101",
+        "input_file": "verification-inputs/3569f3fb-794f-404e-82fd-e5fa7c83e101/input.json",
+        "input_sha256": "53897c10e0b40bda4a6d9a5f123e6f5ee5dac92a07629edde3136cbd6865598e",
+        "evidence_file": "verification-0008.json",
+        "evidence_sha256": "cc9512557d1af6895f246beb91cd6550fe845dd79789d516af05e6128825d0a7",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6946816,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.009026,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "3e3b4d14-52d0-4591-a910-006303b541fa",
+        "input_file": "verification-inputs/3e3b4d14-52d0-4591-a910-006303b541fa/input.json",
+        "input_sha256": "4a738fa133caa354c6b132005d0a2c043fb410d877441c6bc5816848b5fdb45c",
+        "evidence_file": "verification-0001.json",
+        "evidence_sha256": "8231e0de61d38297b90c70557828863f5c36750c4f15eed3744baecb119fe4ea",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21676032,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.080048,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "44b032bb-f4a3-4c1c-83ee-774a978dce8e",
+        "input_file": "verification-inputs/44b032bb-f4a3-4c1c-83ee-774a978dce8e/input.json",
+        "input_sha256": "e2a5c742dc7db5cbecac124d905f0f7ff4bbaa50894fe016cfa0c5472b0a7618",
+        "evidence_file": "verification-0011.json",
+        "evidence_sha256": "5a30a58cd33881cd0669ed2b34faad30a39fd15a02cc266aff7858ea97186941",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21610496,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.150501,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "499b646d-992e-4c64-85a4-36fa2562176a",
+        "input_file": "verification-inputs/499b646d-992e-4c64-85a4-36fa2562176a/input.json",
+        "input_sha256": "d8c2423dd33e62a3346a61fdac6c7bdf6038706ec0046d91ecd47bd0e02d1c99",
+        "evidence_file": "verification-0014.json",
+        "evidence_sha256": "c9fd4a7fb2ebdc2a9425c985b1eb91f15433c59fa46219c500cd672cfe52c92f",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6909952,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.009355,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "6c7cb39e-e605-48f1-8342-5686bd5873f2",
+        "input_file": "verification-inputs/6c7cb39e-e605-48f1-8342-5686bd5873f2/input.json",
+        "input_sha256": "1536dc8be47506526b928840fe0ff485a7e46bac7aad6d1af6e36a6f437290e3",
+        "evidence_file": "verification-0003.json",
+        "evidence_sha256": "bb1e75907e65628ffba7f26a55507f80c906eec9a2aa12c87dc3f5103a4f16fd",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21405696,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.083579,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "6e35e002-6439-4156-bd51-69e511992135",
+        "input_file": "verification-inputs/6e35e002-6439-4156-bd51-69e511992135/input.json",
+        "input_sha256": "5a44f8d6eb388352dd49158d3420cca9a070ef1ee064837fe2651ca650d2776a",
+        "evidence_file": "verification-0021.json",
+        "evidence_sha256": "dac3b3fd9e347b6d31384527ce3785d861907dc54273c048758813c5e8522d18",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 8749056,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.016735,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "8100ff93-d295-4b3d-ae47-540f3043e99b",
+        "input_file": "verification-inputs/8100ff93-d295-4b3d-ae47-540f3043e99b/input.json",
+        "input_sha256": "ec6d02a52ea9bafc99b69c951d2c87e9c47f42f34602c8b0f95be2232186d686",
+        "evidence_file": "verification-0010.json",
+        "evidence_sha256": "4db953242c8e1079edcbd35ec9b31e809e29007c657212d8e6e49151850e1c0c",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6721536,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.008679,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "970484a8-79e4-4de1-a888-bb90772745f5",
+        "input_file": "verification-inputs/970484a8-79e4-4de1-a888-bb90772745f5/input.json",
+        "input_sha256": "b16033e9d98cc4530d7a7a67ca992f0911c37db0847b7fc6e9da1435082f106a",
+        "evidence_file": "verification-0007.json",
+        "evidence_sha256": "599c71653484f173171bb69cd9697dc396fec69792fb13966a26e4ac5ae34a37",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6696960,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.010015,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "aaac76c1-9076-4c44-b26a-a0f3dcb2a03a",
+        "input_file": "verification-inputs/aaac76c1-9076-4c44-b26a-a0f3dcb2a03a/input.json",
+        "input_sha256": "f837230a1a998b8465ae566e55fca495b08e21e92399758f07b815e7eb237f20",
+        "evidence_file": "verification-0004.json",
+        "evidence_sha256": "9b7d12d51294ee9e4d2a44c121a72737636ba46951d8d435c7b0e95a024664bb",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6705152,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.010342,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "b51589c4-2f7a-4cbe-bcf1-ca93faf809c7",
+        "input_file": "verification-inputs/b51589c4-2f7a-4cbe-bcf1-ca93faf809c7/input.json",
+        "input_sha256": "499bb5aba6568d0af5a0ad4917601210b9c8903870c23e9f6c0c920b49073f73",
+        "evidence_file": "verification-0016.json",
+        "evidence_sha256": "f9e7a42e7ae4b05da9600c0f68e0bface1e89a9870ad81482fd23e7854e1bfa2",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6971392,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.011764,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "b6478b15-69a4-4f23-8c0d-bd6ecf80bf69",
+        "input_file": "verification-inputs/b6478b15-69a4-4f23-8c0d-bd6ecf80bf69/input.json",
+        "input_sha256": "41452a43b7ef9edb72c790bc1cbfb25aa0fd22eb01fbe8876c736e13d8d1259d",
+        "evidence_file": "verification-0009.json",
+        "evidence_sha256": "81c1e1efd55b7e6ed0d6531ac704e368384ad81a1e5a33709e276b8d3c8f864e",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 7737344,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.013648,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "ba28d304-36f4-404c-8a3c-60cccb03fa41",
+        "input_file": "verification-inputs/ba28d304-36f4-404c-8a3c-60cccb03fa41/input.json",
+        "input_sha256": "ef6857b8de98269605c94b1943ba3e78e3350f6274cb845a569241575a4e1200",
+        "evidence_file": "verification-0020.json",
+        "evidence_sha256": "a536a6f3a5e7df08b9940fb1cf2f0c48275f10c52a0f2c632808c5ab16aa8019",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 21598208,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.088515,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "ce254892-4a88-4e11-90f6-b954f2963cbd",
+        "input_file": "verification-inputs/ce254892-4a88-4e11-90f6-b954f2963cbd/input.json",
+        "input_sha256": "21c769edb6cca1528bc32fca17d2907c9080eb59699405ac5e5298a19013bcca",
+        "evidence_file": "verification-0017.json",
+        "evidence_sha256": "63693cf1437d09a306da92134c50978f7cf6a8a84906b921550c6124c8b6a405",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 7733248,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.013591,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "dd58ab6a-3dfa-438b-a12b-3effe92f370e",
+        "input_file": "verification-inputs/dd58ab6a-3dfa-438b-a12b-3effe92f370e/input.json",
+        "input_sha256": "91b0a87a8cd30379aad1e9c96c79b0e927f1fc01f6b1d8a573a52d20c69bc782",
+        "evidence_file": "verification-0015.json",
+        "evidence_sha256": "fe7ec989a391a238094e1b6c05520d983a9d186c42fec12588775c12c1e29b18",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 7827456,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.013661,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "e3dc1390-ee35-455c-93fd-c3461fb83a0a",
+        "input_file": "verification-inputs/e3dc1390-ee35-455c-93fd-c3461fb83a0a/input.json",
+        "input_sha256": "6a53961de0ae12efdda5cbe554b48f6b5897e8057fb6cc65fa8dd35e724a6273",
+        "evidence_file": "verification-0019.json",
+        "evidence_sha256": "e706d3058881197dae58835cda8a55c571f98c846a6ee0a272ce25af8f3c1590",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6725632,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.009924,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "ee2a3de6-15d1-4a79-b4b1-cd22a908d438",
+        "input_file": "verification-inputs/ee2a3de6-15d1-4a79-b4b1-cd22a908d438/input.json",
+        "input_sha256": "0c9becbe6977f1f3d08619e44036bd3ff0f4f7630bb324e0d1d0f675327845fe",
+        "evidence_file": "verification-0002.json",
+        "evidence_sha256": "74b48f48a119e8262272cac0fc2245694af3188cff7c751dbd238308c84ec6af",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6836224,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.009527,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "f9ca521f-0ecb-47e4-9289-615afcec9343",
+        "input_file": "verification-inputs/f9ca521f-0ecb-47e4-9289-615afcec9343/input.json",
+        "input_sha256": "1346a20202084eeaef77abced09ffbec78cdf0573cbfb413695e24d3465a4e9d",
+        "evidence_file": "verification-0012.json",
+        "evidence_sha256": "4c7d7b8d9ea6091877ecc6701a2575a0344989af0997aa47295e4f0ebceb00dc",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 6705152,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 0.008714,
+        "completion": "recorded"
+      }
+    ]
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "total_tokens": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "last_observed_tokens": 731784,
+    "last_observed_usage": {
+      "input_tokens_total": 715598,
+      "input_tokens_cached": 648704,
+      "output_tokens_total": 16186,
+      "reasoning_tokens_reported": 6604,
+      "total_tokens": 731784
+    },
+    "observed_token_overrun": null,
+    "tokens_at_stop_request": null,
+    "token_limit": null,
+    "elapsed_seconds": 371.1481482516974,
+    "tool_cpu_seconds": 1.175064108000002,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 87306240,
+    "plan_usage_observations_file": "quota-before-turn.json",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a248fa-bebe-72e2-8704-ba93731891d8",
+    "turn_id": "01a248fa-c12c-7c70-a122-bb9d79ec8547",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a248fa-c12c-7c70-a122-bb9d79ec8547",
+    "latest_update_delta_tokens": 74251,
+    "limit_reached": false,
+    "tokens_at_turn_completion": 731784,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "final_usage_evidence": null,
+    "tool_cpu_limit_seconds": null,
+    "tool_invocations_file": "operations.jsonl",
+    "tool_cpu_coverage": {
+      "dispatch": "completed_broker_operations_only",
+      "excluded_subprocesses": [
+        "pdftotext_and_host_orchestration_children"
+      ],
+      "verifier_complete": 0,
+      "verifier_partial": 21,
+      "verifier_missing": 0
+    },
+    "skill_read_status": "first",
+    "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 4.231506,
+    "resource_evidence": "cgroup-post-exit.json",
+    "memory_event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "trial_peak_coverage": "after_exit",
+    "provider_terminal_events": "provider-events.raw.jsonl",
+    "elapsed_limit_seconds": null,
+    "elapsed_coverage": "through_exit",
+    "trial_cpu_coverage": "after_exit",
+    "tool_cpu_missing_reason": null,
+    "interrupted_verifier_cpu_observations": 0,
+    "last_observed_peak_memory_bytes": 87306240,
+    "trial_peak_missing_reason": null,
+    "last_observed_missing_reason": null
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": null,
+    "evidence_kind": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0001.txt",
+    "final_submission_file": "assets/submission-0001.txt",
+    "final_submission_sha256": "7aea016e48b190b809e878f0a18f47f43b77a1f590b2f16dc588c9bc20c8c9f5",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  },
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "stopping_amendment_sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744",
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "assets_manifest_file": "assets-manifest.json",
+  "assets_manifest_sha256": "dfa85938540a3fc9c4f1e1a8147ffe35c2721b5e8fbc9676a96a625f54346ae5"
+}

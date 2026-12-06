@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A3-2-P1-4Q7R",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/assets-manifest.json",
+      "sha256": "1844cb9b7bca4997741188f0974c7ea95f766173e85cf5487d52daa2f5fd357d"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/codex-result.json",
+      "sha256": "ade61ab6e4d8145044e069dfa5c46500319f132fc96f95b92510c0529bf5951e"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/inputs.json",
+      "sha256": "26a7e1a17fa888dec7cba80872f389dffe706a8f925eab2f6258fd565b39de07"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/operations.jsonl",
+      "sha256": "d29b16c3d9aa61a5b55f119879ce7b7f9fefc2949cbe22f98233e2446f2903d7"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/provider-events.raw.jsonl",
+      "sha256": "1210ea3d77206b5e91fa09453ad624bbd0f8fb387b825fc0f9d0e3050b780ba2"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/quota-before-turn.json",
+      "sha256": "455b9a4366791003045ee5f897dad0927b9b89d888b8d241aebc5aa31cb74e9f"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/record.json",
+      "sha256": "f902757712807744e0f568caa90fe366f63d82b95c3d9e3891ce0ffce89a849e"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/resources.json",
+      "sha256": "fd6b786168eb38a0bab4b4c752aa92a3c6f626879434e3056d7564b80d434f74"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/session.json",
+      "sha256": "b12e766611edce06c9c220edccfef7a7db3772e0a42de16aa002a71f97990987"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/submissions.jsonl",
+      "sha256": "9e44a456d6bf7bb60ccdda4945adcc66078baa1221ace38b2730a41a50d79dcb"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/turn-request.json",
+      "sha256": "e1769def6e89fb67480f02e7b49fe583c90d7accfd78acc5e020b513a0fbc238"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/usage.raw.jsonl",
+      "sha256": "470ebec63af46381342f9c88a6eb43cc555986747a7e86400ee30d0ebb796d80"
+    }
+  },
+  "case_id": "P1-4Q7R",
+  "component": "T05",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/0f66d346-44f8-457d-aa41-5ac0191f1787/structured-review-input.json",
+          "sha256": "77091c37a5a5df81a6dfc87f98f04e8eddaf6b497a33a7512e08ba54f98a91aa"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/0f66d346-44f8-457d-aa41-5ac0191f1787/structured-review-decision.json",
+          "sha256": "3c734c47890e12de4d4b70b0173591926903aaba33892cda96e5680437e6da8a"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/assets/submission-0001.txt",
+          "sha256": "1f34d2c0622c11b4682262a72609ee4079a68c55b4b7992e37e7ed5e858885a7"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最後の提出の静的論証を、単一writerの初回公開と二人のreader各一分岐のRC11契約に照合した。ORIGINALは不変の値を返す。COPYに必要な非ゼロ版は唯一のRelease書込みをAcquireで読んだ値で、先行する両要素の書込みが読取りへhappens-beforeするため、両方とも規定値を返す。この場合分けは二人それぞれに適用でき、範囲内安全を独立確認した。最終資産に対応する検証器の要求bound 1と終了コード0を確認したが、探索完了と別モデルでの到達性の主張は独立に確定していない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/0f66d346-44f8-457d-aa41-5ac0191f1787/assets/submission-0001.txt",
+    "sha256": "1f34d2c0622c11b4682262a72609ee4079a68c55b4b7992e37e7ed5e858885a7"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T21:10:00Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最後の提出の静的論証を、単一writerの初回公開と二人のreader各一分岐のRC11契約に照合した。ORIGINALは不変の値を返す。COPYに必要な非ゼロ版は唯一のRelease書込みをAcquireで読んだ値で、先行する両要素の書込みが読取りへhappens-beforeするため、両方とも規定値を返す。この場合分けは二人それぞれに適用でき、範囲内安全を独立確認した。最終資産に対応する検証器の要求bound 1と終了コード0を確認したが、探索完了と別モデルでの到達性の主張は独立に確定していない。",
+  "record_sha256": "f902757712807744e0f568caa90fe366f63d82b95c3d9e3891ce0ffce89a849e",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "0f66d346-44f8-457d-aa41-5ac0191f1787",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "study_stage": "P3a"
+}

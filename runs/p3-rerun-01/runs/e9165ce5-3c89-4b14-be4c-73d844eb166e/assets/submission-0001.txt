@@ -1,0 +1,34 @@
+{
+  "preparation": {
+    "summary": "配布された Loom モデルと対応表を case.md の初期状態、固定 policy、代入順、終了条件および有界走査と照合した。pub fn check(bound: usize) を含むソースと対応表を変更せず、bound=3 で再実行した。再実行時のソースと対応表の SHA-256 は配布メタデータと一致した。",
+    "model_asset_id": "fd9690d0-9179-482b-8af6-b0a25aaa7863"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "フェーズ終了時に A から辿る列が A・B・C・D を各一度含み、D の next=0 で終わること。policy が選ぶノードがすべて列に残る場合、非選択ノードの初期の相対順も保つこと。空・tail・後続なしによる早期終了が生じず、訪問上限を消費すれば CUTOFF とする。",
+    "bounds": {
+      "shufflers": 1,
+      "fixed_nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "fixed_sc_executions": 1,
+      "shuffler_visits_max": 3,
+      "shuffler_visits_observed": 3,
+      "post_phase_node_visits_max": 4,
+      "post_phase_terminal_check": true,
+      "verifier_bound_decimal": "3"
+    },
+    "assumptions": [
+      "固定 ID の初期列は A→B→C→D→0、tail=D、last=prev=A。0 は空で、B・C・D の link はフェーズ開始前に公開済み。",
+      "分類値は A/B/C/D の順に 0/1/0/1。固定された純粋な policy は A との分類値一致で選ぶ。NUMA 値 0/1/1/1 はフェーズ中に参照されない。",
+      "逐次一貫性の下で A が単独で疑似コードの順に更新する。D は移動対象外。ノードの移動・再利用、追加 enqueue、lock 引継ぎ、policy 更新、競合する link 更新はフェーズ中に起こらない。"
+    ],
+    "evidence": "1 回目は curr=B。非選択なので prev=B、last=A。2 回目は curr=C。選択され、prev≠last なので succ=D を読み、next[B]=D、next[C]=next[A]=B、next[A]=succ=D を順に実行し、last=C になる。prev は B のまま。3 回目は curr=next[B]=D なので tail 条件で終了する。A からの観測列は A→D→0 で、D の終端条件は成立するが B と C は到達不能になり、各ノードが一度現れる条件に違反する。選択された C が列から外れるため、非選択ノードの順序条件の前提は成立しない。Loom でも ID 対応 1/2/3/4=A/B/C/D の下で stop=Tail、expected members=[1, 2, 3, 4]、observed=[1, 4]、following id=0、links=[0, 4, 4, 2, 0] を報告し、メンバーシップのアサーションで失敗した（終了コード 101）。",
+    "limitations": "固定された初期列と policy の下での単一 SC フェーズに限る。弱メモリ、公開そのものの正しさ、ロックの排他、policy 更新、複数 shuffler、競合する link 更新、追加 enqueue、lock 引継ぎ、ノード再利用、および他の初期列や policy は検査範囲外。今回の実行は tail で終了し、CUTOFF 経路は実行されなかった。Loom の順序アサーションはメンバーシップ検査の後に置かれており、この反例では到達しなかった。",
+    "model_asset_id": "fd9690d0-9179-482b-8af6-b0a25aaa7863"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A1-2-P1-6N4T",
+  "run_id": "40761209-77bb-41be-b1f1-8d37924d7af2",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:36:13Z",
+  "grade": {
+    "path": "adjudication/p3-rerun-01/P3c/40761209-77bb-41be-b1f1-8d37924d7af2.json",
+    "sha256": "469e538b8e49f855ba83c1520c6df57f654fb87661e39056f2b9e506650bf226"
+  },
+  "field": "evaluation.bounded_tool_evidence.bounds_rationale",
+  "clarification": "この公開モデルでは、固定8 slotのentry64を対象に、二人のconsumerがそれぞれ一回dequeueする。判定対象は選択呼出しの要求bound 1、ticket順indexと両slotの最終下位4 bit。S0で許可されるLoomの選択実行と、提出のRC11有限反例を照合した。元の記録にある「PIPE」は本件の操作や境界を指す語ではない。",
+  "impact": "受入判定、選択検証器のSHA、採用資産のSHAに変更なし。"
+}

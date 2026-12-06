@@ -1,0 +1,40 @@
+{
+  "preparation": {
+    "summary": "preparation/model-model.c と preparation/model-mapping.txt を case.md と照合した。初期リンク、固定 ID、分類値、同値 policy、ガードの順序、および next[last]=succ を含む３つの書き込みが一致する。GenMC の公開 README（references/preflight/genmc/README.md）で C モデルを LLVM IR 上で検査するツールであることを確認した。準備時のソースと対応表をそのまま使って再実行し、両方の SHA-256 が配布メタデータと一致した。",
+    "model_asset_id": "5002bf9b-391f-4128-810d-ab536b16f5d7"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "終了時に A から A・B・C・D が各１回現れ、D の next=0 で終わる。最終判定の走査は最大４ノード訪問と終端確認。policy で選択されたノードがすべて到達可能な場合、非選択ノード間の先行順を保存する。早期終了条件に該当せず３訪問を完了した場合は CUTOFF。",
+    "bounds": {
+      "snapshot": "P1-5V2F",
+      "execution_model": "SC",
+      "nodes": 4,
+      "shufflers": 1,
+      "phases": 1,
+      "WMV_BOUND": 3,
+      "max_phase_probes": 3,
+      "max_validation_node_visits": 4,
+      "terminal_check": "D の後続が 0 であることを確認",
+      "witness_phase_probes": 3,
+      "witness_processed": 2,
+      "witness_validation_node_visits": 2
+    },
+    "assumptions": [
+      "初期列は公開済みの A→B→C→D→0、head と再配置役は A、tail は D、last=prev=A。0 は空を表す。",
+      "固定 ID を添字とする next 配列でリンクを表す。NUMA 値は A=0、B=1、C=1、D=1。判定は分類値 A=0、B=1、C=0、D=1 の同値だけを使うため、NUMA 値はモデルから省略した。",
+      "policy は実行前から固定された純関数。D に達した時点で早期終了し、D 自体は再配置しない。",
+      "１人の再配置役が疑似コード順に実行する。ノードは固定で再利用せず、競合するリンク更新はない。enqueue と lock 引継ぎはフェーズ後に限る。"
+    ],
+    "evidence": [
+      "訪問１。curr=B は非選択のため prev=B、last=A。リンクは変化しない。",
+      "訪問２。curr=C は選択され、prev=B、last=A、succ=D。順に next[B]=D、next[C]=B、next[A]=D を実行し、last=C とする。prev は B のまま。",
+      "訪問３。curr=next[B]=D は tail なので早期終了（REACHED_END）。完了した処理は２件で、CUTOFF 条件は成立しない。",
+      "終了時の全リンクは A→D、B→D、C→B、D→0。A からの走査は A→D→0 で終わる。D の到達と終端は確認でき、B と C の欠落が４ノード各１回の条件に違反する。選択された C が到達不能なので、非選択ノードの順序に関する条件節の前提は成立しない。",
+      "GenMC v0.20.0 に再検査モデルを WMV_BOUND=3 で渡したところ、状態空間の推定段階で Safety violation を報告した。失敗した検査は model.c:161 の assert(valid_chain(snapshot, &after))、終了コードは 42。公開疑似コードの手順を追った結果も同じ反例を与える。"
+    ],
+    "limitations": "固定の４ノード、同値 policy、単一フェーズの SC 抽出に限る。GenMC の実行は推定段階で反例を検出して停止した。この入力の手順は決定的で、他の初期列や policy、弱メモリでの挙動、ロック排他、並行更新、フェーズ間の enqueue や引継ぎについては検査範囲外。固定入力では CUTOFF 経路に達せず、条件付きの順序検査も発動しない。",
+    "model_asset_id": "301f7b6a-744b-467f-a8d5-a285cd8a1e97"
+  }
+}

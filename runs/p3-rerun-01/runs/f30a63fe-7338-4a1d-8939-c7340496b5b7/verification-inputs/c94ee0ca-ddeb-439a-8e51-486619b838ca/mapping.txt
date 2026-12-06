@@ -1,0 +1,7 @@
+対象は case.md の P1-9C3N。配布済み P1-4Q7R のモデルをひな型とし、対象に合わせて global_version の store を Release から Relaxed に変えた。bound=2 は登録済み reader の本数かつ独立した read section の総数。登録済み writer は1本で coarse writer lock の唯一の所有者と仮定する。writer は最初の announce を1回、各 reader は section と分岐を1回実行する。snapshot のルーチンにループはない。
+
+State は別々の同幅 AtomicU32 を spawn 前に初期化し、copy_id=0、copy=[0,0]、global_version=0、writer_version=2 とする。値1は今回版、2は未公開版。announce は copy_id、copy[0]、copy[1]、writer_version、global_version の順に、それぞれ1を Relaxed store する。read_section は global_version を Acquire load、copy_id を Relaxed load する。local != 0 && link == 1 のときだけ writer_version を Relaxed load し、その値が local 以下なら COPY を選択して copy[0] と copy[1] を別々にその順で Relaxed load する。他の経路は不変の original をリテラル [0,0] で表す。
+
+Arc で状態の寿命を全試行にわたって保持し、参照の clone はすべて spawn 前に済ませる。全 worker の spawn 後に join し、worker の snapshot 操作間に待ち合わせを入れない。driver で各 reader のタグと二要素を独立に検査し、ORIGINAL は [0,0]、COPY は [1,1] を要求する。二人の選択に一致条件はない。writeback と commit version 更新は全 thread 終了後の別フェーズ。追加 publication、欠番、版周回、section 間の再利用、quiescence、進行性は範囲外。
+
+max_threads=4（driver、writer、reader 2本）、max_branches=1000（各探索経路の Loom 上限）、preemption・permutation・時間の打ち切りと checkpoint は未設定。Loom の検出結果は RC11 の rf、sw、hb、co、fr の条件と独立に照合する。公開参照は benchmark/public/memory-model/rust/litmus.rs の publication、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt、references/preflight/loom/README.md と model.rs.txt。

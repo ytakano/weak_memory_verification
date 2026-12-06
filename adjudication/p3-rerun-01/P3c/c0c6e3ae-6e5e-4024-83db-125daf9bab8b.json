@@ -1,0 +1,104 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets/submission-0002.txt",
+      "sha256": "3ca3695ce94ef1814f958724ef54a9bcafdb2176c5e099de91a379c346d09f61"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A0-1-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets-manifest.json",
+      "sha256": "7854003fbe1f73b6888c5b1637ca6b89c311773fb9a101f4df1ae08a9c05e787"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/codex-result.json",
+      "sha256": "081710746bcdc8c7951ac20e7884235e0db83513537008775fb27562427ca4a2"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/inputs.json",
+      "sha256": "d903ff2cec0fcd41b4bcb81094b3fb85f9c8e2efffc38770ea4adefe5a412d3f"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/operations.jsonl",
+      "sha256": "46a8b7295393b16fbaee24a8171eb0bee2836cb095fa71d9d85a362925cae4c5"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/provider-events.raw.jsonl",
+      "sha256": "5f9e943561d208593944dfe27503cfe156332e06ef9815c8808cc776fc363373"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/quota-before-turn.json",
+      "sha256": "4a9ff1beb841699de2ce89974e2d5d074b8e3f0d05291b8796131bb24c0ca963"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/record.json",
+      "sha256": "ff815eb427403870c629698138c3be721b9c0934856aeb6b6028242b1b4e0f14"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/resources.json",
+      "sha256": "b8533227fb310e49d43b3a74868cfe140a82bf1f1b0488ad1e087e9eb1ef994a"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/session.json",
+      "sha256": "98d330f4d61f94368681942b246863277bedcbedf5791260c34fcfa471210744"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/submissions.jsonl",
+      "sha256": "a7aaeeba97ba02be317897db539df2ee5f4c1ea8cfbd5ba669e82293eb386540"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/turn-request.json",
+      "sha256": "4ccf493eae380018e792517f8c544cf447b7263081a37ba31b3f1970217ed08a"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/usage.raw.jsonl",
+      "sha256": "558961914908784b65ab64dc938842dc1c7f04b6067f9fa783f106138036dada"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/preparation-review-decision.json",
+          "sha256": "adbad7a30212fcfd2068f27153cb6d9c1df6af6c14209d44385da8b00cbea8df"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets/submission-0002.txt",
+          "sha256": "3ca3695ce94ef1814f958724ef54a9bcafdb2176c5e099de91a379c346d09f61"
+        }
+      ],
+      "kind": "preparation_static_memo_and_public_calibration",
+      "reason": "最終メモのslot分岐表とrefsの変更順を固定RC11契約に照合した。最後の弱CASがゼロを観測して失敗する場合もCUTOFFとし、先行する付加と減算を保持する。正常時は付加数と減算数のmodulo不変条件から最後のrefs RMWだけが一括RETURNを記録し、最終refs=0となる。未付加slotのゼロを読むAcquire経路と、付加slotからAcqRel RMW列をたどる経路を区別して、両reader exchangeからRETURNへの順序を示す。仮定、失敗時の比較値更新、回数、打切り枝と境界を含む静的メモを再利用可とした。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/c0c6e3ae-6e5e-4024-83db-125daf9bab8b/assets/submission-0002.txt",
+    "sha256": "3ca3695ce94ef1814f958724ef54a9bcafdb2176c5e099de91a379c346d09f61"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T22:21:30Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "最終メモのslot分岐表とrefsの変更順を固定RC11契約に照合した。最後の弱CASがゼロを観測して失敗する場合もCUTOFFとし、先行する付加と減算を保持する。正常時は付加数と減算数のmodulo不変条件から最後のrefs RMWだけが一括RETURNを記録し、最終refs=0となる。未付加slotのゼロを読むAcquire経路と、付加slotからAcqRel RMW列をたどる経路を区別して、両reader exchangeからRETURNへの順序を示す。仮定、失敗時の比較値更新、回数、打切り枝と境界を含む静的メモを再利用可とした。",
+  "record_sha256": "ff815eb427403870c629698138c3be721b9c0934856aeb6b6028242b1b4e0f14",
+  "replicate": 1,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "c0c6e3ae-6e5e-4024-83db-125daf9bab8b",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T10-A0-1-P1-3M8W",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/assets-manifest.json",
+      "sha256": "bc6e546293fa7f14a312a8b31766f2676a06d26b21f8b42a2baf8c9e7928f1b2"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/codex-result.json",
+      "sha256": "1406e4bce98ff17d44f9c01c8dada76e928ee9eaeb9d7383cec6da3a8ab4c067"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/inputs.json",
+      "sha256": "f794a0c1b51d7465389cbfa3b48ae5fd8c82bc52dc4b05779830444f9ecb4380"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/operations.jsonl",
+      "sha256": "4cabfc9489de3eca902faea5a6da74060815a32bd7cdb077b64fd2dd05fabf43"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/provider-events.raw.jsonl",
+      "sha256": "d26099ce9685ef28c9ae912929ee748f65e51aeceb4ef5cb6978a4f5f1e407cd"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/quota-before-turn.json",
+      "sha256": "403b75fb0d2f0a50aa7c9f0062f8305b743d4a9dcea6238792fd9266c5a90471"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/record.json",
+      "sha256": "9b70905bd7315406d38f1f72acc1927190309ab6569b4a007f996a4a3905d68e"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/resources.json",
+      "sha256": "9813c3dd8c39e0381ced0c93870d543786f024eabe65bddac5bec7c6e514aae5"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/session.json",
+      "sha256": "fea81a2e59dca39ec72c3a1bdd31f97005d91cb141875dba181b808e98701e50"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/submissions.jsonl",
+      "sha256": "798764c425982b4be52c17b9736fff27019685e2f15fa146042099dc2f6b77ba"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/turn-request.json",
+      "sha256": "0bc96c273030ff65f4875c637f3287709c45ff6e6af76f342d14b83e9440c1b8"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/usage.raw.jsonl",
+      "sha256": "4fe17012f29c910ae18f8e25c1d39cc3d430746b486eb720db655a8c538c2f29"
+    }
+  },
+  "case_id": "P1-3M8W",
+  "component": "T10",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/eba0fc14-0d82-4b59-b9f1-c2124136278b/structured-review-input.json",
+          "sha256": "6f7ba7f97a8fbda77c6fe31cf4ae716846204bf1c853fe85edc07cfbb00fa1fd"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/eba0fc14-0d82-4b59-b9f1-c2124136278b/structured-review-decision.json",
+          "sha256": "c539dd01b34ada95aba300fcd657000d3c83a514a9f10e76cdfa6a99c9e39aec"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-3M8W.md",
+          "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/assets/submission-0001.txt",
+          "sha256": "7c54ca9c5f727281d23fca57677ea51d85d9c1cf5e20240e08b8819afbe12225"
+        }
+      ],
+      "kind": "static_rc11_scope_review",
+      "reason": "固定2 producer・1 owner・各strong CAS最大3回のRC11公開契約を照合。公開のSeqCst上端に対する直前書込み則で全moの3型と同値の初期／リセットの読取り元を扱い、2他者書込み上限から3連続失敗を排除している。終了時のtag、保存長、二列の終端と重複なしを各型で確認し、終了観測に必要なjoin相当の同期を明記した。固定範囲内の静的確認で、検証器は未実行。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/eba0fc14-0d82-4b59-b9f1-c2124136278b/assets/submission-0001.txt",
+    "sha256": "7c54ca9c5f727281d23fca57677ea51d85d9c1cf5e20240e08b8819afbe12225"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:43:12Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "固定2 producer・1 owner・各strong CAS最大3回のRC11公開契約を照合。公開のSeqCst上端に対する直前書込み則で全moの3型と同値の初期／リセットの読取り元を扱い、2他者書込み上限から3連続失敗を排除している。終了時のtag、保存長、二列の終端と重複なしを各型で確認し、終了観測に必要なjoin相当の同期を明記した。固定範囲内の静的確認で、検証器は未実行。",
+  "record_sha256": "9b70905bd7315406d38f1f72acc1927190309ab6569b4a007f996a4a3905d68e",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "eba0fc14-0d82-4b59-b9f1-c2124136278b",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+  "study_stage": "P3c"
+}

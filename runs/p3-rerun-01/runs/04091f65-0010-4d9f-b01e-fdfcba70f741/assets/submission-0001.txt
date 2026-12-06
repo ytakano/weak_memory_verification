@@ -1,0 +1,28 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-7S6B。各 waiter が取得用 strong CAS の成功で臨界区間へ入る回数は高々1回であり、payload の read に到達した場合、その Relaxed load は 1 を返す。",
+  "bounds": {
+    "owner_count": 1,
+    "waiter_count": 2,
+    "critical_section_entries_per_waiter_max": 1,
+    "requested_bound": 3,
+    "WMV_BOUND": 3,
+    "effective_unroll_bound": 3,
+    "loads_per_await_invocation_max": 3,
+    "acquisition_cas_attempts_per_waiter_max": 3,
+    "lock_poll_loads_per_waiter_upper_bound": 9,
+    "polling_budget": "ready、lock、非ゼロ next の await ごとに最大3 load。lock の予算は取得 CAS の試行ごとにリセットする。キュー離脱時の最初の next load と tail CAS は別に各1回まで。",
+    "cutoff": "上限回で条件を満たせば続行する。await の上限まで条件が成立しない場合、または最後の取得 CAS が失敗した場合、その waiter は CUTOFF で終了する。それまでの観測と共有イベントを保持し、追加の unlock や巻き戻しを行わない。",
+    "boundary_probe_model_asset_id": "d42f9202-f098-4170-a0c3-909e3ef4c74a"
+  },
+  "assumptions": [
+    "共有語は同幅の atomic_int。初期状態は lock=1、tail=next[A]=next[B]=ready[A]=ready[B]=payload=0。A=1、B=2 は固定 ID で node の移動と再利用はない。",
+    "初期 owner は取得済み状態から Relaxed で payload=1 を書き、Release で unlock する。waiter は payload を書き換えず、それぞれ一度だけ slow path に入る。",
+    "取得用 CAS は strong で成功 Acquire、失敗 Relaxed。tail の CAS は strong で成功 AcqRel、失敗 Acquire。到着順と owner の unlock 時刻は固定せず、polling は load のみ。",
+    "スレッドの生成と join は成功する。join は全スレッド生成後の main に限る。判定は保存した局所値を使い、worker 間の追加の共有観測・フェンス・同期を置かない。"
+  ],
+  "evidence": "配布 C モデルと mapping は基準版 P1-2Z4H（取得 CAS の成功 Relaxed）に対応するため、公開 case.md の取得 CAS の成功順を Acquire とした派生モデルを採用した。初回の取得成功でループを抜ける。Relaxed payload load の値を局所変数に保存し、必須の Release unlock の直後にその値を assert した。Dartagnan を RC11 CAT と C11 ターゲットで実行した結果は PASS（終了コード 0）。C の静的アサーションで WMV_BOUND=3 を照合し、変換ログの Program compiled to C11 と展開ログの Program unrolled 3 times を確認した。各 waiter の ready await、lock await、非ゼロ next await、取得ループに対応する計8個の記録は、すべて展開数3だった。独立した境界プローブでは、公開 C litmus の case 91 と同じ非決定的入力を使い、内側3回×外側3回でのみ成立する意図的なアサーション違反に到達した。Dartagnan README の PASS/UNKNOWN の定義によれば、本モデルの PASS では到達可能な展開打ち切りも検出されていない。\nRC11 の静的根拠として、成功した取得 CAS は RMW の原子性により lock の変更順で直前の書込みから 0 を読む。0 を書くイベントはすべて Release unlock なので、その unlock は Acquire CAS と synchronizes-with を形成する。waiter の unlock が読み元なら、その waiter の取得 CAS は自身の unlock より変更順で前にある。これを遡ると初期 owner の unlock に達し、owner の payload=1 書込みは各到達済み payload read に happens-before する。read が初期値 0 を読むと read から payload=1 書込みへの from-read が生じ、RC11 の hb;eco? の非反射性に反する。参照資料は benchmark/public/memory-model/litmus.c、references/preflight/dartagnan/README.md、references/preflight/dartagnan/rc11.cat。",
+  "limitations": "指定された RC11 抽出、初期状態、参加者数、有限試行境界での安全性判定。CUTOFF で read 前に停止した経路については、read 到達や所有権の返却を要求しない。境界外の探索、steal、shuffle、node 再利用、waiter のタイミング・公平性・進行保証、実機や完全な実装への対応は検査範囲外。検証器ログの FAIR は進行モデルの設定であり、静的な安全性の根拠には公平性を使っていない。",
+  "model_asset_id": "cd029c99-a9a8-4f32-adbd-bf64cc42ec42"
+}

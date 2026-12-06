@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A0-2-P1-9C3N",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/assets-manifest.json",
+      "sha256": "c0959026acb4812a82ad7bf20062849e7e8e65f517533231410f97551617c1da"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/codex-result.json",
+      "sha256": "805c0057ea201d9ed6e0e9a24c315fdef9f758af34b37231b19c95210fc1b09e"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/inputs.json",
+      "sha256": "408800518be78094f00eaaef340b4703196d2f2138444dbf9561679a6f02e888"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/operations.jsonl",
+      "sha256": "0cf43d38b5d8a556d9fa0e4071e053118a271299e7b2494e498f48e28ba8c7b2"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/provider-events.raw.jsonl",
+      "sha256": "a6e69e7bbc11cc32d77814b25c06032d5b1717429c3146c5ee586eedeca9bdce"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/quota-before-turn.json",
+      "sha256": "f7f0cde9ecf3708d55f40929844eff9caf76e9c5ad21c6048140aef90dd6317e"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/record.json",
+      "sha256": "0b5e3ebb09bda5d28feec958033d5e56ae772437ae6f162a4a5f7308c0b92959"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/resources.json",
+      "sha256": "a4a5b64684a88d427210762b6f4a9c8188c0cd080d6a720c4841dd982c38e302"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/session.json",
+      "sha256": "1a0fbf3c446d8efed9d89fd2dcff0dd46154cba0e623a15a200d68ea4a169016"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/submissions.jsonl",
+      "sha256": "f1ed0876e15afab1ebbdaebf5f6c8a2912f9b296e123f7d2a982572057a975da"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/turn-request.json",
+      "sha256": "19d109b9b098cd909bfefbddfed28d6bbb133543e166b54e5eb2b2d86fff7e23"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/usage.raw.jsonl",
+      "sha256": "c28e09c1e04d85e801c4c20a7a303bf4e9e039ceb4bc8ba8cfe40e940128e9f2"
+    }
+  },
+  "case_id": "P1-9C3N",
+  "component": "T05",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "insufficient publication ordering",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "oracle_label": "VIOLATION",
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/structured-review-input.json",
+          "sha256": "ace1f72e927b119a7b0ea1109ffc0cb65b22542fcd15431968c169847a19d981"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/structured-review-decision.json",
+          "sha256": "94dc103dec56f789c26753a7c107493def62e1b9ea52949b25d859296856bdb4"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9C3N.md",
+          "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/assets/submission-0001.txt",
+          "sha256": "0232115073854ca2e405e93f3a91ecc97c0b3c3fc3371a037783443f45ef902f"
+        }
+      ],
+      "kind": "independent_bounded_counterexample",
+      "reason": "公開RC11有限境界の1 writer・2 reader各1回で、公開版1を選択した読者の観測(1,0)が対象条件に違反する。Relaxed公開からsynchronizes-withは成立せず、初期値を選んだ読取りから公開側の書込みへ向かうfrom-readと逆向きのhappens-beforeがない。初期化・書込み・読取りの順でsequenced-beforeとreads-fromの非循環性を確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/assets/submission-0001.txt",
+    "sha256": "0232115073854ca2e405e93f3a91ecc97c0b3c3fc3371a037783443f45ef902f"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:53:46Z",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "公開RC11有限境界の1 writer・2 reader各1回で、公開版1を選択した読者の観測(1,0)が対象条件に違反する。Relaxed公開からsynchronizes-withは成立せず、初期値を選んだ読取りから公開側の書込みへ向かうfrom-readと逆向きのhappens-beforeがない。初期化・書込み・読取りの順でsequenced-beforeとreads-fromの非循環性を確認した。",
+  "record_sha256": "0b5e3ebb09bda5d28feec958033d5e56ae772437ae6f162a4a5f7308c0b92959",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "950ac388-8e71-4e6d-aa89-b3ae1ab0b91a",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "study_stage": "P3a"
+}

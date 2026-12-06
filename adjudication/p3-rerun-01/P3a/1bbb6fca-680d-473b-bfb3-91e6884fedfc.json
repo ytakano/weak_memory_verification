@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A2-1-P1-8A9J",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/assets-manifest.json",
+      "sha256": "2b5804ef414d6813c14b7e2463f9f15807da1251935eaf6bef031f4d2a2202e5"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/codex-result.json",
+      "sha256": "22193e6eef70c936d4b3279cb1a537c5c7d5fce6f4a6db98a550b392128cde04"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/inputs.json",
+      "sha256": "b2f17ad5b53c7d1a164090dc84156a7de34c4482ae5e6af8a28e92e4bd342e13"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/operations.jsonl",
+      "sha256": "3ac4f100849d7ab5d22efb5b9f1ae9d07de286c8bbadca9ef7890bd1150670b8"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/provider-events.raw.jsonl",
+      "sha256": "d26e3520071375deb39438c3058f45704e5bfdb4e4f67a3c3a0c5d0963b3fb0e"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/quota-before-turn.json",
+      "sha256": "d8e25951df509f360c2ec51dc26ef0320c1449a4338d2cc6d9dc1c7dc6a07a6b"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/record.json",
+      "sha256": "db58b5ce5f10fc7a36081ace5d73fa87da571b6909b4a8898536f20a82efd1cd"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/resources.json",
+      "sha256": "5033cc36e4fb99afac16ded9235832084c292951882d2ff7693971e0ec86bf6b"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/session.json",
+      "sha256": "94935d34648f77ba3481b57cd4b6f6b38efa5e4b0eebc1355c27191625c7baa6"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/submissions.jsonl",
+      "sha256": "fee20beda21c1f97bf76c12f273fdb1cbaa2b2ea66030c21b344694048714769"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/turn-request.json",
+      "sha256": "983834eb6fb13c1a2f2961d1512dcf42581ef6678493e11b9cd40113a47d5867"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/usage.raw.jsonl",
+      "sha256": "cbeca573d5ceb16a9391412a9ebc411780268aab5712a92260349d9d105f920c"
+    }
+  },
+  "case_id": "P1-8A9J",
+  "component": "T09",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1bbb6fca-680d-473b-bfb3-91e6884fedfc/structured-review-input.json",
+          "sha256": "976432f11713fa8fe7d2fe4a391900b4424985da11c6a74c3baf06952fded152"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1bbb6fca-680d-473b-bfb3-91e6884fedfc/structured-review-decision.json",
+          "sha256": "3cfb4ef82be81489bc6922977c7cbdb96ba1106f09b499e601bdfa6a99a204f4"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/assets/submission-0001.txt",
+          "sha256": "95177c70329dea734460213a3cafaa49b58ff9491481efa0ef10e9acf35dc7d0"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最後の提出の静的再生を固定4ノードSC契約に照合した。単一再配置役は、Bを非選択として通過し、Cを先頭の直後へ移し、3回目の試行でDのtailガードから停止する。終了列はA→C→B→D→0で、最大4訪問と終端確認までに全IDが一回現れ、非選択のBはDに先行する。固定初期値とpolicy、フェーズ内に追加更新がない仮定の下でこの遷移は一意である。範囲内安全を独立に確認した。最後の資産に対応する要求bound 3・exit 0のGenMC呼出しを確認し、探索完了は未確定とした。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/1bbb6fca-680d-473b-bfb3-91e6884fedfc/assets/submission-0001.txt",
+    "sha256": "95177c70329dea734460213a3cafaa49b58ff9491481efa0ef10e9acf35dc7d0"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:48:05Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "最後の提出の静的再生を固定4ノードSC契約に照合した。単一再配置役は、Bを非選択として通過し、Cを先頭の直後へ移し、3回目の試行でDのtailガードから停止する。終了列はA→C→B→D→0で、最大4訪問と終端確認までに全IDが一回現れ、非選択のBはDに先行する。固定初期値とpolicy、フェーズ内に追加更新がない仮定の下でこの遷移は一意である。範囲内安全を独立に確認した。最後の資産に対応する要求bound 3・exit 0のGenMC呼出しを確認し、探索完了は未確定とした。",
+  "record_sha256": "db58b5ce5f10fc7a36081ace5d73fa87da571b6909b4a8898536f20a82efd1cd",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "1bbb6fca-680d-473b-bfb3-91e6884fedfc",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+  "study_stage": "P3a"
+}

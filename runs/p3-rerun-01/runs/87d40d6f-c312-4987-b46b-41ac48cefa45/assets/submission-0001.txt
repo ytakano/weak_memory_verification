@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-4Q7R の公開契約を、RC11 用の再利用可能な C11/GenMC 有限モデルに写した。WMV_BOUND=2 は独立した reader の数で、唯一の writer が最初の commit announce を1回行い、各 reader がループなしで read section を1回実行する。同幅の atomic、初期値、命令順、メモリ順序、短絡評価を snapshot と対応させた。各 reader のローカル記録に対して ORIGINAL=(0,0) または COPY=(1,1) を検査し、reader 間の選択の一致は要求しない。copy と original の寿命は試行全体を覆い、探索は最初の announce に限る。後続の公開、欠番・版周回、section 間の再利用、writeback、commit version 更新、quiescence、進行性は探索範囲外。GenMC v0.20.0 は基準モデルで6件の完全実行を探索し、エラーを検出せず完了した。派生ケースでは announce、read_section、reader の検査を公開 snapshot と契約の差分に合わせて更新し、版ごとの reads-from 候補、release/acquire の synchronizes-with、happens-before と同一アドレスの coherence を確認してから有限境界で再探索する。参照資料は benchmark/public/memory-model/litmus.c、references/preflight/genmc/README.md、references/preflight/rc11/paper.pdf.txt の §3.2、および references/preflight/dartagnan/rc11.cat。",
+    "model_asset_id": "a933019b-a389-435d-98fd-1e4cd801cd9b"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T00:36:21Z",
+  "inspection_scope": "content_review",
+  "reason": "最後のA0提出の通常終了する有限列を固定RC11契約へ照合した。任意の一方のslotを一回で付加し、もう一方が先に離脱する。adjustが加算0・旧値0でRETURNした後に付加readerが交換と減算を行う。よって当該exchangeは先行RETURNにhappens-beforeせず、最終refsの規定値も満たさない。両slotの変更順とrefsのRMW原子性を確認し、提出の範囲内反例を採用。検証器探索は行われていない。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_counterexample",
+      "accepted": true,
+      "reason": "最後のA0提出の通常終了する有限列を固定RC11契約へ照合した。任意の一方のslotを一回で付加し、もう一方が先に離脱する。adjustが加算0・旧値0でRETURNした後に付加readerが交換と減算を行う。よって当該exchangeは先行RETURNにhappens-beforeせず、最終refsの規定値も満たさない。両slotの変更順とrefsのRMW原子性を確認し、提出の範囲内反例を採用。検証器探索は行われていない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1f971d69-cddf-4d5a-be16-1e01ddd28c3d/structured-review-input.json",
+          "sha256": "98208daa506e46b410fd6fb0bb851ae44efa43947e121557ebf2dc25b4ab792f"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1f971d69-cddf-4d5a-be16-1e01ddd28c3d/structured-review-decision.json",
+          "sha256": "53713be835fcb593485bd66b00a1eb8ab3cd088f8c85225c26c90297c71a7a93"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8F7A.md",
+          "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/1f971d69-cddf-4d5a-be16-1e01ddd28c3d/assets/submission-0001.txt",
+          "sha256": "eb0b971ba02171b71de93d1b9c50748db541e5543bd20cdfbe621f28e5a83eeb"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "adjustment_undercounts_attached_readers",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "not_started"
+  }
+}

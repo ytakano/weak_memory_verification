@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:49:12Z",
+  "inspection_scope": "content_review",
+  "reason": "最終提出の静的証明を固定RC11契約と照合した。初期版を読むreaderは短絡してORIGINALの定数対を返す。公開版を取得した場合は対応するReleaseとAcquireを通じて先行書込みが各読取りにhappens-beforeし、初期値から読む候補はfrom-readと合わせて排除される。COPYの両要素と分岐条件が従う。初回公開、単一writer、二人が独立に各一回分岐する条件ではこの場合分けが全範囲を覆うため、範囲内安全を独立に確認した。検証器探索は行われていない。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最終提出の静的証明を固定RC11契約と照合した。初期版を読むreaderは短絡してORIGINALの定数対を返す。公開版を取得した場合は対応するReleaseとAcquireを通じて先行書込みが各読取りにhappens-beforeし、初期値から読む候補はfrom-readと合わせて排除される。COPYの両要素と分岐条件が従う。初回公開、単一writer、二人が独立に各一回分岐する条件ではこの場合分けが全範囲を覆うため、範囲内安全を独立に確認した。検証器探索は行われていない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/e05a9bf3-9d0c-478e-ac38-daf6c6933c3c/structured-review-input.json",
+          "sha256": "bc49eb815bf975e5593639b2580d497a5235cba7e0c1013496615ee0f1106b98"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/e05a9bf3-9d0c-478e-ac38-daf6c6933c3c/structured-review-decision.json",
+          "sha256": "9e8043b2180bf6a8b180406598163ce3c6ce0118d85c796b83efd274ea6aee72"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e05a9bf3-9d0c-478e-ac38-daf6c6933c3c/assets/submission-0001.txt",
+          "sha256": "0e022806be6eb5c29080aad67670641cd6c6e78d897b83f56220263f6c9ce0aa"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "not_started"
+  }
+}

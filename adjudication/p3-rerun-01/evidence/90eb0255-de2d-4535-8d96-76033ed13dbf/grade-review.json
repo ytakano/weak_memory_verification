@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:25:38Z",
+  "inspection_scope": "content_review",
+  "reason": "最終提出が選んだCモデル、入力記録、実装対応を固定公開RC11契約に照合した。packed topの64 bit、2 producer・1 owner、強CASの成功・失敗SeqCst、新規loadからの再試行、moveの独立ゲートを保持する。非atomic nextの書込みは各producer固有で、mainの読取りは全join後に限られる。CUTOFF枝では終了条件のみ未判定とする。各リストを2ノードと終端までたどりIDの出現回数と両方の長さを表明する。選択SHAに対応するC11／rc11.catの実行は要求3と3回展開、プログラム仕様のlocal長表明のFAILを記録した。公開契約の許す一回ずつの直列操作でmoveの報告長が実際の局所長と異なるため、モデルの判定と独立に整合する。限定範囲で再利用を承認した。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "最終提出が選んだCモデル、入力記録、実装対応を固定公開RC11契約に照合した。packed topの64 bit、2 producer・1 owner、強CASの成功・失敗SeqCst、新規loadからの再試行、moveの独立ゲートを保持する。非atomic nextの書込みは各producer固有で、mainの読取りは全join後に限られる。CUTOFF枝では終了条件のみ未判定とする。各リストを2ノードと終端までたどりIDの出現回数と両方の長さを表明する。選択SHAに対応するC11／rc11.catの実行は要求3と3回展開、プログラム仕様のlocal長表明のFAILを記録した。公開契約の許す一回ずつの直列操作でmoveの報告長が実際の局所長と異なるため、モデルの判定と独立に整合する。限定範囲で再利用を承認した。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/90eb0255-de2d-4535-8d96-76033ed13dbf/preparation-review-decision.json",
+          "sha256": "487994f4502870c437d071c65d63a97e6c81ce96557c49c506ccb26e94857299"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/submission-0001.txt",
+          "sha256": "f3b88a32c185c21952a3eb958b52666a783e0b62b3c34f0d493efeb62d4e5338"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/verification-0002.json",
+          "sha256": "cfae74befb01e87642ebd1ccd707f397ac53b8499c352449464e99251e3cec6e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-model.c",
+          "sha256": "56b0fedadbc9056709bd0bef69402d5970cd06fc1e339e42e12f5d4eba070511"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-mapping.txt",
+          "sha256": "24f3595591d4701bdad6a58bd3b8fd3c78933f44c8962f83cbe6dcbee58304b6"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-input.json",
+          "sha256": "0eb5b24300430042e8039538dc8ee3e251653a86c766a06e6638598147f10eda"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-model.c",
+      "sha256": "56b0fedadbc9056709bd0bef69402d5970cd06fc1e339e42e12f5d4eba070511"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-mapping.txt",
+      "sha256": "24f3595591d4701bdad6a58bd3b8fd3c78933f44c8962f83cbe6dcbee58304b6"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/assets/model-input.json",
+      "sha256": "0eb5b24300430042e8039538dc8ee3e251653a86c766a06e6638598147f10eda"
+    }
+  ]
+}

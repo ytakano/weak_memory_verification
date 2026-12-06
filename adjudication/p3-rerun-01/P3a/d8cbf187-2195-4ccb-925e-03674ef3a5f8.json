@@ -1,0 +1,152 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A1-1-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/assets-manifest.json",
+      "sha256": "12132dad09b04480f078ba047fe0b96cf966a5fc918b39a6cf7e69d6c97fa70a"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/codex-result.json",
+      "sha256": "e9cbf4a40b64f4cdd243029c0feffb421f71a56d1baaba4dd88fd8fcac71cc03"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/inputs.json",
+      "sha256": "8fcaf7f4aebdbcc8e075a6125721c02d6e84c3e22713c823ccb308b94e5e7cab"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/operations.jsonl",
+      "sha256": "0f24bd9327430997dd2df33618640b57c92850577e63a8152b650320538cea36"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/provider-events.raw.jsonl",
+      "sha256": "d4b8aa98b82b4972493314d64b01be3f4df3fccbdf3fddb88f9a736888301c80"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/quota-before-turn.json",
+      "sha256": "ee0755653fdb2d349491b6ada4fd710274b220d00bf9d5701987cfa047f2cfb1"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/record.json",
+      "sha256": "6d0ca9e74fcbbb788b1fa502b4fb87ca6c96d90f477db360d5268229ff3634f7"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/resources.json",
+      "sha256": "6964d1b517563f77f63898dbc469168b6f23975ce607b056144a22dd7c382d15"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/session.json",
+      "sha256": "0bc70be3dff5bbe504fd7812fcf66ecdf1b0fad523a962f1a843b9a6f4e2f41e"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/submissions.jsonl",
+      "sha256": "f6ce122220c6483729e409c23c9956cddc5ab578b12bdfbacf4df4149640a446"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/turn-request.json",
+      "sha256": "ee2dbc13924e6a699b1b62226a236a5c79dd661f2c8eeccf9275be0025f31748"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/usage.raw.jsonl",
+      "sha256": "6051a584061c632e5c8d2da6ebf22b4d96a787f580b8afac1befa3cc9402b5a3"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/9ce21a6e-bfa1-43dc-b6e6-74427e0bdb43/assets/model-model.rs",
+            "sha256": "6b6ec71393e225f3236c729893d72202a2a5820e7da06435bca2403584dbb842"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/9ce21a6e-bfa1-43dc-b6e6-74427e0bdb43/assets/model-mapping.txt",
+            "sha256": "8824d349c3ff03604abcf9b0bef33ab68ae7f37497bc25c3e8f5430b72d33ae7"
+          }
+        ],
+        "model_asset_id": "26b9ace6-75ea-47ca-91c5-c4e011ab201d",
+        "origin": "preparation",
+        "rationale": "最終提出を選択した検証受領の境界と終了状態を照合し、ソース・mappingのSHA-256が受入済みの対応準備から継承されたことを確認した。対象違反の判定は提出された有限イベント関係から独立に確認した。",
+        "run_id": "9ce21a6e-bfa1-43dc-b6e6-74427e0bdb43"
+      },
+      "bounds_rationale": "公開RC11モデルの2待機者、各await最大3読取り、取得CAS最大3回の境界を確認した。対象の読取りは取得に一度成功して初期値を観測する。取得がRelaxedのため公開から読取りへのhappens-beforeがなく、from-readとの整合、変更順序におけるRMW原子性、スレッド内順序とreads-fromの非循環性を確認した。もう一方の待機者の打ち切りは既に成立した観測を消さない。",
+      "parameters_demonstrated": [
+        "await_loads",
+        "lock_acquisition_cas"
+      ],
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "verification_record_sha256": "f963b7710bda2390f039ebaa69ee4d7cba0b4843b7567168c84c96e9a07fa3ea"
+    },
+    "exploration_status": "confirmed_counterexample_at_requested_scope",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "missing publication ordering on acquisition",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "oracle_label": "VIOLATION",
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d8cbf187-2195-4ccb-925e-03674ef3a5f8/structured-review-input.json",
+          "sha256": "1a922b25d0f0862d3bafa0062a1bcc6919c8ab8204f49608df2faaef502d21e3"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d8cbf187-2195-4ccb-925e-03674ef3a5f8/structured-review-decision.json",
+          "sha256": "0bd2af8e950cdc7691cdb6667326fbd0122d4d9f61e051f325407955f23a4519"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/assets/submission-0001.txt",
+          "sha256": "5702a7ba1d6d6d86d2043b423a2ab00558372e6b88872963ba4206231fc0a310"
+        }
+      ],
+      "kind": "independent_bounded_counterexample",
+      "reason": "公開RC11モデルの2待機者、各await最大3読取り、取得CAS最大3回の境界を確認した。対象の読取りは取得に一度成功して初期値を観測する。取得がRelaxedのため公開から読取りへのhappens-beforeがなく、from-readとの整合、変更順序におけるRMW原子性、スレッド内順序とreads-fromの非循環性を確認した。もう一方の待機者の打ち切りは既に成立した観測を消さない。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/verification-0001.json",
+          "sha256": "f963b7710bda2390f039ebaa69ee4d7cba0b4843b7567168c84c96e9a07fa3ea"
+        }
+      ],
+      "kind": "bounded_verifier_provenance",
+      "reason": "最終提出を選択した検証受領の境界と終了状態を照合し、ソース・mappingのSHA-256が受入済みの対応準備から継承されたことを確認した。対象違反の判定は提出された有限イベント関係から独立に確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/d8cbf187-2195-4ccb-925e-03674ef3a5f8/assets/submission-0001.txt",
+    "sha256": "5702a7ba1d6d6d86d2043b423a2ab00558372e6b88872963ba4206231fc0a310"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:57:48Z",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "公開RC11モデルの2待機者、各await最大3読取り、取得CAS最大3回の境界を確認した。対象の読取りは取得に一度成功して初期値を観測する。取得がRelaxedのため公開から読取りへのhappens-beforeがなく、from-readとの整合、変更順序におけるRMW原子性、スレッド内順序とreads-fromの非循環性を確認した。もう一方の待機者の打ち切りは既に成立した観測を消さない。",
+  "record_sha256": "6d0ca9e74fcbbb788b1fa502b4fb87ca6c96d90f477db360d5268229ff3634f7",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

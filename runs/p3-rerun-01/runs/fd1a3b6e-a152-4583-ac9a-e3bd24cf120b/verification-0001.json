@@ -1,0 +1,108 @@
+{
+  "model_asset_id": "479a7fc2-7acd-4d09-a4c7-741ac10110ed",
+  "source_name": "model.rs",
+  "source_sha256": "da4ea0cdc48b441b2b36bec3efd754a7a3b0aec6cdb7591c495a7360ae9ae46c",
+  "mapping_sha256": "4c091473ce9c1bbb13bc6b03a91260897c052abcb11d34b84bc186160b8e34f5",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "da4ea0cdc48b441b2b36bec3efd754a7a3b0aec6cdb7591c495a7360ae9ae46c",
+    "mapping.txt": "4c091473ce9c1bbb13bc6b03a91260897c052abcb11d34b84bc186160b8e34f5",
+    "input.json": "d3519e8a0d7871080db85448223315b33ff2759a9afde0f6a729c7a0fbb6249c"
+  },
+  "exit_code": 1,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 1.345940973609686,
+  "elapsed_seconds_at_last_sample": 1.1864609997719526,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 1.18959,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 30420992,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 30420992,
+    "memory.current": 30420992,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 1222714,
+      "user_usec": 1178725,
+      "system_usec": 43989,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 13,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 8589934592,
+    "memory.swap.max": 0,
+    "memory.peak": 5304320,
+    "memory.current": 675840,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33124,
+      "user_usec": 21079,
+      "system_usec": 12045,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "fd1a3b6e-a152-4583-ac9a-e3bd24cf120b",
+  "log": "Running GenMC Verification...\n\nthread '<unnamed>' (1000) panicked at /model/model.rs:229:5:\nRETURN without both exchanges happens-before\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nnote: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect\nerror: Undefined Behavior: unwinding past the topmost frame of the stack\n   --> /model/model.rs:293:1\n    |\n293 | / fn miri_start(_argc: isize, _argv: *const *const u8) -> isize {\n294 | |     run();\n295 | |     0\n296 | | }\n    | |_^ Undefined Behavior occurred here\n    |\n    = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior\n    = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information\n    = note: this is on thread `main`\n\nGenMC error report:\n\nerror: aborting due to 1 previous error\n\n",
+  "output_sha256": "01f3f818da179964706f4c114a5c8fcb14d6c306a273eee9ce9aba0cfc633932",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp2fd1a3b6ea1524583ac9ae3bd24cf120b.slice/docker-bb6083dce9b4d166e5a1259a684dcdd1199359f71d8cfaa9b83d876277c6a066.scope",
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+  "input_route": "Rust model through Miri-GenMC"
+}

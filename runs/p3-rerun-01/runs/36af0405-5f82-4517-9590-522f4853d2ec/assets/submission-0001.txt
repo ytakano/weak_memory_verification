@@ -1,0 +1,49 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "各 RETURN(b) の時点で、X の初期保有者2人それぞれの slot exchange がその RETURN に happens-before する。RETURN は全経路で高々1回。打切りなしで全スレッドが終了したときは、RETURN が厳密に1回、refs=0 で、単一の RETURN が X・Y・Z をまとめて返還する。CUTOFF 経路では既出 RETURN の条件を検査し、正常終了時の事後条件を未判定として集計する。",
+    "bounds": {
+      "reader_threads": 2,
+      "reclaimer_threads": 1,
+      "retire_calls": 1,
+      "leave_calls_per_reader": 1,
+      "slots": 2,
+      "slot_order": [
+        0,
+        1
+      ],
+      "cas_attempts_per_slot": 3,
+      "maximum_total_cas_attempts": 6,
+      "refs_bits": 64,
+      "batch_tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "loom": {
+        "bound": 3,
+        "modeled_threads": 3,
+        "reclaimer_is_driver": true,
+        "branch_guard_per_execution": 1000,
+        "preemption_limit": null,
+        "permutation_limit": null,
+        "duration_limit": null,
+        "checkpoint": null,
+        "failure_prefix_plans": 16,
+        "status": "requested_result_pending"
+      },
+      "abstract_ref_modification_orders_normal": 11,
+      "abstract_cutoff_classes": 6
+    },
+    "assumptions": [
+      "case.md の初期状態と RC11 を使用する。各 slot は専用で ACTIVE から始まり、0 は detach、各 attachment は ACTIVE、0、および他方の attachment と異なる。X は新規取得経路から既に切り離されている。",
+      "各 reader は局所利用を終えて一度だけ SeqCst exchange し、attachment を読んだときだけ AcqRel で refs を減算する。retire は成功1回でその slot を離れ、打切りがなければ added=0 の場合も AcqRel fetch_add を行う。refs は剰余 2^64 で初期値0。",
+      "weak CAS の失敗は書込みをせず、比較値を Acquire 読取り値に更新する。同値からの見かけ上の失敗を認める。先に 0 を観測すればその slot を終了するが、3回目の CAS 自体が失敗した場合は観測値が0でも CUTOFF とする。",
+      "RETURN は固定 arena のトークン一式を局所ログへ記録する。reader と reclaimer の間に観測用の同期を足さない。Loom のマーカーは exchange の直前に書き、コールバック内で読み、ログの集計は全 join の後に行う。"
+    ],
+    "evidence": "RC11 の独立論証。各 slot の書込みは初期化、成功したときの attachment CAS 1回、reader の exchange 1回のみ。成功 CAS は 0 でない値との一致を必要とし、RMW は変更順の直前の書込みを読むので、成功 CAS がある場合は CAS → exchange（attachment を読む）となり、対応する減算が1回生じる。CAS が成功しない slot を正常に通過するとき、最初の Acquire load または上限前の失敗 CAS の Acquire 読取りが 0 を読んでおり、その 0 を書いた exchange がその Acquire 読取りと synchronizes-with する。\n\n正常経路では成功 CAS 数を k、refs の変更順で加算 A より前にある減算数を m とすると、0≤m≤k≤2 で減算は計 k 回。A より前の減算は旧値 0, -1, … を読むので RETURN しない。A の旧値は -m（mod 2^64）で、m=k の場合に限り A が RETURN する。m<k の場合、A の直後の値は k−m で、後続の減算のうち最後の1回だけ旧値1を読み RETURN する。全 RMW の後の refs は0。k=0 にもこの計算を適用できる。\n\nreader を区別した加算と減算の変更順は11通り。64ビット剰余演算で全11通りを照合し、最後の操作だけが RETURN を記録して refs が0になることを確認した。\n\n正常経路の RETURN の判断を行う RMW は refs の変更順で最後。連続する AcqRel RMW は直前の RMW を reads-from するため synchronizes-with の鎖を成す。attachment を読んだ exchange は自スレッドの減算を経由し、attachment のない slot の exchange は 0 を読む Acquire と A を経由して、どちらも対応する RETURN に happens-before する。SeqCst exchange の Acquire/Release の性質は使うが、SC 全順序には依存しないので、RC11 の追加 SC 制約や Loom の探索漏れはこの論証を崩さない。\n\nCUTOFF では加算がなく、打ち切られた slot は未 attachment で、成功済みは最大1 slot。減算があっても最初の旧値は0なので RETURN は生じない。既出 RETURN の条件と高々1回は満たされ、正常終了事後条件は未判定として数える。正常経路で選ばれる唯一のコールバックは常に batch [X,Y,Z] を1件で記録する。\n\n境界例として slot 0 の CAS を成功させて reader 0 が減算した後、slot 1 の最初の2回が ACTIVE を読んで spurious failure し、reader 1 が exchange した後の3回目が0を読んで失敗する経路がある。この経路は CUTOFF で RETURN は0回。3回目が attachment に成功する経路では加算まで進む。\n\n参照資料。case.md の擬似コードを直接モデル化した。benchmark/public/memory-model/rust/litmus.rs の Loom primitive と MM11 の weak CAS プローブ、Cargo.toml/lock の Loom 固定版、references/preflight/loom/README.md と model.rs.txt の探索仕様、references/preflight/dartagnan/rc11.cat の RMW 原子性・sw・hb 規則を照合した。\n\nCUTOFF は打切り slot と先行 attachment の有無で3通り、さらに3回目の失敗の読取り値が ACTIVE または0の2通りで、計6つの抽象クラスがある。各クラスの正常終了事後条件は未判定とした。この件数は Loom の探索件数とは別である。\n\nLoom の検査を依頼済み。完了結果と model_asset_id は未取得のため、結論の根拠は上の RC11 論証と有限の変更順の照合。",
+    "limitations": "Loom の公開 README によれば SeqCst アクセスは AcqRel 相当で、一部の load-buffering 実行は探索されない。このモデルに SC フェンスは追加していない。Loom の結果だけから RC11 の探索網羅性を主張せず、スロットの RMW 原子性、Acquire が読んだ 0 の出所、refs の変更順に沿う AcqRel の happens-before の鎖で有限範囲を独立に覆った。Loom の完了結果と探索件数は未取得。打切り時の正常終了事後条件、detach 後の利用、アドレス再利用、追加 batch、契約を超えるスレッド数・操作回数は検査範囲外。",
+    "model_asset_id": null
+  }
+}

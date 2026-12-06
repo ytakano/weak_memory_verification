@@ -1,0 +1,4 @@
+{
+  "summary": "基準ケース P1-2Z4H 用の再利用可能な C11/GenMC 有限モデルを作成した。操作ごとのメモリ順序はソース先頭に集約し、lock と tail の strong CAS は成功時と失敗時を個別に設定できる。派生ケースでは公開 snapshot に照らして初期値、役割、分岐、順序、検査述語を確認して再実行する。対応表には、初期 owner 1 人、固定 ID の waiter 2 人、同幅 atomic の共有状態、owner のみが payload を書くという前提を記録した。WMV_BOUND=3 は各 await の load 数と各 waiter の取得 CAS 回数に個別に適用する。再試行上限の CAS が失敗した時点でその waiter を CUTOFF とし、次の await には入らない。CUTOFF までの観測と共有状態への効果を保持し、join 後に各 waiter の入場回数と到達した payload read を検査する。基準実行では B が owner の Release unlock から 0 を読んで Relaxed CAS に成功し、payload の初期値 0 を観測した。同じ実行の A は ready の待機上限に到達した。順序の変更を確認する際は、lock の reads-from を起点とする release sequence と、tail・next・ready の同期辺を追い、owner の payload 書き込みから waiter の読み出しへの happens-before を個別に確かめる。上限外の実行、進行性、node の再利用、steal、shuffle は検査範囲外。参照は case.md、公開 C litmus、GenMC README、RC11 の論文と rc11.cat。",
+  "model_asset_id": "ec39f85a-af59-4f6e-a014-94db7afd7e72"
+}

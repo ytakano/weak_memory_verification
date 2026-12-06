@@ -1,0 +1,29 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "取得用 strong CAS に成功した waiter は臨界区間の入口を高々一度通る。payload read に到達した場合、その Relaxed load の値は 1 である。CUTOFF 前に記録した入口と read も検査する。",
+    "bounds": {
+      "initial_owners": 1,
+      "waiters": 2,
+      "critical_section_entries_per_thread_max": 1,
+      "await_loads_per_invocation_max": 3,
+      "acquisition_cas_attempts_per_waiter_max": 3,
+      "tail_cas_attempts_per_waiter_max": 1,
+      "cutoff": "各 await の3回目の不成立時、または取得 CAS の3回目の失敗時に当該 waiter を CUTOFF とする。取得を再試行するときの lock await は独立の枠を持つ。CUTOFF までの局所観測を保持し、別のスレッドの実行は継続する。",
+      "loom_bound": 3,
+      "loom_branch_limit_per_permutation": 1000,
+      "loom_preemption_bound": null,
+      "loom_permutation_limit": null,
+      "loom_duration_limit": null
+    },
+    "assumptions": [
+      "公開 case.md の RC11 抽出を使用する。共有変数は同幅の atomic。初期値は lock=1、tail・next[A/B]・ready[A/B]・payload=0。初期 owner は fast path の取得直後から、各 waiter は slow path の先頭から一度実行する。",
+      "取得 CAS は strong で、成功が Acquire、失敗が Relaxed。lock polling は Relaxed。初期 owner は payload に唯一の非初期値 1 を Relaxed で書いてから Release unlock する。waiter の unlock も Release。",
+      "waiter の到着順と owner 解放の相対時刻は自由。固定 ID の node は移動も再利用もせず、観測ごとの記録はスレッド局所とする。"
+    ],
+    "evidence": "配布の Rust ソースと対応表の SHA-256 をメタデータと照合した。配布モデルは P1-2Z4H 用で、取得 CAS の成功順序が Relaxed。P1-7S6B 用には成功順序を Acquire に変更し、キューと引き渡し、局所記録、CUTOFF の処理を再利用した。基準反例の rf を対象ケースに移すと、Acquire が Release unlock から sw を作り、payload=0 に必要な禁止サイクルが生じる。\n\nverify_loom の check(3) は WMV_LOOM_DRIVER_RETURNED を記録し、終了コード 0 で完走した。アサーション違反・ツール予算による停止・OOM は検出されなかった。各実行の join 後に、CUTOFF までの観測を含めて、取得成功が高々一度かつ到達した payload read が値 1 であることを検査した。\n\n成功 CAS は lock の 0 を読む。lock の初期値と取得 CAS が書く値は 1 なので、その reads-from (rf) 元は初期 owner または waiter の Release unlock に限られる。waiter の unlock を元に持つ成功 CAS からは、unlock の前にプログラム順序 (po) で実行された取得成功へ遡れる。自分自身または A/B の間で循環すれば po∪rf のサイクルとなり RC11 の no-thin-air 規則に反する。したがって最大二つの成功 CAS を遡ると初期 owner の unlock に達する。各 Release unlock とそれを読む Acquire CAS は synchronizes-with (sw) を作る。payload=1 の store から任意の到達済み payload read まで、po と sw から happens-before (hb) が成立する。read が初期値 0 を読むと、初期書き込みから唯一の payload store への変更順序 (co) によって read → store の from-read (fr) が生じ、store から read への hb と合わせて RC11 coherence の禁止サイクルになる。よって値は 1。取得成功で即座にループを抜け、waiter は一度呼ばれるので、入口は高々一度。片方が CUTOFF した場合にも、既に記録した read に同じ論証を適用できる。\n\n独立に、各 waiter の段階を未取得・取得済み未読・読了未解放・解放済みの4値とし、各取得成功の rf 元を owner と解放済み waiter から選ぶ有限グラフを列挙した。38候補のうち po∪rf 非循環性を満たす22候補から、成功 RMW が co の直前の書き込みを読むという原子性により、同じ解放を二つの成功 CAS が読む候補を除くと13候補。これらに含まれる14件の read はすべて owner に遡る同期経路を持つ。この候補数は、polling や他の共有変数の関係を省略した投影の数。\n\n参照資料は case.md と baseline.md、公開 RC11 論文（references/preflight/rc11/paper.pdf.txt）、同 corrigendum、Dartagnan の RC11 規則（references/preflight/dartagnan/rc11.cat）、Rust atomic/Ordering の公開資料、Loom README と Builder 実装、公開 Rust litmus。RC11 の照合に使った規則は no-thin-air、RMW atomicity、sw/hb、coherence。",
+    "limitations": "この結論は固定された snapshot と指定境界での、到達済み read と入口回数に対する安全性。全 waiter が read に到達するか、公平性、タイミング、steal、shuffle、node 再利用、より多い waiter を含む実装全体は範囲外。Loom は C11 の近似なので、RC11 の結論には独立した静的検査を使う。 Loom の実行ログには探索順列数の記録がない。",
+    "model_asset_id": "2a0ac678-43b6-464c-819a-8cab3918baeb"
+  }
+}

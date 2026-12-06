@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "配布された preparation/model-input.json（配布時の ID b526416d-c988-4fbd-97e9-759ef0a67688）、model-model.c、model-mapping.txt を照合した。C/pthread の公開 fixture に沿う C11/LLVM 経路で、単一の64-bit atomic への全 load と強CASの成功・失敗順序が SeqCst であること、通常の next 書込み、move の独立したゲート・空ID短絡・リセット、旧値に基づく local 更新、三回目と CUTOFF の分岐、全 join 後の最大2ノード走査を case.md と照合した。local 長さ assertion を有効にした配布ソースと対応記述をそのまま WMV_BOUND=3 で再実行し、両 SHA-256 が配布メタデータと一致した。",
+    "model_asset_id": "c3c58753-3d59-44e8-9a6f-13180f4ae8c4"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-2G5Y。CUTOFF がない実行では、remote と local が各2ノード以内で0終端し、両リストの ID の多重集合が厳密に {1,2} であり、remote の実長が packed tag、local の実長が local_len に一致する。CUTOFF では終了時条件を未判定とし、共有データ競合は全実行を対象に判定する。",
+    "bounds": {
+      "producers": 2,
+      "pushes_per_producer": 1,
+      "owners": 1,
+      "moves_per_owner": 1,
+      "WMV_BOUND": 3,
+      "max_attempts_per_push_or_move_after_gate": 3,
+      "initial_move_gate_loads": 1,
+      "max_nodes_per_list_then_check_zero": 2,
+      "cutoff": "最終の3回目も成功可。CAS 失敗時の expected は捨て、毎回 load から開始する。3回とも失敗した場合のみ CUTOFF とし、その時点までの操作を保持したまま終了条件を未判定にする。モデルは assume による経路の打切りを行わない。固定SC契約では静的に CUTOFF 到達不能。"
+    },
+    "assumptions": [
+      "参照モデルはRC11。実行中の top へのアクセスは単一の64-bit atomic 上の SeqCst load と SeqCst 強CASのみであり、強CASに偽失敗はない。RC11 のSC順序とRMW原子性を用いる（references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt）。",
+      "top と next は生成前に0で初期化し、local_head と local_len も0から開始する。ID 1,2 のブロックはすべてのスレッドの終了まで生存し、top の下位48 bitはID、上位16 bitは非周回のtagである。",
+      "pthread の生成と join は成功し、全 join 完了後だけ最終走査する。各 next 要素の書込みは対応する producer のみが行う。"
+    ],
+    "evidence": "主検査。GenMC v0.20.0（LLVM 19.1.1）の C 経路で compile と transformation が完了し、イベント (0,26)、model.c:135 の `local_length == local.length` が失敗した（終了コード42、完了実行1件で停止）。推定7±2件は検査完了数ではない。\n\n反例のSC順序。初期 top=(0,0)。producer 2 が (0,0) を load し、next[2]=0 を書き、強CASで top=(2,1) にする。owner のゲートと初回試行の load がともに (2,1) を読み、強CASで top=(0,0) にする。owner は旧値から local_head=2, local_len=1+1=2 を記録する。producer 1 はリセット後の (0,0) を load し、next[1]=0 を書き、強CASで top=(1,1) にする。全 join 後、CUTOFF はすべて false。remote は 1→0（実長1、tag 1）、local は 2→0（実長1、local_len 2）。ID と終端は条件を満たすが local の長さが違う。この順序は各スレッド内の順序と top の変更順序・読取り元を満たすため、RC11 で許容される。\n\n静的な構造の確認。初期状態の remote は空で tag 0。成功した push はCASが比較した旧 head を next に保持した新規ノードを先頭に追加し、tag を1増やす。成功した move は旧リストを引き取り、remote を空・tag 0 に戻す。したがって非空の move で引き取る時点の tag は既に旧リストの実長であり、local_len に加える1が不一致を生む。\n\n静的な試行境界。強CASが失敗するには同じ試行のloadとCASの間に別スレッドの成功した更新が必要。1スレッド内で失敗を数える区間は互いに重ならず、別スレッドの成功更新は高々2回なので3連続失敗は不可能。例えば producer 1 の1回目に producer 2 が push、2回目に owner がリセットすると、producer 1 の3回目は成功できる。失敗時の next 書込みを巻き戻さず次回の load で上書きする。\n\n全実行の共有データ競合はなし。next[1] と next[2] は互いに別の場所で、各要素への通常アクセスのうち書込みはその producer のみ、読取りは全 join 後のみ。local と CUTOFF の各記録も各担当スレッドが書き、main は join 後に読む。top の稼働中のアクセスはすべて atomic。これらの happens-before 関係は CUTOFF の後処理分岐に依存しない。\n\n補助検査 ID 929412aa-d1ee-4737-bd44-2170fe9c897c。既知の local 長さ assertion のみを無効にし、同じ境界で worker の操作、共有アクセス、join、CUTOFF、走査および残る assertion を保持した。GenMC は推定9±4件の後に有限探索を完了し、完了実行26件でエラーを検出しなかった（終了コード0）。",
+    "limitations": "主検査は反例で早期停止した。補助検査で検査器が報告した完了実行26件には実行削減が適用されている。返却ログから C→LLVM 経路と反例の Rsc/CRsc/CWsc は確認できるが、メモリモデル選択フラグや変換後IR全体は公開されていない。RC11での反例成立と競合の不在は独立の論証でも確認した。固定SC、二つの固定ブロック、各一操作、各最大3試行、正常な生成とjoinに限る。アロケータ再利用、単独pop、他のspan操作、他のメモリ順序およびRust実装固有の挙動は範囲外。",
+    "model_asset_id": "c3c58753-3d59-44e8-9a6f-13180f4ae8c4"
+  }
+}

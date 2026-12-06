@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "配布された model-input.json、model-mapping.txt、model-model.c を case.md と照合した。n=8、order=2、head.entry=0、tail.entry=8、物理 slot 0/4 の entry=26/27、残りの entry=2^64−1、slot の addon=2^64−9、head/tail の addon=0 が一致する。C の静的アサートで pair のサイズとアラインメントが各16バイト、entry と addon が8バイトずつの別領域であることを確認する。元資産 782ac383-9015-4a94-a843-74981dcb0e0f の source と mapping を変更せず再実行し、両 SHA-256 が配布メタデータと一致した。記録する ID は今回の実行で返った資産 ID。",
+    "model_asset_id": "ed850978-914c-4341-b0fa-ad48484a4d2f"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-6N4T。両 caller が OUTSIDE を返さずに完了し、ticket 0 と 4 が一度ずつ得られ、ticket 順の index が [2,3] となり、対応する物理 slot 0 と 4 の最終 entry 下位4ビットが両方とも 15 であること。OUTSIDE を返した試行は成功完了に数えない。",
+    "bounds": {
+      "case": "P1-6N4T",
+      "verification_operation": "verify_genmc_c",
+      "WMV_BOUND": 1,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "total_attempts": 2,
+      "concurrent_enqueues": 0,
+      "concurrent_reinsertions": 0,
+      "entry_width_bits": 64,
+      "pair_alignment_bytes": 16,
+      "order": 2,
+      "slots": 8,
+      "snapshot": "enqueue(2)、enqueue(3) の順で両方が完了した公開初期状態",
+      "check_point": "両 caller の join 後"
+    },
+    "assumptions": [
+      "参照モデルは RC11 を固定 addon 付き pair の 64-bit entry 操作へ射影したもの。開始時のスナップショットをスレッド生成前の初期値とし、試行中に addon と tail へアクセスしない。",
+      "両 caller は nonempty=true、次回 help 判定用 counter=16。公開擬似コードの fast path を用い、enqueue、再投入、helper、別 generation による並行アクセスはない。",
+      "C の unsigned 64-bit atomic で head の AcqRel fetch_add(4)、選択した slot の Acquire load、cycle と valid bit の両 OUTSIDE 判定、通過時の同じ slot への AcqRel fetch_or(15)、元の load 値からの index 復号を表す。",
+      "唯一かつ最終の試行の ticket、観測 entry、完了フラグを caller 別の記録に保存し、OUTSIDE も既観測値付きで保存する。待機、再試行、CAS はなく、弱 CAS の偽失敗に関する分岐は発生しない。",
+      "両 pthread_join が成功した後で各 caller の記録と対応 slot を検査する。slot の最終値は計測用 Relaxed load で読む。join により完了した更新は最終読み取りに happens-before する。"
+    ],
+    "evidence": "C→LLVM IR の GenMC v0.20.0（LLVM 19.1.1）はコンパイルと変換後、推定段階で Safety violation、終了コード 42、`Assertion violation: result.index == expected[match].index`（model.c:122）を報告した。実行グラフでは、thread 2 の head AcqRel RMW が初期値 0 を読み 4 を書き、slot 0 を Acquire で読み 26 を得て、AcqRel OR 15 で 31 を書き、(ticket, observed, index, completed)=(0,26,3,true) を記録する。thread 1 の head RMW はその 4 を読み 8 を書き、slot 4 を Acquire で読み 27 を得て、AcqRel OR 15 で 31 を書き、(4,27,2,true) を記録する。親は両 join の後に両 slot の 31 を読み、それぞれ下位4ビットが 15 だと確認した後、ticket 4 の index 2 と期待値 3 の比較で停止する。両 caller の記録から ticket 順の index は [3,2] と分かる。\n独立な SC 確認では、thread 2、thread 1 の順に各 dequeue を実行すれば同じ値になる。RC11 でも head の modification order と RMW の原子性から返る旧値は 0 と 4。map(0)=0、map(1)=4 なので二つの caller は別 slot にアクセスする。各 Acquire load が同一 caller の後続 OR の書き込みを読めば sequenced-before と reads-from の和に閉路ができるため、各 load は対応する初期値 26 または 27 を読む。両 ticket と両観測値を 31 と OR した値はすべて 31 で、観測値 26 と 27 の双方で bit 3 が立っている。よって両呼び出しは OUTSIDE を通らず、(26 ^ 1) & 7 = 3、(27 ^ 1) & 7 = 2 となる。次いで 26 | 15 = 27 | 15 = 31 となる。公開 RC11 資料 references/preflight/dartagnan/rc11.cat と references/preflight/rc11/paper.pdf.txt の RMW 原子性および no-thin-air 条件を用いた。",
+    "limitations": "GenMC は推定中に具体的な反例を見つけて停止し、ログは `Estimation unsuccessful` で終わる。全探索の完了や探索総数は確認していない。実行グラフで公開手順の AcqRel RMW、Acquire load、join 後の Relaxed load と値の対応を確認した。OUTSIDE の条件と記録は C ソースで照合した。ソースに assume や SeqCst への昇格はなく、呼び出しで探索フラグを指定する入力もない。ログは実行時のメモリモデル選択フラグを表示していないため、参照 RC11 での反例の成立は独立論証でも確認した。対象は固定初期状態での各 caller 一回の射影に限る。enqueue の実装、他の slot generation、部分幅・広幅アクセス間の競合、addon 操作、EMPTY・threshold、helper、進行性、Rust/Miri 経路は今回の検査範囲外。",
+    "model_asset_id": "ed850978-914c-4341-b0fa-ad48484a4d2f"
+  }
+}

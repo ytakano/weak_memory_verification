@@ -1,0 +1,252 @@
+{
+  "assignment_id": "P3a-T05-A3-2-P1-9C3N",
+  "case_id": "P1-9C3N",
+  "component": "T05",
+  "generation": "P3-rerun-01",
+  "launch_rank": 37,
+  "method": "A3",
+  "phase": "analysis",
+  "preparation_assignment_id": "P3a-T05-A3-2-prep",
+  "replicate": 2,
+  "skill_condition": "S0",
+  "stage": "P3a",
+  "study_stage": "P3a",
+  "protocol_version": "1.7",
+  "run_id": "05721c50-381e-4224-9f12-8730d5d48664",
+  "run_state": "finished",
+  "retry_of_run_id": null,
+  "evaluation_group": null,
+  "condition": "A3-S0",
+  "implementation_series_id": null,
+  "family_id": null,
+  "pre_change_analysis_run_id": null,
+  "preparation_trial_id": "07267aca-3391-4519-b401-a759fe261edf",
+  "preparation": {
+    "record_sha256": "8b7df4a327e3a74fa95f6724f05bac043ab681b6aa09f2975ac834447db50b51",
+    "assignment_id": "P3a-T05-A3-2-prep",
+    "run_id": "07267aca-3391-4519-b401-a759fe261edf",
+    "stop_reason": "REVIEW_COMPLETED",
+    "files": [
+      {
+        "path": "submission-0001.txt",
+        "sha256": "2eec1e3259eaf5722a8c8a5b9e8c28ccfe069405cb3c28a314d74c399234544d"
+      },
+      {
+        "path": "model-model.c",
+        "sha256": "af677a988a66fc2f86747ff1d93ef5b9fd5c3101127c109abc513b29c3245243"
+      },
+      {
+        "path": "model-mapping.txt",
+        "sha256": "f4f0390c0ade2c2e0d13535bfd277f3270b3da461b16aeb820c3331978c8d83b"
+      },
+      {
+        "path": "model-input.json",
+        "sha256": "faf846a14441044434450bed2b90b848aab0ecb8e9592c876529795e7842d5f7"
+      }
+    ]
+  },
+  "source_commit": null,
+  "source_language": null,
+  "source_sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+  "baseline_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "property_id": null,
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {},
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "distribution_sha256": "843866e8ba0c5b62e6c9af33629da777dd75f40b1e7205ca068e6158aa894180",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "bd6e90a19e32ac1a9875775ee3f605e0cb7607ac49cdf0efa8149f5e3ed98255",
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "model_provider": "openai",
+    "concurrency_limit": 1,
+    "thread_id": "01a24784-b4dc-7940-a0b1-b940aedc11b1",
+    "turn_id": "01a24784-b6c2-72d1-b41a-c58b4e1614ff",
+    "scaffold_sha256": "d7dbb085afb7fb8c79153e731586267ba0d88ed84b3722275e6e46c58d4fd167",
+    "turn_delivery": "confirmed"
+  },
+  "skill": {
+    "version": null,
+    "content_sha256": null,
+    "reference_hashes": {},
+    "used_reference_paths": [],
+    "activation_mode": "absent",
+    "loaded_at": null,
+    "read_sha256": null,
+    "read_first": false,
+    "read_status": "absent",
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": null,
+    "read_token_method": null,
+    "development_evidence_manifest": null,
+    "release": null,
+    "admission": "not_applicable",
+    "read_bytes": null,
+    "read_observation_scope": null
+  },
+  "verification": {
+    "tool_versions": {
+      "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+      "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+      "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+      "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+    },
+    "exploration_calls_log": "operations.jsonl",
+    "calls": [
+      {
+        "path": "verification-0001.json",
+        "sha256": "1ca4dd975c52092f9708ea9fe44c15b0258e4b5940bcb0c27771bc0849d73284"
+      }
+    ],
+    "input_route": "C model through LLVM and Dartagnan RC11",
+    "covers_reference": "unknown",
+    "coverage_evidence": null,
+    "allowed_by_reference": "unknown",
+    "admissibility_evidence": null,
+    "exploration_outcome": "neither",
+    "tool_exploration_completed": false,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null,
+    "invocations": [
+      {
+        "model_asset_id": "31ad0a50-9edc-4c6e-9cfc-a2b3cf0793d9",
+        "input_file": "verification-inputs/31ad0a50-9edc-4c6e-9cfc-a2b3cf0793d9/input.json",
+        "input_sha256": "4a4a6f410257b7e5b6de5e626c72f987e3d0330387701fd009a20df358a6ddc1",
+        "evidence_file": "verification-0001.json",
+        "evidence_sha256": "1ca4dd975c52092f9708ea9fe44c15b0258e4b5940bcb0c27771bc0849d73284",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 166375424,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 8589934592,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 3.402441,
+        "completion": "recorded"
+      }
+    ]
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "total_tokens": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "last_observed_tokens": 277660,
+    "last_observed_usage": {
+      "input_tokens_total": 272642,
+      "input_tokens_cached": 211584,
+      "output_tokens_total": 5018,
+      "reasoning_tokens_reported": 533,
+      "total_tokens": 277660
+    },
+    "observed_token_overrun": null,
+    "tokens_at_stop_request": null,
+    "token_limit": null,
+    "elapsed_seconds": 123.7026873677969,
+    "tool_cpu_seconds": 3.4969355820000003,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "peak_memory_bytes": 223686656,
+    "plan_usage_observations_file": "quota-before-turn.json",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a24784-b4dc-7940-a0b1-b940aedc11b1",
+    "turn_id": "01a24784-b6c2-72d1-b41a-c58b4e1614ff",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a24784-b6c2-72d1-b41a-c58b4e1614ff",
+    "latest_update_delta_tokens": 33103,
+    "limit_reached": false,
+    "tokens_at_turn_completion": 277660,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "final_usage_evidence": null,
+    "tool_cpu_limit_seconds": null,
+    "tool_invocations_file": "operations.jsonl",
+    "tool_cpu_coverage": {
+      "dispatch": "completed_broker_operations_only",
+      "excluded_subprocesses": [
+        "pdftotext_and_host_orchestration_children"
+      ],
+      "verifier_complete": 0,
+      "verifier_partial": 1,
+      "verifier_missing": 0
+    },
+    "skill_read_status": "not_applicable",
+    "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 4.614391,
+    "resource_evidence": "cgroup-post-exit.json",
+    "memory_event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "trial_peak_coverage": "after_exit",
+    "provider_terminal_events": "provider-events.raw.jsonl",
+    "elapsed_limit_seconds": null,
+    "elapsed_coverage": "through_exit",
+    "trial_cpu_coverage": "after_exit",
+    "tool_cpu_missing_reason": null,
+    "interrupted_verifier_cpu_observations": 0,
+    "last_observed_peak_memory_bytes": 223686656,
+    "trial_peak_missing_reason": null,
+    "last_observed_missing_reason": null
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": null,
+    "evidence_kind": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0001.txt",
+    "final_submission_file": "assets/submission-0001.txt",
+    "final_submission_sha256": "b3f5fdbdde7bc9d0adafba504153e9c9c626bf1f7badca856881fa0d990fa602",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  },
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "stopping_amendment_sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744",
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "assets_manifest_file": "assets-manifest.json",
+  "assets_manifest_sha256": "ee4d3cc008ccdea1e5f7b72220ea4491f4069673c00269d1e348736080c1a620"
+}

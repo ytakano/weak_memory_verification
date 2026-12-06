@@ -1,0 +1,38 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Error: Safety violation!
+Event (3, 6) in graph:
+<-1, 0>:
+	(0, 1): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 2): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 3): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 4): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 5): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 6): BLOCK[join]
+<0, 1> announce:
+	(1, 1): Wrlx (copy_id, 1) model.c:32
+	(1, 2): Wrlx (copy[0], 1) model.c:33
+	(1, 3): Wrlx (copy[1], 1) model.c:34
+	(1, 4): Wrlx (writer_version, 1) model.c:35
+	(1, 5): Wrlx (global_version, 1) model.c:36
+	(1, 6): THREAD_END
+<0, 2> reader:
+	(2, 1): Racq (global_version, 1) [(1, 5)] model.c:42
+	(2, 2): Rrlx (copy_id, 0) [INIT] model.c:43
+	(2, 3): THREAD_END
+<0, 3> reader symmetric with 2:
+	(3, 1): Racq (global_version, 1) [(1, 5)] model.c:42
+	(3, 2): Rrlx (copy_id, 1) [(1, 1)] model.c:43
+	(3, 3): Rrlx (writer_version, 1) [(1, 4)] model.c:45
+	(3, 4): Rrlx (copy[0], 0) [INIT] model.c:46
+	(3, 5): Rrlx (copy[1], 0) [INIT] model.c:47
+	(3, 6): ERROR model.c:57
+
+Assertion violation: (result.origin == ORIGINAL && result.first == 0 && result.second == 0) || (result.origin == COPY && result.first == 1 && result.second == 1)
+*** Estimation unsuccessful.

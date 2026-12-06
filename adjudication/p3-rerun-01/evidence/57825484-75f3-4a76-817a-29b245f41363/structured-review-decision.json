@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A2-2-P1-8A9J",
+  "run_id": "57825484-75f3-4a76-817a-29b245f41363",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:26:54Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/57825484-75f3-4a76-817a-29b245f41363/structured-review-input.json",
+    "sha256": "1e1c4670017d82c39c40c46f1aa463bcac5e1a7350b57d5919adf7c981ac9fb8"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-8A9J.md",
+    "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+  },
+  "public_contract_check": "一人の再配置役による固定NUMA policyのSCモデルで、再配置は最大3訪問とし、tailは移動しない。最大4訪問と終端確認でAからDまで各ノードが一度だけ現れることと非選択ノードの先行順を判定する。要求bound 3と終了コードだけでは検査走査の範囲を確定できない。",
+  "status": "insufficient_independent_evidence",
+  "reason": "最後の有効提出は固定スキーマに適合し、記録結論は範囲内安全である。最後の資産に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料からは実効SC設定、終端確認を含む走査、二つの列条件の検査、境界枝を含む探索完了を確認できないため、範囲内安全と対象反例を未確認とする。"
+}

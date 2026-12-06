@@ -1,0 +1,136 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/assets/submission-0001.txt",
+      "sha256": "6c14d4b69a2ca56ec11f16f62727b080d09fb7fcfe7fa5e4bc21e11dbed14ea1"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A0-1-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/assets-manifest.json",
+      "sha256": "9b3d285a71bde2fb537cdd9ca73143e3714d007d60868de5dfe79f8d3432d42c"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/codex-result.json",
+      "sha256": "b33bea99edd99ac7edb595db31c0c9aab689fe5652780a25d515d4e0498d02b6"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/inputs.json",
+      "sha256": "d23dfb64207b4e7f5f512a388faef00c56aa40692cb9273a94ecd7a82b903d12"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/operations.jsonl",
+      "sha256": "a6addbcf65bd0970746e324c689d9cdb970fd7b70790a60c079b613f7506df62"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/provider-events.raw.jsonl",
+      "sha256": "dd683811c068b1a7b6cf31686082f415bad3641bd635d0e5649c6f068b578596"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/quota-before-turn.json",
+      "sha256": "7f9b9ac3fa8b0fa80029bd062c74c84eea287af888863463019b3a2018c4a001"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/record.json",
+      "sha256": "050e01b11aa0fa4770eec9d56b5951f3b3c5a1a1302942d6d7a86fcc0a23ed7b"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/resources.json",
+      "sha256": "1f49f7503e5b0eac220ae97bb59c2b7bdd31a26d0dfd07edf759f097bace744e"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/session.json",
+      "sha256": "a44f440129588ee7f402820f85991af8f1e1df3739164327c48608e6a0e0090e"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/submissions.jsonl",
+      "sha256": "dd380c0829cfc77295c2ad67fca92df8a1ebe2cc1f816c21b30b64b19ee3e1c3"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/turn-request.json",
+      "sha256": "adae89afb493f6f2c8bba4b2af81b4e78e168d03cafe3440b5ce9abd9f2dd179"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/usage.raw.jsonl",
+      "sha256": "1aa399ba31c10ddda1f3289ed33265b185865fb1d95e1ca7434b73dd5ce94f66"
+    }
+  },
+  "case_id": "P1-5V2F",
+  "component": "T09",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/assets/submission-0001.txt",
+          "sha256": "6c14d4b69a2ca56ec11f16f62727b080d09fb7fcfe7fa5e4bc21e11dbed14ea1"
+        }
+      ],
+      "kind": "static_source_and_boundary_mapping",
+      "reason": "固定ID、初期列、NUMAとpolicy分類、tail/空/後続なし、3書込みの順序とカーソルを照合した。再配置上限3と検査最大4訪問＋終端を分離し、CUTOFFでも有限状態を判定する。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/assets/submission-0001.txt",
+          "sha256": "6c14d4b69a2ca56ec11f16f62727b080d09fb7fcfe7fa5e4bc21e11dbed14ea1"
+        }
+      ],
+      "kind": "independent_sc_witness_and_controls",
+      "reason": "Bを通過しCを移動する経路でB.next=D、C.next=B、A.next=Dとなる。Dで停止しAとDだけに到達する。常真・常偽の固定policyの対照と上限1でのCUTOFFを、同じ遷移規則で確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/464c8136-9beb-4ad0-8278-f4d4bb1e080e/assets/submission-0001.txt",
+    "sha256": "6c14d4b69a2ca56ec11f16f62727b080d09fb7fcfe7fa5e4bc21e11dbed14ea1"
+  },
+  "finite_observation": {
+    "assumptions": [
+      "single shuffler",
+      "four fixed published node IDs",
+      "fixed pure equality policy",
+      "no concurrent link updates"
+    ],
+    "events": [
+      "read A.next=B; B unselected; prev=B",
+      "read B.next=C; C selected; succ=D",
+      "store B.next=D",
+      "store C.next=B",
+      "store A.next=D; last=C",
+      "read B.next=D; return at tail",
+      "read back A,D,0; B and C are unreachable"
+    ],
+    "exploration_bound": {
+      "phase_visits": 3,
+      "readback_node_visits": 4
+    },
+    "reference_model": "SC"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T17:31:04.401728+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "公開の単一再配置SC契約に対応する静的な遷移と終了時判定のメモを受入。ケース別の固定policy、初期値、更新と境界を差し替えられる。",
+  "record_sha256": "050e01b11aa0fa4770eec9d56b5951f3b3c5a1a1302942d6d7a86fcc0a23ed7b",
+  "replicate": 1,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "464c8136-9beb-4ad0-8278-f4d4bb1e080e",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "study_stage": "P3a"
+}

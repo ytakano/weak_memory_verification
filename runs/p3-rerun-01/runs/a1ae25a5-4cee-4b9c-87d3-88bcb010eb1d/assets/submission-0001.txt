@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "公開 snapshot P1-2Z4H を、配布の C litmus、Dartagnan README、RC11 CAT に沿って有限 C モデル化した。初期 owner と waiter A/B、同幅 atomic 7 個、固定ノード ID、strong CAS の成否、キューのリンクと引き渡しを対応付けた。waiter の到着順と owner の解放時刻は自由で、共有観測のための同期を追加していない。取得後に到達した payload の Relaxed load を局所値に記録し、unlock を実行してから、その観測値が 1 であることを検査する。\n\n契約値 bound=\"3\" を指定した。変換時の WMV_BOUND=3 は C の静的 assertion を含む診断モデルで確認した。Dartagnan は LLVM IR を C11 として処理し、RC11 探索で両 waiter の計 8 ループを各 3 回展開した。ready、lock、next の各 await で 3 回目の load が成功する経路を、個別の到達性プローブで確認した。各 await の上限は呼び出しごとに 3 load、取得 CAS の上限は waiter ごとに 3 回。lock の await は取得試行ごとに独立し、tail CAS より前の next load は後続の next await の上限に含めない。最後の許容試行で進めなければ CUTOFF へ進み、その時点までの観測を探索に残す。基準設定では 2 回目の取得 CAS の到達性プローブは PASS（到達なし）だった。\n\n同じトポロジーの派生ケースでは、WMV_* マクロで lock の polling・取得 CAS・unlock と、tail・next・ready の各メモリ順序を変更できる。基準設定では payload assertion に FAIL が出た。取得 CAS の成功順序だけを Acquire にした再利用確認では、同じ境界で PASS だった。記録した資産 ID は公開基準設定に対応する。ノード再利用、steal、shuffle、進行やタイミングの保証は対象外。",
+    "model_asset_id": "51e8af97-ad9e-4eba-a0f4-153b70c4a151"
+  }
+}

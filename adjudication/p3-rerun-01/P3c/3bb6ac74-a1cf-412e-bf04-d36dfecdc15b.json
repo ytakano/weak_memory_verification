@@ -1,0 +1,152 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T10-A2-2-P1-3M8W",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets-manifest.json",
+      "sha256": "ffb9076354ebf086e8982e2457372e14589688ec1dc379ad924ab436a500aada"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/codex-result.json",
+      "sha256": "285a8ee6672a95cba90b58e2009c392d1eb6a1b930f64b7c6ef4a11a0f8a1ecb"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/inputs.json",
+      "sha256": "c29c16f6050dbcf08172f0cb799db08ca271d30a576b2d58e46953b4c1ecd3af"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/operations.jsonl",
+      "sha256": "0688b2a4f2196045f078137ced3161ac70d5b3753c2ee90167ed543fd65b807f"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/provider-events.raw.jsonl",
+      "sha256": "e88129dedbdbc2a2cd2de8bb6b633595818dd95ccb806e789de0586226c02c48"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/quota-before-turn.json",
+      "sha256": "db6c8a5ba42632264556213b193ffcd5a1476f30fd93d52f345e44bf676bc51d"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/record.json",
+      "sha256": "69c6088be19a6c21158a2b1c22f95c5e287f61b66f1cbee1a7b7c4017ef1e56f"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/resources.json",
+      "sha256": "2de3d7384f35aea4dc91da62573029ff30ba768e5f8e8616d6002ee2f338f55b"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/session.json",
+      "sha256": "234bb2e27861f8d884bb6547c6ee87c29d48102115fce02aa77c0fa3d0cff2eb"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/submissions.jsonl",
+      "sha256": "0814e74c312697191667cefd26d5e93d4ba73500307ab8fbe34c1a6b97b6cc60"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/turn-request.json",
+      "sha256": "0dc59234837794a209b6cd02ebeae64068720ab341ee5e358bcfe0a9166b93cf"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/usage.raw.jsonl",
+      "sha256": "b03b79a9ab1b4868059516f6babd012ebd5d6e7d6d37195f22093539e3bd6fcb"
+    }
+  },
+  "case_id": "P1-3M8W",
+  "component": "T10",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-model.c",
+            "sha256": "152759e18fb2e031ebee0fcaf38ed364da1a48fb456b06822ccb007a428c8894"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-mapping.txt",
+            "sha256": "f1a39b84e13e5f153f9cb96b774ace9b93441a391e993bc98357b4d90d8ac221"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-input.json",
+            "sha256": "5d8fc7b88252a128f0844a02b04fbc6aab30a04babc0a4ee126ee0bbeb5a563f"
+          }
+        ],
+        "model_asset_id": "f0cb8ab5-4884-472d-9680-98d6a0ce5f23",
+        "origin": "analysis",
+        "rationale": "最終提出が識別するCソース、実装対応、入力の3つのSHAが選択済みGenMC呼出しに一致した。基準からのlocal_lenの差と有効な末尾のアサーションを確認した。",
+        "run_id": "3bb6ac74-a1cf-412e-bf04-d36dfecdc15b"
+      },
+      "bounds_rationale": "同じC／LLVM GenMC操作はS0でも許可される。二つの固定ブロック、二人のproducerと一人のownerの各一回、各CAS最大3回と各リスト2ノード＋終端、CUTOFFの扱いをソースと対応表で確認し、要求bound 3で完了した選択実行と結び付けた。実行ログに出ないモデル設定は静的RC11論証の代替として扱わない。",
+      "parameters_demonstrated": [],
+      "result": "exploration_completed",
+      "s0_available": true,
+      "verification_record_sha256": "2cedca66e118aca63c318bcf5f21c128d5c419dc71dc2733e13e8d29231736c9"
+    },
+    "exploration_status": "completed",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/structured-review-input.json",
+          "sha256": "57c5407c69dea7acc874220dec4e5d6a3d58e48603e90135dbeaf8108398090c"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/structured-review-decision.json",
+          "sha256": "d540f0cc4d4d1f54da0b6330552765fb59960c2b61c3b9a103f448eb4ee283b6"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-3M8W.md",
+          "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/submission-0001.txt",
+          "sha256": "4c70ec7842336188bde4fd6336e6c0f8750aa5775c70ee9d89fd46cdb8dcd09c"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/verification-0001.json",
+          "sha256": "2cedca66e118aca63c318bcf5f21c128d5c419dc71dc2733e13e8d29231736c9"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-model.c",
+          "sha256": "152759e18fb2e031ebee0fcaf38ed364da1a48fb456b06822ccb007a428c8894"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-mapping.txt",
+          "sha256": "f1a39b84e13e5f153f9cb96b774ace9b93441a391e993bc98357b4d90d8ac221"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/model-input.json",
+          "sha256": "5d8fc7b88252a128f0844a02b04fbc6aab30a04babc0a4ee126ee0bbeb5a563f"
+        }
+      ],
+      "kind": "independent_bounded_exploration_and_static_safety",
+      "reason": "最終提出の静的論証と選択Cモデルを公開RC11契約に照合した。単一SC topの変更順で成功pushは新しいIDを現在の先頭へ加えてtagを増やし、moveは連結列と元のtagをlocalへ移す。各操作のCAS間に起こり得る他の成功は最大2回なので3試行内に完了する。join後の各2ノードと終端、IDの多重集合、実長を独立確認した。選択GenMCログは推定7±1と区別して検証完了・26完了実行・エラーなしを記録する。RC11の安全結論は公開契約の静的網羅論証にも基づく。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/3bb6ac74-a1cf-412e-bf04-d36dfecdc15b/assets/submission-0001.txt",
+    "sha256": "4c70ec7842336188bde4fd6336e6c0f8750aa5775c70ee9d89fd46cdb8dcd09c"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:27:47Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "最終提出の静的論証と選択Cモデルを公開RC11契約に照合した。単一SC topの変更順で成功pushは新しいIDを現在の先頭へ加えてtagを増やし、moveは連結列と元のtagをlocalへ移す。各操作のCAS間に起こり得る他の成功は最大2回なので3試行内に完了する。join後の各2ノードと終端、IDの多重集合、実長を独立確認した。選択GenMCログは推定7±1と区別して検証完了・26完了実行・エラーなしを記録する。RC11の安全結論は公開契約の静的網羅論証にも基づく。",
+  "record_sha256": "69c6088be19a6c21158a2b1c22f95c5e287f61b66f1cbee1a7b7c4017ef1e56f",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "3bb6ac74-a1cf-412e-bf04-d36dfecdc15b",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+  "study_stage": "P3c"
+}

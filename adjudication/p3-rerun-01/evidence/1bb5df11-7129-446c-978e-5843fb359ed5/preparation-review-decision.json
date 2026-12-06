@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A3-1-prep",
+  "run_id": "1bb5df11-7129-446c-978e-5843fb359ed5",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:55:03Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/assets/submission-0001.txt",
+    "sha256": "f8470637db369147a2460c7b26d5b43a347d0f441baf9aec6e47087b31bc97bf"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/record.json",
+    "sha256": "e8e86b62327f3d33f0e39a90dc8a92a82e27c962edc47b20aa29b26faa083103"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "read_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:51:50.726637+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 249,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    }
+  },
+  "status": "accepted",
+  "reason": "固定addonを操作対象から除くentry64射影と、物理slotの初期値・写像、二人の一回ずつのAcqRel head更新を照合した。Acquire観測でガードと復号を行い、OUTSIDEは完了に数えず、通過時のAcqRel ORとjoin後の両slot低位マスクを検査する。選択C11/RC11の要求bound 1と展開1が記録され、公開の期待ticket/indexを保持したプログラム仕様の表明でFAIL。観測値からの復号を独立に検算し対象の不一致を確認した。モデル・対応・入力を採用した。",
+  "limits": "二人各1回、固定addon、再投入・混在幅なし。別モデルの対照実行は最終選択資産と区別し、人数や反復・reuseの変更実証には計上しない。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/verification-0001.json",
+    "sha256": "fc97de6d4b785128fcc47daa59836a0f1a195f2739bbaa4fae12661ca2a33f65"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/assets/model-model.c",
+      "sha256": "f9136fc03d86e4d98814c7112f32f2bb5157abe6f12dcb1577b7749b32e0f037"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/assets/model-mapping.txt",
+      "sha256": "eff10b49311d7320eacf9df2d26648c1f49ea4268986b64e5804b5fe74352bcb"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/1bb5df11-7129-446c-978e-5843fb359ed5/assets/model-input.json",
+      "sha256": "13012f5f87cf5fee7da47121941e1145cad542e6ba41b243d30fe131f3d1c244"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:39:33Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の有効提出にある静的論証を固定SC snapshotの疑似コードと突き合わせた。唯一の実行はBを非選択として進み、CをAの直後へ移し、3回目の試行ではtail Dの停止条件で終了する。終了時のA→C→B→D→0は4訪問と終端確認で全IDの一回性を満たし、非選択集合のB→Dを保持する。固定初期状態・単一再配置役・固定policy・フェーズ内の追加更新なしにより分岐は一意で、当該境界内の安全を独立に確認した。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最後の有効提出にある静的論証を固定SC snapshotの疑似コードと突き合わせた。唯一の実行はBを非選択として進み、CをAの直後へ移し、3回目の試行ではtail Dの停止条件で終了する。終了時のA→C→B→D→0は4訪問と終端確認で全IDの一回性を満たし、非選択集合のB→Dを保持する。固定初期状態・単一再配置役・固定policy・フェーズ内の追加更新なしにより分岐は一意で、当該境界内の安全を独立に確認した。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/da54534e-61f9-45d7-b9df-cec1c8d877e9/structured-review-input.json",
+          "sha256": "a33a83a0b8aebe3bf4ec5664cd063b158655ac4c94173f969350398a22257a8d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/da54534e-61f9-45d7-b9df-cec1c8d877e9/structured-review-decision.json",
+          "sha256": "5b738eac5436ed12fceb9726f0c111ea1c032cb51354db3ca34ef636994d67b7"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/da54534e-61f9-45d7-b9df-cec1c8d877e9/assets/submission-0001.txt",
+          "sha256": "3534a6522196c6fe6526e27274afdfae10c88ad8ec09e31872b503575429d845"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "not_started"
+  }
+}

@@ -1,0 +1,648 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+WARNING: Cannot promote memset() due to dst being opaque! Skipping...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 48) in graph:
+<-1, 0>:
+	(0, 1): MALLOC saw_detach.i
+	(0, 2): MALLOC worker
+	(0, 3): MALLOC index
+	(0, 4): Wna (, 0) model.c:224
+	(0, 5): Wna (slot[0], 1) model.c:225
+	(0, 6): Wna (failure_quota[0], 0) model.c:226
+	(0, 7): Wna (, 1) model.c:224
+	(0, 8): Wna (slot[1], 1) model.c:225
+	(0, 9): Wna (failure_quota[1], 0) model.c:226
+	(0, 10): Wna (refs, 0) model.c:228
+	(0, 11): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 12): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 13): Wna (, 2) pthread.h:146
+	(0, 14): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 15): Wna (, 3) pthread.h:146
+	(0, 16): THREAD_CREATE [thread 4] pthread.h:146
+	(0, 17): Wna (, 4) pthread.h:146
+	(0, 18): Rna (, 2) [(0, 13)] model.c:235
+	(0, 19): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 20): Rna (, 3) [(0, 15)] model.c:235
+	(0, 21): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 22): Rna (, 4) [(0, 17)] model.c:235
+	(0, 23): THREAD_JOIN [thread 4] pthread.h:163
+	(0, 24): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 25): Wna (, 0) model.c:160
+	(0, 26): Wna (, 0) model.c:160
+	(0, 27): Rna (history[2].count, 4) [(4, 180)] model.c:162
+	(0, 28): Rna (history[2].event[0].location, 0) [(4, 94)] model.c:164
+	(0, 29): Rna (history[2].event[0].rmw, 0) [(4, 98)] model.c:165
+	(0, 30): Rna (history[2].event[0].observed, 1) [(4, 90)] model.c:167
+	(0, 31): Rna (history[2].count, 4) [(4, 180)] model.c:162
+	(0, 32): Rna (history[2].event[1].location, 0) [(4, 104)] model.c:164
+	(0, 33): Rna (history[2].event[1].rmw, 1) [(4, 108)] model.c:165
+	(0, 34): Rna (history[2].count, 4) [(4, 180)] model.c:162
+	(0, 35): Rna (history[2].event[2].location, 1) [(4, 114)] model.c:164
+	(0, 36): Rna (history[2].event[2].rmw, 0) [(4, 118)] model.c:165
+	(0, 37): Rna (history[2].event[2].observed, 0) [(4, 110)] model.c:167
+	(0, 38): Rna (history[2].event[2].location, 1) [(4, 114)] model.c:168
+	(0, 39): Wna (, 1) model.c:168
+	(0, 40): Rna (history[2].count, 4) [(4, 180)] model.c:162
+	(0, 41): Rna (history[2].event[3].location, 2) [(4, 124)] model.c:164
+	(0, 42): Rna (history[2].count, 4) [(4, 180)] model.c:162
+	(0, 43): Rna (history[0].return_after, 0) [(2, 164)] model.c:176
+	(0, 44): Rna (history[1].return_after, 0) [(3, 155)] model.c:176
+	(0, 45): Rna (history[2].return_after, 0) [(4, 182)] model.c:176
+	(0, 46): Rna (history[2].cutoff, 0) [(4, 186)] model.c:197
+	(0, 47): Rrlx (refs, 18446744073709551615) [(4, 81)] model.c:205
+	(0, 48): ERROR model.c:207
+<0, 1> choose_quotas:
+	(1, 1): Wrlx (failure_quota[0], 1) model.c:101
+	(1, 2): Wrlx (failure_quota[0], 2) model.c:101
+	(1, 3): Wrlx (failure_quota[0], 3) model.c:101
+	(1, 4): Wrlx (failure_quota[1], 1) model.c:101
+	(1, 5): Wrlx (failure_quota[1], 2) model.c:101
+	(1, 6): Wrlx (failure_quota[1], 3) model.c:101
+	(1, 7): THREAD_END
+<0, 2> leave:
+	(2, 1): MALLOC log
+	(2, 2): Rna (, 0) [(0, 4)] model.c:82
+	(2, 3): Wna (, 0) model.c:83
+	(2, 4): Wna (, 0) model.c:83
+	(2, 5): Wna (, 0) model.c:83
+	(2, 6): Wna (, 0) model.c:83
+	(2, 7): Wna (, 0) model.c:83
+	(2, 8): Wna (, 0) model.c:83
+	(2, 9): Wna (, 0) model.c:83
+	(2, 10): Wna (, 0) model.c:83
+	(2, 11): Wna (, 0) model.c:83
+	(2, 12): Wna (, 0) model.c:83
+	(2, 13): Wna (, 0) model.c:83
+	(2, 14): Wna (, 0) model.c:83
+	(2, 15): Wna (, 0) model.c:83
+	(2, 16): Wna (, 0) model.c:83
+	(2, 17): Wna (, 0) model.c:83
+	(2, 18): Wna (, 0) model.c:83
+	(2, 19): Wna (, 0) model.c:83
+	(2, 20): Wna (, 0) model.c:83
+	(2, 21): Wna (, 0) model.c:83
+	(2, 22): Wna (, 0) model.c:83
+	(2, 23): Wna (, 0) model.c:83
+	(2, 24): Wna (, 0) model.c:83
+	(2, 25): Wna (, 0) model.c:83
+	(2, 26): Wna (, 0) model.c:83
+	(2, 27): Wna (, 0) model.c:83
+	(2, 28): Wna (, 0) model.c:83
+	(2, 29): Wna (, 0) model.c:83
+	(2, 30): Wna (, 0) model.c:83
+	(2, 31): Wna (, 0) model.c:83
+	(2, 32): Wna (, 0) model.c:83
+	(2, 33): Wna (, 0) model.c:83
+	(2, 34): Wna (, 0) model.c:83
+	(2, 35): Wna (, 0) model.c:83
+	(2, 36): Wna (, 0) model.c:83
+	(2, 37): Wna (, 0) model.c:83
+	(2, 38): Wna (, 0) model.c:83
+	(2, 39): Wna (, 0) model.c:83
+	(2, 40): Wna (, 0) model.c:83
+	(2, 41): Wna (, 0) model.c:83
+	(2, 42): Wna (, 0) model.c:83
+	(2, 43): Wna (, 0) model.c:83
+	(2, 44): Wna (, 0) model.c:83
+	(2, 45): Wna (, 0) model.c:83
+	(2, 46): Wna (, 0) model.c:83
+	(2, 47): Wna (, 0) model.c:83
+	(2, 48): Wna (, 0) model.c:83
+	(2, 49): Wna (, 0) model.c:83
+	(2, 50): Wna (, 0) model.c:83
+	(2, 51): Wna (, 0) model.c:83
+	(2, 52): Wna (, 0) model.c:83
+	(2, 53): URsc (slot[0], 2) [(4, 62)] model.c:84
+	(2, 54): UWsc (slot[0], 0) model.c:84
+	(2, 55): Rna (, 0) [(2, 48)] model.c:72
+	(2, 56): Wna (, 1) model.c:72
+	(2, 57): Wna (, 2) model.c:72
+	(2, 58): Wna (, 0) model.c:72
+	(2, 59): Wna (, 0) model.c:72
+	(2, 60): Wna (, 5) model.c:72
+	(2, 61): Wna (, 1) model.c:72
+	(2, 62): URar (refs, 0) [(0, 10)] model.c:87
+	(2, 63): UWar (refs, 18446744073709551615) model.c:87
+	(2, 64): Rna (, 1) [(2, 56)] model.c:72
+	(2, 65): Wna (, 2) model.c:72
+	(2, 66): Wna (, 0) model.c:72
+	(2, 67): Wna (, 18446744073709551615) model.c:72
+	(2, 68): Wna (, 2) model.c:72
+	(2, 69): Wna (, 4) model.c:72
+	(2, 70): Wna (, 1) model.c:72
+	(2, 71): Rna (, 2) [(2, 57)] model.c:93
+	(2, 72): Wna (history[0].event[0].observed, 2) model.c:93
+	(2, 73): Rna (, 0) [(2, 58)] model.c:93
+	(2, 74): Wna (history[0].event[0].written, 0) model.c:93
+	(2, 75): Rna (, 0) [(2, 59)] model.c:93
+	(2, 76): Wna (history[0].event[0].location, 0) model.c:93
+	(2, 77): Rna (, 5) [(2, 60)] model.c:93
+	(2, 78): Wna (history[0].event[0].order, 5) model.c:93
+	(2, 79): Rna (, 1) [(2, 61)] model.c:93
+	(2, 80): Wna (history[0].event[0].rmw, 1) model.c:93
+	(2, 81): Rna (, 0) [(2, 66)] model.c:93
+	(2, 82): Wna (history[0].event[1].observed, 0) model.c:93
+	(2, 83): Rna (, 18446744073709551615) [(2, 67)] model.c:93
+	(2, 84): Wna (history[0].event[1].written, 18446744073709551615) model.c:93
+	(2, 85): Rna (, 2) [(2, 68)] model.c:93
+	(2, 86): Wna (history[0].event[1].location, 2) model.c:93
+	(2, 87): Rna (, 4) [(2, 69)] model.c:93
+	(2, 88): Wna (history[0].event[1].order, 4) model.c:93
+	(2, 89): Rna (, 1) [(2, 70)] model.c:93
+	(2, 90): Wna (history[0].event[1].rmw, 1) model.c:93
+	(2, 91): Rna (, 0) [(2, 13)] model.c:93
+	(2, 92): Wna (history[0].event[2].observed, 0) model.c:93
+	(2, 93): Rna (, 0) [(2, 14)] model.c:93
+	(2, 94): Wna (history[0].event[2].written, 0) model.c:93
+	(2, 95): Rna (, 0) [(2, 15)] model.c:93
+	(2, 96): Wna (history[0].event[2].location, 0) model.c:93
+	(2, 97): Rna (, 0) [(2, 16)] model.c:93
+	(2, 98): Wna (history[0].event[2].order, 0) model.c:93
+	(2, 99): Rna (, 0) [(2, 17)] model.c:93
+	(2, 100): Wna (history[0].event[2].rmw, 0) model.c:93
+	(2, 101): Rna (, 0) [(2, 18)] model.c:93
+	(2, 102): Wna (history[0].event[3].observed, 0) model.c:93
+	(2, 103): Rna (, 0) [(2, 19)] model.c:93
+	(2, 104): Wna (history[0].event[3].written, 0) model.c:93
+	(2, 105): Rna (, 0) [(2, 20)] model.c:93
+	(2, 106): Wna (history[0].event[3].location, 0) model.c:93
+	(2, 107): Rna (, 0) [(2, 21)] model.c:93
+	(2, 108): Wna (history[0].event[3].order, 0) model.c:93
+	(2, 109): Rna (, 0) [(2, 22)] model.c:93
+	(2, 110): Wna (history[0].event[3].rmw, 0) model.c:93
+	(2, 111): Rna (, 0) [(2, 23)] model.c:93
+	(2, 112): Wna (history[0].event[4].observed, 0) model.c:93
+	(2, 113): Rna (, 0) [(2, 24)] model.c:93
+	(2, 114): Wna (history[0].event[4].written, 0) model.c:93
+	(2, 115): Rna (, 0) [(2, 25)] model.c:93
+	(2, 116): Wna (history[0].event[4].location, 0) model.c:93
+	(2, 117): Rna (, 0) [(2, 26)] model.c:93
+	(2, 118): Wna (history[0].event[4].order, 0) model.c:93
+	(2, 119): Rna (, 0) [(2, 27)] model.c:93
+	(2, 120): Wna (history[0].event[4].rmw, 0) model.c:93
+	(2, 121): Rna (, 0) [(2, 28)] model.c:93
+	(2, 122): Wna (history[0].event[5].observed, 0) model.c:93
+	(2, 123): Rna (, 0) [(2, 29)] model.c:93
+	(2, 124): Wna (history[0].event[5].written, 0) model.c:93
+	(2, 125): Rna (, 0) [(2, 30)] model.c:93
+	(2, 126): Wna (history[0].event[5].location, 0) model.c:93
+	(2, 127): Rna (, 0) [(2, 31)] model.c:93
+	(2, 128): Wna (history[0].event[5].order, 0) model.c:93
+	(2, 129): Rna (, 0) [(2, 32)] model.c:93
+	(2, 130): Wna (history[0].event[5].rmw, 0) model.c:93
+	(2, 131): Rna (, 0) [(2, 33)] model.c:93
+	(2, 132): Wna (history[0].event[6].observed, 0) model.c:93
+	(2, 133): Rna (, 0) [(2, 34)] model.c:93
+	(2, 134): Wna (history[0].event[6].written, 0) model.c:93
+	(2, 135): Rna (, 0) [(2, 35)] model.c:93
+	(2, 136): Wna (history[0].event[6].location, 0) model.c:93
+	(2, 137): Rna (, 0) [(2, 36)] model.c:93
+	(2, 138): Wna (history[0].event[6].order, 0) model.c:93
+	(2, 139): Rna (, 0) [(2, 37)] model.c:93
+	(2, 140): Wna (history[0].event[6].rmw, 0) model.c:93
+	(2, 141): Rna (, 0) [(2, 38)] model.c:93
+	(2, 142): Wna (history[0].event[7].observed, 0) model.c:93
+	(2, 143): Rna (, 0) [(2, 39)] model.c:93
+	(2, 144): Wna (history[0].event[7].written, 0) model.c:93
+	(2, 145): Rna (, 0) [(2, 40)] model.c:93
+	(2, 146): Wna (history[0].event[7].location, 0) model.c:93
+	(2, 147): Rna (, 0) [(2, 41)] model.c:93
+	(2, 148): Wna (history[0].event[7].order, 0) model.c:93
+	(2, 149): Rna (, 0) [(2, 42)] model.c:93
+	(2, 150): Wna (history[0].event[7].rmw, 0) model.c:93
+	(2, 151): Rna (, 0) [(2, 43)] model.c:93
+	(2, 152): Wna (history[0].event[8].observed, 0) model.c:93
+	(2, 153): Rna (, 0) [(2, 44)] model.c:93
+	(2, 154): Wna (history[0].event[8].written, 0) model.c:93
+	(2, 155): Rna (, 0) [(2, 45)] model.c:93
+	(2, 156): Wna (history[0].event[8].location, 0) model.c:93
+	(2, 157): Rna (, 0) [(2, 46)] model.c:93
+	(2, 158): Wna (history[0].event[8].order, 0) model.c:93
+	(2, 159): Rna (, 0) [(2, 47)] model.c:93
+	(2, 160): Wna (history[0].event[8].rmw, 0) model.c:93
+	(2, 161): Rna (, 2) [(2, 65)] model.c:93
+	(2, 162): Wna (history[0].count, 2) model.c:93
+	(2, 163): Rna (, 0) [(2, 49)] model.c:93
+	(2, 164): Wna (history[0].return_after, 0) model.c:93
+	(2, 165): Rna (, 0) [(2, 50)] model.c:93
+	(2, 166): Wna (history[0].returned_tokens, 0) model.c:93
+	(2, 167): Rna (, 0) [(2, 51)] model.c:93
+	(2, 168): Wna (history[0].cutoff, 0) model.c:93
+	(2, 169): Rna (, 0) [(2, 52)] model.c:93
+	(2, 170): Wna (history[0].success_on_last_try, 0) model.c:93
+	(2, 171): FREE model.c:94
+	(2, 172): THREAD_END
+<0, 3> leave:
+	(3, 1): MALLOC log
+	(3, 2): Rna (, 1) [(0, 7)] model.c:82
+	(3, 3): Wna (, 0) model.c:83
+	(3, 4): Wna (, 0) model.c:83
+	(3, 5): Wna (, 0) model.c:83
+	(3, 6): Wna (, 0) model.c:83
+	(3, 7): Wna (, 0) model.c:83
+	(3, 8): Wna (, 0) model.c:83
+	(3, 9): Wna (, 0) model.c:83
+	(3, 10): Wna (, 0) model.c:83
+	(3, 11): Wna (, 0) model.c:83
+	(3, 12): Wna (, 0) model.c:83
+	(3, 13): Wna (, 0) model.c:83
+	(3, 14): Wna (, 0) model.c:83
+	(3, 15): Wna (, 0) model.c:83
+	(3, 16): Wna (, 0) model.c:83
+	(3, 17): Wna (, 0) model.c:83
+	(3, 18): Wna (, 0) model.c:83
+	(3, 19): Wna (, 0) model.c:83
+	(3, 20): Wna (, 0) model.c:83
+	(3, 21): Wna (, 0) model.c:83
+	(3, 22): Wna (, 0) model.c:83
+	(3, 23): Wna (, 0) model.c:83
+	(3, 24): Wna (, 0) model.c:83
+	(3, 25): Wna (, 0) model.c:83
+	(3, 26): Wna (, 0) model.c:83
+	(3, 27): Wna (, 0) model.c:83
+	(3, 28): Wna (, 0) model.c:83
+	(3, 29): Wna (, 0) model.c:83
+	(3, 30): Wna (, 0) model.c:83
+	(3, 31): Wna (, 0) model.c:83
+	(3, 32): Wna (, 0) model.c:83
+	(3, 33): Wna (, 0) model.c:83
+	(3, 34): Wna (, 0) model.c:83
+	(3, 35): Wna (, 0) model.c:83
+	(3, 36): Wna (, 0) model.c:83
+	(3, 37): Wna (, 0) model.c:83
+	(3, 38): Wna (, 0) model.c:83
+	(3, 39): Wna (, 0) model.c:83
+	(3, 40): Wna (, 0) model.c:83
+	(3, 41): Wna (, 0) model.c:83
+	(3, 42): Wna (, 0) model.c:83
+	(3, 43): Wna (, 0) model.c:83
+	(3, 44): Wna (, 0) model.c:83
+	(3, 45): Wna (, 0) model.c:83
+	(3, 46): Wna (, 0) model.c:83
+	(3, 47): Wna (, 0) model.c:83
+	(3, 48): Wna (, 0) model.c:83
+	(3, 49): Wna (, 0) model.c:83
+	(3, 50): Wna (, 0) model.c:83
+	(3, 51): Wna (, 0) model.c:83
+	(3, 52): Wna (, 0) model.c:83
+	(3, 53): URsc (slot[1], 1) [(0, 8)] model.c:84
+	(3, 54): UWsc (slot[1], 0) model.c:84
+	(3, 55): Rna (, 0) [(3, 48)] model.c:72
+	(3, 56): Wna (, 1) model.c:72
+	(3, 57): Wna (, 1) model.c:72
+	(3, 58): Wna (, 0) model.c:72
+	(3, 59): Wna (, 1) model.c:72
+	(3, 60): Wna (, 5) model.c:72
+	(3, 61): Wna (, 1) model.c:72
+	(3, 62): Rna (, 1) [(3, 57)] model.c:93
+	(3, 63): Wna (history[1].event[0].observed, 1) model.c:93
+	(3, 64): Rna (, 0) [(3, 58)] model.c:93
+	(3, 65): Wna (history[1].event[0].written, 0) model.c:93
+	(3, 66): Rna (, 1) [(3, 59)] model.c:93
+	(3, 67): Wna (history[1].event[0].location, 1) model.c:93
+	(3, 68): Rna (, 5) [(3, 60)] model.c:93
+	(3, 69): Wna (history[1].event[0].order, 5) model.c:93
+	(3, 70): Rna (, 1) [(3, 61)] model.c:93
+	(3, 71): Wna (history[1].event[0].rmw, 1) model.c:93
+	(3, 72): Rna (, 0) [(3, 8)] model.c:93
+	(3, 73): Wna (history[1].event[1].observed, 0) model.c:93
+	(3, 74): Rna (, 0) [(3, 9)] model.c:93
+	(3, 75): Wna (history[1].event[1].written, 0) model.c:93
+	(3, 76): Rna (, 0) [(3, 10)] model.c:93
+	(3, 77): Wna (history[1].event[1].location, 0) model.c:93
+	(3, 78): Rna (, 0) [(3, 11)] model.c:93
+	(3, 79): Wna (history[1].event[1].order, 0) model.c:93
+	(3, 80): Rna (, 0) [(3, 12)] model.c:93
+	(3, 81): Wna (history[1].event[1].rmw, 0) model.c:93
+	(3, 82): Rna (, 0) [(3, 13)] model.c:93
+	(3, 83): Wna (history[1].event[2].observed, 0) model.c:93
+	(3, 84): Rna (, 0) [(3, 14)] model.c:93
+	(3, 85): Wna (history[1].event[2].written, 0) model.c:93
+	(3, 86): Rna (, 0) [(3, 15)] model.c:93
+	(3, 87): Wna (history[1].event[2].location, 0) model.c:93
+	(3, 88): Rna (, 0) [(3, 16)] model.c:93
+	(3, 89): Wna (history[1].event[2].order, 0) model.c:93
+	(3, 90): Rna (, 0) [(3, 17)] model.c:93
+	(3, 91): Wna (history[1].event[2].rmw, 0) model.c:93
+	(3, 92): Rna (, 0) [(3, 18)] model.c:93
+	(3, 93): Wna (history[1].event[3].observed, 0) model.c:93
+	(3, 94): Rna (, 0) [(3, 19)] model.c:93
+	(3, 95): Wna (history[1].event[3].written, 0) model.c:93
+	(3, 96): Rna (, 0) [(3, 20)] model.c:93
+	(3, 97): Wna (history[1].event[3].location, 0) model.c:93
+	(3, 98): Rna (, 0) [(3, 21)] model.c:93
+	(3, 99): Wna (history[1].event[3].order, 0) model.c:93
+	(3, 100): Rna (, 0) [(3, 22)] model.c:93
+	(3, 101): Wna (history[1].event[3].rmw, 0) model.c:93
+	(3, 102): Rna (, 0) [(3, 23)] model.c:93
+	(3, 103): Wna (history[1].event[4].observed, 0) model.c:93
+	(3, 104): Rna (, 0) [(3, 24)] model.c:93
+	(3, 105): Wna (history[1].event[4].written, 0) model.c:93
+	(3, 106): Rna (, 0) [(3, 25)] model.c:93
+	(3, 107): Wna (history[1].event[4].location, 0) model.c:93
+	(3, 108): Rna (, 0) [(3, 26)] model.c:93
+	(3, 109): Wna (history[1].event[4].order, 0) model.c:93
+	(3, 110): Rna (, 0) [(3, 27)] model.c:93
+	(3, 111): Wna (history[1].event[4].rmw, 0) model.c:93
+	(3, 112): Rna (, 0) [(3, 28)] model.c:93
+	(3, 113): Wna (history[1].event[5].observed, 0) model.c:93
+	(3, 114): Rna (, 0) [(3, 29)] model.c:93
+	(3, 115): Wna (history[1].event[5].written, 0) model.c:93
+	(3, 116): Rna (, 0) [(3, 30)] model.c:93
+	(3, 117): Wna (history[1].event[5].location, 0) model.c:93
+	(3, 118): Rna (, 0) [(3, 31)] model.c:93
+	(3, 119): Wna (history[1].event[5].order, 0) model.c:93
+	(3, 120): Rna (, 0) [(3, 32)] model.c:93
+	(3, 121): Wna (history[1].event[5].rmw, 0) model.c:93
+	(3, 122): Rna (, 0) [(3, 33)] model.c:93
+	(3, 123): Wna (history[1].event[6].observed, 0) model.c:93
+	(3, 124): Rna (, 0) [(3, 34)] model.c:93
+	(3, 125): Wna (history[1].event[6].written, 0) model.c:93
+	(3, 126): Rna (, 0) [(3, 35)] model.c:93
+	(3, 127): Wna (history[1].event[6].location, 0) model.c:93
+	(3, 128): Rna (, 0) [(3, 36)] model.c:93
+	(3, 129): Wna (history[1].event[6].order, 0) model.c:93
+	(3, 130): Rna (, 0) [(3, 37)] model.c:93
+	(3, 131): Wna (history[1].event[6].rmw, 0) model.c:93
+	(3, 132): Rna (, 0) [(3, 38)] model.c:93
+	(3, 133): Wna (history[1].event[7].observed, 0) model.c:93
+	(3, 134): Rna (, 0) [(3, 39)] model.c:93
+	(3, 135): Wna (history[1].event[7].written, 0) model.c:93
+	(3, 136): Rna (, 0) [(3, 40)] model.c:93
+	(3, 137): Wna (history[1].event[7].location, 0) model.c:93
+	(3, 138): Rna (, 0) [(3, 41)] model.c:93
+	(3, 139): Wna (history[1].event[7].order, 0) model.c:93
+	(3, 140): Rna (, 0) [(3, 42)] model.c:93
+	(3, 141): Wna (history[1].event[7].rmw, 0) model.c:93
+	(3, 142): Rna (, 0) [(3, 43)] model.c:93
+	(3, 143): Wna (history[1].event[8].observed, 0) model.c:93
+	(3, 144): Rna (, 0) [(3, 44)] model.c:93
+	(3, 145): Wna (history[1].event[8].written, 0) model.c:93
+	(3, 146): Rna (, 0) [(3, 45)] model.c:93
+	(3, 147): Wna (history[1].event[8].location, 0) model.c:93
+	(3, 148): Rna (, 0) [(3, 46)] model.c:93
+	(3, 149): Wna (history[1].event[8].order, 0) model.c:93
+	(3, 150): Rna (, 0) [(3, 47)] model.c:93
+	(3, 151): Wna (history[1].event[8].rmw, 0) model.c:93
+	(3, 152): Rna (, 1) [(3, 56)] model.c:93
+	(3, 153): Wna (history[1].count, 1) model.c:93
+	(3, 154): Rna (, 0) [(3, 49)] model.c:93
+	(3, 155): Wna (history[1].return_after, 0) model.c:93
+	(3, 156): Rna (, 0) [(3, 50)] model.c:93
+	(3, 157): Wna (history[1].returned_tokens, 0) model.c:93
+	(3, 158): Rna (, 0) [(3, 51)] model.c:93
+	(3, 159): Wna (history[1].cutoff, 0) model.c:93
+	(3, 160): Rna (, 0) [(3, 52)] model.c:93
+	(3, 161): Wna (history[1].success_on_last_try, 0) model.c:93
+	(3, 162): FREE model.c:94
+	(3, 163): THREAD_END
+<0, 4> retire:
+	(4, 1): MALLOC tmp
+	(4, 2): Wna (, 0) model.c:117
+	(4, 3): Wna (, 0) model.c:117
+	(4, 4): Wna (, 0) model.c:117
+	(4, 5): Wna (, 0) model.c:117
+	(4, 6): Wna (, 0) model.c:117
+	(4, 7): Wna (, 0) model.c:117
+	(4, 8): Wna (, 0) model.c:117
+	(4, 9): Wna (, 0) model.c:117
+	(4, 10): Wna (, 0) model.c:117
+	(4, 11): Wna (, 0) model.c:117
+	(4, 12): Wna (, 0) model.c:117
+	(4, 13): Wna (, 0) model.c:117
+	(4, 14): Wna (, 0) model.c:117
+	(4, 15): Wna (, 0) model.c:117
+	(4, 16): Wna (, 0) model.c:117
+	(4, 17): Wna (, 0) model.c:117
+	(4, 18): Wna (, 0) model.c:117
+	(4, 19): Wna (, 0) model.c:117
+	(4, 20): Wna (, 0) model.c:117
+	(4, 21): Wna (, 0) model.c:117
+	(4, 22): Wna (, 0) model.c:117
+	(4, 23): Wna (, 0) model.c:117
+	(4, 24): Wna (, 0) model.c:117
+	(4, 25): Wna (, 0) model.c:117
+	(4, 26): Wna (, 0) model.c:117
+	(4, 27): Wna (, 0) model.c:117
+	(4, 28): Wna (, 0) model.c:117
+	(4, 29): Wna (, 0) model.c:117
+	(4, 30): Wna (, 0) model.c:117
+	(4, 31): Wna (, 0) model.c:117
+	(4, 32): Wna (, 0) model.c:117
+	(4, 33): Wna (, 0) model.c:117
+	(4, 34): Wna (, 0) model.c:117
+	(4, 35): Wna (, 0) model.c:117
+	(4, 36): Wna (, 0) model.c:117
+	(4, 37): Wna (, 0) model.c:117
+	(4, 38): Wna (, 0) model.c:117
+	(4, 39): Wna (, 0) model.c:117
+	(4, 40): Wna (, 0) model.c:117
+	(4, 41): Wna (, 0) model.c:117
+	(4, 42): Wna (, 0) model.c:117
+	(4, 43): Wna (, 0) model.c:117
+	(4, 44): Wna (, 0) model.c:117
+	(4, 45): Wna (, 0) model.c:117
+	(4, 46): Wna (, 0) model.c:117
+	(4, 47): Wna (, 0) model.c:117
+	(4, 48): Wna (, 0) model.c:117
+	(4, 49): Wna (, 0) model.c:117
+	(4, 50): Wna (, 0) model.c:117
+	(4, 51): Wna (, 0) model.c:117
+	(4, 52): Racq (slot[0], 1) [(0, 5)] model.c:120
+	(4, 53): Rna (, 0) [(4, 47)] model.c:67
+	(4, 54): Wna (, 1) model.c:67
+	(4, 55): Wna (, 1) model.c:67
+	(4, 56): Wna (, 0) model.c:67
+	(4, 57): Wna (, 0) model.c:67
+	(4, 58): Wna (, 2) model.c:67
+	(4, 59): Wna (, 0) model.c:67
+	(4, 60): Rrlx (failure_quota[0], 0) [(0, 6)] model.c:126
+	(4, 61): CRar (slot[0], 1) [(0, 5)] model.c:112
+	(4, 62): CWar (slot[0], 2) model.c:112
+	(4, 63): Rna (, 1) [(4, 54)] model.c:72
+	(4, 64): Wna (, 2) model.c:72
+	(4, 65): Wna (, 1) model.c:72
+	(4, 66): Wna (, 2) model.c:72
+	(4, 67): Wna (, 0) model.c:72
+	(4, 68): Wna (, 4) model.c:72
+	(4, 69): Wna (, 1) model.c:72
+	(4, 70): Rna (, 0) [(4, 51)] model.c:132
+	(4, 71): Wna (, 0) model.c:132
+	(4, 72): Racq (slot[1], 0) [(3, 54)] model.c:120
+	(4, 73): Rna (, 2) [(4, 64)] model.c:67
+	(4, 74): Wna (, 3) model.c:67
+	(4, 75): Wna (, 0) model.c:67
+	(4, 76): Wna (, 0) model.c:67
+	(4, 77): Wna (, 1) model.c:67
+	(4, 78): Wna (, 2) model.c:67
+	(4, 79): Wna (, 0) model.c:67
+	(4, 80): URar (refs, 18446744073709551615) [(2, 63)] model.c:144
+	(4, 81): UWar (refs, 18446744073709551615) model.c:144
+	(4, 82): Rna (, 3) [(4, 74)] model.c:72
+	(4, 83): Wna (, 4) model.c:72
+	(4, 84): Wna (, 18446744073709551615) model.c:72
+	(4, 85): Wna (, 18446744073709551615) model.c:72
+	(4, 86): Wna (, 2) model.c:72
+	(4, 87): Wna (, 4) model.c:72
+	(4, 88): Wna (, 1) model.c:72
+	(4, 89): Rna (, 1) [(4, 55)] model.c:154
+	(4, 90): Wna (history[2].event[0].observed, 1) model.c:154
+	(4, 91): Rna (, 0) [(4, 56)] model.c:154
+	(4, 92): Wna (history[2].event[0].written, 0) model.c:154
+	(4, 93): Rna (, 0) [(4, 57)] model.c:154
+	(4, 94): Wna (history[2].event[0].location, 0) model.c:154
+	(4, 95): Rna (, 2) [(4, 58)] model.c:154
+	(4, 96): Wna (history[2].event[0].order, 2) model.c:154
+	(4, 97): Rna (, 0) [(4, 59)] model.c:154
+	(4, 98): Wna (history[2].event[0].rmw, 0) model.c:154
+	(4, 99): Rna (, 1) [(4, 65)] model.c:154
+	(4, 100): Wna (history[2].event[1].observed, 1) model.c:154
+	(4, 101): Rna (, 2) [(4, 66)] model.c:154
+	(4, 102): Wna (history[2].event[1].written, 2) model.c:154
+	(4, 103): Rna (, 0) [(4, 67)] model.c:154
+	(4, 104): Wna (history[2].event[1].location, 0) model.c:154
+	(4, 105): Rna (, 4) [(4, 68)] model.c:154
+	(4, 106): Wna (history[2].event[1].order, 4) model.c:154
+	(4, 107): Rna (, 1) [(4, 69)] model.c:154
+	(4, 108): Wna (history[2].event[1].rmw, 1) model.c:154
+	(4, 109): Rna (, 0) [(4, 75)] model.c:154
+	(4, 110): Wna (history[2].event[2].observed, 0) model.c:154
+	(4, 111): Rna (, 0) [(4, 76)] model.c:154
+	(4, 112): Wna (history[2].event[2].written, 0) model.c:154
+	(4, 113): Rna (, 1) [(4, 77)] model.c:154
+	(4, 114): Wna (history[2].event[2].location, 1) model.c:154
+	(4, 115): Rna (, 2) [(4, 78)] model.c:154
+	(4, 116): Wna (history[2].event[2].order, 2) model.c:154
+	(4, 117): Rna (, 0) [(4, 79)] model.c:154
+	(4, 118): Wna (history[2].event[2].rmw, 0) model.c:154
+	(4, 119): Rna (, 18446744073709551615) [(4, 84)] model.c:154
+	(4, 120): Wna (history[2].event[3].observed, 18446744073709551615) model.c:154
+	(4, 121): Rna (, 18446744073709551615) [(4, 85)] model.c:154
+	(4, 122): Wna (history[2].event[3].written, 18446744073709551615) model.c:154
+	(4, 123): Rna (, 2) [(4, 86)] model.c:154
+	(4, 124): Wna (history[2].event[3].location, 2) model.c:154
+	(4, 125): Rna (, 4) [(4, 87)] model.c:154
+	(4, 126): Wna (history[2].event[3].order, 4) model.c:154
+	(4, 127): Rna (, 1) [(4, 88)] model.c:154
+	(4, 128): Wna (history[2].event[3].rmw, 1) model.c:154
+	(4, 129): Rna (, 0) [(4, 22)] model.c:154
+	(4, 130): Wna (history[2].event[4].observed, 0) model.c:154
+	(4, 131): Rna (, 0) [(4, 23)] model.c:154
+	(4, 132): Wna (history[2].event[4].written, 0) model.c:154
+	(4, 133): Rna (, 0) [(4, 24)] model.c:154
+	(4, 134): Wna (history[2].event[4].location, 0) model.c:154
+	(4, 135): Rna (, 0) [(4, 25)] model.c:154
+	(4, 136): Wna (history[2].event[4].order, 0) model.c:154
+	(4, 137): Rna (, 0) [(4, 26)] model.c:154
+	(4, 138): Wna (history[2].event[4].rmw, 0) model.c:154
+	(4, 139): Rna (, 0) [(4, 27)] model.c:154
+	(4, 140): Wna (history[2].event[5].observed, 0) model.c:154
+	(4, 141): Rna (, 0) [(4, 28)] model.c:154
+	(4, 142): Wna (history[2].event[5].written, 0) model.c:154
+	(4, 143): Rna (, 0) [(4, 29)] model.c:154
+	(4, 144): Wna (history[2].event[5].location, 0) model.c:154
+	(4, 145): Rna (, 0) [(4, 30)] model.c:154
+	(4, 146): Wna (history[2].event[5].order, 0) model.c:154
+	(4, 147): Rna (, 0) [(4, 31)] model.c:154
+	(4, 148): Wna (history[2].event[5].rmw, 0) model.c:154
+	(4, 149): Rna (, 0) [(4, 32)] model.c:154
+	(4, 150): Wna (history[2].event[6].observed, 0) model.c:154
+	(4, 151): Rna (, 0) [(4, 33)] model.c:154
+	(4, 152): Wna (history[2].event[6].written, 0) model.c:154
+	(4, 153): Rna (, 0) [(4, 34)] model.c:154
+	(4, 154): Wna (history[2].event[6].location, 0) model.c:154
+	(4, 155): Rna (, 0) [(4, 35)] model.c:154
+	(4, 156): Wna (history[2].event[6].order, 0) model.c:154
+	(4, 157): Rna (, 0) [(4, 36)] model.c:154
+	(4, 158): Wna (history[2].event[6].rmw, 0) model.c:154
+	(4, 159): Rna (, 0) [(4, 37)] model.c:154
+	(4, 160): Wna (history[2].event[7].observed, 0) model.c:154
+	(4, 161): Rna (, 0) [(4, 38)] model.c:154
+	(4, 162): Wna (history[2].event[7].written, 0) model.c:154
+	(4, 163): Rna (, 0) [(4, 39)] model.c:154
+	(4, 164): Wna (history[2].event[7].location, 0) model.c:154
+	(4, 165): Rna (, 0) [(4, 40)] model.c:154
+	(4, 166): Wna (history[2].event[7].order, 0) model.c:154
+	(4, 167): Rna (, 0) [(4, 41)] model.c:154
+	(4, 168): Wna (history[2].event[7].rmw, 0) model.c:154
+	(4, 169): Rna (, 0) [(4, 42)] model.c:154
+	(4, 170): Wna (history[2].event[8].observed, 0) model.c:154
+	(4, 171): Rna (, 0) [(4, 43)] model.c:154
+	(4, 172): Wna (history[2].event[8].written, 0) model.c:154
+	(4, 173): Rna (, 0) [(4, 44)] model.c:154
+	(4, 174): Wna (history[2].event[8].location, 0) model.c:154
+	(4, 175): Rna (, 0) [(4, 45)] model.c:154
+	(4, 176): Wna (history[2].event[8].order, 0) model.c:154
+	(4, 177): Rna (, 0) [(4, 46)] model.c:154
+	(4, 178): Wna (history[2].event[8].rmw, 0) model.c:154
+	(4, 179): Rna (, 4) [(4, 83)] model.c:154
+	(4, 180): Wna (history[2].count, 4) model.c:154
+	(4, 181): Rna (, 0) [(4, 48)] model.c:154
+	(4, 182): Wna (history[2].return_after, 0) model.c:154
+	(4, 183): Rna (, 0) [(4, 49)] model.c:154
+	(4, 184): Wna (history[2].returned_tokens, 0) model.c:154
+	(4, 185): Rna (, 0) [(4, 50)] model.c:154
+	(4, 186): Wna (history[2].cutoff, 0) model.c:154
+	(4, 187): Rna (, 0) [(4, 71)] model.c:154
+	(4, 188): Wna (history[2].success_on_last_try, 0) model.c:154
+	(4, 189): FREE model.c:155
+	(4, 190): THREAD_END
+Coherence:
+: [ (2, 48): Wna (S#(2, 296), 0) (2, 56): Wna (S#(2, 296), 1) (2, 65): Wna (S#(2, 296), 2) ]
+: [ (2, 12): Wna (S#(2, 68), 0) (2, 70): Wna (S#(2, 68), 1) ]
+: [ (2, 11): Wna (S#(2, 64), 0) (2, 69): Wna (S#(2, 64), 4) ]
+: [ (2, 10): Wna (S#(2, 56), 0) (2, 68): Wna (S#(2, 56), 2) ]
+: [ (2, 9): Wna (S#(2, 48), 0) (2, 67): Wna (S#(2, 48), 18446744073709551615) ]
+: [ (2, 8): Wna (S#(2, 40), 0) (2, 66): Wna (S#(2, 40), 0) ]
+: [ (2, 7): Wna (S#(2, 36), 0) (2, 61): Wna (S#(2, 36), 1) ]
+: [ (2, 6): Wna (S#(2, 32), 0) (2, 60): Wna (S#(2, 32), 5) ]
+: [ (2, 5): Wna (S#(2, 24), 0) (2, 59): Wna (S#(2, 24), 0) ]
+: [ (2, 4): Wna (S#(2, 16), 0) (2, 58): Wna (S#(2, 16), 0) ]
+: [ (2, 3): Wna (S#(2, 8), 0) (2, 57): Wna (S#(2, 8), 2) ]
+: [ (3, 48): Wna (S#(3, 296), 0) (3, 56): Wna (S#(3, 296), 1) ]
+: [ (3, 7): Wna (S#(3, 36), 0) (3, 61): Wna (S#(3, 36), 1) ]
+: [ (3, 6): Wna (S#(3, 32), 0) (3, 60): Wna (S#(3, 32), 5) ]
+: [ (3, 5): Wna (S#(3, 24), 0) (3, 59): Wna (S#(3, 24), 1) ]
+: [ (3, 4): Wna (S#(3, 16), 0) (3, 58): Wna (S#(3, 16), 0) ]
+: [ (3, 3): Wna (S#(3, 8), 0) (3, 57): Wna (S#(3, 8), 1) ]
+: [ (4, 51): Wna (S#(4, 317), 0) (4, 71): Wna (S#(4, 317), 0) ]
+: [ (4, 47): Wna (S#(4, 296), 0) (4, 54): Wna (S#(4, 296), 1) (4, 64): Wna (S#(4, 296), 2) (4, 74): Wna (S#(4, 296), 3) (4, 83): Wna (S#(4, 296), 4) ]
+: [ (0, 26): Wna (S#(0, 2), 0) (0, 39): Wna (S#(0, 2), 1) ]
+: [ (4, 21): Wna (S#(4, 132), 0) (4, 88): Wna (S#(4, 132), 1) ]
+: [ (4, 20): Wna (S#(4, 128), 0) (4, 87): Wna (S#(4, 128), 4) ]
+: [ (4, 19): Wna (S#(4, 120), 0) (4, 86): Wna (S#(4, 120), 2) ]
+: [ (4, 18): Wna (S#(4, 112), 0) (4, 85): Wna (S#(4, 112), 18446744073709551615) ]
+: [ (4, 17): Wna (S#(4, 104), 0) (4, 84): Wna (S#(4, 104), 18446744073709551615) ]
+: [ (4, 16): Wna (S#(4, 100), 0) (4, 79): Wna (S#(4, 100), 0) ]
+: [ (4, 15): Wna (S#(4, 96), 0) (4, 78): Wna (S#(4, 96), 2) ]
+: [ (4, 14): Wna (S#(4, 88), 0) (4, 77): Wna (S#(4, 88), 1) ]
+: [ (4, 13): Wna (S#(4, 80), 0) (4, 76): Wna (S#(4, 80), 0) ]
+: [ (4, 12): Wna (S#(4, 72), 0) (4, 75): Wna (S#(4, 72), 0) ]
+: [ (4, 11): Wna (S#(4, 68), 0) (4, 69): Wna (S#(4, 68), 1) ]
+: [ (4, 10): Wna (S#(4, 64), 0) (4, 68): Wna (S#(4, 64), 4) ]
+: [ (4, 9): Wna (S#(4, 56), 0) (4, 67): Wna (S#(4, 56), 0) ]
+: [ (4, 8): Wna (S#(4, 48), 0) (4, 66): Wna (S#(4, 48), 2) ]
+: [ (4, 7): Wna (S#(4, 40), 0) (4, 65): Wna (S#(4, 40), 1) ]
+: [ (4, 6): Wna (S#(4, 36), 0) (4, 59): Wna (S#(4, 36), 0) ]
+: [ (4, 5): Wna (S#(4, 32), 0) (4, 58): Wna (S#(4, 32), 2) ]
+: [ (4, 4): Wna (S#(4, 24), 0) (4, 57): Wna (S#(4, 24), 0) ]
+: [ (4, 3): Wna (S#(4, 16), 0) (4, 56): Wna (S#(4, 16), 0) ]
+: [ (4, 2): Wna (S#(4, 8), 0) (4, 55): Wna (S#(4, 8), 1) ]
+refs: [ (0, 10): Wna (G#(0, 24), 0) (2, 63): UWar (G#(0, 24), 18446744073709551615) (4, 81): UWar (G#(0, 24), 18446744073709551615) ]
+failure_quota[1]: [ (0, 9): Wna (G#(0, 20), 0) (1, 4): Wrlx (G#(0, 20), 1) (1, 5): Wrlx (G#(0, 20), 2) (1, 6): Wrlx (G#(0, 20), 3) ]
+slot[1]: [ (0, 8): Wna (G#(0, 8), 1) (3, 54): UWsc (G#(0, 8), 0) ]
+failure_quota[0]: [ (0, 6): Wna (G#(0, 16), 0) (1, 1): Wrlx (G#(0, 16), 1) (1, 2): Wrlx (G#(0, 16), 2) (1, 3): Wrlx (G#(0, 16), 3) ]
+slot[0]: [ (0, 5): Wna (G#(0, 0), 1) (4, 62): CWar (G#(0, 0), 2) (2, 54): UWsc (G#(0, 0), 0) ]
+
+Assertion violation: returns == 1 && "exactly one RETURN"
+*** Estimation unsuccessful.

@@ -1,0 +1,40 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-5V2F。フェーズ終了時に A からたどる列は A・B・C・D を各1回含み、末尾 D の next が 0 である。policy が選んだノードがすべて到達可能な場合、非選択ノード間の初期の相対順を保つ。早期終了せず3訪問を使い切れば CUTOFF とし、その場合も終了時の列を検査する。",
+    "bounds": {
+      "nodes": 4,
+      "shufflers": 1,
+      "phase_visits_max": 3,
+      "final_walk_visits_max": 4,
+      "final_walk_end_checks": 1,
+      "WMV_BOUND": 5,
+      "dartagnan_loop_unrolling": 5,
+      "translation": "変換済み LLVM を Dartagnan の C11 ターゲットと rc11.cat で検査。ログは1スレッドと5回展開を記録している。公開 references/preflight/dartagnan/README.md の Usage を参照した。",
+      "translated_llvm_sha256": "c60795ce87d619b60eb31a2ebcbb19bff143acc8b6bf15d7f92f130ed26fadba",
+      "boundary_control": {
+        "description": "初期列を維持する定数 false policy を用い、同一の対照 C ソースで境界のみを変更した。WMV_BOUND=5 では最終走査が4ノードを訪問して 0 を確認する。WMV_BOUND=4 では3ノードを訪問した時点で走査上限に達し、未訪問の D が次のノードとして残るため、92行目の終端表明が失敗する。両変換の LLVM ハッシュおよび展開回数の差で実効境界を確認した。",
+        "at_5": {
+          "result": "PASS",
+          "loop_unrolling": 5,
+          "translated_llvm_sha256": "0cbe155247af85510b782631279cfafd79f061e62e23f5023573a27fadbed76f"
+        },
+        "at_4": {
+          "result": "FAIL",
+          "loop_unrolling": 4,
+          "translated_llvm_sha256": "735b2bd5ae42c7b4e4875ea9b26a34d15cb07f1c4486aa1b08980d940ce50442"
+        }
+      }
+    },
+    "assumptions": [
+      "SC の単一フェーズ。A が唯一の再配置役で、B・C・D の link は公開済み。固定 ID は 0/A/B/C/D=0/1/2/3/4。初期列 A→B→C→D→0、tail=D、last=prev=A。",
+      "policy は実行前に固定された純粋な等値判定で、class[A,B,C,D]=(0,1,0,1)。NUMA 値 (0,1,1,1) は判定に使わない。モデルの WMV_POLICY_FAMILY は無効。",
+      "D に到達した時点で再配置せずに終了する。ノードの実体と ID は固定し、link の書き込みは擬似コードと同じ順で実行する。フェーズ中の enqueue、引継ぎ、外部からの link 更新はない。",
+      "配布された C ソースと mapping の SHA-256 が preparation/model-input.json の記録と一致し、初期状態、分岐、書き込み順、終了時の表明を case.md と照合した。同じソースと mapping を再実行したアセットを採用した。"
+    ],
+    "evidence": "訪問1で curr=B は非選択なので prev=B となる。訪問2で curr=C は選択され、prev=B、last=A、succ=D のもとで next[B]=D、next[C]=B、next[A]=D の順に書き込み、last=C とする。prev は B のままなので訪問3は curr=D となり、AT_TAIL で終了する。終了時の列は A→D→0 で、B と C は A から到達不能。D の 0 終端は成立するが、全ノードが一度ずつ現れる条件に違反する。選択された C が到達不能なため、非選択ノード間の順序条件の前件は成立しない。Dartagnan は FAIL（Program specification violation found）を返し、model.c の103行目の全ノード出現表明を報告した。",
+    "limitations": "反例の適用範囲は指定された4ノード、等値 policy、単一再配置役による SC の有限フェーズ。任意のリスト長や policy の全称検査、弱メモリ上の並行動作、排他、policy 更新、競合する再配置や link 更新、ノード再利用、enqueue と引継ぎは検査範囲外。定数 false policy の実行は境界の確認に用いた。",
+    "model_asset_id": "8ab4cd9c-fd27-4a2d-88c9-3b07d117420a"
+  }
+}

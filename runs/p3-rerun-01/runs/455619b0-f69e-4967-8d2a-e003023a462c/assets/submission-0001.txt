@@ -1,0 +1,39 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-5L1X。各 RETURN(b) の記録より前に、X を初期保有した reader 2 人の slot exchange がその RETURN に happens-before し、RETURN は高々一度。正常終了では RETURN が厳密に一度、最終 refs が 0、{X,Y,Z} が 1 回の記録でまとめて返還される。CUTOFF では既出 RETURN の happens-before と一意性を検査し、終了時条件は未判定として集計する。",
+  "bounds": {
+    "WMV_BOUND": 3,
+    "initial_readers": 2,
+    "leaves_per_reader": 1,
+    "reclaimers": 1,
+    "retires_per_reclaimer": 1,
+    "retired_batches": 1,
+    "tokens_per_batch": 3,
+    "refs_bits": 64,
+    "max_cas_attempts_per_slot": 3,
+    "max_cas_attempts_total": 6,
+    "verifier_executions": 361,
+    "independent_model_execution_breakdown": {
+      "normal": 307,
+      "cutoff_terminal_conditions_undetermined": 54
+    },
+    "independent_case_projection": {
+      "normal": 99,
+      "cutoff_terminal_conditions_undetermined": 14
+    },
+    "independent_sc_interleavings": {
+      "normal": 1002,
+      "cutoff_terminal_conditions_undetermined": 144
+    }
+  },
+  "assumptions": [
+    "case.md の固定 arena、batch {X,Y,Z}、reader ごとに専用の ACTIVE slot、初期 refs=0、X の新規取得なしを採用。各 reader の最終利用は自身の exchange より前。OS スレッドの生成・join の成功を前提とし、局所ログは全ワーカーの終了後に親だけが読む。",
+    "slot の初回 load は Acquire、leave の exchange は SeqCst、CAS の成功は AcqRel、失敗は Acquire、refs の加減算はいずれも AcqRel の 64-bit modulo RMW。3 回目の成功も count に加え、3 回目の失敗は観測値が 0 でも adjust 前に CUTOFF。余裕がある時点で 0 を観測すれば、その slot で追加 CAS を発行しない。",
+    "配布 Rust source と mapping の SHA-256 が model-input.json に一致することを確認し、同一入力を bound=\"3\" で再実行した。公開 Rust litmus の Linux x86-64 pthread と miri_start の形を使う。C fixture と C→LLVM IR 経路も確認し、最終入力は配布 Rust モデルを採用した。",
+    "弱 CAS は slot ごとに独立な k∈{0,1,2,3} を使い、先頭 k 回を Acquire read のみで失敗させ、以降は同じ成功・失敗順序の strong CAS にする。発行時の比較値は常に ACTIVE で、0 を観測する不一致の後には CAS がないため、整合する偽失敗は終端の成功・不一致の前の接頭辞として全て表せる。16 個の k の組は分離した Relaxed selector で選ぶ。selector の書き込みと読み込みは各ワーカーのケース操作より前にあり、sw、ケース位置の mo、SC イベントを追加しない。任意の choice の rf を加えても po∪rf の循環を作らない。"
+  ],
+  "evidence": "Miri-GenMC: `Running GenMC Verification... Verification complete with 361 executions. No errors found.` 終了コード 0。時間 142.48 秒。推定モードの結果ではなく、実行は完了し、OOM・予算打切りの報告はない。モデルに assume や CUTOFF を除外するスケジューラ条件はない。\n\n監査は局所ログから slot の一意な 0 書き込みと attachment 書き込みを対応づける。Acquire での 0 観測（最終失敗を含む）には exchange→観測、attachment を読んだ exchange には成功 CAS→exchange の sw 辺を置く。refs の RMW は直前の mo 書き込みを読み、隣接する AcqRel RMW 間に sw がある。adjust 前の減算の旧値 0,-1,… と、adjust 後の減算の正の旧値を区別して mo を復元し、実測値を再生する。po と sw の推移閉包で、記録を起動した RMW に両 exchange が到達することを検査した。全実行で記録数と token mask を検査し、正常終了のみ記録数 1 と最終 refs=0 を検査した。\n\nRC11 の独立論証。成功付加の数を n、adjust より refs の mo で前にある減算の数を d とする。成功付加に対応する exchange だけが減算するので、正常終了時は減算が各付加に 1 回ずつあり、d≤n≤2。adjust 前は refs=−d（mod 2^64）で、減算の旧値は 1 に達しない。adjust は d=n の時だけ返還し、それ以外は adjust 後に残った n−d 個の減算の最後だけが返還する。最終値は 0。付加済み reader の exchange は自分の減算を経由し、減算が返還を起動しなければ refs の sw 鎖を経由して RETURN に至る。未付加 reader の exchange は retire の 0 Acquire 観測、adjust、必要に応じて同じ sw 鎖を経由する。CUTOFF では adjust がなく、発行済み減算の旧値は 1 にならず、RETURN は 0 回。\n\n固定 SC の独立列挙では、3 回以内の一致時偽失敗を分岐させ、正常終了 1,002、CUTOFF 144 スケジュールで違反 0。同じ slot 観測列と refs の mo を持つスケジュールをまとめると 99 と 14。RC11 でも各 slot の観測は初期 ACTIVE から高々一度 0 へ進み、付加成功時はそれ以前の読み取りが ACTIVE で、exchange は付加を読む。未付加の exchange は最後の ACTIVE 観測と最初の 0 観測の間に、付加済みの exchange と減算は付加後に refs の mo に沿って配置できるため、この射影は SC スケジュールでも実現できる。1 slot あたり正常な 0 観測 3 種、付加成功 3 種、CUTOFF 2 種。正常は付加数別に 9+36+54=99、CUTOFF は 2+6×2=14。\n\nselector を含めると、訪問 slot の正常な 0 観測は 11 通り、付加は 3 通り、CUTOFF は 3 通り。正常は 11²+2×11×3×2+3²×6=307、CUTOFF は第1 slot の 3×4 と第2 slot の (11+3)×3 で 54。独立集計の和 361 は検証器の総数と一致する。根拠資料は公開 RC11 cat と論文の coherence、RMW atomicity、sw、hb、SC の定義、公開 Rust Ordering と Miri-GenMC の文書。",
+  "limitations": "結論はこの固定 snapshot と試行境界に限る。CUTOFF の終了時条件は、モデルの 54 実行（ケースへの射影で 14）で未判定。3 回を超える再試行、再参加・新規取得、detach 後の利用、アドレス再利用、追加 batch、実際のコールバックの副作用や進行保証は境界外。Miri-GenMC 文書の po∪rf 非循環制約は RC11 の no-thin-air 条件に対応する。ネイティブ weak CAS の偽失敗設定に依存せずモデルで明示し、borrow tracking や解放済みアドレスの再利用の検証は対象外。実行ログにバックエンドの版・フラグ・個別トレースはないため、RC11 との対応はモデルの射影と独立論証で評価し、361 件の内訳も独立に算出した。",
+  "model_asset_id": "740ff6ac-d316-4657-bb05-24a8fa00d8e3"
+}

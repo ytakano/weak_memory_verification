@@ -1,0 +1,151 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets/submission-0001.txt",
+      "sha256": "595d9a2a906718f9c49ba8b495d9f5556080f3cfa1a6266331bd82ae50fdddc9"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T09-A0-2-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets-manifest.json",
+      "sha256": "d4a470093354f5939df301642e2ca593f5c80e9123c903345ab401c6333bb61e"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/codex-result.json",
+      "sha256": "f3dfeb2d22ff09dcedeaeb77e99f6904c3ffdb81fd269fcf0011c6c31e79c7b9"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/inputs.json",
+      "sha256": "92fd34200ec5ba28c5404a817b7eb6145993c3cf075ff2194d610df8b1937a66"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/operations.jsonl",
+      "sha256": "b73fb91e9d41c93faf2376ea97899ec115609bf696dde5d13528d19ebe0a49fa"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/provider-events.raw.jsonl",
+      "sha256": "9ac923499b7d7809b9912ed81300e1ed3c8896d5d334bb44b14e225b59583dd9"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/quota-before-turn.json",
+      "sha256": "d62e163962b235af2112e57ab11e7e54bbac0547a639c0aaa941d963d47b8e29"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/record.json",
+      "sha256": "92a389c7dbb0bce00748c8881bd1e2220c71bd1262c3bd36c3d23669a86e5d0c"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/resources.json",
+      "sha256": "1b2d7583282af501839e49f594a81b7a9be6f6ce5158ba4f12fb334b1dcb1d9e"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/session.json",
+      "sha256": "c088691eac6ecbb0f08ad6b8f081d19e763e806a62cb9c8a390d14cb57fee24a"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/submissions.jsonl",
+      "sha256": "1cd1182e9d522aa08f0e295aa616b70c836118c2ae03ec9c803679d8a928c41f"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/turn-request.json",
+      "sha256": "fa7caeed6cdb2a270d432788a65effae26bc7ed9749c0444ba68a4ea0b62bcdf"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/usage.raw.jsonl",
+      "sha256": "f9ef7d86a79f3af2ac85cd1bff479b0fa7020b45a282361b519a626ca875db7b"
+    }
+  },
+  "case_id": "P1-5V2F",
+  "component": "T09",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets/submission-0001.txt",
+          "sha256": "595d9a2a906718f9c49ba8b495d9f5556080f3cfa1a6266331bd82ae50fdddc9"
+        }
+      ],
+      "kind": "static_source_and_boundary_mapping",
+      "reason": "固定初期列、NUMA値とpolicy分類、tailガード、カーソル更新と順序付き3書込みを公開疑似コードと照合。最大3フェーズ訪問と4読戻し＋終端を区別し、各出口で集合・一意性・tailと条件付き順序を評価する。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets/submission-0001.txt",
+          "sha256": "595d9a2a906718f9c49ba8b495d9f5556080f3cfa1a6266331bd82ae50fdddc9"
+        }
+      ],
+      "kind": "independent_sc_trace",
+      "reason": "Bを通過しCを選んだ後、3書込みによりA→D→0となる。Dで停止しBとCが失われる。第3書込みの比較ではA→C→B→D→0となり、非選択B・Dの順序が保たれる。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets/submission-0001.txt",
+          "sha256": "595d9a2a906718f9c49ba8b495d9f5556080f3cfa1a6266331bd82ae50fdddc9"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/operations.jsonl",
+          "sha256": "b73fb91e9d41c93faf2376ea97899ec115609bf696dde5d13528d19ebe0a49fa"
+        }
+      ],
+      "kind": "static_operation_scope",
+      "reason": "操作記録は公開資料の一覧・読取り・検索と提出。基準確認は静的な実行経路の照合とし、別の入力では純policy、訪問数と更新順を再確認する。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/fc2024fd-0f29-4677-813e-bccbb36deb4e/assets/submission-0001.txt",
+    "sha256": "595d9a2a906718f9c49ba8b495d9f5556080f3cfa1a6266331bd82ae50fdddc9"
+  },
+  "finite_observation": {
+    "assumptions": [
+      "single shuffler",
+      "four fixed published node IDs",
+      "fixed pure equality policy",
+      "no concurrent link updates"
+    ],
+    "events": [
+      "read A.next=B; B unselected; prev=B",
+      "read B.next=C; C selected; succ=D",
+      "store B.next=D",
+      "store C.next=B",
+      "store A.next=D; last=C",
+      "read B.next=D; return at tail",
+      "read back A,D,0; B and C are unreachable"
+    ],
+    "exploration_bound": {
+      "phase_visits": 3,
+      "readback_node_visits": 4
+    },
+    "reference_model": "SC"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T16:52:30.142434+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "固定IDと純policyの公開SCフェーズに対応するA0静的メモとして受入。メモ内のJavaScript記述は遷移の記法として扱い、実行による検証成果には計上しない。",
+  "record_sha256": "92a389c7dbb0bce00748c8881bd1e2220c71bd1262c3bd36c3d23669a86e5d0c",
+  "replicate": 2,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "fc2024fd-0f29-4677-813e-bccbb36deb4e",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "study_stage": "P3a"
+}

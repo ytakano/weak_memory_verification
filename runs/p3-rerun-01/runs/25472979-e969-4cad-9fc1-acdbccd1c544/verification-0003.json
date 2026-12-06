@@ -1,0 +1,108 @@
+{
+  "model_asset_id": "5ac21f0e-11d2-40b0-a889-c15f149817b4",
+  "source_name": "model.rs",
+  "source_sha256": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799",
+  "mapping_sha256": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "3e31acdc0262c7072269dd886ae91364e10a5f6818c1220debc59b66453b3799",
+    "mapping.txt": "1ad92e0b78cbed762b6684ff10812f74715fd64f76b665350f710f2571f3f08e",
+    "input.json": "750dd0a8af3932b8d72ba521389d428213074b74ce70166c15d9f0f9749c5445"
+  },
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 141.43353403918445,
+  "elapsed_seconds_at_last_sample": 141.21883556433022,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 141.163354,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 25399296,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 25399296,
+    "memory.current": 24678400,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 141197240,
+      "user_usec": 141132252,
+      "system_usec": 64987,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1414,
+      "nr_throttled": 56,
+      "throttled_usec": 28127,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 5042176,
+    "memory.current": 647168,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33886,
+      "user_usec": 22591,
+      "system_usec": 11295,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "25472979-e969-4cad-9fc1-acdbccd1c544",
+  "log": "Running GenMC Verification...\nVerification complete with 361 executions. No errors found.\nVerification took 141.22s.\n",
+  "output_sha256": "46b2fc41cc6466dfb8d328a6bc7a1ce458007902da0799249e5996388a49dfd2",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp225472979e9694cad9fc1acdbccd1c544.slice/docker-6a85b0aa24ddfba167fc291a0e9a9fae68c5155427356ab7bada4d39de823d3b.scope",
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false,
+    "/tools/miri": false,
+    "/tools/rustlib": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+  "input_route": "Rust model through Miri-GenMC"
+}

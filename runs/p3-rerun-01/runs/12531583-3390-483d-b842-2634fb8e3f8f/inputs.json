@@ -1,0 +1,114 @@
+{
+  "files": [
+    {
+      "path": "case.md",
+      "bytes": 1869,
+      "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+    },
+    {
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "bytes": 1210,
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "path": "references/preflight/rc11/paper.pdf",
+      "bytes": 589880,
+      "sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    {
+      "path": "references/preflight/rc11/paper.pdf.txt",
+      "bytes": 199076,
+      "sha256": "208995d6a20c80baf5dfe6ef72a9f9d083b0078c3701245b26bdb720dd8a12a2",
+      "derived_from_sha256": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5"
+    },
+    {
+      "path": "references/preflight/rc11/corrigendum.html",
+      "bytes": 7063,
+      "sha256": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769"
+    },
+    {
+      "path": "references/preflight/rust/atomic.html",
+      "bytes": 29593,
+      "sha256": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552"
+    },
+    {
+      "path": "references/preflight/rust/ordering.html",
+      "bytes": 39437,
+      "sha256": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    },
+    {
+      "path": "references/preflight/dartagnan/README.md",
+      "bytes": 8553,
+      "sha256": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    },
+    {
+      "path": "benchmark/public/memory-model/litmus.c",
+      "bytes": 5129,
+      "sha256": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/Cargo.lock",
+      "bytes": 8278,
+      "sha256": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/Cargo.toml",
+      "bytes": 474,
+      "sha256": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534"
+    },
+    {
+      "path": "benchmark/public/memory-model/rust/litmus.rs",
+      "bytes": 7955,
+      "sha256": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537"
+    },
+    {
+      "path": "result-schema.json",
+      "bytes": 473,
+      "sha256": "120466d9a7579f93daf27af44d969a298f0f42953b69f121d15277c1bab7ea8d"
+    },
+    {
+      "path": "preparation/model-model.c",
+      "bytes": 3412,
+      "sha256": "6141f902324a173cb7b8d695ec42344f7f2d03e22cca11647af0dc84477c0b2e"
+    },
+    {
+      "path": "preparation/model-mapping.txt",
+      "bytes": 1506,
+      "sha256": "126ce5801d90e79219574d695c270c4411d43025a61ae022850391b223643a21"
+    },
+    {
+      "path": "preparation/model-input.json",
+      "bytes": 325,
+      "sha256": "e09eb5a249507707c65975b2e27ff0eaa187770c5b9926c80e57eb8b909b0846"
+    },
+    {
+      "path": "skill/SKILL.md",
+      "bytes": 994,
+      "sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564"
+    }
+  ],
+  "skill": {
+    "version": "v1",
+    "content_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    },
+    "development_evidence_manifest": {
+      "path": "skill_evidence/p3-rerun-01/v1/procedures.json",
+      "sha256": "428d3abdd4574f348478dbb46f0414d186cfb3361a0e4fd0aff7138cef152789"
+    }
+  },
+  "case_id": "P1-6N4T",
+  "baseline_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "generation": "P3-rerun-01",
+  "assignment_id": "P3c-T17-A3-2-P1-6N4T",
+  "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+  "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+  "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+  "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+}

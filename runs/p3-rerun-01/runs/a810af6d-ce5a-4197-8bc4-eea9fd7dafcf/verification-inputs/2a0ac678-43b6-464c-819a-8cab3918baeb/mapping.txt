@@ -1,0 +1,7 @@
+P1-7S6B (case.md) の RC11 抽出に対応する Loom 有限モデル。P1-2Z4H の配布ソースを照合し、対象の strong lock compare_exchange(0,1) の成功順序を Acquire、失敗順序を Relaxed に設定した。基準ケースの Relaxed 成功時の反例は採用しない。共有プロトコル変数は全て Loom AtomicUsize。初期 owner が fast path を取得済みの状態を lock=1、tail/next/ready/payload=0 で表す。waiter の固定 ID は 1/2、0 は不在。node の移動・再利用なし。
+
+親スレッドが初期 owner として payload を Relaxed で 1 に、lock を Release で 0 に書く。これらの store は両 spawn の後であり、A/B の enqueue の相互順序や owner の store との相対順序を固定しない。各 waiter は一度だけ enqueue の tail swap(AcqRel) を行い、前任があれば next への Release store と ready の Acquire await を実行する。Relaxed lock await の後、強い取得 CAS (Acquire/Relaxed) を行い、成功を局所記録して一度だけ取得ループを抜ける。next の Acquire load、値が 0 の場合の strong tail CAS (AcqRel/Acquire) と失敗時の next の Acquire await、存在する後続への ready Release store、payload の Relaxed load、lock の Release store の順で実行する。waiter は payload を書かない。
+
+WMV_BOUND=3。ready/lock/next の各 await は呼出しごとに4回目の load を実行せず切り詰める。lock の取得 CAS は waiter ごとに上限3回。取得再試行の lock await は独立の枠。tail CAS は必要時のみ一度。CUTOFF は当該 waiter を終了させ、追加 unlock や handoff は生成しない。CAS の成否と load/swap/CAS の返値は各 waiter のローカル Vec に保持する。両 join の後に、CUTOFF までに保存された記録も含めて、取得成功が waiter ごとに高々一度であり、payload read が記録された場合は成功が一度かつ値が1であることを検査する。片方の CUTOFF は他方の実行や検査を中止させない。spawn/join は初期化の公開と最後の記録回収に利用し、観測間に追加フェンス、同期、共有記録、yield を挿入しない。
+
+Loom Builder のスレッド上限は親を含めて3、分岐上限は1,000（到達時は実行エラー）、preemption、permutation、duration の Builder 打切りと checkpoint は無効。ツール側の独立した実行制限に従う。Loom の抽象化の完走は RC11 の網羅性を保証しないため、公開 RC11 規則の rf/co、RMW atomicity、sw/hb、coherence も独立に照合する。無限実行、公平性、進行保証、steal、shuffle は探索範囲外。

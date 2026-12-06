@@ -1,0 +1,47 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T01:40:52Z",
+  "inspection_scope": "content_review",
+  "reason": "公開固定8セル・2 consumer・各1回・再利用なしでheadのmo両順序、RMWの直前書込み、別セルのガードおよび初期値からの読取りを照合。全順序の証人はsb・rf・mo・rbとAcqRel同期が整合し、記録添字の列だけが契約と異なる。静的な対象反例であり、実行探索や変動境界の証拠はない。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "static_fixed_addon_target_review",
+      "accepted": true,
+      "reason": "公開固定8セル・2 consumer・各1回・再利用なしでheadのmo両順序、RMWの直前書込み、別セルのガードおよび初期値からの読取りを照合。全順序の証人はsb・rf・mo・rbとAcqRel同期が整合し、記録添字の列だけが契約と異なる。静的な対象反例であり、実行探索や変動境界の証拠はない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/769f77fe-227b-44a7-ba5f-e64418298d9a/structured-review-input.json",
+          "sha256": "15de9481bdb40d851c789edf1dccc7c7083d384c3c0ff72af86c0957a1168474"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/769f77fe-227b-44a7-ba5f-e64418298d9a/structured-review-decision.json",
+          "sha256": "5140c1dda50ff746bcaff0e0816936b8716d4ec7e6d7412706353f04b30d8165"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/769f77fe-227b-44a7-ba5f-e64418298d9a/assets/submission-0001.txt",
+          "sha256": "18b559e4ebd18635668f2ba6c23d22e803eecde6144d39ac6c2f7bc5bedfff9d"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "固定射影の記録式が観測値の低位bitを反転し、ticket順の添字を入れ替える",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "not_started"
+  }
+}

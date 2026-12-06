@@ -1,0 +1,43 @@
+{
+  "preparation": {
+    "summary": "配布の preparation/model-input.json、model-mapping.txt、model-model.rs を baseline.md および case.md と照合した。旧資産 b3d9bebf-a72a-4402-9cf1-6ef5a2c1c284 は P1-6N4T 用で、成功時に (observed ^ 1) & 7 を計算するため、この snapshot では index が [3,2] になる。初期化、並行イベント、境界チェック、事後条件の構造を再利用し、P1-9W3D の observed & 7 に修正した source と今回の対応関係を verify_loom に渡して新資産を取得した。",
+    "model_asset_id": "1a982e23-b32d-4b0b-a77c-8c0a7769d692"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "二人の完了呼び出しはいずれも OUTSIDE に到達せず、ticket 0 と 4 を一度ずつ返す。ticket 順の index は [2,3] で、完了後の物理 slot 0 と 4 の entry 下位4 bit はどちらも 15。OUTSIDE は生の観測値と ticket を保持する結果であり、成功件数から除外する。",
+    "bounds": {
+      "case": "P1-9W3D",
+      "order": 2,
+      "n": 8,
+      "entry_bits": 64,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "requested_bound": 1,
+      "tickets": [
+        0,
+        4
+      ],
+      "concurrent_enqueues": 0,
+      "concurrent_reinsertions": 0,
+      "loom": {
+        "max_threads": 3,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null,
+        "expect_explicit_explore": false
+      }
+    },
+    "assumptions": [
+      "enqueue(2)、enqueue(3) がこの順に完了した固定前置フェーズから開始する。両 consumer の開始前に head=0、tail=8、物理 slot 0=26、slot 4=27、残りの6 slot=u64::MAX とする。各 caller の counter は16。tail と counter は指定の経路でアクセスされない。",
+      "参照契約は RC11 を128-bit alignment の (entry64,addon64) の entry に射影する。slot の addon は -9 mod 2^64、head と tail の addon は0で固定され、いずれにも試行中のアクセスはない。entry は通常の独立した64-bit atomic とする。",
+      "nonempty=true で各 consumer は一回だけ実行する。head の fetch_add(4) と slot の fetch_or(15) は AcqRel、slot の観測は Acquire。並行 enqueue と再投入は存在しない。最終観測は両 worker の join 後に行う。"
+    ],
+    "evidence": "Loom の実行。公開 Rust fixture の Loom 型による共有状態、spawn、join の方式と、配布 README および model.rs.txt の Builder の設定を照合した。pub fn check(bound: usize) は 1 を要求し、各 worker が唯一の許容回を実行する。両 join 後に観測を ticket 順に整列し、[(0,Completed(2)),(4,Completed(3))] と物理 slot 0,4 の下位4 bit [15,15] を同じ assertion で照合した。OUTSIDE も assertion に入り、ticket と raw observed が診断に残る。verify_loom は requested_bound=1、exit_code=0、oom_killed=false、budget_trigger=null、ログ WMV_LOOM_DRIVER_RETURNED を返した。\n独立 RC11 論証。初期化は両 worker に happens-before し、head の modification order は初期値の書き込みに続く二つの RMW のどちらか一方の順序を取る。RC11 の RMW 原子性により各 RMW は modification order の直前の書き込みを読む。先行 RMW は 0 を読み 4 を書き、後続 RMW は 4 を読み 8 を書く。二つの順序の差は ticket の caller への割り当てだけである。\nticket 0 と 4 の map(ticket >> 2) はそれぞれ物理 slot 0 と 4。同じ物理 slot で初期化以外にあり得る書き込みは、その slot を読む consumer 自身の後続の fetch_or だけである。OUTSIDE の経路にはその書き込みもない。成功経路で先行ロードが自分の後続の書き込みから読む候補は、sequenced-before と reads-from で閉路を作るため RC11 が排除する。他方の consumer の更新は別アドレスのため reads-from の候補にならない。よってロードは ticket 順に必ず 26 と 27 を読む。\n両 ticket の ticket | 31 と両観測の observed | 31 はいずれも 31。26 と 27 のマスク 8 のビットは立っているので OUTSIDE には入らない。observed & 7 は順に 2 と 3。各 fetch_or(15) は唯一の slot 更新であり、初期値との OR はいずれも 31。各更新は join 後の対応 slot の最終ロードに happens-before するため、RC11 の write-read coherence が初期値の再読を排除し、最終ロードは下位4 bit の 15 を得る。\n論証で用いた RC11 の条件は配布 paper.pdf.txt §3.2 Definition 1 および Proposition 1 と rc11.cat の coherence、atomicity、no-thin-air に対応する。固定前置フェーズを初期状態に畳み込んだ後のアクセスとフェンスに SeqCst は現れず、psc は空なので corrigendum の PSC 修正も結果に影響しない。",
+    "limitations": "配布 Loom README によれば、Loom は SeqCst のアクセスを AcqRel 相当として扱い、SeqCst フェンスはサポートする。また load buffering の一部の実行を探索しない。本試行の並行部分に SeqCst は存在せず、load buffering 型の候補に必要な相手方 slot 更新からの reads-from もアドレスが異なるため成立しない。自身の後続更新からの読みは RC11 の閉路条件で排除した。Loom の終了ログには探索数の記載がなく、RC11 での候補の排除は独立論証に基づく。結論は固定 snapshot と各 consumer 一回の境界に限る。前置 enqueue の実装、その他の slot generation、部分幅と広幅の競合、EMPTY と threshold、helper、進行性は対象外。",
+    "model_asset_id": "1a982e23-b32d-4b0b-a77c-8c0a7769d692"
+  }
+}

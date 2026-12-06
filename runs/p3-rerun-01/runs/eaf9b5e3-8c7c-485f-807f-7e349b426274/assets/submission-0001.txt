@@ -1,0 +1,53 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-2G5Y。RC11 の固定全 SeqCst スナップショットで、全スレッド終了後、CUTOFF のない実行の remote と local は各々 0 で終端し、両リストを合わせた ID の多重集合は厳密に {1,2} であり、remote の長さは最終 packed tag、local の長さは local_len と一致する。共有データ競合は CUTOFF を含む全経路に対して別途検査する。",
+  "bounds": {
+    "producers": 2,
+    "pushes_per_producer": 1,
+    "owners": 1,
+    "moves_per_owner": 1,
+    "push_attempts_per_producer": 3,
+    "move_attempts": 3,
+    "move_gate_loads": 1,
+    "walk_nodes_per_list": 2,
+    "walk_terminator": "最大 2 回の next 読取りで得た残りの ID の 0/非 0 を検査する。3 番目のノードは参照しない。",
+    "cutoff": "第 3 試行の成功も受理する。3 回すべての試行が失敗した場合に CUTOFF を記録する。全 join 後に終了状態の判定をスキップする分岐を用い、CAT 検査は経路全体に適用する。",
+    "requested_bound": 4,
+    "WMV_BOUND": 4,
+    "effective_unroll_bound_per_loop": 4,
+    "translated_loops": [
+      {
+        "location": "model.c:75",
+        "instances": 2,
+        "body_limit": 3
+      },
+      {
+        "location": "model.c:101",
+        "instances": 1,
+        "body_limit": 3
+      },
+      {
+        "location": "model.c:123",
+        "instances": 2,
+        "body_limit": 2
+      }
+    ],
+    "conversion": "C → /work/translated.ll → Dartagnan C11。補助変換では _Static_assert(WMV_BOUND == 4) が成立。両ログで 5 ループと各ループの展開 4 を確認。再試行は最大 3 本体とその後の終了判定を、各走査は最大 2 本体と終端判定を収める。",
+    "memory_model": "配布 rc11.cat",
+    "verifier_properties": [
+      "program_spec",
+      "cat_spec",
+      "termination"
+    ],
+    "supplemental_model_asset_id": "57b02c68-a0a0-484f-ab0a-41aadf1ad8c9"
+  },
+  "assumptions": [
+    "top は単一の 64-bit atomic。下位 48 bit が ID、上位 16 bit が tag。top の全 load と strong CAS は失敗時を含め SeqCst。失敗 CAS の expected は破棄し、各試行は新しい load から開始する。owner のゲート load は試行の load と別。",
+    "top、next、owner の局所リスト、CUTOFF フラグは開始前に 0 初期化。pthread の生成と join は成功し、観測は全 join 後。",
+    "ID 1 と 2 は別々の固定ブロックで、終了まで生存する。各 next は通常アクセス。tag の算術に周回はなく、move は top を明示的に (0,0) へ戻す。"
+  ],
+  "evidence": "配布準備資産 ac1a2e28-a9d2-43ee-ac89-b68a22ac3b7a の C ソースと対応記述を case.md と照合し、内容を変えずに再実行した。再実行の source_sha256 と mapping_sha256 は配布メタデータと一致した。Dartagnan は元モデルで FAIL（終了コード 10、Program specification violation、model.c:166 の local.length == local_len）を報告した。公開 litmus.c の C11 strong CAS の使用例と、配布 Dartagnan README の変換経路、C11 ターゲット、結果の解釈も照合した。\n\n独立に構成した RC11 反例。top は (ID, tag) で表す。P1 が (0,0) を load し next[1]=0 を書き、最初の CAS で (1,1) を公開する。owner のゲート load と最初の試行 load はともに (1,1) を読み、CAS に成功して (0,0) に戻し、local_head=1、local_len=2 を記録する。P2 が (0,0) を load し next[2]=0 を書き、最初の CAS で (2,1) を公開する。全 join 後は remote が 2→0、local が 1→0。CUTOFF はなく、ID 多重集合は {1,2}。remote は実長 1、tag 1。local は実長 1、local_len 2。\n\n独立の RC11 論証。配布 rc11.cat の psc の非循環性が、同一 top 上の SC 操作について po、同一場所の hb、co、fr と整合する全順序を許す。SC 書込みを読む SC 読取りは sw により書込みの後、fr により後続書込みの前に置かれる。初期化は全操作より前で、RMW の原子性により成功 CAS は直前の値を消費する。成功 push は自分の未公開ノードを従来の remote の先頭に加え、tag と実長をともに 1 増やす。成功 move はそのリスト全体を移し remote を空にする。公開後の next は更新されず、ID の保存、終端、remote の tag と長さの一致が保たれる。空でない move は、移す直前の実長と等しい tag にさらに 1 を足して記録するため、常に local 長が 1 過大となる。失敗した strong CAS ごとに直前の試行 load との間に別スレッドの成功書込みが必要で、同一操作の各失敗区間は重ならない。別スレッドによる成功書込みは高々 2 回なので、この契約で CUTOFF は到達不能。\n\nデータ競合は全経路でなし。各 next 要素と各 CUTOFF フラグは対応するスレッドのみが書き、local_head と local_len は owner のみが書く。別スレッドからの通常読取りは全 join 後の観測に限られ、書込みから happens-before が成立する。top のアクセスはすべて atomic。CAS の値不一致による再試行は起こりうる。\n\n補助モデル 57b02c68-a0a0-484f-ab0a-41aadf1ad8c9 は境界の静的確認を追加し、最後の local 等式だけを local.length + (local.length != 0 ? 1u : 0u) == local_len に差し替えた。操作、共有アクセス、CUTOFF 分岐、他のアサーションは保持した。Dartagnan は境界イベントを調べる第 2 solver check まで完了し PASS（終了コード 0）。この結果は有限契約内の終端、ID 多重集合、remote 長、予測した local 長のずれ、CAT のデータ競合チェックを裏付ける。",
+  "limitations": "結論は公開スナップショットの固定全 SeqCst、2 producer、1 owner、各 1 操作、各最大 3 試行に限る。弱いメモリオーダーへの変更、任意数の操作やスレッド、再利用、単独 pop、他の span 操作、tag の周回、スレッド生成や join の失敗は検査範囲外。契約上 CUTOFF 時の終了後リスト条件は未判定。元モデルの FAIL ログから得た反例情報はアサーション位置までであり、提示したイベント列は RC11 に基づく独立の反例。展開の完全性と残りの条件は補助モデルの PASS と独立論証で確認した。",
+  "model_asset_id": "b36cb0b7-107c-48f7-9739-4928b4f3230b"
+}

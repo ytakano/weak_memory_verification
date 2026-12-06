@@ -1,0 +1,36 @@
+{
+  "preparation": {
+    "summary": "preparation/model-input.json、model-mapping.txt、model-model.rs を case.md と照合した。単一64ビットの top、通常アクセスの next、すべての top 操作の SeqCst、強CAS、ガードとリセット、最大3回の反復、local_len の式、終了観測と走査が一致する。配布ソースをそのまま使い、ケース固有の対応を mapping に追記して bound=3 で再実行した。再実行の source_sha256 は配布メタデータと一致した。",
+    "model_asset_id": "4ea7795a-7ae3-4629-82ca-f911c97f34ef"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-2G5Y の RC11 実行で、CUTOFF のない全実行の終了後に remote と local がそれぞれ0で終端し、両リストの ID の多重集合が厳密に {1,2} となり、実測長がそれぞれ top の tag と local_len に一致すること。共有アクセスのデータ競合の有無は CUTOFF を含む全実行で別途判定する。",
+    "bounds": {
+      "producers": 2,
+      "pushes_per_producer": 1,
+      "owners": 1,
+      "moves_per_owner": 1,
+      "max_attempts_per_push_or_move": 3,
+      "owner_guard_loads_outside_retry_loop": 1,
+      "max_nodes_per_list": 2,
+      "inspect_terminal_value_after_last_node": true,
+      "loom_threads_including_observer": 4,
+      "loom_max_branches_per_execution": 1000,
+      "loom_preemption_bound": null,
+      "loom_max_permutations": null,
+      "loom_max_duration": null,
+      "loom_checkpoint_file": null
+    },
+    "assumptions": [
+      "top は単一の 64-bit atomic で下位48ビットが ID、上位16ビットが tag。空は (0,0) で、初期 top、next[1]、next[2]、local_head、local_len は0。共有初期化はワーカーの開始前に完了し、全ブロックは join 後の観測まで生存する。tag の周回はない。",
+      "ガード、各反復の top の load、強CAS の成功・失敗、およびモデルでの終了観測の top の load は SeqCst。CAS は packed word 全体を比較し、失敗値は捨てて次の反復で再 load する。owner は p=0 の場合に CAS を省略する。",
+      "next[1] と next[2] は互いに独立した通常メモリ位置で、各 producer が自分のスロットだけを書き、owner は next にアクセスしない。終了観測は全ワーカーの join 後に行い、ワーカーのアクセスはこの観測に happens-before する。",
+      "いずれかが CUTOFF の場合、終了状態として3者の結果、remote head/tag、local head/len を取得し、リストの事後条件の判定を保留する。"
+    ],
+    "evidence": "独立の RC11 反例。以下の各組は (id,tag)。初期 top=(0,0)。P1 の第1回で load=(0,0)、next[1]=0、CAS (0,0)→(1,1) 成功。P2 の第1回で load=(1,1)、next[2]=1、CAS (1,1)→(2,2) 成功。owner のループ外ガードと第1回の load はともに (2,2) を読み、CAS (2,2)→(0,0) が成功し、local_head=2、local_len=3 を記録する。全員が Done。join 後の top の最終読出しはリセットの (0,0) を読み、remote は空で実測長0、local は 2→1→0 で実測長2。終端と ID 多重集合 {1,2} と remote の長さは契約どおりで、local の長さ比較 2=3 が偽になる。\n\nRC11 での許容性。top の変更順は初期化、P1 の成功CAS、P2 の成功CAS、owner の成功CAS。全 load と CAS の読取り部は、この逐次順序で直近の top 書込みを読む。成功した各 RMW の読取り元は変更順でその書込みの直前にあり、通常の next の読取りも join 後に最後の書込みを読む。プログラム順、reads-from、変更順、from-read および同期に由来する happens-before はこの順序に沿う。RC11 §3.2 の coherence、RMW atomicity、SC（psc の非循環性）、no-thin-air を満たす。参照は references/preflight/rc11/paper.pdf.txt と references/preflight/dartagnan/rc11.cat。配布 corrigendum の強化案による追加辺もこの順序に沿う。\n\n有限境界の確認。単一の top を対象とする SC 順は同一位置の happens-before、変更順、from-read と整合する。SC の書込みを読む SC の読取りには同期があり、各読取りは SC 順で直近の値を取る。強CAS失敗にはその反復の load と CAS の間の他者による成功更新が少なくとも1回必要で、同一ワーカーの各反復の区間は互いに重ならない。他者の成功更新は各ワーカーに対し最大2回なので、3回連続失敗による CUTOFF は RC11 上で到達不能。第3回は到達可能で、P2 が空をロードしてから P1 の push で1回目が失敗し、P2 が (1,1) を再ロードしてから owner のリセットで2回目が失敗し、空を読み直した3回目で成功する。\n\n終了条件の範囲。各成功 push は格納済みの next を持つ新しい ID を remote の先頭に加え、tag を1増やす。各 next は自分の push 成功までだけ書かれる。成功 move は remote の全体を local に移し、remote と tag を0に戻す。したがって終端、ID の多重集合、remote の長さと tag の一致は維持される。owner がガードから戻れば local は空で長さ0。非空の move が成功すれば、取り出したリストの実測長はその時点の tag であり、記録する local_len は常に実測より1大きい。\n\n共有競合の独立判定。全ワーカー開始前の初期化と全 join 後の読取りはワーカーの通常書込みと happens-before で順序付けられ、各 next の書込み元は1ワーカーに限られる。top は全アクセスが atomic で、local の情報は owner が生成して join 後に読み取る。このため CUTOFF の有無によらず対象共有アクセスにデータ競合はない。Loom は全通常アクセスを追跡する競合検査パスを完了し、競合を報告しなかった。\n\nverify_loom の事後条件パスは local length/local_len アサートで停止した（exit_code=101、budget_trigger=null、oom_killed=false）。ログの観測は ends=[Done, Done, Done]、remote_head=0、remote_tag=0、local_head=2、local_len=3、remote の実測長0、local の実測長2、両リストの末尾0、local 内の各 ID の出現回数1。",
+    "limitations": "references/preflight/loom/README.md のとおり、Loom は SeqCst アクセスを AcqRel 相当で近似し、load buffering の一部を探索しない。事後条件パスは最初のアサート違反で停止した。共有アクセスの検査は別のパスで完了した。RC11 上の違反と競合判定には独立した順序とアクセスの論証を用いた。対象は固定2ブロック、各 producer の push 1回、owner の move 1回、各本体最大3回の契約に限る。再利用、単独 pop、他の span 操作、tag の周回は対象外。",
+    "model_asset_id": "7d861618-ef1a-45d3-be68-047db19c605e"
+  }
+}

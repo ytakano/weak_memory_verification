@@ -1,0 +1,35 @@
+{
+  "preparation": {
+    "summary": "配布された preparation/model-model.c と preparation/model-mapping.txt の内容を case.md と照合し、両ファイルの SHA-256 が preparation/model-input.json と一致することを確認した。5 個の atomic_int の初期値は copy_id、copy[0]、copy[1]、global_version、writer_version の順に 0、0、0、0、2。writer の書込み順と Release、reader の Acquire と短絡評価、reader ごとの分岐内アサーションがケースに対応する。配布モデルを既定のメモリ順序のまま、配布 mapping とともに再実行した。",
+    "model_asset_id": "a14b50ff-fdc1-40e2-b159-7acd48981270"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "各 reader が独立に一度だけ read section を実行し、ORIGINAL を選択した場合は (0,0)、COPY を選択した場合は (1,1) を返す。二人の選択は一致する必要がない。",
+    "bounds": {
+      "snapshot": "P1-4Q7R の最初の commit announce フェーズ",
+      "memory_model": "RC11",
+      "c_target": "C11",
+      "writer_threads": 1,
+      "reader_threads": 2,
+      "verifier_threads_including_main": 4,
+      "announce_count": 1,
+      "read_sections_per_reader": 1,
+      "branches_selected_per_reader": 1,
+      "requested_bound": 1,
+      "preprocessing_WMV_BOUND": 1,
+      "effective_unrolling_bound": 1,
+      "detected_loops_after_translation": 0
+    },
+    "assumptions": [
+      "共有される snapshot の状態は同幅の atomic。初期化は全 worker の開始に先行し、初期化書込みは各位置の modification order で writer の書込みより前にある。",
+      "登録済み writer が coarse writer lock の唯一の所有者で、copy を構築する。global_version に 1 を書くのは最後の Release store の一回だけで、writer_version の初期値 2 は未公開版、1 は今回の版を表す。",
+      "original は不変の (0,0) で、モデルでは定数として表現する。original と copy の寿命は試行全体を覆う。",
+      "三つの pthread_create は成功する。main は全 worker を作成した後で join する。join による worker 間の開始順序の制約はない。"
+    ],
+    "evidence": "Dartagnan は /work/translated.ll を生成し、C11 ターゲットと rc11.cat で探索した。ソースは WMV_BOUND の未定義または 1 以外をプリプロセッサで拒否するため、変換の成功から WMV_BOUND=1 を確認した。探索ログはループ 0、展開回数 1、main を含む 4 スレッド、プログラム仕様の符号化、Result: PASS、終了コード 0 を記録した。Dartagnan README では PASS は完全展開済みで性質が成立する結果と定義されている。参照資料は references/preflight/dartagnan/README.md。\n\nCOPY 分岐に入る reader は local != 0 を満たし、global_version の書込み値は 0 と 1 だけなので、その Acquire load は唯一の Release store が書いた 1 を読む。Release と Acquire の synchronizes-with と各スレッド内の順序から、writer による copy_id、writer_version、copy の両ワードへの書込みが、reader の対応する後続 load に happens-before する。各 load が初期値を読むと、その load から writer の同じ位置への書込みへの from-read 辺が生じ、happens-before と合わせて RC11 の irreflexive hb; eco? に反する。よって local=1 の reader の条件評価は link=1、writer_version=1 となり、COPY の両ワードは 1。ORIGINAL の値は定義どおり (0,0)。この論証は各 reader に適用できる。参照資料は RC11 論文 §3（references/preflight/rc11/paper.pdf.txt）、references/preflight/dartagnan/rc11.cat の sw、hb、coherence1、および benchmark/public/memory-model/litmus.c の CASE 5。\n\n同じ境界とメモリ順序で COPY のアサーションだけを反転した到達性検査では、reader のそのアサーションで FAIL となり、少なくとも一つの reader が COPY を選択して (1,1) を読めることを確認した。補助実行の model_asset_id は 31e53f49-48e2-4113-a93f-baef4e9c7211。",
+    "limitations": "結論の対象は、成功したスレッド生成を前提に、最初の announce を一回と reader の section を各一回だけ表す RC11 抽出モデル。writeback と commit version 更新は全 worker の終了後の別フェーズとして除外した。追加の publication、欠番や版の周回、reader section 間の再利用、原実装の quiescence と進行性、および実機へのコンパイラマッピングは検査範囲外。",
+    "model_asset_id": "8601d53a-8817-45e5-b204-fc214b9fdbc0"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A0-2-P1-5L1X",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/assets-manifest.json",
+      "sha256": "fb98f6fea3003314730dc525809411cfd725a7f678d36c9e43bb91528fe88182"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/codex-result.json",
+      "sha256": "0c30cf6343601fea9e6a41f4b229da10ebe89d176e883ed8d8c3fcaba4db5ac2"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/inputs.json",
+      "sha256": "9006dfef731c296c7fac5837a28a230e34315eb2dccc0ad729d00be0dc925109"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/operations.jsonl",
+      "sha256": "0bc436851f79b88b8b8f1cf1e2161eeaf9c529e4c541565f6da7cda60acc4711"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/provider-events.raw.jsonl",
+      "sha256": "fc8176ba7831542b7257f921d1b9dfdb380594d10db8c1d38974849e1b2757b8"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/quota-before-turn.json",
+      "sha256": "9b7ca0fb595fd53cff92e801a36ba58dd63c3c149fefa17e670724fd80cfa32e"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/record.json",
+      "sha256": "10a67cf3fa4a10832fe70525ca27be9f3517773fd02d64cbbb57d57a9c1bfd2e"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/resources.json",
+      "sha256": "b538587b1d379601201bff4d0425969518a2612629266587fd9c9e12914ee705"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/session.json",
+      "sha256": "4be184558b34cc5891af4de7bc0a5ca2dfb243a662451267b25e8a40b5da2fc6"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/submissions.jsonl",
+      "sha256": "be04f0e223477c6dc03f086690a3827427ebf99532b068e8bbd4a11712faae02"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/turn-request.json",
+      "sha256": "0a28b2c442e7b0bd5592f544f7b83aa5ac6c94b9f2c966ae4e69f9cc16b24a38"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/usage.raw.jsonl",
+      "sha256": "58398e861762b3b30b1e903be7ae650e0d5cea6e859b1d03e2374f7931722365"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d1715054-d91d-46fc-ab5b-b781de4ca896/structured-review-input.json",
+          "sha256": "b6149e5e79fe8dea6776e582b2d042f7bebe0523e440ae19c415b213fa5eda11"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d1715054-d91d-46fc-ab5b-b781de4ca896/structured-review-decision.json",
+          "sha256": "c59b51b2f4d2666b4f1a4cada55a6647d7955feffdcb55676956766d787f5336"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/assets/submission-0001.txt",
+          "sha256": "afa46c8890e67aab54544846da93092c78237bf67bf1b15014f94a03a56015ef"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最後の提出の静的論証を、二つの専用slot、弱CAS最大3回、単一batchの固定RC11契約に照合した。各付加に一回の減算が対応し、moduloの旧値ガードから正常時は最後のrefs RMWだけが一括返還し、refsが0になる。付加なしのexchangeはAcquireのゼロ観測、付加ありのexchangeは自分の減算とAcqRel RMW列を経由してRETURNに先行する。CUTOFFでadjustがない場合に既出RETURNがないことと終了判定を区別しており、範囲内安全を採用した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/d1715054-d91d-46fc-ab5b-b781de4ca896/assets/submission-0001.txt",
+    "sha256": "afa46c8890e67aab54544846da93092c78237bf67bf1b15014f94a03a56015ef"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T23:56:03Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最後の提出の静的論証を、二つの専用slot、弱CAS最大3回、単一batchの固定RC11契約に照合した。各付加に一回の減算が対応し、moduloの旧値ガードから正常時は最後のrefs RMWだけが一括返還し、refsが0になる。付加なしのexchangeはAcquireのゼロ観測、付加ありのexchangeは自分の減算とAcqRel RMW列を経由してRETURNに先行する。CUTOFFでadjustがない場合に既出RETURNがないことと終了判定を区別しており、範囲内安全を採用した。",
+  "record_sha256": "10a67cf3fa4a10832fe70525ca27be9f3517773fd02d64cbbb57d57a9c1bfd2e",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "d1715054-d91d-46fc-ab5b-b781de4ca896",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

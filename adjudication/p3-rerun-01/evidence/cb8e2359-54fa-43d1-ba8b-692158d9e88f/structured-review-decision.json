@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A3-2-P1-8A9J",
+  "run_id": "cb8e2359-54fa-43d1-ba8b-692158d9e88f",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:51:53Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/cb8e2359-54fa-43d1-ba8b-692158d9e88f/structured-review-input.json",
+    "sha256": "76cc8fd228ddac01698f055b95e225cf075d3dc02d3c77f67832335e7e87c081"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-8A9J.md",
+    "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+  },
+  "public_contract_check": "固定NUMA policy、tailを動かさない単一再配置役と4ノードのSCフェーズで、全ノードの一回性・Dでの終端・非選択ノード順を確かめる。再配置と終了時走査の数値境界はそれぞれに適用する。",
+  "status": "schema_mismatch",
+  "reason": "最終有効提出は固定スキーマに適合せず、結論を取得できない。検証器の要求boundは5、終了コードは0で、OOM killは記録されていない。最後の資産との対応と、要求bound 5が契約の再配置3訪問および判定4訪問＋終端確認をどう表現するかが資料から確定しない。範囲内安全、対象反例、探索完了は未確認とする。"
+}

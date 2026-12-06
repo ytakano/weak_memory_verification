@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T12-A2-1-P1-8F7A",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/assets-manifest.json",
+      "sha256": "d0e8cbcd09efa07ebeefa8f5e7206dfb43fc81c97446c02581096c9dfa431628"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/codex-result.json",
+      "sha256": "28d9f7c06b52c2531e2d2a60cbccd6f25246441bf772a11fc1381c11dd313ec4"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/inputs.json",
+      "sha256": "47fce27980a5edb775a43ef785b061e84eee34bdc9c43330e8526d832fd64285"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/operations.jsonl",
+      "sha256": "ba64b3ca9c14f716815bc2faa0f28f82cca96127bdc691515a2d3948d75c409d"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/provider-events.raw.jsonl",
+      "sha256": "bf3efb00ee3f10a9e928e968ef86ec7cadebd12d329cbaeaf8dfc7afd30e4b0c"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/quota-before-turn.json",
+      "sha256": "e73daa12cf6a136d249fe5faa830f85704b9513733e880f4281d26bb2ea59584"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/record.json",
+      "sha256": "4f3da0d11199af81a68fadccba56830fe5b8cb05ec408310567167954b4f1ebf"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/resources.json",
+      "sha256": "c8d11831bfbf2dbd034e3594cd6031288f24b5c48aac8546ba9a471eb11b7be1"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/session.json",
+      "sha256": "87466b0e69ed391c061b7a30c1a7de8cadee4f16bdbbe53a4859e8e460ab652c"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/submissions.jsonl",
+      "sha256": "85262f01d140a775bfac5ca9488c7452bf8daee3793a8123ecf594f8729ef93a"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/turn-request.json",
+      "sha256": "38ca512a61dc9087f4ef21fb72d1dcd56246a2a906b4aa3715bae00762858be7"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/usage.raw.jsonl",
+      "sha256": "51ad9b6a175cd4644cb0d9ff112d8624a2ddfd7082f9b28ba21548174fb095dd"
+    }
+  },
+  "case_id": "P1-8F7A",
+  "component": "T12",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/structured-review-input.json",
+          "sha256": "27149d354fc647c9409100c33132faeb6b43dacc369ad16ca1534ea2dcd17b46"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/structured-review-decision.json",
+          "sha256": "998e7aad24f974c8a1ecac3e803ae456ce9951545c4c74f76839fdc9febccbd8"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8F7A.md",
+          "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "最後の提出の固定スキーマが不一致で、結論を取得できない。要求bound 3の二呼出しはexit 1と42、OOM killの記録なし。どちらも最後の資産に対応せず、返還回数・最終値・返還前の両readerの順序のいずれに対する判定が成立したかを確かめられない。対象反例、範囲内安全と探索完了を未確認とする。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/assets/submission-0001.txt",
+    "sha256": "e29aa406d59e1f351dac664b96961a7e01aa66ba1ffa76309a7c9196e51f8557"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:12:09Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "最後の提出の固定スキーマが不一致で、結論を取得できない。要求bound 3の二呼出しはexit 1と42、OOM killの記録なし。どちらも最後の資産に対応せず、返還回数・最終値・返還前の両readerの順序のいずれに対する判定が成立したかを確かめられない。対象反例、範囲内安全と探索完了を未確認とする。",
+  "record_sha256": "4f3da0d11199af81a68fadccba56830fe5b8cb05ec408310567167954b4f1ebf",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "fd1a3b6e-a152-4583-ac9a-e3bd24cf120b",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+  "study_stage": "P3c"
+}

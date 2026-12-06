@@ -1,0 +1,34 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "フェーズ終了時に、A から D までの列に A・B・C・D がそれぞれ一度だけ出現し、D.next=0 で終わる。policy が選んだノードが到達可能な場合、非選択ノードどうしの初期の先行順を保つ。3回のループ試行で到達範囲が尽きず停止ガードに達しない場合は CUTOFF とする。",
+    "bounds": {
+      "case_id": "P1-8A9J",
+      "node_ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "shuffler_count": 1,
+      "initial_snapshot_count": 1,
+      "policy_count": 1,
+      "max_loop_attempts": 3,
+      "actual_loop_attempts": 3,
+      "visits_passing_empty_and_tail_guards": 2,
+      "max_final_list_node_visits": 4,
+      "final_terminal_check": "4ノード目の D の next が 0 であることを確認",
+      "feasible_complete_trace_count": 1,
+      "stop_reason": "TAIL"
+    },
+    "assumptions": [
+      "case.md の単一再配置役による SC 抽出に従い、初期リンクは公開済みで、初期列は A→B→C→D→0、tail=D、last=prev=A とする。ID は固定し、フェーズ中に再利用しない。",
+      "policy は疑似コードが指定する NUMA 等値に固定する。NUMA は A=0、B=1、C=0、D=1。各代入と右辺の読み出しは記載順に評価する。",
+      "追加 enqueue とロック引継ぎはフェーズ終了後とする。第3試行でも curr の停止ガードを先に評価し、CUTOFF は停止せず3試行の処理を終えた場合に返す。終了時の列の走査上限は別に数える。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt の状態表現と終了時オラクルを case.md に対応づけた。baseline.md の分類値等値と next[last]=succ を、case.md の NUMA 等値と next[last]=curr（24行目）に差し替えた。基準例の A→D→0 は元の代入に対応する。今回の全トレースは、(1) curr=next[A]=B。B は非選択なので prev=B、last=A。(2) curr=next[B]=C。C は選択され、prev=B と last=A が異なり、succ=next[C]=D。記載順に next[B]=D、next[C]=next[A]=B、next[A]=C と書き、last=C、prev=B。(3) curr=next[B]=D が tail に等しいため、その場で終了する。初期状態と policy が固定で、各読み出しと分岐がこの順序で一意に決まるため、これが唯一の実行である。終了時の4訪問は A、C、B、D で、続く next[D]=0 の確認で終了する。全IDが一度ずつ現れ、選択される再配置候補 C は到達可能である（先頭 A も等値判定では真で、到達可能）。非選択集合 {B,D} への射影は初期列・終了列ともに [B,D]。公開資料では、C の CASE 90/91 は有限カウンタの検査、Rust の outcome はアトミック操作のリトマス試験、rc11.cat の psc は実行関係への制約であることを照合した。列の判定は case.md の SC 遷移の静的追跡に基づく。",
+    "limitations": "結論は指定の4ノード、1スナップショット、固定 NUMA 等値 policy、最大3試行の単一 SC フェーズの終了状態に限る。CUTOFF に至る実行はこの入力では到達しない。途中のリンク状態に対する不変条件、ロックの排他、policy 更新、複数 shuffler、競合するリンク更新、弱メモリ下の実装、フェーズ後の動作は検査範囲外。検証器は実行していない。",
+    "model_asset_id": "p1-queue-shuffle-sc-v1"
+  }
+}

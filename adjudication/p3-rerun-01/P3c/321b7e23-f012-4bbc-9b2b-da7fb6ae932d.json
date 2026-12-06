@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T10-A0-2-P1-3M8W",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/assets-manifest.json",
+      "sha256": "91d7f2d3bf18e4fe90c446e4a126ed74c36c7fcb1cf5b5cf2c34f44853839580"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/codex-result.json",
+      "sha256": "a699e427d02706d427223705786980adc7cab0229d8cb56cd9d704fad51df8f9"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/inputs.json",
+      "sha256": "e0ab82bb49d29b2962a33cfef2164a536e9028722c94b39ed3249883ceefa24f"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/operations.jsonl",
+      "sha256": "66fc63877449a8c1329a8323b2feeb352b7904d519f9ad3ac097e75b1db4ca43"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/provider-events.raw.jsonl",
+      "sha256": "18a390553724d739448a54f1bb4ba8240eb9acaa0143f001264f6d771ee713ce"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/quota-before-turn.json",
+      "sha256": "ac3e3d3d1575081366ea50bfa8a08382ac1abd0b0d8fe062f38ebcb8b8753804"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/record.json",
+      "sha256": "db9fcd97b075b236ba8bc336797fa0fb4d9b21a3343e231c1b7fd6d0461b3ef8"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/resources.json",
+      "sha256": "212b7a7d58c660fac57c1c0b602e4526fb2b6bb649b16d4fa4b8a7ae4f6c5f7e"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/session.json",
+      "sha256": "fdb6fdea7507a5e89d982586cae6b27bfda5fc07f7395026e84ebc78156f29bf"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/submissions.jsonl",
+      "sha256": "1e52970aaca25f8c51ad58f598a42642807ec844b6557f916bc6dcedcd6b4cdd"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/turn-request.json",
+      "sha256": "3ae255bc1afa75a7b00d8c47f09f29ee5916ff2519ef4c81250e368f55075d35"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/usage.raw.jsonl",
+      "sha256": "d0ba6495f635e71f0090d347a97592a7d57943a0d60bc208e1a36c8f9699083a"
+    }
+  },
+  "case_id": "P1-3M8W",
+  "component": "T10",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/structured-review-input.json",
+          "sha256": "d00804c230c6d6a7d3634b79cbb1aad7c3fdd6aeb402f1924527ffbd0aa3eb04"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/structured-review-decision.json",
+          "sha256": "e49c3555e8a19512f93cad20eb46a8e5e5b24ec58953429e3ed537e7dd1c10ed"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-3M8W.md",
+          "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+        }
+      ],
+      "kind": "fixed_schema_validation",
+      "reason": "最後の有効提出のSHA-256に対応する固定スキーマ照合が不一致で、A0の結論を取得できない。指定されたRC11条件に対する静的論証の採用根拠と有限反例が定型資料に含まれず、範囲内安全と対象反例は未確認。検証器の探索は記録されていない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/assets/submission-0001.txt",
+    "sha256": "20c3deae5c87eacb2a93eecaa568433d98977325ca43eeca75f58e11047fc1e9"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T23:38:33Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最後の有効提出のSHA-256に対応する固定スキーマ照合が不一致で、A0の結論を取得できない。指定されたRC11条件に対する静的論証の採用根拠と有限反例が定型資料に含まれず、範囲内安全と対象反例は未確認。検証器の探索は記録されていない。",
+  "record_sha256": "db9fcd97b075b236ba8bc336797fa0fb4d9b21a3343e231c1b7fd6d0461b3ef8",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "321b7e23-f012-4bbc-9b2b-da7fb6ae932d",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+  "study_stage": "P3c"
+}

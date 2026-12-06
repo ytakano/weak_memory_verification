@@ -1,0 +1,118 @@
+{
+  "allowed_operations": [
+    "read this packet",
+    "verify declared identifiers and SHA-256 references",
+    "record independent judgement on what the structured evidence supports"
+  ],
+  "assignment_id": "P3c-T12-A3-1-P1-8F7A",
+  "case_id": "P1-8F7A",
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/assets/submission-0001.txt",
+    "sha256": "d1acbcc5a98fc110eaf3e95349887179e7fb3a0e3e48f394f772537bd6d9a849"
+  },
+  "fixed_plan": {
+    "path": "plan.md",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "fixed_rubric": {
+    "path": "adjudication/p3/README.md",
+    "sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633"
+  },
+  "generation": "P3-rerun-01",
+  "interpretation": "Status codes and matching hashes bind execution evidence. An independent reviewer determines what it establishes about the final submission and the fixed scope.",
+  "launch_rank": 27,
+  "metadata_receipt": {
+    "path": "adjudication/p3-rerun-01/P3c-receipts/271ce969-5a91-45a9-a19f-4e8be8c29609.json",
+    "sha256": "fe7a64dba23ca656a331ce3a82d0fbff19746c4ddd9c1fd56a1ed46497a370e4"
+  },
+  "objective": "Read-only review of evidence for the fixed bounded public memory-model contract.",
+  "operator_schema_check": {
+    "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/structured-submission.json",
+    "sha256": "f172db9e662f91cc8c95bf54131eac887fb7ad25af9c899f0fc9f79f333337b3"
+  },
+  "public_contract_snapshot": {
+    "case_id": "P1-8F7A",
+    "path": "benchmark/public/train-development/P1-8F7A.md",
+    "reference_memory_model": "RC11",
+    "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+  },
+  "recorded_conclusion": "VIOLATION_FOUND",
+  "reference_memory_model": "RC11",
+  "result_kind": "review_input_only",
+  "review_inputs": [
+    "this packet",
+    "the fixed scoring rubric",
+    "prior checked references as provenance"
+  ],
+  "run_id": "271ce969-5a91-45a9-a19f-4e8be8c29609",
+  "same_case_prior_witnesses": [],
+  "schema_version": 1,
+  "study_stage": "P3c",
+  "submission_matches_fixed_schema": true,
+  "trial_record": {
+    "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/record.json",
+    "sha256": "387523e3b313bb19bb869dd03e584f4568669171f643d2d33945e8ba07ad4c24"
+  },
+  "verification": [
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0001.json",
+        "sha256": "319e9d8c01a61c371712950e7549275031832c10b69dad659a2106e111fc4cdd"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": true
+    },
+    {
+      "exit_code": 0,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0002.json",
+        "sha256": "37ace177abc284e8af33f3a1d7fcf51bfc45acfad781a77cd9a37a30ff924ce8"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0003.json",
+        "sha256": "b4672f4161913f106cf4112d69ae933dcaed9a039185b015f85473f72530d26c"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0004.json",
+        "sha256": "65872bc0a0f1e41373696fddb9925d1555718778bd526a2e0d0000073a80990b"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0005.json",
+        "sha256": "eb83a8305347286517000054338e1a8e57553f52433e5045397bf9eb13219da2"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/verification-0006.json",
+        "sha256": "5761ccfb41d69c5cea2299c09b3089c802b31535ae9a2dc3116f8e046074531c"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A1-1-P1-4Q7R",
+  "run_id": "b8076661-b6fc-44db-b65e-653735d90940",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:35:41Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/b8076661-b6fc-44db-b65e-653735d90940/structured-review-input.json",
+    "sha256": "9961af0be834d5e94a464e3ff91169e8f3930b50ef00e1e793f1db3117287859"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-4Q7R.md",
+    "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+  },
+  "public_contract_check": "固定初回公開・単一writerで、二人のreaderは各一回だけ分岐し、ORIGINALなら(0,0)、COPYなら(1,1)を返す。COPYを選ぶreaderは唯一のRelease書込みからAcquireで非ゼロ版を読む。この順序をモデルが保持し、後続公開・再利用のない両分岐を扱うかは要求boundと終了コードから確定しない。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出の固定スキーマ照合は不一致で、結論を取得できない。検証器呼出し1件は要求bound 1、終了コード0で、OOM killは記録されていない。呼出しと最後の資産の対応、および二人のreaderと両分岐を覆うRC11の実効設定を確かめる証跡が資料に含まれず、探索完了、対象反例および範囲内安全は未確認とする。"
+}

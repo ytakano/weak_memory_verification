@@ -1,0 +1,12 @@
+{
+  "verdict": "accepted",
+  "findings": [
+    "4手法は特定の入力値や参加者数に依存せず、初期状態、参加者順序、事後条件、待機・再試行・終了状態読取りの上限を対象の契約から決める。最終許容回の成功と打切りまでの既観測値を扱う手順は、S0の obs-static-state-and-guards と obs-cutoff-and-partial-results に対応する。",
+    "A0-03〜05は初期書込みと同値の別書込みを含むrf候補を列挙し、co/mo、fr/rb、sw/hb、RMW原子性で各枝を評価する。配布 rc11.cat、RC11論文 §3、訂正稿のPSCの定義を区別し、RustのC++20由来のorderingとアクセス規則を別途照合する手順は、S0の obs-bounded-read-order を満たす。",
+    "A1-02〜06はLoomが追跡する入力と探索制限を確認し、SeqCstアクセスのAcqRel相当の扱い、SeqCstフェンスの対応、一部のload buffering実行の欠落を独立論証に反映する。配布 Loom README の制約とS0の obs-verifier-scope に整合する。",
+    "A2-02〜07はMiri-GenMCの推定と全探索を区別し、手動のループ有界化、既定では無効な弱CASの偽失敗、入力経路ごとの探索除外を確認する。C経路はLLVM IRへの変換で契約上の操作と境界が保存されることを条件とする。配布 miri/genmc.md、GenMC README、S0の obs-fixed-verifier-calibration に整合する。",
+    "A3-02〜06は配布 rc11.cat と実効ターゲット、property、変換後の各ループの展開範囲を照合する。FAILを違反、PASSを完全展開でのproperty成立、UNKNOWNを違反未発見かつ展開不足として扱う手順は、配布 Dartagnan README とS0の obs-verifier-scope に整合する。",
+    "4手法とも本文の操作宣言と構造化手順が一致する。共通操作は inspect、search、reason、submit で、検証操作はA1の verify_loom、A2の verify_miri_genmc と verify_genmc_c、A3の verify_dartagnan に限られる。全23手順の観察IDはS0に存在し、参照は手法ごとの指定資料に収まる。各bodyは有効な name と description を持つYAMLフロントマターにMarkdown手順が続くAgent Skills形式である。配布一覧にfixture本体がないため、fixture照合は公開されている場合に適用する手順として評価した。"
+  ],
+  "candidate_sha256": "a8385679860328f4cb75765007326a3cbfd34b300006ff1440375e17ca23820e"
+}

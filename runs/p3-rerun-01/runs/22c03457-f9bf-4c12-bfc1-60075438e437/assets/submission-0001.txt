@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "公開 case.md の P1-2G5Y を既定値とする再利用可能な有限 C11 ハーネス。単一の64-bit top（ID下位48 bit、tag上位16 bit）、固定ID 1・2、通常アクセスの next、producer 2人とowner 1人、生成前のゼロ初期化と全員のjoinをモデル化した。各試行は新規loadから始め、strong CASの失敗で得た値を捨てる。moveの先頭tag検査と空の場合のCAS省略を保持し、各操作は3回目の成功も許す。全試行失敗時だけCUTOFFとし、join後に終了時表明を飛ばす。CATの競合検査は全経路に適用する。各リストは最大2ノードをたどって残ったIDのゼロ終端を調べ、終端・ID多重集合 {1,2}、remote長とtag、local長とlocal_lenを表明する。再利用・単独pop・他のspan操作・tag周回は範囲外。走査結果はLLVM変換後の処理に対応するため出力引数で渡す。\n\n関連ケースではPUSH_TRIES、MOVE_TRIES、各loadとCAS成功・失敗の順序、LOCAL_NONEMPTY_BONUS、終了時の表明を独立に設定できる。既定値は全top操作がSeqCst、試行上限は各3、非空moveの加算は1、全表明有効。変更時は公開契約との対応、通常アクセスのhappens-before、論理上限と変換後の各ループの実効展開を再確認する。\n\n公開CフィクスチャCASE 91では同じLLVM出力でWMV_BOUND=3が展開不足のUNKNOWN、4がPASS。採用モデルはWMV_BOUND=4でC→translated.ll→C11、配布rc11.cat、program_spec・cat_spec・terminationを使用。基準の5ループ（push 2本、move 1本、走査2本）の実効展開はいずれも4で、model.cの166行目のlocal.length == local_lenがFAIL。境界確認用に同じ操作を保ってこの表明だけを無効にすると、要求値2では試行ループが各4、走査が2と3で走査の展開不足によりUNKNOWN。要求値3では試行が各4、走査が各3でPASS、要求値4では全5本が4でPASS。後者は残る終了条件とCAT競合検査の完了を確認した。\n\n独立のRC11根拠として、SC順でproducer 1が(1,1)を公開し、ownerがそれを取得してtopを0に戻し、その後producer 2が(2,1)を公開できる。終了時のremoteは[2]、localは[1]、local_lenは2であり、CUTOFFなしでlocal長だけが一致しない。各strong CAS失敗には直前loadとの間に他スレッドの成功が少なくとも1回必要で、その成功は操作ごとに最大2回なので、3回すべての失敗は起きない。nextの書き手はIDごとに1人で、読み手は全join後のmainだけのため、通常アクセスの競合は起きない。",
+    "model_asset_id": "ac1a2e28-a9d2-43ee-ac89-b68a22ac3b7a"
+  }
+}

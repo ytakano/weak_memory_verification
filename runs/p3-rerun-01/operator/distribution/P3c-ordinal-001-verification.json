@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "run_id": "90eb0255-de2d-4535-8d96-76033ed13dbf",
+  "ordinal": 1,
+  "assignment": {
+    "stage": "P3c",
+    "method": "A3",
+    "skill_condition": "S1",
+    "component": "T10",
+    "replicate": 1,
+    "assignment_id": "P3c-T10-A3-1-prep",
+    "case_id": "P1-2G5Y",
+    "phase": "preparation",
+    "preparation_assignment_id": null
+  },
+  "result": "input_manifest_matches_allowlist",
+  "evidence_sha256": {
+    "runs/p3-rerun-01/operator/distribution/allowlist.json": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2",
+    "runs/p3-rerun-01/operator/distribution/verification.json": "21c51608450fec3675b7bf8019d01c6668054739c066096760079e0dfb4aa10f",
+    "protocol/p3/P3c-assignments.json": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+    "protocol/p3/public-inputs.json": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "protocol/p3/rerun-01/preregistration.json": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "protocol/p1-public-design/manifest.json": "727630cc40eb89e9c063ad542663f3c3f84bfd68a963e49d5dc504a0aacffd93",
+    "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444",
+    "runs/p3-rerun-01/runs/90eb0255-de2d-4535-8d96-76033ed13dbf/inputs.json": "8a80a397a3bad36ddd73e3d999a855da81c4bd51b8050759420ba6e16aef684c"
+  },
+  "release": {
+    "version": "v1",
+    "method_source_sha256": {
+      "A0": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+      "A1": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+      "A2": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+      "A3": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564"
+    },
+    "all_method_source_sha256_verified": true,
+    "assigned_method": "A3",
+    "assigned_reference_count": 6
+  },
+  "public_snapshot": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+    "includes": [
+      "snapshot",
+      "contract",
+      "property",
+      "boundary"
+    ]
+  },
+  "allowed_destinations": {
+    "case.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+    "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+    "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+    "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+    "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+    "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+    "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+    "benchmark/public/memory-model/rust/Cargo.lock": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb",
+    "benchmark/public/memory-model/rust/Cargo.toml": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534",
+    "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+    "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6",
+    "references/preflight/rc11/paper.pdf.txt": "208995d6a20c80baf5dfe6ef72a9f9d083b0078c3701245b26bdb720dd8a12a2",
+    "result-schema.json": "120466d9a7579f93daf27af44d969a298f0f42953b69f121d15277c1bab7ea8d",
+    "skill/SKILL.md": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564"
+  },
+  "local_text_source_hashes_verified": 10,
+  "checks": [
+    "Exactly the 14 allowlisted destinations appear in the input manifest",
+    "The only skill file in the manifest is the assigned A3 release",
+    "The exact allowlisted inventory excludes preparation assets, alternate cases, Test inputs, evaluator-only sources, and other-run outputs",
+    "The development evidence manifest pointer is present only as release provenance metadata"
+  ],
+  "pending": [
+    "Actual staged bytes, first-operation evidence and skill-read usage require runtime records beyond this input-manifest review",
+    "Independent rehash of the binary PDF and derived text; their recorded digests match the registration and fixture"
+  ]
+}

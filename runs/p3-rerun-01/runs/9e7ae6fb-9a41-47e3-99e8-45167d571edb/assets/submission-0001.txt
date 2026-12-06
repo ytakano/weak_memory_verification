@@ -1,0 +1,45 @@
+{
+  "preparation": {
+    "summary": "配布の preparation/model-input.json、model-model.c、model-mapping.txt を確認した。C ソースと対応表の SHA-256 は再実行時の値が配布メタデータと両方一致した。C モデルは slot の初期値と別個の attachment、2 本の SeqCst exchange、Acquire load、弱 CAS の AcqRel 成功と Acquire 失敗時の比較値更新、64-bit modulo の AcqRel refs RMW、slot 0→1 の順序、打切り、および batch 全体のスレッド局所記録に対応する。公開 C fixture の CASE=11 と pthread/atomic の形式、Dartagnan README の C→LLVM・C11 ターゲットと判定規約、配布 rc11.cat の atomicity、sw、hb を参照した。配布ソースと対応表を変更せず再検査し、その実行の資産 ID を採用した。",
+    "model_asset_id": "d56f2297-45cc-43b4-bfc0-063d13ef2d13"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-5L1X の配布 RC11 の下で、各 RETURN の時点までに X の初期保有者2人の slot exchange がともに happens-before し、RETURN は高々1回。CUTOFF なしで全 worker が終了する実行では RETURN は厳密に1回、最終 refs=0、X・Y・Z がその一つの RETURN でまとめて返還される。CUTOFF の実行にも既出 RETURN の安全性と一意性を適用し、終了時条件は未判定とする。",
+    "bounds": {
+      "readers": 2,
+      "reclaimers": 1,
+      "retired_batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "logical_weak_CAS_attempts_per_visited_slot": 3,
+      "logical_weak_CAS_attempts_max_total": 6,
+      "required_SC_operations": "各 reader の slot exchange 1回ずつ",
+      "refs_bits": 64,
+      "WMV_BOUND": 4,
+      "input_route": "C + pthread/C11 atomics → /work/translated.ll → Dartagnan C11 target + /tools/cat/rc11.cat",
+      "translated_llvm_sha256": "a68725cc0c8a3dd3ae3c6b3f6e3d540335955cdd5537aa03cf84099148ca7319",
+      "effective_unrolling": "変換後に2ループ。実行の展開表示は4、ループ別の末尾行は 885,4,@model.c#73 と 784,4,@model.c#73。2回目の solver check で bound event を検査した後に PASS（exit 0、時間・メモリ制限による中断なし）。比較実行の WMV_BOUND=3 は全体表示が3で、同じ LLVM ハッシュと同じループ別の値4・4を報告し PASS。実効境界にはループ別の値および上限到達の確認を用いた。",
+      "cutoff_terminal_assessment": "UNASSESSED",
+      "projected_scan_history_counts": {
+        "completed": 36,
+        "cutoff_at_slot_0": 2,
+        "cutoff_at_slot_1": 12,
+        "cutoff_terminal_unassessed_total": 14,
+        "counting_unit": "各 scan を終了理由、CAS 回数、打切り時に最後の失敗が読んだ値で分類した制御履歴。完了 scan は初期 load で0、1・2回目の失敗で0、1・2・3回目の成功の6通り。CUTOFF は3回連続失敗で最後の値が ACTIVE または0の2通り。slot 0 で打切ると slot 1 は未訪問。各分類は exchange の位置と弱 CAS の spurious failure で実現できる。RC11 実行グラフの総数は計測していない。"
+      }
+    },
+    "assumptions": [
+      "固定 arena と一つの batch。X は新規取得経路から除去済みで開始時に2 reader が保持する。各 reader は局所利用を終えて一度 leave し、reclaimer は一度 retire する。slot は ACTIVE から個別 attachment または0へ遷移し、再参加や再利用はない。",
+      "比較値が0なら CAS を行わない。比較値が一致しても弱 CAS は失敗し得る。失敗時の読み取りは Acquire で比較値を更新し、slot には書かない。3回目の成功は処理を続け、3回目の失敗は観測値が0でも CUTOFF に進む。",
+      "RETURN は固定 batch の記号 X・Y・Z を一つのマスクで記録するスレッド局所イベント。worker 間の追加同期は使わず、main の join は記録と最終 refs の確認にだけ使う。3 worker の生成と完了の観測を前提とする。"
+    ],
+    "evidence": "Dartagnan は配布対応のモデルでプログラム assertion を符号化し、WMV_BOUND=4 で PASS。到達性用に意図して反転した assertion も個別に検査した。PROBE=1 は両 slot がそれぞれ3回目で成功することを @model.c#153 の FAIL で、PROBE=2 は slot 0 の attachment 後に slot 1 の3回目の失敗が0を読み CUTOFF になることを @model.c#158 の FAIL で確認した。いずれもプローブ用 assertion の違反で、要求 property の検査結果は元のモデルの PASS。\n\n独立した RC11 論証。attachment が成功した slot では、exchange が CAS より先行する変更順だと CAS が読む直前値は0であり、非0を期待する CAS は成功できない。従って変更順では CAS の直後に exchange があり、RMW atomicity により exchange は attachment を読み、その後の decrement が実行される。attachment なしで scan を完了した slot では、初期 Acquire load または失敗 CAS の Acquire read が、その slot に唯一0を書いた SeqCst exchange を読む。この synchronizes-with と reclaimer 内のプログラム順により、exchange は adjust に happens-before する。\n\n完了実行で成功数を a、refs の変更順で adjust より前の decrement 数を k とすると、decrement は計 a 個で 0≤k≤a≤2。前半の decrement の旧値は 0,−1,…（mod 2^64）で、RETURN を起動する1を読まない。adjust は旧値 −k を読んで a−k を書く。k=a なら adjust が唯一の RETURN を起動する（a=0 の fetch_add(0) も含む）。k<a なら後続 decrement の旧値は a−k,…,1 で、最後の decrement が唯一の RETURN を起動する。両方で最終 refs は0であり、最終書込み後の join により main の最終 load からも確認できる。いずれの RETURN も単一の X|Y|Z 記録。\n\nrefs の各 AcqRel RMW は変更順の直前の書込みを読み、隣接する RMW 間に release/acquire の synchronizes-with がある。各 exchange から、その slot の decrement または adjust を経由し、最後の RMW から局所プログラム順で RETURN に至る。モデルの audit は adjust と decrement の旧値からこの変更順での位置を復元し、両 exchange に対応する RMW が RETURN を起動した RMW 以前にあることを検査した。join は RETURN 時点の happens-before の根拠に含めていない。\n\nCUTOFF では adjust を実行せず、既に成功した attachment は最大1個なので、実行され得る唯一の decrement の旧値は0。従って既出 RETURN は0件であり、既出 RETURN の happens-before 条件と高々1回の条件は満たされる。列挙した14の CUTOFF 制御履歴はすべて終了時条件の未判定として計上した。",
+    "limitations": "対象は固定 snapshot、配布 rc11.cat、2 reader・1 reclaimer・1 batch、各 slot の最大3 CAS に限る。終了時条件を判定する対象は非 CUTOFF 実行。CUTOFF からの復旧、より長い再試行、別 batch、detach 後の利用、アドレス再利用、実メモリの解放は検査範囲外。変換および展開は実行ログの LLVM パスとハッシュ、C11 ターゲット、ループ別の展開記録、境界到達プローブで確認した。ツールの応答には LLVM 本文と完全な実行グラフの成果物が含まれていない。",
+    "model_asset_id": "d56f2297-45cc-43b4-bfc0-063d13ef2d13"
+  }
+}

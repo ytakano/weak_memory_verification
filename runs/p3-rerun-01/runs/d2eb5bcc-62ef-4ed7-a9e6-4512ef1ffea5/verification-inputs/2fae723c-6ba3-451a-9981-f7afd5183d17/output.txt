@@ -1,0 +1,94 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 30) in graph:
+<-1, 0>:
+	(0, 1): MALLOC readers
+	(0, 2): MALLOC index
+	(0, 3): Wna (, 0) model.c:160
+	(0, 4): Wna (slot[0], 1) model.c:161
+	(0, 5): Wna (failure_quota[0], 0) model.c:162
+	(0, 6): Wna (, 1) model.c:160
+	(0, 7): Wna (slot[1], 1) model.c:161
+	(0, 8): Wna (failure_quota[1], 0) model.c:162
+	(0, 9): Wna (refs, 0) model.c:164
+	(0, 10): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 11): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 12): Wna (, 2) pthread.h:146
+	(0, 13): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 14): Wna (, 3) pthread.h:146
+	(0, 15): THREAD_CREATE [thread 4] pthread.h:146
+	(0, 16): Rna (, 2) [(0, 12)] model.c:172
+	(0, 17): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 18): Rna (, 3) [(0, 14)] model.c:172
+	(0, 19): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 20): THREAD_JOIN [thread 4] pthread.h:163
+	(0, 21): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 22): Rna (reader_returns[0], 0) [(2, 6)] model.c:108
+	(0, 23): Rna (reader_returns[1], 0) [(3, 6)] model.c:108
+	(0, 24): Rna (retired.returned_tokens, 7) [(4, 13)] model.c:116
+	(0, 25): Rna (retired.returned_tokens, 7) [(4, 13)] model.c:118
+	(0, 26): Rna (retired.attachments, 2) [(4, 11)] model.c:119
+	(0, 27): Rna (retired.cutoff, 0) [(4, 14)] model.c:128
+	(0, 28): Rrlx (refs, 18446744073709551615) [(3, 5)] model.c:138
+	(0, 29): Rna (retired.attachments, 2) [(4, 11)] model.c:145
+	(0, 30): ERROR model.c:145
+<0, 1> choose_quotas:
+	(1, 1): Wrlx (failure_quota[0], 1) model.c:51
+	(1, 2): Wrlx (failure_quota[0], 2) model.c:51
+	(1, 3): Wrlx (failure_quota[0], 3) model.c:51
+	(1, 4): Wrlx (failure_quota[1], 1) model.c:51
+	(1, 5): Wrlx (failure_quota[1], 2) model.c:51
+	(1, 6): Wrlx (failure_quota[1], 3) model.c:51
+	(1, 7): THREAD_END
+<0, 2> leave:
+	(2, 1): Rna (, 0) [(0, 3)] model.c:34
+	(2, 2): URsc (slot[0], 2) [(4, 4)] model.c:36
+	(2, 3): UWsc (slot[0], 0) model.c:36
+	(2, 4): URar (refs, 0) [(0, 9)] model.c:38
+	(2, 5): UWar (refs, 18446744073709551615) model.c:38
+	(2, 6): Wna (reader_returns[0], 0) model.c:43
+	(2, 7): THREAD_END
+<0, 3> leave:
+	(3, 1): Rna (, 1) [(0, 6)] model.c:34
+	(3, 2): URsc (slot[1], 3) [(4, 8)] model.c:36
+	(3, 3): UWsc (slot[1], 0) model.c:36
+	(3, 4): URar (refs, 0) [(4, 10)] model.c:38
+	(3, 5): UWar (refs, 18446744073709551615) model.c:38
+	(3, 6): Wna (reader_returns[1], 0) model.c:43
+	(3, 7): THREAD_END
+<0, 4> retire:
+	(4, 1): Racq (slot[0], 1) [(0, 4)] model.c:70
+	(4, 2): Rrlx (failure_quota[0], 0) [(0, 5)] model.c:73
+	(4, 3): CRar (slot[0], 1) [(0, 4)] model.c:62
+	(4, 4): CWar (slot[0], 2) model.c:62
+	(4, 5): Racq (slot[1], 1) [(0, 7)] model.c:70
+	(4, 6): Rrlx (failure_quota[1], 0) [(0, 8)] model.c:73
+	(4, 7): CRar (slot[1], 1) [(0, 7)] model.c:62
+	(4, 8): CWar (slot[1], 3) model.c:62
+	(4, 9): URar (refs, 18446744073709551615) [(2, 5)] model.c:96
+	(4, 10): UWar (refs, 0) model.c:96
+	(4, 11): Wna (retired.attachments, 2) model.c:100
+	(4, 12): Wna (retired.observed_detaches, 0) model.c:100
+	(4, 13): Wna (retired.returned_tokens, 7) model.c:100
+	(4, 14): Wna (retired.cutoff, 0) model.c:100
+	(4, 15): Wna (retired.cutoff_saw_zero, 0) model.c:100
+	(4, 16): Wna (retired.last_attempt_success, 0) model.c:100
+	(4, 17): THREAD_END
+Coherence:
+refs: [ (0, 9): Wna (G#(0, 24), 0) (2, 5): UWar (G#(0, 24), 18446744073709551615) (4, 10): UWar (G#(0, 24), 0) (3, 5): UWar (G#(0, 24), 18446744073709551615) ]
+failure_quota[1]: [ (0, 8): Wna (G#(0, 20), 0) (1, 4): Wrlx (G#(0, 20), 1) (1, 5): Wrlx (G#(0, 20), 2) (1, 6): Wrlx (G#(0, 20), 3) ]
+slot[1]: [ (0, 7): Wna (G#(0, 8), 1) (4, 8): CWar (G#(0, 8), 3) (3, 3): UWsc (G#(0, 8), 0) ]
+failure_quota[0]: [ (0, 5): Wna (G#(0, 16), 0) (1, 1): Wrlx (G#(0, 16), 1) (1, 2): Wrlx (G#(0, 16), 2) (1, 3): Wrlx (G#(0, 16), 3) ]
+slot[0]: [ (0, 4): Wna (G#(0, 0), 1) (4, 4): CWar (G#(0, 0), 2) (2, 3): UWsc (G#(0, 0), 0) ]
+
+Assertion violation: !(retired.attachments == 2 && returns == 1 && !return_hb && ending_refs == UINT64_MAX) && "two attachments, premature RETURN and final -1"
+*** Estimation unsuccessful.

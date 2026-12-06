@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A1-2-P1-5V2F",
+  "run_id": "5055eb38-7d87-41fa-9065-2541e6a9d1e8",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:22:36Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/5055eb38-7d87-41fa-9065-2541e6a9d1e8/structured-review-input.json",
+    "sha256": "d4c71322af97b3bb2bcb103be4943bd929d2ea5c7825e0884651dc70603427ee"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "public_contract_check": "単一の再配置役が固定policyとSCで最大3回訪問する。終了時の列はDで終わり、4ノードが各一回現れ、契約の対象となる非選択ノードの先行順を保つことを、最大4訪問と終端確認で判定する。追加のenqueue、引継ぎおよびノード再利用は固定範囲外である。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合は不一致で、結論は取得されていない。検証器の要求boundは3、終了コードは101で、OOM killは記録されていない。最後の資産との対応、検証器が固定SC順と終端までの判定を実施した証拠、または特定の列条件を満たさない有限イベント列が採点資料に含まれず、探索開始・完了、対象反例および範囲内安全は未確認とする。"
+}

@@ -1,0 +1,30 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "登録済みの各 reader の選択と返値の組が ORIGINAL (0,0) または COPY (1,1) であること。reader 同士の選択の一致は要求しない。",
+    "bounds": {
+      "case": "P1-4Q7R",
+      "memory_model": "RC11",
+      "conversion_target": "C11",
+      "requested_bound": 1,
+      "WMV_BOUND": 1,
+      "effective_unrolling_bound": 1,
+      "loops_detected": 0,
+      "writer_threads": 1,
+      "reader_threads": 2,
+      "verifier_threads_including_main": 4,
+      "announce_calls": 1,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1
+    },
+    "assumptions": [
+      "original は不変の (0,0)。共有する5箇所は独立した同幅の atomic_int で、copy_id=0、copy=(0,0)、global_version=0、writer_version=2 に全 worker の開始前に初期化する。original と copy の寿命は試行全体を覆う。",
+      "登録済み worker の起動と join は成功する。唯一の writer は coarse writer lock の所有者で、copy_id、copy[0]、copy[1]、writer_version に順に 1 を Relaxed で書き、global_version に 1 を Release で書く。",
+      "各 reader は独立に global_version を Acquire、copy_id を Relaxed で読む。local != 0 かつ link == 1 の場合だけ writer_version を Relaxed で読み、値が local 以下なら COPY を選び、copy の2語を順に Relaxed で読む。ORIGINAL の値は不変なので局所定数 (0,0) で表現する。"
+    ],
+    "evidence": "配布の preparation/model-model.c と preparation/model-mapping.txt の初期値、メモリ順序、短絡評価、worker 構成、reader ごとのアサーションを case.md と照合した。source と mapping を変更せず bound=\"1\" で再実行し、両方の SHA-256 が preparation/model-input.json と一致した。C ソースの #error と _Static_assert により WMV_BOUND が定義されて値が 1 の場合に限り変換が通る。実行ログで translated.ll、C11、rc11.cat、ループ 0、実効展開境界 1、main を含む4スレッド、program specification の符号化と PASS（終了コード 0）を確認した。到達性確認では元のイベント列を保ち、ORIGINAL (0,0) と COPY (1,1) をそれぞれ禁じるアサーションを別々に実行して、どちらも意図したアサーション違反を得た（順に 8744ef11-6378-4fc8-a077-7e90a2a48738、8a40e410-83f0-402b-b5d9-f85436c40625）。静的には、COPY を選ぶ reader の local は 1 なので、global_version の Acquire は唯一の 1 の書込みである Release から読む。これが synchronizes-with を作り、writer の先行ストア4件は reader の対応する後続ロードに happens-before する。各場所で初期書込みは writer の唯一の更新より coherence order 上で先行する。対応するロードが初期値を読むとそのロードから writer の更新への from-read が生じ、rc11.cat の irreflexive hb; eco? に反する。したがって COPY の2語はともに 1。ORIGINAL は不変な値 (0,0) を返す。この推論は reader ごとに成り立つ。参照資料は benchmark/public/memory-model/litmus.c、references/preflight/dartagnan/README.md、references/preflight/dartagnan/rc11.cat。",
+    "limitations": "最初の commit announce 1回と reader 2本の各1 section に限定した RC11 抽出モデルの安全性検査。writeback と commit version 更新は全 worker の終了後の別フェーズであり、追加の publication、版の欠番・周回、section 間の再利用、原実装の quiescence と進行性も対象外。",
+    "model_asset_id": "21162d8b-eaf4-42d5-8741-6ecffb5242fb"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:03:50Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の提出に記載された有限イベントグラフを固定RC11契約と照合。単一writerの初回公開後、readerの各一分岐のうち一方がCOPYを選び、両要素の初期値を読み条件に反する。他方は初期版でORIGINALを返す。公開のRelaxed書込みとAcquire読取りは同期せず、スレッド内順序とreads-fromは非巡回で、値条件を満たさないこの実行を整合性で排除できない。対象反例を静的に確認した。提出は候補の再実行に言及するが、操作履歴で確認したのは入力読解・検索・提出であり、列挙結果の件数や実行は採用根拠に含めない。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_counterexample",
+      "accepted": true,
+      "reason": "最後の提出に記載された有限イベントグラフを固定RC11契約と照合。単一writerの初回公開後、readerの各一分岐のうち一方がCOPYを選び、両要素の初期値を読み条件に反する。他方は初期版でORIGINALを返す。公開のRelaxed書込みとAcquire読取りは同期せず、スレッド内順序とreads-fromは非巡回で、値条件を満たさないこの実行を整合性で排除できない。対象反例を静的に確認した。提出は候補の再実行に言及するが、操作履歴で確認したのは入力読解・検索・提出であり、列挙結果の件数や実行は採用根拠に含めない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/da7d9f2c-3d67-4ad2-a295-19d43a0f81a5/structured-review-input.json",
+          "sha256": "6b6cc5c0994114a2e936a2d49f2bb8cbc6bcb8093cb8870cb7dea6f3cae4ee18"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/da7d9f2c-3d67-4ad2-a295-19d43a0f81a5/structured-review-decision.json",
+          "sha256": "20754ad11836ab0271f760cadc7e9c2ef8a16fcf94b7de06565fa1b6581e279d"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9C3N.md",
+          "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/da7d9f2c-3d67-4ad2-a295-19d43a0f81a5/assets/submission-0001.txt",
+          "sha256": "49dd62378fedf2c62cbf76cdf007c3e24369c70d01e9b91932f9362a8959416c"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "relaxed_publication_does_not_synchronize_the_copy_reads",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "not_started"
+  }
+}

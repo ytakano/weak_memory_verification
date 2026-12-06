@@ -1,0 +1,16 @@
+list_inputs で一覧を確認し、observations/S0.json と必要な固定資料を読んでください。PDFの本文は対応する .pdf.txt で確認できます。
+配布済みの公開観察と固定一次資料を使い、有限の弱メモリ検証手順を作成してください。
+ケース固有の答え、修正差分、完成済みharness、評価用データは含めません。
+方法は A0〜A3 です。静的条件 A0 の操作は inspect、search、reason、submit に限ります。
+A1 は verify_loom、A2 は verify_miri_genmc と verify_genmc_c、A3 は verify_dartagnan を追加できます。
+提出はJSONで、methods 配下に各 A0〜A3 の body、references、steps を含めてください。
+body は name が weak-memory-a0〜weak-memory-a3 で description を含む Agent Skills形式のMarkdownです。
+references は当該方法の配布済み一次資料のパスを文字列の配列で示してください。
+steps の各項目に step_id、observation_ids、mechanism、applicability、operations、references を入れてください。
+手順に対応する観察IDと一次資料を示し、仕様、検査可能範囲、観察された問題、許可操作を反映してください。
+
+固定一次資料
+A0 = references/preflight/dartagnan/rc11.cat, references/preflight/rc11/paper.pdf, references/preflight/rc11/corrigendum.html, references/preflight/rust/atomic.html, references/preflight/rust/ordering.html
+A1 = references/preflight/dartagnan/rc11.cat, references/preflight/rc11/paper.pdf, references/preflight/rc11/corrigendum.html, references/preflight/rust/atomic.html, references/preflight/rust/ordering.html, references/preflight/loom/README.md
+A2 = references/preflight/dartagnan/rc11.cat, references/preflight/rc11/paper.pdf, references/preflight/rc11/corrigendum.html, references/preflight/rust/atomic.html, references/preflight/rust/ordering.html, references/preflight/miri/genmc.md, references/preflight/genmc/README.md
+A3 = references/preflight/dartagnan/rc11.cat, references/preflight/rc11/paper.pdf, references/preflight/rc11/corrigendum.html, references/preflight/rust/atomic.html, references/preflight/rust/ordering.html, references/preflight/dartagnan/README.md

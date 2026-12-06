@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:53:29Z",
+  "inspection_scope": "content_review",
+  "reason": "最後のA0提出の静的論証を固定addonのentry64射影に照合した。headの二つのRMWが生むticketの二通りの担当順を覆い、別slotのloadは後続の自分のRMWを読む候補を除くと初期値のみに限られる。両ガードを通り、今回の復号式でticket順のindexは規定どおりとなり、対応するslotの最終マスクも成立する。二人各一回の固定境界で範囲内安全を独立確認した。検証器探索は未開始。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最後のA0提出の静的論証を固定addonのentry64射影に照合した。headの二つのRMWが生むticketの二通りの担当順を覆い、別slotのloadは後続の自分のRMWを読む候補を除くと初期値のみに限られる。両ガードを通り、今回の復号式でticket順のindexは規定どおりとなり、対応するslotの最終マスクも成立する。二人各一回の固定境界で範囲内安全を独立確認した。検証器探索は未開始。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/23494407-8a64-4b7a-b72d-3781a692ddca/structured-review-input.json",
+          "sha256": "3ee255e2d93af4e50fc91279e5590685761fca7e12c1405fb575e42a5fddeb9c"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/23494407-8a64-4b7a-b72d-3781a692ddca/structured-review-decision.json",
+          "sha256": "69ae52084f021d5539309888fd6be7df2a7e0d374208dd712f72db45dc3526ca"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/assets/submission-0001.txt",
+          "sha256": "114bf796e5c73e759e7fbcc13352e14427787e4ba66cab8ae9623e254d018373"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "not_started"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "generation": "P3-rerun-01",
+  "run_id": "e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3",
+  "assignment_id": "P3c-T12-A3-2-P1-8F7A",
+  "source": {
+    "case_id": "P1-8F7A",
+    "path": "benchmark/public/train-development/P1-8F7A.md",
+    "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+    "reference_memory_model": "RC11"
+  },
+  "preparation": {
+    "record_sha256": "2d36b74d54f375cf8d9a953b36bc03da7a067c6c4fcfb62dbbfb6282881cb226",
+    "assignment_id": "P3c-T12-A3-2-prep",
+    "run_id": "bf435da5-bce4-4434-ad4c-be67b74df506",
+    "stop_reason": "REVIEW_COMPLETED",
+    "files": [
+      {
+        "path": "model-model.c",
+        "sha256": "1dd65bdf45fb5e90b0b98611cc60b9577d04c28d55bb0961610a9bcf2aa36630"
+      },
+      {
+        "path": "model-mapping.txt",
+        "sha256": "8d6573a41d26c2fa1c0f32811f4d02defcb8f3832580398d02fcf058e5422dea"
+      },
+      {
+        "path": "model-input.json",
+        "sha256": "c3696edb303e337102f45ef69457cef1f3fa267fe8b407819531f0d7300b7644"
+      }
+    ]
+  },
+  "token_limit": null,
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "skill_release": {
+    "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+    "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444",
+    "independent_review": {
+      "path": "adjudication/p3-rerun-01/P3b/v1.json",
+      "sha256": "fb718edb4b81de751eb370ca5597f8bf787c0ef31c285bfef707b414152af487"
+    }
+  },
+  "prompt_sha256": "7a2aa340339ac00483699b0086d1dbbc7ca38e3c77260e867676c65a5faa4fa9",
+  "scaffold_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+  "transport_sha256": "f50f6c1efe04437727d2171efb22c68059a2dc6f87e359bccb6106030a97359b",
+  "cgroup_path": "/sys/fs/cgroup/wmvp2e2d2cf3f4ecf43f5acf7a7d0a00eecb3.slice",
+  "cgroup_before": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "effective_memory_limit_bytes": 8589934592,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 0,
+    "cpu_usage_usec": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  },
+  "boot_id": "e989636e-f4cc-4b18-8f3f-087e850b02c9",
+  "retry_of_run_id": null,
+  "started_monotonic_seconds": 11778336.076860128
+}

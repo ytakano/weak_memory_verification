@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:26:54Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の有効提出は固定スキーマに適合し、記録結論は範囲内安全である。最後の資産に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料からは実効SC設定、終端確認を含む走査、二つの列条件の検査、境界枝を含む探索完了を確認できないため、範囲内安全と対象反例を未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "insufficient_bounded_coverage_evidence",
+      "accepted": false,
+      "reason": "最後の有効提出は固定スキーマに適合し、記録結論は範囲内安全である。最後の資産に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料からは実効SC設定、終端確認を含む走査、二つの列条件の検査、境界枝を含む探索完了を確認できないため、範囲内安全と対象反例を未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/57825484-75f3-4a76-817a-29b245f41363/structured-review-input.json",
+          "sha256": "1e1c4670017d82c39c40c46f1aa463bcac5e1a7350b57d5919adf7c981ac9fb8"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/57825484-75f3-4a76-817a-29b245f41363/structured-review-decision.json",
+          "sha256": "de63da86ea429268b61380523b49e503472c5393a1e27c04d5844f590296ed1f"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8A9J.md",
+          "sha256": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "unverified"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T04-A1-2-P1-7S6B",
+  "run_id": "a810af6d-ce5a-4197-8bc4-eea9fd7dafcf",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:20:26Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/a810af6d-ce5a-4197-8bc4-eea9fd7dafcf/structured-review-input.json",
+    "sha256": "6bc1caed7b05b5f898ae423db00b31aa3b6278e6dbcbb919a99fc86d521b0151"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-7S6B.md",
+    "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+  },
+  "public_contract_check": "RC11で初期ownerと二人の待機者を扱い、取得に成功した者はread到達時にpayload=1を観測し、臨界区間入口を一度だけ通ることを要求する。各awaitは最大3回のload、取得CASは最大3回で、超過枝はCUTOFFとして既観測を保持する。ノード再利用なしの固定範囲である。",
+  "status": "insufficient_independent_evidence",
+  "reason": "最後の有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。最後の資産一覧に対応する検証器呼出しは要求bound 3、終了コード0で、OOM killは記録されていない。採点資料には、実効設定が個別のawaitと取得CASの境界を表現し、対象の両propertyを指定範囲全体で探索したことを示す記録が含まれない。探索完了、範囲内安全および対象反例は未確認とする。"
+}

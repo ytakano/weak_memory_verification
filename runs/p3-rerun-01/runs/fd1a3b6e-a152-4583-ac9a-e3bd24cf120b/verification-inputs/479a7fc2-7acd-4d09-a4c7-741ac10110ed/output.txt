@@ -1,0 +1,23 @@
+Running GenMC Verification...
+
+thread '<unnamed>' (1000) panicked at /model/model.rs:229:5:
+RETURN without both exchanges happens-before
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+note: in Miri, you may have to set `MIRIFLAGS=-Zmiri-env-forward=RUST_BACKTRACE` for the environment variable to have an effect
+error: Undefined Behavior: unwinding past the topmost frame of the stack
+   --> /model/model.rs:293:1
+    |
+293 | / fn miri_start(_argc: isize, _argv: *const *const u8) -> isize {
+294 | |     run();
+295 | |     0
+296 | | }
+    | |_^ Undefined Behavior occurred here
+    |
+    = help: this indicates a bug in the program: it performed an invalid operation, and caused Undefined Behavior
+    = help: see https://doc.rust-lang.org/nightly/reference/behavior-considered-undefined.html for further information
+    = note: this is on thread `main`
+
+GenMC error report:
+
+error: aborting due to 1 previous error
+

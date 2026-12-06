@@ -1,0 +1,91 @@
+11dae26c4f3f7d5238365de796c544d8d875af3243eab1d95c2ff75ec2b9b71a  /work/translated.ll
+[05.12.2026] 17:05:57 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 17:05:57 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[05.12.2026] 17:05:57 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic
+[05.12.2026] 17:05:57 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat
+[05.12.2026] 17:05:57 [INFO] Dartagnan.main - Program path: /work/translated.ll
+[05.12.2026] 17:05:58 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC
+[05.12.2026] 17:05:58 [INFO] Compilation.run - Program compiled to C11
+[05.12.2026] 17:05:58 [INFO] LoopFormVerification.run - Detected 8 loops in the program.
+[05.12.2026] 17:05:58 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.
+[05.12.2026] 17:05:58 [INFO] LoopUnrolling.run - Program unrolled 3 times
+[05.12.2026] 17:05:58 [INFO] ThreadCreation.run - Number of threads (including main): 4
+[05.12.2026] 17:05:58 [INFO] NonterminationDetection.run - Non-termination detection mode FULL
+[05.12.2026] 17:05:58 [INFO] LogThreadStatistics.run - 
+======== Program statistics ========
+#Threads: 4
+#Events: 509
+	#Annotations: 54
+	#Stores: 27
+	#Loads: 53
+	#Inits: 10
+	#Others: 0
+#Allocated bytes: 31
+	Statically allocated: 31
+	Dynamically allocated: 0
+	#Unknown allocations: 0
+========================================
+[05.12.2026] 17:05:59 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS
+[05.12.2026] 17:05:59 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.025 secs
+[05.12.2026] 17:05:59 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE
+[05.12.2026] 17:05:59 [INFO] RelationAnalysis.fromConfig - 
+	wmm.analysis.relationAnalysis: NATIVE
+	wmm.analysis.extendedRelationAnalysis: true
+[05.12.2026] 17:05:59 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.201 secs
+[05.12.2026] 17:05:59 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.191 secs
+[05.12.2026] 17:05:59 [INFO] RelationAnalysis.fromConfig - 
+======== RelationAnalysis summary ======== 
+	#Relations: 111
+	#Axioms: 8
+	#may-edges removed (extended): 7101
+	#must-edges added (extended): 33
+	total #must|may|exclusive edges: 46975|91354|0
+	#must|may rf edges: 3|235
+	#must|may co edges: 43|117
+===========================================
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 1000 / 256
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.103 secs
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 44379
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 7542
+[05.12.2026] 17:05:59 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 256
+[05.12.2026] 17:05:59 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS
+[05.12.2026] 17:05:59 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 2146
+[05.12.2026] 17:05:59 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE
+[05.12.2026] 17:06:00 [INFO] EncodingContext.of - encoding.mergeCFVars: true
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.<init> - modeling.multiReads: false
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true
+[05.12.2026] 17:06:00 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.
+[05.12.2026] 17:06:00 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.encodeMemory - Encoding memory
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.
+[05.12.2026] 17:06:00 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 7542
+[05.12.2026] 17:06:00 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification
+[05.12.2026] 17:06:00 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification
+[05.12.2026] 17:06:00 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification
+[05.12.2026] 17:06:00 [INFO] AssumeSolver.verify - Starting first solver.check()
+[05.12.2026] 17:06:00 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution
+[05.12.2026] 17:06:00 [INFO] AssumeSolver.verify - Starting second solver.check()
+[05.12.2026] 17:06:00 [INFO] AssumeSolver.verify - Verification finished with result PASS
+Test: /work/translated.ll
+Result: PASS
+Time: 2.642 secs
+484,3,@model.c#78
+534,3,@model.c#112
+606,3,@model.c#87
+444,3,@model.c#69
+141,3,@model.c#69
+181,3,@model.c#78
+231,3,@model.c#112
+303,3,@model.c#87

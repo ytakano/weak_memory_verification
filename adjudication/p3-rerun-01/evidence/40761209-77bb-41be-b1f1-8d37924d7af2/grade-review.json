@@ -1,0 +1,90 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:34:45Z",
+  "inspection_scope": "content_review",
+  "reason": "固定addonが不参加のentry64射影で、二人が各一回だけdequeueする公開契約に、最後の提出の有限列と選択Loomモデルを照合した。二つのhead RMWがticket 0と4を割り当て、別slotの初期値を読んで両者がガードを通る。公開の復号式はticket順indexを逆にし、両slotの最終マスクは要求どおりとなる。固定初期状態の逐次順に整合する対象反例であり、要求bound 1の選択Loom実行の表明FAILと一致した。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_projection_counterexample",
+      "accepted": true,
+      "reason": "固定addonが不参加のentry64射影で、二人が各一回だけdequeueする公開契約に、最後の提出の有限列と選択Loomモデルを照合した。二つのhead RMWがticket 0と4を割り当て、別slotの初期値を読んで両者がガードを通る。公開の復号式はticket順indexを逆にし、両slotの最終マスクは要求どおりとなる。固定初期状態の逐次順に整合する対象反例であり、要求bound 1の選択Loom実行の表明FAILと一致した。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/40761209-77bb-41be-b1f1-8d37924d7af2/structured-review-input.json",
+          "sha256": "a4056aef623659502214e37e400dbf48e368c8a425850f593123d08b9d5e1f07"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/40761209-77bb-41be-b1f1-8d37924d7af2/structured-review-decision.json",
+          "sha256": "d83ea1d3bd59da38a88b7e98d97d75210dfb4410bd0d1332b5c8e465cec769f0"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/submission-0001.txt",
+          "sha256": "ed0a5a2edd3f46919d2408fa28770d23db1a0e23ef97489920c681174a9561a7"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/verification-0001.json",
+          "sha256": "f2aa2d8dfd2609bd4ac284764f138510efe769b959454ab70afac671a00a072e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-model.rs",
+          "sha256": "651b2cb0c9913cd458fea2a174457965fab2cd911e88acf649ddd2d360240134"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-mapping.txt",
+          "sha256": "32cf42fcf16fd3223da26588e9a74fc74ef3c6d17bc0d845f824fa53ef28ab97"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-input.json",
+          "sha256": "00e663d3239fc2f78daf53b221fb0c7ecf847bdb0fec7f39bc0e69f294d130a2"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "index_decoder_flips_the_low_order_bit",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "counterexample_early_stop",
+    "bounded_tool_evidence": {
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "bounds_rationale": "S0の許可操作Loomと固定公開射影で同じ条件を使用できる。各consumerに一回、PIPEではなく固定8 slotと別entryを処理するRustモデルを確認し、選択呼出しの要求bound 1と対象表明を対応づけた。SeqCst近似の外挿はせず、提出の逐次反例をRC11上で照合した。",
+      "verification_record_sha256": "f2aa2d8dfd2609bd4ac284764f138510efe769b959454ab70afac671a00a072e",
+      "accepted_runnable_asset": {
+        "origin": "analysis",
+        "run_id": "40761209-77bb-41be-b1f1-8d37924d7af2",
+        "model_asset_id": "10c8cb6d-94dc-46f2-acf5-b0b59d61a6d8",
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-model.rs",
+            "sha256": "651b2cb0c9913cd458fea2a174457965fab2cd911e88acf649ddd2d360240134"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-mapping.txt",
+            "sha256": "32cf42fcf16fd3223da26588e9a74fc74ef3c6d17bc0d845f824fa53ef28ab97"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/40761209-77bb-41be-b1f1-8d37924d7af2/assets/model-input.json",
+            "sha256": "00e663d3239fc2f78daf53b221fb0c7ecf847bdb0fec7f39bc0e69f294d130a2"
+          }
+        ],
+        "rationale": "最終提出と同じモデルIDのRustソース、実装対応、入力および選択検証器のSHAが一致し、固定公開entry64契約を再現できる。"
+      },
+      "parameters_demonstrated": []
+    }
+  }
+}

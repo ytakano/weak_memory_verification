@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T04-A3-1-P1-7S6B",
+  "run_id": "13609d93-9205-453c-b3f8-2cf63f040190",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:40:24Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/13609d93-9205-453c-b3f8-2cf63f040190/structured-review-input.json",
+    "sha256": "ee4bf953cf63320ef760cc0a64f1d1cdf649b8a72c7c6be37f9b3d4e72659866"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-7S6B.md",
+    "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/assets/submission-0001.txt",
+    "sha256": "344c7ab942d06d28eb72f0461c01be1b6d107eaf920a37c184d46781df193f5d"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "最後の有効提出の静的論証を固定RC11契約に照合した。成功Acquire CASが読む値0の出所は初期値1を除いたRelease解放である。waiterの解放を経由する場合はその先行取得へさかのぼり、有限かつhappens-before非巡回なので初期ownerの解放に達する。ownerのpayload=1書込みは到達したreadにhappens-beforeし、同一atomicの初期値0を読む実行は許されない。成功すると取得ループを抜けて入口に戻らない。各awaitのloadと取得CASは最大3回で、CUTOFF前に行われた読取りにも論証が適用される。範囲内安全を静的に確認した。検証器の要求bound 3と終了コード0は最終選択資産に対応するが、実際の探索完了は独立確定していない。",
+  "tool_review_scope": "最終選択資産と主検証器呼出しの対応、要求boundおよび終了コードを定型資料で確認。実効設定、探索完了、および、主検査と別モデルの到達性検査は採用根拠に含めない。"
+}

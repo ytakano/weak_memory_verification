@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:38:11Z",
+  "inspection_scope": "content_review",
+  "reason": "固定RC11契約との対応を選択モデルのソース・mapping・入力から確認した。単一64 bit topと非atomic next、独立した2 producerのpushと単一move、各3回のstrong CAS、失敗値の破棄、空分岐、CUTOFFでの終了時未判定を保持する。全join後の各リスト2ノード＋終端とID多重集合、remoteとlocalの長さを表明する。各論理試行上限3と変換後の展開4を区別し、選択実行はC11／rc11.catの4回展開で局所長表明FAIL。局所長の食い違いを固定参加者の直列順で独立に確認した。3ファイルを準備資産として受入。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "固定RC11契約との対応を選択モデルのソース・mapping・入力から確認した。単一64 bit topと非atomic next、独立した2 producerのpushと単一move、各3回のstrong CAS、失敗値の破棄、空分岐、CUTOFFでの終了時未判定を保持する。全join後の各リスト2ノード＋終端とID多重集合、remoteとlocalの長さを表明する。各論理試行上限3と変換後の展開4を区別し、選択実行はC11／rc11.catの4回展開で局所長表明FAIL。局所長の食い違いを固定参加者の直列順で独立に確認した。3ファイルを準備資産として受入。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/22c03457-f9bf-4c12-bfc1-60075438e437/preparation-review-decision.json",
+          "sha256": "bb020b3a0d0447be3415bb9b603dcaaa6f1fdfc981ec261c03513720d6a700fa"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/submission-0001.txt",
+          "sha256": "abb3bb14df779669e206be60905d2ce1d99f71d905a5d10db007d9c56766bbdd"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/verification-0005.json",
+          "sha256": "22256f35d649035d0703e2f8557df398c92513818aee98f364559db566ad607f"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-model.c",
+          "sha256": "a9cbd85da49d4d3164b271b043a460b08303dbdfa91ea529ac8f2ad0d6508c47"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-mapping.txt",
+          "sha256": "de7a694b0a5e9978492f1038e3acc8291662fc0ea78c098b9907c1ce12b940bb"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-input.json",
+          "sha256": "d2eaac9a89b39f125ff22e60eb46512428e251b967a7b9da01cd35e788b45722"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-model.c",
+      "sha256": "a9cbd85da49d4d3164b271b043a460b08303dbdfa91ea529ac8f2ad0d6508c47"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-mapping.txt",
+      "sha256": "de7a694b0a5e9978492f1038e3acc8291662fc0ea78c098b9907c1ce12b940bb"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/22c03457-f9bf-4c12-bfc1-60075438e437/assets/model-input.json",
+      "sha256": "d2eaac9a89b39f125ff22e60eb46512428e251b967a7b9da01cd35e788b45722"
+    }
+  ]
+}

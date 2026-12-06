@@ -1,0 +1,19 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+WARNING: Cannot promote memset() due to dst being opaque! Skipping...
+
+WARNING: Cannot promote memcpy() due to both src and dst being opaque! Skipping...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Estimation complete.
+Total executions estimate: 1 (+- 0)
+Time to completion estimate: 0.01s
+*** Verification complete.
+No errors were detected.
+Number of complete executions explored: 1
+Total wall-clock time: 0.07s

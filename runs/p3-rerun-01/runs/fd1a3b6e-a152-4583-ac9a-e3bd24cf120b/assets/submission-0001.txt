@@ -1,0 +1,70 @@
+{
+  "preparation": {
+    "summary": "配布された model-input.json、model-mapping.txt、model-model.rs を baseline.md と照合した。配布モデル 5ac21f0e-11d2-40b0-a889-c15f149817b4 は P1-5L1X の added=count 用であり、今回の P1-8F7A では added=max(0,count−1) となる。既存の refs RMW 順位復元も旧式の値域を仮定している。公開 Rust litmus の pthread 構成、有限 CAS、局所ログを再利用し、加算式と観測器を変更して再検査した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-8F7A の RC11 契約。各 RETURN に先行して初期 X 保有者2人の slot exchange が happens-before し、RETURN は高々1回。正常終了では X、Y、Z を一括返還する RETURN が厳密に1回あり、refs=0 となる。CUTOFF では既出 RETURN の条件を検査し、終了時の義務は未判定とする。",
+    "bounds": {
+      "case_id": "P1-8F7A",
+      "reference_model": "RC11",
+      "WMV_BOUND": 3,
+      "participants": {
+        "readers": 2,
+        "reclaimers": 1,
+        "leaves_per_reader": 1,
+        "retires": 1,
+        "batches": 1,
+        "tokens": [
+          "X",
+          "Y",
+          "Z"
+        ]
+      },
+      "max_cas_attempts_per_slot": 3,
+      "max_cas_attempts_total": 6,
+      "refs_modulo": "2^64",
+      "independent_graph_enumeration": {
+        "unit": "補助 selector、ログ操作、総スケジュール順序の差を除き、case の操作結果と slot の rf/mo、refs RMW の mo で区別した実行グラフ",
+        "normal": 99,
+        "normal_all_properties_hold": 9,
+        "normal_hb_violation": 54,
+        "normal_no_return": 36,
+        "normal_nonzero_refs": 90,
+        "duplicate_returns": 0,
+        "cutoff_on_slot_0": 2,
+        "cutoff_on_slot_1": 12,
+        "cutoff_execution_with_return": 0,
+        "cutoff_completion_unjudged": 14
+      },
+      "verifier_runs": [
+        {
+          "operation": "verify_miri_genmc",
+          "model_asset_id": "479a7fc2-7acd-4d09-a4c7-741ac10110ed",
+          "mode": "verification",
+          "exit_code": 1,
+          "result": "RETURN の HB assertion 違反で停止"
+        },
+        {
+          "operation": "verify_genmc_c",
+          "model_asset_id": "48454367-0b3a-4863-b3a0-7d3156cb67ef",
+          "mode": "estimation",
+          "exit_code": 42,
+          "result": "正常終了時の returns == 1 に違反する実行を出力"
+        }
+      ]
+    },
+    "assumptions": [
+      "各 slot の書込み元は初期化、reclaimer による一度限りの attachment、対応 reader の leave の exchange に限る。X の新規取得経路は閉じている。",
+      "slot load は Acquire、exchange は SeqCst、CAS は成功 AcqRel／失敗 Acquire、refs の各 RMW は AcqRel。0 の fetch_add も RMW として行う。各 refs RMW は mo 直前の書込みを読み、連続する RMW は synchronizes-with する。",
+      "初回 load または上限前の失敗が観測した 0 で当該 slot の試行を終了する。3回目の成功は count に入り、3回目の失敗は 0 を観測しても CUTOFF となる。",
+      "弱 CAS の偽失敗は slot ごとの0～3回の失敗接頭辞で表す。強制失敗は Acquire の読取り1回と書込みなしで表し、比較値と異なる 0 を読めばその場で不一致となる。残る試行は同じ成功・失敗メモリ順序の strong CAS を使う。実際に発行される比較値は ACTIVE のみであり、0 を観測した後に次の CAS はない。別の Relaxed selector が16通りを供給し、worker 間の synchronizes-with を追加しない。assume やスケジューラによる枝の除外はない。",
+      "コールバックは局所ログへの X|Y|Z マスク1件で表す。親は全 worker を起動してから join し、その後にログを観測する。RETURN 時点の HB は worker のプログラム順序と同期辺から復元し、親の join は使わない。"
+    ],
+    "evidence": "独立に再構成した SC 反例は、(1) reader 1 の exchange が slot 1 を ACTIVE→0 にする、(2) retire が slot 0 の ACTIVE を読み、1回目の CAS で attachment[0] を付ける、(3) retire が slot 1 の 0 を読む、(4) count=1 なので fetch_add(0) が旧値0を読み X、Y、Z の RETURN を記録する、(5) reader 0 の exchange が attachment[0]→0 にして fetch_sub(1) が旧値0を読み、refs が 2^64−1 になる、という順序。reader 1 の exchange は slot 1 の Acquire 読取りを介して RETURN に HB する。reader 0 の exchange から RETURN への HB 経路はない。所定のメモリ順序のまま最新値を読むこの順序は、RC11 の coherence、RMW atomicity、SC 制約、po∪rf の非循環性を満たす。偽失敗は不要で、正常終了時の refs も違反する。\n\nRust Miri-GenMC は Running GenMC Verification の後に「RETURN without both exchanges happens-before」で停止した。続く miri_start 境界の unwind エラーは assertion 発火後の診断である。C11→LLVM IR の GenMC は推定中に「returns == 1」で停止した。出力グラフでは双方の CAS が1回目で成功し、両 decrement が adjust より前に並び、refs は 0→2^64−1→2^64−2→2^64−1 と推移した。ゆえに RETURN は0回。C ログのイベント種別は Acquire、AcqRel、SeqCst の対応を示す。\n\n独立列挙では、訪問済み slot の正常結果は初回の0、1・2回目の不一致で0、1・2・3回目の成功の6通り。打切り結果は3回目の不一致で0、または3回とも ACTIVE を読む偽失敗の2通り。成功した slot の各 decrement と adjust の mo を列挙した。slot の同期は0を読んだ観測または attachment を読んだ exchange と対応する。未処理の attachment は走査後の leave まで保てるため、各列挙グラフに SC 順序を与えられる。正常99件中、54件が HB 違反、36件が RETURN 欠落、90件が refs 非零で、全条件を満たすのは9件。正常 refs は count=0 のときだけ0で、count>0 なら (max(0,count−1)−count) mod 2^64=2^64−1。adjust 前の減算は旧値1を取得しない。adjust 後は減算のみで、0 へ到達する RETURN は高々1回となる。CUTOFF は2＋6×2=14件で、いずれも adjust がなく RETURN は0回となるため、既出 RETURN の条件を満たし、終了時の義務は14件とも未判定。",
+    "limitations": "Rust の検証と C の推定はそれぞれ最初の assertion 違反で停止した。件数は独立列挙のグラフ数であり、実行器の探索件数や実行確率は示さない。両ログで内部メモリモデルの版と全起動フラグは確認できず、RC11 での許容性は同じ所定メモリ順序を持つ独立 SC 反例で確認した。観測器は refs の旧値が重複した場合に可能な RMW 順を残す。曖昧になる正常系は両 slot を attach して adjust の旧値が −1、両 decrement の旧値が0の場合で、どちらの並びでも片方の exchange が adjust の RETURN に HB しない。偽失敗の網羅は明示モデルに依存する。固定 arena の記号的返還の範囲であり、detach 後の利用、アドレス再利用、追加 batch、3回を越える再試行、コンパイラ変換や実機の挙動は対象外。",
+    "model_asset_id": "479a7fc2-7acd-4d09-a4c7-741ac10110ed"
+  }
+}

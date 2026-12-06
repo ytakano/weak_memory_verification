@@ -1,0 +1,6 @@
+
+thread 'main' (1) panicked at /model/model.rs:244:21:
+assertion `left == right` failed: waiter 1 read stale payload, A/B records [(Ok(()), [(TailExchange, 0), (LockPoll, 1), (LockPoll, 1), (LockPoll, 0), (LockCasSuccess, 0), (NextLoad, 0), (TailCasSuccess, 1), (Payload, 0)]), (Err(LockPoll), [(TailExchange, 0), (LockPoll, 1), (LockPoll, 1), (LockPoll, 1)])]
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T01:54:45Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "固定スキーマ照合が不一致で機械判読可能な結論を確認できなかった。A0試行のため検証器呼出しはなく、当該最終提出の静的な対象性と結論は未確認。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_static_scope",
+      "accepted": false,
+      "reason": "固定スキーマ照合が不一致で機械判読可能な結論を確認できなかった。A0試行のため検証器呼出しはなく、当該最終提出の静的な対象性と結論は未確認。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/766f7fbd-b5b4-44d4-a531-5a5168facf91/structured-review-input.json",
+          "sha256": "7d7092665b7edeaee996be748102b52fa64f986e9ac3e41941e10d36726145fc"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/766f7fbd-b5b4-44d4-a531-5a5168facf91/structured-review-decision.json",
+          "sha256": "7946ab39472cb694b7d43472a9fbc38cc5d1e22ae6172133c0c4d416463e4632"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "not_started"
+  }
+}

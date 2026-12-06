@@ -1,0 +1,63 @@
+{
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 429.38977371156216,
+  "elapsed_seconds_at_last_sample": 429.13859728351235,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 420.111367,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 100831232,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 100831232,
+    "memory.current": 26169344,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 420156609,
+      "user_usec": 282650472,
+      "system_usec": 137506137,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 4293,
+      "nr_throttled": 10,
+      "throttled_usec": 822033,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 5320704,
+    "memory.current": 794624,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 45242,
+      "user_usec": 23173,
+      "system_usec": 22069,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  }
+}

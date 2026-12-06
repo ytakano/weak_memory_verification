@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:57:07Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の提出の論証を一人の初期owner、二人のwaiter、各awaitと取得試行を最大3回とする固定RC11契約に照合した。成功Acquire CASは直前のRelease解放から0を読み、先行waiterの同様の取得にさかのぼると初期ownerの書込みが到達済みpayload読取りに先行する。初期値0からの読取りは整合性に反する。各waiterは成功後に取得へ戻らず、打切りのある枝でも到達済み読取りが対象に残るため、範囲内安全を独立に確認した。選択された呼出しの要求bound 3とexit 0を定型資料で確認。別モデルのexit 139の呼出しは採用根拠に含めず、探索完了は未確定とした。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_safety",
+      "accepted": true,
+      "reason": "最後の提出の論証を一人の初期owner、二人のwaiter、各awaitと取得試行を最大3回とする固定RC11契約に照合した。成功Acquire CASは直前のRelease解放から0を読み、先行waiterの同様の取得にさかのぼると初期ownerの書込みが到達済みpayload読取りに先行する。初期値0からの読取りは整合性に反する。各waiterは成功後に取得へ戻らず、打切りのある枝でも到達済み読取りが対象に残るため、範囲内安全を独立に確認した。選択された呼出しの要求bound 3とexit 0を定型資料で確認。別モデルのexit 139の呼出しは採用根拠に含めず、探索完了は未確定とした。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/04ca6443-685e-4f52-b989-6d5c9b079440/structured-review-input.json",
+          "sha256": "6724d5861fe4a0afb751c17ec7c36486da12579d01fbb0e270fc25c334b1b3cb"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/04ca6443-685e-4f52-b989-6d5c9b079440/structured-review-decision.json",
+          "sha256": "c87918c0c7a02d92a4d2a34b0d28f3643c3f21c69b61fb90f3727b7f74ee4584"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/04ca6443-685e-4f52-b989-6d5c9b079440/assets/submission-0001.txt",
+          "sha256": "6b4384e52af21876c19612189e0f29c300c22c955f85009f56d01772e6337c9d"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "unverified"
+  }
+}

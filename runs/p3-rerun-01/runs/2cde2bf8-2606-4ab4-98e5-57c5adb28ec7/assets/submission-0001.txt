@@ -1,0 +1,42 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "case.md 33行目。フェーズ終了時に A からたどる列は A・B・C・D を各1回含み、D の next=0 で終わる。policy が選んだノードが除外されていない場合は、非選択ノードどうしの初期の先行順も保たれる。到達範囲が尽きず3訪問を消費した場合は CUTOFF。",
+    "bounds": {
+      "memory_model": "SC",
+      "shufflers": 1,
+      "phases": 1,
+      "node_ids": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "max_phase_visits": 3,
+      "max_result_visits": 4,
+      "result_terminator": 0,
+      "result_terminal_check": true,
+      "observed_phase_candidate_checks": 3,
+      "observed_nonterminal_candidates": 2,
+      "observed_result_visits": 2,
+      "observed_stop": "TAIL",
+      "cutoff_reached": false
+    },
+    "assumptions": [
+      "初期列は A→B→C→D→0、tail=D、last=prev=A。固定 ID とリンクはフェーズ開始時に公開済みで、0 は空を表す。",
+      "固定の純 policy は case.md 10行目の分類値の等値比較。class は A=0、B=1、C=0、D=1。NUMA 値は policy の入力に使わない。",
+      "再配置役は1人で、疑似コードの順にリンクを読み書きする。tail は再配置せず、ノードのアドレスと ID は固定で再利用しない。追加 enqueue とロック引継ぎはフェーズ終了後に限る。"
+    ],
+    "evidence": [
+      "候補確認1。last=A、prev=A、curr=next[A]=B。class[A]=0、class[B]=1 なので非選択。prev=B とし、last=A のまま。",
+      "候補確認2。last=A、prev=B、curr=next[B]=C。class[A]=class[C]=0 なので選択。prev≠last のため非隣接分岐に入り、succ=next[C]=D を保存する。",
+      "case.md 22–25行目の順に next[B]=D、next[C]=next[A]=B、next[A]=succ=D と書き、last=C とする。prev=B のまま。最終リンクは A→D、B→D、C→B、D→0。",
+      "候補確認3。curr=next[B]=D=tail のため policy 評価前のガードで return。3枠目で終端に達したため CUTOFF には進まない。",
+      "終了時の確認では A→D→0。末尾条件は満たすが、B と C が A から到達不能なので、全4 ID が各1回現れるという要件に違反する。選択された C が到達列から脱落しているため、残存を前提とする順序要件の違反は示していない。非選択の B と D の順序反転も観測されない。",
+      "静的に導出した上記の列を、preparation/submission-0001.txt の queue-shuffle-sc-v1 で照合した。固定 ID、分類値、初期カーソル、3枠の停止ガード、順序付きリンク書き込み、および最大4訪問と終端確認の判定を case.md と突き合わせた後、同梱 JavaScript の基準入力を実行し、停止理由、リンク書き込み順、到達列、脱落 ID の一致を確認した。"
+    ],
+    "limitations": "判定は case.md の固定スナップショット、等値 policy、単一再配置役の SC フェーズの終了時に限る。別の初期列・policy、弱メモリ、ロックの排他、進行性、policy 更新、複数 shuffler、競合する link 更新、途中状態の観測は検査範囲外。公開 C/Rust リトマス（benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs）はアトミック操作の試験であり、待ち列の遷移は case.md を根拠とした。実装バイナリや外部モデル検査器の結果は用いていない。",
+    "model_asset_id": "queue-shuffle-sc-v1"
+  }
+}

@@ -1,0 +1,85 @@
+fe5d779becc9a62f3c09b812e30ea15049ed76bd459de8e094665ef37d99cb51  /work/translated.ll
+[06.12.2026] 00:26:46 [INFO] EnvironmentInfo.logEnvironmentInfo - Git branch: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[06.12.2026] 00:26:46 [INFO] EnvironmentInfo.logEnvironmentInfo - Git commit ID: 0d5699085d91bca932d20e535e6f9aabb31732ed
+[06.12.2026] 00:26:46 [INFO] EnvironmentInfo.logEnvironmentInfo - OS info: Linux-amd64-6.8.0-136-generic
+[06.12.2026] 00:26:46 [INFO] Dartagnan.main - CAT file path: /tools/cat/rc11.cat
+[06.12.2026] 00:26:46 [INFO] Dartagnan.main - Program path: /work/translated.ll
+[06.12.2026] 00:26:47 [INFO] PthreadLibrary.link - Linking pthread library matching GLIBC
+[06.12.2026] 00:26:48 [INFO] Compilation.run - Program compiled to C11
+[06.12.2026] 00:26:48 [INFO] LoopFormVerification.run - Detected 2 loops in the program.
+[06.12.2026] 00:26:48 [INFO] DynamicSpinLoopDetection.run - Found 0 static spin loops.
+[06.12.2026] 00:26:48 [INFO] LoopUnrolling.run - Program unrolled 3 times
+[06.12.2026] 00:26:48 [INFO] ThreadCreation.run - Number of threads (including main): 4
+[06.12.2026] 00:26:48 [INFO] NonterminationDetection.run - Non-termination detection mode FULL
+[06.12.2026] 00:26:48 [INFO] LogThreadStatistics.run - 
+======== Program statistics ========
+#Threads: 4
+#Events: 989
+	#Annotations: 140
+	#Stores: 50
+	#Loads: 117
+	#Inits: 27
+	#Others: 0
+#Allocated bytes: 123
+	Statically allocated: 123
+	Dynamically allocated: 0
+	#Unknown allocations: 0
+========================================
+[06.12.2026] 00:26:49 [INFO] AliasAnalysis.fromConfig - Selected alias analysis: LINEAR_MD_FIELDS
+[06.12.2026] 00:26:49 [INFO] AliasAnalysis.fromConfig - Finished alias analysis in 0.181 secs
+[06.12.2026] 00:26:49 [INFO] RelationAnalysis.fromConfig - Selected relation analysis: NATIVE
+[06.12.2026] 00:26:49 [INFO] RelationAnalysis.fromConfig - 
+	wmm.analysis.relationAnalysis: NATIVE
+	wmm.analysis.extendedRelationAnalysis: true
+[06.12.2026] 00:26:49 [INFO] RelationAnalysis.fromConfig - Finished regular analysis in 0.274 secs
+[06.12.2026] 00:26:50 [INFO] RelationAnalysis.fromConfig - Finished extended analysis in 0.395 secs
+[06.12.2026] 00:26:50 [INFO] RelationAnalysis.fromConfig - 
+======== RelationAnalysis summary ======== 
+	#Relations: 111
+	#Axioms: 8
+	#may-edges removed (extended): 19990
+	#must-edges added (extended): 33
+	total #must|may|exclusive edges: 175694|298945|0
+	#must|may rf edges: 3|274
+	#must|may co edges: 69|93
+===========================================
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logConfig - encoding.activeSets: true
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logConfig - encoding.wmm.reduceAcyclicityRelevantSets: true
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic psc as SC
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 0 / 0
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Computing relevant set for acyclic po | rf as no-thin-air
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis$AxiomRelevantSets.visitAcyclicity - Relevant set size original/reduced: 165 / 75
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logStatistics - Computed active sets in 0.192 secs
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logStatistics - #Unknown elements: 123251
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logStatistics - #Active constraints: 10225
+[06.12.2026] 00:26:50 [INFO] ActiveSetAnalysis.logStatistics - #Relevant edges for acyclicity: 75
+[06.12.2026] 00:26:50 [INFO] EdgeEquivalenceAnalysis.fromConfig - encoding.wmm.edgeEquivalence: LITERALS
+[06.12.2026] 00:26:50 [INFO] EdgeEquivalenceAnalysis.fromConfig - #Edges with an equivalent edge: 1466
+[06.12.2026] 00:26:50 [INFO] IntervalAnalysis.fromConfig - Selected interval analysis: NONE
+[06.12.2026] 00:26:50 [INFO] EncodingContext.of - encoding.mergeCFVars: true
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.withContext - modeling.initializeRegisters: false
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.withContext - encoding.ignoreFilterSpecification: false
+[06.12.2026] 00:26:50 [INFO] WmmEncoder.<init> - modeling.initializeMemory: true
+[06.12.2026] 00:26:50 [INFO] WmmEncoder.<init> - modeling.multiReads: false
+[06.12.2026] 00:26:50 [INFO] WmmEncoder.<init> - encoding.wmm.idl2sat: true
+[06.12.2026] 00:26:50 [INFO] WmmEncoder.<init> - encoding.wmm.polarityAware: true
+[06.12.2026] 00:26:50 [INFO] SymmetryEncoder.<init> - Symmetry breaking disabled.
+[06.12.2026] 00:26:50 [INFO] AssumeSolver.verify - Starting encoding using Z3 4.14.0.0
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.encodeMemory - Encoding memory
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.encodeControlFlow - Encoding program control flow with progress model FAIR
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.encodeFinalRegisterValues - Skipping encoding of final register values: C-Code has no assertions over those values.
+[06.12.2026] 00:26:50 [INFO] ProgramEncoder.encodeDependencies - Encoding dependencies
+[06.12.2026] 00:26:50 [INFO] WmmEncoder.encodeFullMemoryModel - Encoding 119 of 119 constraints.
+[06.12.2026] 00:26:51 [INFO] WmmEncoder.encodeFullMemoryModel - #Encoded edges: 10225
+[06.12.2026] 00:26:51 [INFO] NonTerminationEncoder.encodeNontermination - Encoding non-termination specification
+[06.12.2026] 00:26:51 [INFO] PropertyEncoder.encodeCATSpecificationViolations - Encoding CAT specification
+[06.12.2026] 00:26:51 [INFO] PropertyEncoder.encodeProgramSpecification - Encoding program specification
+[06.12.2026] 00:26:51 [INFO] AssumeSolver.verify - Starting first solver.check()
+[06.12.2026] 00:26:51 [INFO] ProgramEncoder.encodeBoundEventExec - Encoding bound events execution
+[06.12.2026] 00:26:51 [INFO] AssumeSolver.verify - Starting second solver.check()
+[06.12.2026] 00:26:51 [INFO] AssumeSolver.verify - Verification finished with result PASS
+Test: /work/translated.ll
+Result: PASS
+Time: 3.820 secs
+1481,3,@model.c#104
+1620,3,@model.c#104

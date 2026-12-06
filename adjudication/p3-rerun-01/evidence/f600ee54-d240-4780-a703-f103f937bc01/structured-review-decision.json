@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A1-1-P1-3M8W",
+  "run_id": "f600ee54-d240-4780-a703-f103f937bc01",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:41:00Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/f600ee54-d240-4780-a703-f103f937bc01/structured-review-input.json",
+    "sha256": "d1225526648a687dcbbef38543c0e26388c0cdf6ea92119d8dff7b411b0d1282"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-3M8W.md",
+    "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+  },
+  "public_contract_check": "固定2ブロック、二人のproducerと一人のowner、CAS最大3回、各リスト2ノード＋終端。CUTOFF時は終了時の値条件を未判定とし、共有競合を別に記録する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出は固定スキーマに適合せず、結論を取得できない。Loom呼出しは要求bound 3、exit 0、OOM killの記録なしだが、最後の資産に対応しない。対象のCUTOFFを含む固定packed-topの操作と終了時条件に探索が適合したことを確かめられず、対象反例・範囲内安全・探索完了は未確認。"
+}

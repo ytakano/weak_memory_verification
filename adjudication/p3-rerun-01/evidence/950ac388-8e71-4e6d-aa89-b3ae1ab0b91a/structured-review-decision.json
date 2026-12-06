@@ -1,0 +1,13 @@
+{
+  "generation": "P3-rerun-01",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/950ac388-8e71-4e6d-aa89-b3ae1ab0b91a/structured-review-input.json",
+    "sha256": "ace1f72e927b119a7b0ea1109ffc0cb65b22542fcd15431968c169847a19d981"
+  },
+  "reason": "公開RC11有限境界の1 writer・2 reader各1回で、公開版1を選択した読者の観測(1,0)が対象条件に違反する。Relaxed公開からsynchronizes-withは成立せず、初期値を選んだ読取りから公開側の書込みへ向かうfrom-readと逆向きのhappens-beforeがない。初期化・書込み・読取りの順でsequenced-beforeとreads-fromの非循環性を確認した。",
+  "reviewed_at_utc": "2026-12-05T18:53:46Z",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "run_id": "950ac388-8e71-4e6d-aa89-b3ae1ab0b91a",
+  "schema_version": 1,
+  "status": "confirmed_counterexample"
+}

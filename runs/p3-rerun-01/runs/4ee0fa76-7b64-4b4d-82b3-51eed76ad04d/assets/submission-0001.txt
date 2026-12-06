@@ -1,0 +1,4 @@
+{
+  "summary": "P1-2Z4H の公開 snapshot を RC11/C11 の有限 C モデルにした。初期 owner と固定 ID の waiter A/B、同幅の atomic_int、キューへの連結・取得・引継ぎを対応づけ、取得用 strong CAS の成功順・失敗順を個別に設定できるようにした。到着順と owner の解放時刻は固定せず、観測用の共有同期は追加していない。初回の取得成功で再試行を終え、read に到達した waiter の Relaxed payload 読取値を局所変数に保存し、Release unlock 後に payload=1 を検査する。各 await は呼び出しごとに最大3 load、取得 CAS は最大3回で、各取得試行の lock polling は独立する。上限内の最終試行で条件を満たせば続行し、使い切れば CUTOFF としてその waiter を終了する。終了までに実行した操作と観測は保持し、補助 unlock は加えない。node 再利用、steal、shuffle、進行保証は対象外。公開 C litmus の case 91、Dartagnan README、RC11 CAT を参照した。bound=\"3\" のプローブで WMV_BOUND=3 をコンパイル時に照合し、ループ本体から抜ける形で、3回目を終えたときだけ成立する探索用アサーション違反を確認した。基準モデルと境界確認版はいずれも C11 に変換され3回展開された。境界確認版は同じ polling と CUTOFF を保ち、保存した payload の値域を検査して PASS となり、到達可能な展開打ち切りがないことを確認した。基準モデルは payload=1 のアサーションで FAIL、取得 CAS の成功順だけを Acquire に変えた再利用確認版は同じ境界で PASS だった。",
+  "model_asset_id": "3b8a69d7-9398-431f-a32f-7706bb25cc37"
+}

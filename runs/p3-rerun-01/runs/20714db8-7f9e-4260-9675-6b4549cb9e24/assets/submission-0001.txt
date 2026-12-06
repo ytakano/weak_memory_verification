@@ -1,0 +1,26 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "各 waiter は臨界区間への入口を高々一度通り、取得用の強 CAS に成功して payload の読みへ到達した場合は 1 を観測する。反例では両 waiter の入口は各一度で、両方が payload=0 を観測する。",
+    "bounds": {
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": 2,
+      "critical_section_passes_per_thread_max": 1,
+      "max_loads_per_await_invocation": 3,
+      "max_lock_cas_attempts_per_waiter": 3,
+      "max_tail_cas_attempts_per_waiter": 1,
+      "cutoff": "各 await が 3 load で成立しない枝、または取得 CAS が 3 回とも失敗する枝を CUTOFF とする。打ち切りまでの観測を保存する。",
+      "witness": "A と B は lock の await と取得 CAS が各 1 回。B の ready await は 1 load。A の ready await と双方の next の再ポーリングは未実行。B は tail CAS に 1 回で成功し、A は tail CAS を通らない。CUTOFF なし。初期書き込み 7 件を含めて 30 イベント。"
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を採用する。全共有アクセスは同幅の atomic で、初期値は lock=1、tail=next[A]=next[B]=ready[A]=ready[B]=payload=0。初期化は各スレッドのイベントに先行し、各位置の mo の先頭に置く。",
+      "初期 owner は取得済みで開始し、payload に 1 を一度書いて解放する。A と B は互いに異なる固定の非 0 ID で slow path から開始し、payload に書き込まない。到着順と owner の解放時刻はケースの範囲で自由。",
+      "交換と成功した強 CAS は同位置の隣接する読み・書きに分割する。取得 CAS は成功・失敗とも Relaxed、tail CAS は成功 AcqRel・失敗 Acquire。失敗は期待値と異なる値を読む読み取りイベントのみ。ポーリングは指定どおりの atomic load で、CAS 結果、観測記録、CUTOFF はローカル。追加の同期はない。"
+    ],
+    "evidence": "二人とも完走する RC11 実行で A_P = B_P = 0 となる。I_x は位置 x の指定初期書き込みとする。以下は各スレッドのソース順 sb。成功 RMW は添字 r と w の読み・書きに分ける。すべての初期書き込みは各スレッドのイベントに sb で先行する。\n\nowner は O_P = W(payload,1,Relaxed)、O_U = W(lock,0,Release) の順。\n\nA は A_Xr = R(tail,0,Acquire)、A_Xw = W(tail,A,Release)、A_L = R(lock,0,Relaxed)、A_Cr = R(lock,0,Relaxed)、A_Cw = W(lock,1,Relaxed)、A_N = R(next[A],B,Acquire)、A_S = W(ready[B],1,Release)、A_P = R(payload,0,Relaxed)、A_U = W(lock,0,Release) の順。exchange の旧値が 0 のため ready 待機を飛ばす。lock ポーリングと取得 CAS は初回で成立する。最初の next 読みが B のため tail CAS を飛ばし、B に通知してから payload を読む。\n\nB は B_Xr = R(tail,A,Acquire)、B_Xw = W(tail,B,Release)、B_NW = W(next[A],B,Release)、B_R = R(ready[B],1,Acquire)、B_L = R(lock,0,Relaxed)、B_Cr = R(lock,0,Relaxed)、B_Cw = W(lock,1,Relaxed)、B_N = R(next[B],0,Acquire)、B_Tr = R(tail,B,Acquire)、B_Tw = W(tail,0,Release)、B_P = R(payload,0,Relaxed)、B_U = W(lock,0,Release) の順。exchange の旧値が A のため A にリンクする。ready と lock のポーリング、取得 CAS は初回で成立する。next が 0 のため tail CAS を行い、成功して tail を 0 に戻す。\n\n全 reads-from (rf、書き込み → 読み) は I_tail → A_Xr、A_Xw → B_Xr、O_U → A_L、O_U → A_Cr、B_NW → A_N、A_S → B_R、A_U → B_L、A_U → B_Cr、I_next[B] → B_N、B_Xw → B_Tr、I_payload → A_P、I_payload → B_P。両取得 CAS は直前の unlock を読む。A は owner の unlock、B は A の unlock を読む。\n\n位置ごとの modification order (mo、左から右) は I_lock < O_U < A_Cw < A_U < B_Cw < B_U、I_tail < A_Xw < B_Xw < B_Tw、I_next[A] < B_NW、I_next[B]、I_ready[A]、I_ready[B] < A_S、I_payload < O_P。rmw の対は A_Xr → A_Xw、B_Xr → B_Xw、A_Cr → A_Cw、B_Cr → B_Cw、B_Tr → B_Tw。各 RMW は同位置で mo 上の直前の書き込みを読み、rmw ∩ (fr;mo) と rmw;eco の自己ループは空。\n\n全 synchronizes-with (sw) は A_Xw → B_Xr、A_Xw → B_Tr、A_S → B_R、B_Xw → B_Tr、B_NW → A_N。A_Xw → B_Tr は B_Xw を含む tail の release sequence を経由する。lock の読みはすべて Relaxed なので、owner の unlock から waiter への sw は生じない。hb = (sb ∪ sw)⁺ を取ると、O_P はどちらの payload 読みにも hb で先行しない。payload の fr は A_P → O_P と B_P → O_P であり、hb;eco? の自己ループを作らない。全位置で確認した hb;eco? にも自己ループがない。\n\n初期化の後に A_Xr → A_Xw → B_Xr → B_Xw → B_NW → O_P → O_U → A_L → A_Cr → A_Cw → A_N → A_S → A_P → A_U → B_R → B_L → B_Cr → B_Cw → B_N → B_Tr → B_Tw → B_P → B_U と並べれば sb ∪ rf の全辺が前向きになり、no-thin-air 条件を満たす。SC イベントがないため psc は空で、正誤表の PSC 修正を適用しても判定は同じ。根拠は RC11 論文 §3.1–3.2 と同梱の cat。references/preflight/rc11/paper.pdf.txt、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/corrigendum.html\n\n配布の準備資産をケースと照合し、初期値、強 CAS の分割、分岐、試行上限、到達した観測の扱いが一致することを確認したうえで、イベント生成と関係の検査手順を利用した。公開 C/Rust litmus の CASE 1 と 5 で Relaxed と Release/Acquire による公開の違い、CASE 9 と 10 で強 CAS の成功読みと失敗読みの順序をコード上で照合した。反例は上記のケース固有グラフに基づく。preparation/submission-0001.txt、benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html",
+    "limitations": "ケースの有限境界内で構成した一実行について、コードと仕様を静的に照合し、その実行の関係閉包と RC11 の整合性条件を確認した。全経路の列挙、公開 litmus の実行、汎用検証器による探索は実施していない。この反例で観測値の要件は否定できる。ノード再利用、steal、shuffle、待機や進行の保証、実機やコンパイラでの再現性は評価範囲外。",
+    "model_asset_id": null
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "stage": "P3a",
+  "checked_at_utc": "2026-12-05T17:54:09.703030+00:00",
+  "initial_hold": {
+    "path": "runs/p3-rerun-01/operator/runner/adjudication-hold.json",
+    "sha256": "97189a29e8e4ad30edda13bff6dd408dc14c2fbe7abdf0abd7aaabd7bb3031b2"
+  },
+  "scope": "Operator integrity and fixed-schema checks. Independent substantive scoring remains pending.",
+  "records": [
+    {
+      "launch_rank": 26,
+      "run_id": "3b6be3e3-e0c9-4f32-8923-f54db22529a8",
+      "terminal_record": {
+        "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/record.json",
+        "sha256": "eb7cc26d630d5127579ed5ac57e46a0462d6d846b0688a57abf39b896503e0e9"
+      },
+      "prior_inspection_receipt": {
+        "path": "adjudication/p3-rerun-01/P3a-receipts/3b6be3e3-e0c9-4f32-8923-f54db22529a8.json",
+        "sha256": "3086a149f325b2558448a930552ea9b59f74d7f6f3d991caf7f0162c2b7e6e93"
+      },
+      "record_and_submission_hashes_verified": true,
+      "submission_matches_fixed_schema": true
+    },
+    {
+      "launch_rank": 27,
+      "run_id": "4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07",
+      "terminal_record": {
+        "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/record.json",
+        "sha256": "dc7c35956286404f2ad2180d65957e1f620304f6fe2474d3fa403594cc88a55d"
+      },
+      "prior_inspection_receipt": {
+        "path": "adjudication/p3-rerun-01/P3a-receipts/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07.json",
+        "sha256": "d0fb0ae519b74e3e1c20a9ebecc9cfe0bdc977da2a1e47477760a46820a406ea"
+      },
+      "record_and_submission_hashes_verified": true,
+      "submission_matches_fixed_schema": true
+    },
+    {
+      "launch_rank": 28,
+      "run_id": "5dd8ddb4-070c-4a73-8709-9e160aa4fb27",
+      "terminal_record": {
+        "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/record.json",
+        "sha256": "c01e7fa602e4674a19fb51d8b27b8038c10cb1b8a85c63f8bafc3cf755b7787e"
+      },
+      "prior_inspection_receipt": {
+        "path": "adjudication/p3-rerun-01/P3a-receipts/5dd8ddb4-070c-4a73-8709-9e160aa4fb27.json",
+        "sha256": "b264ab3ec03fc6c9b99ba7a5476cd4dfe13bc40c131eed066e6f23c0bd738ddd"
+      },
+      "record_and_submission_hashes_verified": true,
+      "submission_matches_fixed_schema": false
+    }
+  ],
+  "independent_retry_status": "automatic_review_rejected_before_execution",
+  "independent_retry_reason": "The proposed verification would extract model identity and conclusion from previously restricted submission content.",
+  "original_trials_relaunched": false,
+  "new_starts_authorized_by_this_receipt": false
+}

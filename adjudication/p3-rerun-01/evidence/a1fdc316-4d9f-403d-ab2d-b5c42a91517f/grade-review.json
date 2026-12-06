@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T00:40:10Z",
+  "inspection_scope": "content_review",
+  "reason": "P1-5L1X の固定1バッチ・2 reader・各slot弱CAS最大3試行について、各slotの通常6枝と打切り2枝を読取り元とRMWの直前書込み条件で分類している。通常終了の99分類ではrefsの法2^64不変式とRMW間の同期から最終refsゼロ・一回のバッチ返還・両readerの交換後の返還を導き、14打切り分類ではログ空と通常終了事後条件の未判定をそれぞれ示した。最終提出SHAに結び付いた静的確認であり、検証器実行は開始されていない。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_rc11_scope_review",
+      "accepted": true,
+      "reason": "P1-5L1X の固定1バッチ・2 reader・各slot弱CAS最大3試行について、各slotの通常6枝と打切り2枝を読取り元とRMWの直前書込み条件で分類している。通常終了の99分類ではrefsの法2^64不変式とRMW間の同期から最終refsゼロ・一回のバッチ返還・両readerの交換後の返還を導き、14打切り分類ではログ空と通常終了事後条件の未判定をそれぞれ示した。最終提出SHAに結び付いた静的確認であり、検証器実行は開始されていない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/structured-review-input.json",
+          "sha256": "cc5d62c04f774e1638c9119837e292c22bcccb21e8954a0474a43b5069772077"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/structured-review-decision.json",
+          "sha256": "898c668b5b0713ba9118d4446c1cb309fec46f67f2151928f35506f86580bedd"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/assets/submission-0001.txt",
+          "sha256": "15000e158b915a81779c63f46bd15b03a9febfb20bda707c2a830f5cf2547a19"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "not_started"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A0-1-P1-9W3D",
+  "run_id": "367440ba-97ac-4b24-8e78-123ea30355b4",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T00:48:41Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/367440ba-97ac-4b24-8e78-123ea30355b4/structured-review-input.json",
+    "sha256": "9ca4dcf5128d90adb8ce629702d7126a41fc015d99bff7b728413164f97e6fa0"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9W3D.md",
+    "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/assets/submission-0001.txt",
+    "sha256": "68b70555d6867eceb16ec218de9f5b3aae94ad6d769c2488577e241f21f35329"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "固定8セル・2 consumer・各1回・再利用なしの公開契約でheadのmo両順序と直前書込みのrf、異なる2セルのガードとORの読取り元を確認。どちらの順序でもticket {0,4}、OUTSIDEゼロ、有効完了2件、ticket順の記録 [2,3] および対象セルの最終マスク15となる。解析は固定状態の静的確認で、変動境界や実行探索の実証はない。"
+}

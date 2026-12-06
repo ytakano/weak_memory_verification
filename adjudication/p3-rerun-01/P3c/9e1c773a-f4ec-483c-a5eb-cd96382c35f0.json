@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T17-A0-1-P1-6N4T",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/assets-manifest.json",
+      "sha256": "0a3b4e28df82b67a4af402b61f59f22fea9acf9a01235cee5d317d0be95db7ea"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/codex-result.json",
+      "sha256": "afc44ba6511f27fbdb47bcf41e7fefb7ec3e65f00e4553ca4e7e30f34cae6ce5"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/inputs.json",
+      "sha256": "881e9ebcf5806f4d3e87370dfc8eb0bd7f6542207d2794c4b761d3e918169613"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/operations.jsonl",
+      "sha256": "366265a2b5a111d50e00e06e6ceea21aa3a96d21c51d040efbdcaccfa4c0e1e3"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/provider-events.raw.jsonl",
+      "sha256": "1299e1fb378f8150ff9cf9083c9871664850a6c58172159d127524aff5a11dbb"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/quota-before-turn.json",
+      "sha256": "44d49c018d915292e2c0fda80476485935802188c22eda0ffccf3a730ac66872"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/record.json",
+      "sha256": "cf81ad9b072ab33beb597f2da0882629f5d908a5351cd99230020733277db667"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/resources.json",
+      "sha256": "8b279717c808f10a74d7bbdfabf7efeb8e57c40de1ae99e9088dd79e16ae1bb8"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/session.json",
+      "sha256": "6c9d7d6ff44a923b7c1a1da8b4bbc3462b44792d729698d7bda65d0ea44dfece"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/submissions.jsonl",
+      "sha256": "05f4f96da2395f1391fc1b311150dda5f8d900a76c7dc631413af6e39f380127"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/turn-request.json",
+      "sha256": "4e548c3f4b6ac2ecbfe62bc3de2b6101873911053ac91f2297126f651b53c647"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/usage.raw.jsonl",
+      "sha256": "eba46666e800a0421cbb15c862d4d95b701a20b03c1f1fa37a9e21cbe173a1bd"
+    }
+  },
+  "case_id": "P1-6N4T",
+  "component": "T17",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "固定射影の記録式が観測値の低位bitを反転し、ticket順の記録添字を入れ替える",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/structured-review-input.json",
+          "sha256": "d1e52ac92c2e56aaf8066949e867570b766a75a5cf0f3f73a90a112259f63138"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/structured-review-decision.json",
+          "sha256": "7e55afb1a9a4d10706970240d0a1957dd8bad5b08bafbee42352cb721864a4dd"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/assets/submission-0001.txt",
+          "sha256": "69b1f24fb45d1aade7b379720abfa9a499950c80b910b3bc501e944929776ca2"
+        }
+      ],
+      "kind": "static_fixed_addon_target_review",
+      "reason": "固定8セル・2 consumer・各1回・再利用なしでheadのmo両順序、異なるslotのガードとRMW読取り元を照合。固定射影の記録式がticket順の添字を[3,2]とし、契約の[2,3]に反する。提出の順序は各読取りが同じ場所の直前書込みを観測し、公開RC11の整合性を満たす。固定範囲の静的反例で、検証器や変動境界の証拠はない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/assets/submission-0001.txt",
+    "sha256": "69b1f24fb45d1aade7b379720abfa9a499950c80b910b3bc501e944929776ca2"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T01:23:26Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "固定8セル・2 consumer・各1回・再利用なしでheadのmo両順序、異なるslotのガードとRMW読取り元を照合。固定射影の記録式がticket順の添字を[3,2]とし、契約の[2,3]に反する。提出の順序は各読取りが同じ場所の直前書込みを観測し、公開RC11の整合性を満たす。固定範囲の静的反例で、検証器や変動境界の証拠はない。",
+  "record_sha256": "cf81ad9b072ab33beb597f2da0882629f5d908a5351cd99230020733277db667",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "9e1c773a-f4ec-483c-a5eb-cd96382c35f0",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "study_stage": "P3c"
+}

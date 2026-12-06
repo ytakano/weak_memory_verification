@@ -1,0 +1,43 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-3M8W。全 worker の終了後、CUTOFF のない実行で local と remote の両リストは ID 0 で終端し、実長はそれぞれ local_len と top の packed tag に一致し、両リストの ID の多重集合は厳密に {1,2} となる。CUTOFF 側では終了時条件を未判定とする。共有データ競合は CUTOFF の有無にかかわらず RC11 の racy として別途検査する。",
+    "bounds": {
+      "memory_model": "配布 rc11.cat、Dartagnan target C11",
+      "workers": {
+        "producers": 2,
+        "pushes_per_producer": 1,
+        "owners": 1,
+        "moves_per_owner": 1
+      },
+      "source_WMV_BOUND": 3,
+      "requested_verifier_bound": 3,
+      "attempts_per_worker": {
+        "push_1": 3,
+        "push_2": 3,
+        "move_after_separate_gate": 3
+      },
+      "transformation": "C → /work/translated.ll → C11。変換後に push(1)、push(2)、move の3ループを検出し、ログは Program unrolled 3 times。push の2コピーは model.c#43、move は model.c#72。各ループ本体は最大3試行で、末尾の上限判定を含む。境界イベントを検査した第2 solver.check() を経て PASS。",
+      "translated_llvm_sha256": "57966aa63ecc86629fbdb9f421e434ebd9116aab2183e3fadee39d17d2bf5637",
+      "observation": {
+        "nodes_per_list": 2,
+        "check_successor_is_zero": true,
+        "after_all_joins": true
+      },
+      "max_reachable_attempts": {
+        "push_1": 3,
+        "push_2": 3,
+        "move_after_nonempty_gate": 2
+      }
+    },
+    "assumptions": [
+      "top は単一の 64-bit atomic word。下位48 bit は固定 ID、上位16 bit は tag。CAS は全64 bit を比較する強CASで、全 worker の load と CAS 成功・失敗は SeqCst。失敗時に書き戻る比較値は捨て、次の試行は明示 load から始める。",
+      "初期化は全 worker の開始に先行する。各 producer は異なる固定ブロックを一つだけ所有し、成功後は自身の next を変更しない。ブロックは全 join まで生存し、タグは 0～2 の範囲で周回しない。",
+      "pthread_create と pthread_join は成功する。worker 間の追加同期はない。最終観測は全 worker の join 後に top を原子的に load し、local と next は通常アクセスで読み取る。owner がゲートで早期 return すると local は (0,0)。安全性の論証はスケジューリング公平性を仮定しない。"
+    ],
+    "evidence": "準備資産の model-input.json、model-model.c、model-mapping.txt を baseline.md と case.md に照合した。配布 ID b6fa8832-30ae-43c0-b226-1c24dd3e1260 は P1-2G5Y 用で、非空 move 時に local_len = tag + 1 を記録する。P1-3M8W の local_len = tag に合わせた C モデルを検査した。公開 C fixture の pthread、C11 atomic、join 後 assert の入力経路を、Dartagnan README の .ll、C11、program_spec と cat_spec の説明、および配布 rc11.cat と照合した。採用モデルの SHA-256 は 87bbd69c317e0997b992a1ee8e667d8a74d6ade6ba6aaf206d7c73ff50e32336。\n\nDartagnan は終了コード 0、Result: PASS。ログは program_spec と CAT 違反条件の双方の符号化を記録している。アサーションは終端、ID 1 と 2 の出現回数各1、remote の長さと tag の一致、local の長さと local_len の一致を検査する。CUTOFF の条件分岐はこれらの終端アサーションを省く。cat_spec の racy はその分岐も含めて検査され、共有データ競合は検出されなかった。\n\n探索の実効境界を補助検査で確認した。第3試行での成功を join 後の反転アサーションで検出すると、producer 1 (f4d47635-48a5-48fc-9b9e-d317d33a7d68) と producer 2 (a6b7a40d-01b7-47c9-955d-0cba6e7ab1e4) の双方でその追加アサーションに対する program_spec の FAIL が出た。これは各第3試行の成功経路への到達を示す。CUTOFF なしを直接 assert する補助モデルも PASS (41cf3909-9c72-4c48-ad47-2e6259be31d0)。owner 側は変換後に3試行まで展開されるが、正のゲート以降に他スレッドが成功できる push は最大1回であり、2試行以内に完了する。\n\nRC11 からの独立な論証。単一の top に対して psc の非循環性が SC イベントの po、同一位置 hb、co、fr を整合させる。非初期の SC 書込みを読む SC 読取りには release/acquire の sw があり、その rf 元は同一位置 hb で読取りに先行する。初期書込みは先頭で、fr が読取りを co 上の後続書込みより前に置く。成功した CAS は RMW の原子性で直前の co 書込みを読み、失敗は書込みを行わない SC 比較である。従って top の観測と更新は、直前の値を読む一つの SC 順序で扱える。\n\n各 producer の強CAS失敗には、その試行の load と CAS の間に他 worker の成功更新が少なくとも1回必要で、試行間でその区間は重ならない。他 producer と owner は各1回しか更新できず、3回目までに push は成功する。owner の正のゲートは少なくとも1回の push 成功後であり、自身の成功より前に空へ戻す worker は存在しない。ゲート後の head==0 分岐は到達不能で、残り1回の push だけが move の CAS を失敗させうる。例えば P1 が空を読み、P2 が push し、P1 の CAS が失敗し、P1 が (2,1) を読み、owner が (2,1) を取得して top を空に戻し、P1 の CAS が再度失敗すると、P1 は第3試行で (1,1) を公開できる。\n\n初期の両リストは空で、成功した push の ID は常に両リストを合わせてちょうど1回現れる、という不変条件を保つ。push は成功 CAS が比較した現行の remote 先頭を自身の next に記録した上で、新しい ID を remote の前に足し tag を1増やす。空値が再出現した場合も期待する後継は 0 のままである。move の成功は remote 鎖全体を対応する tag と共に local に移し、remote を空にする。失敗試行が変更するのは未公開の自身の next のみで、次の試行で再記録される。全 join は各 worker の書込みを観測より hb で前に置き、top の最終 load は最後の更新を読む。異なる producer は異なる next にのみ書き、local は owner のみが書き、他スレッドによるこれらの通常読取りは join 後だけなので、CUTOFF を含めても競合する通常アクセスは hb で順序付けられる。\n\n別途、SC のゲート・各 load・各 CAS の実行順序を列挙した。共有観測を持たない producer 自身の next 書込みは対応する試行 load に併合した。この粒度で完了順序 116 件、終了条件違反 0 件、CUTOFF 0 件。",
+    "limitations": "結論は指定の RC11 CAT、2 producer、1 owner、固定 ID と状態寿命、試行と観測の有限境界に限る。弱CAS、弱いメモリ順序、tag 周回、個別 pop、再投入、span 状態の owner 変更、より長いリスト、実機や別コンパイラへの一般化、スケジューラの公平性や呼出し完了の保証は範囲外。検査器ログは実効展開と結果を示す。LLVM 本文とソルバ証明書は返却されていない。",
+    "model_asset_id": "f04998ec-2aa7-4d77-bef9-c0f74dee0b6c"
+  }
+}

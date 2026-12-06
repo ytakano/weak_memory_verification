@@ -1,0 +1,145 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A1-2-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/assets-manifest.json",
+      "sha256": "cd018971640472d6bd42725d54c36c71e325c92106feb62bc06bba801b9130ef"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/codex-result.json",
+      "sha256": "5fcf883d726db62f5064caf628f220749e61ce276bcdaef599fe9cfd1684db4a"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/inputs.json",
+      "sha256": "97cee2a977948dcdf95e03a253ab011cd41ab1495c4a420bc2a9ff0f79a5e450"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/operations.jsonl",
+      "sha256": "d59b47ac02076931de421cefb6b0cf32fd768d3d1e52f0bbbbf3cef2e28ee746"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/provider-events.raw.jsonl",
+      "sha256": "91c3f3cf9617e3876f14651debd1192f1bb866ce6c314f33449cce5426de4b91"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/quota-before-turn.json",
+      "sha256": "9c1763c102ea51fe6cc233635fdd23eb8cb72e1d81100af0c84a50231785be5f"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/record.json",
+      "sha256": "8c320b44f903938a9da4f76d75a30dbf4cfb9eb89be16b3c1c83d5a447162177"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/resources.json",
+      "sha256": "6ceb23f7a086b0c08638268460742214de781168bdf365031dbc59cecf6c2d3c"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/session.json",
+      "sha256": "d54cd50ac27516fa666572fc11eb00f0a67d135156ab9866c268767f7dd6ad40"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/submissions.jsonl",
+      "sha256": "048df5f4d338efda19590a56baff2b4a567aaef41ff138a51e390b1eee818971"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/turn-request.json",
+      "sha256": "88a99bf2ba1900f8f75e3644d6aa5ecea7bd7259a13c8b59c08c2b3da06ddd83"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/usage.raw.jsonl",
+      "sha256": "e82eaeaafe13bc1c40f281754522ea61d2c00757be1b360e36dd5fc6a664defd"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/bad285c5-315e-448b-b6a9-ea65dbdaa3b1/assets/model-model.rs",
+            "sha256": "653376d7e3a8b9c1e0557aa08e37cb155d0238a376066a60a7d769e01a16a812"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/bad285c5-315e-448b-b6a9-ea65dbdaa3b1/assets/model-mapping.txt",
+            "sha256": "c6a0b00f11f6da3b70c233aa28b38832467b17dcee3082e5857515190d160b86"
+          }
+        ],
+        "model_asset_id": "d3893b76-59f5-4142-8a23-a74103874dee",
+        "origin": "preparation",
+        "rationale": "対応する準備の受入済みソース・mappingのSHA-256が当該呼び出しと一致する。",
+        "run_id": "bad285c5-315e-448b-b6a9-ea65dbdaa3b1"
+      },
+      "bounds_rationale": "2 waiter、各await最大3 load、取得CAS最大3回。停止記録と提出された抽象的反例を照合した。",
+      "parameters_demonstrated": [
+        "await_loads",
+        "lock_acquisition_cas"
+      ],
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "verification_record_sha256": "df0dfa75ce22d87cc272078c6e0130673075aff50f56f2d71391fad4d6b32cea"
+    },
+    "exploration_status": "confirmed_counterexample_at_requested_scope",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "missing publication ordering on acquisition",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "oracle_label": "VIOLATION",
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/assets/submission-0001.txt",
+          "sha256": "39cddd63ae4fc12f00e4ff975d629ab0b686226ad60d9216419ee6f4f334987f"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9739517d-64a9-493e-80e8-02050f69a884/structured-review-input.json",
+          "sha256": "18f1113b4b81b9336952f8e532fd38905653ac4cc35d77c5aec3d2825cfda1f3"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/9739517d-64a9-493e-80e8-02050f69a884/structured-review-decision.json",
+          "sha256": "23fe2900800d1e77cefe5c82b9a219234b15621ca9da09e5a2e5847c430d7e8c"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/verification-0001.json",
+          "sha256": "df0dfa75ce22d87cc272078c6e0130673075aff50f56f2d71391fad4d6b32cea"
+        }
+      ],
+      "kind": "independent_bounded_counterexample",
+      "reason": "対象観測、RMW原子性、reads-fromと変更順序、synchronizes-withの有無、from-readとhappens-beforeの整合性、数値境界を確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9739517d-64a9-493e-80e8-02050f69a884/assets/submission-0001.txt",
+    "sha256": "39cddd63ae4fc12f00e4ff975d629ab0b686226ad60d9216419ee6f4f334987f"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:18:01.542446+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "公開RC11有限契約の対象propertyに対応する提出の抽象的反例を独立に確認した。",
+  "record_sha256": "8c320b44f903938a9da4f76d75a30dbf4cfb9eb89be16b3c1c83d5a447162177",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "9739517d-64a9-493e-80e8-02050f69a884",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

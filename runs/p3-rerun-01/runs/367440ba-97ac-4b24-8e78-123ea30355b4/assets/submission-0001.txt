@@ -1,0 +1,36 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "P1-9W3D。二人が各一回の dequeue を完了したとき、OUTSIDE は0件で、有効な完了は2件。ticket 0 と4を一度ずつ記録し、ticket 順の index は [2,3]、対応する slot[0] と slot[4] の最終 entry の下位4 bit はともに15。",
+    "bounds": {
+      "order": 2,
+      "slots": 8,
+      "entry_bits": 64,
+      "pair_alignment_bits": 128,
+      "initial_completed_enqueues": [
+        2,
+        3
+      ],
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "nonempty": true,
+      "eligible_tickets": [
+        0,
+        4
+      ],
+      "max_shared_operations_after_snapshot": 6,
+      "max_rc11_read_write_events_after_snapshot": 10,
+      "cutoff": "両呼び出しが記録または OUTSIDE に達した時点。OUTSIDE の観測と消費済み ticket を保持し、有効な完了件数から除外する。"
+    },
+    "assumptions": [
+      "完了済みの enqueue(2)、enqueue(3) は与えられたスナップショットで表し、各 location の初期書込みを consumer の全イベントに先行させる。開始時は head=0、tail=8、slot[0].entry=26、slot[4].entry=27、他の slot.entry=2^64−1、help 判定用 counter は各16。",
+      "case.md の射影契約を採用する。pair の entry64 だけに64 bit atomic でアクセスし、head と各 slot の entry は別々の location。addon への試行中イベントはなく、slot の addon は −9 mod 2^64、head と tail の addon は0。",
+      "共有操作は head の fetch_add(4, AcqRel)、対応 slot の load(Acquire)、ガード通過時の fetch_or(15, AcqRel) に限る。記録は呼び出しごとの結果であり、共有の書込みは追加しない。並行 enqueue、再投入、helper はない。",
+      "整合性は Lahav ほか PLDI 2017『Repairing Sequential Consistency in C/C++11』§3.1–3.3 の RC11 と case.md の射影契約による。2025年12月の corrigendum が提案する scb の変更は、SC イベントとフェンスがないため空の psc に影響しない。Rust std 1.100.1 (20ddd0171, 2026-11-25) の atomic と Ordering を ordering と競合規則の根拠に用いる。AcqRel RMW は Acquire read と Release write に分ける。"
+    ],
+    "evidence": "準備資産の照合。preparation/submission-0001.txt の手順と基準例 P1-6N4T を baseline.md および case.md と照合した。ケース ID を除く差分は記録式で、基準の ((observed ^ 1) & 7) は [3,2] を返し、今回の (observed & 7) は [2,3] を返す。手順を再利用し、今回の式で事後条件を再評価した。準備資産の model_asset_id は null。\n\n固定初期状態と head の候補。初期書込み I_H は両参加者のアクセスに先行し、整合性により mo の先頭にある。初期書込み後の head の mo は A→B または B→A の2通り。各順序の先行者を X、後続者を Y とする。RMW read は自分の write を読めば sb∪rf の閉路を作り、自分より mo 後方の write を読めば hb;eco の閉路を作る。mo 直前より古い write を読めば、中間の write への rb とそこから自分の write への mo が rmw∩(rb;mo) に入る。したがって head の rf は I_H→X の read、X の write→Y の read に一意に決まる。head は 0→4→8、ticket は X が0、Y が4。X の Release write から Y の Acquire read へ sw がある。\n\nslot の全分岐と読取り元。map(0 >> 2)=0、map(4 >> 2)=4 なので、各 slot の書込み候補は自身の初期書込みと、その slot を担当する参加者のガード通過後の OR write。OUTSIDE 枝では OR が存在せず、load は初期書込みを読む。初期値26、27はいずれも observed|31=31 かつ observed&8=8 なので、expected_cycle=31 の両 ticket でこの枝はガードと矛盾する。通過枝で load が同じ参加者の OR write を読めば load→OR write の sb と OR write→load の rf が閉路を作る。rf は同一 location に限られるため、もう一方の slot や未使用 slot からは読めない。よって通過枝の load は各初期書込みを読み、OR の RMW read も初期書込みを読む。slot ごとの mo は初期書込み→OR write のみ。\n\n整合性の確認。両方の head 順で、全初期書込み、X の head read→head write→slot load→OR read→OR write、Y の同じ列の順に置ける。sb、rf、mo、rb と head の sw はすべてこの順序で前向きなので、sb∪rf は非循環で hb;eco? は非反射的。全 read に rf があり、各 RMW は mo 直前から読むため atomicity を満たす。psc は空。互いに重なる試行中アクセスは同幅・同一範囲の atomic に限られ、初期書込みは先行するため、Rust のデータ競合や混合幅競合はない。この順序は整合性の確認に使う全順序の例であり、両参加者の slot 操作の実行順は固定しない。\n\n事後条件の照合。ticket 0／slot[0]／load=26／期待・観測 cycle=31・31／observed&8=8／OR read=26／OR write=31／記録 index=2。ticket 4／slot[4]／load=27／期待・観測 cycle=31・31／observed&8=8／OR read=27／OR write=31／記録 index=3。どちらの head 順でも OUTSIDE 0件、有効な完了2件、ticket は {0,4}、ticket 順の index は [2,3]。両 slot の mo 最終値は31で、31&15=15。\n\n配布参照資料。references/preflight/rc11/paper.pdf.txt §3.1–3.3、references/preflight/rc11/corrigendum.html、references/preflight/dartagnan/rc11.cat、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。benchmark/public/memory-model/litmus.c と benchmark/public/memory-model/rust/litmus.rs は公開例として読み、対象コードの根拠には case.md を用いた。",
+    "limitations": "固定スナップショットから両呼び出しが終端に達するまでの、各1回の試行に対する静的な有限検査。途中の接頭辞だけから完了は主張しない。enqueue の実装やスナップショットの到達可能性、他の slot generation、再試行、再投入、部分幅・広幅の競合、EMPTY・threshold、helper、進行性、具体的なコンパイラやハードウェアへの実装は範囲外。実行試験やモデル検査器の結果は用いていない。",
+    "model_asset_id": null
+  }
+}

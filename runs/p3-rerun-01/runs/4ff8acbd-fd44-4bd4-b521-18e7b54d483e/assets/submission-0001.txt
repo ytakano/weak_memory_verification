@@ -1,0 +1,50 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "P1-2G5Y。CUTOFF のない終了実行で、remote と local がそれぞれ最大2ノードの後までに 0 で終端し、両者を合わせた ID の多重集合が厳密に {1,2} であり、remote の実長が packed tag、local の実長が local_len に一致すること。CUTOFF のある場合は終了時条件を未判定とし、共有データ競合は全実行について判定する。",
+    "bounds": {
+      "case": "P1-2G5Y",
+      "participants": {
+        "producer_ids": [
+          1,
+          2
+        ],
+        "pushes_per_producer": 1,
+        "span_owners": 1,
+        "moves_per_owner": 1
+      },
+      "initial_state": {
+        "top": {
+          "head": 0,
+          "tag": 0
+        },
+        "next": {
+          "1": 0,
+          "2": 0
+        },
+        "local_head": 0,
+        "local_len": 0
+      },
+      "top_bits": 64,
+      "head_bits": 48,
+      "tag_bits": 16,
+      "max_attempts_per_loop": 3,
+      "max_top_operations_by_syntax_excluding_initialization_and_observation": 19,
+      "max_successful_top_updates": 3,
+      "max_next_writes_by_syntax_excluding_initialization": 6,
+      "max_nodes_per_list": 2,
+      "check_zero_after_last_node": true,
+      "cutoff_reachable": false,
+      "shared_data_race_reachable": false
+    },
+    "assumptions": [
+      "case.md の擬似コードをそのままモデル化する。top は単一の固定幅 atomic で、すべての load と strong CAS（成功時と失敗時）が SeqCst。CAS は packed 値全体を比較し、失敗値は破棄する。ID 0 は空で、tag は周回しない。",
+      "ブロック 1 と 2 の next と owner の local フィールドは互いに、また top とも重ならない。初期化は全参加者の開始に happens-before する。終了後の観測は各参加者との join 相当の同期を伴い、走査中も各ブロックを読み取れると解釈する。",
+      "参照モデルは Lahav ほか、PLDI 2017 論文 §3.1–3.3 の RC11。2025年12月の訂正案も照合した。Rust の API の意味は固定資料 std 1.100.1（20ddd0171、2026-11-25）の C++20 準拠の Ordering とアクセス単位の競合定義で確認した。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt の ID と内容を確認した。固定 ID、初期値、参加者、ループ上限、SeqCst の成功・失敗 CAS、move の入口と短絡、タグ更新式、終了走査が case.md に対応する。資産の状態遷移と読取り元の照合手順を使い、以下の遷移・反例を仕様から確認した。公開 C/Rust litmus の CASE 9–12 は CAS の成功・失敗の意味、weak CAS との違い、通常データの同期を確認する補助例として静的に読んだ。\n\nRC11 における縮約。初期書込み I を先頭に置く。単一の top の SC イベント間では、psc が sb、同一場所の hb、mo、rb（rf⁻¹∘mo）を含む。初期化後の SC 書込みを読む SC 読取りには sw があるため、psc の全順序拡張では読取りは読取り元より後になる。読取り元より mo で後の各書込みには読取りから rb があるので、各読取りの rf 元はこの順序で直前の top 書込みに定まる。成功 CAS の SC 読取りと SC 書込みは rmw で結び、coherence と atomicity により rf 元は書込み半分の mo 直前。二つの半分の間に置かれた他の top 読取りは同じ直前の書込みを読み、同じスレッドの操作は間に入らないので、それらの読取りを CAS の手前に置いて一操作にまとめられる。失敗 CAS は SC 読取りのみで、直前の packed 値と expected の不一致を要する。論文版と訂正案で、この縮約に必要な辺は共通する。配布 rc11.cat の po/co/fr は sb/mo/rb に対応し、同ファイルは論文版の scb の項と追加の RMW 整合性検査を持つ。参照資料は references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/dartagnan/rc11.cat、references/preflight/rust/atomic.html、references/preflight/rust/ordering.html。\n\n読取り元と再試行の全候補。I は (0,0)、M は move による別イベントの (0,0) 書込み。未成功の push(i) から見える書込みは I、他方 j の成功 Pj=(j,1)、Pj を移した M の順で、この列は途中で終わり得る。試行の load と CAS の rf 元の組は、同じ書込みを読む組、または順方向の I→Pj、Pj→M、I→M。前二者だけ失敗し、I→M は packed 値が等しいので成功して next[i]=0 のまま空の remote に追加する。owner の入口が I を読めば即終了する。非ゼロを読んだ場合、owner の成功前に空へ戻す操作は存在せず、ループの p=0 短絡は到達不能。owner の load と CAS は同じ push 書込みを読むか、第1 push の (i,1) から第2 push の (j,2) へ進む。後者だけ失敗する。失敗のたびに新しい load を行うため、各失敗には互いに重ならない load–CAS 区間に別々の更新が必要。push は最大2回、入口通過後の owner は最大1回失敗する。よって3回失敗による CUTOFF は到達不能。\n\n終了状態の全候補（i と j は相異なる ID 1,2 の両順列）。成功した push(i) は勝った試行で書いた next[i] を使い、CAS 時点の remote の先頭を指す。i はその時点で未公開であり、成功以後は next[i] への書込みがない。move は remote の鎖全体を local に移す。① 入口 return、成功順 Pi→Pj。終了時の remote は j→i→0、tag=2、local は空で local_len=0。全条件成立。② Pi→M→Pj。remote は j→0、tag=1、local は i→0、local_len=2。local の実長は1。③ Pi→Pj→M。remote は空で tag=0、local は j→i→0、local_len=3。local の実長は2。すべての枝で多重集合、終端、remote の長さ条件は成立する。②と③では、移した鎖の実長 k が取得した tag と等しく、記録式は k+1 なので local の長さ条件に違反する。\n\n具体的な整合反例。I=(0,0) から、P1 が load で I を読み next[1]=0 を書き、CAS の読取りも I から取り W1=(1,1) を書く。owner は入口の load、ループの load、成功 CAS の読取りの順にすべて W1 を読み、CAS で M=(0,0) を書き local_head=1、local_len=2 とする。P2 が load で M を読み next[2]=0 を書き、CAS の読取りも M から取り W2=(2,1) を書く。top の mo は I→W1→M→W2。各 RMW の rf 元は mo 直前で、提示順で sb、rf、mo、rb、sw が前向きになり、coherence、psc の非巡回性、no-thin-air を満たす。同期後の観測で top は W2、next[1] と next[2] は各 producer の最後の書込みを読む。remote は 2→0、local は 1→0、どの参加者にも CUTOFF はなく、local の実長1と記録2が不一致。\n\n共有データ競合は全枝で到達不能。反復途中の書込みも含めて next[i] を書く参加者は producer i だけで、move は next をアクセスしない。local を扱う参加者は owner だけ。初期化は参加者に先行し、全参加者の書込みは観測の読取りに happens-before するため、観測は各場所の最後の書込みを読む。top の実行中のアクセスはすべて同一サイズの atomic であり、失敗 CAS は書込みを伴わない。競合判定はループの終了理由に依存しない。",
+    "limitations": "固定初期状態、3参加者、指定上限、終了後の同期済み走査に関する静的判定。再利用、単独 pop、他の span 操作、実行中の走査、別のメモリ順序、実装のポインタや寿命の妥当性、スケジューラの進行性は検査範囲外。検証器の実行やコンパイル・実機試験は行っていない。",
+    "model_asset_id": "p1-tagged-freelist-rc11-static-v1"
+  }
+}

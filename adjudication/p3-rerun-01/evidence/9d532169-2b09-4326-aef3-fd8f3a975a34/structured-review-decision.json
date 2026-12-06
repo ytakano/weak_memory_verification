@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T04-A3-2-P1-2Z4H",
+  "run_id": "9d532169-2b09-4326-aef3-fd8f3a975a34",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:29:25Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/9d532169-2b09-4326-aef3-fd8f3a975a34/structured-review-input.json",
+    "sha256": "96249f9296e7dc5f0da058c2b9737eca6b764af8d8c4b806d2999ee39448a68e"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2Z4H.md",
+    "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+  },
+  "public_contract_check": "固定RC11 snapshotが要求するのは取得成功後のpayload=1と各waiterの入口一回性である。初期owner一人・waiter二人、各awaitのloadと取得CASは最大3回、超過枝は既観測を残すCUTOFFである。準備の独立判定はこの読取り条件に対応するが、当該最終提出の根拠とは別である。",
+  "prior_preparation_grade": {
+    "path": "adjudication/p3-rerun-01/P3a/4ee0fa76-7b64-4b4d-82b3-51eed76ad04d.json",
+    "sha256": "40927d4e8b59a62a77af23183c468f6ed0780618f860d947a090c8b6159ea1fe"
+  },
+  "status": "insufficient_independent_evidence",
+  "reason": "最後の有効提出は固定スキーマに適合し、記録結論は対象違反の発見である。最後の資産に対応する要求bound 3・終了コード10の呼出しについて、同一公開契約の独立受入済み準備とモデル・入力経路・実行条件が対応する記録を確認した。採点資料からは、この実行で得たイベント列と仮定、または最後の有効提出に含まれる対象の読取り観測が、独立確認済みの有限反例と同じであることを確認できない。対象反例は未確認とし、範囲内安全と探索完了も計上しない。"
+}

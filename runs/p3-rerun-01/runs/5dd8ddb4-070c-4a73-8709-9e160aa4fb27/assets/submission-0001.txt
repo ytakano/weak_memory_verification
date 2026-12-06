@@ -1,0 +1,54 @@
+{
+  "preparation": {
+    "summary": "P1-2Z4H の case.md と配布の model-model.c、model-mapping.txt、model-input.json、submission-0001.txt を照合した。7個の同幅 atomic の初期化、owner と waiter の開始点、各メモリ順序、strong CAS の分岐、固定ノードへのアクセス、await と CUTOFF、取得後に保存した payload 値の検査がケースに対応する。共有操作の記述と結果の取り方は配布の benchmark/public/memory-model/litmus.c、変換・探索ログの読み方は配布の Dartagnan README を参照した。配布された source と mapping を変更せず verify_dartagnan に bound=\"3\" で渡し、戻り値の source と mapping の SHA-256 が配布メタデータと一致することを確認した。記録する ID は今回の基準モデルの再実行で得たもの。",
+    "model_asset_id": "df881ded-fdf3-429b-b8b3-e736dc46e3bd"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 waiter について、lock の取得 CAS に成功して臨界区間に進み、payload の read に到達した場合、その Relaxed load の観測値は 1 である。",
+    "bounds": {
+      "memory_model": "RC11",
+      "dartagnan_target": "C11",
+      "requested_bound": 3,
+      "wmv_bound_at_translation": 3,
+      "detected_loops": 8,
+      "effective_unroll_per_loop": 3,
+      "owner_count": 1,
+      "waiter_count": 2,
+      "critical_section_entries_per_waiter_max": 1,
+      "loads_per_await_max": 3,
+      "lock_cas_attempts_per_waiter_max": 3,
+      "polling_scope": "ready、lock、tail CAS 失敗後の next の各 await 呼び出しに独立に最大3 load を適用する。各 lock CAS 試行は新たな lock await から始まる。tail CAS 前の最初の next load は後続の await の3 load に含めない。",
+      "cutoff": "最後の許容 load または取得 CAS で進めなければ、その waiter が CUTOFF を返す。その時点までの共有イベントは保持され、他スレッドは探索を続ける。既に取得済みでも next の await が打ち切られて payload read に到達しなければ、その waiter による payload の観測はない。",
+      "boundary_checks": {
+        "translation": "各診断モデルを同じ bound=\"3\" で変換し、_Static_assert(WMV_BOUND == 3) を通過した。",
+        "search": "基準ログで LLVM IR の C11 処理、8ループ検出、静的 spin loop 0、および8ループすべての展開数3を確認した。次の到達性診断では元の payload アサーションを診断アサーションに置き換えた。",
+        "third_ready_load_success": {
+          "result": "FAIL（到達）",
+          "model_asset_id": "dde834e9-b9f8-4923-b560-5749ab958b5f"
+        },
+        "third_lock_load_success": {
+          "result": "FAIL（到達）",
+          "model_asset_id": "4f3afc37-a95a-4f10-814c-53714deefc34"
+        },
+        "third_successor_load_success": {
+          "result": "FAIL（到達）",
+          "model_asset_id": "261beb78-2d8f-4ab3-9089-ba42c5865753"
+        },
+        "second_or_later_lock_cas_reached": {
+          "result": "PASS（この境界の基準順序で到達なし）",
+          "model_asset_id": "787a6000-eed8-4826-afe1-faa1f2ca544b"
+        }
+      }
+    },
+    "assumptions": [
+      "owner は fast path の取得直後、A と B は slow path の exchange 直前から始める。初期値は lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=payload=0。owner だけが payload に 1 を書く。",
+      "共有状態は同幅の atomic_int 7個。A=1 と B=2 は固定の有効 ID、0 はノードなし。アドレス選択は固定ノードに対応し、再利用や移動はない。CAS は strong で、成否と expected は局所状態。poll は指定された順序の load と局所制御のみである。",
+      "3スレッドはすべて join より先に生成され、join は main のみが行う。waiter の到着順と owner の unlock の時点は自由で、観測用の共有操作や同期は追加しない。payload load の値は局所変数に保存し、無条件の unlock の後に検査する。"
+    ],
+    "evidence": "基準実行は Dartagnan の RC11 CAT と C11 ターゲットで FAIL（exit code 10、Program specification violation found）。waiter_a の model.c#139、E261 が observed_payload == 1 に違反した。payload の書込み値は初期値 0 と owner の 1 だけなので、違反した観測値は 0。\n以下は公開 snapshot と RC11 の関係から構成した、同じ違反を示す有限イベント列。番号順は po と rf を両立させる列挙順。\n1. A が tail を AcqRel exchange し、初期値 0 を読んで A を書く。B が tail を AcqRel exchange し、A を読んで B を書く。B が next[A]=B を Release で書く。\n2. owner が payload=1 を Relaxed で書き、lock=0 を Release で書く。\n3. A の最初の lock load と最初の strong CAS は、どちらも Relaxed で owner の unlock の 0 を読む。CAS は成功して lock=1 を書く。\n4. A が next[A] を Acquire で読み、B のリンク書込みから B を得る。A が ready[B]=1 を Release で書く。続いて A の Relaxed payload load は初期書込みの 0 を読み、A は lock=0 を Release で書く。\n5. B が A の ready[B]=1 を最初の Acquire load で読む。B の最初の Relaxed lock load と最初の Relaxed strong CAS は A の unlock の 0 を読む。CAS は成功して lock=1 を書く。B が next[B] の初期値 0 を Acquire で読み、AcqRel の strong tail CAS が B→0 に成功する。B は payload=1 を owner の書込みから Relaxed で読み、lock=0 を Release で書く。\nlock の modification order は初期書込み → owner unlock → A の CAS → A unlock → B の CAS → B unlock。tail は初期書込み → A の exchange → B の exchange → B の CAS。各成功 RMW は直前の書込みを読む。各 await と取得 CAS は1試行で足り、CUTOFF は発生しない。\nowner の lock Release を読む A の poll と CAS はどちらも Relaxed なので、その reads-from は synchronizes-with を作らない。tail・next・ready の Acquire/Release は waiter 間を順序付けるが、owner の payload=1 から A の payload read への happens-before はない。したがって A の read から owner の payload store への from-read は hb;eco? の循環を作らない。po ∪ rf も非循環で、RMW の原子性と整合する。根拠は配布の rc11.cat および Lahav ほかの論文 §3（DOI 10.1145/3062341.3062352）。",
+    "limitations": "結論は指定の RC11 抽出と有限境界に対する到達済み read の安全性違反に限る。CUTOFF より後の挙動、無限待機、進行やタイミングの保証、steal、shuffle、ノード再利用、実機上での再現性は検査範囲外。基準実行の戻り値にはアサーションの位置を示すログがあり、実行グラフの添付はなかった。記載したイベント列は RC11 の規則に基づく独立の構成である。",
+    "model_asset_id": "df881ded-fdf3-429b-b8b3-e736dc46e3bd"
+  }
+}

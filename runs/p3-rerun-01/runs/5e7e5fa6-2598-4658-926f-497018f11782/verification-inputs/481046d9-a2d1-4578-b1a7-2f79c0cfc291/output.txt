@@ -1,0 +1,6 @@
+
+thread 'main' (1) panicked at /model/model.rs:110:9:
+assertion `left == right` failed: ticket-ordered entry observations: [26, 27]
+  left: Postcondition { tickets: [0, 4], outcomes: [Completed(3), Completed(2)], slot_low_bits: [15, 15] }
+ right: Postcondition { tickets: [0, 4], outcomes: [Completed(2), Completed(3)], slot_low_bits: [15, 15] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

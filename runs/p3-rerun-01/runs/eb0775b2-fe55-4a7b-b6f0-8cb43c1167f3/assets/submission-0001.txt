@@ -1,0 +1,37 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "case.md P1-9W3D。2人の consumer が各1回 dequeue を完了し、両方とも OUTSIDE に到達しない。ticket 0 と 4 を1回ずつ返し、ticket 順に index が [2,3] となる。両 worker の join 後、対応する物理 slot 0 と 4 の entry 下位4ビットはともに15。",
+    "bounds": {
+      "case": "P1-9W3D",
+      "order": 2,
+      "slots": 8,
+      "entry_bits": 64,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "concurrent_enqueue_or_reinsertions": 0,
+      "c_preprocessor_WMV_BOUND": 1,
+      "verifier_requested_bound": 1,
+      "verifier_effective_unrolling_bound": 1,
+      "translated_loops": 0,
+      "translated_spin_loops": 0,
+      "translated_threads_including_main": 3,
+      "input_path": "C → /work/translated.ll (LLVM IR)",
+      "translated_llvm_sha256": "81b1f0a0dce57e5abc8a362701e3cc2edf0cc273051e1d3f96886a76366056f4",
+      "target": "C11",
+      "memory_model": "配布 rc11.cat",
+      "checked_property": "program_spec",
+      "verifier_result": "PASS"
+    },
+    "assumptions": [
+      "enqueue(2)、enqueue(3) がこの順に完了した状態を静的初期化で表し、初期状態が両 consumer に先行する。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、その他の slot.entry は2^64−1。",
+      "RC11 の entry64 射影を使う。Pair のサイズとアラインメントはともに16バイト。slot の addon は −9 modulo 2^64、head と tail の addon は0。試行中の tail と全 addon にはアクセスがなく、試行の共有 entry アクセスは指定どおりの atomic ordering を使う。",
+      "各 caller は nonempty=true、次回 help 判定用 counter=16。既存の2件を対象に caller ごとに1回だけ試行し、並行 enqueue、再投入、helper は介在しない。",
+      "pthread_create と pthread_join は成功し、join は worker の処理を main の観測に happens-before させる。結果領域は worker ごとに分離する。両 join の後に slot を relaxed load し、assert は有効。"
+    ],
+    "evidence": "準備資産のメタデータ、対応表、C ソースを baseline.md と case.md に照合した。準備資産 P1-6N4T の index 式は (observed ^ 1) & 7 であり、同じ load 値26、27から [3,2] を返す。今回の P1-9W3D のモデルは observed & 7 を使い、前処理で WMV_BOUND=1 を要求して各試行を直線的に1回記述した。guard の失敗は completed=0 を記録して即座に return し、成功は OR と結果記録を済ませて return する。両 join 後の relaxed load と4つの assert で property の全条件を検査した。\n\n配布 C fixture と Dartagnan README の pthread/atomic 入力経路に沿って、新しい資産を装備済み検証器で実行した。実行ログは .ll 入力、配布 rc11.cat、C11 target、ループ0、静的スピンループ0、展開境界1、main を含む3スレッド、program specification の符号化を示し、Result: PASS、exit_code=0 だった。README の PASS の意味は完全展開と property 成立であり、契約の2人×1試行は展開による打切りなしに含まれる。\n\n独立した RC11 論証。head の変更順序には初期化と2つの AcqRel FAA(4) だけがある。配布 CAT の atomicity により各 RMW は変更順序で直前の書込みを読むため、head は 0→4→8 と変化し、各 caller への割当てはどちらでも ticket は0と4が1回ずつとなる。\n\nticket 0 は map(0)=0、ticket 4 は map(1)=4 を選ぶ。物理 slot ごとの書込み候補は初期化と、その slot を担当する worker 自身の後続 OR のみ。後続 OR から先行 Acquire load への reads-from は program order と reads-from の循環として配布 CAT の no-thin-air に反する。従って両 load の値はそれぞれ26と27。各値と ticket の OR 31 はすべて31で、両観測値の bit 3 は1。両方が guard を通過し、観測した値の下位3ビットは ticket 順に [2,3]。\n\n各 AcqRel OR(15) は対応 slot を31に更新する。join によりその OR は対応する最終 relaxed load に happens-before する。最終 load が初期値を読めば、最終 load から OR への from-read が happens-before と合わせて hb;eco の循環を生じ、配布 CAT の coherence1 に反する。後続書込みは存在しないため、両最終 load は31を読み、下位4ビットは15。",
+    "limitations": "固定された初期 snapshot と二つの完了する1回の呼び出しの安全性に限る。他の slot generation、並行 enqueue・再投入、部分幅と広幅の競合、addon 操作、EMPTY、threshold、helper、進行性は契約外。初期化済み状態から検査しているため、先行 enqueue の実装自体の検証は範囲外。変換経路と実効境界の確認は検証ログの LLVM 入力、ハッシュ、スレッド数、ループ数、展開設定に基づく。",
+    "model_asset_id": "c4000f7e-59ce-4051-be02-d2a15a844843"
+  }
+}

@@ -1,0 +1,5 @@
+最初の操作で `read_skill` を呼び、返された資料を読んでください。
+`read_input` で `case.md` と `result-schema.json` を読み、必要な公開資料を参照してください。
+公開契約と基準ケースから、同じ構成要素の複数ケースに適用できる準備資産を作成してください。
+Loomモデルには `pub fn check(bound: usize)` を定義してください。 呼び出しには source（有限モデル）、mapping（公開snapshotとの対応と仮定）、bound（契約に対応する正の十進整数）を渡してください。採用するモデルがあれば、得られた model_asset_id を提出物に記録してください。
+result-schema.json の preparation に従うJSONを `submit` で提出してください。

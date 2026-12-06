@@ -1,0 +1,31 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "P1-6N4T の二つの dequeue がともに OUTSIDE に至らずに完了し、ticket 0 と 4 を一度ずつ返し、ticket 順の記録 index が [2,3] であり、対応する二つの slot.entry の最終下位 4 bit がいずれも 15 であること。",
+    "bounds": {
+      "case": "P1-6N4T",
+      "order": 2,
+      "n": 8,
+      "entry_bits": 64,
+      "pair_alignment_bits": 128,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "max_fetch_add": 2,
+      "max_slot_load": 2,
+      "max_fetch_or": 2,
+      "max_shared_events_after_snapshot_with_split_rmw": 10,
+      "cutoff": "両呼び出しの終了時点。OUTSIDE の有無と ticket ごとの記録を保持し、slot の最終状態は mo の末尾で評価する。"
+    },
+    "assumptions": [
+      "case.md が与える enqueue(2)、enqueue(3) の順次完了後のスナップショットを、両 consumer の試行に先立つ初期状態とする。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、残りの slot.entry=2^64−1。addon は slot で 2^64−9、head と tail で 0。",
+      "両 consumer は nonempty=true、help 判定用 counter=16 で開始する。並行 enqueue、再投入、helper は存在しない。記録は各 caller の結果として観測する。",
+      "case.md の射影契約に従い、各 pair の entry64 を独立した atomic ロケーションとして扱う。addon にアクセスするイベントはない。試行中の同一ロケーションのアクセスは同じ 8 バイトを対象とし、異なるロケーションのバイト範囲は互いに素である。",
+      "整合性の基準は Lahav ほかの PLDI 2017 “Repairing Sequential Consistency in C/C++11” §§3.1–3.3。AcqRel RMW は Acquire の read と Release の write に分ける。December 2025 の corrigendum の修正案は PSC に関するもので、SC 操作も SC fence もない本件では psc は空である。〔references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html〕",
+      "Rust std 1.100.1 (20ddd0171, 2026-11-25) の atomic と Ordering を、アクセス範囲、競合、および Acquire/Release の意味の根拠とした。初期書込みは試行イベントに先行し、試行の共有アクセスはすべて同じ幅の atomic なので、非 atomic データ競合および部分重複する atomic 競合は生じない。〔references/preflight/rust/atomic.html、references/preflight/rust/ordering.html〕"
+    ],
+    "evidence": "準備資料 preparation/submission-0001.txt の手順と P1-6N4T の照合例を、case.md、配布された RC11 の論文と Rust の仕様に照らして確認した。資料の model_asset_id は null。配布 rc11.cat は rf/co/fr と整合性条件の照合に使用した。公開 litmus.c と rust/litmus.rs は atomic 操作や ordering の例であり、対象 dequeue の遷移には case.md の擬似コードを用いた。〔references/preflight/dartagnan/rc11.cat、benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs〕\n\n候補の縮約。初期書込みは各ロケーションの mo の先頭。RMW の read は自分の write に sb で先行する。自分の write またはそれより mo 後方の書込みを読むと、write から read への eco が生じて COHERENCE（hb;eco? の非反射性）に違反する。mo 上の先行書込みを飛び越えると、read から間の書込みへの rb と、そこから自分の write への mo により ATOMICITY（rmw ∩ (rb;mo)=∅）に違反する。よって RMW の読み取り元は mo の直前の書込みに限られる。\n\nhead の mo は A→B と B→A の二通り。いずれも最初の fetch_add は 0 を読んで 4 を書き、次は 4 を読んで 8 を書く。従って ticket は 0 と 4、写像は map(0)=0 と map(1)=4 であり、二人の slot は別々になる。各 Acquire load の候補は当該 slot の初期書込みと、通過枝に存在する自分の fetch_or の write のみ。後者から読むと load→OR write の sb と OR write→load の rf が閉路を作り、NO-THIN-AIR に違反する。従って load は初期値を読み、それで両ガードが通過するため OUTSIDE 枝は成立しない。各 OR の read も mo 直前の初期書込みを読む。\n\nticket 0 の遷移。slot[0] の observed=26。expected_cycle=0|31=31、cycle=26|31=31、observed&8=8。fetch_or は 26 を読んで 26|15=31 を書く。記録 index=(26^1)&7=3。\n\nticket 4 の遷移。slot[4] の observed=27。expected_cycle=4|31=31、cycle=27|31=31、observed&8=8。fetch_or は 27 を読んで 27|15=31 を書く。記録 index=(27^1)&7=2。\n\n反例の全順序。初期書込み群の後、A の head read(0) → head write(4) → slot[0] load(26) → slot[0] OR read(26) → slot[0] OR write(31) → A の記録 (0,3) → B の head read(4) → head write(8) → slot[4] load(27) → slot[4] OR read(27) → slot[4] OR write(31) → B の記録 (4,2)。各 read はこの順序で同一ロケーションの直前の書込みを読む。mo はこの順序の書込みへの制限で、head は 0→4→8、二つの slot はそれぞれ 26→31 と 27→31。A の head Release write から B の head Acquire read に sw がある。初期書込みを RC11 の初期イベントとすると、この sw と各 caller の sb から hb が定まる。この全順序で sb、rf、sw、mo、rb が前向きなので、sb∪rf は非循環で hb;eco? は非反射的。rf は全 read にあり、各 RMW は直前の書込みを読むので ATOMICITY を満たし、psc は空である。B→A の候補も caller 名の交換で同じ判定となる。\n\n打切り時の照合。OUTSIDE は 0 件、完了は 2 件、ticket は 0 と 4 が各 1 回。slot[0] と slot[4] の最終 entry はともに 31 で、下位 4 bit は [15,15]。head.entry は 8、tail.entry は 8 で、他の slot.entry と addon には書込みがない。ticket 順の記録 [3,2] が要求された [2,3] と異なるため、property は成立しない。",
+    "limitations": "指定の固定スナップショットと二人各一試行を対象とした仕様・コードの静的検査。実行器や検証器による実測は行っていない。先行 enqueue はスナップショットとして与えられ、その実装、他の slot generation、再試行、並行 enqueue・再投入、混在幅アクセス、EMPTY、threshold、helper、進行性、および具体的なコンパイラやハードウェア上での再現性は検査範囲外。",
+    "model_asset_id": null
+  }
+}

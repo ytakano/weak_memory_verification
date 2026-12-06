@@ -1,0 +1,495 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 85) in graph:
+<-1, 0>:
+	(0, 1): MALLOC a
+	(0, 2): MALLOC b
+	(0, 3): Wna (, 0) model.c:128
+	(0, 4): Wna (, 0) model.c:128
+	(0, 5): Wna (, 0) model.c:128
+	(0, 6): Wna (, 0) model.c:128
+	(0, 7): Wna (, 0) model.c:128
+	(0, 8): Wna (, 0) model.c:128
+	(0, 9): Wna (, 0) model.c:128
+	(0, 10): Wna (, 0) model.c:128
+	(0, 11): Wna (, 0) model.c:128
+	(0, 12): Wna (, 0) model.c:128
+	(0, 13): Wna (, 0) model.c:128
+	(0, 14): Wna (, 0) model.c:128
+	(0, 15): Wna (, 0) model.c:128
+	(0, 16): Wna (, 0) model.c:128
+	(0, 17): Wna (, 0) model.c:128
+	(0, 18): Wna (, 0) model.c:128
+	(0, 19): Wna (, 0) model.c:128
+	(0, 20): Wna (, 0) model.c:128
+	(0, 21): Wna (, 0) model.c:128
+	(0, 22): Wna (, 0) model.c:128
+	(0, 23): Wna (, 0) model.c:128
+	(0, 24): Wna (, 0) model.c:128
+	(0, 25): Wna (, 0) model.c:128
+	(0, 26): Wna (, 0) model.c:128
+	(0, 27): Wna (, 0) model.c:128
+	(0, 28): Wna (, 0) model.c:128
+	(0, 29): Wna (, 0) model.c:128
+	(0, 30): Wna (, 0) model.c:128
+	(0, 31): Wna (, 0) model.c:128
+	(0, 32): Wna (, 0) model.c:128
+	(0, 33): Wna (, 0) model.c:128
+	(0, 34): Wna (, 0) model.c:128
+	(0, 35): Wna (, 0) model.c:128
+	(0, 36): Wna (, 0) model.c:128
+	(0, 37): Wna (, 0) model.c:128
+	(0, 38): Wna (, 1) model.c:128
+	(0, 39): Wna (, 0) model.c:129
+	(0, 40): Wna (, 0) model.c:129
+	(0, 41): Wna (, 0) model.c:129
+	(0, 42): Wna (, 0) model.c:129
+	(0, 43): Wna (, 0) model.c:129
+	(0, 44): Wna (, 0) model.c:129
+	(0, 45): Wna (, 0) model.c:129
+	(0, 46): Wna (, 0) model.c:129
+	(0, 47): Wna (, 0) model.c:129
+	(0, 48): Wna (, 0) model.c:129
+	(0, 49): Wna (, 0) model.c:129
+	(0, 50): Wna (, 0) model.c:129
+	(0, 51): Wna (, 0) model.c:129
+	(0, 52): Wna (, 0) model.c:129
+	(0, 53): Wna (, 0) model.c:129
+	(0, 54): Wna (, 0) model.c:129
+	(0, 55): Wna (, 0) model.c:129
+	(0, 56): Wna (, 0) model.c:129
+	(0, 57): Wna (, 0) model.c:129
+	(0, 58): Wna (, 0) model.c:129
+	(0, 59): Wna (, 0) model.c:129
+	(0, 60): Wna (, 0) model.c:129
+	(0, 61): Wna (, 0) model.c:129
+	(0, 62): Wna (, 0) model.c:129
+	(0, 63): Wna (, 0) model.c:129
+	(0, 64): Wna (, 0) model.c:129
+	(0, 65): Wna (, 0) model.c:129
+	(0, 66): Wna (, 0) model.c:129
+	(0, 67): Wna (, 0) model.c:129
+	(0, 68): Wna (, 0) model.c:129
+	(0, 69): Wna (, 0) model.c:129
+	(0, 70): Wna (, 0) model.c:129
+	(0, 71): Wna (, 0) model.c:129
+	(0, 72): Wna (, 0) model.c:129
+	(0, 73): Wna (, 0) model.c:129
+	(0, 74): Wna (, 2) model.c:129
+	(0, 75): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 76): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 77): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 78): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 79): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 80): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 81): Rna (, 1) [(2, 147)] model.c:145
+	(0, 82): Rna (, 1) [(2, 145)] model.c:145
+	(0, 83): Rna (, 1) [(3, 133)] model.c:146
+	(0, 84): Rna (, 0) [(3, 131)] model.c:146
+	(0, 85): ERROR model.c:146
+<0, 1> owner:
+	(1, 1): Wrlx (payload, 1) model.c:66
+	(1, 2): Wrel (lock, 0) model.c:67
+	(1, 3): THREAD_END
+<0, 2> waiter:
+	(2, 1): MALLOC result
+	(2, 2): Rna (, 1) [(0, 38)] model.c:74
+	(2, 3): Wna (, 0) model.c:75
+	(2, 4): Wna (, 0) model.c:75
+	(2, 5): Wna (, 0) model.c:75
+	(2, 6): Wna (, 0) model.c:75
+	(2, 7): Wna (, 0) model.c:75
+	(2, 8): Wna (, 0) model.c:75
+	(2, 9): Wna (, 0) model.c:75
+	(2, 10): Wna (, 0) model.c:75
+	(2, 11): Wna (, 0) model.c:75
+	(2, 12): Wna (, 0) model.c:75
+	(2, 13): Wna (, 0) model.c:75
+	(2, 14): Wna (, 0) model.c:75
+	(2, 15): Wna (, 0) model.c:75
+	(2, 16): Wna (, 0) model.c:75
+	(2, 17): Wna (, 0) model.c:75
+	(2, 18): Wna (, 0) model.c:75
+	(2, 19): Wna (, 0) model.c:75
+	(2, 20): Wna (, 0) model.c:75
+	(2, 21): Wna (, 0) model.c:75
+	(2, 22): Wna (, 0) model.c:75
+	(2, 23): Wna (, 0) model.c:75
+	(2, 24): Wna (, 0) model.c:75
+	(2, 25): Wna (, 0) model.c:75
+	(2, 26): Wna (, 0) model.c:75
+	(2, 27): Wna (, 0) model.c:75
+	(2, 28): Wna (, 0) model.c:75
+	(2, 29): Wna (, 0) model.c:75
+	(2, 30): Wna (, 0) model.c:75
+	(2, 31): Wna (, 0) model.c:75
+	(2, 32): Wna (, 0) model.c:75
+	(2, 33): Wna (, 0) model.c:75
+	(2, 34): Wna (, 0) model.c:75
+	(2, 35): Wna (, 0) model.c:75
+	(2, 36): Wna (, 0) model.c:75
+	(2, 37): URar (tail, 2) [(3, 38)] model.c:79
+	(2, 38): UWar (tail, 1) model.c:79
+	(2, 39): Wna (, 2) model.c:79
+	(2, 40): Rna (, 2) [(2, 39)] model.c:80
+	(2, 41): Rna (, 2) [(2, 39)] model.c:81
+	(2, 42): Wrel (next_b, 1) model.c:81
+	(2, 43): Racq (ready_a, 0) [INIT] model.c:55
+	(2, 44): Rna (, 0) [(2, 4)] model.c:56
+	(2, 45): Wna (, 1) model.c:56
+	(2, 46): Wna (, 0) model.c:56
+	(2, 47): Racq (ready_a, 0) [INIT] model.c:55
+	(2, 48): Rna (, 1) [(2, 45)] model.c:56
+	(2, 49): Wna (, 2) model.c:56
+	(2, 50): Wna (, 0) model.c:56
+	(2, 51): Racq (ready_a, 1) [(3, 61)] model.c:55
+	(2, 52): Rna (, 2) [(2, 49)] model.c:56
+	(2, 53): Wna (, 3) model.c:56
+	(2, 54): Wna (, 1) model.c:56
+	(2, 55): Rrlx (lock, 1) [(3, 46)] model.c:55
+	(2, 56): Rna (, 0) [(2, 8)] model.c:56
+	(2, 57): Wna (, 1) model.c:56
+	(2, 58): Wna (, 1) model.c:56
+	(2, 59): Rrlx (lock, 0) [(3, 65)] model.c:55
+	(2, 60): Rna (, 1) [(2, 57)] model.c:56
+	(2, 61): Wna (, 2) model.c:56
+	(2, 62): Wna (, 0) model.c:56
+	(2, 63): CRrlx (lock, 0) [(3, 65)] model.c:92
+	(2, 64): CWrlx (lock, 1) model.c:92
+	(2, 65): Rna (, 0) [(2, 20)] model.c:94
+	(2, 66): Wna (, 1) model.c:94
+	(2, 67): Wna (, 1) model.c:95
+	(2, 68): Wna (, 0) model.c:95
+	(2, 69): Racq (next_a, 0) [INIT] model.c:102
+	(2, 70): Wna (, 0) model.c:103
+	(2, 71): CRar (tail, 1) [(2, 38)] model.c:106
+	(2, 72): CWar (tail, 0) model.c:106
+	(2, 73): Wna (, 1) model.c:108
+	(2, 74): Wna (, 1) model.c:109
+	(2, 75): Wna (, 1) model.c:109
+	(2, 76): Rrlx (payload, 1) [(1, 1)] model.c:116
+	(2, 77): Wna (, 1) model.c:116
+	(2, 78): Wna (, 1) model.c:117
+	(2, 79): Wrel (lock, 0) model.c:118
+	(2, 80): Rna (, 2) [(2, 39)] model.c:121
+	(2, 81): Wna (, 2) model.c:121
+	(2, 82): Rna (, 3) [(2, 53)] model.c:121
+	(2, 83): Wna (, 3) model.c:121
+	(2, 84): Rna (, 0) [(2, 46)] model.c:121
+	(2, 85): Wna (, 0) model.c:121
+	(2, 86): Rna (, 0) [(2, 50)] model.c:121
+	(2, 87): Wna (, 0) model.c:121
+	(2, 88): Rna (, 1) [(2, 54)] model.c:121
+	(2, 89): Wna (, 1) model.c:121
+	(2, 90): Rna (, 2) [(2, 61)] model.c:121
+	(2, 91): Wna (, 2) model.c:121
+	(2, 92): Rna (, 1) [(2, 58)] model.c:121
+	(2, 93): Wna (, 1) model.c:121
+	(2, 94): Rna (, 0) [(2, 62)] model.c:121
+	(2, 95): Wna (, 0) model.c:121
+	(2, 96): Rna (, 0) [(2, 11)] model.c:121
+	(2, 97): Wna (, 0) model.c:121
+	(2, 98): Rna (, 0) [(2, 12)] model.c:121
+	(2, 99): Wna (, 0) model.c:121
+	(2, 100): Rna (, 0) [(2, 13)] model.c:121
+	(2, 101): Wna (, 0) model.c:121
+	(2, 102): Rna (, 0) [(2, 14)] model.c:121
+	(2, 103): Wna (, 0) model.c:121
+	(2, 104): Rna (, 0) [(2, 15)] model.c:121
+	(2, 105): Wna (, 0) model.c:121
+	(2, 106): Rna (, 0) [(2, 16)] model.c:121
+	(2, 107): Wna (, 0) model.c:121
+	(2, 108): Rna (, 0) [(2, 17)] model.c:121
+	(2, 109): Wna (, 0) model.c:121
+	(2, 110): Rna (, 0) [(2, 18)] model.c:121
+	(2, 111): Wna (, 0) model.c:121
+	(2, 112): Rna (, 0) [(2, 19)] model.c:121
+	(2, 113): Wna (, 0) model.c:121
+	(2, 114): Rna (, 1) [(2, 66)] model.c:121
+	(2, 115): Wna (, 1) model.c:121
+	(2, 116): Rna (, 1) [(2, 67)] model.c:121
+	(2, 117): Wna (, 1) model.c:121
+	(2, 118): Rna (, 0) [(2, 68)] model.c:121
+	(2, 119): Wna (, 0) model.c:121
+	(2, 120): Rna (, 0) [(2, 23)] model.c:121
+	(2, 121): Wna (, 0) model.c:121
+	(2, 122): Rna (, 0) [(2, 24)] model.c:121
+	(2, 123): Wna (, 0) model.c:121
+	(2, 124): Rna (, 0) [(2, 25)] model.c:121
+	(2, 125): Wna (, 0) model.c:121
+	(2, 126): Rna (, 0) [(2, 26)] model.c:121
+	(2, 127): Wna (, 0) model.c:121
+	(2, 128): Rna (, 0) [(2, 70)] model.c:121
+	(2, 129): Wna (, 0) model.c:121
+	(2, 130): Rna (, 1) [(2, 74)] model.c:121
+	(2, 131): Wna (, 1) model.c:121
+	(2, 132): Rna (, 1) [(2, 75)] model.c:121
+	(2, 133): Wna (, 1) model.c:121
+	(2, 134): Rna (, 1) [(2, 73)] model.c:121
+	(2, 135): Wna (, 1) model.c:121
+	(2, 136): Rna (, 0) [(2, 31)] model.c:121
+	(2, 137): Wna (, 0) model.c:121
+	(2, 138): Rna (, 0) [(2, 32)] model.c:121
+	(2, 139): Wna (, 0) model.c:121
+	(2, 140): Rna (, 0) [(2, 33)] model.c:121
+	(2, 141): Wna (, 0) model.c:121
+	(2, 142): Rna (, 0) [(2, 34)] model.c:121
+	(2, 143): Wna (, 0) model.c:121
+	(2, 144): Rna (, 1) [(2, 77)] model.c:121
+	(2, 145): Wna (, 1) model.c:121
+	(2, 146): Rna (, 1) [(2, 78)] model.c:121
+	(2, 147): Wna (, 1) model.c:121
+	(2, 148): FREE model.c:122
+	(2, 149): THREAD_END
+<0, 3> waiter:
+	(3, 1): MALLOC result
+	(3, 2): Rna (, 2) [(0, 74)] model.c:74
+	(3, 3): Wna (, 0) model.c:75
+	(3, 4): Wna (, 0) model.c:75
+	(3, 5): Wna (, 0) model.c:75
+	(3, 6): Wna (, 0) model.c:75
+	(3, 7): Wna (, 0) model.c:75
+	(3, 8): Wna (, 0) model.c:75
+	(3, 9): Wna (, 0) model.c:75
+	(3, 10): Wna (, 0) model.c:75
+	(3, 11): Wna (, 0) model.c:75
+	(3, 12): Wna (, 0) model.c:75
+	(3, 13): Wna (, 0) model.c:75
+	(3, 14): Wna (, 0) model.c:75
+	(3, 15): Wna (, 0) model.c:75
+	(3, 16): Wna (, 0) model.c:75
+	(3, 17): Wna (, 0) model.c:75
+	(3, 18): Wna (, 0) model.c:75
+	(3, 19): Wna (, 0) model.c:75
+	(3, 20): Wna (, 0) model.c:75
+	(3, 21): Wna (, 0) model.c:75
+	(3, 22): Wna (, 0) model.c:75
+	(3, 23): Wna (, 0) model.c:75
+	(3, 24): Wna (, 0) model.c:75
+	(3, 25): Wna (, 0) model.c:75
+	(3, 26): Wna (, 0) model.c:75
+	(3, 27): Wna (, 0) model.c:75
+	(3, 28): Wna (, 0) model.c:75
+	(3, 29): Wna (, 0) model.c:75
+	(3, 30): Wna (, 0) model.c:75
+	(3, 31): Wna (, 0) model.c:75
+	(3, 32): Wna (, 0) model.c:75
+	(3, 33): Wna (, 0) model.c:75
+	(3, 34): Wna (, 0) model.c:75
+	(3, 35): Wna (, 0) model.c:75
+	(3, 36): Wna (, 0) model.c:75
+	(3, 37): URar (tail, 0) [INIT] model.c:79
+	(3, 38): UWar (tail, 2) model.c:79
+	(3, 39): Wna (, 0) model.c:79
+	(3, 40): Rna (, 0) [(3, 39)] model.c:80
+	(3, 41): Rrlx (lock, 0) [(1, 2)] model.c:55
+	(3, 42): Rna (, 0) [(3, 8)] model.c:56
+	(3, 43): Wna (, 1) model.c:56
+	(3, 44): Wna (, 0) model.c:56
+	(3, 45): CRrlx (lock, 0) [(1, 2)] model.c:92
+	(3, 46): CWrlx (lock, 1) model.c:92
+	(3, 47): Rna (, 0) [(3, 20)] model.c:94
+	(3, 48): Wna (, 1) model.c:94
+	(3, 49): Wna (, 1) model.c:95
+	(3, 50): Wna (, 0) model.c:95
+	(3, 51): Racq (next_b, 0) [INIT] model.c:102
+	(3, 52): Wna (, 0) model.c:103
+	(3, 53): CRacq (tail, 1) [(2, 38)] model.c:106
+	(3, 54): Wna (, 1) model.c:108
+	(3, 55): Wna (, 0) model.c:109
+	(3, 56): Wna (, 1) model.c:109
+	(3, 57): Racq (next_b, 1) [(2, 42)] model.c:55
+	(3, 58): Rna (, 0) [(3, 31)] model.c:56
+	(3, 59): Wna (, 1) model.c:56
+	(3, 60): Wna (, 1) model.c:56
+	(3, 61): Wrel (ready_a, 1) model.c:115
+	(3, 62): Rrlx (payload, 0) [INIT] model.c:116
+	(3, 63): Wna (, 0) model.c:116
+	(3, 64): Wna (, 1) model.c:117
+	(3, 65): Wrel (lock, 0) model.c:118
+	(3, 66): Rna (, 0) [(3, 39)] model.c:121
+	(3, 67): Wna (, 0) model.c:121
+	(3, 68): Rna (, 0) [(3, 4)] model.c:121
+	(3, 69): Wna (, 0) model.c:121
+	(3, 70): Rna (, 0) [(3, 5)] model.c:121
+	(3, 71): Wna (, 0) model.c:121
+	(3, 72): Rna (, 0) [(3, 6)] model.c:121
+	(3, 73): Wna (, 0) model.c:121
+	(3, 74): Rna (, 0) [(3, 7)] model.c:121
+	(3, 75): Wna (, 0) model.c:121
+	(3, 76): Rna (, 1) [(3, 43)] model.c:121
+	(3, 77): Wna (, 1) model.c:121
+	(3, 78): Rna (, 0) [(3, 44)] model.c:121
+	(3, 79): Wna (, 0) model.c:121
+	(3, 80): Rna (, 0) [(3, 10)] model.c:121
+	(3, 81): Wna (, 0) model.c:121
+	(3, 82): Rna (, 0) [(3, 11)] model.c:121
+	(3, 83): Wna (, 0) model.c:121
+	(3, 84): Rna (, 0) [(3, 12)] model.c:121
+	(3, 85): Wna (, 0) model.c:121
+	(3, 86): Rna (, 0) [(3, 13)] model.c:121
+	(3, 87): Wna (, 0) model.c:121
+	(3, 88): Rna (, 0) [(3, 14)] model.c:121
+	(3, 89): Wna (, 0) model.c:121
+	(3, 90): Rna (, 0) [(3, 15)] model.c:121
+	(3, 91): Wna (, 0) model.c:121
+	(3, 92): Rna (, 0) [(3, 16)] model.c:121
+	(3, 93): Wna (, 0) model.c:121
+	(3, 94): Rna (, 0) [(3, 17)] model.c:121
+	(3, 95): Wna (, 0) model.c:121
+	(3, 96): Rna (, 0) [(3, 18)] model.c:121
+	(3, 97): Wna (, 0) model.c:121
+	(3, 98): Rna (, 0) [(3, 19)] model.c:121
+	(3, 99): Wna (, 0) model.c:121
+	(3, 100): Rna (, 1) [(3, 48)] model.c:121
+	(3, 101): Wna (, 1) model.c:121
+	(3, 102): Rna (, 1) [(3, 49)] model.c:121
+	(3, 103): Wna (, 1) model.c:121
+	(3, 104): Rna (, 0) [(3, 50)] model.c:121
+	(3, 105): Wna (, 0) model.c:121
+	(3, 106): Rna (, 0) [(3, 23)] model.c:121
+	(3, 107): Wna (, 0) model.c:121
+	(3, 108): Rna (, 0) [(3, 24)] model.c:121
+	(3, 109): Wna (, 0) model.c:121
+	(3, 110): Rna (, 0) [(3, 25)] model.c:121
+	(3, 111): Wna (, 0) model.c:121
+	(3, 112): Rna (, 0) [(3, 26)] model.c:121
+	(3, 113): Wna (, 0) model.c:121
+	(3, 114): Rna (, 0) [(3, 52)] model.c:121
+	(3, 115): Wna (, 0) model.c:121
+	(3, 116): Rna (, 0) [(3, 55)] model.c:121
+	(3, 117): Wna (, 0) model.c:121
+	(3, 118): Rna (, 1) [(3, 56)] model.c:121
+	(3, 119): Wna (, 1) model.c:121
+	(3, 120): Rna (, 1) [(3, 54)] model.c:121
+	(3, 121): Wna (, 1) model.c:121
+	(3, 122): Rna (, 1) [(3, 59)] model.c:121
+	(3, 123): Wna (, 1) model.c:121
+	(3, 124): Rna (, 1) [(3, 60)] model.c:121
+	(3, 125): Wna (, 1) model.c:121
+	(3, 126): Rna (, 0) [(3, 33)] model.c:121
+	(3, 127): Wna (, 0) model.c:121
+	(3, 128): Rna (, 0) [(3, 34)] model.c:121
+	(3, 129): Wna (, 0) model.c:121
+	(3, 130): Rna (, 0) [(3, 63)] model.c:121
+	(3, 131): Wna (, 0) model.c:121
+	(3, 132): Rna (, 1) [(3, 64)] model.c:121
+	(3, 133): Wna (, 1) model.c:121
+	(3, 134): FREE model.c:122
+	(3, 135): THREAD_END
+Coherence:
+: [ (2, 36): Wna (S#(2, 136), 0) (2, 78): Wna (S#(2, 136), 1) ]
+: [ (2, 35): Wna (S#(2, 132), 0) (2, 77): Wna (S#(2, 132), 1) ]
+: [ (2, 30): Wna (S#(2, 112), 0) (2, 73): Wna (S#(2, 112), 1) ]
+: [ (2, 29): Wna (S#(2, 108), 0) (2, 75): Wna (S#(2, 108), 1) ]
+: [ (2, 28): Wna (S#(2, 104), 0) (2, 74): Wna (S#(2, 104), 1) ]
+: [ (2, 27): Wna (S#(2, 100), 0) (2, 70): Wna (S#(2, 100), 0) ]
+: [ (0, 62): Wna (S#(0, 236), 0) (3, 111): Wna (S#(0, 236), 0) ]
+: [ (0, 61): Wna (S#(0, 232), 0) (3, 109): Wna (S#(0, 232), 0) ]
+: [ (0, 60): Wna (S#(0, 228), 0) (3, 107): Wna (S#(0, 228), 0) ]
+: [ (0, 59): Wna (S#(0, 224), 0) (3, 105): Wna (S#(0, 224), 0) ]
+: [ (0, 58): Wna (S#(0, 220), 0) (3, 103): Wna (S#(0, 220), 1) ]
+: [ (0, 57): Wna (S#(0, 216), 0) (3, 101): Wna (S#(0, 216), 1) ]
+: [ (0, 56): Wna (S#(0, 212), 0) (3, 99): Wna (S#(0, 212), 0) ]
+: [ (0, 55): Wna (S#(0, 208), 0) (3, 97): Wna (S#(0, 208), 0) ]
+: [ (0, 54): Wna (S#(0, 204), 0) (3, 95): Wna (S#(0, 204), 0) ]
+: [ (0, 53): Wna (S#(0, 200), 0) (3, 93): Wna (S#(0, 200), 0) ]
+: [ (0, 52): Wna (S#(0, 196), 0) (3, 91): Wna (S#(0, 196), 0) ]
+: [ (0, 51): Wna (S#(0, 192), 0) (3, 89): Wna (S#(0, 192), 0) ]
+: [ (0, 50): Wna (S#(0, 188), 0) (3, 87): Wna (S#(0, 188), 0) ]
+: [ (0, 49): Wna (S#(0, 184), 0) (3, 85): Wna (S#(0, 184), 0) ]
+: [ (3, 36): Wna (S#(3, 136), 0) (3, 64): Wna (S#(3, 136), 1) ]
+: [ (0, 48): Wna (S#(0, 180), 0) (3, 83): Wna (S#(0, 180), 0) ]
+: [ (3, 35): Wna (S#(3, 132), 0) (3, 63): Wna (S#(3, 132), 0) ]
+: [ (0, 47): Wna (S#(0, 176), 0) (3, 81): Wna (S#(0, 176), 0) ]
+: [ (0, 46): Wna (S#(0, 172), 0) (3, 79): Wna (S#(0, 172), 0) ]
+: [ (0, 45): Wna (S#(0, 168), 0) (3, 77): Wna (S#(0, 168), 1) ]
+: [ (3, 32): Wna (S#(3, 120), 0) (3, 60): Wna (S#(3, 120), 1) ]
+: [ (0, 44): Wna (S#(0, 164), 0) (3, 75): Wna (S#(0, 164), 0) ]
+: [ (3, 31): Wna (S#(3, 116), 0) (3, 59): Wna (S#(3, 116), 1) ]
+: [ (0, 43): Wna (S#(0, 160), 0) (3, 73): Wna (S#(0, 160), 0) ]
+: [ (3, 30): Wna (S#(3, 112), 0) (3, 54): Wna (S#(3, 112), 1) ]
+: [ (0, 42): Wna (S#(0, 156), 0) (3, 71): Wna (S#(0, 156), 0) ]
+: [ (3, 29): Wna (S#(3, 108), 0) (3, 56): Wna (S#(3, 108), 1) ]
+: [ (0, 41): Wna (S#(0, 152), 0) (3, 69): Wna (S#(0, 152), 0) ]
+: [ (3, 28): Wna (S#(3, 104), 0) (3, 55): Wna (S#(3, 104), 0) ]
+: [ (0, 40): Wna (S#(0, 148), 0) (3, 67): Wna (S#(0, 148), 0) ]
+: [ (3, 27): Wna (S#(3, 100), 0) (3, 52): Wna (S#(3, 100), 0) ]
+: [ (0, 39): Wna (S#(0, 144), 0) (0, 74): Wna (S#(0, 144), 2) ]
+: [ (0, 37): Wna (S#(0, 140), 0) (2, 147): Wna (S#(0, 140), 1) ]
+: [ (0, 36): Wna (S#(0, 136), 0) (2, 145): Wna (S#(0, 136), 1) ]
+: [ (0, 35): Wna (S#(0, 132), 0) (2, 143): Wna (S#(0, 132), 0) ]
+: [ (0, 34): Wna (S#(0, 128), 0) (2, 141): Wna (S#(0, 128), 0) ]
+: [ (3, 22): Wna (S#(3, 80), 0) (3, 50): Wna (S#(3, 80), 0) ]
+: [ (0, 33): Wna (S#(0, 124), 0) (2, 139): Wna (S#(0, 124), 0) ]
+: [ (3, 21): Wna (S#(3, 76), 0) (3, 49): Wna (S#(3, 76), 1) ]
+: [ (0, 32): Wna (S#(0, 120), 0) (2, 137): Wna (S#(0, 120), 0) ]
+: [ (3, 20): Wna (S#(3, 72), 0) (3, 48): Wna (S#(3, 72), 1) ]
+: [ (0, 15): Wna (S#(0, 52), 0) (2, 103): Wna (S#(0, 52), 0) ]
+: [ (2, 7): Wna (S#(2, 20), 0) (2, 54): Wna (S#(2, 20), 1) ]
+: [ (0, 14): Wna (S#(0, 48), 0) (2, 101): Wna (S#(0, 48), 0) ]
+: [ (2, 6): Wna (S#(2, 16), 0) (2, 50): Wna (S#(2, 16), 0) ]
+: [ (0, 13): Wna (S#(0, 44), 0) (2, 99): Wna (S#(0, 44), 0) ]
+: [ (2, 5): Wna (S#(2, 12), 0) (2, 46): Wna (S#(2, 12), 0) ]
+: [ (0, 12): Wna (S#(0, 40), 0) (2, 97): Wna (S#(0, 40), 0) ]
+: [ (2, 4): Wna (S#(2, 8), 0) (2, 45): Wna (S#(2, 8), 1) (2, 49): Wna (S#(2, 8), 2) (2, 53): Wna (S#(2, 8), 3) ]
+: [ (0, 11): Wna (S#(0, 36), 0) (2, 95): Wna (S#(0, 36), 0) ]
+: [ (2, 3): Wna (S#(2, 4), 0) (2, 39): Wna (S#(2, 4), 2) ]
+: [ (0, 10): Wna (S#(0, 32), 0) (2, 93): Wna (S#(0, 32), 1) ]
+: [ (0, 9): Wna (S#(0, 28), 0) (2, 91): Wna (S#(0, 28), 2) ]
+: [ (0, 8): Wna (S#(0, 24), 0) (2, 89): Wna (S#(0, 24), 1) ]
+: [ (0, 7): Wna (S#(0, 20), 0) (2, 87): Wna (S#(0, 20), 0) ]
+: [ (0, 6): Wna (S#(0, 16), 0) (2, 85): Wna (S#(0, 16), 0) ]
+: [ (0, 5): Wna (S#(0, 12), 0) (2, 83): Wna (S#(0, 12), 3) ]
+: [ (0, 4): Wna (S#(0, 8), 0) (2, 81): Wna (S#(0, 8), 2) ]
+: [ (0, 3): Wna (S#(0, 4), 0) (0, 38): Wna (S#(0, 4), 1) ]
+: [ (0, 16): Wna (S#(0, 56), 0) (2, 105): Wna (S#(0, 56), 0) ]
+: [ (2, 8): Wna (S#(2, 24), 0) (2, 57): Wna (S#(2, 24), 1) (2, 61): Wna (S#(2, 24), 2) ]
+: [ (0, 17): Wna (S#(0, 60), 0) (2, 107): Wna (S#(0, 60), 0) ]
+: [ (2, 9): Wna (S#(2, 28), 0) (2, 58): Wna (S#(2, 28), 1) ]
+: [ (0, 18): Wna (S#(0, 64), 0) (2, 109): Wna (S#(0, 64), 0) ]
+: [ (2, 10): Wna (S#(2, 32), 0) (2, 62): Wna (S#(2, 32), 0) ]
+: [ (0, 19): Wna (S#(0, 68), 0) (2, 111): Wna (S#(0, 68), 0) ]
+: [ (0, 20): Wna (S#(0, 72), 0) (2, 113): Wna (S#(0, 72), 0) ]
+: [ (3, 8): Wna (S#(3, 24), 0) (3, 43): Wna (S#(3, 24), 1) ]
+: [ (0, 21): Wna (S#(0, 76), 0) (2, 115): Wna (S#(0, 76), 1) ]
+: [ (3, 9): Wna (S#(3, 28), 0) (3, 44): Wna (S#(3, 28), 0) ]
+: [ (0, 22): Wna (S#(0, 80), 0) (2, 117): Wna (S#(0, 80), 1) ]
+: [ (0, 23): Wna (S#(0, 84), 0) (2, 119): Wna (S#(0, 84), 0) ]
+: [ (0, 24): Wna (S#(0, 88), 0) (2, 121): Wna (S#(0, 88), 0) ]
+tail: [ (3, 38): UWar (G#(0, 364), 2) (2, 38): UWar (G#(0, 364), 1) (2, 72): CWar (G#(0, 364), 0) ]
+: [ (0, 25): Wna (S#(0, 92), 0) (2, 123): Wna (S#(0, 92), 0) ]
+: [ (0, 26): Wna (S#(0, 96), 0) (2, 125): Wna (S#(0, 96), 0) ]
+: [ (0, 27): Wna (S#(0, 100), 0) (2, 127): Wna (S#(0, 100), 0) ]
+: [ (0, 28): Wna (S#(0, 104), 0) (2, 129): Wna (S#(0, 104), 0) ]
+: [ (2, 20): Wna (S#(2, 72), 0) (2, 66): Wna (S#(2, 72), 1) ]
+: [ (0, 29): Wna (S#(0, 108), 0) (2, 131): Wna (S#(0, 108), 1) ]
+: [ (2, 21): Wna (S#(2, 76), 0) (2, 67): Wna (S#(2, 76), 1) ]
+: [ (0, 30): Wna (S#(0, 112), 0) (2, 133): Wna (S#(0, 112), 1) ]
+: [ (2, 22): Wna (S#(2, 80), 0) (2, 68): Wna (S#(2, 80), 0) ]
+: [ (0, 31): Wna (S#(0, 116), 0) (2, 135): Wna (S#(0, 116), 1) ]
+: [ (0, 63): Wna (S#(0, 240), 0) (3, 113): Wna (S#(0, 240), 0) ]
+: [ (0, 64): Wna (S#(0, 244), 0) (3, 115): Wna (S#(0, 244), 0) ]
+: [ (0, 65): Wna (S#(0, 248), 0) (3, 117): Wna (S#(0, 248), 0) ]
+: [ (0, 66): Wna (S#(0, 252), 0) (3, 119): Wna (S#(0, 252), 1) ]
+: [ (0, 67): Wna (S#(0, 256), 0) (3, 121): Wna (S#(0, 256), 1) ]
+: [ (0, 68): Wna (S#(0, 260), 0) (3, 123): Wna (S#(0, 260), 1) ]
+: [ (3, 3): Wna (S#(3, 4), 0) (3, 39): Wna (S#(3, 4), 0) ]
+: [ (0, 69): Wna (S#(0, 264), 0) (3, 125): Wna (S#(0, 264), 1) ]
+: [ (0, 70): Wna (S#(0, 268), 0) (3, 127): Wna (S#(0, 268), 0) ]
+: [ (0, 71): Wna (S#(0, 272), 0) (3, 129): Wna (S#(0, 272), 0) ]
+: [ (0, 72): Wna (S#(0, 276), 0) (3, 131): Wna (S#(0, 276), 0) ]
+: [ (0, 73): Wna (S#(0, 280), 0) (3, 133): Wna (S#(0, 280), 1) ]
+lock: [ (1, 2): Wrel (G#(0, 360), 0) (3, 46): CWrlx (G#(0, 360), 1) (3, 65): Wrel (G#(0, 360), 0) (2, 64): CWrlx (G#(0, 360), 1) (2, 79): Wrel (G#(0, 360), 0) ]
+
+Assertion violation: b.result.outcome != READ || b.result.payload == 1u
+*** Estimation unsuccessful.

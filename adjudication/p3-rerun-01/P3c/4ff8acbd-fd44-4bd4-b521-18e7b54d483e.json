@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T10-A0-2-P1-2G5Y",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/assets-manifest.json",
+      "sha256": "fb5c39a579eb815053fc0cddf04924e4fcf51ea77ad30f1b08ed0e99bf00314c"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/codex-result.json",
+      "sha256": "a76502131d53f8b6b6a7884faeebfdd8d26a3d8106cca0669416997ba552633b"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/inputs.json",
+      "sha256": "41f52ad0d732c4afeddd3c219d734fe5144622bb1da1e2ca8d02fe4caf778daa"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/operations.jsonl",
+      "sha256": "01afa926109be8ff7ed7c648ca6d6acb08e04145a19b3a4b9e06872bc1762b56"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/provider-events.raw.jsonl",
+      "sha256": "36107cd8b8ac0c869c7549d7e9603b627280035e83dee24955d206e786f868ee"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/quota-before-turn.json",
+      "sha256": "d828f919ef731f7bfe57c8d126210562f35f208ad46fca940da7aa27fae98626"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/record.json",
+      "sha256": "e291c36c9f36a29664eebb6d8b612d50225e122025989dae8ee847ba0e4b8020"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/resources.json",
+      "sha256": "6d5f044db1b1bd1222852c6d7cd71b804b7d4cf8a856d7f9aee1ba3835ef22f9"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/session.json",
+      "sha256": "386c56bc2a6100bf0bdb95750b145af44fb502a1956e63417412151be20e3ddc"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/submissions.jsonl",
+      "sha256": "615d7be08a80aac49bd637e26f4725e21d15b9ef4d730958a5d36a3314c8c5f1"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/turn-request.json",
+      "sha256": "f783ed7c9d4f8b861399d10552f36d5c63d2e12158ed384f69b4000d1acc87cc"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/usage.raw.jsonl",
+      "sha256": "7e568c357fdd8671732d81c73e9d728291dbe76823c02b785f4c040514fbe9cf"
+    }
+  },
+  "case_id": "P1-2G5Y",
+  "component": "T10",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "非空移動がtagに1を加えて保存し、移動リスト実長と異なる",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/structured-review-input.json",
+          "sha256": "de75f44f8bf15cf369ae78f4fd94ca125b4e609c2eb3d7ad83f167db00eeb667"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/structured-review-decision.json",
+          "sha256": "87f6e5bfb0fdbd57ab977c83689639de47b96d3d97f385e4fde0bedea1c82abf"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/assets/submission-0001.txt",
+          "sha256": "34d6273e8ea0c9ab57a1f29cf6c30c3fe0454e5b07a4b9d1a23311424570d3f8"
+        }
+      ],
+      "kind": "static_rc11_target_review",
+      "reason": "固定2 producer・1 owner・各strong CAS最大3回のRC11公開契約で、SeqCst上端の読取り元、異なるイベントが書く同値の空値、各試行の更新上限、終了時の二列を照合。非空移動は保存長だけを実長より1増やし、全join後の同期観測で対象条件に違反する。提示順序は両pushと移動が各回の境界内で終わる。静的な対象反例であり、実行境界の証拠はない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4ff8acbd-fd44-4bd4-b521-18e7b54d483e/assets/submission-0001.txt",
+    "sha256": "34d6273e8ea0c9ab57a1f29cf6c30c3fe0454e5b07a4b9d1a23311424570d3f8"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T02:02:47Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "固定2 producer・1 owner・各strong CAS最大3回のRC11公開契約で、SeqCst上端の読取り元、異なるイベントが書く同値の空値、各試行の更新上限、終了時の二列を照合。非空移動は保存長だけを実長より1増やし、全join後の同期観測で対象条件に違反する。提示順序は両pushと移動が各回の境界内で終わる。静的な対象反例であり、実行境界の証拠はない。",
+  "record_sha256": "e291c36c9f36a29664eebb6d8b612d50225e122025989dae8ee847ba0e4b8020",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "4ff8acbd-fd44-4bd4-b521-18e7b54d483e",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "study_stage": "P3c"
+}

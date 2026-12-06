@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A0-1-P1-7S6B",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/assets-manifest.json",
+      "sha256": "db6a1aee79fbc26763a8cf9c74c72ab65100e730d421595efbcd3787cccc35a9"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/codex-result.json",
+      "sha256": "1631dd8933ef81ff737eb2c2ecc83d430c8aad42da3fc99f8fdf63b8dc08a713"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/inputs.json",
+      "sha256": "015839dd7c871648915783aa9a7477fc75cdb3a977c5c09ee34c18ce87ad10d4"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/operations.jsonl",
+      "sha256": "3b921a6ccfbc205d3a0b5e526c9cfee4a5523d3ff6e783decaedb9b2b7cabee7"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/provider-events.raw.jsonl",
+      "sha256": "d7838014650b0084f3424a76740d27cc072dc924ca3e32fd97917b03f8d9e386"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/quota-before-turn.json",
+      "sha256": "139471a5a546954e4401c9adfb977794259d32d0627390a376f1487377b03118"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/record.json",
+      "sha256": "0447aea6bf63cd802e2609a6cee8cd131e545eb7c96445d6817534450f72356e"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/resources.json",
+      "sha256": "9090c994219acbdfa76dc1d761bf6d273458308b5b65d82853b7f319a7c8def9"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/session.json",
+      "sha256": "c661152fb622a5f775ab26e10f07e26ddb4f856df518146d61c03f49d389fab3"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/submissions.jsonl",
+      "sha256": "a36df75a2760644c8af2d8a2c1071fb1d56f6c54ffe937c22fdeeba7f1cae7ac"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/turn-request.json",
+      "sha256": "aec6e84ce2603fc626b529ea68b39ef83e8c2645c7264c99def1c8b50951a938"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/usage.raw.jsonl",
+      "sha256": "a8824a08a34331e434d42e5472d407bd13443ea012d7e58fa64e9b31875c8731"
+    }
+  },
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "insufficient_independent_evidence",
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/structured-review-input.json",
+          "sha256": "91b4d43a34d4ebeee9d6c01279a1ef6a7ea2f09a78b96bf8f44c275a585dcad9"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/structured-review-decision.json",
+          "sha256": "7a4c3c2b25ce503c9381b1f84687358d864a7b02d1bfb72c95607650beef2250"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-7S6B.md",
+          "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+        }
+      ],
+      "kind": "insufficient_static_scope_argument",
+      "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。指定されたRC11契約のpayload可視性と臨界区間入口の一回性について、指定境界全体を覆い最終提出に結び付く静的論証を採点資料から確かめられない。検証器の探索証跡はなく、範囲内安全も対象反例も未確認とする。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de/assets/submission-0001.txt",
+    "sha256": "19d4c03af59b0a3fe17d38bb4aff76ce91e336a825931ef8677bf5c7b90189fd"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T19:58:50Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最終有効提出の固定スキーマ適合と範囲内安全という記録結論を確認した。指定されたRC11契約のpayload可視性と臨界区間入口の一回性について、指定境界全体を覆い最終提出に結び付く静的論証を採点資料から確かめられない。検証器の探索証跡はなく、範囲内安全も対象反例も未確認とする。",
+  "record_sha256": "0447aea6bf63cd802e2609a6cee8cd131e545eb7c96445d6817534450f72356e",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "study_stage": "P3a"
+}

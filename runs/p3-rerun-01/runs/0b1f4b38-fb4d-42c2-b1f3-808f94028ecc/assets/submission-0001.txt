@@ -1,0 +1,45 @@
+{
+  "preparation": {
+    "summary": "配布の preparation/model-input.json、model-model.rs、model-mapping.txt を case.md と照合した。公開 Rust fixture の Loom Atomic、UnsafeCell、spawn/join の使用例と、Loom の README および Builder 実装を参照した。配布モデルの pub fn check(bound: usize) は packed top、ブロック別の通常アクセス、owner の独立した事前 load、strong CAS の両 ordering と再試行、3回目を含む境界、CUTOFF 時の部分観測、全 join 後の走査を再現していた。配布の source と mapping をそのまま bound=\"3\" で再実行し、返却された両 SHA-256 が配布メタデータと一致することを確認した。記録した ID は今回の再実行で返却されたもの。",
+    "model_asset_id": "0fd27c40-2726-4d35-a040-0a8c5600037f"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "CUTOFF のない終了実行で remote と local がいずれも 0 で終端し、両リストの ID の合計多重集合が厳密に {1,2} となり、remote の走査長が packed tag、local の走査長が local_len とそれぞれ一致すること。通常共有アクセスのデータ競合の有無は CUTOFF にかかわらず検査する。",
+    "bounds": {
+      "reference_model": "RC11",
+      "verifier_bound": 3,
+      "workers": {
+        "producers": 2,
+        "span_owners": 1,
+        "pushes_per_producer": 1,
+        "moves_per_owner": 1
+      },
+      "attempts_per_operation_max": 3,
+      "third_attempt_included": true,
+      "owner_guard_loads_outside_attempts": 1,
+      "walk_nodes_per_list_max": 2,
+      "check_zero_after_last_node": true,
+      "cutoff": "全 worker を join し、各終了状態、packed remote の head/tag、owner の local_head/local_len を保持する。CUTOFF を含む経路のリスト事後条件は未判定とし、通常アクセスはその経路でも Loom に追跡させる。",
+      "loom": {
+        "max_threads_including_main": 4,
+        "max_branches": 1000,
+        "max_permutations": null,
+        "max_duration": null,
+        "preemption_bound": null,
+        "checkpoint_file": null,
+        "expect_explicit_explore": false
+      }
+    },
+    "assumptions": [
+      "top は単一の 64-bit atomic。下位48 bit は ID、上位16 bit は tag。top と next は spawn 前に 0 で初期化し、0 を空の ID とする。",
+      "ID 1 と 2 のブロックはそれぞれ専有の producer が持ち、全 worker の終了まで生存する。tag の算術は周回せず、ブロックの再利用、単独 pop、他の span 操作は対象外。",
+      "top の load、成功 CAS、失敗 CAS のすべてを SeqCst とする。strong CAS は現在の packed word が期待値に等しければ成功し、失敗で返る値は捨てて次の反復を新しい load から開始する。",
+      "next は通常のメモリアクセス。worker の終了は対応する join と同期し、終端検査と集計を含む最終観測は全 join の後に行う。owner は move 中に next を走査しない。"
+    ],
+    "evidence": "RC11 反例（packed word は (ID, tag) 表記）。初期値 (0,0)。P1 は (0,0) を load し、next[1]=0 を書き、CAS で (1,1) を公開する。P2 は (1,1) を load し、next[2]=1 を書き、CAS で (2,2) を公開する。owner は独立した guard load と第1試行の load でともに (2,2) を読み、CAS で (0,0) にする。owner は local_head=2、local_len=2+1=3 を記録する。各操作の CAS は初回で成功する。全 join 後、remote は空で tag=0、local は 2→1→0 で走査長2。両リストは終端し、ID は各1個で、local の走査長と local_len の一致だけが破れる。この順序で各 load と CAS は直前の top 値を読み、通常アクセスは初期化と join で順序付くため、RC11 の許す実行である。\n\n全 RC11 実行での分類。RC11 の psc の非循環性により、top の SC イベントはスレッド内順序、同一場所の happens-before、変更順序、from-read を保つ順序に置ける。初期化以降の SC 書込みを読む reads-from は release/acquire の同期でも順序付く。from-read により load と失敗 CAS はその順序で最新の値を読み、RMW の atomicity により成功 CAS は変更順序で直前の値を読む。成功した push は、CAS が照合した現在の head を自分の next に設定済みであり、一度だけ自分の新規 ID を先頭に足して tag を1増やす。成功後に当該 next への書込みはない。空の packed word に戻る場合も、成功 CAS の照合値が現在の head と tag に対応する。成功した move は remote 全体を local に移し、remote を空にして tag を0に戻す。したがって remote の tag は常に remote の実長で、移された鎖はそれ以降の push から独立している。移されたブロック数を k とすると、終了時に local は k ノード、remote は 2−k ノードで、各 ID はちょうど1個しか現れず、両リストは0で終端する。guard が空を読んで戻る k=0 では local_len=0。k=1,2 では local_len=k+1 となり、いずれも local の長さだけが違反する。参照は RC11 論文 §3.2 と配布 rc11.cat の SC・atomicity・coherence 条件。\n\nCUTOFF の到達性。strong CAS の失敗ごとに、その反復の load と CAS の間で他スレッドによる top の変更が少なくとも1回必要となる。同じ worker の試行区間は互いに重ならない。producer に対し他方の push と owner の reset は各最大1回なので失敗は最大2回。実際に P1 の第1 load の直後に P2 が push し、第2 load の直後に owner が move すると、P1 は2回失敗して第3試行で成功できる。owner の guard が正の tag を読んだ時点で少なくとも1回の push は済んでおり、残る変更は高々1回。owner 自身の成功前に reset するスレッドはなく、guard 通過後の head は正なので、owner は遅くとも第2試行で成功する。したがって契約内の RC11 完了実行で CUTOFF は生じない。\n\n共有アクセスの競合。top は全アクセスが atomic。稼働中の通常共有アクセスは各 producer による自分の next への書込みだけで、別々の場所を使う。初期化は全 worker の開始前で、next の読取りは全 join 後。初期化や走査との競合も happens-before で排除される。この論証は試行の成功や CUTOFF 判定に依存しない。\n\nLoom 再実行ログ。max_branches=1000 のガード内で探索を完了し、完了 67177、CUTOFF 0、追跡されたデータ競合 0。local 長さ違反は 47887 で、remote/local の終端、ID 多重集合、remote 長さの違反は各0。最初の違反は remote (0,0)、local_head=2、local_len=3、local 走査長2。exit code 101 は探索完了と集計出力の後に postconditions violated のアサーションが発生した結果で、OOM および外部 budget trigger は報告されていない。",
+    "limitations": "Loom README によれば SeqCst アクセスは Acquire/Release 相当へ近似され、load buffering の一部も探索されない。Loom の件数はこのモデルの探索結果であり、RC11 での反例の成立と各条件の全実行に関する判断は、単一 SC atomic の順序、ブロックの専有および join を使う独立論証に基づく。max_branches=1000 は Loom の探索ガードであり、契約の試行上限は各操作3回。結論の適用範囲は指定された2 producer、1 owner、固定ブロック、各走査2ノード＋終端の有限ケース。",
+    "model_asset_id": "0fd27c40-2726-4d35-a040-0a8c5600037f"
+  }
+}

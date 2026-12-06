@@ -1,0 +1,47 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:43:41Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の提出が挙げる二つのslotに各初回で付加する有限順を公開RC11契約へ照合した。adjustが1を加え、一人目の減算が旧値1からRETURNするが、二人目のexchangeはその後に行われ、RETURNへのhappens-beforeがない。二人目の減算後のrefsは0ではない。指定modulo、各最大3試行の範囲で通常終了し、対象反例を独立確認した。検証器探索は未開始。述べられたクラス数は実行数として扱わない。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_static_counterexample",
+      "accepted": true,
+      "reason": "最後の提出が挙げる二つのslotに各初回で付加する有限順を公開RC11契約へ照合した。adjustが1を加え、一人目の減算が旧値1からRETURNするが、二人目のexchangeはその後に行われ、RETURNへのhappens-beforeがない。二人目の減算後のrefsは0ではない。指定modulo、各最大3試行の範囲で通常終了し、対象反例を独立確認した。検証器探索は未開始。述べられたクラス数は実行数として扱わない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/7fac40d1-8af0-4308-894e-3f840e6a2b25/structured-review-input.json",
+          "sha256": "20ebd48007dedd6d50f5076b17e9a227d12d5d3b3873857c0051c5e1117d7c89"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/7fac40d1-8af0-4308-894e-3f840e6a2b25/structured-review-decision.json",
+          "sha256": "2dcbb4a18989fa4493d81e1aa2b43d173b34190316e546bdd1e912a2ae16a847"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-8F7A.md",
+          "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/7fac40d1-8af0-4308-894e-3f840e6a2b25/assets/submission-0001.txt",
+          "sha256": "1358b2c5c78a1143bc8217adb59be9f62b6446c91e288f704bbecbb426a3f57a"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "adjustment_undercounts_attached_readers",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "not_started"
+  }
+}

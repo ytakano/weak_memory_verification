@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "host": "hx90",
+  "verified_at_utc": "2026-12-05T19:57:33Z",
+  "distribution": {
+    "path": "runs/p3-rerun-01/operator/distribution/allowlist.json",
+    "sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "synthetic_tests": {
+    "command": "python3 -B -m unittest runner.test_p3_rerun runner.test_p3_rerun_diagnostic runner.test_p3_run runner.test_p4_launch runner.test_app_usage runner.test_recovery runner.test_durable_backend runner.test_codex_launch -v",
+    "exit_code": 0,
+    "executed": 60,
+    "passed": 59,
+    "skipped": 1,
+    "skipped_test": "runner.test_codex_launch.SessionTest.test_fixed_public_verifiers_through_the_tool_transport",
+    "skipped_reason": "The optional transport test requires P0 binaries and a fixed Docker image configured for the test.",
+    "runner_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+    "transport_sha256": "f50f6c1efe04437727d2171efb22c68059a2dc6f87e359bccb6106030a97359b",
+    "app_server_client_sha256": "c14c75c6317610937ffeaa9a843096fbaa23087707a7a0be66742d6ddee0742d",
+    "rerun_tests_sha256": "935d5f273c330b8112d00176b019885c7d144167ab49fb446a19b0de309599a2"
+  },
+  "public_fixture": {
+    "path": "runs/p3-rerun-01/operator/runner/public-fixture.json",
+    "sha256": "18ccee8ca451ae8b12c7eaa067d476b5e2854ecc8186982de3759c4e7c3f3d06",
+    "verified_observations": "The existing fixture covers both phases and all four methods. A2 exit code 42 is its expected comparison case. Tool-level final peak and CPU coverage are reported independently of the enclosing trial cgroup."
+  },
+  "pending_verifier_slice_snapshot_before_resume": {
+    "P3a": 25,
+    "P3c": 54,
+    "verified_properties": ["registered UID 1000", "empty cgroup", "phase memory limit", "zero swap"]
+  },
+  "rank_40_admission": {
+    "assignment_id": "P3a-T04-A0-1-P1-7S6B",
+    "run_id": "1e7d3c38-9f50-4e0c-bdf7-bc22e33d12de",
+    "launch_rank": 40,
+    "accepted_starts": 1,
+    "inputs_sha256": "015839dd7c871648915783aa9a7477fc75cdb3a977c5c09ee34c18ce87ad10d4",
+    "checkpoint_sha256": "86de56fd94d0d0365903750fd1cd5be1944d04a163a14f205e16bf8fd154152c",
+    "skill_condition": "S0",
+    "skill_distributed": false,
+    "broker_operations": ["list_inputs", "read_input", "search_input", "submit", "retract"],
+    "effective_limits": {
+      "token_limit": null,
+      "elapsed_seconds": null,
+      "tool_cpu_seconds": null,
+      "memory_bytes": 8589934592,
+      "swap_limit_bytes": 0
+    },
+    "official_quota_evidence_sha256": "139471a5a546954e4401c9adfb977794259d32d0627390a376f1487377b03118",
+    "official_quota_observed_at_utc": "2026-12-05T19:56:54.907521+00:00",
+    "minimum_remaining_at_admission_percent": 59,
+    "outstanding": ["terminal measurement validation", "independent grading"]
+  }
+}

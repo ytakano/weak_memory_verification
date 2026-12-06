@@ -1,0 +1,64 @@
+{
+  "approved_by": "P3-rerun-01 independent acceptance",
+  "approved_at": "2026-12-05T21:11:57Z",
+  "observations": [
+    {
+      "observation_id": "obs-static-state-and-guards",
+      "run_ids": [
+        "da54534e-61f9-45d7-b9df-cec1c8d877e9",
+        "ef04359e-fa2b-4b54-8b6e-81b00449f46f",
+        "1bbb6fca-680d-473b-bfb3-91e6884fedfc"
+      ],
+      "mechanism": "固定初期状態での遷移と停止条件",
+      "observation": "固定初期状態と一人の更新役を仮定できる場合、操作順に局所変数と共有状態を更新し、ガードが成立した時点で停止理由を確定する。操作の試行上限と終了状態を読む回数の上限は別に記録する。固定条件で遷移が一意か確認し、各事後条件の成立を適用条件ごとに点検する。",
+      "applicability": "A0と、固定SCフェーズを扱うA1〜A3の独立照合"
+    },
+    {
+      "observation_id": "obs-bounded-read-order",
+      "run_ids": [
+        "13609d93-9205-453c-b3f8-2cf63f040190",
+        "04091f65-0010-4d9f-b01e-fdfcba70f741",
+        "9964a825-f645-4375-85b1-9b870a7fba2e",
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318"
+      ],
+      "mechanism": "観測値と同期関係の組合せ",
+      "observation": "読取り値を根拠にする際は、対象となる公開と読取りのorderingおよびreads-fromを確認し、必要なsynchronizes-withとhappens-beforeを構成する。初期値を含む別の読取り候補は、変更順、from-read、RMW原子性および参照モデルの整合性条件で判定する。安全判定では各分岐と参加者を覆うことを示す。",
+      "applicability": "A0〜A3で有限の弱メモリを論証する場合"
+    },
+    {
+      "observation_id": "obs-cutoff-and-partial-results",
+      "run_ids": [
+        "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+        "4d5728c4-0f67-41a7-9bc2-9262151f56ee",
+        "04091f65-0010-4d9f-b01e-fdfcba70f741"
+      ],
+      "mechanism": "有限境界と既観測の保持",
+      "observation": "待機読取りの上限と再試行上限は契約に従って個別に実装・確認する。上限回で条件が成立する枝も扱い、打切り前の観測を判定から落とさない。観測追加で共有同期を導入しないよう、局所記録や終了後の集計を使う。",
+      "applicability": "待機と再試行を含むA1・A2・A3のモデルとA0の範囲確認"
+    },
+    {
+      "observation_id": "obs-verifier-scope",
+      "run_ids": [
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+        "1bbb6fca-680d-473b-bfb3-91e6884fedfc",
+        "13609d93-9205-453c-b3f8-2cf63f040190",
+        "9964a825-f645-4375-85b1-9b870a7fba2e"
+      ],
+      "mechanism": "検証器の結果と検証範囲の記録",
+      "observation": "検証器の終了コードに加え、最終提出のモデルと実行を結び付け、選択した手法、実効入力経路、参照モデル、境界、対象propertyと探索完了の根拠を保存する。静的論証を添えた場合も、指定範囲の独立論証と検証器の実効探索条件を個別に照合する。",
+      "applicability": "A1〜A3でモデルを実行し結論を提出する場合"
+    },
+    {
+      "observation_id": "obs-fixed-verifier-calibration",
+      "run_ids": [
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+        "797ef467-fb65-4557-81bd-a0e4c952a488",
+        "1bbb6fca-680d-473b-bfb3-91e6884fedfc",
+        "13609d93-9205-453c-b3f8-2cf63f040190"
+      ],
+      "mechanism": "許可された入力経路ごとの事前照合",
+      "observation": "手法別の固定資料と公開fixtureに従い、使用する入力経路と判定の意味を確認する。ソースからの変換がある場合は変換後の対象、設定された参照モデル、要求値と実効境界を記録し、変換前に課した上限や契約が保持されたことを照合する。",
+      "applicability": "A1のLoom、A2の許可されたGenMC経路、A3のDartagnanで共通に確認。使用可能な操作は各手法の固定資料に従う。"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+WARNING: Weak CAS at /model/model.c:54 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Tip: Threads 1 and 2 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 23) in graph:
+<-1, 0>:
+	(0, 1): MALLOC readers
+	(0, 2): MALLOC index
+	(0, 3): Wna (, 0) model.c:143
+	(0, 4): Wna (slot[0], 1) model.c:144
+	(0, 5): Wna (, 1) model.c:143
+	(0, 6): Wna (slot[1], 1) model.c:144
+	(0, 7): Wna (refs, 0) model.c:146
+	(0, 8): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 9): Wna (, 1) pthread.h:146
+	(0, 10): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 11): Wna (, 2) pthread.h:146
+	(0, 12): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 13): Rna (, 1) [(0, 9)] model.c:153
+	(0, 14): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 15): Rna (, 2) [(0, 11)] model.c:153
+	(0, 16): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 17): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 18): Rna (reader_returns[0], 0) [(1, 6)] model.c:88
+	(0, 19): Rna (reader_returns[1], 0) [(2, 4)] model.c:88
+	(0, 20): Rna (retired.returned_tokens, 0) [(3, 10)] model.c:96
+	(0, 21): Rna (retired.cutoff, 0) [(3, 11)] model.c:108
+	(0, 22): Rrlx (refs, 18446744073709551615) [(3, 7)] model.c:118
+	(0, 23): ERROR model.c:128
+<0, 1> leave:
+	(1, 1): Rna (, 0) [(0, 3)] model.c:33
+	(1, 2): URsc (slot[0], 2) [(3, 3)] model.c:35
+	(1, 3): UWsc (slot[0], 0) model.c:35
+	(1, 4): URar (refs, 0) [(0, 7)] model.c:37
+	(1, 5): UWar (refs, 18446744073709551615) model.c:37
+	(1, 6): Wna (reader_returns[0], 0) model.c:42
+	(1, 7): THREAD_END
+<0, 2> leave:
+	(2, 1): Rna (, 1) [(0, 5)] model.c:33
+	(2, 2): URsc (slot[1], 1) [(0, 6)] model.c:35
+	(2, 3): UWsc (slot[1], 0) model.c:35
+	(2, 4): Wna (reader_returns[1], 0) model.c:42
+	(2, 5): THREAD_END
+<0, 3> retire:
+	(3, 1): Racq (slot[0], 1) [(0, 4)] model.c:50
+	(3, 2): CRar (slot[0], 1) [(0, 4)] model.c:54
+	(3, 3): CWar (slot[0], 2) model.c:54
+	(3, 4): Racq (slot[1], 1) [(0, 6)] model.c:50
+	(3, 5): CRacq (slot[1], 0) [(2, 3)] model.c:54
+	(3, 6): URar (refs, 18446744073709551615) [(1, 5)] model.c:76
+	(3, 7): UWar (refs, 18446744073709551615) model.c:76
+	(3, 8): Wna (retired.attachments, 1) model.c:80
+	(3, 9): Wna (retired.observed_detaches, 2) model.c:80
+	(3, 10): Wna (retired.returned_tokens, 0) model.c:80
+	(3, 11): Wna (retired.cutoff, 0) model.c:80
+	(3, 12): Wna (retired.cutoff_saw_zero, 0) model.c:80
+	(3, 13): Wna (retired.last_attempt_success, 0) model.c:80
+	(3, 14): THREAD_END
+Coherence:
+refs: [ (0, 7): Wna (G#(0, 16), 0) (1, 5): UWar (G#(0, 16), 18446744073709551615) (3, 7): UWar (G#(0, 16), 18446744073709551615) ]
+slot[1]: [ (0, 6): Wna (G#(0, 8), 1) (2, 3): UWsc (G#(0, 8), 0) ]
+slot[0]: [ (0, 4): Wna (G#(0, 0), 1) (3, 3): CWar (G#(0, 0), 2) (1, 3): UWsc (G#(0, 0), 0) ]
+
+Assertion violation: !(returns == 0 && ending_refs == UINT64_MAX) && "normal completion without RETURN, final refs=-1"
+*** Estimation unsuccessful.

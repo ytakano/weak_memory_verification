@@ -1,0 +1,39 @@
+{
+  "preparation": {
+    "summary": "配布された model-model.rs、model-mapping.txt、model-input.json、submission-0001.txt を確認した。モデルの初期値、5 個の同幅 atomic、操作順とメモリ順序、ガードの短絡評価、返り値、参加者数とフェーズ境界を case.md と照合した。source と mapping の SHA-256 は配布メタデータおよび再実行結果と一致した。配布モデルを変更せず使用した。",
+    "model_asset_id": "86d56429-a404-4153-abad-eba2e10477b5"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-4Q7R の各 reader は ORIGINAL を選択した場合に (0,0)、COPY を選択した場合に (1,1) を返す。2 人の選択は独立で、一致は要求しない。",
+    "bounds": {
+      "program_bound": 1,
+      "writers": 1,
+      "first_commit_announces": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "writer_atomic_stores": 5,
+      "max_atomic_loads_per_reader": 5,
+      "phase": "初回 commit announce と、それに並行し得る 2 つの read section。各 section の分岐は 1 回で、処理にループはない。",
+      "loom": {
+        "max_threads_including_driver": 4,
+        "max_branches_per_path": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null,
+        "checkpoint_file": null
+      }
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を適用する。copy_id、copy[0]、copy[1]、writer_version、global_version は別々の同幅 atomic で、Loom では AtomicU32 とした。",
+      "初期化は全 worker の開始に先行する。copy は (0,0)、copy_id と global_version は 0、writer_version は未公開版 2 で始まり、今回の公開版は 1 である。",
+      "唯一の writer が coarse writer lock を所有し、対象フェーズ中の変更はこの writer の 5 ストアに限られる。",
+      "original は不変の (0,0) で、copy と original の寿命は試行全体を覆う。モデルでは original を固定の組として表し、Arc で共有状態の寿命を保持する。",
+      "全 3 worker を join より先に spawn する。各 reader は独立して実行し、join 後に各返り値を検査する。writeback と commit version 更新は全 worker 終了後の別フェーズにある。"
+    ],
+    "evidence": "RC11 では各 reader の global_version の Acquire が 0 を読めば、ガードは不成立で不変の ORIGINAL (0,0) を返す。1 を読めば、読み出し元は唯一の global_version=1 の Release ストアであり、この Release と Acquire の間に synchronizes-with が成立する。writer のリンク、コピーの両要素、writer 版への Relaxed ストアは Release に先行し、対応する reader のロードは Acquire に後続するため、各ストアは対応するロードに happens-before する。いずれかのロードが初期値を読んだとすると、初期書き込みが modification order で 1 のストアに先行するので、ロードからそのストアへの from-read (fr) が生じる。これは happens-before と合わせて RC11 のコヒーレンス条件に反する。したがって local=1 なら link=1、writer_version=1 となり、COPY (1,1) を返す。この議論は各 reader に適用できる。別途、短絡評価に従う reads-from 候補を各 reader について 8 通り、2 人で 64 通り列挙し、初期化順とロケーションごとの modification order を固定して RC11 のコヒーレンスと no-thin-air を確認した。55 通りがコヒーレンスで除外され、残り 9 通りは性質を満たし、2 人の選択の 4 組すべてが現れた。RMW と SC 操作がないため、それらに関する制約は空である。配布モデルの pub fn check(bound: usize) を verify_loom に source、mapping、bound=\"1\" で渡した。Loom は終了コード 0 で WMV_LOOM_DRIVER_RETURNED を出力し、アサーション違反、OOM、検査予算の発動はなかった。参照資料は case.md、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt の §3.2、references/preflight/rust/ordering.html、references/preflight/loom/README.md、references/preflight/loom/model.rs.txt。",
+    "limitations": "Loom の結果はこの Rust モデルと指定境界内の探索に限られる。Loom には SeqCst アクセスの近似や一部の load buffering 実行の探索漏れがあるため、RC11 での結論はコヒーレンスによる静的検査でも裏付けた。Loom のログには探索回数が含まれていない。64 通りと 9 通りは RC11 の reads-from 候補の集計である。追加の公開、版の欠番と周回、read section 間の再利用、後続の writeback と commit version 更新、原実装の quiescence と進行性は範囲外である。",
+    "model_asset_id": "e7e5778f-b586-4b0b-9149-bfb5e2be7307"
+  }
+}

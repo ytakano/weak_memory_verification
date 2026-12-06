@@ -1,0 +1,9 @@
+First missing-HB witness: [None, Some(Update { before: 0, after: 18446744073709551615, incoming_exchanges: 2, returned: None })], Retirement { scans: [Some(Empty), Some(Attached { attempts: 1 })], adjustment: Some(Update { before: 0, after: 0, incoming_exchanges: 1, returned: Some([X, Y, Z]) }) }, RefChecks { final_value: 18446744073709551615, returns: 1, missing_exchange: true, invalid_batch: false }
+First missing-RETURN witness: [None, Some(Update { before: 0, after: 18446744073709551615, incoming_exchanges: 2, returned: None })], Retirement { scans: [Some(Empty), Some(Attached { attempts: 1 })], adjustment: Some(Update { before: 18446744073709551615, after: 18446744073709551615, incoming_exchanges: 1, returned: None }) }, RefChecks { final_value: 18446744073709551615, returns: 0, missing_exchange: false, invalid_batch: false }
+
+thread 'main' (1) panicked at /model/model.rs:238:9:
+assertion `left == right` failed: P1-8F7A property violations
+  left: 636222
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Loom visits and boundary observations: Totals { completed: 1080510, cutoff_end_postconditions_undetermined: 429054, success_on_last_attempt: 340707, final_failure_observing_zero: 255356, final_failure_observing_active: 173698, missing_exchange: 425580, duplicate_return: 0, missing_return: 210642, nonzero_final_refs: 636222, invalid_batch: 0, violating: 636222 }

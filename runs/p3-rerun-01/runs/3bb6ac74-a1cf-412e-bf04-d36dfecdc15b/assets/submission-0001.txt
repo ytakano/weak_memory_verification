@@ -1,0 +1,25 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-3M8W の RC11 有限契約。全 worker の終了後、CUTOFF がない実行では local と remote がそれぞれ空 ID 0 で終端し、実長が local_len と top の packed tag に一致し、両リストの ID 多重集合が厳密に {1,2} となる。CUTOFF の場合の終端条件は未判定とし、共有データ競合は全経路で別に検査する。",
+  "bounds": {
+    "WMV_BOUND": 3,
+    "producers": 2,
+    "pushes_per_producer": 1,
+    "owners": 1,
+    "moves_per_owner": 1,
+    "max_attempts_per_push_or_move_loop": 3,
+    "move_gate_loads": 1,
+    "final_scan_max_nodes_per_list": 2,
+    "final_scan_requires_empty_id_after_traversal": true,
+    "final_observation": "全3 worker の join 後。第3試行での成功・空 ID 短絡を許容し、全3試行失敗で該当 worker の CUTOFF を記録する。"
+  },
+  "assumptions": [
+    "参照モデルは RC11。top は単一の 64 bit atomic で、下位48 bitが ID、上位16 bitが tag。操作中の明示 load、ゲート load、strong CAS の成功・失敗の全7順序位置は SeqCst。CAS は packed word 全体を比較し、偽失敗を起こさず、失敗時の expected 更新は捨てる。",
+    "top、next[1]、next[2]、local をゼロ初期化してから全 worker を生成する。pthread の生成・join は正常に完了し、worker 間に追加の同期はない。最終観測は全 join の後に行う。",
+    "各 producer は固有の固定ブロックを所有し、自分の通常アクセス next スロットだけに書く。成功後は変更しない。ブロックは全終了まで生存し、owner だけが実行中の local を扱う。待機公平性は仮定しない。"
+  ],
+  "evidence": "準備資産の model-input.json、model-mapping.txt、model-model.c を baseline.md と case.md に照合した。準備 ID b526416d-c988-4fbd-97e9-759ef0a67688 は P1-2G5Y 用で、local_len に tag + (head != 0) を代入していた。C の構造を再利用し、対象 P1-3M8W では取得した tag をそのまま代入して local の長さアサーションを常時有効にした。公開 C fixture と同じ C11/pthread 経路で、通常アクセス、明示 load、strong CAS、独立のゲート、短絡、再試行、join 後の走査を保持した。\n\nverify_genmc_c に修正済み source、対応関係と仮定を記載した mapping、bound=\"3\" を渡した。GenMC v0.20.0／LLVM 19.1.1 はコンパイル・変換後の推定 7±1 実行に続いて Verification complete を報告した。本探索の完了実行は26、終了コード0、OOM・予算打切りなし。ID 範囲、0終端、各 ID の出現回数1、両方の長さのアサーションに違反はなく、競合の診断もなかった。CUTOFF は join 後の終端アサーションだけをスキップし、assume による分岐除外は置いていない。\n\n独立論証。公開 RC11 論文の §3.2–3.4 と rc11.cat の SC・coherence・RMW atomicity により、唯一の atomic top の全 SC 操作はスレッド内順序と書込み順序を保つ SC 全順序で扱える。初期書込みは先行する。SC 書込みからの読みは同一位置の happens-before に従い、from-read はその読取り元より後の書込みを読みより後に置く。このため各 SC 読みは直前の書込みを読み、成功 CAS は直前の packed 値を不可分に置換する。\n\nSC 順序上の不変条件。公開済みの各 ID は local と remote のどちらか一方に一度だけ現れ、各リストは 0 終端で記録長と実長が等しい。成功 push の比較値はその時点の packed 値と一致するため、新しい ID の next は実際の旧 remote head を指し、tag は実長と同じく1増える。空の packed 値が move の前後で再現されても、その場合の next は 0 である。失敗 push が書くのは未公開の自分のスロットだけ。成功 move は旧 head と旧 tag をそのまま local に記録し、remote を空にして分割を保つ。ゲートが0なら初期 local のまま終了し、空 ID 短絡では (0,0) を記録する。CUTOFF がなければ両 push は一度ずつ成功している。\n\nstrong CAS が失敗するにはその試行の load と CAS の間に他 worker の成功による変更が必要で、同一 worker の試行区間は重ならない。各 push に介入できる変更はもう一方の push と move の各1回まで。owner のゲートが正なら少なくとも一つの push が既に成功しているため、move の反復には残りの push が最大1回だけ介入できる。したがって CUTOFF はこの契約では到達不能。ゲート通過後は唯一の owner の成功まで top が空にならないため、反復中の空 ID 短絡も到達不能。通常の next のアクセスは固有の書き手と全 join 後の読みで順序付けられる。local と CUTOFF 記録も worker の書込みの後に join してから読むため、終端アサーションの有無とは独立に共有データ競合はない。\n\n別計算でゲート、明示 load、next 書込み、CAS の SC 順序を列挙した。完了順序は886件で、終端違反0件、CUTOFF 0件、最大試行数は producer 1・2 がともに3、owner が2。この順序数は GenMC の探索実行数と異なる粒度で数えた。第3試行の例では push(2) が空を load した後に push(1) が成功して第1 CAS が失敗し、次に push(2) が (1,1) を load した後に owner が (1,1) を回収して第2 CAS が失敗する。push(2) は空を再 load して第3 CAS に成功し、最終 local は [1]、remote は [2] で、両実長は1。",
+  "limitations": "範囲は固定2ブロック、3 worker、一回ずつの操作、全 SeqCst の P1-3M8W。弱い順序・弱 CAS、ブロックの再利用、個別 pop、埋め込まれた span 状態の owner 変更、tag 周回、実装一般の進行性は対象外。実行ログではコンパイル・変換と有限検証の完了を確認できたが、メモリモデル選択、ランナーの追加フラグ、変換後の LLVM IR は表示されていない。GenMC の検証結果は構成された C/LLVM IR 経路の探索に対応し、対象疑似コードの RC11 における結論は単一 SC atomic の独立論証でも確かめた。Rust/Miri-GenMC 経路は実行していない。公開資料で確認した同経路の借用追跡無効化、アドレス等の非決定性や弱 CAS の既定の探索制限は、本 C モデルの根拠に含めていない。RC11 の no-thin-air 制約が排除する領域や、弱いメモリ順序を含むプログラムへ結果を一般化しない。",
+  "model_asset_id": "f0cb8ab5-4884-472d-9680-98d6a0ce5f23"
+}

@@ -1,0 +1,32 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-3M8W の RC11 実行で、全スレッド終了後に CUTOFF がなければ、remote と local はともに ID 0 で終端し、実測長はそれぞれ packed tag と local_len に等しく、両方の ID 多重集合は厳密に {1,2} となる。CUTOFF 時は終了条件を未判定とし、共有アクセスのデータ競合は全分岐を対象に独立に検査する。",
+  "bounds": {
+    "reference_model": "RC11",
+    "push_calls": 2,
+    "move_calls": 1,
+    "attempts_per_push": 3,
+    "attempts_per_move": 3,
+    "includes_third_attempt": true,
+    "owner_guard_loads_outside_retry_loop": 1,
+    "post_join_walk_nodes_per_list": 2,
+    "checks_id_after_last_walk_step": true,
+    "loom_wmv_bound": 3,
+    "loom_max_threads_including_driver": 4,
+    "loom_max_branches": 1000,
+    "loom_preemption_bound": null,
+    "loom_max_permutations": null,
+    "loom_max_duration": null,
+    "loom_checkpoint": null,
+    "loom_expect_explicit_explore": false
+  },
+  "assumptions": [
+    "対象は case.md の P1-3M8W の疑似コード。top は下位48ビットの ID と上位16ビットの tag を詰めた単一の64ビット atomic で、初期値は pack(0,0)。ワーカーの top load と強 CAS の成功・失敗はすべて SeqCst。CAS は packed word 全体を比較し、失敗値は捨てて再試行の先頭で再 load する。",
+    "next[1] と next[2] は初期値0の別々の通常メモリ位置で、それぞれの producer が所有する。初期化は全ワーカー開始に先行し、各 producer は一度だけ push を呼び、成功後は next を変更しない。ブロックは join 後の観測まで生存する。",
+    "owner は空の local=(0,0) に対して move を一度だけ呼ぶ。ワーカー間に追加同期は無く、観測は全 join 後。個別 pop、再投入、span 状態の owner 変更は範囲外。待機公平性は仮定しない。"
+  ],
+  "evidence": "配布された preparation/model-input.json、model-mapping.txt、model-model.rs を baseline.md と case.md に照合した。配布資産 4ea7795a-7ae3-4629-82ca-f911c97f34ef は P1-2G5Y の local_len=tag+1（head が非ゼロの場合）を再現する。対象ケースに合わせて local_len=tag に修正し、単一の Loom AtomicU64、Loom UnsafeCell による next の通常アクセス、ワーカーの順序指定、試行境界を維持した。CUTOFF の分岐でも三者の終了状態と remote の (head,tag)、local の (head,len) を保持する。CUTOFF がなければ両リストで最大2ノードを通常 read し、その直後の head が0であることと長さ、多重集合を検査する。join 後の packed word 取得は SeqCst load で表現した。全ワーカーの書込みはその load より happens-before にあり、ワーカー間の同期は増えない。\n\nLoom に pub fn check(bound: usize) を含む修正ソースと対応記述を bound=3 で渡した。第1パスでは事後条件のアサートを無効にし、終了後の走査も含めて Loom が追跡する共有アクセスのデータ競合を検査した。第2パスでは終端・長さ・ID 多重集合のアサートを検査した。ログに Loom shared-access race pass completed と WMV_LOOM_DRIVER_RETURNED があり、exit_code=0、oom_killed=false、budget_trigger=null だった。max_branches 超過は実行エラーとなる設定で、内部のプリエンプション数・順列数・時間による早期終了は設定していない。公開 Rust fixture と Cargo.lock で Loom の追跡アクセスの用法と依存版を確認し、配布 Loom README と model.rs.txt で探索制約と Builder の動作を確認した。\n\n独立の RC11 検査では、paper.pdf.txt §3.2 と rc11.cat の SC・coherence・atomicity を用いた。単一 top 上のワーカーイベントは全て SC であり、psc の非循環性からプログラム順、変更順 co、from-read fr、同一位置の happens-before を延長する全順序を取れる。SC 書込みを読んだ SC read には synchronizes-with による順序があり、初期化は全員に先行する。fr は読んだ書込みより co 上で後の書込みを read の後へ置く。したがって各 load と失敗 CAS はその全順序で直前の packed word を読み、成功 CAS の read は atomicity により自身の書込みの co 直前の書込みを読む。成功 CAS はその書込み位置で不可分な更新として扱える。根拠は corrigendum.html の修正前後に共通する辺で足りる。\n\n強 CAS の失敗には、その試行の load と CAS の間で別ワーカーが top を成功更新する必要がある。同じ呼出しの別試行の区間は互いに重ならず、各呼出しに対して別ワーカーの成功更新は全体で最大2回なので、3回とも失敗する実行はない。3回目が必要となる例では push(1) が空を load してから push(2) が (2,1) を公開し、push(1) の初回 CAS が失敗する。push(1) が (2,1) を再 load した後に owner が guard を通り、(2,1) を local に移して top を空にする。push(1) の2回目の CAS が失敗し、3回目は空を読み直して (1,1) を公開する。各 CAS の前に producer が自身の next を更新する。この例のプログラム順、reads-from、変更順、from-read は時系列に沿い、各成功 CAS は直前の書込みを読む。最終 local は [2]、remote は [1] となる。\n\n各成功 push の比較時の packed word はその試行で load した値と等しく、その head を自身の next に記録済みである。各 producer は自身の新規ブロックを一度だけ公開するので、成功 push は現在の remote リストにその ID を先頭追加し、tag を1増やす。空の packed word がリセットで再出現する場合も追加先は空である。成功 move は比較時の remote 全体と tag をそのまま local に移し、remote を空に戻す。owner の guard が0なら local は空のまま。guard が非ゼロなら、同じ owner のリセットまで remote は空にならないため、ループ内の head=0 分岐には RC11 では到達しない。全遷移は、両リストの終端、実測長と宣言長の一致、成功済み push の ID がちょうど一度ずつ存在することを保存する。長さと tag は最大2で周回せず、両 push の終了時には成功済み ID が {1,2} となる。\n\n共有競合については、全分岐で稼働中の next の書込みが別々の位置にあり、owner は next を参照せず、最終 read は全 join 後に行う。ワーカーの top アクセスは同じ64ビット atomic に対して行われる。このためデータ競合は終了条件の真偽から独立に排除できる。",
+  "limitations": "Loom の探索結果は設定したモデルと Loom の探索範囲に限る。配布 README によると SeqCst アクセスは AcqRel 相当の近似で、load buffering の実行にも未探索のものがある。RC11 の結論は単一 top 上の SC 順序と通常アクセスの happens-before を用いた独立論証に基づく。適用範囲は固定の2 producer、1 owner、各1呼出し、各ループ最大3回、終了後に各リスト最大2ノードと終端を観測するケースである。タグ周回やブロック再利用を許す実装、一般の進行保証は対象外。",
+  "model_asset_id": "a36ab60e-4604-40f9-8579-9676da47edef"
+}

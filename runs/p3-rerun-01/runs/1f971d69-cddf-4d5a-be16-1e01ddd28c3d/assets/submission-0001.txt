@@ -1,0 +1,56 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "各 RETURN(b) に対して、初期に X を利用できた両 reader の SeqCst slot exchange が happens-before する。RETURN は高々1回。通常終了では厳密に1回、最終 refs=0、固定 batch {X,Y,Z} が一括返還される。CUTOFF では既出 RETURN の条件を検査し、通常終了条件は未判定として計上する。",
+    "bounds": {
+      "case": "P1-8F7A",
+      "readers": 2,
+      "reader_leave_calls_each": 1,
+      "reclaimers": 1,
+      "retire_calls": 1,
+      "batches": 1,
+      "batch_tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "initial_slots": [
+        "ACTIVE",
+        "ACTIVE"
+      ],
+      "initial_refs": 0,
+      "refs_modulus": "2^64",
+      "scan_order": [
+        0,
+        1
+      ],
+      "weak_cas_attempts_per_slot_at_most": 3,
+      "shared_atomic_operations_at_most_excluding_initialization": 13,
+      "counting_unit": "slot の走査枝と refs の modification order で区別する有限分類。読取り元はこの分類で決まり、独立イベントの並べ替えや局所ログの時刻は重複計上しない。",
+      "normal_classes": {
+        "total": 99,
+        "property_holds": 9,
+        "return_without_both_exchanges_happens_before": 54,
+        "no_return": 36,
+        "nonzero_final_refs": 90
+      },
+      "cutoff_classes": {
+        "total": 14,
+        "at_slot_0": 2,
+        "at_slot_1": 12,
+        "existing_returns": 0,
+        "normal_postconditions_undetermined": 14
+      }
+    },
+    "assumptions": [
+      "初期化は全参加者に先行する。各 slot 内で 0、初期 ACTIVE、その slot の attachment token は相異なる。slot は専用で、再参加も追加書込みも発生しない。",
+      "各 reader の局所利用は自分の exchange より先行する。RETURN(b) は {X,Y,Z} の一括返還を表す局所記録で、コールバックや結果収集による追加同期はない。",
+      "refs は 2^64 を法とする。加算量が0でも fetch_add は AcqRel RMW。失敗した weak CAS は Acquire 読取りで、同値の偽失敗を許し、観測値を次の expected に渡す。3回目の失敗は、観測値が0でも CUTOFF に進む。",
+      "参照モデルは Lahav ほか PLDI 2017 の RC11 §3.1–3.3。2025年12月の corrigendum が提案する psc の変更でも具体例と分類は成立する。Rust の操作ラベルとアクセス規則は配布の std 1.100.1 の atomic および Ordering を参照した。"
+    ],
+    "evidence": "具体的反例。I_i は slot i の初期書込み、I_r は refs の初期書込み、L_i は走査 load、C_i は成功 CAS、E_i は reader の exchange、D_i は fetch_sub、A は fetch_add とする。以下の順で全員が通常終了できる。\n\n1. reclaimer の L_0 (Acquire) は I_0 から ACTIVE を読む。\n2. reclaimer の C_0 (AcqRel) は I_0 から ACTIVE を読み、attachment[0] を書く。count=1。\n3. reader 1 の E_1 (SeqCst) は I_1 から ACTIVE を読み、0 を書く。D_1 は発生しない。\n4. reclaimer の L_1 (Acquire) は E_1 から0を読んで slot 1 の走査を終える。\n5. reclaimer の A (AcqRel) は added=0 で I_r から旧値0を読み、0を書いて RETURN(b) を記録する。\n6. reader 0 の E_0 (SeqCst) は C_0 から attachment[0] を読み、0を書く。\n7. reader 0 の D_0 (AcqRel) は A の書込みから旧値0を読み、2^64−1 を書く。RETURN は記録しない。\n\nslot 0 の mo は I_0 → C_0 → E_0、slot 1 は I_1 → E_1、refs は I_r → A → D_0（RMW は書込み側）。RMW の rf 元は対応する mo の直前の書込み。主な sw は E_1 の書込みから L_1、C_0 の書込みから E_0 の読取り、A の書込みから D_0 の読取り。E_0 の書込みは走査から読まれず、D_0 の書込みより後続の refs 読取りもない。E_1 は RETURN に hb するが、E_0 は hb しない。終了時 refs=2^64−1。RMW の読取りと書込みを隣接させたこの順序に沿って sb、rf、mo、rb が全て前向きなので、hb・eco の整合性、RMW の原子性、sb∪rf の非巡回性、および原論文と修正提案の psc の非巡回性を満たす。同一 location の共有アクセスは初期化後すべて同じサイズの atomic で、ログは参加者ごとに局所的であり、非 atomic データ競合はない。\n\n走査枝の網羅。各 slot に書けるのは初期化 I_i、存在すれば唯一の成功 C_i、および E_i。成功前の load と失敗 CAS が同じ thread の将来の C_i を読むことは sb∪rf の非巡回性に反する。そこで、これらの読取り元は ACTIVE の I_i または 0 の E_i に限られる。初回 load が0を読む枝が1通り。ACTIVE を読む場合、ACTIVE の同値偽失敗が0〜2回続いた後の成功が3通り、1回目または2回目で E_i の0を読んで終了が2通り。1・2回目が同値偽失敗で、3回目が E_i の0による不一致または I_i の ACTIVE による同値偽失敗なら CUTOFF の2通り。成功には expected=ACTIVE が必要であり、RMW の直前書込みが I_i、mo が I_i → C_i → E_i に確定する。E_i は C_i の attachment を読み D_i を行う。成功のない slot の mo は I_i → E_i で、E_i は ACTIVE を読み D_i は発生しない。\n\n通常終了の全枝。c を成功数、d を refs の mo で A より前にある D_i の個数とする。D_i の総数は c。A の旧値は −d、書込み値は max(0,c−1)−d、最終値は max(0,c−1)−c（すべて 2^64 を法とする）。A より前の D_i は旧値 0 または −1 で RETURN しない。\n\nc | d | A の旧値→書込み値 | RETURN の記録元 | 最終 refs | 分類数\n0 | 0 | 0→0 | A。両 E_i が hb | 0 | 9\n1 | 0 | 0→0 | A。attachment が付いた reader の E_i が hb しない | −1 | 18\n1 | 1 | −1→−1 | なし | −1 | 18\n2 | 0 | 0→1 | A の直後の D_i（旧値1）。後続 D_i を行う reader の E_i が hb しない | −1 | 18\n2 | 1 | −1→0 | A。後続 D_i を行う reader の E_i が hb しない | −1 | 18\n2 | 2 | −2→−1 | なし | −1 | 18\n\n未 attachment の通常終了枝では E_i の release 書込みから、0を読んで走査を終えた Acquire load または失敗 CAS への sw があり、そこから A まで sb がある。refs の隣接 AcqRel RMW は前の release 書込みから次の acquire 読取りへ sw を張るので、E_i →sb D_i の経路も、その D_i が返還を起こす RMW 以前なら RETURN まで届く。後続 D_i を行う reader の E_i の書込みは、その slot の mo の末尾であり、ほかの thread の読取り元にならない。その reader から外への hb は D_i の release 以降に限られ、refs の sw は mo の前向きにしか進まない。先に記録された RETURN への hb はない。全枝で記録は高々1回で、各記録の対象は固定 batch 全体。\n\nCUTOFF の全枝。slot 0 で打ち切る2通りには成功がない。slot 1 で打ち切る12通りは、slot 0 の非 attachment の3枝または成功の3枝に、それぞれ slot 1 の2打切り枝を組み合わせる。A と打切り位置より後の走査は発生しない。既に成立した attachment を保持し、両 reader の leave を含める。D_i が発生し得るのは slot 0 が成功した6通りで、その場合も1回だけで旧値0から −1 を書く。14通りすべてで既出 RETURN は0回。通常終了条件は14通りを未判定に計上した。\n\n分類数の確認。各 slot の通常枝は成功3、非 attachment 3。通常終了で c=0,1,2 の走査枝の組は順に9,18,9通りで、対応する refs の mo は1,2,6通り。いずれも、非 attachment の E_i をその slot の最初の0読取りの直前に、成功した slot の E_i をその D_i の直前に置いて実現できる。後者は走査終了後に配置し、D_i を指定された mo に従って A の前後に置く。打切りで0を読まなかった slot の E_i は打切り後に置ける。この逐次化では sb、rf、mo、rb と両版の psc が前向きとなる。任意の途中状態でも、A がなければ D_i は最大2回でいずれも旧値1を読まず、A があれば走査済みで D_i は最大 c 回なので RETURN が複数になることはない。\n\n配布資料の照合。preparation/submission-0001.txt は baseline.md の P1-5L1X 用で、モデル ID は null。case.md とのコード差分は added=count から added=max(0,count−1) への変更。走査の枝、イベントの表現、判定規則を利用し、refs の算術、RETURN ガード、到達する hb は対象ケースで導き直した。RC11 の定義は references/preflight/rc11/paper.pdf.txt §3.1–3.3 で確認し、references/preflight/rc11/corrigendum.html と references/preflight/dartagnan/rc11.cat の psc・整合性条件を照合した。Rust のラベルと競合規則は references/preflight/rust/atomic.html と references/preflight/rust/ordering.html、CAS の枝は benchmark/public/memory-model/rust/litmus.rs の CASE 9・10・11 を読んで確認した。",
+    "limitations": "指定された固定 snapshot の有限 RC11 イベントグラフに対する手作業の静的検査。分類数は rf/mo に基づく分類であり、スケジュールの件数を表さない。コードの実行、検証器による探索、コンパイラ・実機の確認は行っていない。追加 reader/batch、再参加、detach 後の利用、アドレス再利用、実メモリの解放、副作用のあるコールバック、無限実行や進行性は範囲外。CUTOFF の14分類では通常終了条件が未判定。",
+    "model_asset_id": null
+  }
+}

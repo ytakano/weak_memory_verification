@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T09-A3-2-P1-5V2F",
+  "run_id": "68b70f1c-deee-449f-bd0e-a7523d14398d",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:06:53Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/68b70f1c-deee-449f-bd0e-a7523d14398d/structured-review-input.json",
+    "sha256": "462fe855ec8e569fa364da118a676c7e42c21244b0b74f785a5e96f1306c355e"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+  },
+  "public_contract_check": "単一再配置役と固定分類値のpolicyによる4ノードSCで、3訪問までの処理と、終了時走査の最大4訪問＋終端確認を区別する。到達性・一回性と、条件付きの非選択ノード順を判定する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出と結び付く固定スキーマ照合が不一致で、結論を取得できない。要求bound 5・終了コード10の呼出しにOOM killは記録されていないが、最後の資産と対応せず、対象列条件に関する有限イベント列や実効境界は定型資料に含まれない。対象反例、範囲内安全、探索完了は未確認とする。"
+}

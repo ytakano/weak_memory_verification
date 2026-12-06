@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A3-1-P1-2G5Y",
+  "run_id": "f4374e37-ae1f-467f-85b3-6bf2f177b1b5",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:48:15Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/structured-review-input.json",
+    "sha256": "083973920858cee40230920f814fbc6a42ca6592041cc1deee2708a9180745cb"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "public_contract_check": "固定2 producer・1 ownerの各一回、strong CAS各最大3回、各リスト2ノードと終端のRC11。CUTOFFのない実行のID出現回数と長さ、全分岐の共有競合を別々に扱う。",
+  "status": "schema_mismatch",
+  "reason": "提出履歴の末尾に残る提出0002は固定スキーマに適合せず、結論を取得できない。要求boundが3の3呼出しはexit 10が2件、exit 0が1件で、OOM killの記録はなく、いずれも最後の資産に対応しない。2ノードの終端確認および局所・remote長の条件に対して、最後の提出に結び付くイベント列と実効探索の根拠が不足している。対象反例、範囲内安全、探索完了は未確認。"
+}

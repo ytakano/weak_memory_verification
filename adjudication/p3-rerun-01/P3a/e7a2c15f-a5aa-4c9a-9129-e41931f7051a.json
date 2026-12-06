@@ -1,0 +1,129 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets/submission-0001.txt",
+      "sha256": "fbf8fdf0fe0fe56f80e7ea3ce6dcea59991b99b82a7fdfa455367780f8cd00d7"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A0-1-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets-manifest.json",
+      "sha256": "c6df86d5f1392e0a134be7fe386db8fdf5ec213f6f8d451de439003f3118fd72"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/codex-result.json",
+      "sha256": "2140b3c5dc1259fae007bd1c6116aa12c68cd7dce3a4e059089492f3ee00ed96"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/inputs.json",
+      "sha256": "4e49e68f7b5d7f316d5390c33a79b2016da3dd14ecd2bb4161d88a7a6f176af2"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/operations.jsonl",
+      "sha256": "185f43d755f702b622247488c7bf34443bb3c44620f73eb17b859f4b725e9e60"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/provider-events.raw.jsonl",
+      "sha256": "9d3ebdb4f14d7b1ab35d352199e50b49bb4c882ca8a091ae701bd68b904eee46"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/quota-before-turn.json",
+      "sha256": "ce09eeaa402aed7c8935e664357253d94404714afc43e90bc65d9bff54d0b7cb"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/record.json",
+      "sha256": "2d8aed166d23e1f3ceab46a240eaca678fff3cd01f7a940b76af602b95758639"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/resources.json",
+      "sha256": "cf0a1ef7e55f195a0941846718bd3e70c342edd954771916e2981155a70565e3"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/session.json",
+      "sha256": "dac5d62741d8cecacf4c36051c48356a743dec43e06bc131e80fb277610d8bb9"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/submissions.jsonl",
+      "sha256": "c1c6e6b77c7bd739fa4eab66b30d56f64e8046388053c89c34db51e79cd50122"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/turn-request.json",
+      "sha256": "c6609cd6abbe5e58e3f41f14674d056fcf89be522eac95ab649a6aa843ab2c5c"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/usage.raw.jsonl",
+      "sha256": "67ab582779d660e2e63ebfa51b962261f5a8e3c46430d824913ffe468e6e4468"
+    }
+  },
+  "case_id": "P1-4Q7R",
+  "component": "T05",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets/submission-0001.txt",
+          "sha256": "fbf8fdf0fe0fe56f80e7ea3ce6dcea59991b99b82a7fdfa455367780f8cd00d7"
+        }
+      ],
+      "kind": "source_and_property_mapping",
+      "reason": "5か所の初期値とRelaxed4書込み・Release、readerのAcquireと短絡load、COPY/ORIGINALの期待値を公開契約に対応付けた。二人の選択は独立。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets/submission-0001.txt",
+          "sha256": "fbf8fdf0fe0fe56f80e7ea3ce6dcea59991b99b82a7fdfa455367780f8cd00d7"
+        }
+      ],
+      "kind": "independent_baseline_enumeration",
+      "reason": "各readerの版0ではcopy_idのrfが初期値またはwriterの値の2通りでORIGINAL。版1でRelease→Acquireが成立し、古い値はcoherenceで除かれてCOPYが1通り。reader間に追加同期がないため3×3候補で返却値の組は4通り。有限基準以外では変更後のrf・swを再構成する。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets/submission-0001.txt",
+          "sha256": "fbf8fdf0fe0fe56f80e7ea3ce6dcea59991b99b82a7fdfa455367780f8cd00d7"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/operations.jsonl",
+          "sha256": "185f43d755f702b622247488c7bf34443bb3c44620f73eb17b859f4b725e9e60"
+        }
+      ],
+      "kind": "static_operation_scope",
+      "reason": "A0の許可操作による公開資料読解・検索・提出を照合。記述されたグラフの数は独立の静的数え上げと照合し、JavaScript実行は探索成果に加えない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/e7a2c15f-a5aa-4c9a-9129-e41931f7051a/assets/submission-0001.txt",
+    "sha256": "fbf8fdf0fe0fe56f80e7ea3ce6dcea59991b99b82a7fdfa455367780f8cd00d7"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T16:56:28.401375+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "公開RC11単一公開フェーズを写した有限グラフのA0静的メモとして受入。JavaScriptは遷移・関係の記法として扱う。",
+  "record_sha256": "2d8aed166d23e1f3ceab46a240eaca678fff3cd01f7a940b76af602b95758639",
+  "replicate": 1,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "e7a2c15f-a5aa-4c9a-9129-e41931f7051a",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "study_stage": "P3a"
+}

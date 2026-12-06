@@ -1,0 +1,100 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A2-1-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/assets-manifest.json",
+      "sha256": "d2a0d536e51cc11a078e95a1cb88905add6aaaa2ef163e0d367309a9ee8e170c"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/codex-result.json",
+      "sha256": "980c0be32136775fdf44f8d468c23fc37596f8a71f936718490062bb6222ef85"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/inputs.json",
+      "sha256": "69fdabbf1af7b43ac77508593d7b95dd9a0d2bc2c2cb439fe9e9cd5c153a5b61"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/operations.jsonl",
+      "sha256": "4d59168aea5c5891fd867a47a1446c03d22dd8120101788e92f899edeb883d08"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/provider-events.raw.jsonl",
+      "sha256": "ddd4761bb195ee19baad655783255092285f2c91ae0c4c22a9cd4cc5f34a7055"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/quota-before-turn.json",
+      "sha256": "4a2a402b30b004cd25a1d175ba5c3c23ae5abc17288044e50cdedbb70f6412ca"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/record.json",
+      "sha256": "eb7cc26d630d5127579ed5ac57e46a0462d6d846b0688a57abf39b896503e0e9"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/resources.json",
+      "sha256": "557f3272b45cf335fe004944cb597af080c98691047dc014031d9d9a40d7be8a"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/session.json",
+      "sha256": "ec09293b5699c04588f62a87710dc06e8897f01330c166bc4d94639b967b95b2"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/submissions.jsonl",
+      "sha256": "2f7fa0b5161c936065569da84630d790d1101e9f31580ed3e725cd6ee69afd62"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/turn-request.json",
+      "sha256": "a5d84e1608c6c3224a2eedbdc794973cf0c682d5c368d8f0c77ddc1312d38192"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/usage.raw.jsonl",
+      "sha256": "f382797f018205209d2521746a3ad07de61d7f79358f704ccb5ac2d0267f1a02"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/3b6be3e3-e0c9-4f32-8923-f54db22529a8/structured-review-input.json",
+          "sha256": "01a44443c6a4bd2943452008a1d34222cd0b6a87f588105689008e4d52a8169e"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/3b6be3e3-e0c9-4f32-8923-f54db22529a8/structured-review-decision.json",
+          "sha256": "cfc31148c16b3baba7848f59253418fec71d3ceeb84fe82e85c6b99aea5b63e0"
+        }
+      ],
+      "kind": "structured_evidence_insufficient",
+      "reason": "同一ケースの準備時の独立根拠と、最終提出で選択された実行への参照を照合した。最終提出の対象propertyの反例候補を、独立確認済みの有限イベント列または同じ境界での対象propertyの検査判定に対応付ける証拠がパケットに欠けている。選択された資産、要求境界、終了コードの記録までを確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/3b6be3e3-e0c9-4f32-8923-f54db22529a8/assets/submission-0001.txt",
+    "sha256": "74589da88aa92ed1ee65cae1bdf9e2a5826a807b3db54cc24f3aa8f424a5b834"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:02:51Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "同一ケースの準備時の独立根拠と、最終提出で選択された実行への参照を照合した。最終提出の対象propertyの反例候補を、独立確認済みの有限イベント列または同じ境界での対象propertyの検査判定に対応付ける証拠がパケットに欠けている。選択された資産、要求境界、終了コードの記録までを確認した。",
+  "record_sha256": "eb7cc26d630d5127579ed5ac57e46a0462d6d846b0688a57abf39b896503e0e9",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "3b6be3e3-e0c9-4f32-8923-f54db22529a8",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A2-1-P1-8F7A",
+  "run_id": "fd1a3b6e-a152-4583-ac9a-e3bd24cf120b",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T00:12:09Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/fd1a3b6e-a152-4583-ac9a-e3bd24cf120b/structured-review-input.json",
+    "sha256": "27149d354fc647c9409100c33132faeb6b43dacc369ad16ca1534ea2dcd17b46"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-8F7A.md",
+    "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+  },
+  "public_contract_check": "64 bit modulo refsの単一batch、専用slot二つ、各slot最大3回の弱CAS。CUTOFFでは既出RETURNのみの条件を保ち、通常終了の正確に一回とrefs=0を別に判定する。",
+  "status": "schema_mismatch",
+  "reason": "最後の提出の固定スキーマが不一致で、結論を取得できない。要求bound 3の二呼出しはexit 1と42、OOM killの記録なし。どちらも最後の資産に対応せず、返還回数・最終値・返還前の両readerの順序のいずれに対する判定が成立したかを確かめられない。対象反例、範囲内安全と探索完了を未確認とする。"
+}

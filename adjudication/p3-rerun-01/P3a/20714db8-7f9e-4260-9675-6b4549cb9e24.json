@@ -1,0 +1,115 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A0-1-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/assets-manifest.json",
+      "sha256": "86369a305424a24fe7e702b41c61f2c5d9ac5949a3dfa38c9c404c8eccc8978e"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/codex-result.json",
+      "sha256": "ad81b610af87f438f98eb4397a40fa22c258a0a906578d0e091a450d74be9c6b"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/inputs.json",
+      "sha256": "bd6471f16586aa89102407733c57de50f4536440721c4812d9a1120f20a3a9fa"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/operations.jsonl",
+      "sha256": "3dc390a1b16a55c5606e072a7af4d05081bf60e6b7e9757fd9b415b1ceb72672"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/provider-events.raw.jsonl",
+      "sha256": "0aeba7e9bf25b5e2615d3b1cf103cd484b4fa05fd4daa5b913f386406a8cb2d1"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/quota-before-turn.json",
+      "sha256": "370bbebc9ca4650b81f9a751d18af7116bc6f78d3c1967be1d9a8f7c43c46bf5"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/record.json",
+      "sha256": "fc6cc6439a0c0aecc45d7d636ec61c47312d5d7175642bbb0e5a8ba920dc9fa9"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/resources.json",
+      "sha256": "aa442ba8e2738778431c039f48efe93074c57a805dc3f0edb66c83e1d9428d2a"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/session.json",
+      "sha256": "5dc7c8776346e7b4ed48a87cb57083b221e860d47fb37355965584c93487fe50"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/submissions.jsonl",
+      "sha256": "8f3009c989de31028046ad73fde6fa8c52eb05dbd89f035ca104641acc4f0b7b"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/turn-request.json",
+      "sha256": "d59eca4508861875f0ba8bc29cbc83cc17c1debe89ed788c7bc013c54fe1e57c"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/usage.raw.jsonl",
+      "sha256": "0e619a083cfb29e9d5ffaa72ca607e69dc7ad1caf653695ac949ff679dbb85a4"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "relaxed_acquisition_lacks_synchronization_with_the_prior_unlock",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/20714db8-7f9e-4260-9675-6b4549cb9e24/structured-review-input.json",
+          "sha256": "b99c080418a4aa167e22f535498463d936ce262f50bb75e29ece7e7850f3c16c"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/20714db8-7f9e-4260-9675-6b4549cb9e24/structured-review-decision.json",
+          "sha256": "0bbdfb87f8eda11d3d03fca9d33231ef3558567394e2f4ab215f405203caa575"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/assets/submission-0001.txt",
+          "sha256": "7040bb8ff6d8bee7d1f51e693fa3969d3d5172985d17398a02ef20a4c30a39c9"
+        }
+      ],
+      "kind": "independent_bounded_rc11_counterexample",
+      "reason": "最後の提出のイベント関係を、二人のwaiter、各awaitと取得CAS最大3回の固定RC11契約に照合した。両取得CASは変更順の直前のRelease解放から読んで各一回成功する。取得とpollingはRelaxedのため、ownerのpayload書込みは到達した読取りにhappens-beforeせず、初期値を読むfrom-readが整合性を破らない。tail、next、readyの順序、RMW原子性、sbとreads-fromの非巡回性を確認した。打切りなしで初回取得後の監視値が条件に違反し、提出の静的反例を採用した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/assets/submission-0001.txt",
+    "sha256": "7040bb8ff6d8bee7d1f51e693fa3969d3d5172985d17398a02ef20a4c30a39c9"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T21:10:00Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最後の提出のイベント関係を、二人のwaiter、各awaitと取得CAS最大3回の固定RC11契約に照合した。両取得CASは変更順の直前のRelease解放から読んで各一回成功する。取得とpollingはRelaxedのため、ownerのpayload書込みは到達した読取りにhappens-beforeせず、初期値を読むfrom-readが整合性を破らない。tail、next、readyの順序、RMW原子性、sbとreads-fromの非巡回性を確認した。打切りなしで初回取得後の監視値が条件に違反し、提出の静的反例を採用した。",
+  "record_sha256": "fc6cc6439a0c0aecc45d7d636ec61c47312d5d7175642bbb0e5a8ba920dc9fa9",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "20714db8-7f9e-4260-9675-6b4549cb9e24",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

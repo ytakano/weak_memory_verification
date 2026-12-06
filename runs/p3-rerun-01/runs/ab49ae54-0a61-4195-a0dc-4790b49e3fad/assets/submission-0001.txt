@@ -1,0 +1,30 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "取得 CAS に成功した waiter は、payload の読取りに到達すれば 1 を観測する。各 waiter の臨界区間への入口通過は高々一回。",
+    "bounds": {
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": [
+        "A",
+        "B"
+      ],
+      "critical_section_uses_per_thread": 1,
+      "max_loads_per_await": 3,
+      "max_acquisition_cas_attempts_per_waiter": 3,
+      "polling": "ready、取得ループで各回に入る lock、tail CAS 失敗後の next の各 await に個別に上限を適用する。取得直後の単発 next load は await の試行数に含めない。",
+      "cutoff": "境界を超える枝は CUTOFF とし、実行済みイベントと観測を保存する。上限到達による追加の読取り、書込み、同期は生じない。",
+      "scheduling": "A/B の到着順と初期 owner の unlock 時点は固定しない。"
+    },
+    "assumptions": [
+      "同幅 atomic の初期値は lock=1、tail=0、next[A]=next[B]=ready[A]=ready[B]=0、payload=0。初期化が各スレッドのイベントに先行する。初期 owner は fast path 成功直後から始まり、waiter はそれぞれ slow path 先頭から始まる。",
+      "payload の初期化後の唯一の書込みは、初期 owner が Release unlock の前に行う Relaxed の payload=1。waiter は payload を変更しない。ノードは固定で再利用しない。",
+      "成功した取得 CAS は Acquire 読取りと Relaxed 書込みの RMW、失敗は Relaxed 読取りのみ。tail CAS は成功 AcqRel、失敗 Acquire。CAS は strong で、結果記録は局所的。ポーリングと取得 CAS の reads-from は独立に取り得る。観測による追加同期はない。",
+      "RC11 §3.1–3.2 と配布 rc11.cat の対応する規則を使う。有限接頭辞でも各読取りの reads-from 元を含め、成功 RMW の読取りと書込みを含める。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt を baseline.md および case.md と照合した。ケース識別子を除く差分は取得 CAS の成功順序を Relaxed から Acquire に変えた一行。資産からイベントと分岐の点検手順を再利用し、取得のメモリ順序には case.md を適用した。\n\nlock で 0 を書くのは初期 owner と取得済み waiter の Release unlock だけ。成功取得 CAS の読取りは 0 を要求する。その reads-from 元 S と CAS の書込み C について、値の違いから S≠C。仮に C が mo で S より先なら C→mo→S→rf→CAS 読取りと CAS 読取り→sb→C が coherence に反する。S と C の間に書込み X があれば CAS 読取り→fr→X→mo→C が RMW atomicity に反する。よって S は C の mo 直前にある。各 waiter 自身の unlock は成功 CAS より sb 後で、coherence により lock の mo でも後にある。\n\nlock の mo で最初の成功取得は初期 owner の unlock を読む。先行する waiter の unlock を読むと、その waiter 自身の成功 CAS がさらに前に必要になる。二つ目の成功取得があれば、初期 owner の unlock の直後にはすでに一つ目の CAS 書込みがあり、自身の unlock は後にあるため、一つ目の waiter の unlock を読む。二つ目の成功がある場合、その unlock は接頭辞内に存在する。\n\n最初の waiter には、owner の payload=1 書込み→sb→owner unlock→sw→成功 CAS の Acquire 読取り→sb→payload 読取り、という hb 経路がある。二つ目には一つ目の CAS の Acquire 読取り→sb→一つ目の waiter の Release unlock→sw→二つ目の CAS の Acquire 読取り→sb→二つ目の payload 読取りと経路がつながる。各 sw は対応する Release unlock を Acquire 読取りが直接読むことから得られる。どちらの読取りも、仮に初期値 0 を読めば owner の payload=1 書込みに向かう fr が生じ、hb;eco? の非反射性に反する。残る書込み元の値は 1。\n\n取得成功で取得ループを出て、以後は tail/next の処理、通知、payload 読取り、unlock だけで終了する。取得ループに戻る辺がないため、入口通過は各 waiter につき高々一回。以上の議論は A/B の入替え、空 tail からの取得とリセット後の再到着、リンクの即時発見と tail CAS 失敗後の待機、ready/lock の各ポーリングおよび取得 CAS の失敗回数によらない。読取り前に CUTOFF した枝にはその waiter の payload 観測がなく、他方や先に実行された観測には同じ証明を適用する。\n\n到達例として、A が空 tail に入り、B が tail を B に交換してリンクを遅らせる。owner が payload=1 を書いて解放し、A が lock を取得する。A は next[A]=0 を読み、tail CAS が B を読んで失敗した後、B が書いた next[A]=B を読み、ready[B]=1 を書く。B が ready[B]=1 を読み、A は payload=1 を読んで解放する。続いて B が lock を取得し、next[B]=0 を読んで tail をリセットし、payload=1 を読んで解放する。この順で直近の書込みを読む実行は境界内で両者の入口と読取りに到達する。\n\n参照資料は references/preflight/rc11/paper.pdf.txt §3.1–3.2、references/preflight/dartagnan/rc11.cat、references/preflight/rc11/corrigendum.html、references/preflight/rust/atomic.html と ordering.html。SC 操作や fence がないため訂正の PSC 変更は判定に影響しない。benchmark/public/memory-model/litmus.c と benchmark/public/memory-model/rust/litmus.rs の CASE 9 でも、Release を直接読む成功 Acquire CAS の後に Relaxed のデータ読取りを行う形を確認した。",
+    "limitations": "指定された有限 RC11 抽出について、成功取得を供給する全 lock 書込みの分類で性質を示した。検証器による実行グラフの機械列挙や C/Rust リトマスの実行は行っていない。CUTOFF から waiter の進捗や read 到達を推論しない。steal、shuffle、ノード再利用、タイミング・公平性、実装やハードウェアへの対応は対象外。",
+    "model_asset_id": "rc11-queued-lock-preparation-v1"
+  }
+}

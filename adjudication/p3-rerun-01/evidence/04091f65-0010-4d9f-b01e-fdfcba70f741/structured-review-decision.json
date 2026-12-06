@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T04-A3-2-P1-7S6B",
+  "run_id": "04091f65-0010-4d9f-b01e-fdfcba70f741",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T20:45:33Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/04091f65-0010-4d9f-b01e-fdfcba70f741/structured-review-input.json",
+    "sha256": "57fbeaab18c1cc9706f94f9a61ceb5298b6340a699afc970ec1933dfd6a2b3cd"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-7S6B.md",
+    "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/04091f65-0010-4d9f-b01e-fdfcba70f741/assets/submission-0001.txt",
+    "sha256": "8dbe9e985936fab5c875201a0972ae255551a48e3db09fff5f9aff3aed65c3e9"
+  },
+  "status": "in_scope_safety_confirmed",
+  "reason": "最終提出のRC11論証を固定公開契約に照合した。成功Acquire CASは変更順の直前のRelease解放から0を取得し、waiterの解放をたどる場合も有限の変更順で先行する取得を経由して初期ownerの解放に行き着く。したがってpayload=1の書込みは各到達readに先行し、値0は許されない。成功後は取得ループへ戻らず、上限の3回目で成功した場合も同じ論証が適用される。CUTOFFでは既に行った観測を保持する。範囲内安全を独立に確定した。最終資産は要求bound 3・exit 0の実行と対応するが、実際の探索完了は未確認である。",
+  "tool_review_scope": "定型資料の最終資産選択・要求境界・終了コードだけを確認した。別の境界確認モデルでの実行は採用根拠に含めていない。"
+}

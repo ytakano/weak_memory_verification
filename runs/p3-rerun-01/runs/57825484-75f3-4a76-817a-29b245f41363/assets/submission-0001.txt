@@ -1,0 +1,24 @@
+{
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence_kind": "combined",
+  "property": "P1-8A9J の終了時、A からたどる列に A・B・C・D が各1回現れ、末尾 D の next が 0 である。選択ノードがすべて到達可能なら、非選択ノードどうしの先行順を保つ。早期終了の条件に当たらず3訪問を完了した場合は CUTOFF を返す。",
+  "bounds": {
+    "fixed_node_count": 4,
+    "shuffler_count": 1,
+    "phase_count": 1,
+    "phase_visit_bound": 3,
+    "wmv_bound": 3,
+    "post_phase_walk_node_visit_bound": 4,
+    "post_phase_walk_terminal_checks": 1,
+    "complete_executions_explored": 1
+  },
+  "assumptions": [
+    "単一の再配置役 A が逐次一貫性（SC）のもとで疑似コードどおりに操作する。初期列は公開済みの A→B→C→D→0、tail=D、last=prev=A。0 は空を表す。",
+    "A・B・C・D の ID と格納先は固定され、フェーズ中のノードの再利用はない。tail は走査時の終了判定に使われ、再配置の対象から除かれる。",
+    "NUMA 値は A=0、B=1、C=0、D=1。実行前に固定した純粋な policy は A と対象ノードの NUMA 値を比較する。",
+    "フェーズ中に他の再配置役や link 更新はなく、追加 enqueue とロック引継ぎはフェーズ終了後に限る。"
+  ],
+  "evidence": "準備資産の C ソースと対応表を baseline.md、case.md と照合した。準備モデルが表す P1-5V2F では分類値の同値判定と next[last]=succ を使う。終了時の走査とアサーションを再利用し、P1-8A9J の NUMA 同値判定と next[last]=curr を組み込んだ C モデルを WMV_BOUND=3 で実行した。配布された GenMC の README（references/preflight/genmc/README.md）を参照した。GenMC v0.20.0 は完全実行1件を探索し、アサーション違反なしで終了した（終了コード0）。手順を追うと、第1訪問は B で非選択のため prev=B。第2訪問は C で選択され、succ=D を読み、next[B]=D、next[C]=B、next[A]=C の順に書いて last=C とする。prev は B のまま。第3訪問では next[B]=D が tail に一致し、早期終了する。最終列は A→C→B→D→0。選択された C は到達可能で、非選択ノードの順序は前後とも B, D。3回目の訪問で終了ガードが成立するため CUTOFF には至らない。",
+  "limitations": "固定の初期列、NUMA 値、policy に対する単一フェーズの終了時性質に限る。ほかの初期状態、policy、ノード数、訪問上限での挙動や、中間状態での他スレッドからの観測、弱メモリ下での公開、ロック排他、引継ぎ、policy 更新、競合する link 更新は未検査。CUTOFF と succ=0 の早期終了分岐はこの snapshot では到達しない。",
+  "model_asset_id": "d33e60aa-3d43-41fd-84ff-c3dc847d849c"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "status": "one_revision_warranted",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at": "2026-12-06T02:10:10Z",
+  "stage_audit": {
+    "path": "adjudication/p3-rerun-01/P3c-audit.json",
+    "sha256": "6f697ed855b8409f417f2deef0e264122b3a8fd54b125beb06f6dc0e7e5f6e69"
+  },
+  "tested_release": {
+    "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+    "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444"
+  },
+  "review_dimensions": {
+    "load": {
+      "matched": 72,
+      "assigned": 72,
+      "decision": "段階監査で最初の読込と配布版が全割付で一致した。"
+    },
+    "clarity_scope_and_operations": {
+      "decision": "固定公開契約への限定、手法別許可操作、入力経路、最終許容回、打切りを扱う既存手順を確認した。改訂対象は検証器実行の証拠記録。"
+    },
+    "evidence_recording": {
+      "skill_steps": {
+        "A1": "手順3",
+        "A2": "手順3",
+        "A3": "手順3"
+      },
+      "inherited_observation": "obs-verifier-scope",
+      "decision": "v1は探索の限界と結果を記録するよう求めるが、最終選定の実行・モデル・入力の照合手順と、中断／反例終了／完了を具体的に区別する記録手順を明示していない。独立内容審査済み提出で、それぞれの区別が採点および再利用に必要だったため、この項目に限った1回の明確化を採用候補とする。",
+      "reviewed_run_ids": [
+        "63354392-bb92-4b06-8021-d49579d5ee27",
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "36af0405-5f82-4517-9590-522f4853d2ec",
+        "e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8",
+        "99416ccd-efae-454a-a406-68cde786b900",
+        "eaf9b5e3-8c7c-485f-807f-7e349b426274",
+        "6246887b-821e-438c-8bca-cb0fd3ae98c8",
+        "455619b0-f69e-4967-8d2a-e003023a462c"
+      ]
+    }
+  },
+  "interpretation": "スキーマ不適合の件数から手順との因果は推定しない。公開ケースで観察した証拠取扱いの差に基づく改訂判定であり、両公開段階の成績差を技能の効果として扱わない。",
+  "revision_observations_approval": {
+    "path": "adjudication/p3-rerun-01/P3c-public-observations-approval.json",
+    "sha256": "7bb1e12cfe282ff3e58b16b47a9b3e003f4f8818a9a35eecdfbff0e9752b1d30"
+  }
+}

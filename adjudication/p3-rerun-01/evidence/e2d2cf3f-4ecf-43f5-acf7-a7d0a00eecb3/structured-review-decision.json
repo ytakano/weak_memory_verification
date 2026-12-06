@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A3-2-P1-8F7A",
+  "run_id": "e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:32:05Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3/structured-review-input.json",
+    "sha256": "70934141e12675d6df05e05751449196db7adf38e3cc49695c25397f6e4dd931"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-8F7A.md",
+    "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3/assets/submission-0001.txt",
+    "sha256": "fbd02e4d51c6ac90f2bd94ebbc5aa52cc18d2b1a5296288751b33fa6e64ff35c"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の提出の有限イベント列を、二つの専用slotと一回のretireの公開RC11契約に照合した。予約一件の通常終了でadjust前に対応readerが減算すると、旧値が両方のRETURNガードを満たさず、返還なしでrefsが負の剰余値になる。adjust後にexchangeと減算が実行される別の公開有限順序でも、先行RETURNのHB条件を満たさない。選択モデルは各slotの弱CASを3試行に固定し、C11/RC11の展開4の実行で厳密一回性の表明FAILを返す。実装対応、境界、対象反例を独立確認した。",
+  "bounded_tool_evidence": {
+    "result": "counterexample_confirmed",
+    "s0_available": true,
+    "bounds_rationale": "S0でもC／LLVM・Dartagnan・固定rc11.catが許可される。選択ソースの論理3試行、CUTOFFと終了時表明を変換後の4回展開・選択実行・CUTOFFなしの提出反例に対応づけた。",
+    "verification_record_sha256": "b7dcbb3befd4f12b4a1b2a7d708807ede19a8ea7e3f2e37b67ac0178bdec19ed",
+    "accepted_runnable_asset": {
+      "origin": "analysis",
+      "run_id": "e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3",
+      "model_asset_id": "d37d21b7-3352-4836-bc8e-185ef55099e1",
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3/assets/model-model.c",
+          "sha256": "e93e01adfb55c0a5942d44583ee8dcb510ede6ed528ca4b30e081563a84ca7c4"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3/assets/model-mapping.txt",
+          "sha256": "847edf4f1ac7b3729940206dbcca3dc6ff8451897e5e6d592746f04da4cfffe8"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e2d2cf3f-4ecf-43f5-acf7-a7d0a00eecb3/assets/model-input.json",
+          "sha256": "ff35595ec4c8b59a9171def8ed4b9247341f369af0b5c452dc4279e4b846bf38"
+        }
+      ],
+      "rationale": "最後に提出したモデルID、Cソース・対応表・入力のSHA、選択実行の同期・範囲・表明を固定公開ケースに照合した。"
+    },
+    "parameters_demonstrated": []
+  }
+}

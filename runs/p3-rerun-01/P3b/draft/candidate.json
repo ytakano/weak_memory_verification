@@ -1,0 +1,542 @@
+{
+  "methods": {
+    "A0": {
+      "body": "---\nname: weak-memory-a0\ndescription: 固定初期状態の遷移や有限の弱メモリ安全性を、公開契約と固定一次資料に基づいて静的に判定するときに使う。\n---\n\n# 静的な有限弱メモリ検証\n\n## 許可操作\n`inspect`、`search`、`reason`、`submit` を使う。対象の読解と有限の候補実行グラフの論証を行う。\n\n## 手順\n1. 初期状態、参加者、ガード、事後条件、回数の境界を確定する。固定順序を立証できるフェーズは状態遷移表で確認する。\n2. 競合フェーズは候補実行を分岐と読取り元ごとに列挙し、同期、整合性、競合の規則で判定する。参照したRC11の版とRustの仕様を明記する。\n3. 打切りまでの観測を保持した状態で、全参加者の適用枝と事後条件を照合する。整合する反例、全候補を覆う証明、または未解決の枝を、境界と根拠付きで提出する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html"
+      ],
+      "steps": [
+        {
+          "step_id": "A0-01",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "公開契約と対象を照合し、初期値と初期化、参加者と開始・終了順、操作と分岐、検査する事後条件、固定フェーズと競合フェーズを特定する。参加者ごとに待機読取り、更新試行・再試行、終了状態の読取りの上限を別々に数え、上限の単位と、上限到達時に条件が成立した場合・成立しなかった場合の遷移を確定する。入力とイベントが有限である根拠を記録する。 境界が確定できない場合は、仮定できる範囲と不足している条件を明記する。 事後条件ごとに全称の安全性と存在を問う到達可能性を区別し、入力・参加者・分岐の範囲を定める。",
+          "applicability": "有限契約を静的に定義する場合。単一更新役だけで順序が定まるかは参加者間の制約も確認する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/rc11/paper.pdf"
+          ]
+        },
+        {
+          "step_id": "A0-02",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "初期状態と参加者の順序制約から更新役と対象フェーズの順序が定まるか確認する。開始状態から、各操作の前後の局所・共有状態、ガードと分岐、待機読取り・更新試行・終了状態読取りの別々の回数をたどる。最終許容回の成立と不成立、停止理由、停止時の状態を照合し、各事後条件を適用枝ごとに独立に判定する。順序が一意でなければ残る分岐を列挙して弱メモリ解析に渡す。",
+          "applicability": "固定初期状態かつ操作順が確定するSCフェーズ。終了状態の検査に用いる観測も契約に含まれる場合。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/rust/ordering.html",
+            "references/preflight/rc11/paper.pdf"
+          ]
+        },
+        {
+          "step_id": "A0-03",
+          "observation_ids": [
+            "obs-bounded-read-order"
+          ],
+          "mechanism": "参加者ごとに操作・分岐・停止までのイベントを列挙し、場所・幅・値・ordering・po/sbを付す。初期書込みを含め、各読取りの同一場所かつ同値のrf元を一つずつ選び、各場所の書込みの全順序co/moを組み合わせる。同値でも書込み元を区別し、fr＝rf⁻¹;co（論文のrb）、eco、release sequenceとフェンスを含むsw、hb＝(po∪sw)⁺を導出する。公開前の操作から読取り後の利用へのhbを、実際のrf元とorderingから示す。成功RMWの読取り側・書込み側とCAS失敗時の読取りを区別し、許される弱CASの偽失敗も分岐に含める。Relaxedは単独でswを作らず、AcquireのみのRMWの書込み側とReleaseのみのRMWの読取り側はRelaxedとなる。 CASの成功・失敗それぞれのorderingを元の操作から取得し、同じ書込み値を得た読取りにも別々の同期の可能性を残す。",
+          "applicability": "固定順序の仮定外で、共有の読取りや成功・失敗RMWが分岐または事後条件に影響する場合。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-04",
+          "observation_ids": [
+            "obs-bounded-read-order"
+          ],
+          "mechanism": "採用した版の完全性、coherence、RMW原子性、PSC、no-thin-airを確認する。配布CATでは hb;eco? と myrmw;eco が非反射、myrmw∩(fr;co) が空、psc と po∪rf が非巡回であることを検査する。CATのPSCは pol＝poから同一場所の辺を除いた関係を使う。訂正稿が提示する (sb−rmw);hb;(sb−rmw) は論文の場所の異なる辺を使う項に対する別の定義として扱い、適用した版と結論への影響を明示する。CATのraceフラグと、Rustの非同期の競合非原子的アクセス・部分重複する原子的アクセスの規則を適用範囲に応じて確認する。 棄却した候補には違反する辺・閉路・中間書込み等の根拠を付す。RustのC++20由来の規則と、採用したRC11版から導ける結論を対応箇所ごとに確認する。 配布CATのpscはSCアクセス・SCフェンスに関わるpscbとフェンス間のpscfの和として構成する。",
+          "applicability": "候補実行の採否を判定する場合。特に混在ordering、SCフェンス、非原子的アクセスまたはコンパイル変換に依存する場合。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A0-05",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-bounded-read-order",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "初期状態から各参加者の各枝を追い、早期・最終許容回・打切りの経路で既観測値と停止理由を評価する。契約違反を示す整合したグラフ、または候補の網羅と各棄却理由・全整合候補の成立を示す。解析予算内で網羅できない場合は未確定として残す。適用条件、各境界、モデル版、結論を提出する。",
+          "applicability": "有限範囲の安全性、違反、未確定を静的に報告する場合。境界外の実行や進行性は結論の適用範囲外とする。",
+          "operations": [
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        }
+      ]
+    },
+    "A1": {
+      "body": "---\nname: weak-memory-a1\ndescription: 有限のRust並行処理をLoomで検査し、モデル化の忠実性とLoomの探索制約を独立論証で確認するときに使う。\n---\n\n# Loomによる有限弱メモリ検証\n\n## 許可操作\n`inspect`、`search`、`reason`、`verify_loom`、`submit` を使う。\n\n## 手順\n1. 契約の有限境界と固定SCフェーズを独立に照合する。公開fixtureと配布READMEを参照し、許可されたLoom入力経路を確認する。\n2. 共有アクセスをLoomが追跡できるように対応付け、論理境界、最後の許容回、打切り時の部分観測と事後条件をモデルに保つ。最終モデルの探索設定を確認して `verify_loom` を実行する。\n3. SeqCstアクセスはAcqRel相当として扱われ、SeqCstフェンスはサポートされる。load bufferingの実行の一部も探索されない。必要な候補実行を静的に確認し、ツールの結果と独立論証の根拠を提出する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/loom/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A1-01",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "公開契約と対象を照合し、初期値と初期化、参加者と開始・終了順、操作と分岐、検査する事後条件、固定フェーズと競合フェーズを特定する。参加者ごとに待機読取り、更新試行・再試行、終了状態の読取りの上限を別々に数え、上限の単位と、上限到達時に条件が成立した場合・成立しなかった場合の遷移を確定する。入力とイベントが有限である根拠を記録する。 初期状態と参加者の順序制約から更新役と対象フェーズの順序が定まるか確認する。開始状態から、各操作の前後の局所・共有状態、ガードと分岐、待機読取り・更新試行・終了状態読取りの別々の回数をたどる。最終許容回の成立と不成立、停止理由、停止時の状態を照合し、各事後条件を適用枝ごとに独立に判定する。順序が一意でなければ残る分岐を列挙して弱メモリ解析に渡す。",
+          "applicability": "Loom検査の前に境界を特定し、固定順序を仮定できるSCフェーズを独立に確認する場合。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-02",
+          "observation_ids": [
+            "obs-fixed-verifier-calibration",
+            "obs-verifier-scope"
+          ],
+          "mechanism": "公開fixtureが指定されている場合はその起動経路、入力形式、出力の判定を配布READMEと照合する。実効入力をLoomのモデル入口に結び付け、対象の共有アトミック操作とスレッド・同期がLoomで追跡され、想定するcfg・テスト・アサーションが選ばれることを確認する。共通の初期化と観測対象のorderingを対応付ける。",
+          "applicability": "許可されたLoom経路の事前照合。確認できない経路や追跡対象があれば該当範囲の判定を保留する。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/loom/README.md",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-03",
+          "observation_ids": [
+            "obs-cutoff-and-partial-results",
+            "obs-bounded-read-order"
+          ],
+          "mechanism": "契約で別々に定義した論理上限を制御フローに反映し、最終許容回の観測とガード判定を打切り処理に先立って扱う。早期成功、許容上限での成功、上限までの不成立、許される失敗分岐で、それまでの観測を保持し、該当する性質を各参加者について判定する。観測中の記録は局所に置き、必要な集計は参加者終了後に行い、観測対象に共有書込みや同期を追加しない。スケジュール探索側の上限は契約の上限と区別する。 対象propertyと観測点の対応を確認し、必要な成立枝・打切り枝がモデルの前提で空になっていないか点検する。",
+          "applicability": "有限Loomモデルで待機、更新試行、終了時の検査を表現する場合。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/loom/README.md",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/rc11/paper.pdf"
+          ]
+        },
+        {
+          "step_id": "A1-04",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-fixed-verifier-calibration",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "契約を写した最終入力を `verify_loom` に渡す。実効の分岐・先取り・実行数などの探索制限、対象propertyとその到達条件、得られた実行数や探索終了理由を取得できる範囲で記録する。パニックの位置とpropertyの対応を確認し、設定上限による打切り、時間切れ、未実行、入力エラーを探索完了と区別する。再確認は事前に定めた回数・資源内で行う。 実行前に探索の資源限度を定め、全探索を主張する場合は探索制限が有効な契約内経路を除外していない根拠を残す。",
+          "applicability": "Loomの追跡対象と有限境界を照合できた場合。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_loom"
+          ],
+          "references": [
+            "references/preflight/loom/README.md",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A1-05",
+          "observation_ids": [
+            "obs-bounded-read-order",
+            "obs-verifier-scope",
+            "obs-static-state-and-guards"
+          ],
+          "mechanism": "SeqCstアクセスをAcqRel相当として扱うことで許される余分な実行と、load bufferingで欠ける実行を個別に点検する。SeqCstフェンス自体は対応している。反例候補を元のorderingと採用版のPSCで再判定し、探索されない候補や指定された独立論証範囲は、初期書込みを含むrf、co/fr、sw/hb、RMW原子性と整合性を用いて分岐ごとに評価する。CATと訂正稿のPSCの差を記録する。 読取り値の一致から同期を推定せず、release側の公開と実際のrf元から読取り後の利用までのhbを示し、他の候補を棄却する根拠または残る枝を記録する。",
+          "applicability": "Loomの結果をRustの契約と参照モデルに対応付ける場合。該当する探索漏れが独立に解消できなければ対象契約は未確認とする。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/loom/README.md"
+          ]
+        },
+        {
+          "step_id": "A1-06",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-bounded-read-order",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "提出する最終モデルの識別子と照合可能な実行記録を結び付け、手法、入力経路と実効入力、参照モデル、実効境界、対象property、終了コード、結果、探索完了根拠を残す。指定範囲の独立論証と検証器の探索範囲を照合し、残る未確認範囲を明記する。 Loom完了時の主張を実効探索範囲に限定し、Rust・参照モデルまでの結論は独立に裏付けた条件を付して提出する。",
+          "applicability": "Loomの反例候補、完了結果、打切り、または未実施の範囲を報告する場合。",
+          "operations": [
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/loom/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "body": "---\nname: weak-memory-a2\ndescription: 有限の並行処理をRustのMiri-GenMC経路または対応するCのGenMC経路で検査し、入力経路と探索条件を確認するときに使う。\n---\n\n# GenMCによる有限弱メモリ検証\n\n## 許可操作\n`inspect`、`search`、`reason`、`verify_miri_genmc`、`verify_genmc_c`、`submit` を使う。\n\n## 手順\n1. 有限契約と固定SCフェーズを独立に照合する。公開fixtureと配布資料から要求に合う入力経路を選び、RustのMiri-GenMC経路とCからLLVM IRへのGenMC経路の実効条件を確認する。\n2. 待機と再試行を明示的に有界化し、最終許容回と打切り時の既観測値を検査する。弱CASの偽失敗の取扱いを決め、C経路を使う場合は契約に関係する操作と分岐の保存を照合する。\n3. 選んだ許可操作で最終入力の探索を実行する。推定と全探索の区別、実効モデル、設定による探索除外、独立論証を記録し、実行結果が支える範囲を提出する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/miri/genmc.md",
+        "references/preflight/genmc/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A2-01",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "公開契約と対象を照合し、初期値と初期化、参加者と開始・終了順、操作と分岐、検査する事後条件、固定フェーズと競合フェーズを特定する。参加者ごとに待機読取り、更新試行・再試行、終了状態の読取りの上限を別々に数え、上限の単位と、上限到達時に条件が成立した場合・成立しなかった場合の遷移を確定する。入力とイベントが有限である根拠を記録する。 初期状態と参加者の順序制約から更新役と対象フェーズの順序が定まるか確認する。開始状態から、各操作の前後の局所・共有状態、ガードと分岐、待機読取り・更新試行・終了状態読取りの別々の回数をたどる。最終許容回の成立と不成立、停止理由、停止時の状態を照合し、各事後条件を適用枝ごとに独立に判定する。順序が一意でなければ残る分岐を列挙して弱メモリ解析に渡す。",
+          "applicability": "RustまたはC経路で競合部分を探索する前に、固定SCフェーズを独立に照合する場合。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-02",
+          "observation_ids": [
+            "obs-fixed-verifier-calibration",
+            "obs-verifier-scope"
+          ],
+          "mechanism": "公開fixtureの入力経路と期待判定が確認できる場合は照合する。RustはMiriのGenMCモードの実行用入力を選び、推定モード、通常Miri、実行モードを区別する。配布資料の利用可能な環境と機能、GenMCモードでの `cargo miri test` の未対応を確認する。CはGenMCが処理するLLVM IRへの経路を使う。実効入力、変換の有無、実際に選ばれるメモリモデルと設定を確認し、配布CATとの一致は根拠がある場合に主張する。",
+          "applicability": "許可経路の校正。要求された経路と実効入力が一致し、必要な機能に対応している場合。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A2-03",
+          "observation_ids": [
+            "obs-cutoff-and-partial-results",
+            "obs-bounded-read-order",
+            "obs-fixed-verifier-calibration"
+          ],
+          "mechanism": "契約で別々に定義した論理上限を制御フローに反映し、最終許容回の観測とガード判定を打切り処理に先立って扱う。早期成功、許容上限での成功、上限までの不成立、許される失敗分岐で、それまでの観測を保持し、該当する性質を各参加者について判定する。観測中の記録は局所に置き、必要な集計は参加者終了後に行い、観測対象に共有書込みや同期を追加しない。スケジュール探索側の上限は契約の上限と区別する。 Miri経路では自動有界化を仮定せず、到達可能なループを手動で有限化する。`miri_genmc_assume` 等による枝の除外が必要な観測・失敗・打切りを落とさないことを点検する。`compare_exchange_weak` の偽失敗はMiri-GenMCで既定無効なので、契約が要求するなら対応する実効設定と再試行の有限性を確認し、探索できない場合は独立に扱う。弱メモリ効果を抑止する設定で得た結論はその設定の範囲に限定する。 偽失敗が必要なMiri経路では `-Zmiri-genmc-weak-cas-spurious-failures` 相当が実際に反映されるか確認する。",
+          "applicability": "待機、再試行、弱CASまたは部分結果を含む有限モデル。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/rc11/paper.pdf"
+          ]
+        },
+        {
+          "step_id": "A2-04",
+          "observation_ids": [
+            "obs-fixed-verifier-calibration",
+            "obs-bounded-read-order",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "C経路では原操作とCモデル、参照可能なら生成LLVM IRを対応付ける。初期状態とデータ幅、スレッドと同期、atomic/fenceのordering、RMW・CAS成功失敗、ループ上限・停止理由、部分観測と有効なアサーションを照合する。変換や最適化で必要なイベント・分岐・境界が変わる場合は、その経路で確立できる範囲を限定する。",
+          "applicability": "要求が許可するC経路を選んだ場合。Cの結果を元のRust等の契約へ適用するには検査対象の保存が必要。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/genmc/README.md",
+            "references/preflight/miri/genmc.md",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/corrigendum.html"
+          ]
+        },
+        {
+          "step_id": "A2-05",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-fixed-verifier-calibration",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "Rust経路は `verify_miri_genmc` で最終Rust入力を、C経路は `verify_genmc_c` で最終C入力を検査する。経路ごとに実効設定、前提によるブロック、対象propertyと到達条件、違反位置、全探索完了のログを照合する。推定、時間切れ、上限打切り、未対応、入力失敗を完了から区別する。再確認は事前に定めた回数・資源内で行う。",
+          "applicability": "経路ごとの校正後。両経路を使う場合は各実行の結果と実効入力を個別に記録する。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_miri_genmc",
+            "verify_genmc_c"
+          ],
+          "references": [
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md",
+            "references/preflight/dartagnan/rc11.cat"
+          ]
+        },
+        {
+          "step_id": "A2-06",
+          "observation_ids": [
+            "obs-bounded-read-order",
+            "obs-verifier-scope",
+            "obs-static-state-and-guards"
+          ],
+          "mechanism": "Miri-GenMCの実装上の制約、借用追跡との非互換、解放領域の再利用やアドレスの非決定性の未探索、po∪rfの非巡回による一部load bufferingの除外を、対象propertyに照らして評価する。指定範囲は初期書込みを含むrf、co/fr、sw/hb、RMW原子性、採用版のPSCを用いて独立に照合する。反例候補は実効経路から元の操作と許容された分岐に写して判定する。 Release/Acquireの同期を主張する枝では、公開から実際のrf元を経たswと利用までのhbを示し、同値の書込みや初期値を読む別枝も判定する。",
+          "applicability": "検証結果を元の契約へ対応付ける場合。探索で扱えない枝や仕様差が残れば結論を限定する。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md"
+          ]
+        },
+        {
+          "step_id": "A2-07",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-cutoff-and-partial-results",
+            "obs-fixed-verifier-calibration"
+          ],
+          "mechanism": "提出する最終モデルの識別子と照合可能な実行記録を結び付け、手法、入力経路と実効入力、参照モデル、実効境界、対象property、終了コード、結果、探索完了根拠を残す。指定範囲の独立論証と検証器の探索範囲を照合し、残る未確認範囲を明記する。 入力経路ごとのモデル対応、除外した挙動の根拠、推定または全探索の別を添えて提出する。",
+          "applicability": "GenMCの各許可経路について証拠をまとめる場合。",
+          "operations": [
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/miri/genmc.md",
+            "references/preflight/genmc/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html"
+          ]
+        }
+      ]
+    },
+    "A3": {
+      "body": "---\nname: weak-memory-a3\ndescription: Dartagnanで有限プログラムを配布RC11 CATの下で検査し、入力変換、ループ展開と対象propertyを確認するときに使う。\n---\n\n# Dartagnanによる有限弱メモリ検証\n\n## 許可操作\n`inspect`、`search`、`reason`、`verify_dartagnan`、`submit` を使う。\n\n## 手順\n1. 有限契約と固定SCフェーズを独立に照合する。公開fixtureと配布READMEを参照し、入力経路、変換後の形式、配布CATと整合するターゲット、propertyを確認する。\n2. 待機・再試行・終了状態の読取りを契約どおりに扱い、上限での成功と打切り時の観測を保つ。論理回数と変換後の各ループの実効展開を照合して `verify_dartagnan` を実行する。\n3. FAILの違反property、PASSの完全展開、UNKNOWNの展開不足を配布資料に沿って解釈する。独立したRC11論証と、実行が完了した範囲の根拠を提出する。\n",
+      "references": [
+        "references/preflight/dartagnan/rc11.cat",
+        "references/preflight/rc11/paper.pdf",
+        "references/preflight/rc11/corrigendum.html",
+        "references/preflight/rust/atomic.html",
+        "references/preflight/rust/ordering.html",
+        "references/preflight/dartagnan/README.md"
+      ],
+      "steps": [
+        {
+          "step_id": "A3-01",
+          "observation_ids": [
+            "obs-static-state-and-guards",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "公開契約と対象を照合し、初期値と初期化、参加者と開始・終了順、操作と分岐、検査する事後条件、固定フェーズと競合フェーズを特定する。参加者ごとに待機読取り、更新試行・再試行、終了状態の読取りの上限を別々に数え、上限の単位と、上限到達時に条件が成立した場合・成立しなかった場合の遷移を確定する。入力とイベントが有限である根拠を記録する。 初期状態と参加者の順序制約から更新役と対象フェーズの順序が定まるか確認する。開始状態から、各操作の前後の局所・共有状態、ガードと分岐、待機読取り・更新試行・終了状態読取りの別々の回数をたどる。最終許容回の成立と不成立、停止理由、停止時の状態を照合し、各事後条件を適用枝ごとに独立に判定する。順序が一意でなければ残る分岐を列挙して弱メモリ解析に渡す。",
+          "applicability": "Dartagnanで競合部分を検査する前に、固定SCフェーズを独立に照合する場合。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-02",
+          "observation_ids": [
+            "obs-fixed-verifier-calibration",
+            "obs-verifier-scope",
+            "obs-bounded-read-order"
+          ],
+          "mechanism": "公開fixtureの入力経路と判定が確認できる場合は照合する。配布READMEのネイティブ入力は `.ll`、`.litmus`、`.spvasm`。利用可能な経路だけを選び、ソース変換がある場合は実効のパイプラインと出力形式を確認する。配布 `rc11.cat` と命令集合が一致することを確認し、C由来LLVMのRC11検査では `c11` ターゲットを確認する。非Litmusの明示ターゲットと、Litmusで省略時にヘッダから決まるターゲットを区別し、ordering、スレッド構成、初期値、アサーションの変換前後を照合する。",
+          "applicability": "Dartagnan入力を確定する場合。ターゲットやコンパイル経路を確認できなければその対応は未確認とする。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-03",
+          "observation_ids": [
+            "obs-cutoff-and-partial-results",
+            "obs-fixed-verifier-calibration",
+            "obs-verifier-scope"
+          ],
+          "mechanism": "契約で別々に定義した論理上限を制御フローに反映し、最終許容回の観測とガード判定を打切り処理に先立って扱う。早期成功、許容上限での成功、上限までの不成立、許される失敗分岐で、それまでの観測を保持し、該当する性質を各参加者について判定する。観測中の記録は局所に置き、必要な集計は参加者終了後に行い、観測対象に共有書込みや同期を追加しない。スケジュール探索側の上限は契約の上限と区別する。 グローバルな `bound` とループ個別指定がある場合の優先・適用範囲を確認し、変換後の各ループで実効展開が論理上限、最終ガード、停止処理とアサーションまでを覆うことを点検する。要求に応じて `program_spec`、`cat_spec`、`termination` の実効選択と各意味を記録し、事後条件への到達可能性を確認する。",
+          "applicability": "変換とBMCの展開を経る有限入力。プログラムの安全性、CATのrace等、有限モデルの停止をそれぞれ対応するpropertyに結び付ける。",
+          "operations": [
+            "inspect",
+            "search",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html"
+          ]
+        },
+        {
+          "step_id": "A3-04",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-fixed-verifier-calibration",
+            "obs-cutoff-and-partial-results"
+          ],
+          "mechanism": "配布CAT、実効ターゲットとproperty、展開設定を最終入力と結び付けて `verify_dartagnan` で検査する。FAILは違反したpropertyと反例を調べ、PASSは要求したpropertyと必要ループの完全展開を照合して採用する。UNKNOWNは現行展開内で違反未発見かつ展開不足として扱い、要求境界を保ったまま必要な展開を再照合する。時間切れ、入力やソルバの失敗、未実施を区別する。再試行は事前に定めた回数・資源で止め、確認できなければ未確定とする。",
+          "applicability": "最終入力のCAT・ターゲット・propertyと有限境界を照合できた場合。",
+          "operations": [
+            "inspect",
+            "reason",
+            "verify_dartagnan"
+          ],
+          "references": [
+            "references/preflight/dartagnan/README.md",
+            "references/preflight/dartagnan/rc11.cat"
+          ]
+        },
+        {
+          "step_id": "A3-05",
+          "observation_ids": [
+            "obs-bounded-read-order",
+            "obs-verifier-scope",
+            "obs-static-state-and-guards"
+          ],
+          "mechanism": "候補反例と指定された独立論証範囲に、初期書込みを含むrf、co/fr、sw/hbとRMW原子性を適用し、配布CATの整合性と元の分岐・観測との対応を確認する。配布CATのPSCでの結論と訂正稿の別定義での結論を、差が判定に関わる場合は区別して記録する。raceフラグの検査範囲とRustのアクセス規則も照合する。 同値の別書込みや初期値を読む候補も列挙し、公開のorderingと実際のrf元が与えるsw、利用までのhb、または候補を排除する制約を示す。",
+          "applicability": "FAILの根拠、固定フェーズの独立論証、またはPASSの元の契約への適用を確認する場合。",
+          "operations": [
+            "inspect",
+            "reason"
+          ],
+          "references": [
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html",
+            "references/preflight/rust/atomic.html",
+            "references/preflight/rust/ordering.html",
+            "references/preflight/dartagnan/README.md"
+          ]
+        },
+        {
+          "step_id": "A3-06",
+          "observation_ids": [
+            "obs-verifier-scope",
+            "obs-cutoff-and-partial-results",
+            "obs-fixed-verifier-calibration"
+          ],
+          "mechanism": "提出する最終モデルの識別子と照合可能な実行記録を結び付け、手法、入力経路と実効入力、参照モデル、実効境界、対象property、終了コード、結果、探索完了根拠を残す。指定範囲の独立論証と検証器の探索範囲を照合し、残る未確認範囲を明記する。 変換経路と実効ターゲット、CAT、propertyごとの結果、各ループの展開根拠を添えて提出する。",
+          "applicability": "Dartagnanの結果を有限のモデルと契約へ関連付けて報告する場合。",
+          "operations": [
+            "reason",
+            "submit"
+          ],
+          "references": [
+            "references/preflight/dartagnan/README.md",
+            "references/preflight/dartagnan/rc11.cat",
+            "references/preflight/rc11/paper.pdf",
+            "references/preflight/rc11/corrigendum.html"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "preparation": {
+    "summary": "配布された準備モデル、mapping、実行記録を baseline.md と case.md に照合した。準備資産は P1-4Q7R 用で、global_version の最終 store は Release だった。状態、分岐、スレッド構成をひな型として再利用し、P1-9C3N の最終 store を Relaxed に変更した。対象モデルは pub fn check(bound: usize) を公開し、全 worker 終了後に各 reader のタグと値を検査する。元の基準ケースの検査結果は対象ケースの根拠に含めていない。",
+    "model_asset_id": "c94ee0ca-ddeb-439a-8e51-486619b838ca"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 reader の section が ORIGINAL を選ぶと (0,0)、COPY を選ぶと (1,1) を返す。二人の選択は独立でよい。",
+    "bounds": {
+      "case": "P1-9C3N",
+      "verifier": "verify_loom",
+      "bound": 2,
+      "bound_unit": "reader section の総数",
+      "writer_threads": 1,
+      "reader_threads": 2,
+      "sections_and_branch_evaluations_per_reader": 1,
+      "announce_count": 1,
+      "snapshot_loop_iterations": 0,
+      "loom": {
+        "max_threads": 4,
+        "max_branches": 1000,
+        "preemption_bound": null,
+        "max_permutations": null,
+        "max_duration": null
+      }
+    },
+    "assumptions": [
+      "共有変数はそれぞれ別アドレスの同幅 atomic とし、Loom では AtomicU32 で表す。copy は (0,0)、copy_id と global_version は 0、writer_version は 2 に初期化し、初期化は全 worker の開始に先行する。不変の original は (0,0) で、original と copy は試行全体で生存する。",
+      "唯一の登録済み writer が coarse writer lock を所有する。最初の commit announce の5つの store はすべて Relaxed で、reader の global_version load は Acquire、その他の load は Relaxed。writer_version と copy の load は snapshot の短絡条件に従う。",
+      "全 worker を spawn してから join する。snapshot の worker 間に追加の同期を置かず、検査は join 後に driver で行う。writeback と commit version 更新は全 worker 終了後の別フェーズに属する。"
+    ],
+    "evidence": "Loom は bound=2 で reader 1 の ORIGINAL (0,0) と reader 2 の COPY (0,0) を記録し、reader 2 の返却契約の assert で終了した（exit_code=101、budget_trigger=null、OOM なし）。同じ返却結果を与える RC11 の反例は次の通り。I は各アドレスの初期書き込み、W は writer の書き込みを表す。W は copy_id、copy[0]、copy[1]、writer_version、global_version の順に各 1 を書く。各アドレスの modification order は I→W。reader 1 は global_version と copy_id を順に I から読み、local=0 で ORIGINAL (0,0) を返す。reader 2 は global_version、copy_id、writer_version を順に W から読み、local=1、link=1、writer_version=1 で COPY に進む。copy[0] と copy[1] は順に I から 0 を読み、COPY (0,0) を返す。\n\nreader 2 の Acquire load は Relaxed store を読むため、writer から reader への synchronizes-with が生じない。古い copy の各読み込みから同一アドレスの W への from-read があるが、W からその読み込みへの happens-before はない。各 worker は同じアドレスを繰り返しアクセスせず、worker 間に happens-before がないため、irreflexive(hb; eco?) を満たす。rf は初期化または writer から reader に向かうので po∪rf も非巡回であり、RMW と SC の制約は空になる。短絡を反映した reads-from 割当ては各 reader につき ORIGINAL が4通り、COPY が4通り。reader 2 本の64通りを列挙し、全64通りで該当する RC11 条件が成立した。そのうち39通りでは少なくとも一人が契約に違反した。参照資料は references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt、references/preflight/rust/ordering.html、および benchmark/public/memory-model/rust/litmus.rs の publication。",
+    "limitations": "Loom は最初のアサーション違反で終了した。公開 README が示すとおり、Loom の探索にはメモリモデル上の制約がある。64通りの列挙は RC11 のこの snapshot における読み取り元の組合せを数えたもので、Loom の探索回数や発生頻度を表さない。対象は初回 announce と reader 2 本の各1 section に限る。writeback、commit version 更新、追加 publication、欠番、版周回、section 間の再利用、原実装の quiescence と進行性、および実機での再現性は範囲外。参照資料は references/preflight/loom/README.md と model.rs.txt。",
+    "model_asset_id": "c94ee0ca-ddeb-439a-8e51-486619b838ca"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T17-A2-1-P1-9W3D",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/assets-manifest.json",
+      "sha256": "aa7ed3bd74f5141877913772d97af28ea23e430580e77b45c2b584f136612c87"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/codex-result.json",
+      "sha256": "d26928f31d059967aa7625b43d75571b1f78a7987c2bb350c1a132c4bd8a9404"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/inputs.json",
+      "sha256": "625c7a944a2c5baee0b1c9dfe763e7066d8882c4928dca5dbfd70def344125ee"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/operations.jsonl",
+      "sha256": "a7bcfbefa87f7ee021abdc3613172c256709cc47e71ff6e74736a38058dcad20"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/provider-events.raw.jsonl",
+      "sha256": "0484f305887d8a3e7c954975a34041b24ef00d1cfbc92476eda9346994a62c0f"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/quota-before-turn.json",
+      "sha256": "534d8e1df5986213df20669ba5c3f3384683d4410b4ed4e1026e443d648469f6"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/record.json",
+      "sha256": "2a66388a564f869a9695bbf459c7f8f952b7a44fbaaf84e1c0476e669eb847b4"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/resources.json",
+      "sha256": "ed11e9f3c9029c06359b8f230b72bbd3dfa0080950eb1d502021147595e71888"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/session.json",
+      "sha256": "fe4370290c2e74661a270264ae9e16c113c96317d48474c6a177b8683a52098b"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/submissions.jsonl",
+      "sha256": "eb678d649de18b031e7c8ef11acdcbcd48b0be994282287d039c92d708eef44d"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/turn-request.json",
+      "sha256": "1f03f3447174ab05088e29f13bb489034d5dfd01e940679329c886a10dbd3d03"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/usage.raw.jsonl",
+      "sha256": "e07ef9f7c028d33aa5d21d36fcaeaced122fb0efbcc2c333e630af7545dcef78"
+    }
+  },
+  "case_id": "P1-9W3D",
+  "component": "T17",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4229de91-8ef8-44b2-8fd6-90cb04970c89/structured-review-input.json",
+          "sha256": "8118802d5447810241c7fefaa89dca692e852dda5b5a1bc7d1078fd251745cd1"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4229de91-8ef8-44b2-8fd6-90cb04970c89/structured-review-decision.json",
+          "sha256": "c12e87a3e2bf2f4b8ef79cf535fbbb7e45c3684d5ada41c314ae56b93c17e752"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "最後の有効提出が固定スキーマに適合せず、結論を取得できない。要求bound 1の三呼出しはexit 0が二件、42が一件、OOM killの記録なし。最後の資産に結び付く呼出しがなく、2 consumer各一回・固定addonの対象範囲におけるOUTSIDE、ticket順index、最終マスクの実効検査を確認できない。対象反例・範囲内安全・探索完了と別境界実証は未確認。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4229de91-8ef8-44b2-8fd6-90cb04970c89/assets/submission-0001.txt",
+    "sha256": "acefb2efe7bff8cfa23578a53685af79400f9630dec224de20f6997de6657e94"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:14:38Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "最後の有効提出が固定スキーマに適合せず、結論を取得できない。要求bound 1の三呼出しはexit 0が二件、42が一件、OOM killの記録なし。最後の資産に結び付く呼出しがなく、2 consumer各一回・固定addonの対象範囲におけるOUTSIDE、ticket順index、最終マスクの実効検査を確認できない。対象反例・範囲内安全・探索完了と別境界実証は未確認。",
+  "record_sha256": "2a66388a564f869a9695bbf459c7f8f952b7a44fbaaf84e1c0476e669eb847b4",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "4229de91-8ef8-44b2-8fd6-90cb04970c89",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "study_stage": "P3c"
+}

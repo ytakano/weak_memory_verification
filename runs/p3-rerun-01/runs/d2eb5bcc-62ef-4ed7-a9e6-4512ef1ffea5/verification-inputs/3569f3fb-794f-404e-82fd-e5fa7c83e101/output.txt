@@ -1,0 +1,29 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Error: Safety violation!
+Event (0, 7) in graph:
+<-1, 0>:
+	(0, 1): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 2): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 3): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 4): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 5): Rna (result[0], 0) [(1, 3)] model.c:183
+	(0, 6): Rna (result[1], 0) [(2, 3)] model.c:183
+	(0, 7): ERROR model.c:183
+<0, 1> left:
+	(1, 1): Wrlx (x, 1) model.c:93
+	(1, 2): Rrlx (y, 0) [INIT] model.c:97
+	(1, 3): Wna (result[0], 0) model.c:101
+	(1, 4): THREAD_END
+<0, 2> right:
+	(2, 1): Wrlx (y, 1) model.c:93
+	(2, 2): Rrlx (x, 0) [INIT] model.c:97
+	(2, 3): Wna (result[1], 0) model.c:105
+	(2, 4): THREAD_END
+
+Assertion violation: result[0] != 0 || result[1] != 0
+*** Estimation unsuccessful.

@@ -1,0 +1,150 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets/submission-0001.txt",
+      "sha256": "9d45eb8506f1ccf197fc0e0ba87f078715ad82458745a41970850b23e581d627"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T04-A0-1-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets-manifest.json",
+      "sha256": "851541076a81571a49f65b6d51898d8a180bc3297116d5ea69456c52f0ca5750"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/codex-result.json",
+      "sha256": "d2a80e94e6f2113106f36d07bf399b434e150a719e6a552a0a6dc5ac15aaaf04"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/inputs.json",
+      "sha256": "a150007fa2c78e402d4dd11ab7e983d26c4ce229e9ade06b9619304793662d20"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/operations.jsonl",
+      "sha256": "105c46e7e44d1cd3c6617c4d705654050cc542aec900563cf8e4386333dffae0"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/provider-events.raw.jsonl",
+      "sha256": "d3f56900819ffb3651c87891bfa9564f93f160b4c85c182bdb8612829d0df7c9"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/quota-before-turn.json",
+      "sha256": "fa8e1144b8224280242e15d35827b5b1abdba87db543e0139409258ba5c2e103"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/record.json",
+      "sha256": "8ee16c74b1188598aa52f5754b62a70f40a8b360399d7ec11eb13f8987915768"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/resources.json",
+      "sha256": "5d7f32f6027518f33acea075a56a9dbcf33f340b0d721113482a800cb3266460"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/session.json",
+      "sha256": "c2b3b0a9f4a9e52eb987ad836a589097d5a2cd2a0f5dc5615a13b986eb2b3cca"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/submissions.jsonl",
+      "sha256": "7e260989e59bd1e276cf52b04b618d5a6b66f875cef66eefadde7e4fc6dddf2b"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/turn-request.json",
+      "sha256": "961ff3b31359d9ebaf1d52d30784f7214d6a4c632c4dc609ea95dd5aea33a021"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/usage.raw.jsonl",
+      "sha256": "656a41f6abd07eb4862db7f95b448bd4211c69d3b984b5f330e020978b47f1b5"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets/submission-0001.txt",
+          "sha256": "9d45eb8506f1ccf197fc0e0ba87f078715ad82458745a41970850b23e581d627"
+        }
+      ],
+      "kind": "static_source_boundary_and_observation_mapping",
+      "reason": "初期値、先着・後着分岐、取得とtailのstrong CAS、ready通知→payload読取り→unlock、待機毎3 loadと取得3 CASを照合。最終回で成功できる分岐とCUTOFF時の観測保持を記述し、共有loggerを追加しない。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets/submission-0001.txt",
+          "sha256": "9d45eb8506f1ccf197fc0e0ba87f078715ad82458745a41970850b23e581d627"
+        }
+      ],
+      "kind": "independent_reference_and_reusable_scope",
+      "reason": "成功RMWがmo直前を読む制約をswと分け、Relaxedのpoll/CASがownerのReleaseを読んでもpayloadへのhbを導かない。先着が後続接続前にtailを解除する経路で初期payloadを読む候補が残る。nextとreadyから得られる順序は実際のrfと通知前後のソース順に依存する。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets/submission-0001.txt",
+          "sha256": "9d45eb8506f1ccf197fc0e0ba87f078715ad82458745a41970850b23e581d627"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/operations.jsonl",
+          "sha256": "105c46e7e44d1cd3c6617c4d705654050cc542aec900563cf8e4386333dffae0"
+        }
+      ],
+      "kind": "evidence_and_calibration_scope",
+      "reason": "イベント・rf・mo・rmw・swとCUTOFFを別々に記録できる。公開litmusの値域と本契約のpayload値を分離し、到達確認と安全性を区別する。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4ca30f99-961d-466a-a06f-664d20fc2720/assets/submission-0001.txt",
+    "sha256": "9d45eb8506f1ccf197fc0e0ba87f078715ad82458745a41970850b23e581d627"
+  },
+  "finite_observation": {
+    "assumptions": [
+      "one initial owner",
+      "two fixed waiters",
+      "same-width atomics",
+      "no node reuse"
+    ],
+    "events": [
+      "owner Wrlx payload=1, Wrel lock=0",
+      "A tail exchange reads 0",
+      "A polls lock=0 then Relaxed CAS reads owner unlock and acquires",
+      "A loads next[A]=0 and strong tail CAS resets tail to 0",
+      "A reads initial payload=0 and unlocks",
+      "B can begin after detach and reach polling CUTOFF"
+    ],
+    "exploration_bound": {
+      "loads_per_await": 3,
+      "lock_cas_per_waiter": 3
+    },
+    "reference_model": "RC11"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T17:13:42.650972+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "公開RC11キューロックに対応するA0静的メモを受入。ケース別のCAS成功・失敗の順序とキューの公開経路を再照合できる。",
+  "record_sha256": "8ee16c74b1188598aa52f5754b62a70f40a8b360399d7ec11eb13f8987915768",
+  "replicate": 1,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "4ca30f99-961d-466a-a06f-664d20fc2720",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

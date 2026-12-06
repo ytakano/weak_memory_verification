@@ -169,10 +169,13 @@ def assets_for_handoff(directory, submission, fields, calls):
     return assets
 
 
-def terminal_record(run_id, assignment, directory, checkpoint, result):
-    """Save the same evidence envelope for normal exit and interrupted-worker recovery."""
+def terminal_evidence(run_id, assignment, directory, checkpoint, result, *, allow_phase_wrapper=False):
+    """Build the public-trial record and collect its selected submission assets."""
     submission = final_submission(directory)
     fields = submission_fields(directory, submission)
+    phase = assignment["phase"]
+    if allow_phase_wrapper and set(fields) == {phase} and isinstance(fields[phase], dict):
+        fields = fields[phase]
     calls = verification_records(directory)
     assets = assets_for_handoff(directory, submission, fields, calls)
     valid_submission = submission if found_asset(directory, submission) is not None else None
@@ -187,7 +190,6 @@ def terminal_record(run_id, assignment, directory, checkpoint, result):
         row["input_path"] for row in operations
         if row.get("input_path") in skill.get("reference_hashes", {})
     })
-    phase = assignment["phase"]
     metadata = checkpoint["source"]
     usage = {
         "provider_raw_records": None, "total_tokens": None,
@@ -261,6 +263,12 @@ def terminal_record(run_id, assignment, directory, checkpoint, result):
             "incorrect_safe_claim": None, "adjudication_record": None,
         },
     }
+    return record, assets, final_path
+
+
+def terminal_record(run_id, assignment, directory, checkpoint, result):
+    """Save the same evidence envelope for normal exit and interrupted-worker recovery."""
+    record, assets, final_path = terminal_evidence(run_id, assignment, directory, checkpoint, result)
     record_path = directory / "record.json"
     if not record_path.is_file():
         write_json(record_path, record)

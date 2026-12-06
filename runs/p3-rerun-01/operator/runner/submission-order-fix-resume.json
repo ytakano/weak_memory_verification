@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "recorded_at_utc": "2026-12-05T18:52:34.977362+00:00",
+  "first_rank_with_correction": 39,
+  "prior_audit": {
+    "path": "runs/p3-rerun-01/operator/runner/pre-fix-submission-order-audit.json",
+    "sha256": "594915a5f812bdc241f9fb4db9cf0a980eb78bde35c301df91ebbce8eff72266"
+  },
+  "code": {
+    "runner/codex_launch.py": {
+      "path": "runner/codex_launch.py",
+      "sha256": "c14c75c6317610937ffeaa9a843096fbaa23087707a7a0be66742d6ddee0742d"
+    },
+    "runner/p3_rerun_launch.py": {
+      "path": "runner/p3_rerun_launch.py",
+      "sha256": "f50f6c1efe04437727d2171efb22c68059a2dc6f87e359bccb6106030a97359b"
+    },
+    "runner/test_p3_rerun.py": {
+      "path": "runner/test_p3_rerun.py",
+      "sha256": "935d5f273c330b8112d00176b019885c7d144167ab49fb446a19b0de309599a2"
+    }
+  },
+  "summary": "Preserve the receipt-order semantics for submit and retract read before termination or stop. Log receipt ordering and reject requests received after termination or stop. Historical runs and assignments are preserved."
+}

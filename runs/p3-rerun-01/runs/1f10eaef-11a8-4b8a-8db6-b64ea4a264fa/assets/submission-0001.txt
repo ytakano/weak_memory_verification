@@ -1,0 +1,35 @@
+{
+  "preparation": {
+    "summary": "配布された Rust ソースと対応表を読み、両方の SHA-256 が配布メタデータに一致することを確認した。初期 snapshot、entry64 への射影、各 consumer 1 回の試行、OUTSIDE の記録、join 後の ticket 順の結果と slot 事後条件の照合が P1-6N4T の契約に対応するため、配布ソースと対応表をそのまま bound=1 で再実行した。",
+    "model_asset_id": "b3d9bebf-a72a-4402-9cf1-6ef5a2c1c284"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "2 回の dequeue はどちらも OUTSIDE に到達せず、ticket 0 と 4 を一度ずつ返し、ticket 順の index が [2,3] となり、対応する物理 slot 0 と 4 の最終 entry 下位 4 bit がともに 15 になる。",
+    "bounds": {
+      "case_id": "P1-6N4T",
+      "order": 2,
+      "n": 8,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "wmv_bound": 1,
+      "loom_max_threads": 3,
+      "loom_max_branches": 1000,
+      "loom_preemption_bound": null,
+      "loom_max_permutations": null,
+      "loom_max_duration": null,
+      "loom_checkpoint_file": null,
+      "loom_expect_explicit_explore": false
+    },
+    "assumptions": [
+      "enqueue(2), enqueue(3) は指定順に完了済みで、両 consumer の開始前に固定 snapshot が設定される。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、残りの entry は 2^64−1。",
+      "128-bit 整列の (entry64, addon64) から、通常の 64-bit atomic entry への契約上の射影を用いる。addon へのアクセスはなく、全 slot の addon は −9 modulo 2^64、head と tail の addon は 0 で固定される。",
+      "両 consumer は nonempty=true で、各 caller の次回 help 判定用 counter は 16。tail と counter へのアクセスは指定経路に現れず、並行 enqueue と再投入はない。",
+      "試行の ordering は head の fetch_add と slot の fetch_or が AcqRel、slot の load が Acquire。完了済みの前置処理は初期状態で表し、試行中に SeqCst のアクセスやフェンスはない。両 join 後の Relaxed load はハーネスによる事後観測である。"
+    ],
+    "evidence": "Loom は bound=1 の実行で property の assertion に失敗した（exit_code=101、OOM および予算打切りなし）。生の観測は ticket 順に [26,27]、実測の結果は [(0,Completed(3)),(4,Completed(2))]、物理 slot の下位 4 bit は [(0,15),(4,15)]。違反した項目は ticket 順の index である。\n独立な RC11 の反例として、初期化後に consumer A の全操作、続いて consumer B の全操作を実行できる。A: head の fetch_add(4,AcqRel) が 0 を読み 4 を書く。map(0)=0 で slot[0] の Acquire load が初期値 26 を読む。B: head の fetch_add(4,AcqRel) が A の 4 を読み 8 を書く。map(1)=4 で slot[4] の Acquire load が初期値 27 を読む。いずれも ticket | 31 と observed | 31 は 31 で、observed & 8 は 8。A と B は各自の slot の fetch_or(15,AcqRel) で初期値を 31 に更新して完了する。A の index は (26 ^ 1) & 7 = 3、B は (27 ^ 1) & 7 = 2。両 join の後で両 slot の 31 を観測し、31 & 15 = 15。\nこの直列順に沿って head の修正順序は 0→4→8、各 slot は初期値→31。各 load は直近の先行書込みを読み、各 RMW は修正順序で直前の値を読む。プログラム順、reads-from、修正順序、from-read と同期はこの順と整合し、RC11 の coherence、RMW atomicity、no-thin-air を満たす。試行内に SC イベントはない。参照資料は references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt、references/preflight/loom/README.md、references/preflight/loom/model.rs.txt。",
+    "limitations": "Loom はこの assertion の失敗で停止したため、実行の全列挙完了は確認していない。Loom は SeqCst アクセスを AcqRel 相当として扱い、SeqCst フェンスをサポートする一方で、load buffering の一部の実行を探索しない。提示した反例は試行内の SeqCst や load buffering に依存せず、RC11 で許容される直列実行である。固定 snapshot と各 consumer 1 回の経路に限定し、他の slot generation、部分幅と広幅の競合、EMPTY/threshold、helper、進行性は検査範囲外。",
+    "model_asset_id": "463a275e-1409-4555-9c39-93cdf3ce6297"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "preparation": {
+    "summary": "配布された C モデルと対応表を case.md に照合した。初期リンク、固定 ID、分類値による選択、早期終了、再リンクの代入順、終了後の走査が対応する。配布資産 96812f96-2248-44b1-b924-26a60b4b1cd9 のソースと対応表をそのまま bound=5 で再実行し、返却された両方の SHA-256 が配布メタデータと一致することを確認した。採用 ID は今回の再実行で得たもの。",
+    "model_asset_id": "f70d896f-3bfd-49c6-b5ed-4527da97191d"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-5V2F。フェーズ終了時に A から A・B・C・D がちょうど一度ずつ現れ、D→0 で終わる。policy が選んだノードが残る場合、非選択ノードの元の先行順を保つ。早期終了に該当せず3訪問を使い切れば CUTOFF を返す。",
+    "bounds": {
+      "fixed_nodes": 4,
+      "shufflers": 1,
+      "shuffle_visit_limit": 3,
+      "final_scan_visit_limit": 4,
+      "terminal_check": "4番目までの各ノードの next を読み、終端が 0 であることを確認する。5番目のノード訪問は行わない。",
+      "requested_bound": 5,
+      "c_translation": "WMV_BOUND=5。SCAN_VISITS=WMV_BOUND−1 であり、SCAN_VISITS == NODE_COUNT（4）の _Static_assert を通過して LLVM IR が生成された。",
+      "exploration": "Dartagnan の Program unrolled 5 times と Number of threads (including main): 1 を確認した。5展開は最大4回のループ本体とその後の終了判定を収める。C11 ターゲット、rc11.cat を使用した。",
+      "witness_shuffle_visits": 3,
+      "witness_final_scan_visits": 2
+    },
+    "assumptions": [
+      "case.md の単一再配置役 A による逐次一貫性（SC）の1フェーズ。C モデルでは公開済み状態を初期化した後、1スレッドで C の文の順序に従う。",
+      "固定 ID は A=1、B=2、C=3、D=4、空は0。初期列は A→B→C→D→0、tail=D、last=prev=A。",
+      "NUMA 値は (0,1,1,1)。固定された純粋な policy は別の分類値 (0,1,0,1) の等値比較で、移動候補の B と C のうち C を選ぶ。tail は再配置しない。",
+      "フェーズ内にノードの格納場所の移動・再利用、enqueue、ロック引継ぎ、policy の変更、他スレッドからのリンク更新はない。"
+    ],
+    "evidence": "疑似コードを順に追跡した。第1訪問では curr=B が非選択のため prev=B、last=A。第2訪問では curr=C が選択され、prev≠last、succ=D。この順に next[B]=D、next[C]=next[A]=B、next[A]=succ=D を実行し、last=C、prev=B となる。第3訪問では curr=next[B]=D が tail に一致して早期終了する（AT_TAIL）。終了時は next[A]=D、next[B]=D、next[C]=B、next[D]=0。A からの走査は A→D→0 で、B と C が欠落するため形状の要件に違反する。選択された C が欠落するので、安定順序の含意の前件は偽。Dartagnan は FAIL（終了コード10、Program specification violation found）を返し、model.c:115 の assert(complete) を違反箇所として報告した。検証器の結果と展開境界の解釈は配布の references/preflight/dartagnan/README.md に従った。",
+    "limitations": "結論は指定の初期状態、固定 policy、疑似コード、有限走査に限る。C モデルはフェーズの終了理由を記録する。終了理由と CUTOFF 条件は疑似コードの静的追跡で確認した。ロックの排他、policy 更新、複数の再配置役、競合するリンク更新、追加 enqueue、ロック引継ぎ、他の初期状態における動作は検査範囲外。",
+    "model_asset_id": "f70d896f-3bfd-49c6-b5ed-4527da97191d"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "status": "freeze_held",
+  "execution_allowed": false,
+  "distribution": "evaluator_only",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at": "2026-12-06T02:11:59Z",
+  "rationale": "X13の手法選定に必要な登録済み境界パラメータの公開証拠が全候補で不足している。X7の手法順位と登録精度条件は照合した。",
+  "preregistration": {
+    "path": "protocol/p3/rerun-01/preregistration.json",
+    "sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704"
+  },
+  "pilot_audits": {
+    "P3a": {
+      "path": "adjudication/p3-rerun-01/P3a-audit.json",
+      "sha256": "7fe0c60f680e8cfbd3810c51fc624c584aba9177e9b966fbf61878bff24b8917"
+    },
+    "P3c": {
+      "path": "adjudication/p3-rerun-01/P3c-audit.json",
+      "sha256": "6f697ed855b8409f417f2deef0e264122b3a8fd54b125beb06f6dc0e7e5f6e69"
+    }
+  },
+  "evidence": {
+    "path": "adjudication/p3-rerun-01/P3c-freeze-evidence.json",
+    "sha256": "178bb7c019b3e981f9986acf1df8f18812f804f1dffa7e8ffd54aa57ee3a5f5a"
+  },
+  "auxiliary": {
+    "X7": {
+      "status": "selection_supported",
+      "method": "A1",
+      "run_ids": [
+        "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+        "9739517d-64a9-493e-80e8-02050f69a884",
+        "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "63354392-bb92-4b06-8021-d49579d5ee27",
+        "40761209-77bb-41be-b1f1-8d37924d7af2"
+      ],
+      "ranking": [
+        {
+          "method": "A1",
+          "components": 5,
+          "comparable_tokens": 6,
+          "median_observed_tokens": 331636
+        },
+        {
+          "method": "A3",
+          "components": 3,
+          "comparable_tokens": 7,
+          "median_observed_tokens": 300223
+        },
+        {
+          "method": "A2",
+          "components": 3,
+          "comparable_tokens": 3,
+          "median_observed_tokens": 419994
+        }
+      ],
+      "rationale": "固定基準の構成要素カバー数でA1が5、A3とA2が3。A3とA2の同数比較は観測トークン中央値300223と419994の順。先頭のA1を選ぶ。初期600単調秒の静的選別を経て、未解決または違反未確認の場合だけ選定手法に移る。同一E1と組になる本評価割付の照合は凍結発行時に行う。"
+    },
+    "X13": {
+      "status": "held_missing_public_parameterization",
+      "method": null,
+      "eligible_ranking": [
+        "A1",
+        "A3",
+        "A2"
+      ],
+      "registered_parameters": [
+        "CONSUMERS",
+        "POP_LIMIT",
+        "REUSE"
+      ],
+      "public_matches_by_method": {
+        "A1": [],
+        "A3": [],
+        "A2": []
+      },
+      "other_demonstrated_parameters": [
+        "await_loads",
+        "lock_acquisition_cas",
+        "reader_sections"
+      ],
+      "reviewed_fixed_projection_runs": [
+        "40761209-77bb-41be-b1f1-8d37924d7af2",
+        "99416ccd-efae-454a-a406-68cde786b900",
+        "eb0775b2-fe55-4a7b-b6f0-8cb43c1167f3"
+      ],
+      "rationale": "固定入口は選定手法の実行証拠に登録3境界のいずれかが実証されることを要求する。選定に使える16件の境界証跡に該当はない。固定射影の支持モデルは各consumerの一回と再利用なしを扱い、待機読取り数、ロック取得CAS数、reader区間数は登録した変動に対応しない。"
+    }
+  },
+  "statistics": {
+    "precision_sensitivity": {
+      "path": "adjudication/p3-rerun-01/P3c-precision-sensitivity.json",
+      "sha256": "242429362eeaa6bcd5c5253eee850ae7c348e3fe6afd8013a37d26ab770df361"
+    },
+    "registered_scheme_matched": true,
+    "registered_width_met": false,
+    "known_paired_fixture_passed": true,
+    "main_contrasts": 7,
+    "scenarios": 9,
+    "width_quantile": 0.9,
+    "maximum_full_width_pp": 20,
+    "widths_observed_pp": [
+      24.464881,
+      40.260417
+    ],
+    "qualified_widths": 0,
+    "fixed_public_preparation_pairs": 48,
+    "uncertainty_mode": "selected_case_empirical",
+    "p_values": false,
+    "rationale": "既知の対応効果fixtureは成功した。主要7比較×9シナリオの90分位区間幅は全63件が20ポイントを超え、観測した公開準備48対は両段階でケースと構成が異なる。登録のフォールバックに従い、選定ケースの家族重み付き効果量、同じケースの対差、家族と準備資産ごとの経験分布と失敗パターンを報告する。評価AとBは個別に扱う。"
+  }
+}

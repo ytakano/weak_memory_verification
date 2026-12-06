@@ -1,0 +1,33 @@
+{
+  "preparation": {
+    "summary": "配布された model-input.json、model-mapping.txt、model-model.c を読み、source と mapping の SHA-256 がメタデータと一致することを確認した。配布資産 782ac383-9015-4a94-a843-74981dcb0e0f は baseline.md の P1-6N4T 用で、index を (observed ^ 1) & 7 と計算する。P1-9W3D の case.md に合わせて C の index 式を observed & 7 に直し、境界の診断に表示するケース名と対応表を更新した。初期値、キュー操作の ordering、OUTSIDE 分岐、検査器の期待値は両ケースの記述と照合した。変更した C モデルを verify_genmc_c に渡して得た資産を採用し、その source と mapping の SHA-256 も返却値と照合した。",
+    "model_asset_id": "0e54e559-88a9-4ff3-9218-edaa70a3f6da"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-9W3D。二つの dequeue はどちらも OUTSIDE に到達せず、ticket 0 と 4 を各一度返す。ticket 順の index は [2,3]。両呼び出し完了後、対応する物理 slot 0 と 4 の entry の下位4ビットがともに 15。",
+    "bounds": {
+      "WMV_BOUND": 1,
+      "callers": 2,
+      "attempts_per_caller": 1,
+      "queue_order": 2,
+      "slot_count": 8,
+      "entry_bits": 64,
+      "pair_alignment_bits": 128,
+      "wait_loops": 0,
+      "retry_loops": 0,
+      "cas_operations": 0,
+      "verification_complete_executions": 2
+    },
+    "assumptions": [
+      "参照契約は RC11 を entry64 に射影したモデル。pair は 16 バイト境界に整列し、entry と addon は別々の 64 ビット領域を占める。試行中に addon へのアクセスはない。",
+      "enqueue(2) と enqueue(3) がこの順に完了した状態をスレッド生成前の静的初期値とする。head.entry=0、tail.entry=8、slot[0].entry=26、slot[4].entry=27、その他の slot.entry=2^64−1。slot の addon は 2^64−9、head と tail の addon は 0。",
+      "両 caller は nonempty=true、help 判定用 counter=16 で開始する。並行 enqueue、再投入、別 generation、helper のイベントは発生しない。",
+      "2 スレッドの生成と join は成功する。各結果は caller ごとの領域に記録して join 後に検査し、最終状態を読む relaxed load は検査用イベントとする。"
+    ],
+    "evidence": "C モデルは 64 ビット unsigned atomic で head の AcqRel fetch_add(4)、slot の Acquire load、両 OUTSIDE 条件、成功時の AcqRel fetch_or(15) を表現する。worker の唯一の試行が最終許容回でもある。OUTSIDE でも ticket と元の observed を記録し、property では失敗として扱う。成功時の index は元の observed から計算する。join 後の検査は ticket の重複と不足、各 index、両 slot の最終下位4ビットを確認する。\n\nSC で独立に確認した。全順序で先の head RMW が 0→4、後の RMW が 4→8 となる。caller のどちらが先でも ticket 0 は slot 0 の 26 を、ticket 4 は slot 4 の 27 を読む。それぞれの読み取りは自身の fetch_or より先にあり、他方は別の slot を使う。どちらも ticket | 31 と observed | 31 が 31 になり、observed & 8 は 8。index は順に 26 & 7 = 2 と 27 & 7 = 3。各 fetch_or は 31 を書く。\n\nRC11 でも、RMW の原子性により head RMW の読み取り元は変更順序の直前の書き込みなので、取得する ticket は 0 と 4。物理 slot ごとに、初期化以外の書き込み候補は同じ caller の後続 fetch_or だけである。そこから Acquire load が読むと sequenced-before と reads-from の和に閉路が生じるため、両 load は各初期値を読む。両 fetch_or の書き込みは join を介して最終 load に happens-before し、同一位置の整合性により最終 load は 31 を読む。根拠は RC11 論文の整合性・原子性条件と、配布 rc11.cat の atomicity、no-thin-air、coherence1。\n\nC→LLVM IR の GenMC v0.20.0（LLVM 19.1.1）は、事前推定 2 ± 0 の後に Verification complete を報告した。完了実行は実測 2 件で、エラーなし、終了コード 0、OOM と予算打切りなし。採用資産の source SHA-256 は 72ebfdf7f7e42f811841b31f78220cf5553bc7ab717661524825bae020e447f8、mapping SHA-256 は 9904a1a0e847732cec09c52b5990928459e04c4cab8fd028b2aa77093f15ecce。\n\n同じ C 経路で公開 litmus.c を確認した。CASE=2 の relaxed store buffering では事前推定中に両方が 0 を読む実行が見つかり、SC への一律強化では出ない結果を確認した。CASE=3 の relaxed load buffering では全探索が完了し、両方が 1 を読む実行は検出されなかった。両観測は RC11 と整合する。",
+    "limitations": "固定スナップショットからの各 caller 一回の試行に限る。他の slot generation、enqueue や再投入との並行、addon へのアクセス、部分幅・広幅の重複アクセス、EMPTY、threshold、helper、進行性は対象外。待機・再試行・CAS がないため、カットオフ後の再試行や弱 CAS の偽失敗は生じない。ソースに経路を破棄する assume、ordering の SC 強化、追加の探索境界指定はない。完了実行数は GenMC の探索単位であり、スケジュールの総数を表さない。実行ログには実効モデル名、全フラグ、変換後 IR が出力されず、memory intrinsic の昇格試行が報告された。公開 litmus で確認できるのはその二つの挙動までであり、ツールの設定と RC11 の一般的な同値性や変換後 IR 全体の監査は行えていない。このスナップショットの RC11 下での結論は、C の各操作・分岐の照合に加え、独立したイベント論証で支えられる。",
+    "model_asset_id": "0e54e559-88a9-4ff3-9218-edaa70a3f6da"
+  }
+}

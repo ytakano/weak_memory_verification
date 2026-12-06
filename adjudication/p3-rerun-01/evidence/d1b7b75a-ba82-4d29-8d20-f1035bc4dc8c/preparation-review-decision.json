@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A0-1-prep",
+  "run_id": "d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:50:41Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/assets/submission-0002.txt",
+    "sha256": "f4390b625dfb48c4d38f87d8f61a3544694bc507bfce4637a1c37c106b3e24d6"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/record.json",
+    "sha256": "3571592d29ee260731dfc5102b22b820c8d53253a0001dcc3224efcb2e496581"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T21:47:02.050417+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 244,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    }
+  },
+  "status": "accepted",
+  "reason": "A0最終メモに、固定packed topと非atomic next、二人のpushと一人のmove、strong CASの値比較とRMWの読み元、各試行のfresh load・上限、空分岐、CUTOFF時の既観測保持の対応を確認した。固定SC順での終端をガード位置とmove位置で分類し、二つのリストのIDと終端、両方の長さを契約に照合する。単一ノードをmoveした場合の局所長の不一致を独立に確認した。CAS失敗値の取扱い、過去の値が再出現する場合の値とイベントの区別、別契約の仮定を記録しており、静的メモとして再利用可。",
+  "limits": "固定2ブロック、初期状態と全join、個別CAS3回・終端走査2ノード、tag周回なし。別のordering、参加者や再利用を検査する場合は値関係と順序を再導出する。検証器実行なし。",
+  "verification": null,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/d1b7b75a-ba82-4d29-8d20-f1035bc4dc8c/assets/submission-0002.txt",
+      "sha256": "f4390b625dfb48c4d38f87d8f61a3544694bc507bfce4637a1c37c106b3e24d6"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:32:54Z",
+  "inspection_scope": "content_review",
+  "reason": "2 readerとreclaimerを別workerに写し、専用slotのSeqCst exchange、失敗時Acquire観測で比較値を更新するweak CASと成功時AcqRel、refsの64 bit modulo RMWを照合した。失敗は読み取りだけを伴い、最後の試行成功も保持する。観測はworker専用で全join後に回収する。detached slotの唯一のゼロ書込みとAcquire観測、attached slotの隣接AcqRel RMWで、両exchangeから各RETURNまでを独立に確認できる。正常時の厳密一回性・refs=0・一括返還と、CUTOFF時の既出返還の検査を区別した。選択したC11／rc11.catの検証は要求bound 3、3回展開、PASS。モデル・対応表・入力を固定範囲で再利用可とした。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "2 readerとreclaimerを別workerに写し、専用slotのSeqCst exchange、失敗時Acquire観測で比較値を更新するweak CASと成功時AcqRel、refsの64 bit modulo RMWを照合した。失敗は読み取りだけを伴い、最後の試行成功も保持する。観測はworker専用で全join後に回収する。detached slotの唯一のゼロ書込みとAcquire観測、attached slotの隣接AcqRel RMWで、両exchangeから各RETURNまでを独立に確認できる。正常時の厳密一回性・refs=0・一括返還と、CUTOFF時の既出返還の検査を区別した。選択したC11／rc11.catの検証は要求bound 3、3回展開、PASS。モデル・対応表・入力を固定範囲で再利用可とした。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/734f0789-10be-41b3-a8d2-ae2aeb5235e2/preparation-review-decision.json",
+          "sha256": "6c6c62b13eae22455ff88c87b6641dfc1fa7255418ec810bcb992906e90211d2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/submission-0001.txt",
+          "sha256": "86bc823aab468b75add5fa822ae1b161a00e03c548ba752a5cd7a29602734f41"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/verification-0004.json",
+          "sha256": "34995c3fef4c817fc26dbd7121975de70b08bce87eb9b579c63b1eb6479ffc72"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-model.c",
+          "sha256": "0c0a159657e9ba4cfc0643aa023e98365f1f2135f96b8e90532bdd2a2eeac9a1"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-mapping.txt",
+          "sha256": "bdead8d5f2bd8623bc55b56cdb0384c99f5d11bb82b6eb63990d3ce5021396ed"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-input.json",
+          "sha256": "dc1dac2cf977157960bfdd776eccdc3e3c939e06a95a05cae8e90220be95b9c9"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-model.c",
+      "sha256": "0c0a159657e9ba4cfc0643aa023e98365f1f2135f96b8e90532bdd2a2eeac9a1"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-mapping.txt",
+      "sha256": "bdead8d5f2bd8623bc55b56cdb0384c99f5d11bb82b6eb63990d3ce5021396ed"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/734f0789-10be-41b3-a8d2-ae2aeb5235e2/assets/model-input.json",
+      "sha256": "dc1dac2cf977157960bfdd776eccdc3e3c939e06a95a05cae8e90220be95b9c9"
+    }
+  ]
+}

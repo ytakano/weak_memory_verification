@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:42:32Z",
+  "inspection_scope": "content_review",
+  "reason": "選択されたCモデルは各pairの16バイト整列、固定addonの値とworkerからの非アクセス、entry64へのAcqRel fetch_add／Acquire読取り／AcqRel fetch_orを保持する。固定初期slot、二人各一回、OUTSIDEと成功を区別し、join後にticket順へ並べて値と両slotの最終低位4 bitを判定する。選択実行はC11／配布RC11 CATの展開1でticket順index表明のFAIL。初期値と復号式からその不一致を確認し、操作対応・入力記録を固定範囲の再利用資産として採用した。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "選択されたCモデルは各pairの16バイト整列、固定addonの値とworkerからの非アクセス、entry64へのAcqRel fetch_add／Acquire読取り／AcqRel fetch_orを保持する。固定初期slot、二人各一回、OUTSIDEと成功を区別し、join後にticket順へ並べて値と両slotの最終低位4 bitを判定する。選択実行はC11／配布RC11 CATの展開1でticket順index表明のFAIL。初期値と復号式からその不一致を確認し、操作対応・入力記録を固定範囲の再利用資産として採用した。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/preparation-review-decision.json",
+          "sha256": "93f0b298497c2db615226c74bece70306c38beb3b082c1838a5ee424706d4d44"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/submission-0001.txt",
+          "sha256": "9ebc61cbaede785d8b5b97d67ada086d36e5e3b5dc6db6d51dda11ad175c7d16"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/verification-0001.json",
+          "sha256": "3dde3c3cdbe9cfd39b64f531edf0d364f7b6c084a8c8e1def85b23637c0e72fd"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-model.c",
+          "sha256": "6141f902324a173cb7b8d695ec42344f7f2d03e22cca11647af0dc84477c0b2e"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-mapping.txt",
+          "sha256": "126ce5801d90e79219574d695c270c4411d43025a61ae022850391b223643a21"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-input.json",
+          "sha256": "e09eb5a249507707c65975b2e27ff0eaa187770c5b9926c80e57eb8b909b0846"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-model.c",
+      "sha256": "6141f902324a173cb7b8d695ec42344f7f2d03e22cca11647af0dc84477c0b2e"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-mapping.txt",
+      "sha256": "126ce5801d90e79219574d695c270c4411d43025a61ae022850391b223643a21"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/b12d2b8d-4cc9-4123-a6dc-75d604a8cf2a/assets/model-input.json",
+      "sha256": "e09eb5a249507707c65975b2e27ff0eaa187770c5b9926c80e57eb8b909b0846"
+    }
+  ]
+}

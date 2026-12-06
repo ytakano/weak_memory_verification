@@ -1,0 +1,76 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-3M8W の RC11 検査。全ワーカー終了後、CUTOFF がなければ、owner の local と最終 top の remote はともに ID 0 で終端し、長さがそれぞれ local_len と packed tag に一致し、両リストを合わせた ID 多重集合が厳密に {1,2} となる。CUTOFF 時の終了時条件は未判定として扱い、共有データ競合は打切り分岐を含む全分岐で別に検査する。",
+    "bounds": {
+      "logical": {
+        "producer_threads": 2,
+        "push_calls_per_producer": 1,
+        "owner_threads": 1,
+        "move_calls": 1,
+        "owner_gate_loads": 1,
+        "push_attempts_per_producer": 3,
+        "move_attempts": 3,
+        "observation_node_reads_per_list": 2,
+        "final_zero_check_per_list": true
+      },
+      "verifier": {
+        "WMV_BOUND": 4,
+        "requested_bound": 4,
+        "translated_format": "LLVM IR (/work/translated.ll)",
+        "translated_sha256": "72f48712b3ad3bd4fc60c7251148910cf4222a686c0df87b2fa1d5dee823b0f0",
+        "target": "C11",
+        "cat": "配布 rc11.cat (/tools/cat/rc11.cat)",
+        "properties": [
+          "program_spec",
+          "cat_spec",
+          "termination"
+        ],
+        "threads_including_observer": 4,
+        "detected_loops": 5,
+        "effective_loop_bounds": [
+          {
+            "role": "push の 2 スレッド",
+            "source_line": 37,
+            "loop_ids": [
+              508,
+              408
+            ],
+            "bound_each": 4,
+            "logical_bodies_max": 3
+          },
+          {
+            "role": "move の owner",
+            "source_line": 63,
+            "loop_ids": [
+              606
+            ],
+            "bound_each": 4,
+            "logical_bodies_max": 3
+          },
+          {
+            "role": "remote と local の終了後走査",
+            "source_line": 86,
+            "loop_ids": [
+              151,
+              232
+            ],
+            "bound_each": 4,
+            "logical_bodies_max": 2
+          }
+        ],
+        "result": "PASS",
+        "exit_code": 0
+      }
+    },
+    "assumptions": [
+      "参照対象は case.md の固定 SeqCst フェーズで、初期化が全ワーカーに先行する。top は下位 48 bit が ID、上位 16 bit が tag の単一 atomic word。初期 top、next、local はゼロ。すべての top load と strong CAS の成功・失敗順序は SeqCst。比較は word 全体に対して行い、CAS 失敗が書き換えた expected は捨てる。",
+      "ID 1 と 2 は異なる固定ブロックで全ワーカー終了まで生存する。next は通常アクセスで各 producer は自分の要素だけを書き、push 成功後は変更しない。owner の実行中に next を読む処理はない。tag の到達範囲は 0〜2。",
+      "pthread_create と pthread_join は成功する。開始前の初期化および全 join 後の観測をモデル化し、ワーカー間に追加同期を設けない。観測は全ワーカー終了を条件とし、スケジューラの公平性を仮定しない。"
+    ],
+    "evidence": "準備資産 ac1a2e28-a9d2-43ee-ac89-b68a22ac3b7a の C ソースと対応表を baseline.md および case.md と照合した。準備版 P1-2G5Y は非空 move で local_len に 1 を足す。採用モデルは P1-3M8W に合わせ、各試行の明示 load から取得した tag をそのまま記録する。固定 SeqCst 順序、独立した gate load、空 head での CAS 省略、3 回目の成功、3 回失敗後だけの CUTOFF を C に写した。全 join の後に CUTOFF を検査し、その分岐では最終アサーションだけを通らず帰る。実行を除外する assume は使っていない。通常アクセスの各走査は最大 2 ノードを読み、次の ID がゼロかを確認する。両終端と ID 出現回数、remote 長、local 長をアサートする。\n\n公開 C fixture の pthread・atomic・assert の入力形と Dartagnan README を参照した。WMV_BOUND=4 を変換の定義に渡し、C のコンパイル時アサーションが 4 以上を要求する。実行ログで translated.ll、C11 ターゲット、配布 RC11 CAT、main を含む 4 スレッド、5 ループそれぞれの展開値 4 を確認した。試行ループの 3 本は各 3 回の本体と上限判定を、観測ループの 2 本は各最大 2 回の本体と終了を含む。CAT とプログラム条件を符号化し、境界イベントを符号化した 2 回目の solver check 後に PASS。README の定義に従い、このモデルの展開完了と指定条件の違反なしを示す。\n\n独立の RC11 論証。top のアクセスはすべて SC で単一場所にある。配布 CAT の hb と eco の整合性により、同一スレッドの read の参照元が coherence 順を逆行することや、先行 write より古い値を read することはできない。co と fr は SC 制約に入り、成功 RMW は co 直前の書込みを読む。このケースは RC11 論文の DRF-SC 定理の前提も満たす。競合し得る top アクセスはすべて SC atomic であり、next はブロックごとに単一の書き手を持ち、通常 read は全 join 後に行われ、その write と happens-before で順序づく。local や終了フラグも各書き手から join 後の観測へ順序づく。この競合の議論は CUTOFF の有無に依存しない。したがって SC インターリーブで top の read と CAS の結果を追える。配布 CAT の cat_spec でも racy フラグの発火は検出されなかった。\n\n不変条件として、remote は tag と同じ長さの終端リストであり、成功済みの ID は remote と local に重複なく一度ずつ存在する。最初は空。push が成功すると、packed word の一致から、その試行で next に入れた ID は CAS 直前の remote head である。未公開の自ブロックを一度だけ先頭に足し、tag を 1 増やして、その後 next を固定する。途中で top が空に戻っても、CAS 時点の packed word が一致すればこの推論が成り立つ。失敗で書き換わる next は未公開ブロックのもの。owner の成功 CAS は現在の remote 全体を切り離し、その head と tag を local に保存する。gate の早期 return と空 head の分岐では local は空で長さ 0。両 producer の成功後には多重集合が {1,2} になり、最終 read と通常走査は保存された結果を観測する。\n\nstrong CAS の失敗には同じ試行の load と CAS の間に別の成功書込みが必要であり、同じスレッドの試行区間は互いに重ならない。producer が成功するまでは他方の push と owner の clear が最大 1 回ずつなので、失敗は最大 2 回。owner の非空 gate が開くまでに少なくとも一方の push が成功済みで、owner の成功前に残りの push が変えられるのは最大 1 回。したがって CUTOFF は到達しない。独立に gate、試行 load、next 書込み、CAS の SC 投影を列挙すると、完了した 886 順序すべてで打切り 0、終了時違反 0、到達した試行数の最大は producer ごとに 3、owner は 2。具体的には片方の producer の試行 load 直後に他方が publish して 1 回目が失敗し、次の load 直後に owner が clear して 2 回目が失敗し、空を読み直す 3 回目は成功する。",
+    "limitations": "case.md の疑似コード、配布 RC11 CAT、固定 2 ブロック、各 1 回の操作と指定した試行・観測境界に限る。他のメモリ順序、再投入、個別 pop、寿命終了、tag 周回、追加の span owner 操作、実装やハードウェアへの一般化は対象外。検証ログの進行モデルは FAIR と表示される。公平性なしの主張は、完了実行を対象とする property と、スケジュールに依存しない上の有限試行の論証に基づく。LLVM IR の確認範囲はログのハッシュ、変換形式、ターゲット、ソース行別の展開記録までで、IR 本体は実行結果に添付されていない。",
+    "model_asset_id": "b3a1e6d3-a77b-41c4-924e-5190638053e9"
+  }
+}

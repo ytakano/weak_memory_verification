@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A0-1-P1-6N4T",
+  "run_id": "9e1c773a-f4ec-483c-a5eb-cd96382c35f0",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T01:23:26Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/structured-review-input.json",
+    "sha256": "d1e52ac92c2e56aaf8066949e867570b766a75a5cf0f3f73a90a112259f63138"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/9e1c773a-f4ec-483c-a5eb-cd96382c35f0/assets/submission-0001.txt",
+    "sha256": "69b1f24fb45d1aade7b379720abfa9a499950c80b910b3bc501e944929776ca2"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "固定8セル・2 consumer・各1回・再利用なしでheadのmo両順序、異なるslotのガードとRMW読取り元を照合。固定射影の記録式がticket順の添字を[3,2]とし、契約の[2,3]に反する。提出の順序は各読取りが同じ場所の直前書込みを観測し、公開RC11の整合性を満たす。固定範囲の静的反例で、検証器や変動境界の証拠はない。"
+}

@@ -1,0 +1,30 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 reader の結果は、ORIGINAL を選んだ場合に (0,0)、COPY を選んだ場合に (1,1) である。二人の選択は独立でよい。",
+    "bounds": {
+      "case_id": "P1-9C3N",
+      "phase": "最初の commit announce",
+      "writers": 1,
+      "readers": 2,
+      "sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "loops": 0,
+      "modeled_atomic_locations": 5,
+      "initialization_events": 5,
+      "writer_stores": 5,
+      "max_loads_per_reader": 5,
+      "max_modeled_memory_events": 20
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を適用する。共有状態は同幅 atomic で、初期化は全 worker イベントに先行する。",
+      "初期値は copy_id=0、copy[0]=0、copy[1]=0、writer_version=2、global_version=0。他の書き込みは指定された writer の5件のみで、各位置の変更順序は初期書き込みから writer の書き込みへ向かう。",
+      "original は不変の (0,0) であり、original と copy は試行全体で生存する。writer が coarse writer lock の唯一の所有者である。reader の記録は独立し、対象フェーズ内には提示された操作以外の同期はない。",
+      "各 reader は最初に global_version と copy_id を読み、短絡評価に従って writer_version とペイロードを読む。"
+    ],
+    "evidence": "反例の実行グラフ。初期化の後、writer の sb 順は copy_id=1 → copy[0]=1 → copy[1]=1 → writer_version=1 → global_version=1 で、全 store が Relaxed。reader 1 は sb 順に global_version=1（Acquire、writer 由来）、copy_id=1（Relaxed、writer 由来）、writer_version=1（Relaxed、writer 由来）を読み、1 != 0、1 == 1、1 <= 1 を満たす。続く Relaxed の copy[0] と copy[1] の load はそれぞれ初期書き込みから 0 を読み、COPY (0,0) を記録する。reader 2 は global_version=0（Acquire）と copy_id=0（Relaxed）をともに初期書き込みから読み、短絡して ORIGINAL (0,0) を記録する。\n\n各 load の rf は同一位置かつ同値の書き込みから一意に割り当てられている。Relaxed の告知を Acquire で読んでも sw は生じず、hb は初期化から各 worker への順序と各スレッド内の sb のみ。reader 1 の各ペイロード load から対応する writer store へ fr があるが、逆向きの hb がない。reader 2 の初期値読みでも同様。eco は位置ごとに閉じ、各スレッドは同じ位置に一度しかアクセスせず、初期書き込みへの逆向きの eco もないため、hb;eco? は非反射的。sb∪rf では初期化、writer、readers の順にイベントを並べられるので閉路がない。RMW と SC イベントがないため、それらの RC11 制約は自明に成立する。根拠は references/preflight/rc11/paper.pdf.txt の §3.1–3.2 と references/preflight/dartagnan/rc11.cat。references/preflight/rc11/corrigendum.html の PSC 修正案は SC イベントのない本件の判定に影響しない。\n\npreparation/submission-0001.txt の列挙コードを baseline.md と照合した。Release 告知の基準入力では整合グラフ9件、結果の組4通りで違反なし。case.md に合わせ、入力の global_version store の順序指定を Relaxed に変更して再実行した。今回の各 reader の rf 経路は、local=0 で2通り、local=1 かつ link=0 で1通り、local=1 かつ link=1 で writer_version=2 の1通りと writer_version=1 のペイロード4通りで、計8通り。独立な2人の組み合わせ64件がすべて RC11 整合。順序付きの返却結果の組は25通りで、うち21通りで少なくとも一人が違反した。公開 C・Rust の litmus の CASE 1 と CASE 5 は Relaxed と Release の publication の比較に参照した。参照先は benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs、references/preflight/rust/ordering.html。",
+    "limitations": "検査対象は、指定の疑似コードを表す有限な RC11 イベントグラフ。配布の C・Rust litmus は読解に利用した。実機での発生やコンパイラ出力は検査範囲外。別フェーズの writeback と commit version 更新、追加の publication、版の欠番や周回、reader section 間の再利用、原実装の quiescence と進行性は対象外。",
+    "model_asset_id": "rc11-snapshot-announce-ra-v1"
+  }
+}

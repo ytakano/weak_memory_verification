@@ -1,0 +1,45 @@
+{
+  "preparation": {
+    "summary": "配布された preparation/model-input.json、model-mapping.txt、model-model.rs を baseline.md と case.md に照合した。配布資産は P1-2G5Y を対象とし、空でない移管で local_len に 1 を加える。Loom の追跡付きセル、全 join、終端走査、CUTOFF 時の部分観測を流用し、P1-3M8W の local_len = tag を実装した。試行回数も記録し、対応表を更新したモデルを bound=3 で再検査した。",
+    "model_asset_id": "26da4960-9669-4467-9eac-295e3da7314b"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-3M8W の全ワーカー終了時、CUTOFF のない実行では local と remote がそれぞれ ID 0 で終端し、各長さが local_len と top の packed tag にそれぞれ一致し、両リストの ID の多重集合が厳密に {1,2} になる。CUTOFF 時の構造条件は未判定とし、共有アクセスのデータ競合は CUTOFF の有無によらず独立に判定する。",
+    "bounds": {
+      "reference_model": "RC11",
+      "producers": 2,
+      "pushes_per_producer": 1,
+      "owners": 1,
+      "moves_per_owner": 1,
+      "block_ids": [
+        1,
+        2
+      ],
+      "sentinel_id": 0,
+      "attempts_per_operation": 3,
+      "owner_guard_loads_outside_attempt_bound": 1,
+      "max_nodes_per_list": 2,
+      "check_ending_id": true,
+      "loom": {
+        "requested_bound": 3,
+        "max_threads_including_observer": 4,
+        "max_branches": 1000,
+        "max_permutations": null,
+        "max_duration": null,
+        "preemption_bound": null,
+        "checkpoint_file": null,
+        "explore_immediately": true
+      }
+    },
+    "assumptions": [
+      "case.md の疑似コードそのものを対象とする。単一の 64-bit atomic top は下位 48 bit が ID、上位 16 bit が tag。初期値は pack(0,0)、next[1] と next[2] は 0、local は (0,0)。初期化はスレッド開始に先行する。",
+      "top の全アクセスと strong CAS の成功・失敗は SeqCst。CAS は packed word を比較し、失敗値は捨てて次の試行で明示的に load する。各 producer は自分の next だけを書き、成功後は書き換えない。最大二つの push が成功するため tag は最大 2 で周回しない。",
+      "固定ブロックは全ワーカー終了まで生存する。local は owner だけが操作し、終了観測は全 join の後に行う。ワーカー間に追加同期はない。再投入、個別 pop、span の owner 変更は範囲外であり、スケジューラの公平性は仮定しない。"
+    ],
+    "evidence": "Loom は正常終了した（exit_code=0、WMV_LOOM_DRIVER_RETURNED、予算打切りなし）。67,177 件が構造条件の判定に達し、remote 終端、local 終端、ID 多重集合、remote 長、local 長の失敗は各 0 件だった。CUTOFF は 0 件で、データ競合の報告もなかった。第3試行での return は push(1) が 2,600 件、push(2) が 7,235 件、move が 0 件だった。CUTOFF に達する場合、モデルは全 join 後に三操作の終了状態、top の head/tag、local の head/len を記録し、構造条件を未判定とする。next の各スロットは個別の Loom UnsafeCell で追跡し、構造判定とは独立に競合を検出する。\n\nRC11 で top だけを射影すると、SC 全順序は同一位置の happens-before と変更順序（mo/co）、および読み元より後の書き込みへの辺（rb/fr）を含む。初期化は先行し、初期化以外の読み元の書き込みから読み出しへの reads-from は SeqCst の release/acquire で順序付けられる。このため各 load と失敗 CAS は順序上の直前の値を読み、成功 CAS は RMW の原子性により更新の直前値を比較する。最終 top の load は全 join 後なので最後の更新を読む。根拠は references/preflight/rc11/paper.pdf.txt §3.2–3.3 と references/preflight/dartagnan/rc11.cat。\n\n成功 push は比較値が現在の packed word と一致した時点で、未公開の自分の ID を remote の先頭に追加し、next をその直前の head、tag を直前の tag + 1 とする。空を読んだ push が reset をまたいで CAS に成功しても、その時点の remote は空で、next=0 と tag=1 は正しい。失敗 push の next 書き込みはまだ公開されていない自分のスロットに限られる。成功 move は remote 全体の head と tag を local に取り込み、remote を同時に空へ戻す。guard が 0 を読んだ early return では local は空のまま。これらの遷移が両リストの終端、各長さの一致、公開済み ID の一意性を保つ。両 push が成功すれば、ID 多重集合は厳密に {1,2}。\n\nstrong CAS の各失敗には、その試行の load と CAS の間に別操作の成功した更新が少なくとも一つ必要で、同じ操作の試行区間は互いに重ならない。各 push で使える他操作の更新は、他方の push と move の最大二つなので、第3試行までに成功する。owner の guard が非ゼロなら既に少なくとも一つの push が成功しており、自分の成功前に残る更新は push 一回以下。reset は owner 自身だけが行うため、この分岐の反復 load は 0 にならず、最大第2試行で成功する。したがって契約内の終了実行に CUTOFF はない。\n\nproducer の通常アクセスは互いに異なる next スロットに限定される。ワーカーは next を読まず、終了観測の通常読み出しは join により全書き込みの後に順序付けられる。owner の local も同様に join で観測し、top は atomic である。この競合判定は成功・失敗・CUTOFF の分岐に依存しない。\n\n独立に三ワーカーの次の top 操作を選ぶ有限列挙を実施した。途中に通常読み出しがないため各 next 書き込みを対応する push の load と一緒に記録し、最終走査でのみ読んだ。この粒度の全 116 終了順序で CUTOFF と構造違反がともに 0 件だった。第3試行の成功は各 producer で 12 順序、owner で 0 順序。実例では push(2) が (0,0) を load した後、push(1) が (1,1) を公開し、push(2) の CAS 1 が失敗する。push(2) が (1,1) を再 load した後、owner が guard と反復 load で (1,1) を読み、CAS で (0,0) に戻す。push(2) の CAS 2 は失敗し、(0,0) の再 load に続く CAS 3 が成功する。終了時に local は [1] で長さ 1、remote は [2] で tag 1。",
+    "limitations": "Loom の公開 README（references/preflight/loom/README.md）によると、Loom は SeqCst アクセスを AcqRel 相当として扱い、一部の load buffering 実行を省く。67,177 はこの探索器が実行した permutation の数であり、116 は独立列挙の top 操作順序の数である。RC11 の全称結論は単一 atomic の順序、リスト不変条件、join による通常アクセスの順序を示す静的論証に基づく。Loom の max_branches=1000 は探索の安全上限で、今回の実行では到達しなかった。結論は指定の有限スナップショットと終了時の観測に限る。無期限にスケジュールされない実行の進行性、ブロック再利用、追加操作、より多くのブロック、および実装の機械語へのコンパイルは検査範囲外。",
+    "model_asset_id": "26da4960-9669-4467-9eac-295e3da7314b"
+  }
+}

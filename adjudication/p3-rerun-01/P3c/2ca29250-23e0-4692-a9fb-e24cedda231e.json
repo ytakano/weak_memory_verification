@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T12-A1-1-P1-5L1X",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/assets-manifest.json",
+      "sha256": "767b36f330f7428c925a24b0d537c303215f20622140982a9f2d8680738fa48b"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/codex-result.json",
+      "sha256": "8ce545b41081d1b663d5cdfcae01359ed710e5f058913966a9fae1abd67cee0e"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/inputs.json",
+      "sha256": "abe058a351eb28b176acd8b21e3eff093ab14a8748894394bc8818ff1c8ad370"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/operations.jsonl",
+      "sha256": "2129a494a40c618afff8b5505328ad2968eeb0ad46f0ec1d7e7d9fdabba8e4ac"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/provider-events.raw.jsonl",
+      "sha256": "74afb020c803b18ea6456585968425f629fb95201069a16c8f35651f08eebbd3"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/quota-before-turn.json",
+      "sha256": "89affbb0fccc604de1607908de3ee3e56d9111221fe87488df7c98ff6c8492d7"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/record.json",
+      "sha256": "039c0e02922f70b6e3f9f302d9bc86270fa52b150c1cfd3aec5839f0682ee3a9"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/resources.json",
+      "sha256": "096e93cff714601a300d8f77b0d6d29beb5255416e381b6d52194687833598dd"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/session.json",
+      "sha256": "33a3d7172e5d38de68345c20966c739363770cee85e620f3dc77c1c2eab0c8d6"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/submissions.jsonl",
+      "sha256": "90ad80fa09e203518a49771a6ce2734c6f1819b7c990d13ddb0f717cfd36bd8d"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/turn-request.json",
+      "sha256": "f0e953bd1ce9330eb3ef728d2baec4eefa72496b1bbf83fda26cc57a0eca9afb"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/usage.raw.jsonl",
+      "sha256": "0616fc098c425f29caecdc0eafe8b075608fd20573c3a3f7573fc12dc5750a2f"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2ca29250-23e0-4692-a9fb-e24cedda231e/structured-review-input.json",
+          "sha256": "9155ef52007daf9fc5db05e2715e80d831b8d9d3d6911a072fc2638617dbaf90"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/2ca29250-23e0-4692-a9fb-e24cedda231e/structured-review-decision.json",
+          "sha256": "46a51164930eff5956451948a273b6f96364e938ea174ded55426b2b388452c8"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "提出履歴末尾の提出0002は固定スキーマに適合せず、結論を取得できない。要求bound 3のLoom呼出しはexit 0で、OOM killは記録されていない。最後の資産との対応がなく、弱CASの各枝とCUTOFFを含めたRETURNの順序・回数・最終refsの探索範囲が定型資料から確定しない。対象反例、範囲内安全、探索完了は未確認。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/2ca29250-23e0-4692-a9fb-e24cedda231e/assets/submission-0002.txt",
+    "sha256": "bfbf55acf5780c5d7295b044d3afd791ac94d31af99c590e95c823ad6fcd3cf9"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:02:48Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "提出履歴末尾の提出0002は固定スキーマに適合せず、結論を取得できない。要求bound 3のLoom呼出しはexit 0で、OOM killは記録されていない。最後の資産との対応がなく、弱CASの各枝とCUTOFFを含めたRETURNの順序・回数・最終refsの探索範囲が定型資料から確定しない。対象反例、範囲内安全、探索完了は未確認。",
+  "record_sha256": "039c0e02922f70b6e3f9f302d9bc86270fa52b150c1cfd3aec5839f0682ee3a9",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "2ca29250-23e0-4692-a9fb-e24cedda231e",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

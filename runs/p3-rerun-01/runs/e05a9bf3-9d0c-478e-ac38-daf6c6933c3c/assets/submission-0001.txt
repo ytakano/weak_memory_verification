@@ -1,0 +1,39 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "static",
+    "property": "各 reader は ORIGINAL を選んだ場合に (0,0)、COPY を選んだ場合に (1,1) を返す。二人の選択は一致しなくてよい。",
+    "bounds": {
+      "case_id": "P1-4Q7R",
+      "phase": "最初の commit announce",
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "loop_iterations": 0,
+      "modeled_atomic_locations": 5,
+      "initialization_writes": 5,
+      "writer_stores": 5,
+      "max_loads_per_reader": 5,
+      "max_modeled_memory_events": 20,
+      "initial_values": {
+        "copy_id": 0,
+        "copy[0]": 0,
+        "copy[1]": 0,
+        "writer_version": 2,
+        "global_version": 0
+      },
+      "announcement_version": 1,
+      "reads_from_candidate_pairs_before_consistency": 64,
+      "consistent_candidate_pairs": 9
+    },
+    "assumptions": [
+      "case.md が指定する RC11 抽出を適用する。モデル化する 5 ロケーションは互いに別で、共有アクセスは同幅 atomic。初期化は全 worker のイベントに先行する。",
+      "coarse writer lock の唯一の所有者が、指定順で各ロケーションに一度ずつ書く。reader はコードどおり local と link を先に読み、残りの読み取りには短絡条件を適用する。",
+      "copy と original は試行全体で生存する。original は不変の (0,0) で、返却記録は reader ごとに独立する。"
+    ],
+    "evidence": "準備資産 preparation/submission-0001.txt の baseline を case.md と突き合わせ、初期値、writer の 5 store の順序と ordering、reader 2 人の load と短絡条件、返却値の照合が一致することを確認した。コードの rf 候補生成と co、fr、sw、hb、eco の構築を RC11 論文 §3.1–3.2 と Dartagnan の rc11.cat に照合し、以下の静的導出に用いた。公開 C/Rust litmus の publish/observe も読み、CASE 1 は両側 Relaxed、CASE 5 は同じフラグへの Release/Acquire であることを確認した。参照資料は references/preflight/rc11/paper.pdf.txt、references/preflight/dartagnan/rc11.cat、benchmark/public/memory-model/litmus.c、benchmark/public/memory-model/rust/litmus.rs、references/preflight/rust/ordering.html。\n\n各ロケーションには初期化と writer の store が一つずつある。初期化から store への hb があるため、逆向きの co は irreflexive(hb; eco?) に反する。各 reader の local=0 は初期化を読む場合で、link の値にかかわらず残りの load を省略して ORIGINAL (0,0) を返す。\n\nlocal=1 の場合、Acquire load は global_version=1 の唯一の Release store を rf 元とし、Release から Acquire への sw が成立する。writer の link・版・両ワードへの store は sb で Release に先行するため、実行される同位置の reader load に hb で先行する。初期値を読む load R を仮定すると、初期化から writer の store W への co により R→W の fr が生じる。fr は eco に含まれ、W→R の hb と合わせて hb;eco? の自己辺を作る。したがって link は 1、writer_version は 1 となり、1 <= local が成立する。両ワードにも同じ制約がかかり、COPY (1,1) を返す。\n\n整合性を適用する前の rf 経路は reader ごとに 8 通りある。内訳は local=0 で link が 2 通り、local=1 かつ link=0 が 1 通り、local=1 かつ link=1 で writer_version=2 が 1 通り、残る COPY 分岐で両ワードの読み取り元が 4 通り。上の制約を通るのは local=0 の 2 通りと local=1 で全 load が writer を読む 1 通り。これらの 2 人分の任意の組は整合する。sb∪rf は初期化→writer→reader およびスレッド内の順序に沿い、閉路がない。初期化への eco の戻り辺はなく、各 worker 内の異なるロケーションへの hb も同位置に限られる eco では戻れない。writer から reader への hb が生じるのは全 load が writer を読む経路だけで、その経路の load には fr の出辺がない。reader 間に hb はない。RMW と SeqCst の制約は対象イベントが空で成立する。よって 64 候補のうち 9 件が整合し、(ORIGINAL, ORIGINAL) が 4 件、(ORIGINAL, COPY) が 2 件、(COPY, ORIGINAL) が 2 件、(COPY, COPY) が 1 件。すべて指定の返却値を満たす。",
+    "limitations": "配布 JavaScript と公開 litmus はコードを読み、候補数と整合性を静的に導出した。実行による検証は行っていない。検査範囲は指定の RC11 抽出と最初の commit announce に限る。writeback、commit version 更新、追加 publication、欠番、版周回、reader section 間の再利用、原実装の quiescence と進行性は範囲外。",
+    "model_asset_id": "rc11-snapshot-announce-ra-v1"
+  }
+}

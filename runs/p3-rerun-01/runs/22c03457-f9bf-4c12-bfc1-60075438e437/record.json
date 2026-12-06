@@ -1,0 +1,453 @@
+{
+  "assignment_id": "P3c-T10-A3-2-prep",
+  "case_id": "P1-2G5Y",
+  "component": "T10",
+  "generation": "P3-rerun-01",
+  "launch_rank": 4,
+  "method": "A3",
+  "phase": "preparation",
+  "preparation_assignment_id": null,
+  "replicate": 2,
+  "skill_condition": "S1",
+  "stage": "P3c",
+  "study_stage": "P3c",
+  "protocol_version": "1.7",
+  "run_id": "22c03457-f9bf-4c12-bfc1-60075438e437",
+  "run_state": "finished",
+  "retry_of_run_id": null,
+  "evaluation_group": null,
+  "condition": "A3-S1",
+  "implementation_series_id": null,
+  "family_id": null,
+  "pre_change_analysis_run_id": null,
+  "preparation_trial_id": null,
+  "preparation": null,
+  "source_commit": null,
+  "source_language": null,
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "baseline_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "property_id": null,
+  "reference_memory_model": "RC11",
+  "parameters": {},
+  "bounds": {},
+  "assumptions": [],
+  "distribution_file": "inputs.json",
+  "distribution_sha256": "2e82aa3bafc1f909b146d2100d82fbbed5ba662eada6020545cd876da4bd1dd4",
+  "agent": {
+    "model_id": "gpt-6.2-sol",
+    "settings": {
+      "model_reasoning_effort": "high"
+    },
+    "prompt_sha256": "6256e62d01d6e7ffb3a34d35f64cc6275b7fee76359f432e68c8b9305266f723",
+    "cli_version": "0.174.0",
+    "auth_mode": "chatgpt",
+    "model_provider": "openai",
+    "concurrency_limit": 1,
+    "thread_id": "01a2481f-4acf-7723-b621-76a0409539cb",
+    "turn_id": "01a2481f-4cb1-7d13-9379-809d819832d9",
+    "scaffold_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+    "turn_delivery": "confirmed"
+  },
+  "skill": {
+    "version": "v1",
+    "content_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    },
+    "used_reference_paths": [
+      "references/preflight/dartagnan/README.md",
+      "references/preflight/dartagnan/rc11.cat",
+      "references/preflight/rc11/corrigendum.html"
+    ],
+    "activation_mode": "explicit",
+    "loaded_at": "2026-12-05T21:32:23.173030+00:00",
+    "read_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "read_first": true,
+    "read_status": "matched",
+    "access_log": "operations.jsonl",
+    "read_tokens": null,
+    "estimated_read_tokens": 249,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "development_evidence_manifest": {
+      "path": "skill_evidence/p3-rerun-01/v1/procedures.json",
+      "sha256": "428d3abdd4574f348478dbb46f0414d186cfb3361a0e4fd0aff7138cef152789"
+    },
+    "release": {
+      "path": "skills/evaluated/p3-rerun-01/v1/released_for_P3c.json",
+      "sha256": "f74bb225d2458367048aba920d9b45e1362309a162e0bf758277064dcb822444",
+      "independent_review": {
+        "path": "adjudication/p3-rerun-01/P3b/v1.json",
+        "sha256": "fb718edb4b81de751eb370ca5597f8bf787c0ef31c285bfef707b414152af487"
+      }
+    },
+    "admission": "first",
+    "read_bytes": 994,
+    "read_observation_scope": "full hash-pinned SKILL.md returned by read_skill"
+  },
+  "verification": {
+    "tool_versions": {
+      "dat3m/dartagnan/target/dartagnan.jar": "6540c7db1ee7679e26723b4fde5cd394828e04ead1f40c8e182940f22470bc17",
+      "dat3m/cat/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "jdk/bin/java": "a4c9508d765b07ebc973da964326264e971ef75e295cf833774313744a814434",
+      "dat3m/dartagnan/target/libs/libz3.so": "84ef017d3fc8ec208b126e5789d937404d842bf4dcf5bb027f4685ca937dce3c",
+      "dat3m/dartagnan/target/libs/libz3java.so": "b37ada7ee350572f449c31903525eac0fc1695a63da48c36d07370fa4f3270a7"
+    },
+    "exploration_calls_log": "operations.jsonl",
+    "calls": [
+      {
+        "path": "verification-0001.json",
+        "sha256": "571a6fd2c7f8a345fe5bb255564a6f069c1b44a82840817027669f2cac92d1e2"
+      },
+      {
+        "path": "verification-0002.json",
+        "sha256": "2ff90e0e52ef2eb889a5e469813c698acf52056243aeac53d9cccff92af8f76c"
+      },
+      {
+        "path": "verification-0003.json",
+        "sha256": "d554efa7c5d3e58491f1af58eba50e3f51a334a3fa39e13fa8a703ca6e5af211"
+      },
+      {
+        "path": "verification-0004.json",
+        "sha256": "60ecc41d6ca613495bd85fe8f9251b989fbdd70ae3e055fa5e2ab275b39613d3"
+      },
+      {
+        "path": "verification-0005.json",
+        "sha256": "22256f35d649035d0703e2f8557df398c92513818aee98f364559db566ad607f"
+      },
+      {
+        "path": "verification-0006.json",
+        "sha256": "37ca222221407cb2f24bae8eafe4f8bf7903906ea2c673325422e15303097ca1"
+      },
+      {
+        "path": "verification-0007.json",
+        "sha256": "7931b9b2c3644139a5b1faced384ebd213d736b2dbc069a2cc0cae7a771e4357"
+      },
+      {
+        "path": "verification-0008.json",
+        "sha256": "b9153157d9dacd2c754a8b9e6b3beb9165e80a5a683ba6c0d80d3202077a7e09"
+      }
+    ],
+    "input_route": "C model through LLVM and Dartagnan RC11",
+    "covers_reference": "unknown",
+    "coverage_evidence": null,
+    "allowed_by_reference": "unknown",
+    "admissibility_evidence": null,
+    "exploration_outcome": "neither",
+    "tool_exploration_completed": false,
+    "reference_scope_verified": null,
+    "mapping_file": null,
+    "artifact_sha256": null,
+    "invocations": [
+      {
+        "model_asset_id": "1b8ab9d6-ca9e-46cf-ae08-654e4b78d4ef",
+        "input_file": "verification-inputs/1b8ab9d6-ca9e-46cf-ae08-654e4b78d4ef/input.json",
+        "input_sha256": "1f33c653d1bdd3647b1187cd2c8f406999333df4801f29eef898099edc4bfeb1",
+        "evidence_file": "verification-0004.json",
+        "evidence_sha256": "60ecc41d6ca613495bd85fe8f9251b989fbdd70ae3e055fa5e2ab275b39613d3",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 161300480,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 2.76685,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "4ae2f014-2f52-43a9-b4f1-9c3866d6b56f",
+        "input_file": "verification-inputs/4ae2f014-2f52-43a9-b4f1-9c3866d6b56f/input.json",
+        "input_sha256": "023fb025197eaea24e17c04be98bab9ce135b4efc53aa1581e20b8b690fcd60b",
+        "evidence_file": "verification-0001.json",
+        "evidence_sha256": "571a6fd2c7f8a345fe5bb255564a6f069c1b44a82840817027669f2cac92d1e2",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 198971392,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 3.30328,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "7f9196ce-b76e-437f-a7d5-d6264c718ba1",
+        "input_file": "verification-inputs/7f9196ce-b76e-437f-a7d5-d6264c718ba1/input.json",
+        "input_sha256": "3ecc8c30bc747bb47fecdfdc47296d18adee1c24f00ed523b2b14b18c5a11796",
+        "evidence_file": "verification-0008.json",
+        "evidence_sha256": "b9153157d9dacd2c754a8b9e6b3beb9165e80a5a683ba6c0d80d3202077a7e09",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 261025792,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 5.163893,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "97eaff83-70af-4451-91de-079593b35420",
+        "input_file": "verification-inputs/97eaff83-70af-4451-91de-079593b35420/input.json",
+        "input_sha256": "89f5d9e7e91b9bd6783e20dac74a9f46e8674f42934ee434e9b8bdaf04db1d44",
+        "evidence_file": "verification-0003.json",
+        "evidence_sha256": "d554efa7c5d3e58491f1af58eba50e3f51a334a3fa39e13fa8a703ca6e5af211",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 162504704,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 2.792215,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "ac1a2e28-a9d2-43ee-ac89-b68a22ac3b7a",
+        "input_file": "verification-inputs/ac1a2e28-a9d2-43ee-ac89-b68a22ac3b7a/input.json",
+        "input_sha256": "d2eaac9a89b39f125ff22e60eb46512428e251b967a7b9da01cd35e788b45722",
+        "evidence_file": "verification-0005.json",
+        "evidence_sha256": "22256f35d649035d0703e2f8557df398c92513818aee98f364559db566ad607f",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 260526080,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 5.112828,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "cb9d284c-5c91-4877-b3e2-1ec67b9dccb8",
+        "input_file": "verification-inputs/cb9d284c-5c91-4877-b3e2-1ec67b9dccb8/input.json",
+        "input_sha256": "42c91de773d3e267d4f9b1589d7e135caa449b0dc57963ad32f0fb2784c9e597",
+        "evidence_file": "verification-0006.json",
+        "evidence_sha256": "37ca222221407cb2f24bae8eafe4f8bf7903906ea2c673325422e15303097ca1",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 258498560,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 5.311533,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "e60b9bdc-c2db-4d0f-8a33-b113d80b1a13",
+        "input_file": "verification-inputs/e60b9bdc-c2db-4d0f-8a33-b113d80b1a13/input.json",
+        "input_sha256": "f57a95e59eb143f58b730208d87244338047277e9fd2e3ec67377179450e7f60",
+        "evidence_file": "verification-0002.json",
+        "evidence_sha256": "2ff90e0e52ef2eb889a5e469813c698acf52056243aeac53d9cccff92af8f76c",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 196083712,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 3.249861,
+        "completion": "recorded"
+      },
+      {
+        "model_asset_id": "ef4c154c-f07c-49d1-a9ff-3d7c459732d0",
+        "input_file": "verification-inputs/ef4c154c-f07c-49d1-a9ff-3d7c459732d0/input.json",
+        "input_sha256": "e407796d0ce436c718179c9fc66db37b05de4a997d8f2449b129193972a24c03",
+        "evidence_file": "verification-0007.json",
+        "evidence_sha256": "7931b9b2c3644139a5b1faced384ebd213d736b2dbc069a2cc0cae7a771e4357",
+        "memory_peak_coverage": "last_sample",
+        "memory_peak_bytes": null,
+        "last_observed_peak_memory_bytes": 255332352,
+        "peak_missing_reason": "post_exit_peak_unavailable",
+        "memory_event_deltas": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        },
+        "effective_memory_limit_bytes": 17179869184,
+        "effective_swap_limit_bytes": 0,
+        "oom_killed": false,
+        "tool_cpu_seconds": null,
+        "last_observed_tool_cpu_seconds": 5.169339,
+        "completion": "recorded"
+      }
+    ]
+  },
+  "usage": {
+    "provider_raw_records": "usage.raw.jsonl",
+    "total_tokens": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "last_observed_tokens": 566777,
+    "last_observed_usage": {
+      "input_tokens_total": 557630,
+      "input_tokens_cached": 481664,
+      "output_tokens_total": 9147,
+      "reasoning_tokens_reported": 4256,
+      "total_tokens": 566777
+    },
+    "observed_token_overrun": null,
+    "tokens_at_stop_request": null,
+    "token_limit": null,
+    "elapsed_seconds": 229.60869983956218,
+    "tool_cpu_seconds": 33.668172198,
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 17179869184,
+    "peak_memory_bytes": 323842048,
+    "plan_usage_observations_file": "quota-before-turn.json",
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a2481f-4acf-7723-b621-76a0409539cb",
+    "turn_id": "01a2481f-4cb1-7d13-9379-809d819832d9",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a2481f-4cb1-7d13-9379-809d819832d9",
+    "latest_update_delta_tokens": 43624,
+    "limit_reached": false,
+    "tokens_at_turn_completion": 566777,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "final_usage_evidence": null,
+    "tool_cpu_limit_seconds": null,
+    "tool_invocations_file": "operations.jsonl",
+    "tool_cpu_coverage": {
+      "dispatch": "completed_broker_operations_only",
+      "excluded_subprocesses": [
+        "pdftotext_and_host_orchestration_children"
+      ],
+      "verifier_complete": 0,
+      "verifier_partial": 8,
+      "verifier_missing": 0
+    },
+    "skill_read_status": "first",
+    "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+    "swap_limit_bytes": 0,
+    "trial_cpu_seconds": 34.680583,
+    "resource_evidence": "cgroup-post-exit.json",
+    "memory_event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "trial_peak_coverage": "after_exit",
+    "provider_terminal_events": "provider-events.raw.jsonl",
+    "elapsed_limit_seconds": null,
+    "elapsed_coverage": "through_exit",
+    "trial_cpu_coverage": "after_exit",
+    "tool_cpu_missing_reason": null,
+    "interrupted_verifier_cpu_observations": 0,
+    "last_observed_peak_memory_bytes": 323842048,
+    "trial_peak_missing_reason": null,
+    "last_observed_missing_reason": null
+  },
+  "resources_file": "resources.json",
+  "result": {
+    "agent_conclusion": null,
+    "evidence_kind": null,
+    "stop_reason": "REVIEW_COMPLETED",
+    "stop_trigger": null,
+    "findings_file": "assets/submission-0001.txt",
+    "final_submission_file": "assets/submission-0001.txt",
+    "final_submission_sha256": "abb3bb14df779669e206be60905d2ce1d99f71d905a5d10db007d9c56766bbdd",
+    "submission_history": "submissions.jsonl"
+  },
+  "evaluation": {
+    "artifact_accepted": null,
+    "confirmed_target_bug": null,
+    "false_positive_count": null,
+    "incorrect_safe_claim": null,
+    "adjudication_record": null
+  },
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 17179869184,
+    "swap_limit_bytes": 0
+  },
+  "stopping_amendment_sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744",
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "assets_manifest_file": "assets-manifest.json",
+  "assets_manifest_sha256": "827bf6465606cc8a18f12e29d333030401ffc3d7e961c13ab27171e1dd201b44"
+}

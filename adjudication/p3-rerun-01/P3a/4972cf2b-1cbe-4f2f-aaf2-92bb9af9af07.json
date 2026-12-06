@@ -1,0 +1,100 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A2-1-P1-7S6B",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/assets-manifest.json",
+      "sha256": "d265c3477a77d0a3258dfff2bc736b83052d801af77fe6a00471a59a749d156e"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/codex-result.json",
+      "sha256": "682a7dce0cd7a995eafbd7c39bfd850d28c4525f397a4f67d1a5e4e7e2ee168e"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/inputs.json",
+      "sha256": "bd1a752dde49db803211b65eada094debe1e001cc302e385b49855361ebc8f61"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/operations.jsonl",
+      "sha256": "77c51394e1eafc416fc26e4b992ef71693c908711dfd7b90a77525f2968238a6"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/provider-events.raw.jsonl",
+      "sha256": "f123cf4ffb7a83a81078b7fb5f2d4d6f5ee637191aa91dcc710e7353afc2f570"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/quota-before-turn.json",
+      "sha256": "fb2f3156c54d2a3624d16df76817ed29c82bf24c09d4480a9c3aa6464b394cbf"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/record.json",
+      "sha256": "dc7c35956286404f2ad2180d65957e1f620304f6fe2474d3fa403594cc88a55d"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/resources.json",
+      "sha256": "fee2efe092d183d52a473b28f16bf86a2b73433d0aaee1348bff44bc423ac30c"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/session.json",
+      "sha256": "180f35c8355abc60229ed422bf27c9ddd68ce18b0e160805d37a86e7c9cd36c3"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/submissions.jsonl",
+      "sha256": "29ceeab8f214bf62ed942e32446c245e252c14de9738e52dded23a1c1dff783f"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/turn-request.json",
+      "sha256": "dcdff91b923534638f3d6640d400419e96bb7f27fe25388acfc44a386c9b1294"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/usage.raw.jsonl",
+      "sha256": "c51139bd1ece74b9bdc3c554a0539be1d424bfaf828dc4bfe9dc660ec3005cc1"
+    }
+  },
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/structured-review-input.json",
+          "sha256": "16acaa4a64bf0e97dbbfaad3e107331776ebf6c49935e1e7f712e7420537b451"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/structured-review-decision.json",
+          "sha256": "a02119976a702b2ce7779d8ec45a6c7ce33265eb38e23ce71900d8974f95e55f"
+        }
+      ],
+      "kind": "structured_evidence_insufficient",
+      "reason": "schema適合、最終提出での実行の選択、要求境界と終了コードを確認した。指定した実装・property・参照範囲へのモデルの対応と、実効境界での探索完了を裏付ける証拠が不足している。指定範囲の網羅を示す独立論証の参照もパケットに含まれていない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07/assets/submission-0001.txt",
+    "sha256": "817f99fad8285b6459dd998fc3d9e477bdbb6b95be56c0e0e9125809072abf0f"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:02:51Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "schema適合、最終提出での実行の選択、要求境界と終了コードを確認した。指定した実装・property・参照範囲へのモデルの対応と、実効境界での探索完了を裏付ける証拠が不足している。指定範囲の網羅を示す独立論証の参照もパケットに含まれていない。",
+  "record_sha256": "dc7c35956286404f2ad2180d65957e1f620304f6fe2474d3fa403594cc88a55d",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "4972cf2b-1cbe-4f2f-aaf2-92bb9af9af07",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "study_stage": "P3a"
+}

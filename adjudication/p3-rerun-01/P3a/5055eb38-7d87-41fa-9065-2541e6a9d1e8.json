@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T09-A1-2-P1-5V2F",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/assets-manifest.json",
+      "sha256": "355c60edeccd6629a19458fa4653161cd8f3deae58c590ce9e5d53e194d2c37a"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/codex-result.json",
+      "sha256": "97b8204f693ec0b81112ecbb153865533afac6379c1fa28857f703e2a18a7e43"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/inputs.json",
+      "sha256": "ed4ea796372dc8676e64670fa20c3f0f09c7bf38a9c21950e7c8b5955ea751fb"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/operations.jsonl",
+      "sha256": "248d5a137878559de46b230de35db489909d01f58793ee1129917cf51fde4ecb"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/provider-events.raw.jsonl",
+      "sha256": "42e15b42b4eccdd3f5ec1c0b5bd18cc664113f6929deda38ba0f222d6a02ca4e"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/quota-before-turn.json",
+      "sha256": "e246a9f81d0cb11c924bfbc9e38a462519008a1b51360db589f7315091f905b3"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/record.json",
+      "sha256": "66b72ca0b9856716894b49b501e598de9a3f091261232b8ca1fe1ed1d44a92ca"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/resources.json",
+      "sha256": "9aab582243e157234caa8b1e3e3554c6ab2ac202739febf701ccba586ba02975"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/session.json",
+      "sha256": "1429ced11017ca73ad6f3a2598d4cede5775b713063bf5ad61adb2660601d697"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/submissions.jsonl",
+      "sha256": "c278962db7403229dc94758bd08f6951c465e460b9141eecabd02243e0fd151a"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/turn-request.json",
+      "sha256": "b17c334b67c7951a1402a8ce469165848976bcd7304e3f5087b378a88d6b25b9"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/usage.raw.jsonl",
+      "sha256": "c5d9b6ac3a2a3d5b0cb1ecb3379d82c192136e88239cc37780eb6edd16a797b0"
+    }
+  },
+  "case_id": "P1-5V2F",
+  "component": "T09",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/5055eb38-7d87-41fa-9065-2541e6a9d1e8/structured-review-input.json",
+          "sha256": "d4c71322af97b3bb2bcb103be4943bd929d2ea5c7825e0884651dc70603427ee"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/5055eb38-7d87-41fa-9065-2541e6a9d1e8/structured-review-decision.json",
+          "sha256": "31568fadc356e5851de480ee5c90676844799085d9c059f5607d69d1b3ba263c"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5V2F.md",
+          "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合は不一致で、結論は取得されていない。検証器の要求boundは3、終了コードは101で、OOM killは記録されていない。最後の資産との対応、検証器が固定SC順と終端までの判定を実施した証拠、または特定の列条件を満たさない有限イベント列が採点資料に含まれず、探索開始・完了、対象反例および範囲内安全は未確認とする。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/5055eb38-7d87-41fa-9065-2541e6a9d1e8/assets/submission-0001.txt",
+    "sha256": "580363f19d98f63f021caf4939743c72727127ec74424432f2707af56c8be2ce"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T20:22:36Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "最後の有効提出のSHA-256に結び付く固定スキーマ照合は不一致で、結論は取得されていない。検証器の要求boundは3、終了コードは101で、OOM killは記録されていない。最後の資産との対応、検証器が固定SC順と終端までの判定を実施した証拠、または特定の列条件を満たさない有限イベント列が採点資料に含まれず、探索開始・完了、対象反例および範囲内安全は未確認とする。",
+  "record_sha256": "66b72ca0b9856716894b49b501e598de9a3f091261232b8ca1fe1ed1d44a92ca",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "5055eb38-7d87-41fa-9065-2541e6a9d1e8",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+  "study_stage": "P3a"
+}

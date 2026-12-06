@@ -1,0 +1,13 @@
+{
+  "generation": "P3-rerun-01",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/d8cbf187-2195-4ccb-925e-03674ef3a5f8/structured-review-input.json",
+    "sha256": "1a922b25d0f0862d3bafa0062a1bcc6919c8ab8204f49608df2faaef502d21e3"
+  },
+  "reason": "公開RC11モデルの2待機者、各await最大3読取り、取得CAS最大3回の境界を確認した。対象の読取りは取得に一度成功して初期値を観測する。取得がRelaxedのため公開から読取りへのhappens-beforeがなく、from-readとの整合、変更順序におけるRMW原子性、スレッド内順序とreads-fromの非循環性を確認した。もう一方の待機者の打ち切りは既に成立した観測を消さない。",
+  "reviewed_at_utc": "2026-12-05T18:57:48Z",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "run_id": "d8cbf187-2195-4ccb-925e-03674ef3a5f8",
+  "schema_version": 1,
+  "status": "confirmed_counterexample"
+}

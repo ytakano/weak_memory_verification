@@ -1,0 +1,25 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "P1-2Z4H。各 waiter は取得用 strong CAS の最初の成功で一度だけ臨界区間に入り、payload の read に到達した場合は Relaxed load で 1 を観測する。",
+  "bounds": {
+    "requested_bound": 3,
+    "preprocessor_WMV_BOUND": 3,
+    "dartagnan_unroll_bound": 3,
+    "initial_owners": 1,
+    "waiters": 2,
+    "max_loads_per_await_invocation": 3,
+    "max_acquisition_CAS_per_waiter": 3,
+    "max_lock_poll_loads_per_waiter": 9,
+    "polling_and_cutoff": "取得 CAS の各試行は新しい lock await から始まる。最初の next load と条件付き tail CAS は対応する await と取得 CAS の上限とは別に数える。各 await の3回目で条件を満たす場合と、取得 CAS の3回目で成功する場合は続行する。上限までに条件を満たさなければ当該 waiter は CUTOFF となり、それまでの共有イベントと観測を保存して終了する。追加の unlock や取り消しは行わない。",
+    "effective_boundary_check": "基準モデルは LLVM IR から C11 ターゲットに変換され、8ループすべての展開ログが3を示した。WMV_BOUND == 3 のコンパイル時検査を追加し、同じ共有イベントと制御フローで局所アサーションを payload の値域 0 または 1 に差し替えた境界確認版は、同じ8ループが3回展開され PASS となった。この実行で検証器自身の展開打ち切りが到達不能であることを確認した。境界確認版の model_asset_id は 3dfef630-e97a-40de-ad5b-b01d1566a4b1。独立した境界プローブも WMV_BOUND == 3 のコンパイル時検査を通り、3回目の Relaxed fetch_add で初めて成立するアサーション違反を検出した。プローブの model_asset_id は 92eb7c59-e110-40d9-95fc-9ade76db2de3。"
+  },
+  "assumptions": [
+    "配布の rc11.cat を使う RC11/C11 モデル。共有の lock、tail、next[A/B]、ready[A/B]、payload は同幅の atomic_int。初期 lock は 1、ほかは 0。初期 owner は fast path 成功直後から始まり、payload に一度だけ 1 を Relaxed store して lock を Release で解放する。waiter は payload を書き換えない。",
+    "A=1、B=2 の固定 ID を使い、node は移動も再利用もしない。各 waiter は slow path を一度実行し、到着順と owner の解放の相対順序を固定しない。pthread の作成と join は成功し、main は全作成後に join する。",
+    "取得 CAS は strong で、成功時も失敗時も Relaxed。tail CAS も strong で、成功時は AcqRel、失敗時は Acquire。キューの atomic 操作は snapshot の順序を使う。CAS の成否と payload の読取値は局所状態に保存し、検査用の共有同期は追加しない。payload の局所アサーションは snapshot 通りの Release unlock の直後に評価する。"
+  ],
+  "evidence": "準備資産 3b8a69d7-9398-431f-a32f-7706bb25cc37 の C ソース、対応表、メタデータを照合した。基準モデルは準備ソースと対応表をそのまま再実行し、返された両 SHA-256 が配布値に一致した。取得 CAS のメモリ順序は既定値を使用した。Dartagnan は rc11.cat で FAIL（終了コード10、Program specification violation found）を返し、A の保存値に対するアサーション model.c:99（E265）を指した。payload に書かれる値は初期値0と owner の1だけなので、違反の観測値は0である。\n以下は配布の RC11 規則で独立に構成した有限実行例。番号順は各スレッドのプログラム順と reads-from を並べたもので、全アドレス共通の逐次一貫性順序を表さない。\n1. owner は payload=1 を Relaxed で書き、lock=0 を Release で書く。\n2. A の AcqRel tail exchange は初期 tail=0 を読んで A を書く。B の AcqRel tail exchange は A を読んで B を書き、B は next[A]=B を Release で公開する。\n3. A の Relaxed lock poll と成功した Relaxed strong CAS（0→1）はともに owner の lock=0 を読む。A の Acquire next[A] load は B の公開を読み、A は ready[B]=1 を Release で書く。\n4. A の Relaxed payload load は初期書き込みから0を読み取り、A は lock=0 を Release で書く。A のこの read が性質に違反する。\n5. B の Acquire ready[B] load は A の通知から1を読む。B の Relaxed lock poll と成功した Relaxed strong CAS（0→1）は A の unlock を読む。B は Acquire next[B] load で初期0を読み、AcqRel strong tail CAS（B→0）に成功し、Relaxed payload load で owner の1を読んでから Release unlock する。この実行の各 await と取得 CAS は初回で成功する。\nこの実行の lock の変更順は初期1、owner の0、A の取得時の1、A の0、B の取得時の1、B の0。tail の変更順は初期0、A、B、B の detach による0。各成功 RMW は変更順の直前の書き込みを読む。owner の Release unlock を読む A の操作はいずれも Relaxed なので、owner から A への synchronizes-with は成立しない。next[A] や ready[B] の Release/Acquire は waiter 間を同期するが、owner の payload 書き込みを A の読取より happens-before にしない。したがって A の payload load が初期値を読む際の from-read 辺は RC11 のコヒーレンス違反を作らない。この実行では po∪rf は非循環で、RMW の原子性も保たれる。\n参照資料は case.md、preparation/model-mapping.txt、公開 C litmus の case 91（有限ループの参照例）、Dartagnan README（C11 ターゲット、展開境界と結果の意味）、配布の rc11.cat（同期・コヒーレンス・RMW・no-thin-air）。",
+  "limitations": "結論は指定された三スレッドの有限 RC11 snapshot に適用する。read に到達しない CUTOFF 枝では payload の義務は発生しない。境界を超える実行、進行や到達の保証、node 再利用、steal、shuffle、実機や製品実装への一般化は検査対象外。検証器のログには違反アサーションの位置が記録された。記載したイベント列はそのログから抽出したものではなく、配布 CAT 規則で整合性を確認した別の反例構成である。",
+  "model_asset_id": "301fac99-2eb1-4376-9e8f-1c8fb6115593"
+}

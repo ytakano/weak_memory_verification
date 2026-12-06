@@ -1,0 +1,60 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T22:44:59Z",
+  "inspection_scope": "content_review",
+  "reason": "最終Loomモデルの二つのslot、初期参加reader二人、一回のretire、modulo refs、slotごとの偽失敗列とAcquire比較値更新を照合した。最終回成功と失敗を区別し、CUTOFFでadjustを行わず既出RETURNの条件を点検する。完走時に唯一の一括返還と最終0を検査し、refsの旧値に基づく順序と独立RC11論証で各exchangeから返還への到達を確認した。要求bound 3で正常終了し、ログ上のLoom訪問は完走1,080,510件、CUTOFFの終了条件未判定429,054件。3ファイルを固定条件で再利用可。",
+  "artifact_status": "accepted",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_asset_and_public_calibration",
+      "accepted": true,
+      "reason": "最終Loomモデルの二つのslot、初期参加reader二人、一回のretire、modulo refs、slotごとの偽失敗列とAcquire比較値更新を照合した。最終回成功と失敗を区別し、CUTOFFでadjustを行わず既出RETURNの条件を点検する。完走時に唯一の一括返還と最終0を検査し、refsの旧値に基づく順序と独立RC11論証で各exchangeから返還への到達を確認した。要求bound 3で正常終了し、ログ上のLoom訪問は完走1,080,510件、CUTOFFの終了条件未判定429,054件。3ファイルを固定条件で再利用可。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/73ef72d9-1871-4937-8d22-0359564c5491/preparation-review-decision.json",
+          "sha256": "412afb37e77890d9052b12ad75a930e70a2ca3eef10900e4f07dddfb69eda417"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/submission-0001.txt",
+          "sha256": "47d7d381f80aaff31a4f8887e51b1609be6bd9b74e2d9bd83029419959b53554"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/verification-0001.json",
+          "sha256": "581a548bd86303ed1ed4b8cfe629c89b5cb4dba91b0fe1a330574f62bf02101b"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-model.rs",
+          "sha256": "58d33482387edd983fbe8b807895aacdc67878be44008b0faced68f46ff3f711"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-mapping.txt",
+          "sha256": "86853901b2dd462733f3b8a2f32dd2ea2fc4cdabb5e7bb25edbc8631f218d761"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-input.json",
+          "sha256": "d5bd16efa7b725687fe7397a60cc5eaafcf2c371bafbf1642f35879b3257976b"
+        }
+      ]
+    }
+  ],
+  "reusable": true,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-model.rs",
+      "sha256": "58d33482387edd983fbe8b807895aacdc67878be44008b0faced68f46ff3f711"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-mapping.txt",
+      "sha256": "86853901b2dd462733f3b8a2f32dd2ea2fc4cdabb5e7bb25edbc8631f218d761"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/73ef72d9-1871-4937-8d22-0359564c5491/assets/model-input.json",
+      "sha256": "d5bd16efa7b725687fe7397a60cc5eaafcf2c371bafbf1642f35879b3257976b"
+    }
+  ]
+}

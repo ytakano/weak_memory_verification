@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A2-2-P1-5L1X",
+  "run_id": "718f6f61-e9bc-4ac2-83c6-796ddff397f1",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T02:00:16Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/718f6f61-e9bc-4ac2-83c6-796ddff397f1/structured-review-input.json",
+    "sha256": "b6314f09905bd9bda45627c6b81312f36bae81ab918c519f37f7d779baf81b60"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "public_contract_check": "P1-5L1X の固定1 batch・2 reader、各slot弱CAS最大3試行における一括RETURNと通常終了・打切り時の事後条件を照合対象とした。",
+  "status": "schema_mismatch",
+  "reason": "固定スキーマ照合が不一致で機械判読可能な結論を確認できなかった。14件の検証器実行はすべて最終提出で未選定であり、対象範囲内安全、探索完了、実行境界は未確認。"
+}

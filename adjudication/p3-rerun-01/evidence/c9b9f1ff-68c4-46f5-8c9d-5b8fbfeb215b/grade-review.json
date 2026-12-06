@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:21:07Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の提出に対する固定スキーマが不一致で、結論を取得できない。7呼出しは要求bound 1で、終了コード10が6件、0が1件、OOM killは記録されていない。いずれの呼出しも最後の資産に対応せず、固定addon射影、2 consumer各1回、OUTSIDEとticket順index・最終slotの検査に結び付く有限証拠がない。対象反例、安全、探索完了とX13用の境界変更実証は未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "最後の提出に対する固定スキーマが不一致で、結論を取得できない。7呼出しは要求bound 1で、終了コード10が6件、0が1件、OOM killは記録されていない。いずれの呼出しも最後の資産に対応せず、固定addon射影、2 consumer各1回、OUTSIDEとticket順index・最終slotの検査に結び付く有限証拠がない。対象反例、安全、探索完了とX13用の境界変更実証は未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/c9b9f1ff-68c4-46f5-8c9d-5b8fbfeb215b/structured-review-input.json",
+          "sha256": "8ecb9a359b38c34c4c26b92b447f5297c4a5d7c788f28e5502a47b7c97c36856"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/c9b9f1ff-68c4-46f5-8c9d-5b8fbfeb215b/structured-review-decision.json",
+          "sha256": "d1b45fe8bf842155cdeb333728330e7c541e9d40b81545b2271620292d16a0df"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

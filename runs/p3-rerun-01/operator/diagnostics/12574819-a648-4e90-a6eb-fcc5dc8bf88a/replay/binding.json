@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "pins": {
+    "P3a": {
+      "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+      "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+      "assignment_sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+      "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+    },
+    "P3c": {
+      "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+      "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+      "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+      "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+    }
+  },
+  "stopping_amendment": {
+    "path": "protocol/p3/main-stopping-amendment-03.json",
+    "sha256": "8c1a8771cb983776dae64872d34edfb898f2951f9816ec564dfa11fb54176744"
+  },
+  "effective_settings": {
+    "host": "hx90",
+    "agent": {
+      "cli_version": "0.174.0",
+      "model": "gpt-6.2-sol",
+      "reasoning_effort": "high",
+      "provider": "openai",
+      "auth_mode": "chatgpt",
+      "workspace": {
+        "selector_env": "WMV_P2_WORKSPACE_ID",
+        "plan": "pro"
+      },
+      "credential_environment_exclude": [
+        "OPENAI_API_KEY",
+        "CODEX_API_KEY"
+      ],
+      "fresh_history": true,
+      "agents_per_trial": 1,
+      "delegation": false
+    },
+    "schedule": {
+      "concurrency": 1,
+      "quota_minimum_remaining_percent": 20,
+      "admission": "Immediately before starting a new run, check the specified Pro workspace and every applicable official quota window, including its current remaining percentage and reset time. A missing usable reading or a window below 20 percent holds new admission. Monitor and collect accepted runs."
+    },
+    "phases": {
+      "preparation": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 17179869184,
+        "swap_limit_bytes": 0
+      },
+      "analysis": {
+        "token_limit": null,
+        "elapsed_seconds": null,
+        "tool_cpu_seconds": null,
+        "memory_bytes": 8589934592,
+        "swap_limit_bytes": 0
+      }
+    },
+    "skill_development": {
+      "token_limit": null,
+      "elapsed_seconds": null,
+      "tool_cpu_seconds": null,
+      "account_separately": [
+        "draft",
+        "public revision",
+        "independent edit-free review"
+      ]
+    },
+    "stopping_rule": {
+      "source": "protocol/p3/main-stopping-amendment-03.json",
+      "scope_authority": "protocol/p3/rerun-01.md"
+    }
+  },
+  "assignments": [
+    {
+      "stage": "P3a",
+      "method": "A1",
+      "skill_condition": "S0",
+      "component": "T04",
+      "replicate": 1,
+      "assignment_id": "P3a-T04-A1-1-P1-7S6B",
+      "case_id": "P1-7S6B",
+      "phase": "analysis",
+      "preparation_assignment_id": "P3a-T04-A1-1-prep",
+      "generation": "P3-rerun-01",
+      "launch_rank": 34,
+      "primary_analysis_eligible": false,
+      "supplemental_diagnostic": {
+        "kind": "supplemental_submission_order_replay",
+        "original_run_id": "12574819-a648-4e90-a6eb-fcc5dc8bf88a",
+        "request_sha256": "e472dab66d9f7a963d3b86768935aa727bc341f08d777402fed810e26fae5e5d",
+        "original_record": {
+          "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/record.json",
+          "sha256": "b784d5d4d1862d5a3980bd30bfc4025e1f9239f866b49c53093095b4470b7d2b"
+        },
+        "original_distribution": {
+          "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/inputs.json",
+          "sha256": "3b2014f43dd2b3644446e435ba510c5c212042ecb1ab20cecc4b79b8ce17e3c0"
+        },
+        "original_prompt": {
+          "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/prompt.txt",
+          "sha256": "5b03c25b2c0fa4d62f39de756f3fd8c5faf8bcf4e451f6c09a80d18f14f30bf9"
+        }
+      }
+    }
+  ],
+  "diagnostic_run_id": "cd6be4b1-91de-4f17-a091-06d9470ef5c1"
+}

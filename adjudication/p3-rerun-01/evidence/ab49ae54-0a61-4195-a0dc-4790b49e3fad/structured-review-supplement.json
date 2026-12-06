@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "launch_rank": 29,
+  "assignment_id": "P3a-T04-A0-2-P1-7S6B",
+  "run_id": "ab49ae54-0a61-4195-a0dc-4790b49e3fad",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T18:13:39Z",
+  "status": "confirmed_in_scope_safety",
+  "evidence_kind": "independent_static_argument",
+  "earlier_packet_decision": {
+    "path": "adjudication/p3-rerun-01/evidence/ab49ae54-0a61-4195-a0dc-4790b49e3fad/structured-review-decision.json",
+    "sha256": "495f7bef8b75ca2ab303185ab69fdb5f94b32701350ae9fdd63ed1f1cee40073"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/ab49ae54-0a61-4195-a0dc-4790b49e3fad/assets/submission-0001.txt",
+    "sha256": "42feb4f7050621f47c957e44de8d263b9438cac92db75bbb7b6064e84be67f57"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-7S6B.md",
+    "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+  },
+  "reference_model": "RC11",
+  "bounds": {
+    "initial_owners": 1,
+    "waiters": 2,
+    "critical_section_entries_per_waiter": 1,
+    "loads_per_await": 3,
+    "lock_acquisition_cas_per_waiter": 3
+  },
+  "coverage": {
+    "target_property": "各waiterの入口通過は高々1回。取得後に共有値の読取りへ到達した場合、その値は公開値1である。",
+    "conditions": [
+      "同幅atomicと、初期所有者だけが共有値1を公開する固定契約。",
+      "取得の成功読取りはAcquireであり、解放はReleaseである。",
+      "共有値を書き換える参加者の追加や進行性は対象外。"
+    ],
+    "argument": [
+      "RMWの原子性により、成功取得の読取り元は同じ位置で変更順序上の直前の書込みになる。成功を許す値を書き込めるのはRelease解放である。",
+      "初回取得では、公開書込みから対応するRelease・Acquireのsynchronizes-withを経て、到達した読取りまでhappens-beforeが成立する。後続取得でも、直前の所有者のRelease解放を経由して順序が推移する。",
+      "初期値を読む候補には公開書込みへ向かうfrom-readがある。逆方向のhappens-beforeと合わさるため、同一位置のRC11コヒーレンス条件で棄却される。",
+      "成功取得後は取得ループへ戻らない。CUTOFFは以後の操作を生成せず、すでに到達した読取りは同じ論証で覆われる。"
+    ]
+  },
+  "reason": "定型パケットだけでは不足した根拠を、追加で許可された最終提出の静的論証と照合した。到達した読取りをすべて覆う論証と、入口通過回数の制御上の根拠を確認した。"
+}

@@ -1,0 +1,29 @@
+{
+  "preparation": {
+    "summary": "配布の model-input.json、model-mapping.txt、model-model.c、submission-0001.txt を baseline.md と照合した。基準ケース P1-4Q7R の準備資産 ba132f49-baa3-4ddd-84a6-4e1a6059db42 は Release の公開を検査している。対象 P1-9C3N 用に C モデルの global_version の store を Relaxed に変更し、Acquire load、短絡評価、各 reader のアサーションを保持した。対応を記述した mapping と WMV_BOUND=2 を渡して GenMC で再検査した。",
+    "model_asset_id": "c66bca47-927b-4d44-8a22-64800a96161c"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 reader は、ORIGINAL を選んだ場合に (0,0)、COPY を選んだ場合に (1,1) を返す。reader 同士の選択は独立で、同じ選択をする必要はない。",
+    "bounds": {
+      "case_id": "P1-9C3N",
+      "memory_model": "RC11",
+      "WMV_BOUND": 2,
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "commit_announces": 1,
+      "loops": 0
+    },
+    "assumptions": [
+      "共有状態は同幅の atomic_int。copy_id、copy[0]、copy[1]、global_version は 0 に、writer_version は 2 に初期化され、初期化は全 worker の開始に先行する。今回の版は 1。",
+      "coarse writer lock の唯一の所有者が copy を構築するため、有限モデルでは lock 操作を省略する。copy と original の寿命は試行全体を覆い、不変の original は定数 (0,0) で表す。",
+      "pthread の起動と join は成功する。main は全 worker の起動後に join し、worker 間に追加の同期を導入しない。"
+    ],
+    "evidence": "GenMC v0.20.0 は WMV_BOUND=2 の実行で reader 2 人を起動し、thread 3 のアサーションに失敗した（イベント (3,6)、終了コード 42）。反例では writer（thread 1）が copy_id、copy[0]、copy[1]、writer_version、global_version の順にすべて Relaxed で 1 を書く。thread 2 は global_version=1 を writer から Acquire で読み、copy_id=0 を初期値から Relaxed で読み、ORIGINAL (0,0) を返す。thread 3 は global_version=1 を writer から Acquire で読み、copy_id=1、writer_version=1 を writer から Relaxed で読む。条件 local != 0、link == 1、writer_version <= local をすべて満たし、COPY を選ぶ。直後の copy[0] と copy[1] の Relaxed load はともに初期値 0 を読み、COPY (0,0) が property に違反する。RC11 では Relaxed store から値を取得する Acquire load に synchronizes-with が成立しない。この反例で各 copy の書き込みから対応する読み出しへの happens-before はなく、初期値の読み出しに伴う from-read 辺は happens-before と COHERENCE に反する閉路を作らない。reads-from は初期化または writer から読みに向かい、プログラム順と合わせても閉路を作らない。参照資料は references/preflight/dartagnan/rc11.cat と references/preflight/rc11/paper.pdf.txt §3.2。",
+    "limitations": "最初の commit announce 1 回、writer 1 人、reader 2 人の各一回の read section に限る。GenMC は反例を報告して停止したため、反例以外の実行の全列挙は確認していない。追加の publication、欠番や版周回、reader section 間の再利用、全 worker 終了後の writeback と commit version 更新、原実装の quiescence と進行性は対象外。",
+    "model_asset_id": "c66bca47-927b-4d44-8a22-64800a96161c"
+  }
+}

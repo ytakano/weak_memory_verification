@@ -1,0 +1,108 @@
+{
+  "model_asset_id": "b84ffe6d-8852-4e2b-9520-34e637c9cf7c",
+  "source_name": "model.rs",
+  "source_sha256": "fd12656551e8e90a9503220a81f9b75ae4c25115297c15f10eb5d58e71f61466",
+  "mapping_sha256": "b54c6f35b0abdb8e05f69497e8f12d939cb6e1d8ff02f7a06144d4d10ee5441f",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "fd12656551e8e90a9503220a81f9b75ae4c25115297c15f10eb5d58e71f61466",
+    "mapping.txt": "b54c6f35b0abdb8e05f69497e8f12d939cb6e1d8ff02f7a06144d4d10ee5441f",
+    "input.json": "cc91fc460ef872d244713adc8549f0262c224eb48f85f5fa32b4e88821d7acf2"
+  },
+  "exit_code": 1,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 0.24417793937027454,
+  "elapsed_seconds_at_last_sample": 0.01795928366482258,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.012935,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 8577024,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 8577024,
+    "memory.current": 8474624,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 47377,
+      "user_usec": 25748,
+      "system_usec": 21628,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 4472832,
+    "memory.current": 663552,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 34442,
+      "user_usec": 19830,
+      "system_usec": 14612,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "25472979-e969-4cad-9fc1-acdbccd1c544",
+  "log": "error[E0282]: type annotations needed\n   --> /model/model.rs:127:17\n    |\n127 |                 hb[p][retire_slot(i)] = true;\n    |                 ^^^^^ cannot infer type\n\nerror: aborting due to 1 previous error\n\nFor more information about this error, try `rustc --explain E0282`.\n",
+  "output_sha256": "c03694ef63de9a3fe758d026cd9e73aaf20fc9ce74790b5e249f45a531617fad",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp225472979e9694cad9fc1acdbccd1c544.slice/docker-bb33ec8e831d5248b286ae4cb7d7f02cd806f9911ffe3c77378ff1b552f564b3.scope",
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/model/model.rs": false,
+    "/control": false,
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+  "input_route": "Rust model through Miri-GenMC"
+}

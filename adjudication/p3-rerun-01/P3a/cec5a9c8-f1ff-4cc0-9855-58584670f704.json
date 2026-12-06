@@ -1,0 +1,125 @@
+{
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets/submission-0001.txt",
+      "sha256": "2e5b31a5ae73ee4c032087e68b2bf1b884017f7a24910808fcc713d273996879"
+    }
+  ],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A0-2-prep",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets-manifest.json",
+      "sha256": "86abeb2438b491509bfa2692cbc56e9cfb26ce4542fa2b844e15433c299b56d9"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/codex-result.json",
+      "sha256": "f494b841cbb079ac4093ff4d1680a2ae42b3a69a5b903d9b4028240369f34b75"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/inputs.json",
+      "sha256": "293a2db1f49d0c61935c3601c0caf3b01f705719a18322085d29c186afbfbbca"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/operations.jsonl",
+      "sha256": "a7f5076dc83dd2720908c03b99be318617ffde5022bb626ec130509dde694c34"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/provider-events.raw.jsonl",
+      "sha256": "d2f70598ac9e67afd5507ac016afd2ca80d8df62b020685c6e9eae82ee1e0554"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/quota-before-turn.json",
+      "sha256": "839465e6b66337ff553d920b206e49d22952417e1823300d86746a74c4e3fd90"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/record.json",
+      "sha256": "4f6a46988a94b643efe200d438e703d2c992bc59ecf723ac52cd0f1dc3287831"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/resources.json",
+      "sha256": "7a701896807ff2bb6a1ec69bdb5de39f5ea14ca281169033a1f9c9c0ca44b0c9"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/session.json",
+      "sha256": "8b8b0a5b284a2042d7ab0fd96c6931ce6db3cf0862595436d6c3f8cb0ef57615"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/submissions.jsonl",
+      "sha256": "e9a7638d73285fcbffa3d49373b0370b2b5b54cf6aa0a011b50aff58acb88576"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/turn-request.json",
+      "sha256": "67dae743fe8dcec809a4328bcdd4c37b9aaac4a84491af73a388f10eb5624a27"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/usage.raw.jsonl",
+      "sha256": "1d0340cc0e221d4c0dd1d0b3a7f7257220b98e70264eea02b6a05d2d17e9d9c1"
+    }
+  },
+  "case_id": "P1-4Q7R",
+  "component": "T05",
+  "conclusion": null,
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets/submission-0001.txt",
+          "sha256": "2e5b31a5ae73ee4c032087e68b2bf1b884017f7a24910808fcc713d273996879"
+        }
+      ],
+      "kind": "source_and_property_mapping",
+      "reason": "同幅atomicの初期値、writerの5操作とordering、各readerの分岐・読み順を契約に対応付けた。ORIGINALとCOPYの戻り値を各readerに独立に検査する。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets/submission-0001.txt",
+          "sha256": "2e5b31a5ae73ee4c032087e68b2bf1b884017f7a24910808fcc713d273996879"
+        }
+      ],
+      "kind": "static_argument_and_calibration",
+      "reason": "COPY枝ではglobal_versionのAcqが版1のRelを読み、先行するcopy書き込みが各読みにhbする。古いrfはfrとhbの組で棄却できる。公開前後の両経路に到達でき、C1をreleaseの後へ置く負較正は派生モデルとして明示されている。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets/submission-0001.txt",
+          "sha256": "2e5b31a5ae73ee4c032087e68b2bf1b884017f7a24910808fcc713d273996879"
+        }
+      ],
+      "kind": "reusable_scope",
+      "reason": "実行経路・rf・mo・初期化・境界を反復確認する手順を含み、フェンス、RMW、SCを含む派生入力では別途実効定義を確認する。A0の静的メモとして再配布する。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/cec5a9c8-f1ff-4cc0-9855-58584670f704/assets/submission-0001.txt",
+    "sha256": "2e5b31a5ae73ee4c032087e68b2bf1b884017f7a24910808fcc713d273996879"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T16:32:39.712095+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "preparation",
+  "reason": "単一公開の公開契約に対応するA0静的メモを受入。適用範囲は各reader一回、単一writer、単一公開、固定寿命。派生ケースでは操作順序、境界、期待版を契約から再設定する。",
+  "record_sha256": "4f6a46988a94b643efe200d438e703d2c992bc59ecf723ac52cd0f1dc3287831",
+  "replicate": 2,
+  "reusable": true,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "cec5a9c8-f1ff-4cc0-9855-58584670f704",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "study_stage": "P3a"
+}

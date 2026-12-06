@@ -1,0 +1,30 @@
+{
+  "preparation": {
+    "summary": "配布された C モデルと mapping の初期状態、分類値、固定 policy、遷移順、停止条件、検査境界を case.md の P1-5V2F と照合した。同じモデルを WMV_BOUND=3 で再実行し、ソースと mapping の SHA-256 が配布マニフェストと一致することを確認した。公開資料 references/preflight/genmc/README.md を参照し、C の単一スレッド実行で SC の操作順を表現した。",
+    "model_asset_id": "27b1a24a-fd42-4379-a850-dda81b422fc7"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "終了時に A からの走査で A・B・C・D が各一回だけ現れ、末尾は D で next[D]=0 となる。policy が選んだノードが除外されていない場合、非選択ノードどうしの初期先行順を保つ。",
+    "bounds": {
+      "phase_visit_limit": 3,
+      "phase_visit_definition": "next[prev] の読み取りを1訪問とし、tail を読んだ回も数える。",
+      "property_walk_node_limit": 4,
+      "property_walk_terminal_checks": 1,
+      "shufflers": 1,
+      "observed_phase_visits": 3,
+      "observed_stop": "AT_TAIL",
+      "cutoff_rule": "3訪問以内に停止条件に達しなければ CUTOFF とし、完了時の判定を保留する。3回目の訪問で tail に達した場合は通常終了する。"
+    },
+    "assumptions": [
+      "初期状態は公開 case.md の固定 ID A→B→C→D→0、tail=D、last=prev=A。B・C・D のリンクは事前に公開済みで、tail は再配置しない。",
+      "SC のもとで再配置役 A が単独で疑似コードの順に操作を実行する。移動分岐の最後のリンク書き込みは記載どおり next[last]=succ とする。",
+      "policy は実行前に固定された分類値の等値関数。A と C の分類値は0、B と D は1。NUMA 値は A=0、B=C=D=1 で、policy の判定には使われない。",
+      "ノードのアドレス移動・再利用はなく、追加 enqueue と lock 引継ぎはフェーズ終了後に限る。"
+    ],
+    "evidence": "GenMC v0.20.0（LLVM 19.1.1）は model.c の129行目で complete_list(&state, &after) のアサーション違反を報告した（終了コード42）。独立に疑似コードを再生したところ、1訪問目は next[A]=B を読み、B は非選択なので prev=B、last=A。2訪問目は next[B]=C を読み、C は選択され、succ=next[C]=D。next[B]=D、next[C]=next[A]=B、next[A]=D の順に書き、last=C とし、prev=B を維持する。3訪問目は next[B]=D を読み、tail に達して通常終了する。終了後の走査は A→D→0。D は末尾で next[D]=0 だが、B と C が A から到達不能で、全4ノードの各一回出現条件に違反する。選択された C が欠落するため、非選択ノードの先行順に関する含意の前提は偽となる。",
+    "limitations": "結論の範囲は指定された初期状態と等値 policy による単一の SC フェーズ。GenMC は反例を報告して停止した。配布モデルの順序検査は内部ノードに適用される。A は先頭かつ等値 policy で選択され、D はリスト完全性条件で末尾に固定されるため、完全性を満たす列では端点を含めても順序条件の判定は同じになる。CUTOFF 後の状態、他の初期状態や policy、弱メモリ、ロックの排他や引継ぎ、policy 更新、複数 shuffler、競合するリンク更新、ノード再利用は検査範囲外。",
+    "model_asset_id": "27b1a24a-fd42-4379-a850-dda81b422fc7"
+  }
+}

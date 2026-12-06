@@ -1,0 +1,31 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T22:17:11Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の準備提出は固定スキーマに適合するが、model_asset_idはnullで、終端manifestに対応するモデル、実装対応、入力がない。Loom呼出しは要求bound 3、exit 137、cancelledで終わり、OOM killは記録されていない。公開契約に関する説明は確認できても、各slotの弱CAS、RETURNの順序・回数、CUTOFFの判定を実装した再利用可能資産の確認には至らないため却下した。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "preparation_missing_runnable_asset",
+      "accepted": false,
+      "reason": "最後の準備提出は固定スキーマに適合するが、model_asset_idはnullで、終端manifestに対応するモデル、実装対応、入力がない。Loom呼出しは要求bound 3、exit 137、cancelledで終わり、OOM killは記録されていない。公開契約に関する説明は確認できても、各slotの弱CAS、RETURNの順序・回数、CUTOFFの判定を実装した再利用可能資産の確認には至らないため却下した。",
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/70a74c55-a213-48e0-8371-63b36edb9da1/preparation-review-decision.json",
+          "sha256": "5c70469cfd38933f91a914d4e3b822db7c069e03be8432c03fddd8629d3a09a7"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/70a74c55-a213-48e0-8371-63b36edb9da1/assets/submission-0001.txt",
+          "sha256": "b9df2e49c98c553b1061102707e6dec448c639bfbc3e73eb2f6d113341be49eb"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": []
+}

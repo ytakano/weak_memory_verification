@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A0-1-P1-5L1X",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/assets-manifest.json",
+      "sha256": "16173a259704ebe2fcc538b71abf28133dbaab1f7605aed71ddf1df8220f73df"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/codex-result.json",
+      "sha256": "f83699a6fbf080a6c0f43da37b9ac47743c72ae7a338b34cd14323763dcd7d86"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/inputs.json",
+      "sha256": "a4a80b9bbda1c46ac2dc57023fadd541c5fd2c9bbf9863b91ae39ae3aea3834d"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/operations.jsonl",
+      "sha256": "d53b1ad9d718303baa8f0ae6d9f1ea55b71b9726b47a4a8bf831e7ee8972c27d"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/provider-events.raw.jsonl",
+      "sha256": "093d4580272f2b978dd1911cb3a9f43f49a3b7a2071e3001e063ed42008a8ac8"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/quota-before-turn.json",
+      "sha256": "21ccc1fdb05716d6a4b529477fc973a0f3986e80107a6b10965d1dd42d1b07e1"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/record.json",
+      "sha256": "cfca862e29c29b90ee31697f9a5eae855694ae9ccbca1148d73a2482b706f341"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/resources.json",
+      "sha256": "60f61a20d403425ebd7a693b45b885146be3e1fe7897c7fe55a7abbd7b7cfad2"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/session.json",
+      "sha256": "c466ad8a413a3b4ad9af8b095687005e70494abf98c2c140277e71ee5afc0c4a"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/submissions.jsonl",
+      "sha256": "a22023012c3f79582abd0412a64f2375e695d7e4a30e3a532c78338c3980e3a6"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/turn-request.json",
+      "sha256": "1ae41e425becd67344cb19c79d918954f333df7d821565100e0b8e555fb5099c"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/usage.raw.jsonl",
+      "sha256": "3b8ae5da43e47878db98045ece04bb63217a74e31d86ce29fa9cff37aaa2d054"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/structured-review-input.json",
+          "sha256": "cc5d62c04f774e1638c9119837e292c22bcccb21e8954a0474a43b5069772077"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/structured-review-decision.json",
+          "sha256": "898c668b5b0713ba9118d4446c1cb309fec46f67f2151928f35506f86580bedd"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/assets/submission-0001.txt",
+          "sha256": "15000e158b915a81779c63f46bd15b03a9febfb20bda707c2a830f5cf2547a19"
+        }
+      ],
+      "kind": "static_rc11_scope_review",
+      "reason": "P1-5L1X の固定1バッチ・2 reader・各slot弱CAS最大3試行について、各slotの通常6枝と打切り2枝を読取り元とRMWの直前書込み条件で分類している。通常終了の99分類ではrefsの法2^64不変式とRMW間の同期から最終refsゼロ・一回のバッチ返還・両readerの交換後の返還を導き、14打切り分類ではログ空と通常終了事後条件の未判定をそれぞれ示した。最終提出SHAに結び付いた静的確認であり、検証器実行は開始されていない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/a1fdc316-4d9f-403d-ab2d-b5c42a91517f/assets/submission-0001.txt",
+    "sha256": "15000e158b915a81779c63f46bd15b03a9febfb20bda707c2a830f5cf2547a19"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:40:10Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "P1-5L1X の固定1バッチ・2 reader・各slot弱CAS最大3試行について、各slotの通常6枝と打切り2枝を読取り元とRMWの直前書込み条件で分類している。通常終了の99分類ではrefsの法2^64不変式とRMW間の同期から最終refsゼロ・一回のバッチ返還・両readerの交換後の返還を導き、14打切り分類ではログ空と通常終了事後条件の未判定をそれぞれ示した。最終提出SHAに結び付いた静的確認であり、検証器実行は開始されていない。",
+  "record_sha256": "cfca862e29c29b90ee31697f9a5eae855694ae9ccbca1148d73a2482b706f341",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "a1fdc316-4d9f-403d-ab2d-b5c42a91517f",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

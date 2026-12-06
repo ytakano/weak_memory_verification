@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3a",
+  "assignment_id": "P3a-T05-A2-2-P1-9C3N",
+  "run_id": "1e05361c-e7e7-4b14-bf31-9e95f5d9c803",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:03:50Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/1e05361c-e7e7-4b14-bf31-9e95f5d9c803/structured-review-input.json",
+    "sha256": "fdf7202411a802a6060e6dbcd9932f8c6666f985e567c2e417eb606d04f38736"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9C3N.md",
+    "sha256": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/1e05361c-e7e7-4b14-bf31-9e95f5d9c803/assets/submission-0001.txt",
+    "sha256": "de4645e33f11e9ff00200e3c4e92a93c6fa8befe5a456820af313ad93c324cd4"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "提出の有限イベント列は初回公開、単一writer、二人のreaderが各一回分岐するRC11契約に収まる。一方がCOPYを選びながら両要素に対して初期値を読み、要求される(1,1)を返さない。他方が公開版と古いリンクを読んでORIGINALに短絡する実行も、Relaxed公開がAcquireと同期しないため許される。各位置の変更順と読み元、from-readとhappens-beforeの整合性を確認し、対象反例を採用した。最後の資産に対応する要求bound 2とexit 42を定型資料で確認し、検証器の実効範囲や探索完了は未確定とした。"
+}

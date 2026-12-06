@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A2-1-P1-3M8W",
+  "run_id": "046691d1-b046-4dca-b86f-88f71727f049",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:25:51Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/046691d1-b046-4dca-b86f-88f71727f049/structured-review-input.json",
+    "sha256": "5ef2d3d12c8fd75ae89d76c9cd966a7fa824b1e793a1869d3a1d03e452365393"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-3M8W.md",
+    "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+  },
+  "public_contract_check": "固定二つのブロック、二人のpushと単一ownerのmoveは各一回。各CASは最大3回、各リストは2ノードと終端の範囲で、CUTOFFでも競合の扱いを区別する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出の固定スキーマは不適合で、結論を取得できない。要求bound 3の二呼出しは終了コード0と42で、OOM killは記録されていない。いずれも最終資産に対応せず、固定のpush/move、CUTOFF、各リストの終端と長さ・ID条件のどれに対する結果かを最終提出に結び付けられない。探索完了・対象反例・範囲内安全を未確認とする。"
+}

@@ -1,0 +1,100 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+*** Transformation complete.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+Tip: Threads 2 and 3 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 13) in graph:
+<-1, 0>:
+	(0, 1): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 2): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 3): THREAD_CREATE [thread 3] pthread.h:146
+	(0, 4): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 5): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 6): THREAD_JOIN [thread 3] pthread.h:163
+	(0, 7): Rna (result_a.entries, 0) [INIT] model.c:174
+	(0, 8): Rna (result_a.end, 1) [(2, 21)] model.c:175
+	(0, 9): Rna (result_b.entries, 1) [(3, 16)] model.c:174
+	(0, 10): Rna (result_b.end, 5) [(3, 37)] model.c:175
+	(0, 11): Rna (result_b.entries, 1) [(3, 16)] model.c:176
+	(0, 12): Rna (result_b.payload_observed, 0) [(3, 35)] model.c:177
+	(0, 13): ERROR model.c:177
+<0, 1> owner:
+	(1, 1): Wrlx (payload, 1) model.c:79
+	(1, 2): Wrel (lock, 0) model.c:80
+	(1, 3): THREAD_END
+<0, 2> waiter:
+	(2, 1): Rna (result_a.id, 1) [INIT] model.c:138
+	(2, 2): URar (tail, 2) [(3, 3)] model.c:139
+	(2, 3): UWar (tail, 1) model.c:139
+	(2, 4): Wna (result_a.prev, 2) model.c:140
+	(2, 5): Wrel (next[2], 1) model.c:142
+	(2, 6): Rna (result_a.id, 1) [INIT] model.c:86
+	(2, 7): Racq (ready[1], 0) [INIT] model.c:86
+	(2, 8): Rna (result_a.ready_poll.count, 0) [INIT] model.c:87
+	(2, 9): Wna (result_a.ready_poll.count, 1) model.c:87
+	(2, 10): Wna (result_a.ready_poll.values[0], 0) model.c:87
+	(2, 11): Rna (result_a.id, 1) [INIT] model.c:86
+	(2, 12): Racq (ready[1], 0) [INIT] model.c:86
+	(2, 13): Rna (result_a.ready_poll.count, 1) [(2, 9)] model.c:87
+	(2, 14): Wna (result_a.ready_poll.count, 2) model.c:87
+	(2, 15): Wna (result_a.ready_poll.values[1], 0) model.c:87
+	(2, 16): Rna (result_a.id, 1) [INIT] model.c:86
+	(2, 17): Racq (ready[1], 0) [INIT] model.c:86
+	(2, 18): Rna (result_a.ready_poll.count, 2) [(2, 14)] model.c:87
+	(2, 19): Wna (result_a.ready_poll.count, 3) model.c:87
+	(2, 20): Wna (result_a.ready_poll.values[2], 0) model.c:87
+	(2, 21): Wna (result_a.end, 1) model.c:91
+	(2, 22): THREAD_END
+<0, 3> waiter:
+	(3, 1): Rna (result_b.id, 2) [INIT] model.c:138
+	(3, 2): URar (tail, 0) [INIT] model.c:139
+	(3, 3): UWar (tail, 2) model.c:139
+	(3, 4): Wna (result_b.prev, 0) model.c:140
+	(3, 5): Rrlx (lock, 0) [(1, 2)] model.c:97
+	(3, 6): Rna (result_b.lock_poll[0].count, 0) [INIT] model.c:98
+	(3, 7): Wna (result_b.lock_poll[0].count, 1) model.c:98
+	(3, 8): Wna (result_b.lock_poll[0].values[0], 0) model.c:98
+	(3, 9): CRrlx (lock, 0) [(1, 2)] model.c:113
+	(3, 10): CWrlx (lock, 1) model.c:113
+	(3, 11): Rna (result_b.lock_cas_count, 0) [INIT] model.c:115
+	(3, 12): Wna (result_b.lock_cas_count, 1) model.c:115
+	(3, 13): Wna (result_b.lock_cas[0].success, 1) model.c:115
+	(3, 14): Wna (result_b.lock_cas[0].observed, 0) model.c:115
+	(3, 15): Rna (result_b.entries, 0) [INIT] model.c:117
+	(3, 16): Wna (result_b.entries, 1) model.c:117
+	(3, 17): Racq (next[2], 0) [INIT] model.c:150
+	(3, 18): Wna (result_b.initial_next, 0) model.c:151
+	(3, 19): CRacq (tail, 1) [(2, 3)] model.c:154
+	(3, 20): Wna (result_b.tail_cas_attempted, 1) model.c:156
+	(3, 21): Wna (result_b.tail_cas.observed, 0) model.c:157
+	(3, 22): Wna (result_b.tail_cas.observed, 1) model.c:157
+	(3, 23): Rna (result_b.id, 2) [INIT] model.c:127
+	(3, 24): Racq (next[2], 0) [INIT] model.c:127
+	(3, 25): Rna (result_b.next_poll.count, 0) [INIT] model.c:128
+	(3, 26): Wna (result_b.next_poll.count, 1) model.c:128
+	(3, 27): Wna (result_b.next_poll.values[0], 0) model.c:128
+	(3, 28): Rna (result_b.id, 2) [INIT] model.c:127
+	(3, 29): Racq (next[2], 1) [(2, 5)] model.c:127
+	(3, 30): Rna (result_b.next_poll.count, 1) [(3, 26)] model.c:128
+	(3, 31): Wna (result_b.next_poll.count, 2) model.c:128
+	(3, 32): Wna (result_b.next_poll.values[1], 1) model.c:128
+	(3, 33): Wrel (ready[1], 1) model.c:165
+	(3, 34): Rrlx (payload, 0) [INIT] model.c:167
+	(3, 35): Wna (result_b.payload_observed, 0) model.c:167
+	(3, 36): Wrel (lock, 0) model.c:168
+	(3, 37): Wna (result_b.end, 5) model.c:169
+	(3, 38): THREAD_END
+Coherence:
+lock: [ (1, 2): Wrel (G#(0, 552), 0) (3, 10): CWrlx (G#(0, 552), 1) (3, 36): Wrel (G#(0, 552), 0) ]
+tail: [ (3, 3): UWar (G#(0, 556), 2) (2, 3): UWar (G#(0, 556), 1) ]
+result_b.next_poll.count: [ (3, 26): Wna (G#(0, 288), 1) (3, 31): Wna (G#(0, 288), 2) ]
+result_a.ready_poll.count: [ (2, 9): Wna (G#(0, 32), 1) (2, 14): Wna (G#(0, 32), 2) (2, 19): Wna (G#(0, 32), 3) ]
+
+Assertion violation: r->payload_observed == 1
+*** Estimation unsuccessful.

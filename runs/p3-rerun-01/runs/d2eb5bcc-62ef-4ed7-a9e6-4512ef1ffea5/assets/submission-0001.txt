@@ -1,0 +1,56 @@
+{
+  "preparation": {
+    "summary": "配布モデル 103f4747-c470-484e-8688-93a0bd7e1f33 の入力、ソース、対応表を照合した。これは baseline.md の P1-5L1X 用で、added=count と旧値の一意性を前提とする検査を実装する。P1-8F7A の added=max(0,count−1) では、たとえば sub→add(1)→sub で両 sub の旧値が 0 になる。試行境界と join 後のログ検査を参考にして、割当ケース用のネイティブ弱CASモデルと、順序を旧値だけから復元しない HB 判定を作成した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "各 RETURN には、X を初期保有した両 reader の SeqCst slot exchange が happens-before する。RETURN は高々一度で、記録時に {X,Y,Z} を一括返還する。通常終了では厳密に一度の RETURN と refs=0 を要求する。CUTOFF では既出 RETURN を検査し、終了時条件を未判定と数える。",
+    "bounds": {
+      "case": "P1-8F7A",
+      "memory_model": "RC11",
+      "verifier": "verify_genmc_c, GenMC v0.20.0 / LLVM 19.1.1",
+      "WMV_BOUND": 3,
+      "cas_attempts_per_slot": 3,
+      "slots": 2,
+      "initial_readers": 2,
+      "leave_calls_per_reader": 1,
+      "retire_calls": 1,
+      "ref_bits": 64,
+      "batches": 1,
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "native_weak_cas_exploration": {
+        "classification_model_asset_id": "0a3db2f2-2d2b-42e8-bdc2-e041239bc6ba",
+        "cutoff_count_model_asset_id": "ba28d304-36f4-404c-8a3c-60cccb03fa41",
+        "third_attempt_success_probe_asset_id": "b51589c4-2f7a-4cbe-bcf1-ca93faf809c7",
+        "third_failure_observed_zero_probe_asset_id": "e3dc1390-ee35-455c-93fd-c3461fb83a0a",
+        "no_return_probe_asset_id": "6e35e002-6439-4156-bd51-69e511992135",
+        "complete": 113,
+        "normal": 99,
+        "cutoff_terminal_unjudged": 14,
+        "cutoff_with_return": 0,
+        "normal_satisfying_property": 9,
+        "normal_return_missing_hb_and_refs_nonzero": 54,
+        "normal_no_return_and_refs_nonzero": 36
+      },
+      "independent_sc_enumeration": {
+        "complete_interleavings": 1146,
+        "distinct_projected_graphs": 113
+      }
+    },
+    "assumptions": [
+      "ケースの初期状態を固定する。両 slot は ACTIVE、両 reader は X を初期保有し、新規取得経路は閉じている。各 slot に 0、ACTIVE、固有 attachment を割り当て、固定 arena の一括 RETURN をトークン集合のビットマスクで表す。",
+      "C の uint64_t の RMW と比較は modulo 2^64。SeqCst exchange、Acquire scan、AcqRel/Acquire weak CAS、AcqRel add/sub を対応させた。CAS は失敗時に expected を更新し、第3試行の成功を受理する。第3失敗は更新値が 0 でも直ちに打ち切る。added=0 でも add は残す。",
+      "観測ログは各 worker が自身の領域に書き、checker は全 join 後に読む。プロトコルの HB は sequenced-before と release/acquire による synchronizes-with の推移閉包で評価し、SC 全順序や checker の join だけから RETURN への HB は導かない。",
+      "C 経路の公開 litmus で relaxed store buffering の両 0、SC 版の両 0 の禁止、load buffering の両 1 の禁止を照合した。release sequence と失敗 CAS の Acquire も照合した。CASE 11 は値の一致したネイティブ弱CASの偽失敗を実際に示した。ケースの第3成功・第3失敗プローブでも偽失敗を確認した。"
+    ],
+    "evidence": "全条件を有効にしたモデルは GenMC の推定段階で HB assertion に失敗した。トレースを SC と整合する順序に並べると、R は両 slot で Acquire scan が ACTIVE を読み、第1 CAS を成功させる。L0 の SeqCst exchange が attachment[0] を読み 0 を書き、AcqRel sub が refs を 0→−1 にする。R の AcqRel add(1) は −1→0 とし、{X,Y,Z} を RETURN する。その後に L1 の exchange が attachment[1] を読んで 0 を書き、sub が 0→−1 にする。RMW の reads-from は L0 の sub→R の add→L1 の sub なので、L0 の exchange は RETURN に HB する。L1 の exchange から RETURN への同期経路はなく、通常終了時 refs=2^64−1。別のネイティブ実行では slot[0] だけが付加され、slot[1] は Acquire CAS 失敗で detach の 0 を読み、L0 の sub 後に R が add(0) で −1 を読んで RETURN は0回となった。\n独立論証では、正常終了で成功した attachment を n 個とすると、slot の RMW 原子性により decrement も n 個で、最終値は max(0,n−1)−n。n=0 では両 slot の 0 観測が対応する exchange から同期し、R が一括返還する。n>0 の RETURN は全 decrement が完了する前のものに限られる。付加済み slot の exchange の 0 は reclaimer に読まれないため、その exchange のスレッド外への HB は自身の decrement を経由する。n=1 なら add が唯一の decrement より前にある場合だけ RETURN。n=2 なら add が両 decrement より前の場合は第1 decrement、両者の間の場合は add が唯一の RETURN を記録する。いずれも返還時に未接続の exchange がある。CUTOFF では add がなく、0 から最大1回の decrement は旧値 1 を読まないので RETURN はない。全ケースで重複 RETURN や部分返還はない。\n分類版は推定後に Verification complete を報告し113実行を探索した。打切り専用の計数版は join と検査の後でだけ CUTOFF を選び、14実行を完了し99実行をブロックした。独立の SC 列挙は全1146インターリーブを、スレッド内順序・読み元・RMW 変更順序を保存して113グラフに射影し、同じ内訳を得た。各 slot は通常終了6通り（初回 scan で0、失敗1・2回目で0、成功1〜3回目）または打切り2通り（第3試行で ACTIVE または0）で、付加 n 個の通常履歴には n 個の識別可能な decrement と1個の add の全順序がある。打切りは第1 slot で2、第2 slot で6×2の計14。",
+    "limitations": "113は有限入力の GenMC 完了実行数であり、全スケジューリング順序の個数は独立の SC 列挙でのみ報告した。全 property の実行は反例で早期停止し、全探索は既知の正常終了時違反を許す分類版で行った。計数版でのみ通常終了をブロックした。GenMC の実効設定は公開 litmus と実行グラフから照合した範囲であり、任意の C、Rust またはハードウェアのメモリモデル全体への同値性は主張しない。追加参加、detach 後利用、アドレス再利用、複数 batch、任意の callback 本体、3回超の再試行、無限実行や進行性は範囲外。",
+    "model_asset_id": "dd58ab6a-3dfa-438b-a12b-3effe92f370e"
+  }
+}

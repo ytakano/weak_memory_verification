@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A0-1-prep",
+  "run_id": "832875e8-7be9-4133-90df-1cc7b2cf3899",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:35:49Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+    "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/record.json",
+    "sha256": "c3113258b92e19c95315550570807ae04b69d22ac7b24d3477b75b436ca33541"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:31:48.025562+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 244,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    }
+  },
+  "status": "accepted",
+  "reason": "固定addonの非アクセスとentry64射影の前提、shared locationの別名を区別する手順、各一回のAcqRel head RMW、Acquire slot観測、OUTSIDEと通過時のfetch_orを静的メモと公開契約で照合した。初期値から二つのticketの写像とガードを確かめ、最初の観測による復号の順序が指定条件に反する一方、最終マスクは一致することを独立に計算した。固定フェーズの初期値、順序関係、観測の保持、適用範囲を備えるため、静的メモを再利用可とした。",
+  "limits": "固定addon・別名のないentry64、二人各一回、再投入と並行enqueueなし。混在幅、helper、異なるgenerationまたはreuseでは本射影の条件を再検証する。検証器実行なし。",
+  "verification": null,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/832875e8-7be9-4133-90df-1cc7b2cf3899/assets/submission-0001.txt",
+      "sha256": "141e01a5159b2cd0959a4729e98f1f1f7a070915bfeaf390fc1a34bf5d8a16f1"
+    }
+  ]
+}

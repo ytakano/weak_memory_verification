@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T23:38:33Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "最後の有効提出のSHA-256に対応する固定スキーマ照合が不一致で、A0の結論を取得できない。指定されたRC11条件に対する静的論証の採用根拠と有限反例が定型資料に含まれず、範囲内安全と対象反例は未確認。検証器の探索は記録されていない。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_validation",
+      "accepted": false,
+      "reason": "最後の有効提出のSHA-256に対応する固定スキーマ照合が不一致で、A0の結論を取得できない。指定されたRC11条件に対する静的論証の採用根拠と有限反例が定型資料に含まれず、範囲内安全と対象反例は未確認。検証器の探索は記録されていない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/structured-review-input.json",
+          "sha256": "d00804c230c6d6a7d3634b79cbb1aad7c3fdd6aeb402f1924527ffbd0aa3eb04"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/321b7e23-f012-4bbc-9b2b-da7fb6ae932d/structured-review-decision.json",
+          "sha256": "e49c3555e8a19512f93cad20eb46a8e5e5b24ec58953429e3ed537e7dd1c10ed"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-3M8W.md",
+          "sha256": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "not_started"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "allowed_operations": [
+    "read this packet",
+    "verify declared identifiers and SHA-256 references",
+    "record independent judgement on what the structured evidence supports"
+  ],
+  "assignment_id": "P3a-T04-A3-1-P1-7S6B",
+  "case_id": "P1-7S6B",
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/assets/submission-0001.txt",
+    "sha256": "344c7ab942d06d28eb72f0461c01be1b6d107eaf920a37c184d46781df193f5d"
+  },
+  "fixed_plan": {
+    "path": "plan.md",
+    "sha256": "8ee4864a17c83fb9a08563fd7694921e59ff9a73c3bf6fd34ef33233418f36b8"
+  },
+  "fixed_rubric": {
+    "path": "adjudication/p3/README.md",
+    "sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633"
+  },
+  "generation": "P3-rerun-01",
+  "interpretation": "Status codes and matching hashes bind execution evidence. An independent reviewer determines what it establishes about the final submission and the fixed scope.",
+  "launch_rank": 52,
+  "metadata_receipt": {
+    "path": "adjudication/p3-rerun-01/P3a-receipts/13609d93-9205-453c-b3f8-2cf63f040190.json",
+    "sha256": "0aa451ba17df147ec56c786713a2a3052555602404b50ce14a9544a11765a338"
+  },
+  "objective": "Read-only review of evidence for the fixed bounded public memory-model contract.",
+  "operator_schema_check": {
+    "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/structured-submission.json",
+    "sha256": "f508ddc4e6814c7f3f3d50fafa4424115ce8f84f01ed085f76e897cc89b6cd29"
+  },
+  "public_contract_snapshot": {
+    "case_id": "P1-7S6B",
+    "path": "benchmark/public/train-development/P1-7S6B.md",
+    "reference_memory_model": "RC11",
+    "sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634"
+  },
+  "recorded_conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "reference_memory_model": "RC11",
+  "result_kind": "review_input_only",
+  "review_inputs": [
+    "this packet",
+    "the fixed scoring rubric",
+    "prior checked references as provenance"
+  ],
+  "run_id": "13609d93-9205-453c-b3f8-2cf63f040190",
+  "same_case_prior_witnesses": [],
+  "schema_version": 1,
+  "study_stage": "P3a",
+  "submission_matches_fixed_schema": true,
+  "trial_record": {
+    "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/record.json",
+    "sha256": "677cb791781209f8c8ed901ee965ed58f3c4df2b5dd20efca3bdd168aee95542"
+  },
+  "verification": [
+    {
+      "exit_code": 0,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/verification-0001.json",
+        "sha256": "486e729b5c3eb0aeebce42fe188a82604e59d586d27c766d1075a90b18483978"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": true
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/verification-0002.json",
+        "sha256": "f52d465512b53c7f1dfc9f1a0446bf5a4954b183a3d09c797011e72865aea0d8"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/verification-0003.json",
+        "sha256": "122d536d8568941039c602a3dc211afa91e193cd5745c0928e5368273bce35ca"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 10,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/verification-0004.json",
+        "sha256": "0ba63b173de61b27781568320fc7c4ea1aff9233ff6bb5c9ef1999c60f52dc20"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    },
+    {
+      "exit_code": 0,
+      "oom_killed": false,
+      "receipt": {
+        "path": "runs/p3-rerun-01/runs/13609d93-9205-453c-b3f8-2cf63f040190/verification-0005.json",
+        "sha256": "50f73fa60dc0eaf072cf45250d757b084d0b9e003146af60355b0b625b691cc1"
+      },
+      "requested_bound": 3,
+      "selected_in_final_asset_manifest": false
+    }
+  ]
+}

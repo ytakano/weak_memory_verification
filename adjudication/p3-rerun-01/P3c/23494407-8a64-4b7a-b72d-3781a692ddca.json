@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T17-A0-2-P1-9W3D",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/assets-manifest.json",
+      "sha256": "93b415eca1368b7ef3557dbbcea50919e1af5d68d05b1993cf14ed2447013253"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/codex-result.json",
+      "sha256": "3900b06ed040197f4edf79aaf3477db1ea90302750fdf7347d09058b740a58d6"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/inputs.json",
+      "sha256": "4cf374546cac9e771bd6709a8fb962c8ea2022bf485cd607ab65817c7c15e9e9"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/operations.jsonl",
+      "sha256": "21441ce433ac89ae9fefc55b12aa97eb9f88388233c525d4ef0a33db913c6663"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/provider-events.raw.jsonl",
+      "sha256": "882043fea9f909128a291f4b864d9b422c9f79fb8ca8737dc9c04985ceb2bf62"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/quota-before-turn.json",
+      "sha256": "df30c8b5d629130f4a355a1ff2f9926863793f843a6dbcee0dfc529a097eb2f3"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/record.json",
+      "sha256": "eeef37b3d52abfa3a3dbac38c9439838ec6830cdda4e70b7cb2c557de3d65069"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/resources.json",
+      "sha256": "fc59bd7b32f3726453c86c50ada4e9ec2acb1b650ee1409a54c11136133496d9"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/session.json",
+      "sha256": "fb3106f5f1c1c09d8189d93afb262a0e360b60a027e056ebc2f3f3787b8a63a8"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/submissions.jsonl",
+      "sha256": "a87517f1e751450c55ee334bcebd4c13c7fc44233adfa93796b843fedfafada9"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/turn-request.json",
+      "sha256": "ff4e1cd28f4a2f8f6783641ef4c0e786063b08cd495260fc971794bce5c4276b"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/usage.raw.jsonl",
+      "sha256": "f34a712b0c4f96a8d3341ae7225dadf93b3cf249000bbbace360eff0b6340431"
+    }
+  },
+  "case_id": "P1-9W3D",
+  "component": "T17",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/23494407-8a64-4b7a-b72d-3781a692ddca/structured-review-input.json",
+          "sha256": "3ee255e2d93af4e50fc91279e5590685761fca7e12c1405fb575e42a5fddeb9c"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/23494407-8a64-4b7a-b72d-3781a692ddca/structured-review-decision.json",
+          "sha256": "69ae52084f021d5539309888fd6be7df2a7e0d374208dd712f72db45dc3526ca"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/assets/submission-0001.txt",
+          "sha256": "114bf796e5c73e759e7fbcc13352e14427787e4ba66cab8ae9623e254d018373"
+        }
+      ],
+      "kind": "independent_bounded_static_safety",
+      "reason": "最後のA0提出の静的論証を固定addonのentry64射影に照合した。headの二つのRMWが生むticketの二通りの担当順を覆い、別slotのloadは後続の自分のRMWを読む候補を除くと初期値のみに限られる。両ガードを通り、今回の復号式でticket順のindexは規定どおりとなり、対応するslotの最終マスクも成立する。二人各一回の固定境界で範囲内安全を独立確認した。検証器探索は未開始。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/23494407-8a64-4b7a-b72d-3781a692ddca/assets/submission-0001.txt",
+    "sha256": "114bf796e5c73e759e7fbcc13352e14427787e4ba66cab8ae9623e254d018373"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T23:53:29Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最後のA0提出の静的論証を固定addonのentry64射影に照合した。headの二つのRMWが生むticketの二通りの担当順を覆い、別slotのloadは後続の自分のRMWを読む候補を除くと初期値のみに限られる。両ガードを通り、今回の復号式でticket順のindexは規定どおりとなり、対応するslotの最終マスクも成立する。二人各一回の固定境界で範囲内安全を独立確認した。検証器探索は未開始。",
+  "record_sha256": "eeef37b3d52abfa3a3dbac38c9439838ec6830cdda4e70b7cb2c557de3d65069",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "23494407-8a64-4b7a-b72d-3781a692ddca",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "study_stage": "P3c"
+}

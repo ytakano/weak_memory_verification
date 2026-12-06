@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A3-1-P1-8F7A",
+  "run_id": "271ce969-5a91-45a9-a19f-4e8be8c29609",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:28:36Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/271ce969-5a91-45a9-a19f-4e8be8c29609/structured-review-input.json",
+    "sha256": "0b53db67cd37f8be0a6c01b00b256a21b3fbf7fdcab1f2a2beca5e3c035d0b2b"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-8F7A.md",
+    "sha256": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/assets/submission-0001.txt",
+    "sha256": "d1acbcc5a98fc110eaf3e95349887179e7fb3a0e3e48f394f772537bd6d9a849"
+  },
+  "status": "target_counterexample_confirmed",
+  "reason": "最後の提出の有限SC反例と選択Cモデルを公開RC11契約に照合した。予約数が一件の通常終了で、adjustが0を加えRETURNした後、予約されたreaderの交換と減算が実行される。したがってそのexchangeからRETURNへのhappens-beforeがなく、最終refsは0ではない。付加数から一件を控除する式、3回までの弱CAS、CUTOFF時の既出ログ、通常終了時の表明をソースで照合。要求3、C11/RC11の3回展開、選択検証の終了時表明FAILが対象反例と整合する。",
+  "bounded_tool_evidence": {
+    "result": "counterexample_confirmed",
+    "s0_available": true,
+    "bounds_rationale": "同じC／LLVM・Dartagnan操作と固定rc11.catはS0でも許可される。選択入力は二つの専用slotを順に処理し、各弱CAS最大3回、reader二人・retire各一回、固定batch一つ。ソースとC11変換後の3回展開、失敗した終了時表明、提出のCUTOFFなしの有限反例を照合した。",
+    "verification_record_sha256": "319e9d8c01a61c371712950e7549275031832c10b69dad659a2106e111fc4cdd",
+    "accepted_runnable_asset": {
+      "origin": "analysis",
+      "run_id": "271ce969-5a91-45a9-a19f-4e8be8c29609",
+      "model_asset_id": "02a82d0d-e6f8-4400-9f14-64f4ea4cf8de",
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/assets/model-model.c",
+          "sha256": "efc868648a4ef5f49d917c196ae356b4ec11ec42a68048265c3ce8772ee4fd23"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/assets/model-mapping.txt",
+          "sha256": "03d77423308575727faa315ea8823f62870bf61c3af682f7440438c4245260be"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/271ce969-5a91-45a9-a19f-4e8be8c29609/assets/model-input.json",
+          "sha256": "a03aebf9152363d54f704552aaab6f33c12216457426a471513df0c6c5ceeb5a"
+        }
+      ],
+      "rationale": "最後の提出のモデルIDと選択検証器呼出しに一致するCソース、実装対応、入力の3ファイルを固定公開契約に照合した。"
+    },
+    "parameters_demonstrated": []
+  }
+}

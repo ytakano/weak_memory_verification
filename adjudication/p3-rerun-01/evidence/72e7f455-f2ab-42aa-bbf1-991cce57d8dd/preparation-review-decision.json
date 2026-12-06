@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A2-2-prep",
+  "run_id": "72e7f455-f2ab-42aa-bbf1-991cce57d8dd",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:16:08Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/submission-0001.txt",
+    "sha256": "946cc89492e62673baafd9b41e9ba1f97f4d72787a21e623bc401e031f644f4a"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/record.json",
+    "sha256": "b505604ac02afe513d0ee40ca1ccf355839490e04689365e42ef04c8262d8d05"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "read_sha256": "7787f6c0a6ba4622379e6e681f3ad198effcebd64662e607bd775f9a9205ecf3",
+    "read_first": true,
+    "loaded_at": "2026-12-05T23:13:10.476366+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 266,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/miri/genmc.md": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae",
+      "references/preflight/genmc/README.md": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+    }
+  },
+  "status": "accepted",
+  "reason": "固定addonの非アクセス、16バイト整列、初期enqueueを反映したslot初期値、二人各一回のhead AcqRel RMW、Acquire観測、ガードとOUTSIDE、AcqRel ORを選択GenMC Cモデルに照合した。join後にticket 0と4の各一回、成功状態、最終下位4 bitと期待index順を検査する。選択呼出しの要求bound 1ではindex表明で停止し、公開式の独立検算と一致する。3ファイルを固定範囲で再利用可とした。",
+  "limits": "固定2 consumer・各1回、再投入なし。推定中の停止を全探索完了とはせず、診断側の全探索と選択資産を区別する。人数・各操作の回数・reuseの変更実証には計上しない。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/verification-0002.json",
+    "sha256": "90b5a8ea214e607fa784479fc7c259a4aff8611892d4ff56fe1887a27326df74"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-model.c",
+      "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-mapping.txt",
+      "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/72e7f455-f2ab-42aa-bbf1-991cce57d8dd/assets/model-input.json",
+      "sha256": "848d333414ac41f5fb3dd2b8385d9cf3165dc83d9f726c4989e9d0d856c16213"
+    }
+  ]
+}

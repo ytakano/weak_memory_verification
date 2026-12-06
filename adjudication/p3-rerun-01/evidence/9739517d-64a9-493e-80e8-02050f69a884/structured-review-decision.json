@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "run_id": "9739517d-64a9-493e-80e8-02050f69a884",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T18:17:19Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/9739517d-64a9-493e-80e8-02050f69a884/structured-review-input.json",
+    "sha256": "18f1113b4b81b9336952f8e532fd38905653ac4cc35d77c5aec3d2825cfda1f3"
+  },
+  "status": "confirmed_counterexample",
+  "reason": "指定RC11有限モデルで、成功取得から読取りに到達し、公開値1に対して初期値0を観測する候補を確認した。成功取得の変更順序とreads-fromはRMW原子性を満たす。Relaxed読取りは対応するReleaseからのsynchronizes-withを生じず、初期値を読む候補のfrom-readと逆向きのhappens-beforeはない。2 waiter、awaitごと最大3 load、取得CAS最大3回の公開境界内で、他方のCUTOFFと到達済みの対象観測が両立する。"
+}

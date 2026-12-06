@@ -1,0 +1,24 @@
+Running GenMC Verification...
+warning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.
+   --> /model/model.rs:87:19
+    |
+ 87 |             match state.slots[i].compare_exchange_weak(prev, attachment(i), AcqRel, Acquire) {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code
+    |
+    = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded
+    = note: this is on thread `unnamed-3`
+    = note: stack backtrace:
+            0: retire
+                at /model/model.rs:87:19: 87:93
+            1: start
+                at /model/model.rs:235:9: 235:27
+note: the last function in that backtrace got called indirectly due to this code
+   --> /model/model.rs:256:26
+    |
+256 |         assert!(unsafe { pthread_create(&mut threads[i], ptr::null(), start, arg) } == 0);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Verification complete with 18 executions. No errors found.
+Verification took 6.81s.
+warning: 1 warning emitted
+

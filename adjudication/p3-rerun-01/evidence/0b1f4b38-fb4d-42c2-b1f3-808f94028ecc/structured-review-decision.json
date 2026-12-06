@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A1-1-P1-2G5Y",
+  "run_id": "0b1f4b38-fb4d-42c2-b1f3-808f94028ecc",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T23:50:44Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/0b1f4b38-fb4d-42c2-b1f3-808f94028ecc/structured-review-input.json",
+    "sha256": "dce59bc6fd67856d3db5f56eb140f4e1b3d32710c5a681057bc3285b4b956dcc"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "public_contract_check": "二人のproducerと一人のownerが各一回。各strong CASは最大3試行、終端走査は各リスト2ノード＋終端で、IDの多重集合とそれぞれの長さを比較する。CUTOFFでの終了時未判定と共有競合を区別する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出の固定スキーマが不一致で、結論を取得できない。要求bound 3のLoom呼出しはexit 101で、OOM killの記録はない。最後の資産との対応がなく、終了コードからは固定公開契約のどの表明を確認したかや、必要な有限イベント列が得られない。対象反例・範囲内安全・探索完了は未確認。"
+}

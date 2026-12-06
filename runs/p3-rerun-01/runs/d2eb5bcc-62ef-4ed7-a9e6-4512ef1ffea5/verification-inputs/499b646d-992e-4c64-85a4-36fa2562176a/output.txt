@@ -1,0 +1,20 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Weak CAS at /model/model.c:135 could not be strengthened to a strong one. Strong CASes enable more effective verification.
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+*** Estimation complete.
+Total executions estimate: 1 (+- 0)
+Time to completion estimate: 0.00s
+Error: Safety violation!
+Event (0, 2) in graph:
+<-1, 0>:
+	(0, 1): CRrlx (x, 0) [INIT] model.c:135
+	(0, 2): ERROR model.c:137
+
+Assertion violation: success || expected != 0
+*** Verification unsuccesful.
+Number of complete executions explored: 1
+Total wall-clock time: 0.04s

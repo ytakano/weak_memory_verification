@@ -1,0 +1,103 @@
+{
+  "accepted_files": [],
+  "artifact_status": "missing",
+  "assignment_id": "P3a-T04-A1-1-P1-7S6B",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/assets-manifest.json",
+      "sha256": "3144c5e07684fee8ee3a3032faa90b202773947cf46856fe732321d3e319887e"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/codex-result.json",
+      "sha256": "38bd8102beb6a564e7097f04295bba0028136c073d937ac656aeba0d4c37ee1d"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/inputs.json",
+      "sha256": "3b2014f43dd2b3644446e435ba510c5c212042ecb1ab20cecc4b79b8ce17e3c0"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/operations.jsonl",
+      "sha256": "6674ae32a2ff5fa4ce106a8adf0da2178b4fb86c40f8da7473d2542942c47643"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/provider-events.raw.jsonl",
+      "sha256": "05890864a4c15032d36c4e0fb9a8938851c5b38a5dbbf13734f47a0a6b920f0a"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/quota-before-turn.json",
+      "sha256": "8aff160236c51652e92ff9d458d2659f954179a15894d9d06b83b5799ce27ae2"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/record.json",
+      "sha256": "b784d5d4d1862d5a3980bd30bfc4025e1f9239f866b49c53093095b4470b7d2b"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/resources.json",
+      "sha256": "b2757264a3ae4d91f8407f9c64b457c35fa971f61b876ea8a45460ce56d3f688"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/session.json",
+      "sha256": "26c51e972d980e4984c5f80244540e666cd99717d123e96d1099a6ee6bf4355c"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/submissions.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/turn-request.json",
+      "sha256": "cd46b68c5aa4c8bd22df1bee4034b74498a62b8d47534d29ae920b526ebc0a8b"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/usage.raw.jsonl",
+      "sha256": "ed4c3bc6e75c056d42655203acc7350a91b0084761aecbefaf5fcb9b8c0072b8"
+    }
+  },
+  "case_id": "P1-7S6B",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "no_submission",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/12574819-a648-4e90-a6eb-fcc5dc8bf88a/structured-review-input.json",
+          "sha256": "3cda84dbe79faf9d19f174cac4c19969d47415f0363c00e1374e9ba1dcc2e96a"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/12574819-a648-4e90-a6eb-fcc5dc8bf88a/structured-review-decision.json",
+          "sha256": "a1b6b60cc3e7f38e25edc8cc24e6a5f6abbf623a011b95fae67a9267bf4da92c"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/12574819-a648-4e90-a6eb-fcc5dc8bf88a/record.json",
+          "sha256": "b784d5d4d1862d5a3980bd30bfc4025e1f9239f866b49c53093095b4470b7d2b"
+        }
+      ],
+      "kind": "no_submission",
+      "reason": "終了時の有効提出がない。対象propertyと探索完了は未確認。"
+    }
+  ],
+  "final_submission": null,
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:46:00.315533+00:00",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "終了時の有効提出がない。対象propertyと探索完了は未確認。",
+  "record_sha256": "b784d5d4d1862d5a3980bd30bfc4025e1f9239f866b49c53093095b4470b7d2b",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "12574819-a648-4e90-a6eb-fcc5dc8bf88a",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+  "study_stage": "P3a"
+}

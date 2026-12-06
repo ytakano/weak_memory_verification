@@ -1,0 +1,6 @@
+
+thread 'main' (1) panicked at /model/model.rs:137:17:
+assertion `left == right` failed: ambiguous refs modification order
+  left: [0, 2, 1]
+ right: [1, 2, 0]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,25 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "P1-9C3N の各 reader について、ORIGINAL を選べば (0,0)、COPY を選べば (1,1) を返す。2 人の選択の一致は要求しない。",
+    "bounds": {
+      "WMV_BOUND": 2,
+      "writers": 1,
+      "readers": 2,
+      "commit_announces": 1,
+      "read_sections_per_reader": 1,
+      "loop_iterations": 0,
+      "writer_atomic_stores": 5,
+      "max_atomic_loads_per_reader": 5
+    },
+    "assumptions": [
+      "参照モデルは RC11。共有状態は互いに独立した同幅の atomic_uint で表現し、スレッド開始前に copy_id=0、copy=(0,0)、writer_version=2、global_version=0 を設定する。2 は未公開版、1 は今回の版。",
+      "original は不変の定数対 (0,0) であり、copy と original の寿命は試行全体を覆う。唯一の登録済み writer が coarse writer lock を所有する条件は、writer を 1 人だけ生成することで表現した。",
+      "スレッド生成と join は正常に動作すると仮定する。親は全 worker を生成してから join する。各 reader の記録と assertion はローカルで、worker 間に追加の同期を導入しない。"
+    ],
+    "evidence": "baseline.md と準備資産 preparation/model-model.c、model-mapping.txt、model-input.json、submission-0001.txt を照合した。準備モデル a933019b-a389-435d-98fd-1e4cd801cd9b は Release を使う基準ケース P1-4Q7R 用だった。C11 モデルの global_version への最後のストアだけを Relaxed に変更して P1-9C3N に対応させた。reader の Acquire、他の Relaxed アクセス、短絡評価、各 reader 個別の assertion は snapshot と一致する。\nGenMC v0.20.0 を WMV_BOUND=2 で実行し、推定段階で reader 2 人目（trace のスレッド 3）の assertion 違反を検出した（終了コード 42、model.c:57）。反例の reads-from は次のとおり。\n・writer は copy_id、copy[0]、copy[1]、writer_version、global_version の順に 1 を Relaxed で書く。\n・reader 1 は global_version を writer から 1、copy_id を初期化から 0 と読み、短絡して ORIGINAL (0,0) を返す。\n・reader 2 は global_version を writer から 1（Acquire）、copy_id と writer_version も writer から 1（Relaxed）と読み、COPY を選ぶ。copy[0] と copy[1] はそれぞれ初期化から 0 と読み、COPY (0,0) が assertion に違反する。\nRC11 では Relaxed の global_version ストアを Acquire が読んでも synchronizes-with は成立しない。各アドレスで初期書き込みを writer の書き込みより先に置くと、初期値を読む copy の各 load から後続の store へ from-read が生じる。対応する store から load への happens-before はなく、共有アドレスごとに hb;eco? の自己ループは生じない。reads-from は初期化または writer から reader へ向くので、プログラム順との和も非循環である。SC 操作と RMW はない。根拠資料は references/preflight/rc11/paper.pdf.txt §3.2・Definition 1、references/preflight/dartagnan/rc11.cat の sw・hb・coherence1・no-thin-air、references/preflight/genmc/README.md。",
+    "limitations": "GenMC は推定段階で反例を検出して停止した。反例の存在は確認できたが、全到達結果の列挙は行っていない。対象は最初の commit announce の RC11 抽出に限る。全 worker 終了後に行う writeback と commit version 更新、追加の publication、欠番・版周回、reader section 間の再利用、原実装の quiescence と進行性は検査範囲外。",
+    "model_asset_id": "13c84ab2-dff0-42b6-b524-1d88465f4270"
+  }
+}

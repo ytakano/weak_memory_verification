@@ -1,0 +1,55 @@
+{
+  "conclusion": "VIOLATION_FOUND",
+  "evidence_kind": "combined",
+  "property": "各 RETURN(b) には X を初期保有した両 reader の SeqCst slot exchange が happens-before し、RETURN は全体で高々1回。CUTOFF のない完了実行では、RETURN が厳密に1回、refs が0、返還は固定 batch {X,Y,Z} の一括返還となる。CUTOFF でも既出 RETURN の安全性と高々1回を検査し、完了時事後条件を未判定とする。",
+  "bounds": {
+    "case": "P1-8F7A",
+    "reference_model": "RC11",
+    "WMV_BOUND": 3,
+    "reader_threads": 2,
+    "reclaimer_threads": 1,
+    "retire_calls": 1,
+    "initial_readers_per_slot": 1,
+    "slots_in_scan_order": [
+      0,
+      1
+    ],
+    "max_cas_attempts_per_slot": 3,
+    "max_cas_attempts_per_retire": 6,
+    "weak_failure_prefix_pairs": 16,
+    "last_attempt": "第3試行の成功を許可。第3試行の失敗は観測値が0でも CUTOFF。第1・第2試行の失敗で0を観測した場合は次の反復で当該 slot をスキップ。",
+    "cutoff": "途中までの slot の観測・付加を保持し、調整・巻き戻しを行わない。reader の leave は継続する。",
+    "loom_builder": {
+      "max_threads": 4,
+      "max_branches": 1000,
+      "max_permutations": null,
+      "max_duration": null,
+      "preemption_bound": null,
+      "checkpoint_file": null,
+      "expect_explicit_explore": false
+    },
+    "loom_observations": {
+      "completed": 1080510,
+      "cutoff_end_postconditions_undetermined": 429054,
+      "success_on_last_attempt": 340707,
+      "final_failure_observing_zero": 255356,
+      "final_failure_observing_active": 173698,
+      "missing_exchange": 425580,
+      "duplicate_return": 0,
+      "missing_return": 210642,
+      "nonzero_final_refs": 636222,
+      "invalid_batch": 0,
+      "violating": 636222
+    }
+  },
+  "assumptions": [
+    "refs は初期値0の AtomicU64 で、全演算は modulo 2^64。slot は初期 ACTIVE、0 は非参加、各 slot の attachment は相異なる固定値。reader は局所利用を終えてから専用 slot で一度だけ leave する。",
+    "X の新規取得経路は既に閉じている。再参加、detach 後の利用、アドレス再利用、追加 batch は範囲外。RETURN の記録は固定 arena の [X,Y,Z] を含む worker 局所ログで表現する。",
+    "reader の exchange は SeqCst、最初の slot load と失敗時読み出しは Acquire、成功 CAS と全 refs RMW は AcqRel。独立した固定 SC フェーズやフェンスはない。監視は join 完了後に局所ログを回収し、worker 間の追加観測同期は設けない。",
+    "付加成功以外に attachment を書く操作はない。成功前に0を読み込むと再試行しないため、再試行につながる失敗は ACTIVE を読む見かけ上の失敗だけ。各 slot の失敗接頭辞を0〜3で独立に列挙し、接頭辞内では Acquire 読み出し、その後は同じ順序の strong CAS で表現する。",
+    "配布の準備モデルは baseline.md の P1-5L1X 用で `added=count`。指定ケース向けに `added=count.saturating_sub(1)` とし、RMW の旧値が重複しても検査できるよう、完全な候補順序を列挙する観測器に変更した。"
+  ],
+  "evidence": "RC11 反例（全 thread 完了）。E_i を reader i の SeqCst exchange とする。① reader 1 の E_1 が slot 1 の ACTIVE を読み0を書き、減算なしで終了する。② retire は slot 0 の ACTIVE を Acquire load し、2回の見かけ上の失敗で ACTIVE を読んだ後、第3 CAS で slot 0 に付加する。③ retire が slot 1 を Acquire load し、E_1 の0を読む。④ retire は count=1 なので fetch_add(refs,0,AcqRel) で旧値0を読み、RETURN([X,Y,Z]) を記録する。⑤ reader 0 の E_0 が slot 0 の attachment を読み0を書き、fetch_sub(refs,1,AcqRel) で旧値0を読み、refs は 2^64-1 となる。E_1 はその0を読む Acquire に同期する。E_0 から RETURN への hb 経路はなく、終了時 refs も0にならない。rf は直前の書き込み、mo は記載の順に取れる。RC11 の coherence、RMW atomicity、PSC 非循環性、no-thin-air を満たす。\n\n同じ slot 操作で⑤の exchange と減算を④の直前に置くと、減算は旧値0、調整は旧値 2^64-1 を読み、どちらも RETURN を記録しない。よって完了時の厳密に1回も破れる。\n\n完了時の全分類。k を付加成功数、d を調整より mo 上で先行する減算数とする。各 slot の RMW atomicity により付加した slot ごとに1減算で、終了 refs は max(0,k-1)-k (mod 2^64)。調整前の減算の旧値は0または -1 で RETURN 不能。(k,d)=(0,0) は調整だけが RETURN し、両 exchange が各 slot の0を読む Acquire を経由して hb する。(1,0) と (2,1) は調整だけ、(2,0) は調整後の最初の減算だけが RETURN し、いずれも未伝播の付加済み reader の exchange が1個ある。(1,1) と (2,2) は RETURN がない。調整はスキップした slot からのみ exchange を取得し、付加済み reader の exchange はその減算と、同一 refs の連続 AcqRel RMW の sw を経て伝わる。全分岐で RETURN は高々1回で、記録した場合の payload は全3 token。\n\nCUTOFF 例。slot 0 を先に付加し、slot 1 で2回 ACTIVE を読む見かけ上の失敗の後、reader 1 が exchange し、第3 CAS が0を読み失敗する。slot 0 の付加と slot 1 の最終観測は保持され、調整は実行されない。reader 0 が後で減算する場合は旧値0であり、RETURN は発生しない。一般に CUTOFF には先行 slot の高々1減算しかなく、RETURN は発生しない。\n\n観測器は最大3回の refs RMW の候補順序を全て試し、初期値0から旧値・新値がつながる全順序で RETURN の判定が一致することを確認する。2 slot 付加・調整前に1減算の場合、2回の減算はともに旧値0となり順序の候補が複数残り得るが、どの候補でも調整時に hb する exchange は1個だけである。\n\nverify_loom は16組の接頭辞の探索を終え、完了 1080510 訪問、CUTOFF 429054 訪問を計上した。CUTOFF の完了時事後条件は全件未判定。第3試行の成功を slot 単位で 340707 回、第3失敗時の観測値0を 255356 回、ACTIVE を 173698 回記録した。完了訪問のうち exchange の hb 欠落は 425580 件、RETURN 欠落は 210642 件、終了 refs 非零は 636222 件。違反訪問の総数は 636222 件で、重複 RETURN と記録された payload の不一致はいずれも0件。ログの具体例は slot 0 が空、slot 1 を付加した実行で、旧値0を読む add(0) が RETURN し、slot 1 の減算も旧値0を読んだ。欠落例では減算が旧値0、add(0) が旧値 2^64-1 を読み、両方とも RETURN しなかった。終了コード101は探索後の違反検出アサーションによる。予算打切りや OOM の記録はない。",
+  "limitations": "公開 Loom README のとおり Loom は SeqCst アクセスを AcqRel 相当として扱い、一部の load-buffering 実行も探索しない。SeqCst フェンスのサポートは本ケースでは使わない。Loom の訪問数は探索経路の数で、使われなかった失敗接頭辞の選択等による重複を含む。Loom は全 RC11 実行の網羅を保証しない。反例の RC11 許容性と各分岐の分類は、公開の RC11 定義（references/preflight/dartagnan/rc11.cat、references/preflight/rc11/paper.pdf.txt）に沿って独立に確認した。検査対象は指定の有限境界と記号的な一括返還に限る。",
+  "model_asset_id": "e7f7a89e-6744-46d2-9fee-a17d82dd1ae4"
+}

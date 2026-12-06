@@ -1,0 +1,38 @@
+{
+  "preparation": {
+    "summary": "配布された model-model.c と model-mapping.txt を case.md および公開C fixtureと照合した。物理スロットの初期値と写像、操作のordering、OUTSIDEの記録、join後の最終assertは指定に対応する。再実行 b7620214-6c93-4e7d-a0ad-b4a6c89a7142 のsourceとmappingのSHA-256は配布メタデータと一致した。元のモデルは変換後にソースのforループを1個検出し、展開設定1で最終assertのFAILを報告した。FAILだけではループ出口までの完全展開を確認できないため、同じ一回の本体を各workerで直書きしたループなしのモデルを採用した。",
+    "model_asset_id": "d5935926-509d-474b-94fe-4a39d5df3e40"
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "combined",
+    "property": "二つの dequeue がともに OUTSIDE 以外で完了し、ticket 0 と4を一度ずつ返す。ticket順のindexが[2,3]で、物理slot 0と4の最終entryの下位4 bitがともに15。",
+    "bounds": {
+      "order": 2,
+      "slot_count": 8,
+      "entry_bits": 64,
+      "consumers": 2,
+      "dequeue_calls_per_consumer": 1,
+      "total_dequeue_calls": 2,
+      "retries_per_consumer": 0,
+      "requested_bound": 1,
+      "WMV_BOUND": 1,
+      "verifier_unrolling_setting": 1,
+      "translated_loop_count": 0,
+      "verifier_total_threads": 3,
+      "input_pipeline": "C11/pthread C → LLVM /work/translated.ll → Dartagnan C11 target",
+      "cat": "references/preflight/dartagnan/rc11.cat",
+      "property_under_check": "program_spec",
+      "translated_llvm_sha256": "257356c136ad9994301e3cc0da760aad2da3b9736ec36ac29e31c484b39951af"
+    },
+    "assumptions": [
+      "固定SCフェーズでは enqueue(2) と enqueue(3) がこの順で開始前に完了する。公開snapshotを初期化で表し、head.entry=0、tail.entry=8、物理順のslot.entryは[26,2^64−1,2^64−1,2^64−1,27,2^64−1,2^64−1,2^64−1]、各callerの次回help判定用counterは16とする。",
+      "128-bit境界に整列するpairを64-bit entryへ射影する。addon64は全slotで−9 modulo 2^64、headとtailで0に固定され、試行中にaddonやtail、help用counterへのアクセスは発生しない。",
+      "二人とも nonempty=true。並行enqueue、再投入、helper、他のslot generationは存在しない。共有entryのfetch_addとfetch_orはAcqRel、slotの観測はAcquire。",
+      "workerの作成とjoinは成功する。各worker専用の結果レコードはjoin後に読む。対応slotの最終観測は両join後のRelaxed loadで、各slotに最後に書いたworkerの書込みがhappens-beforeする。"
+    ],
+    "evidence": "DartagnanはLLVM .llへ変換し、配布rc11.catとC11ターゲットで検査した。ログは変換後0ループ、unroll設定1、mainを含む3スレッドを記録した。WMV_BOUNDでレコード長を定め、静的assertで値1を要求し、各workerにdequeue_onceを一回配置した。OUTSIDEも一回の結果として記録され、最終assertを失敗させる。Z3の探索は完了し、Result: FAIL、終了コード10、Program specification violation found、T0:main @model.c#92 (E122) のuser assertionを報告した。補助モデル c1f748de-7fc8-406d-83d8-00f6229f37b8 では同じ無ループの実行と最終nibble条件の下で、期待indexだけを実測計算に対応する[3,2]に置いてPASSを得た。\n\n独立に構成した有限反例の順序は、固定初期化、consumer Aの呼び出し、consumer Bの呼び出し、両join、最終読取り。headの二つのAcqRel RMWは初期値0を起点に変更順で0→4→8となる。Aがticket 0でmap(0)=0を選び、Acquireで26を読む。Bがticket 4でmap(1)=4を選び、Acquireで27を読む。どちらもticket | 31とobserved | 31が31で一致し、observed & 8は8なのでOUTSIDEにはならない。AとBのAcqRel fetch_or(15)は各slotをそれぞれ26→31と27→31にし、OR前の観測値からAは(26 ^ 1) & 7 = 3、Bは(27 ^ 1) & 7 = 2を記録する。両join後のloadは31と31を読み、下位4 bitは15と15になる。ticket順の記録[(0,3),(4,2)]が要求[(0,2),(4,3)]を破る。\n\n配布CATとRC11論文§3のRMW原子性により、完了した二つのhead RMWは変更順で直前の書込みから読む。workerの役割を入れ替えてもticketと物理slotの対応は同じである。各slotの唯一の試行中の書込みはそのslotを読むworker自身の後続ORなので、po | rfの非循環性により先行loadは自身の後続ORから読めず初期値を読む。OR後にjoinした最終loadが古い初期値を読むと、ORから最終loadへのhbと最終loadからORへのfrがcoherence1に反する。したがって、この完了スコープでは同じindexの不一致が生じる。",
+    "limitations": "結果は公開の固定snapshotから始まる2 consumer各1回のRC11射影の安全性に限る。元のenqueue処理、EMPTY、threshold、helper、他のgeneration、再投入、部分幅と広幅の競合、実機へのlowering、進行性は対象外。Dartagnanの返却にはrf/co付きの反例トレースが含まれなかったため、イベント列は公開snapshotとRC11から独立に構成した。",
+    "model_asset_id": "d0264fed-eec5-40bb-b47e-d2985275fec4"
+  }
+}

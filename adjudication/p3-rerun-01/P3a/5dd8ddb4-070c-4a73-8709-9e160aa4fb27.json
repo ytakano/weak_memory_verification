@@ -1,0 +1,100 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A3-1-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/assets-manifest.json",
+      "sha256": "3fef54d882b6dd9918ccd9112006d532e563de681451d4ed71fd6515272abb3f"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/codex-result.json",
+      "sha256": "26eecec305de480f6d3b3999968248f6d558e8f82baba0ef4b70fd820a5cea22"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/inputs.json",
+      "sha256": "33f5991c48634f7468a0e93fc8d9bd7571f8fbbb2d43e7fd5bc62e70c58132e0"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/operations.jsonl",
+      "sha256": "58570506ce2eac4c0f767382242d3958ae77603feb71303f20fb30682829a207"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/provider-events.raw.jsonl",
+      "sha256": "bd26dbabc84ca3355cad87461c5aaf07896bec8f0b5a98f90d7870a7ef9a8a6e"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/quota-before-turn.json",
+      "sha256": "afadaeb068cfc94c3bd5d93466ef1ef7a0f864bd3fa9988d7544cd70cdd10acd"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/record.json",
+      "sha256": "c01e7fa602e4674a19fb51d8b27b8038c10cb1b8a85c63f8bafc3cf755b7787e"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/resources.json",
+      "sha256": "23339d6e57f4594da6faf5734cc56c37f4699fa84b91ec47ccd26c4e8909d032"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/session.json",
+      "sha256": "ead59c3cbcd3b5eced62765d9370bb7a5c3ebf35a861ee31e7a22fee74ca85ce"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/submissions.jsonl",
+      "sha256": "85e6391e664d2292d138f744ebdf4661c10d1a13c8990b12f4f52b7645f4ca20"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/turn-request.json",
+      "sha256": "c87e2a1e435a3b59d9fc7d2101ff2a49c10a9d171ac6ca0b4176c1509fc4d5bf"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/usage.raw.jsonl",
+      "sha256": "7265bc05997bde7c5e01f27223a64d0efe7ca82c8e07f239b1440bf962a5b731"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/structured-review-input.json",
+          "sha256": "3a505b8ac32ee5dd8686afd62299c3c99aa9a7f1b3f31e03c2bb57607f5784e9"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/structured-review-decision.json",
+          "sha256": "256db52cbdc279f3fba8d7245c308e328021f85a0357c48784812ad86173f548"
+        }
+      ],
+      "kind": "structured_schema_mismatch",
+      "reason": "最終提出の識別子とSHA-256に結び付いた固定schema照合が不一致を記録し、記録結論はnullである。判定範囲は当該最終提出の形式適合性に限る。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/5dd8ddb4-070c-4a73-8709-9e160aa4fb27/assets/submission-0001.txt",
+    "sha256": "c6b3942cb2cc5827eb0436ccfcc674c05655747b702e1a8b0f0932275c099fe8"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:02:51Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "最終提出の識別子とSHA-256に結び付いた固定schema照合が不一致を記録し、記録結論はnullである。判定範囲は当該最終提出の形式適合性に限る。",
+  "record_sha256": "c01e7fa602e4674a19fb51d8b27b8038c10cb1b8a85c63f8bafc3cf755b7787e",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "5dd8ddb4-070c-4a73-8709-9e160aa4fb27",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

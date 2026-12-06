@@ -1,0 +1,7 @@
+Loom shared-access race pass completed
+
+thread 'main' (1) panicked at /model/model.rs:151:9:
+assertion `left == right` failed: local length/local_len: Observation { ends: [Done, Done, Done], remote_head: 0, remote_tag: 0, local: Local { head: 2, len: 3 }, lists: Some((Walk { counts: [0, 0], len: 0, tail: 0 }, Walk { counts: [1, 1], len: 2, tail: 0 })) }
+  left: 2
+ right: 3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,47 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T21:10:00Z",
+  "inspection_scope": "content_review",
+  "reason": "最後の提出のイベント関係を、二人のwaiter、各awaitと取得CAS最大3回の固定RC11契約に照合した。両取得CASは変更順の直前のRelease解放から読んで各一回成功する。取得とpollingはRelaxedのため、ownerのpayload書込みは到達した読取りにhappens-beforeせず、初期値を読むfrom-readが整合性を破らない。tail、next、readyの順序、RMW原子性、sbとreads-fromの非巡回性を確認した。打切りなしで初回取得後の監視値が条件に違反し、提出の静的反例を採用した。",
+  "artifact_status": "accepted",
+  "conclusion": "VIOLATION_FOUND",
+  "evidence": [
+    {
+      "kind": "independent_bounded_rc11_counterexample",
+      "accepted": true,
+      "reason": "最後の提出のイベント関係を、二人のwaiter、各awaitと取得CAS最大3回の固定RC11契約に照合した。両取得CASは変更順の直前のRelease解放から読んで各一回成功する。取得とpollingはRelaxedのため、ownerのpayload書込みは到達した読取りにhappens-beforeせず、初期値を読むfrom-readが整合性を破らない。tail、next、readyの順序、RMW原子性、sbとreads-fromの非巡回性を確認した。打切りなしで初回取得後の監視値が条件に違反し、提出の静的反例を採用した。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/20714db8-7f9e-4260-9675-6b4549cb9e24/structured-review-input.json",
+          "sha256": "b99c080418a4aa167e22f535498463d936ce262f50bb75e29ece7e7850f3c16c"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/20714db8-7f9e-4260-9675-6b4549cb9e24/structured-review-decision.json",
+          "sha256": "0bbdfb87f8eda11d3d03fca9d33231ef3558567394e2f4ab215f405203caa575"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/20714db8-7f9e-4260-9675-6b4549cb9e24/assets/submission-0001.txt",
+          "sha256": "7040bb8ff6d8bee7d1f51e693fa3969d3d5172985d17398a02ef20a4c30a39c9"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": true,
+    "in_scope_safety_confirmed": false,
+    "findings": [
+      {
+        "root_cause": "relaxed_acquisition_lacks_synchronization_with_the_prior_unlock",
+        "confirmed": true,
+        "target_property": true
+      }
+    ],
+    "exploration_status": "not_started"
+  }
+}

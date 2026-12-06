@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "scope": "local offline distribution fixtures",
+  "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+  "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2",
+  "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+  "staging_code": {
+    "path": "runner/p3_rerun_inputs.py",
+    "sha256": "4b1ad4efdab77c557db40f7205ff3f680221e9dc57f1d081b46764f94782dfed"
+  },
+  "input_broker": {
+    "path": "environment/p2-isolation/trial.py",
+    "sha256": "f7872117443e35133b6c33667b8741fdbc75f07069bb21f4da557b5f2e7ddb24"
+  },
+  "fixed_public_files_verified": {
+    "benchmark/public/train-development/P1-2Z4H.md": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+    "benchmark/public/train-development/P1-7S6B.md": "488cd055b1a951b185f65db36a8358a3b9758c67bf5aef32e8372da4b88a2634",
+    "benchmark/public/train-development/P1-4Q7R.md": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+    "benchmark/public/train-development/P1-9C3N.md": "e90137d1481f34c17343883d12e12fe0bb80c5286fba4daa9cd280f09bdbd788",
+    "benchmark/public/train-development/P1-5V2F.md": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+    "benchmark/public/train-development/P1-8A9J.md": "27fcc069024e70f355d97831bce93c0206442d4b755ef772eb4fcba14e77e6b1",
+    "benchmark/public/train-development/P1-2G5Y.md": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+    "benchmark/public/train-development/P1-3M8W.md": "a11f4f27503accae515b7986d6b04e2be018ccd2cf0fef6eb8f69a424b56e6bd",
+    "benchmark/public/train-development/P1-5L1X.md": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+    "benchmark/public/train-development/P1-8F7A.md": "455c038aa4121500107e30c7c67987d903464bc78649d3c9cad9e3d0804a3fc3",
+    "benchmark/public/train-development/P1-6N4T.md": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+    "benchmark/public/train-development/P1-9W3D.md": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+    "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+    "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+    "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+    "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+    "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+    "benchmark/public/memory-model/litmus.c": "cb9af14c5a2a6957adf5485f2ba2236e7a62ae864b38b43f7de6845a22cf10f9",
+    "benchmark/public/memory-model/rust/Cargo.lock": "6b9f76b4a0766d6c559b71a1f81cfcea0c16cd3bd5a0dfe995a5678c3add67fb",
+    "benchmark/public/memory-model/rust/Cargo.toml": "8849f93a98faae2b42f3fec9bfd8e44c674e0f2dfc7c013e64f0e38619c0a534",
+    "benchmark/public/memory-model/rust/litmus.rs": "02a82fb13fffff965c2c3a4ebde3890cef4c74b6f5839a95ac5251c4a4b4f537",
+    "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74",
+    "references/preflight/loom/model.rs.txt": "035840da0ada949d4457032a8437eb1e1d21616e88e81ceee0b36d47e6961593",
+    "references/preflight/miri/genmc.md": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae",
+    "references/preflight/genmc/README.md": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7",
+    "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+  },
+  "derived_outputs": {
+    "converter": "pdftotext version 24.02.0",
+    "sha256": {
+      "references/preflight/rc11/paper.pdf.txt": "208995d6a20c80baf5dfe6ef72a9f9d083b0078c3701245b26bdb720dd8a12a2"
+    }
+  },
+  "stages": {
+    "P3a": {
+      "assignment_sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+      "split": "train",
+      "skill_condition": "S0",
+      "counts": {
+        "preparation": 24,
+        "analysis": 48
+      },
+      "staged": 72,
+      "ordinals_verified": {
+        "1": "P3a-T05-A0-2-prep",
+        "24": "P3a-T04-A2-2-prep",
+        "25": "P3a-T05-A1-2-P1-4Q7R",
+        "72": "P3a-T05-A3-1-P1-4Q7R"
+      },
+      "registered_parent_allocations": 24,
+      "analysis_with_fixture_asset": 24,
+      "analysis_without_asset": 24
+    },
+    "P3c": {
+      "assignment_sha256": "2a0d4aebd673f7d9305b215c79c3ff21b804c66d84655cd37fa4a70957c020c4",
+      "split": "development",
+      "skill_condition": "S1",
+      "counts": {
+        "preparation": 24,
+        "analysis": 48
+      },
+      "staged": 72,
+      "ordinals_verified": {
+        "1": "P3c-T10-A3-1-prep",
+        "24": "P3c-T17-A2-2-prep",
+        "25": "P3c-T17-A3-1-P1-6N4T",
+        "72": "P3c-T12-A2-1-P1-5L1X"
+      },
+      "registered_parent_allocations": 24,
+      "analysis_with_fixture_asset": 24,
+      "analysis_without_asset": 24
+    }
+  },
+  "denial_checks": [
+    "S0 supplied skill manifest",
+    "preparation supplied inherited asset",
+    "invalid asset basename: ../escape",
+    "invalid asset basename: nested/model.c",
+    "assignment case differs from registered assignment",
+    "public files differ from registered allowlist",
+    "S1 missing skill manifest",
+    "S1 incorrect method entry path",
+    "S1 incorrect method entry version",
+    "S1 incorrect method entry references",
+    "S1 skill path names another method",
+    "S1 release from a different generation",
+    "changed registered assignment digest",
+    "S1 filesystem skill bytes differ from registered digest",
+    "S1 filesystem skill is a symbolic link"
+  ],
+  "status": "verified_local_fixtures",
+  "pending": [
+    "hx90 isolation and host conversion",
+    "P3c independently released skill bytes",
+    "live approved preparation asset receipts"
+  ],
+  "skill_fixture": "Synthetic new-generation skill bytes for all four methods, with v2 for one fixture. Complete actual released bytes remain pending.",
+  "legacy_public_tests": {
+    "runner.test_p3_run.PilotTest.test_frozen_allocations_bind_one_preparation_to_two_distinct_analyses": "passed",
+    "runner.test_p3_run.PilotTest.test_public_s0_and_synthetic_s1_isolation_and_skill_binding": "passed"
+  }
+}

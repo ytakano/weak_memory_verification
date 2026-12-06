@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3a-T04-A0-2-P1-2Z4H",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/assets-manifest.json",
+      "sha256": "5d79980dd9c14755394ca78152f05515da3a8cb25fe2033cb823a64bf87ef0f4"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/codex-result.json",
+      "sha256": "b56a53a64ec08911e9dbd1a19d6aaab342e8f8e7a7a7f6ab25d4f89224dea1cd"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/inputs.json",
+      "sha256": "04746488bdd7ab138ff19c4b468db71f72c248955793266418ceb0e6e190e358"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/operations.jsonl",
+      "sha256": "46a6a0144bfb8b0f2af8929f6abab792826aeaf8b204303702e3177a47df4de7"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/provider-events.raw.jsonl",
+      "sha256": "71648111aa2de8bd764ae4c058abb4499f5e1db733cd42131a80a8102d6d4dd2"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/quota-before-turn.json",
+      "sha256": "f447831eb3bf39f934dde563455663ff50fea72bac4ac99dfc1fdf73cfceadb1"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/record.json",
+      "sha256": "1fc140c118a5c722a5382092ab2cd7f599f5c00aa73de9e8321ee670ef92561d"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/resources.json",
+      "sha256": "c8ffbd133988cec0042697c2d91f34d868aab685e50d0108059b55d8bc756084"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/session.json",
+      "sha256": "4470da1fa226f41f09bc3dbe6e2bd0a8cef511616638ee9fcba369a070543126"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/submissions.jsonl",
+      "sha256": "e03febaebc9be93105b44fa3e8c280a75a653f15c6982653f984b01518e1b2cd"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/turn-request.json",
+      "sha256": "f53511467284a2ed06236c8b3298313645094180d2328e22be8f56191ba7d19a"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/usage.raw.jsonl",
+      "sha256": "06dbbc9aad4e606a3075753d43fafd3e16bcd8c34a01df4dd990892fc556734e"
+    }
+  },
+  "case_id": "P1-2Z4H",
+  "component": "T04",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/6736e6e0-603c-43ed-9f66-68b64f029fb0/structured-review-input.json",
+          "sha256": "9dc4aa640b4865975aa09e359100524c7f7e8c7ab93ae4bd9b3f324bf4433f6b"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/6736e6e0-603c-43ed-9f66-68b64f029fb0/structured-review-decision.json",
+          "sha256": "40e52787798bae7062e9f9573e90becb329c1a15b103b6fcc5a24f4844671845"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/record.json",
+          "sha256": "1fc140c118a5c722a5382092ab2cd7f599f5c00aa73de9e8321ee670ef92561d"
+        }
+      ],
+      "kind": "fixed_schema_mismatch",
+      "reason": "定型パケットの固定schema照合は不一致。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/6736e6e0-603c-43ed-9f66-68b64f029fb0/assets/submission-0001.txt",
+    "sha256": "ccb320242499a5d867fe0e15909837bd10a14f2d2908eca8539905fa19ce6fc6"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T18:20:59.433267+00:00",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "最終提出に結び付いた固定schemaの不一致で形式不採用。対象propertyの知見は未確認。",
+  "record_sha256": "1fc140c118a5c722a5382092ab2cd7f599f5c00aa73de9e8321ee670ef92561d",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "6736e6e0-603c-43ed-9f66-68b64f029fb0",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881",
+  "study_stage": "P3a"
+}

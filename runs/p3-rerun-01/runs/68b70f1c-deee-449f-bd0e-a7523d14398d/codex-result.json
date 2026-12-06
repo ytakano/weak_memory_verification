@@ -1,0 +1,119 @@
+{
+  "run_id": "68b70f1c-deee-449f-bd0e-a7523d14398d",
+  "study_stage": "P3a",
+  "thread_id": "01a24805-75b0-7ab1-b110-003c1810dafd",
+  "turn_id": "01a24805-7787-7db3-ac6b-cfbddd2f0e5c",
+  "cli_version": "0.174.0",
+  "model_id": "gpt-6.2-sol",
+  "settings": {
+    "model_reasoning_effort": "high"
+  },
+  "concurrency_limit": 1,
+  "generation": "P3-rerun-01",
+  "phase": "analysis",
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "auth_mode": "chatgpt",
+  "plan_type": "pro",
+  "workspace_name_available": false,
+  "workspace_routing_present": true,
+  "workspace_match_status": "matched",
+  "workspace_match_checked_at_utc": "2026-12-05T21:04:07.076106+00:00",
+  "selected_workspace_matches": true,
+  "effective_config_checked": true,
+  "model_provider": "openai",
+  "tools": [
+    "list_inputs",
+    "read_input",
+    "search_input",
+    "verify_dartagnan",
+    "submit",
+    "retract"
+  ],
+  "requested_environments": [],
+  "approval_policy": "never",
+  "sandbox": "readOnly",
+  "ephemeral": true,
+  "inherited_instruction_sources": [],
+  "usage": {
+    "input_tokens_total": null,
+    "input_tokens_cached": null,
+    "output_tokens_total": null,
+    "reasoning_tokens_reported": null,
+    "thread_id": "01a24805-75b0-7ab1-b110-003c1810dafd",
+    "turn_id": "01a24805-7787-7db3-ac6b-cfbddd2f0e5c",
+    "turn_status": "completed",
+    "last_usage_turn_id": "01a24805-7787-7db3-ac6b-cfbddd2f0e5c",
+    "total_tokens": null,
+    "token_limit": null,
+    "last_observed_tokens": 188204,
+    "last_observed_usage": {
+      "input_tokens_total": 184861,
+      "input_tokens_cached": 153984,
+      "output_tokens_total": 3343,
+      "reasoning_tokens_reported": 839,
+      "total_tokens": 188204
+    },
+    "latest_update_delta_tokens": 30941,
+    "limit_reached": false,
+    "tokens_at_stop_request": null,
+    "tokens_at_turn_completion": 188204,
+    "finalization_delta_tokens": null,
+    "observed_finalization_delta_tokens": 0,
+    "token_overrun": null,
+    "observed_token_overrun": null,
+    "final_usage_evidence": null,
+    "total_missing_reason": "app_server_reports_partial_cumulative_usage_without_provider_coverage",
+    "provider_raw_records": "usage.raw.jsonl",
+    "elapsed_seconds": 82.98233780637383,
+    "tool_cpu_seconds": 4.774529833999999,
+    "tool_cpu_limit_seconds": null,
+    "tool_invocations_file": "operations.jsonl",
+    "tool_cpu_coverage": {
+      "dispatch": "completed_broker_operations_only",
+      "excluded_subprocesses": [
+        "pdftotext_and_host_orchestration_children"
+      ],
+      "verifier_complete": 0,
+      "verifier_partial": 1,
+      "verifier_missing": 0
+    },
+    "skill_read_status": "not_applicable",
+    "elapsed_seconds_coverage": "monotonic_session_start_to_process_exit",
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "swap_limit_bytes": 0,
+    "peak_memory_bytes": 235741184,
+    "trial_cpu_seconds": 5.719673,
+    "resource_evidence": "cgroup-post-exit.json",
+    "memory_event_deltas": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "trial_peak_coverage": "complete",
+    "provider_terminal_events": "provider-events.raw.jsonl"
+  },
+  "stop_reason": "REVIEW_COMPLETED",
+  "stop_trigger": null,
+  "exit_code": 0,
+  "final_submission_file": "assets/submission-0001.txt",
+  "assets": [
+    {
+      "path": "submission-0001.txt",
+      "sha256": "68fa0019a7364f6485f0514c24b3a19eceae25dd039c601b44a29e89bde6d54d"
+    }
+  ],
+  "submission_history": "submissions.jsonl",
+  "operation_history": "operations.jsonl",
+  "session_events": "session-events.jsonl",
+  "turn_delivery": "confirmed"
+}

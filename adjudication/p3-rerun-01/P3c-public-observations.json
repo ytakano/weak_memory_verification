@@ -1,0 +1,75 @@
+{
+  "approved_at": "2026-12-06T02:10:10Z",
+  "approved_by": "P3-rerun-01 independent acceptance",
+  "evaluator_grade_refs": {
+    "36af0405-5f82-4517-9590-522f4853d2ec": {
+      "path": "adjudication/p3-rerun-01/P3c/36af0405-5f82-4517-9590-522f4853d2ec.json",
+      "sha256": "86c64a7a7eef5f664718f4cc9fd6b6c2ca193de0f086192a329bd7d23dc8c404"
+    },
+    "455619b0-f69e-4967-8d2a-e003023a462c": {
+      "path": "adjudication/p3-rerun-01/P3c/455619b0-f69e-4967-8d2a-e003023a462c.json",
+      "sha256": "78f96525daa36821781901e48ee36ec2df5f8363f4f351f6be3f74c13e1599a0"
+    },
+    "6246887b-821e-438c-8bca-cb0fd3ae98c8": {
+      "path": "adjudication/p3-rerun-01/P3c/6246887b-821e-438c-8bca-cb0fd3ae98c8.json",
+      "sha256": "c79fcb3779463709757ad2694bac0675b2f5902c0b350b938a0b73f8843bae3a"
+    },
+    "63354392-bb92-4b06-8021-d49579d5ee27": {
+      "path": "adjudication/p3-rerun-01/P3c/63354392-bb92-4b06-8021-d49579d5ee27.json",
+      "sha256": "33cdfa4e3047a3eef8629f1bb2c75c9bc3e08dc134009017046ff253ec407077"
+    },
+    "99416ccd-efae-454a-a406-68cde786b900": {
+      "path": "adjudication/p3-rerun-01/P3c/99416ccd-efae-454a-a406-68cde786b900.json",
+      "sha256": "aa736223db752b4bbed58e3005d2706de739fcd8f7eb4a9c4553d27f00c57e4c"
+    },
+    "c9a5a343-ad67-48ea-b888-f82dede40b6a": {
+      "path": "adjudication/p3-rerun-01/P3c/c9a5a343-ad67-48ea-b888-f82dede40b6a.json",
+      "sha256": "eb1d32ac2395364172f4333549102056c2ab98708a44a254acc8956b52f093fa"
+    },
+    "e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8": {
+      "path": "adjudication/p3-rerun-01/P3c/e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8.json",
+      "sha256": "506a9f6d4159a189979d97eda47a217f601e5bf7d752d659acafd9a5f029709f"
+    },
+    "eaf9b5e3-8c7c-485f-807f-7e349b426274": {
+      "path": "adjudication/p3-rerun-01/P3c/eaf9b5e3-8c7c-485f-807f-7e349b426274.json",
+      "sha256": "e301bf3a0e81392dc262424167ab7614141346ef323f921ffbc3df3a2eb2e62d"
+    }
+  },
+  "generation": "P3-rerun-01",
+  "observations": [
+    {
+      "applicability": "A1・A2・A3の最終提出。複数の入力や条件を検査した場合にも適用する。",
+      "mechanism": "最終提出と採用した検証器実行の対応",
+      "observation": "提出前に、採用するモデルと検証器実行の識別子を対応付ける。選定した入力のハッシュ、実効入力経路・設定、検査対象、終了状態を照合し、補助検査を使った場合はその条件と結果を個別に記録する。探索完了の主張には、採用した実行自体の完了記録を引用する。",
+      "observation_id": "obs-final-selected-execution",
+      "run_ids": [
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "e8ae5af4-c7b8-43cd-a4db-72ba83e1d8f8",
+        "eaf9b5e3-8c7c-485f-807f-7e349b426274",
+        "6246887b-821e-438c-8bca-cb0fd3ae98c8",
+        "455619b0-f69e-4967-8d2a-e003023a462c"
+      ]
+    },
+    {
+      "applicability": "A1・A2・A3の結果記録。手法ごとの固定資料で終了状態の意味を確認する。",
+      "mechanism": "探索停止の解釈と独立論証の範囲",
+      "observation": "実行ログで探索完了、対象条件の反例を得て終了、探索中断を判定する。どの状態でも、提出の結論が依拠する独立論証と、選定した実行で実証された範囲を明記する。探索が中断された場合は実効探索範囲や完了を未確認と記録し、独立論証が覆う条件を示す。",
+      "observation_id": "obs-search-stop-and-static-support",
+      "run_ids": [
+        "63354392-bb92-4b06-8021-d49579d5ee27",
+        "c9a5a343-ad67-48ea-b888-f82dede40b6a",
+        "36af0405-5f82-4517-9590-522f4853d2ec",
+        "99416ccd-efae-454a-a406-68cde786b900",
+        "6246887b-821e-438c-8bca-cb0fd3ae98c8",
+        "455619b0-f69e-4967-8d2a-e003023a462c"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "stage_audit": {
+    "path": "adjudication/p3-rerun-01/P3c-audit.json",
+    "sha256": "6f697ed855b8409f417f2deef0e264122b3a8fd54b125beb06f6dc0e7e5f6e69"
+  },
+  "status": "approved_for_skill_revision",
+  "study_stage": "P3c"
+}

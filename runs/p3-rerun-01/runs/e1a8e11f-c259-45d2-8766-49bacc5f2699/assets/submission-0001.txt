@@ -1,0 +1,26 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "独立した各 reader の一回の read section について、ORIGINAL を選択した場合は (0,0)、COPY を選択した場合は (1,1) を返す。reader 間の選択の一致は要求しない。",
+    "bounds": {
+      "WMV_BOUND": 2,
+      "bound_unit": "reader の人数",
+      "writers": 1,
+      "readers": 2,
+      "read_sections_per_reader": 1,
+      "branch_evaluations_per_reader": 1,
+      "commit_announces": 1,
+      "loops": 0
+    },
+    "assumptions": [
+      "case.md の RC11 抽出を対象とする。共有状態は同幅の atomic で、copy_id、copy[0]、copy[1]、global_version は 0、writer_version は 2 に全 worker の開始前に初期化する。",
+      "coarse writer lock の唯一の所有者がコピーを構築するため、C モデルでは lock 操作を省略した。初期化後の各共有位置への書込みは、この writer による一回の書込みだけである。",
+      "original は不変の (0,0) で、copy と original は試行全体で有効である。各 reader は独立したローカル観測値を検査する。",
+      "pthread_create と pthread_join は成功する。main は全 worker を開始してから join し、worker 間に追加の同期を設けない。"
+    ],
+    "evidence": "配布された C ソースと mapping を case.md と照合し、初期値、writer の操作順とメモリ順序、reader の短絡条件とコピーの読出し順、reader ごとのアサーションの対応を確認した。同じソースと mapping を WMV_BOUND=2 で GenMC v0.20.0（LLVM 19.1.1）に渡して再検査した。両方の SHA-256 は preparation/model-input.json と一致した。検査は終了コード 0 で完了し、完全実行 6 件を探索してアサーション違反はなかった。RC11 の静的検査では、local=0 のとき、無条件の copy_id 読出しの結果にかかわらず短絡して ORIGINAL の (0,0) を返す。local=1 のとき、global_version の Acquire 読出しは唯一の版 1 の Release 書込みから reads-from し、両者の間に synchronizes-with が成立する。writer 内の順序と reader 内の順序を合わせると、copy_id、writer_version、および実行される copy の各読出しに対し、同じ位置への版 1 の書込みが happens-before する。初期書込みは modification order で版 1 の書込みより前にあり、初期値を読むと読出しから版 1 の書込みへの from-read 辺が生じる。これは逆向きの happens-before 辺と合わせて hb;eco? の非反射性に反する。このため link=1、writer_version=1 で COPY を選び、両要素とも 1 を読む。この議論は各 reader に独立に適用できる。参照資料は Lahav ほか『Repairing Sequential Consistency in C/C++11』§3.2、Definition 1（https://doi.org/10.1145/3062341.3062352）および配布資料 references/preflight/dartagnan/rc11.cat の coherence1。",
+    "limitations": "検査は writer 1 人、reader 2 人、最初の commit announce 1 回の RC11 抽出に限定した。追加 publication、欠番や版周回、reader section 間の再利用、全 worker の終了後に行う writeback と commit version 更新、原実装の quiescence と進行性は検査範囲外である。",
+    "model_asset_id": "12d1b2d1-8a1f-4957-89e0-5c0296a6956f"
+  }
+}

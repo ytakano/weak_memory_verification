@@ -1,0 +1,108 @@
+{
+  "model_asset_id": "4e4e2dee-363b-43f1-9e56-1dd41b1246f7",
+  "source_name": "model.rs",
+  "source_sha256": "053c99fa55ccdf446e850c0b247935faf0714bc7c0ede9d2f96771d84ccae660",
+  "mapping_sha256": "418572aa2769a009b3b3aaac0cb5416151a823f3b032e7edc7515c39b2f83331",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "053c99fa55ccdf446e850c0b247935faf0714bc7c0ede9d2f96771d84ccae660",
+    "mapping.txt": "418572aa2769a009b3b3aaac0cb5416151a823f3b032e7edc7515c39b2f83331",
+    "input.json": "74720e46efe7a84ace586fb82c0580b2f299fde5851edf46a15766667185aa56"
+  },
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 0.2256904784590006,
+  "elapsed_seconds_at_last_sample": 0.017343774437904358,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 0.011533,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 7307264,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 7307264,
+    "memory.current": 7307264,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 45341,
+      "user_usec": 20699,
+      "system_usec": 24642,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 4640768,
+    "memory.current": 667648,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33808,
+      "user_usec": 17387,
+      "system_usec": 16421,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 1,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "63b5adb5-3f81-4198-a363-7091d5079529",
+  "log": "Running GenMC Verification...\nwarning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.\n  --> /model/model.rs:11:8\n   |\n11 |     if slot.compare_exchange_weak(1, 2, Ordering::AcqRel, Ordering::Acquire) == Err(1) {\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code\n   |\n   = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded\n\nVerification complete with 1 executions. No errors found.\nVerification took 0.01s.\nwarning: 1 warning emitted\n\n",
+  "output_sha256": "8ad9dc85952b1e6f1f4c78a843c1503edbc90dfe0ffba8a329ac1c4b0e2daf76",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp263b5adb53f814198a3637091d5079529.slice/docker-e93445028e2961f971e53e14cf2b1b050b9fa94638beb635a4204dc8b1d9cf7d.scope",
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false,
+    "/control": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+  "input_route": "Rust model through Miri-GenMC"
+}

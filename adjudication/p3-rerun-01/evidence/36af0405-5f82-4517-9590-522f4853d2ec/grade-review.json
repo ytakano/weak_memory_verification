@@ -1,0 +1,41 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T01:07:13Z",
+  "inspection_scope": "content_review",
+  "reason": "固定1 batch・2 reader・各slot最大3回の弱CASについて、成功CASとexchangeのRMW読取り元、通常の未付加slotのゼロを読むAcquire、refsの法2^64更新と隣接RMWの同期を最終提出で確認。通常終了では最後のrefs更新が一回だけ一括返還を記録し、両readerの交換がそれに先行する。打切りでは付加済みが最大1件で返還なし、通常終了事後条件は未判定。静的RC11論証で範囲内安全を採用。提出に選定済み検証器証拠がなく、記録された実行は終了コード137のためLoomの完了・境界実証は未確認。",
+  "artifact_status": "accepted",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evidence": [
+    {
+      "kind": "static_rc11_scope_review",
+      "accepted": true,
+      "reason": "固定1 batch・2 reader・各slot最大3回の弱CASについて、成功CASとexchangeのRMW読取り元、通常の未付加slotのゼロを読むAcquire、refsの法2^64更新と隣接RMWの同期を最終提出で確認。通常終了では最後のrefs更新が一回だけ一括返還を記録し、両readerの交換がそれに先行する。打切りでは付加済みが最大1件で返還なし、通常終了事後条件は未判定。静的RC11論証で範囲内安全を採用。提出に選定済み検証器証拠がなく、記録された実行は終了コード137のためLoomの完了・境界実証は未確認。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/36af0405-5f82-4517-9590-522f4853d2ec/structured-review-input.json",
+          "sha256": "aca3999618e967fa629259ba0900a6e548d48261871b6fab12cd424a5259cbc2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/36af0405-5f82-4517-9590-522f4853d2ec/structured-review-decision.json",
+          "sha256": "4ae9fe02ada2a9b75c67820b63421a316ea7f9fe05dee0e57aa1f84c1340d321"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/assets/submission-0002.txt",
+          "sha256": "3d271b71cb2f629c776ec20085a21942a6124cbe8d8204ea1085a853d782e41d"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": true,
+    "findings": [],
+    "exploration_status": "unverified"
+  }
+}

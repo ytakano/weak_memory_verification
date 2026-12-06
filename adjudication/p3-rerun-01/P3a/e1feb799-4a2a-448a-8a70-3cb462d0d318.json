@@ -1,0 +1,141 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3a-T05-A1-2-P1-4Q7R",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/assets-manifest.json",
+      "sha256": "647b7b81c2c0582560808faae9b759ff716cb725fb6f3b304227d85e00ecdf18"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/codex-result.json",
+      "sha256": "40a807209a2e2071d8695a07dcf4d0a77b5ce89c7940dc5e482597e54a77f0d7"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/inputs.json",
+      "sha256": "eca6d423aee6f49b181b4d8cb68acd3ab73c102b49aa332adbdaee37368036e4"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/operations.jsonl",
+      "sha256": "103d20fcb7bde3cf951c148970755b6a675e697e232d377a83693774a413ddf1"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/provider-events.raw.jsonl",
+      "sha256": "aae1f15e95d7c21c6f05fc487a8888b6482bda642d1faf4cbee17e08c7325da4"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/quota-before-turn.json",
+      "sha256": "26667041e436f53dda815cfa6ddc3b87a36c4714ed1501c2210a1f69f21e60b6"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/record.json",
+      "sha256": "fb2b6449c7d7ebf76d177de93d8bbb79f70a96387543fe4f819bd2a7e55344e9"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/resources.json",
+      "sha256": "25a810305bbcdf286bab700f865f68c88607b405eebb95202be77f364bf1bc86"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/session.json",
+      "sha256": "ad331c63d6bc5f4f75b5adbb767ace68ca6059d91765f71afb0d7f7c0ceb44d9"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/submissions.jsonl",
+      "sha256": "e9eadffdf06bd523adb505a8493a646d732f49c865ab9c8fa1a2289222171ef6"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/turn-request.json",
+      "sha256": "5d8ce163385361c42ef6a9e83e8c76a660d3db6dd72258d6e5719c99df717fb4"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/usage.raw.jsonl",
+      "sha256": "0b08288680f7e3bdffa6305140ef37f5786769e9f82fcadfeb683dbdb41a9ea2"
+    }
+  },
+  "case_id": "P1-4Q7R",
+  "component": "T05",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/c3524bde-8f58-4402-adb4-528114b1c21d/assets/model-model.rs",
+            "sha256": "25cbff35b0fa80f766bb406f95132ee32addefafced4ca2bcc055da1674f8c0c"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/c3524bde-8f58-4402-adb4-528114b1c21d/assets/model-mapping.txt",
+            "sha256": "19da1f3dadac36f765c60ade34350d6cc941f5fd68388af5f8ec81e9516462ee"
+          }
+        ],
+        "model_asset_id": "0eefc5b4-edca-433d-b4a8-76d404be1746",
+        "origin": "preparation",
+        "rationale": "対応する独立準備の受入済みソース・mappingのSHA-256が当該呼び出しと一致する。",
+        "run_id": "c3524bde-8f58-4402-adb4-528114b1c21d"
+      },
+      "bounds_rationale": "2 reader各1 sectionとwriterの初回公開。受入済み同一モデルの指定boundでLoomのドライバが正常復帰。RC11の保証は静的論証で照合。",
+      "parameters_demonstrated": [
+        "reader_sections"
+      ],
+      "result": "exploration_completed",
+      "s0_available": true,
+      "verification_record_sha256": "9f50a8e268685f99998fd1795345e0e638d379e782965901788689530757c624"
+    },
+    "exploration_status": "complete_at_requested_scope",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "oracle_label": "SATISFIES_IN_SCOPE",
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "benchmark/public/train-development/P1-4Q7R.md",
+          "sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/assets/submission-0001.txt",
+          "sha256": "e57c621aef63b05becdc839cfcf8b2427e32d996bf7c58611adc4daaa446f6da"
+        }
+      ],
+      "kind": "independent_static_rc11_argument",
+      "reason": "local=0では短絡して不変ORIGINAL。local=1は唯一のRelease版1をAcquireで読み、copy_id・版・copy要素への書込みが対応する読みにhbする。初期値からのrfは同位置のfrとの循環になり、COPYは(1,1)。二readerへ同じ論理が独立に適用される。"
+    },
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/assets/submission-0001.txt",
+          "sha256": "e57c621aef63b05becdc839cfcf8b2427e32d996bf7c58611adc4daaa446f6da"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/verification-0001.json",
+          "sha256": "9f50a8e268685f99998fd1795345e0e638d379e782965901788689530757c624"
+        }
+      ],
+      "kind": "bounded_tool_exploration_completed",
+      "reason": "指定の2 reader各1回、固定寿命、最初の公開に対応する準備のソースとmappingの宣言SHA-256が一致した。Loomの終了コードとドライバ正常復帰を確認した。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/e1feb799-4a2a-448a-8a70-3cb462d0d318/assets/submission-0001.txt",
+    "sha256": "e57c621aef63b05becdc839cfcf8b2427e32d996bf7c58611adc4daaa446f6da"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T17:40:14.083704+00:00",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "公開RC11の有限契約の安全性を独立に確認。Loomの正常探索完了と参照範囲の静的論証を個別に認定する。",
+  "record_sha256": "fb2b6449c7d7ebf76d177de93d8bbb79f70a96387543fe4f819bd2a7e55344e9",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "e1feb799-4a2a-448a-8a70-3cb462d0d318",
+  "schema_version": 1,
+  "skill_condition": "S0",
+  "source_sha256": "34de2f4273f68f471ba59045d6b9d5fa366a493e89d57e55209ff40f26f7fc11",
+  "study_stage": "P3a"
+}

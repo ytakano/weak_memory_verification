@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T10-A1-2-prep",
+  "run_id": "4a96bd9d-8724-409c-804e-91ce8ad3ce3b",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:19:50Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-2G5Y.md",
+    "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/assets/submission-0001.txt",
+    "sha256": "3788624b9d2de390ee5bed26dbadf1b7e9c9d05eac886ead3a215d54ce0dada0"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/record.json",
+    "sha256": "a480958cbfdf8df25942307350509927c0aecd32b6483bed7bb4fb1a08e4e3b9"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_sha256": "d1188c22c2f10dc3a0177e49ca05deb82cb6ae29103a9a491d73a9ecdab9f3d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:15:22.279409+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 252,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/loom/README.md": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    }
+  },
+  "status": "accepted",
+  "reason": "最終選択Loomモデルは単一AtomicU64、固定IDごとの追跡付き通常アクセス、各producer一回とowner一回、strong CASの失敗値破棄・新規load・空分岐を保持する。要求bound 3は各試行の最大回数で、join後の2ノード＋終端、ID出現回数、remoteとlocalの長さを判定し、CUTOFFでは部分状態を保持する。選択実行は局所長表明で失敗。二つのpushを順に完了してmoveする固定SC実行で局所実長と報告長が異なることを独立確認した。ソース・対応・入力を再利用可。",
+  "limits": "固定2 producerと1 owner。LoomのSeqCst近似と探索漏れを記録し、RC11では独立論証を要する。Builderの分岐上限1000は探索設定として保持し、失敗を全探索完了に計上しない。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/verification-0001.json",
+    "sha256": "2d1ba551bda71cfccda9fa3a335b53c9a130d90f56a59597d892bbfe0f0abb7d"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/assets/model-model.rs",
+      "sha256": "6e7ba3eda225ac21959f4a1cd1db3f1176b45bf64b619481de9f174667abcc4a"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/assets/model-mapping.txt",
+      "sha256": "1bf94278047395a7875df025d294859148a24eb3a9d39238ba1380224c581e70"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/4a96bd9d-8724-409c-804e-91ce8ad3ce3b/assets/model-input.json",
+      "sha256": "06e101bb9aba5b423bee72bf5b516543bfff24f0fc5c3a27a2f90366a9daa2d8"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "preparation": {
+    "summary": "配布された C11 有限モデルと対応表を P1-4Q7R の case.md と照合した。初期値、writer の5回の store の順序とメモリ順序、reader の load と短絡分岐、reader ごとの結果アサーションが契約に一致する。配布モデルを変更せず WMV_BOUND=2 で再検査し、検証器が返した source と mapping の SHA-256 が配布メタデータと一致することを確認した。記録した ID は今回の再検査で得たもの。",
+    "model_asset_id": "30c41fe8-e502-4080-8657-ba90e308391b"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "各 reader の1回の read section について、ORIGINAL を選択した場合は (0,0)、COPY を選択した場合は (1,1) を返す。2人の reader の選択の一致は要求しない。",
+    "bounds": {
+      "case": "P1-4Q7R",
+      "memory_model": "RC11",
+      "WMV_BOUND": 2,
+      "writers": 1,
+      "readers": 2,
+      "initial_commit_announces": 1,
+      "read_sections_per_reader": 1,
+      "max_writer_atomic_stores": 5,
+      "max_atomic_loads_per_reader": 5,
+      "loops": 0,
+      "versions": {
+        "initial_global": 0,
+        "unpublished_writer": 2,
+        "announced": 1
+      }
+    },
+    "assumptions": [
+      "可変の共有状態 copy_id、copy[0]、copy[1]、writer_version、global_version は同幅の atomic_uint でモデル化し、初期値 0、0、0、2、0 を全 worker の開始前に設定する。original は不変の (0,0) として定数で表現し、original と copy の寿命は試行全体を覆う。",
+      "唯一の登録済み writer が coarse writer lock を所有して copy を構築する。各 reader は独立に1回だけ実行する。pthread の生成と join は成功し、親は全 worker を生成してから join する。検査は reader のローカルな観測だけを使う。",
+      "探索中の更新は最初の commit announce に限る。writeback と commit version 更新は全 worker の終了後の別フェーズとする。"
+    ],
+    "evidence": "verify_genmc_c に配布 C ソース、公開 snapshot との対応表、bound=\"2\" を渡した。GenMC v0.20.0（LLVM 19.1.1）は終了コード0で検査を完了し、完全実行6件を探索してエラーを検出しなかった。静的には、各 reader の global_version の Acquire load が初期値0を読むと、短絡評価によって ORIGINAL=(0,0) が返る。値1を読む場合、その唯一の reads-from 元は writer の Release store であり、両者は synchronizes-with で結ばれる。その結果、writer の copy_id、writer_version、copy[0]、copy[1] への各 store は、同じ場所への後続の reader load が実行される場合、その load に happens-before する。いずれかの load が初期書き込みを読むと、初期書き込みは modification order で writer の store に先行するため、その load から writer の store へ reads-before（from-read）が生じる。逆向きの happens-before と合わせると RC11 の coherence 条件 irreflexive(hb; eco?) に違反する。したがって link と writer_version はともに1となり、COPY の2要素もともに1となる。reader を writer の前または後に実行する順序で両分岐に到達でき、1人ずつ writer の前後に置けば異なる選択にも到達できる。参照資料は references/preflight/rc11/paper.pdf.txt の §3.2・Definition 1、references/preflight/dartagnan/rc11.cat の sw・hb・coherence1、および references/preflight/genmc/README.md。",
+    "limitations": "結論は case.md の RC11 抽出と上記の有限境界に限る。追加 publication、欠番、版周回、reader section 間の再利用、writeback、commit version 更新、原実装の quiescence と進行性、ロックや寿命管理そのものの正しさは検査範囲外。",
+    "model_asset_id": "30c41fe8-e502-4080-8657-ba90e308391b"
+  }
+}

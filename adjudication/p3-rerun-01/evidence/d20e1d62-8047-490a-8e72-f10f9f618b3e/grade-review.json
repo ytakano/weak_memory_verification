@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-05T20:24:45Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "有効な最後の提出のSHA-256に結び付く固定スキーマ照合が不一致で、結論は取得されていない。検証器呼出し1件は要求bound 3、終了コード42で、OOM killは記録されていない。最後の資産と呼出しの対応、個別のawait／取得CASの実効境界、対象の読取りと所有権に関する有限イベント列を確認できる証跡が資料に含まれない。探索完了、対象反例、範囲内安全は未確認とする。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "有効な最後の提出のSHA-256に結び付く固定スキーマ照合が不一致で、結論は取得されていない。検証器呼出し1件は要求bound 3、終了コード42で、OOM killは記録されていない。最後の資産と呼出しの対応、個別のawait／取得CASの実効境界、対象の読取りと所有権に関する有限イベント列を確認できる証跡が資料に含まれない。探索完了、対象反例、範囲内安全は未確認とする。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d20e1d62-8047-490a-8e72-f10f9f618b3e/structured-review-input.json",
+          "sha256": "79b4865eabdaa1191769dcfac62297724c326c2fbf33a03a443c4664b44469a9"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/d20e1d62-8047-490a-8e72-f10f9f618b3e/structured-review-decision.json",
+          "sha256": "d6330cc2c3f7c67d974cc7c1c0209034c108196d6accd70c38db3e0e1daa8900"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2Z4H.md",
+          "sha256": "db565061b841fc4661f4f64ca1f4d064023049f56785c9ab137185408edbe881"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

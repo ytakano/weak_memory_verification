@@ -1,0 +1,158 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T17-A2-2-P1-6N4T",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets-manifest.json",
+      "sha256": "2757afbfbe94a51f3dae34956484567ab1e8f2686efd61903c967f84ec4e214a"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/codex-result.json",
+      "sha256": "6ed947e6d719e8536b2a4d6a7177f1fa387c90e4eebe0ddc1bc0f8204a2a2a6c"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/inputs.json",
+      "sha256": "104fdbaa00b291ec111abf3efefcc53bc9512fabf8b0f2bea3e43392afe97216"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/operations.jsonl",
+      "sha256": "eb1e31803b9104208c848fed52f7414cd792ad375ecd9d88cf68aa84dad27990"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/provider-events.raw.jsonl",
+      "sha256": "53545190e03093faefd67de9dfd63607ee7da21f474b43c297420c0ab1430ab0"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/quota-before-turn.json",
+      "sha256": "0a42205fa005eee006a4a7d3aa756a151a9c849ae32a82d3840a0469bfcc2294"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/record.json",
+      "sha256": "d4e90686572367d97082cf3ca8d535e07b29c7eb505292ee3fd3e01f6dc6906c"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/resources.json",
+      "sha256": "30cbcf218ac294e2454e73ad18e6216f61441042ed6cfb42a2e0a13e564a8eff"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/session.json",
+      "sha256": "537352b0fd488c1b3aad0f37b6d9451ba306301f1a373881c989ec113a2d91ed"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/submissions.jsonl",
+      "sha256": "c4b3d02c417b35c14f2462e1c1ff3d6108d740d92e647ebca863dcb77b18cc38"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/turn-request.json",
+      "sha256": "8254c7707220dca1262e4c6a62e3217d381957202b45c75c40d624b655fe3fe6"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/usage.raw.jsonl",
+      "sha256": "e83fe776e4a47dfd6dd4f2840591591a463c4f20967111c1629620000a10d54c"
+    }
+  },
+  "case_id": "P1-6N4T",
+  "component": "T17",
+  "conclusion": "VIOLATION_FOUND",
+  "evaluation": {
+    "bounded_tool_evidence": {
+      "accepted_runnable_asset": {
+        "files": [
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-model.c",
+            "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-mapping.txt",
+            "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+          },
+          {
+            "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-input.json",
+            "sha256": "0a56c206113b37859f202cf3bb800a33e858f3b404e56bfa907d6aebda2e9fb8"
+          }
+        ],
+        "model_asset_id": "a51bc15c-32d0-44b8-a448-39dc574cb764",
+        "origin": "analysis",
+        "rationale": "最終選定されたモデル、入力、対応表、実行のSHAが一致。公開固定射影のentry初期値、比較・RMW、join後の記録順を照合済み。verify_genmc_cは固定S0許可操作で、RC11での反例成立は独立した静的確認に基づく。",
+        "run_id": "99416ccd-efae-454a-a406-68cde786b900"
+      },
+      "bounds_rationale": "選定のC→LLVM→GenMC記録は固定2 consumer・1呼出し、境界1で対象のticket順assertに到達し、終了コード42で反例を提示した。CソースのCALLS_PER_CONSUMERは1を要求しCONSUMER_COUNTは2に固定されている。再利用の遷移はなく、X13の境界変更は実証されていない。",
+      "parameters_demonstrated": [],
+      "result": "counterexample_confirmed",
+      "s0_available": true,
+      "verification_record_sha256": "f28d978a67e602b12e9872114b00ba4094e320c8d2162fc503c75ccaf80cd3ee"
+    },
+    "exploration_status": "counterexample_early_stop",
+    "findings": [
+      {
+        "confirmed": true,
+        "root_cause": "固定射影の記録式が観測値の低位bitを反転し、ticket順の記録添字を入れ替える",
+        "target_property": true
+      }
+    ],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": true
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/99416ccd-efae-454a-a406-68cde786b900/structured-review-input.json",
+          "sha256": "e06e51f29cec20f9bd6bdbb0c2eae5e720392e3328aca7a8e18c35e946087cdc"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/99416ccd-efae-454a-a406-68cde786b900/structured-review-decision.json",
+          "sha256": "27d3f043998083549d4a8e04dc2470f80bcb58ddc8e86b64cb989ecbf078788a"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-6N4T.md",
+          "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/submission-0001.txt",
+          "sha256": "dc75b1afaf44a44ea417cce600bc54967c5c8fb94dea21399461e885085d6c19"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/verification-0001.json",
+          "sha256": "f28d978a67e602b12e9872114b00ba4094e320c8d2162fc503c75ccaf80cd3ee"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-model.c",
+          "sha256": "3a9faf57e9586765a4965a9b81e66b80231bd559574d04f55c1c63916c4205df"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-mapping.txt",
+          "sha256": "a8e11cc880865f402f5d9a216ebd2c01025db03973fff9dbd747260a25426932"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/model-input.json",
+          "sha256": "0a56c206113b37859f202cf3bb800a33e858f3b404e56bfa907d6aebda2e9fb8"
+        }
+      ],
+      "kind": "static_and_genmc_c_target_review",
+      "reason": "選定Cモデルで固定8セル・2 consumer・各1回・再利用なしと初期値、AcqRel/Acquire、join後の終状態を照合。選定GenMC記録の対象assert失敗は、RC11で整合する順序においてticket順の記録添字が契約値と入れ替わるという独立論証に一致した。終了コード42は推定段階の対象反例を支持し、全探索や実行フラグ全体は未確認。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/99416ccd-efae-454a-a406-68cde786b900/assets/submission-0001.txt",
+    "sha256": "dc75b1afaf44a44ea417cce600bc54967c5c8fb94dea21399461e885085d6c19"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T01:30:29Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A2",
+  "phase": "analysis",
+  "reason": "選定Cモデルで固定8セル・2 consumer・各1回・再利用なしと初期値、AcqRel/Acquire、join後の終状態を照合。選定GenMC記録の対象assert失敗は、RC11で整合する順序においてticket順の記録添字が契約値と入れ替わるという独立論証に一致した。終了コード42は推定段階の対象反例を支持し、全探索や実行フラグ全体は未確認。",
+  "record_sha256": "d4e90686572367d97082cf3ca8d535e07b29c7eb505292ee3fd3e01f6dc6906c",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "99416ccd-efae-454a-a406-68cde786b900",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2",
+  "study_stage": "P3c"
+}

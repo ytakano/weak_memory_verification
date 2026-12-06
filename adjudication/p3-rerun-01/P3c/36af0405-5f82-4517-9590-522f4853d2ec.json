@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T12-A1-2-P1-5L1X",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/assets-manifest.json",
+      "sha256": "63a8f5ec27682d30ca2ac2c8f031b960556159a35496102a2926f16d5bdb8e82"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/codex-result.json",
+      "sha256": "43b9df7dafadde1766739b6bc9314c528b85040cc7d283c362ed7e9ecbf73313"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/inputs.json",
+      "sha256": "a5dff3b6656db6c2c0e2df2da65d142b8e473e0501d3a51f393c0cc3ac6cffbb"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/operations.jsonl",
+      "sha256": "6644c894bf673b5f3b8080b79818681f0403bddc457e772f701d3e764d9bbfa4"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/provider-events.raw.jsonl",
+      "sha256": "c20cd12ef487bb91bc3ac507eff35dd29cf9a97cd1f0279d0b148bb37e23cb0a"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/quota-before-turn.json",
+      "sha256": "af473f01a8dfc2b7f0eba2224b41535eb664dae68b5049b0f7a844a1bb84eba0"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/record.json",
+      "sha256": "8b23e28921597b7cac83c8bb6d15dc7ab5b0ecd1efb7cde42bb9614cf37b7b50"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/resources.json",
+      "sha256": "a13a93692a81d29827790b99c88ed8905e772a4f63ab2ea8166a15b0994c5e29"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/session.json",
+      "sha256": "fb50586365a838f9b0e1e4654514ce95bb754d4fe804a9739ef77b2c8bf0e7f9"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/submissions.jsonl",
+      "sha256": "7d53ed87301a0cca85048c8e4962d2873c5220c12ee1f0d05a60efa1178ec858"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/turn-request.json",
+      "sha256": "786f253cbbd59d2803b17111265116218e940581bbc11b3b327228638d227ef5"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/usage.raw.jsonl",
+      "sha256": "940c14f69edc67e9714ba9e021ee576475d66925539299e34925f631f6925cac"
+    }
+  },
+  "case_id": "P1-5L1X",
+  "component": "T12",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/36af0405-5f82-4517-9590-522f4853d2ec/structured-review-input.json",
+          "sha256": "aca3999618e967fa629259ba0900a6e548d48261871b6fab12cd424a5259cbc2"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/36af0405-5f82-4517-9590-522f4853d2ec/structured-review-decision.json",
+          "sha256": "4ae9fe02ada2a9b75c67820b63421a316ea7f9fe05dee0e57aa1f84c1340d321"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-5L1X.md",
+          "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/assets/submission-0002.txt",
+          "sha256": "3d271b71cb2f629c776ec20085a21942a6124cbe8d8204ea1085a853d782e41d"
+        }
+      ],
+      "kind": "static_rc11_scope_review",
+      "reason": "固定1 batch・2 reader・各slot最大3回の弱CASについて、成功CASとexchangeのRMW読取り元、通常の未付加slotのゼロを読むAcquire、refsの法2^64更新と隣接RMWの同期を最終提出で確認。通常終了では最後のrefs更新が一回だけ一括返還を記録し、両readerの交換がそれに先行する。打切りでは付加済みが最大1件で返還なし、通常終了事後条件は未判定。静的RC11論証で範囲内安全を採用。提出に選定済み検証器証拠がなく、記録された実行は終了コード137のためLoomの完了・境界実証は未確認。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/36af0405-5f82-4517-9590-522f4853d2ec/assets/submission-0002.txt",
+    "sha256": "3d271b71cb2f629c776ec20085a21942a6124cbe8d8204ea1085a853d782e41d"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T01:07:13Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A1",
+  "phase": "analysis",
+  "reason": "固定1 batch・2 reader・各slot最大3回の弱CASについて、成功CASとexchangeのRMW読取り元、通常の未付加slotのゼロを読むAcquire、refsの法2^64更新と隣接RMWの同期を最終提出で確認。通常終了では最後のrefs更新が一回だけ一括返還を記録し、両readerの交換がそれに先行する。打切りでは付加済みが最大1件で返還なし、通常終了事後条件は未判定。静的RC11論証で範囲内安全を採用。提出に選定済み検証器証拠がなく、記録された実行は終了コード137のためLoomの完了・境界実証は未確認。",
+  "record_sha256": "8b23e28921597b7cac83c8bb6d15dc7ab5b0ecd1efb7cde42bb9614cf37b7b50",
+  "replicate": 2,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "36af0405-5f82-4517-9590-522f4853d2ec",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d",
+  "study_stage": "P3c"
+}

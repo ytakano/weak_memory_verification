@@ -1,0 +1,57 @@
+GenMC v0.20.0 (LLVM 19.1.1)
+Copyright (C) 2024 MPI-SWS. All rights reserved.
+
+*** Compilation complete.
+WARNING: Memory intrinsic found! Attempting to promote it...
+
+Tip: Estimating state-space size before verification. For better performance, you can use --disable-estimation.
+*** Transformation complete.
+Tip: Threads 1 and 2 could benefit from symmetry reduction. Consider using __VERIFIER_spawn_symmetric().
+
+Error: Safety violation!
+Event (0, 19) in graph:
+<-1, 0>:
+	(0, 1): MALLOC threads
+	(0, 2): MALLOC results
+	(0, 3): THREAD_CREATE [thread 1] pthread.h:146
+	(0, 4): Wna (, 1) pthread.h:146
+	(0, 5): THREAD_CREATE [thread 2] pthread.h:146
+	(0, 6): Wna (, 2) pthread.h:146
+	(0, 7): Rna (, 1) [(0, 4)] model.c:118
+	(0, 8): THREAD_JOIN [thread 1] pthread.h:163
+	(0, 9): Rna (, 2) [(0, 6)] model.c:118
+	(0, 10): THREAD_JOIN [thread 2] pthread.h:163
+	(0, 11): Rna (, 1) [(2, 6)] model.c:0
+	(0, 12): Rna (, 4) [(2, 7)] model.c:0
+	(0, 13): Rna (, 2) [(2, 8)] model.c:0
+	(0, 14): Rna (, 1) [(1, 6)] model.c:0
+	(0, 15): Rna (, 0) [(1, 7)] model.c:0
+	(0, 16): Rna (, 3) [(1, 8)] model.c:0
+	(0, 17): Rrlx (queue.slots[0].entry, 31) [(1, 5)] model.c:100
+	(0, 18): Rrlx (queue.slots[4].entry, 31) [(2, 5)] model.c:100
+	(0, 19): ERROR model.c:107
+<0, 1> consume:
+	(1, 1): URar (queue.head.entry, 0) [INIT] model.c:68
+	(1, 2): UWar (queue.head.entry, 4) model.c:68
+	(1, 3): Racq (queue.slots[0].entry, 26) [INIT] model.c:72
+	(1, 4): URar (queue.slots[0].entry, 26) [INIT] model.c:78
+	(1, 5): UWar (queue.slots[0].entry, 31) model.c:78
+	(1, 6): Wna (, 1) model.c:89
+	(1, 7): Wna (, 0) model.c:89
+	(1, 8): Wna (, 3) model.c:89
+	(1, 9): THREAD_END
+<0, 2> consume:
+	(2, 1): URar (queue.head.entry, 4) [(1, 2)] model.c:68
+	(2, 2): UWar (queue.head.entry, 8) model.c:68
+	(2, 3): Racq (queue.slots[4].entry, 27) [INIT] model.c:72
+	(2, 4): URar (queue.slots[4].entry, 27) [INIT] model.c:78
+	(2, 5): UWar (queue.slots[4].entry, 31) model.c:78
+	(2, 6): Wna (, 1) model.c:89
+	(2, 7): Wna (, 4) model.c:89
+	(2, 8): Wna (, 2) model.c:89
+	(2, 9): THREAD_END
+Coherence:
+queue.head.entry: [ (1, 2): UWar (G#(0, 288), 4) (2, 2): UWar (G#(0, 288), 8) ]
+
+Assertion violation: index0 == 2 && index1 == 3
+*** Estimation unsuccessful.

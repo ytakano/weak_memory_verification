@@ -1,0 +1,109 @@
+{
+  "accepted_files": [],
+  "artifact_status": "accepted",
+  "assignment_id": "P3c-T17-A0-1-P1-9W3D",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/assets-manifest.json",
+      "sha256": "ef9b252859e4e9265c34a09e2bbe0f92318ed86f58e537f6706a1aeba40cef29"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/codex-result.json",
+      "sha256": "e35be7a739264c644c8e94ca2805cbace84b33fdf082568c25410806820471b8"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/inputs.json",
+      "sha256": "d6934816a156f9ad7daafad9da904f883c20cad8827087c2076bb451f5a8e4cb"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/operations.jsonl",
+      "sha256": "6f3e64841448e5683b7197d3abc12f3ee64838c5ab9dedcd2174924d3bdfb330"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/provider-events.raw.jsonl",
+      "sha256": "acf0fdabccf42bc40575d5eb16049e8bfe5c6b7bb36321d6a108b4e1518310c4"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/quota-before-turn.json",
+      "sha256": "c783414c2f5962e24e2aa6c5ad0817b225238904d66f529be32822dfff587f8f"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/record.json",
+      "sha256": "afd023241e38eabcc49a85ffec139639a59cf13eb1bc1fe37ef5e930864fa079"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/resources.json",
+      "sha256": "9b3ae6ab920c3400cee052f9ecd38bf57438f143f69fca52695dfe54e9479907"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/session.json",
+      "sha256": "83713d1ee6146e474acabed9f8ee046d7ada097c57829c98a2300ff9eff83bf9"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/submissions.jsonl",
+      "sha256": "a4009ac5fc00ace78a325ae6fd998707dab506280d428db0435143a55f33cfd7"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/turn-request.json",
+      "sha256": "48fbd2b91b88e81df30ed7e67b856f744b00c6fa2df9fa4abf7ce18d8cad95ef"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/usage.raw.jsonl",
+      "sha256": "074f79fae35f00f02600e847737bbb043bcf60612d2e303c0a2d7ee81ecb01a5"
+    }
+  },
+  "case_id": "P1-9W3D",
+  "component": "T17",
+  "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+  "evaluation": {
+    "exploration_status": "not_started",
+    "findings": [],
+    "in_scope_safety_confirmed": true,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": true,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/367440ba-97ac-4b24-8e78-123ea30355b4/structured-review-input.json",
+          "sha256": "9ca4dcf5128d90adb8ce629702d7126a41fc015d99bff7b728413164f97e6fa0"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/367440ba-97ac-4b24-8e78-123ea30355b4/structured-review-decision.json",
+          "sha256": "bb9471ab6376d0fd2fdb8949223000c3dba17b6615f58c8fb0c87a3033b9fc60"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        },
+        {
+          "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/assets/submission-0001.txt",
+          "sha256": "68b70555d6867eceb16ec218de9f5b3aae94ad6d769c2488577e241f21f35329"
+        }
+      ],
+      "kind": "static_fixed_addon_scope_review",
+      "reason": "固定8セル・2 consumer・各1回・再利用なしの公開契約でheadのmo両順序と直前書込みのrf、異なる2セルのガードとORの読取り元を確認。どちらの順序でもticket {0,4}、OUTSIDEゼロ、有効完了2件、ticket順の記録 [2,3] および対象セルの最終マスク15となる。解析は固定状態の静的確認で、変動境界や実行探索の実証はない。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/367440ba-97ac-4b24-8e78-123ea30355b4/assets/submission-0001.txt",
+    "sha256": "68b70555d6867eceb16ec218de9f5b3aae94ad6d769c2488577e241f21f35329"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-06T00:48:41Z",
+  "inspection_scope": "content_review",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A0",
+  "phase": "analysis",
+  "reason": "固定8セル・2 consumer・各1回・再利用なしの公開契約でheadのmo両順序と直前書込みのrf、異なる2セルのガードとORの読取り元を確認。どちらの順序でもticket {0,4}、OUTSIDEゼロ、有効完了2件、ticket順の記録 [2,3] および対象セルの最終マスク15となる。解析は固定状態の静的確認で、変動境界や実行探索の実証はない。",
+  "record_sha256": "afd023241e38eabcc49a85ffec139639a59cf13eb1bc1fe37ef5e930864fa079",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "367440ba-97ac-4b24-8e78-123ea30355b4",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe",
+  "study_stage": "P3c"
+}

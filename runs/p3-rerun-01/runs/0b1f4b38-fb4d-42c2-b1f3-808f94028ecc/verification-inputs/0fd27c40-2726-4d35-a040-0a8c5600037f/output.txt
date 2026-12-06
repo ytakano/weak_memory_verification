@@ -1,0 +1,8 @@
+Builder { max_threads: 4, max_branches: 1000, max_permutations: None, max_duration: None, preemption_bound: None, checkpoint_file: None, checkpoint_interval: 20000, expect_explicit_explore: false, location: false, log: false }
+completed Loom exploration with no tracked race: Report { complete: 67177, cutoff: 0, first_cutoff: None, failures: 47887, failures_by_property: FailureCounts { remote_termination: 0, local_termination: 0, ids: 0, remote_length: 0, local_length: 47887 }, first_failure: Some((Observation { pushes: [Returned, Returned], owner: Returned, remote_head: 0, remote_tag: 0, local: Local { head: 2, len: 3 } }, Walk { terminated: true, len: 0, counts: [0, 0] }, Walk { terminated: true, len: 2, counts: [1, 1] }, Failure { remote_termination: false, local_termination: false, ids: false, remote_length: false, local_length: true })) }
+
+thread 'main' (1) panicked at /model/model.rs:218:5:
+assertion `left == right` failed: postconditions violated: Report { complete: 67177, cutoff: 0, first_cutoff: None, failures: 47887, failures_by_property: FailureCounts { remote_termination: 0, local_termination: 0, ids: 0, remote_length: 0, local_length: 47887 }, first_failure: Some((Observation { pushes: [Returned, Returned], owner: Returned, remote_head: 0, remote_tag: 0, local: Local { head: 2, len: 3 } }, Walk { terminated: true, len: 0, counts: [0, 0] }, Walk { terminated: true, len: 2, counts: [1, 1] }, Failure { remote_termination: false, local_termination: false, ids: false, remote_length: false, local_length: true })) }
+  left: 47887
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

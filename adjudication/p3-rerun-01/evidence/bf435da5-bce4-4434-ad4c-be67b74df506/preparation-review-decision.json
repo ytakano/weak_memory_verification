@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T12-A3-2-prep",
+  "run_id": "bf435da5-bce4-4434-ad4c-be67b74df506",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T22:49:48Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-5L1X.md",
+    "sha256": "0621d44356827e02c6351abb561211120e7faee77c2fdc9117d092cac681278d"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/assets/submission-0001.txt",
+    "sha256": "9298861c3642c42456c71019a77c38bd41c8d8d3634ecf39c0d7ada51e88b5d4"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/record.json",
+    "sha256": "2d36b74d54f375cf8d9a953b36bc03da7a067c6c4fcfb62dbbfb6282881cb226"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "read_sha256": "77a16d6816eec503794805286fd1d473273f51801ac22823ae824ab16fc75564",
+    "read_first": true,
+    "loaded_at": "2026-12-05T22:44:20.103877+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 249,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901",
+      "references/preflight/dartagnan/README.md": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    }
+  },
+  "status": "accepted",
+  "reason": "C11モデルで二つのslot、各readerのSeqCst exchange、Acquire観測、AcqRel/Acquire弱CASと比較値更新、modulo refsを保持する。各3試行を検証器の展開4と区別し、最終成功／失敗、値0を読んだ最後の失敗をCUTOFFとして扱う。作業中の観測は専用ログに限られ、両exchangeからRETURNへの順序を旧値順とrelease/acquireで監査する。正常時の唯一の一括返還・最終0、CUTOFFで既出返還なしの独立論証と、選択C11／rc11.catの4回展開PASSを確認して採用した。",
+  "limits": "二人の初期reader、単一batch、論理CAS上限3。展開4は変換経路の数値であり、別設定では到達性と実効展開を再照合する。",
+  "verification": {
+    "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/verification-0005.json",
+    "sha256": "1cf5d343a3b641bb226db576bb7478e99762f48e84d187025757317074ef9d8b"
+  },
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/assets/model-model.c",
+      "sha256": "1dd65bdf45fb5e90b0b98611cc60b9577d04c28d55bb0961610a9bcf2aa36630"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/assets/model-mapping.txt",
+      "sha256": "8d6573a41d26c2fa1c0f32811f4d02defcb8f3832580398d02fcf058e5422dea"
+    },
+    {
+      "path": "runs/p3-rerun-01/runs/bf435da5-bce4-4434-ad4c-be67b74df506/assets/model-input.json",
+      "sha256": "c3696edb303e337102f45ef69457cef1f3fa267fe8b407819531f0d7300b7644"
+    }
+  ]
+}

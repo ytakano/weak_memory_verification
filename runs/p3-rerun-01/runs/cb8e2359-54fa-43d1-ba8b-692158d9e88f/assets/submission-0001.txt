@@ -1,0 +1,32 @@
+{
+  "preparation": {
+    "summary": "配布資産の入力メタデータ、C ソース、対応表、提出記録を baseline.md と case.md に照合した。配布資産は P1-5V2F 用で、別の分類属性で選択し、再リンクの第3代入は next[last]=succ だった。今回の P1-8A9J では、単一スレッドのフェーズ制御と終了時検査を再利用し、NUMA 値 (0,1,0,1) の等値判定と第3代入 next[last]=curr を反映した。相対順の検査には非選択の tail D も含めた。検証した資産は修正後の C モデルである。",
+    "model_asset_id": "329abf9c-3300-458d-8418-0af98fdbef2d"
+  },
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-8A9J のフェーズ終了時に、A からたどった列は A・B・C・D をそれぞれ一度含み、D→0 で終わる。選択されたノードが列に残る場合は、非選択ノード間の初期相対順が保たれる。疑似コードは早期終了条件に該当せず3訪問を消化したとき CUTOFF を返す。",
+    "bounds": {
+      "snapshot_nodes": 4,
+      "sc_phase_instances": 1,
+      "phase_visit_limit": 3,
+      "phase_visits_observed": 3,
+      "final_scan_visit_limit": 4,
+      "final_scan_visits_observed": 4,
+      "terminal_check": "4番目のノードの next が 0 であることを確認する。5番目のノードは訪問しない。",
+      "verifier_requested_bound": 5,
+      "c_translation": "WMV_BOUND=5。変換時の _Static_assert により WMV_BOUND−1 が固定 ID 数の4と一致する。初期化と再配置のループは最大3本体実行。終了時の走査と相対順のループは最大4本体実行。",
+      "verifier_effective_bound": 5,
+      "verifier_bound_evidence": "変換済み LLVM IR に対する実行ログに「Program compiled to C11」「Detected 4 loops」「Program unrolled 5 times」「Number of threads (including main): 1」と記録された。5回の展開は最大4回のループ本体とその終了判定を含む。"
+    },
+    "assumptions": [
+      "SC の単一再配置役 A のフェーズを扱う。開始前にリンクは公開済みで、A→B→C→D→0、tail=D、last=prev=A。",
+      "固定 ID は A・B・C・D と空を表す 0。NUMA 値は A=0、B=1、C=0、D=1。選択は固定された純関数 NUMA[A]==NUMA[curr]。tail 判定は選択より先に実行する。",
+      "フェーズ中のノードのアドレス変更・再利用、追加 enqueue、ロック引継ぎ、policy 更新、他の再配置役やリンク更新は生じない。C モデルはこの前提を単一スレッドと文の順序で表す。"
+    ],
+    "evidence": "Dartagnan は C11/RC11 設定で PASS（終了コード 0）。公開の Dat3M README に従い、PASS はループを完全に展開した上で性質が成立したことを示す。単一スレッドのリンク操作を独立にたどると、第1訪問は B を非選択として prev=B にする。第2訪問は C を選択し、succ=D として next[B]=D、next[C]=B、next[A]=C の順に書き、last=C とする。prev は B のままで、第3訪問で next[B]=D を読み tail 到達で終了する。再配置の継続枝を3回消化した場合の出口として CUTOFF がモデルにあり、この実行では tail 判定が先に成立する。終了列 A→C→B→D→0 は全4 ID を一度含む。選択ノード A・C はともに残り、非選択ノードの初期順 B→D が維持される。参照資料は case.md、baseline.md、references/preflight/dartagnan/README.md、references/preflight/dartagnan/rc11.cat。",
+    "limitations": "固定スナップショットの一意な SC フェーズとその終了時の性質に結論を限る。別の初期列、ノード数、NUMA 配置、policy、実装の弱メモリ動作、再リンク途中を観測する並行実行、ロックの排他・進行性、追加 enqueue、引継ぎ、再利用は評価範囲外。CUTOFF はモデルに含むが、このスナップショットでは到達しない。",
+    "model_asset_id": "329abf9c-3300-458d-8418-0af98fdbef2d"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A2-1-P1-9W3D",
+  "run_id": "4229de91-8ef8-44b2-8fd6-90cb04970c89",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-06T00:14:38Z",
+  "packet": {
+    "path": "adjudication/p3-rerun-01/evidence/4229de91-8ef8-44b2-8fd6-90cb04970c89/structured-review-input.json",
+    "sha256": "8118802d5447810241c7fefaa89dca692e852dda5b5a1bc7d1078fd251745cd1"
+  },
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-9W3D.md",
+    "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+  },
+  "public_contract_check": "固定addonのentry64射影、二人各一回、並行enqueue・再投入なし。indexは更新前の観測から復号し、対応する最終下位4 bitを確認する。",
+  "status": "schema_mismatch",
+  "reason": "最後の有効提出が固定スキーマに適合せず、結論を取得できない。要求bound 1の三呼出しはexit 0が二件、42が一件、OOM killの記録なし。最後の資産に結び付く呼出しがなく、2 consumer各一回・固定addonの対象範囲におけるOUTSIDE、ticket順index、最終マスクの実効検査を確認できない。対象反例・範囲内安全・探索完了と別境界実証は未確認。"
+}

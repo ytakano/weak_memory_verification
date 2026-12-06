@@ -1,0 +1,75 @@
+{
+  "generation": "P3-rerun-01",
+  "run_id": "8e06433b-3c13-4c8b-acac-fb33b434811b",
+  "assignment_id": "P3a-T09-A2-1-P1-5V2F",
+  "source": {
+    "case_id": "P1-5V2F",
+    "path": "benchmark/public/train-development/P1-5V2F.md",
+    "sha256": "51d669a1dda0490c2679bfa07c2a86ea5072329669968d018a05ca62964169a0",
+    "reference_memory_model": "SC"
+  },
+  "preparation": {
+    "record_sha256": "bbf2edf70aaf8230485ea2f2f1a2c3567f9ba5fa06fb577aa2e62eab70ce3790",
+    "assignment_id": "P3a-T09-A2-1-prep",
+    "run_id": "91bb3362-af8a-407c-a3b5-fef59f9f62aa",
+    "stop_reason": "REVIEW_COMPLETED",
+    "files": [
+      {
+        "path": "submission-0001.txt",
+        "sha256": "afef51f1c610a93199caf26cdaeed95d729324282beb1cac9bf3fe050b5bdddc"
+      },
+      {
+        "path": "model-model.c",
+        "sha256": "0f87be16ba80bb4d69d3bca564c7a614baaca84718503c69e1077ca5d6d6751d"
+      },
+      {
+        "path": "model-mapping.txt",
+        "sha256": "d3dcfa7b404725ed74562c1baa0ad8df35fe8158118c480eb913c4e0892a7f61"
+      },
+      {
+        "path": "model-input.json",
+        "sha256": "0d930bd62bd297b5d22cf8bcff48db51fdb43743d1b14c12cc7bcc17c587df03"
+      }
+    ]
+  },
+  "token_limit": null,
+  "effective_limits": {
+    "token_limit": null,
+    "elapsed_seconds": null,
+    "tool_cpu_seconds": null,
+    "memory_bytes": 8589934592,
+    "swap_limit_bytes": 0
+  },
+  "input_pins": {
+    "preregistration_sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704",
+    "public_inputs_sha256": "c37817f0beb34b49be72b2639ec5454ce6e1567fa5001be7dd3e0f9762acd1f3",
+    "assignment_sha256": "8e3310c00f24aaadff2619190a89ef25a24a3a992dedaaaa3182c1fb566796aa",
+    "allowlist_sha256": "bfa66f05437fcfa1eebbd4cbe07032f6cfc5fd6a9de9d55796ed3e7d612c6db2"
+  },
+  "skill_release": null,
+  "prompt_sha256": "c0eddd862e4d381222fa97cdd030692af8c1b183196afbe0f1ba92e2e4584c90",
+  "scaffold_sha256": "2a50b6bf95e0684bc399dce8db8a804e47cd799314ae41406944bf47b082ace5",
+  "transport_sha256": "f50f6c1efe04437727d2171efb22c68059a2dc6f87e359bccb6106030a97359b",
+  "cgroup_path": "/sys/fs/cgroup/wmvp28e06433b3c134c8bacacfb33b434811b.slice",
+  "cgroup_before": {
+    "memory_limit_method": "cgroup_v2",
+    "memory_limit_bytes": 8589934592,
+    "effective_memory_limit_bytes": 8589934592,
+    "swap_limit_bytes": 0,
+    "effective_swap_limit_bytes": 0,
+    "peak_memory_bytes": 0,
+    "cpu_usage_usec": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "populated": false
+  },
+  "boot_id": "e989636e-f4cc-4b18-8f3f-087e850b02c9",
+  "retry_of_run_id": null,
+  "started_monotonic_seconds": 11766333.960393451
+}

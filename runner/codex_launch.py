@@ -458,6 +458,9 @@ class Session:
         async with self.operation_lock:
             await self.operation(message)
 
+    def operation_admission(self, message):
+        return self.stop_reason is None and self.terminal_at is None, {}
+
     async def operation(self, message):
         params = message.get("params") or {}
         tool, arguments, call_id = params.get("tool"), params.get("arguments"), params.get("callId")
@@ -467,12 +470,13 @@ class Session:
         start_cpu = time.thread_time()
         dispatch_cpu = 0.0
         verification = None
+        admitted, admission_evidence = self.operation_admission(message)
         try:
             if (message.get("method") != "item/tool/call" or not isinstance(tool, str)
                     or tool not in self.tools or not isinstance(call_id, str)
                     or not isinstance(arguments, dict) or params.get("namespace") is not None
                     or params.get("threadId") != self.thread_id or params.get("turnId") != self.turn_id
-                    or self.stop_reason is not None or self.terminal_at is not None
+                    or not admitted
                     or set(arguments) != set(self.tools[tool]["inputSchema"]["required"])
                     or any(not isinstance(value, str) for value in arguments.values())):
                 raise ValueError("unavailable operation")
@@ -527,6 +531,7 @@ class Session:
             "elapsed_seconds": time.monotonic() - start_elapsed, "tool_cpu_seconds": cpu_seconds,
             "operation": operation, "allowed": response["success"],
             "tool_cpu_measurement": "dispatch_thread_cpu",
+            **admission_evidence,
         }
         if tool == "read_input" and isinstance(arguments, dict):
             path = arguments.get("name")

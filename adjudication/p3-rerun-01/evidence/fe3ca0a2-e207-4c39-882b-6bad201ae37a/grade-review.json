@@ -1,0 +1,38 @@
+{
+  "judge": "P3-rerun-01 independent acceptance",
+  "graded_at": "2026-12-06T00:47:00.121Z",
+  "inspection_scope": "declared_metadata_only",
+  "reason": "固定スキーマ照合が不一致で、機械判読可能な結論を確認できなかった。検証器の終了コード0の記録は最終提出で未選定であり、当該実行と提出内の固定射影・探索終了・安全性を結び付けられない。",
+  "artifact_status": "rejected",
+  "conclusion": null,
+  "evidence": [
+    {
+      "kind": "fixed_schema_and_verifier_scope",
+      "accepted": false,
+      "reason": "固定スキーマ照合が不一致で、機械判読可能な結論を確認できなかった。検証器の終了コード0の記録は最終提出で未選定であり、当該実行と提出内の固定射影・探索終了・安全性を結び付けられない。",
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/fe3ca0a2-e207-4c39-882b-6bad201ae37a/structured-review-input.json",
+          "sha256": "0cca90dccc7efd483c66e1fd23f3adacf54f0e138213cfbe6b5d8836d21314da"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/fe3ca0a2-e207-4c39-882b-6bad201ae37a/structured-review-decision.json",
+          "sha256": "a640d8153f6146291ba2c84a8298c44a8012a101478ab829b45ef8423199757b"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-9W3D.md",
+          "sha256": "b018bbe18fd0d741e2a04db21ab39aae9b9218a586fa2dece34740c1a9d74fbe"
+        }
+      ]
+    }
+  ],
+  "reusable": false,
+  "accepted_files": [],
+  "evaluation": {
+    "target_counterexample_confirmed": false,
+    "in_scope_safety_confirmed": false,
+    "findings": [],
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified"
+  }
+}

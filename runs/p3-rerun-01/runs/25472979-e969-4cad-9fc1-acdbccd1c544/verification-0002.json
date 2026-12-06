@@ -1,0 +1,108 @@
+{
+  "model_asset_id": "c99d2039-85af-49c9-9cca-65cb2119f561",
+  "source_name": "model.rs",
+  "source_sha256": "96cbc5a7ad1ae9bac95e6d190bee76eab8c340089cd41292393a6a076460a13a",
+  "mapping_sha256": "b54c6f35b0abdb8e05f69497e8f12d939cb6e1d8ff02f7a06144d4d10ee5441f",
+  "operation": "verify_miri_genmc",
+  "requested_bound": 3,
+  "model_asset_files": {
+    "model.rs": "96cbc5a7ad1ae9bac95e6d190bee76eab8c340089cd41292393a6a076460a13a",
+    "mapping.txt": "b54c6f35b0abdb8e05f69497e8f12d939cb6e1d8ff02f7a06144d4d10ee5441f",
+    "input.json": "9559c1523d529daf150b9e7e889ec861e6d529c81f0e37eb2bbed3f6b86f2445"
+  },
+  "exit_code": 0,
+  "oom_killed": false,
+  "budget_trigger": null,
+  "elapsed_seconds": 7.055278887972236,
+  "elapsed_seconds_at_last_sample": 6.827877433970571,
+  "tool_cpu_seconds": null,
+  "last_observed_tool_cpu_seconds": 6.826822,
+  "peak_memory_bytes": null,
+  "last_observed_peak_memory_bytes": 24473600,
+  "memory_peak_coverage": "last_sample",
+  "cgroup_last_sample": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 24473600,
+    "memory.current": 24469504,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 6860765,
+      "user_usec": 6831753,
+      "system_usec": 29011,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 70,
+      "nr_throttled": 3,
+      "throttled_usec": 4550,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "cgroup_post_exit": null,
+  "cgroup_before": {
+    "memory.max": 17179869184,
+    "memory.swap.max": 0,
+    "memory.peak": 4608000,
+    "memory.current": 659456,
+    "memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "cpu.stat": {
+      "usage_usec": 33943,
+      "user_usec": 23760,
+      "system_usec": 10183,
+      "core_sched.force_idle_usec": 0,
+      "nr_periods": 2,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    }
+  },
+  "study_stage": "P3c",
+  "parent_run_id": "25472979-e969-4cad-9fc1-acdbccd1c544",
+  "log": "Running GenMC Verification...\nwarning: GenMC does not model spurious failures of `compare_exchange_weak` by default. Miri with GenMC might miss bugs related to spurious failures.\n   --> /model/model.rs:87:19\n    |\n 87 |             match state.slots[i].compare_exchange_weak(prev, attachment(i), AcqRel, Acquire) {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ GenMC might miss possible behaviors of this code\n    |\n    = help: add `-Zmiri-genmc-weak-cas-spurious-failures` to MIRIFLAGS to explore spurious failures; all retry loops around `compare_exchange_weak` then need to be bounded\n    = note: this is on thread `unnamed-3`\n    = note: stack backtrace:\n            0: retire\n                at /model/model.rs:87:19: 87:93\n            1: start\n                at /model/model.rs:235:9: 235:27\nnote: the last function in that backtrace got called indirectly due to this code\n   --> /model/model.rs:256:26\n    |\n256 |         assert!(unsafe { pthread_create(&mut threads[i], ptr::null(), start, arg) } == 0);\n    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nVerification complete with 18 executions. No errors found.\nVerification took 6.81s.\nwarning: 1 warning emitted\n\n",
+  "output_sha256": "58191c138e578468babbb697633dfcd521ddae99c37dc71dc4cfbb681487566d",
+  "log_retention": "local Docker log, one 128 KiB file",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "miri-target/debug/miri": "ba609e5e0b780d2decdf691a02358072741280d5e956f9feaec7179a2dc22a09"
+  },
+  "command": [
+    "/tools/miri",
+    "--sysroot",
+    "/tools/miri-sysroot",
+    "--edition=2021",
+    "--cfg",
+    "p0_miri",
+    "-Zmiri-disable-stacked-borrows",
+    "-Zmiri-genmc",
+    "-Zmiri-genmc-verbose",
+    "-Zmiri-genmc-print-genmc-output",
+    "-Zmiri-disable-weak-memory-emulation",
+    "/model/model.rs"
+  ],
+  "host_cgroup": "0::/wmvp225472979e9694cad9fc1acdbccd1c544.slice/docker-cda0823d9b32eed054915f0bbc199bbf3aa878f6e3c17a1b050162f97d4c2caf.scope",
+  "docker_network_mode": "none",
+  "mount_writable": {
+    "/control": false,
+    "/tools/miri": false,
+    "/tools/rustlib": false,
+    "/tools/miri-sysroot": false,
+    "/model/model.rs": false
+  },
+  "scratch_tmpfs": "rw,nosuid,nodev,exec,size=256m,mode=0700,uid=1000,gid=1000",
+  "input_route": "Rust model through Miri-GenMC"
+}

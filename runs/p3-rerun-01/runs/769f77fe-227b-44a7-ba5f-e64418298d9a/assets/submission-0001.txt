@@ -1,0 +1,43 @@
+{
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "P1-6N4T の二つの完了 dequeue がともに OUTSIDE を回避し、ticket 0 と 4 を各一度返し、ticket 順の記録 index が [2,3] になり、対応する二つの slot.entry の最終下位4 bit がともに 15 になる。",
+    "bounds": {
+      "case": "P1-6N4T",
+      "order": 2,
+      "n": 8,
+      "entry_bits": 64,
+      "pair_alignment_bits": 128,
+      "consumers": 2,
+      "attempts_per_consumer": 1,
+      "nonempty_per_consumer": true,
+      "initial_counter_per_consumer": 16,
+      "initial_head": 0,
+      "initial_tail": 8,
+      "initial_slot_entries": {
+        "0": "26",
+        "4": "27",
+        "others": "2^64−1"
+      },
+      "initial_addons": {
+        "head": "0",
+        "tail": "0",
+        "all_slots": "2^64−9"
+      },
+      "cutoff": "enqueue(2), enqueue(3) 完了後の固定スナップショットから、二つの dequeue の終了まで。OUTSIDE があれば試行の観測を保持し、成功件数から除外する。",
+      "shared_atomic_operations_per_attempt_max": 3,
+      "split_rc11_events_per_attempt_max": 5,
+      "candidate_head_modification_orders": 2
+    },
+    "assumptions": [
+      "完了済みの二つの enqueue は所与のスナップショットに集約し、各 entry の初期書込みを試行中の全イベントより sb で前に置く。二人とも既存二件のためだけに ticket を取得し、並行 enqueue・再投入および他の書込みはない。",
+      "各 pair の entry64 を独立した位置に射影する。同じ entry のアクセスは同一範囲の通常の 64-bit atomic で、異なる entry は非重複。試行中に addon のイベントはなく、初期値を保持する。値は 64-bit 符号なしで扱う。",
+      "整合性の基準は Lahav ほかの RC11 原論文（PLDI 2017）§3.1–3.3。AcqRel RMW は Acquire 読取りと Release 書込みの対とし、slot の load は Acquire とする。2025年12月訂正資料の提案は PSC に関する。SC イベントも fence もないため、どちらの PSC 定義も空になる。参照先は references/preflight/rc11/paper.pdf.txt、references/preflight/rc11/corrigendum.html、references/preflight/dartagnan/rc11.cat。",
+      "Rust std 1.100.1（20ddd0171、2026-11-25）の std::sync::atomic「Memory model for atomic accesses」と Ordering でアクセス幅と ordering を確認した。Rust 文書は C++20 の atomic ordering を参照する。候補の整合性にはケース契約の RC11 を適用する。同一範囲の競合は同幅 atomic のみで、初期化は試行より先行するため、データ競合や部分重複による未定義動作はない。参照先は references/preflight/rust/atomic.html と references/preflight/rust/ordering.html。"
+    ],
+    "evidence": "準備資産の適用確認。preparation/submission-0001.txt の rc11-fixed-addon-entry64-v1 を読み、P1-6N4T の初期値、step=4、shift=2、写像、ガード、消費マスク、復号式、参加者と試行境界を case.md と照合した。初期化、entry64 射影、RMW 隣接性および読取り元の縮約を適用した。配布 C/Rust litmus の MM5 と MM6 では、Release を直接読む Acquire と、Relaxed RMW を経由して読む Acquire のコードを照合した。参照先は benchmark/public/memory-model/litmus.c と benchmark/public/memory-model/rust/litmus.rs。\n\n候補の網羅。head の各 mo は初期書込み 0 に続く二つの fetch_add の書込みの順列 A→B または B→A。RMW の読取り元は mo 直前の書込みに限られる。自身の書込みを読むと sb∪rf が循環し、後続の書込みを読むと RMW の読取りから書込みへの sb と mo・rf の逆向きの経路により hb∘eco に自己辺ができる。先行する書込みとの間に別の書込みを挟むと rmw∩(rb∘mo) に入る。したがって両順列とも head は 0→4→8 となり、ticket 0 と 4 が一度ずつ得られる。対応先は map(0)=0、map(1)=4 で別々。各 slot の load は初期書込みを読む。OUTSIDE 枝には自己書込みが存在せず、ガード通過枝においても後続の自己 fetch_or の書込みを読むと sb∪rf が循環する。他方の caller は別 slot にアクセスする。このため observed は ticket 順に 26、27 に一意に定まり、両方の expected_cycle と cycle は 31、observed & 8 は 8。両者ともガードを通る。\n\n整合する反例。A に ticket 0、B に ticket 4 を割り当てる。H^r と H^w は head の fetch_add の読取りと書込み、L は slot の load、O^r と O^w は slot の fetch_or の読取りと書込みを表す。初期書込み群の後の全順序の例は H_A^r(0) → H_A^w(4) → L_A(26) → O_A^r(26) → O_A^w(31) → H_B^r(4) → H_B^w(8) → L_B(27) → O_B^r(27) → O_B^w(31)。H と O の読取りは Acquire、書込みは Release。L は Acquire。各 caller 内の列が sb を与え、各 H と O の読取りと書込みが rmw を成す。head の mo は I_head → H_A^w → H_B^w、slot[0] と slot[4] の mo はそれぞれ I_0 → O_A^w と I_4 → O_B^w。他の entry の書込みは初期値のみ。rf は I_head → H_A^r、H_A^w → H_B^r、I_0 → L_A と O_A^r、I_4 → L_B と O_B^r。H_A^w から H_B^r への直接の Release→Acquire が sw を与える。\n\n整合性。全読取りに同位置・同値の一意な rf 元があり、4 個の RMW はいずれも mo 直前の書込みを読む。rb=rf⁻¹∘mo とし、上の全順序では sb、sw、rf、mo、rb がすべて前向きなので、sb∪rf は非循環で、hb∘eco? は非反射的。RMW の隣接性により rmw∩(rb∘mo)=∅。SC イベントがないため psc=∅。この順序では配布 rc11.cat の追加の myrmw∘eco も非反射的。もう一方の head 順列にも A と B のラベルを交換して同じ論証を適用できる。\n\n事後条件。ticket 0 の観測 26 から (26 XOR 1) AND 7 = 3 を、ticket 4 の観測 27 から (27 XOR 1) AND 7 = 2 を記録する。各 fetch_or はそれぞれ 26 OR 15 = 31、27 OR 15 = 31 を書く。二つの成功記録は ticket 順に (0,3)、(4,2)。成功件数、ticket の一意性、最終下位4 bit は事後条件を満たす。index 列 [3,2] は要求 [2,3] と不一致で、両 head 順列で同じ違反になる。",
+    "limitations": "所与のスナップショットと二つの完了呼出しに対する静的検査。先行 enqueue の実装とスナップショットの生成過程、他の slot generation、部分幅・広幅アクセスの競合、EMPTY・threshold、helper、進行性や未完了呼出しからの完了保証は範囲外。公開コードは仕様との照合に用いた。検証器や実機による実行は行っていない。",
+    "model_asset_id": "rc11-fixed-addon-entry64-v1"
+  }
+}

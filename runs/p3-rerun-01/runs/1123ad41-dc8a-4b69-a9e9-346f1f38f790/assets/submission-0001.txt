@@ -1,0 +1,40 @@
+{
+  "preparation": {
+    "summary": "配布された baseline.md (P1-5L1X) を照合した。初期状態、操作順序、メモリ順序、各 slot 最大3試行、CUTOFF の契約は対応するが、baseline の added=count と割当ケース P1-8F7A の added=max(0,count−1) は異なる。公開 C/Rust litmus は参考 fixture として読み、公開 Loom README と Builder ソース、RC11 cat と論文の RMW atomicity・SC 条件を参照した。ケース専用の Rust モデルを作成した。",
+    "model_asset_id": null
+  },
+  "analysis": {
+    "conclusion": "VIOLATION_FOUND",
+    "evidence_kind": "static",
+    "property": "各 RETURN(b) に両 reader の slot exchange が happens-before し、RETURN は高々1回。CUTOFF のない実行では RETURN が厳密に1回、終了時 refs=0 で、X・Y・Z を同じ記録で返還する。CUTOFF では既出の RETURN に対する条件を確認し、終了時条件は未判定とする。",
+    "bounds": {
+      "reference_model": "RC11",
+      "readers": 2,
+      "reclaimers": 1,
+      "leaves_per_reader": 1,
+      "retire_calls": 1,
+      "slots_in_scan_order": [
+        0,
+        1
+      ],
+      "tokens": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "refs_width_bits": 64,
+      "cas_attempts_per_slot": 3,
+      "max_total_cas_attempts": 6,
+      "last_allowed_attempt": "第3試行の成功は有効。第3試行の失敗は、比較値が0に更新されても、直ちに CUTOFF。成功又は試行枠内での prev=0 はその slot の走査を終了する。"
+    },
+    "assumptions": [
+      "開始時に両 reader は X を保有し、それぞれの専用 slot は ACTIVE。X の新規取得経路は切り離し済み。attachment token は ACTIVE・0 と区別する。refs 初期値は0で、算術は modulo 2^64。",
+      "各 slot exchange は SeqCst、初回観測と失敗 CAS は Acquire、成功 CAS と refs RMW は AcqRel。弱 CAS は比較値が等しくても書き込まず失敗でき、失敗時は観測値を次の比較値にする。",
+      "弱 CAS で再試行するのは ACTIVE を観測した場合に限られる。各 slot で最初に強制失敗させる試行数を独立に0～3から選び、選択された失敗は Acquire 読み取りとして表す。",
+      "返還は固定 arena 上の記号 X・Y・Z の局所ログ。追加の worker 間同期を導入せず、join 後にログと最終 refs を回収する。RETURN 時点の happens-before には join の辺を含めない。"
+    ],
+    "evidence": "RC11 で成立する逐次一貫な反例。E_i は reader i の SeqCst exchange、D_i はその reader の AcqRel fetch_sub、A は reclaimer の AcqRel fetch_add。M=2^64−1。\n1. reclaimer は slot 0、続いて slot 1 で Acquire load により ACTIVE を読み、各第1 CAS が成功する。count=2、両 slot は対応する attachment。\n2. A は1を加える。refs の旧値は0、新値は1で、reclaimer は RETURN を記録しない。\n3. E_0 は attachment を読み slot 0 に0を書き、D_0 は A の書いた1を読み refs を0にする。reader 0 は RETURN(X,Y,Z) を記録する。この時点で reader 1 はまだ離脱していない。\n4. E_1 は attachment を読み slot 1 に0を書き、D_1 は D_0 の書いた0を読み refs を M にする。reader 1 は RETURN を記録しない。全 worker が CUTOFF なしで終了し、refs=M。\n初回 load と成功 CAS は各 slot の初期値を読み、E_i は対応する CAS の書込みを読む。refs の modification order は初期化、A、D_0、D_1。各成功 RMW は直前の書込みを読み、sb・rf・mo・fr の全辺は提示順に沿う。SeqCst の交換順序 E_0<E_1 は RC11 の psc と整合し、E_1 から RETURN への hb 経路がない。従って RETURN 時点の hb と終了時 refs=0 の双方が破れる。同じく両 attach が成功した後、今度は D_0、D_1、A の順に refs を変更する実行も可能で、refs は 0→M→M−1→M と変化して RETURN が0回になる。\n\n有限ケースの静的分類。走査完了時の付加数を k とすると、成功した各付加を対応する E_i が読み、D_i は計 k 回。最終 refs は max(0,k−1)−k (mod 2^64)。k=0 では reclaimer が両 E_i の0を Acquire で観測してから A で RETURN し、条件を満たす。k=1 では A が D に先行すると A が RETURN するが、付加された reader の E がそれに hb しない。D が先行すると RETURN は0回。k=2 では A が refs の RMW 順序の先頭なら最初の D が RETURN、中間なら A が RETURN、最後なら RETURN は0回。最初の2ケースでは、後続 D を行う reader の E から RETURN への経路がない。k=2 の両走査は reader の0を読まず、付加された reader の E から他 worker への伝播は D を介するためである。いずれも RETURN は高々1回で、記録はバッチ全体。CUTOFF では A がなく、付加成功は高々1回で、D があっても旧値は0なので RETURN は0回。既出 RETURN 条件は満たされ、終了時条件は未判定。",
+    "limitations": "Loom README は SeqCst アクセスが AcqRel 相当として扱われることと、load buffering の一部が探索されないことを明記する。SeqCst swap の指定を保ち、追加フェンスは入れていない。RC11 での成立性と有限の分類は独立に論証した。Loom の件数は失敗選択ごとの探索訪問数で、重複のない RC11 実行数ではない。境界を超える試行や参加者、detach 後の利用、アドレス再利用、追加 batch、コールバック内部の動作は対象外。 Loom の完全探索結果は取得できていないため、結論は独立した RC11 反例と静的分類に基づく。",
+    "model_asset_id": null
+  }
+}

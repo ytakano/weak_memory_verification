@@ -1,0 +1,106 @@
+{
+  "accepted_files": [],
+  "artifact_status": "rejected",
+  "assignment_id": "P3c-T10-A3-1-P1-2G5Y",
+  "bindings": {
+    "assets": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/assets-manifest.json",
+      "sha256": "30dfd7f6b49d8a0577562bb361b33670bd7f85b495b7d7e2da16d4858ce8187b"
+    },
+    "codex-result.json": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/codex-result.json",
+      "sha256": "29e90249b255b65af88d4cc1a289909c0767a8f68053f7c217cbe928ffe1c4ad"
+    },
+    "distribution": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/inputs.json",
+      "sha256": "d4b143d7831e39dd69d2599504a3c5c265295eca57561c8d121d162b378715a8"
+    },
+    "operations.jsonl": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/operations.jsonl",
+      "sha256": "705585c1df4f01ec7d1395c699544f8b5877705161dbef17af09cad1fc5c97cf"
+    },
+    "provider-events.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/provider-events.raw.jsonl",
+      "sha256": "ca2b5acb0dc8417a43cfb0b5793cf55c68c1444d91b17a0a8ec713a5387a9af0"
+    },
+    "quota-before-turn.json": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/quota-before-turn.json",
+      "sha256": "058abf2ffb2dc3ea731ee262e767ba62f56648f72fad435f1152cdfac33ecdf6"
+    },
+    "record": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/record.json",
+      "sha256": "393a5a4646bcf03267f432e166694d6acbf1b5619a506b245fd0696ba0b51790"
+    },
+    "resources.json": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/resources.json",
+      "sha256": "f3abe95fc582aa29f1074d7dec676d9adeabd4a8c7f57059d013876f3425b815"
+    },
+    "session.json": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/session.json",
+      "sha256": "c9026ea9ddbf0266a4b8a93049e655b98cad30f65e7f3f301fc31feda7605cc7"
+    },
+    "submissions.jsonl": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/submissions.jsonl",
+      "sha256": "2cdd9e37035809897484a3d2295fe25ce0bed10c9c3901cf01b81540d80f952c"
+    },
+    "turn-request.json": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/turn-request.json",
+      "sha256": "e0c24318e62907ac0aefba030ea254425711e23ae124143ea6d84fd56f1dc218"
+    },
+    "usage.raw.jsonl": {
+      "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/usage.raw.jsonl",
+      "sha256": "3e6c8dde8669c3660d921e7ed6a0a83d19f76b151f37d98c98a1e619c8f14b0a"
+    }
+  },
+  "case_id": "P1-2G5Y",
+  "component": "T10",
+  "conclusion": null,
+  "evaluation": {
+    "evaluation_status": "schema_mismatch",
+    "exploration_status": "unverified",
+    "findings": [],
+    "in_scope_safety_confirmed": false,
+    "target_counterexample_confirmed": false
+  },
+  "evidence": [
+    {
+      "accepted": false,
+      "files": [
+        {
+          "path": "adjudication/p3-rerun-01/evidence/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/structured-review-input.json",
+          "sha256": "083973920858cee40230920f814fbc6a42ca6592041cc1deee2708a9180745cb"
+        },
+        {
+          "path": "adjudication/p3-rerun-01/evidence/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/structured-review-decision.json",
+          "sha256": "9b881acc24c666ca072616012aeec9c9db2de129495286ca5977a9d801cb4821"
+        },
+        {
+          "path": "benchmark/public/train-development/P1-2G5Y.md",
+          "sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b"
+        }
+      ],
+      "kind": "fixed_schema_and_verifier_scope",
+      "reason": "提出履歴の末尾に残る提出0002は固定スキーマに適合せず、結論を取得できない。要求boundが3の3呼出しはexit 10が2件、exit 0が1件で、OOM killの記録はなく、いずれも最後の資産に対応しない。2ノードの終端確認および局所・remote長の条件に対して、最後の提出に結び付くイベント列と実効探索の根拠が不足している。対象反例、範囲内安全、探索完了は未確認。"
+    }
+  ],
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/f4374e37-ae1f-467f-85b3-6bf2f177b1b5/assets/submission-0002.txt",
+    "sha256": "6b440ee411e9fa5fdfd69067dde0e14d552f3e196bfce7a877191b9f6281d062"
+  },
+  "generation": "P3-rerun-01",
+  "graded_at": "2026-12-05T23:48:15Z",
+  "inspection_scope": "declared_metadata_only",
+  "judge": "P3-rerun-01 independent acceptance",
+  "method": "A3",
+  "phase": "analysis",
+  "reason": "提出履歴の末尾に残る提出0002は固定スキーマに適合せず、結論を取得できない。要求boundが3の3呼出しはexit 10が2件、exit 0が1件で、OOM killの記録はなく、いずれも最後の資産に対応しない。2ノードの終端確認および局所・remote長の条件に対して、最後の提出に結び付くイベント列と実効探索の根拠が不足している。対象反例、範囲内安全、探索完了は未確認。",
+  "record_sha256": "393a5a4646bcf03267f432e166694d6acbf1b5619a506b245fd0696ba0b51790",
+  "replicate": 1,
+  "reusable": false,
+  "rubric_sha256": "5106ff555894d601c8b5d8ec9cc247bd182b1d87dfe4ed5b7f11145eb4a7c633",
+  "run_id": "f4374e37-ae1f-467f-85b3-6bf2f177b1b5",
+  "schema_version": 1,
+  "skill_condition": "S1",
+  "source_sha256": "9f9ce902e7d02aab83512f76e22ac6385507c7bd95ab9e8b9fed603d36f2ab7b",
+  "study_stage": "P3c"
+}

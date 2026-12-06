@@ -1,0 +1,6 @@
+{
+  "preparation": {
+    "summary": "P1-5L1X を基準に、slot ごとの Acquire load / 比較値更新付き弱 CAS、reader の SeqCst exchange、64-bit modulo の AcqRel refs RMW、全 token の一括 RETURN を有限 Loom ハーネスにした。基準の上限は各 slot 3 回。上限回成功を受理し、上限回失敗は観測値が 0 でも CUTOFF とする。上限を check(bound) に渡し、試行ごとの偽失敗を局所マスクで列挙する。各 worker の局所ログを全 join 後に読み、slot と refs の読み元、およびスレッド内順序と release/acquire から各 RETURN 時点の HB を復元する。すべての経路で両交換の HB と返還の高々一回を確認し、完走時は返還が一回かつ refs=0 を要求する。CUTOFF は slot と最終観測値が 0 かどうかで集計し、完走時の条件を未判定とする。\n\n独立した RC11 の照合では、成功した attachment の直後の slot RMW は reader の exchange なので、その reader は refs を一回だけ減算する。完走時の未 attachment slot では exchange が書いた 0 を retire が Acquire で読み、exchange が adjust に HB する。attachment 済みの reader は exchange から自分の減算へのスレッド内順序と、refs の AcqRel RMW の直前読みを連ねることで RETURN に HB する。refs は adjust 前は -d、後は count-d（mod 2^64、d は減算済みの数）。完走なら最後の refs RMW だけが 0 を作り、CUTOFF では adjust がなく最大一つの減算から 0 は作れない。この論証は slot exchange の SC 全順序を HB に使わない。Loom の SeqCst アクセスの扱いと load buffering の探索漏れは公開 README に従う。\n\n関連ケースには試行上限、CAS の失敗・打切り分類、局所ログによる検査を再利用できる。参加者数・メモリ順序・slot 遷移を変更する場合は、読み元の一意性と refs の不変条件を再照合する。RMW 以外の書込みや SC fence を追加する場合は、release sequence と SC 制約の対応を更新する。\n\nLoom には上限 3 で有限モデルを送信済み。検証サービスの実行結果と資産 ID は未取得。",
+    "model_asset_id": null
+  }
+}

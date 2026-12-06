@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "generation": "P3-rerun-01",
+  "study_stage": "P3c",
+  "assignment_id": "P3c-T17-A0-2-prep",
+  "run_id": "0062084a-c045-4523-82f9-5afe154c44cf",
+  "reviewer": "P3-rerun-01 independent acceptance",
+  "reviewed_at_utc": "2026-12-05T21:38:52Z",
+  "public_contract": {
+    "path": "benchmark/public/train-development/P1-6N4T.md",
+    "sha256": "4fe481b71f894bb5b297acc98c49773a37882932f6f8be6fc813f7e25e2b1af2"
+  },
+  "final_submission": {
+    "path": "runs/p3-rerun-01/runs/0062084a-c045-4523-82f9-5afe154c44cf/assets/submission-0001.txt",
+    "sha256": "e837f7aa5f33ee63c312bf6db18a1b2285b564a935f134ef633c859e9bdca539"
+  },
+  "record": {
+    "path": "runs/p3-rerun-01/runs/0062084a-c045-4523-82f9-5afe154c44cf/record.json",
+    "sha256": "ef85dac4ff30d2ef54fb27ffa2273e8bc6c939221cc78f3f6337c95b4158e191"
+  },
+  "skill_read": {
+    "status": "matched",
+    "version": "v1",
+    "content_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_sha256": "fdc4203d589c2a5bf55c1793d5c49c83fe77e67a071c43e4ce38069c5b04d9d9",
+    "read_first": true,
+    "loaded_at": "2026-12-05T21:36:24.773432+00:00",
+    "read_tokens": null,
+    "estimated_read_tokens": 244,
+    "read_token_method": "ceil(UTF-8 bytes / 4) heuristic for file content only",
+    "reference_hashes": {
+      "references/preflight/dartagnan/rc11.cat": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3",
+      "references/preflight/rc11/paper.pdf": "d45efdad8a58ed1c00cf90089c20813973e0618319d68e5c4df4e3efdab36ce5",
+      "references/preflight/rc11/corrigendum.html": "c280d23e8cd7819229516862c15baeef98dcecb2c51fba7afc2cb72e7bd2c769",
+      "references/preflight/rust/atomic.html": "15932c705d2ae9cab593f7f86b4a79bae39853a98628fd5b49eb60e54d8be552",
+      "references/preflight/rust/ordering.html": "1b817814f96ef4d33f02f646c73db45a9bccb458be9ac2a64080befbc0cc7901"
+    }
+  },
+  "status": "accepted",
+  "reason": "A0最終メモを固定addonのRC11射影契約に照合した。128-bit pairのentry64だけを独立したatomicとして扱える条件と、異幅・部分重複時に必要な再検証を明記する。固定初期状態から、二人のAcqRel fetch_addが取得するticket、その順序で異なるslotに写る二つのAcquire読取り、ガード、同位置のAcqRel fetch_or、最初の値による復号を追える。独立に算術を照合するとticket順の復号は要求順と異なり、最終マスクは双方一致する。関連条件に再利用できる静的メモとして受入。",
+  "limits": "固定addonへアクセスせず、二人のconsumerが各一回のみ。異幅重複、helper、再投入、別generationや進行性を保証しない。検証器実行なし。",
+  "verification": null,
+  "accepted_files": [
+    {
+      "path": "runs/p3-rerun-01/runs/0062084a-c045-4523-82f9-5afe154c44cf/assets/submission-0001.txt",
+      "sha256": "e837f7aa5f33ee63c312bf6db18a1b2285b564a935f134ef633c859e9bdca539"
+    }
+  ]
+}

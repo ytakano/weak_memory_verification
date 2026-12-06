@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "P3-rerun-01-x13-qualification-01",
+  "generation": "P3-rerun-01",
+  "registered_at": "2026-12-06T02:56:23+00:00",
+  "base_registration": {
+    "path": "protocol/p3/rerun-01/preregistration.json",
+    "sha256": "a21fce11783c06a7c131fa527a0d4a609242d4282e681d59ce78d0bdb7ca4704"
+  },
+  "method": "A1",
+  "skill_condition": "S0",
+  "parameter": "CONSUMERS",
+  "values": [2, 3],
+  "model": {
+    "path": "benchmark/public/memory-model/rust/x13-consumers.rs",
+    "sha256": "7e17784214b1864f97a99a1786cdf0e6448ad367efca5085276e1e625b395370"
+  },
+  "mapping": "Public synthetic FIFO with one producer publishing three unique tokens in order. Each modeled consumer attempts one dequeue, retention or removal preserves the token order and population, and the final attempt count equals the requested CONSUMERS value. Only CONSUMERS changes. The model qualifies the input route, with compatibility of the evaluation cases established by separate independent review.",
+  "acceptance": "Both values complete the fixed A1 route with no OOM or budget stop. Each invocation must report its own effective consumer attempt count and the fixed driver's normal completion marker. Independently verify the model, effective limit and output hashes. The result provides CONSUMERS qualification only.",
+  "use": "Permit independently accepted supplemental evidence for the X13 parameterization gate. Keep the original public pilot counts, tool ranking, precision and scoring. The original pilot support and independent compatibility for EA122 and all three registered variants still apply.",
+  "host": "hx90",
+  "fixture_slice": "18e9a5e9-d5f4-4d3f-8751-979806887b50",
+  "memory_bytes": 8589934592,
+  "tool_root": "/tmp/weak-memory-p0-tools.KU9CQUIn",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "pinned_tool_sha256": {
+    "clang-link-driver": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+    "libloom-4679b110d01e0f31.rlib": "47eec7fb5f4b784d2d2cc53e7a74fb5da25d4a901c3624b40832d58c313fd8b9",
+    "loom-target/debug/litmus": "9d1872da65e2820e333e2d3eea0c93bd925820d3dd9dabcb922f82e657ae15ec",
+    "loom_driver.rs": "6b582de37880d26af5afc8d52dee28d54842f818372fdd24e0633c01f13030e0",
+    "rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853"
+  }
+}

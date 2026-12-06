@@ -1,0 +1,28 @@
+{
+  "analysis": {
+    "conclusion": "NO_VIOLATION_IN_STATED_SCOPE",
+    "evidence_kind": "combined",
+    "property": "P1-7S6B。各 waiter はロック取得の strong CAS に成功して臨界区間へ高々一度進み、payload の Relaxed read に到達した場合は 1 を観測する。",
+    "bounds": {
+      "memory_model": "RC11",
+      "model_language": "C",
+      "WMV_BOUND": 3,
+      "locks": 1,
+      "initial_owners": 1,
+      "waiters": 2,
+      "critical_section_entries_per_waiter_max": 1,
+      "loads_per_await_max": 3,
+      "lock_acquisition_cas_attempts_per_waiter_max": 3,
+      "accounting": "ready、lock==0、next!=0 の各 await 呼び出しでロード数を個別に数え、条件を満たしたロードも含める。取得 CAS の失敗後に再試行する場合、lock の await は新たに最大3ロードを許す。tail CAS の前の next の初回ロードは await の外で行う。await 枯渇時または取得 CAS が3回とも失敗した時点で当該 waiter を CUTOFF とし、それまでのイベントを残す。別の waiter は続行できる。"
+    },
+    "assumptions": [
+      "初期状態は lock=1、tail=0、next[A/B]=0、ready[A/B]=0、payload=0。共有 snapshot 変数はすべて同幅の atomic_uint。A と B は固定の有効 ID で、node の移動や再利用はない。",
+      "初期 owner は取得直後から開始し、payload=1 の Relaxed store の後、lock を Release で解放する。各 waiter は slow path から一度だけ取得し、payload を変更しない。owner の解放時刻と waiter の到着順は探索に委ねる。",
+      "snapshot の各 atomic 順序を維持し、取得 strong CAS は成功時 Acquire、失敗時 Relaxed。tail の strong CAS は成功時 AcqRel、失敗時 Acquire。CAS の結果は各スレッドで記録し、poll はロードだけを行う。",
+      "pthread の生成と join は成功する。全 worker を join 前に生成し、各 waiter 専用の結果スロットを main が join 後に確認する。この観測は worker 間の snapshot 操作を順序付けない。CUTOFF では解放などの snapshot 操作を補わない。"
+    ],
+    "evidence": "配布された baseline.md は P1-2Z4H で、取得 CAS の成功順序が Relaxed。P1-7S6B は Acquire。配布の C/Rust litmus は個別の順序を扱うスモークテストで、2 waiter のキュー全体は case.md から C でモデル化した。初回の構造体返却版は GenMC の変換パスで内部エラーとなったため、取得前後の CUTOFF と到達済みの payload 値を整数で返す版を採用した。採用版を GenMC v0.20.0 (LLVM 19.1.1) で WMV_BOUND=3 として実行し、検査完了、終了コード0、完了実行344件、エラーなしを得た。ロック取得後のみ payload を読み、どちらか一方が CUTOFF しても、もう一方が実際に読んだ値を検査する。\nRC11 の ATOMICITY により、成功した取得 CAS は lock の修正順序で直前の 0 を読む。初期 lock は 1 であり、0 を書くのは初期 owner または取得済み waiter の Release unlock だけである。その Release と取得 CAS の Acquire は synchronizes-with を作る。別 waiter の unlock を読んだ場合は、その waiter の取得が同じ修正順序で unlock に先行するので、この連鎖を遡ると owner の unlock に至る。したがって owner の payload=1 の書込みは各到達 read に happens-before する。read が初期値 0 を読むと read からその書込みへの from-read 辺ができ、happens-before と合わせて RC11 の COHERENCE に反する。read 到達の具体例として、A が先に enqueue し、B が A に next を公開し、owner が解放した後に A が取得して B に通知し、A が 1 を読んで解放してから B が取得して 1 を読む実行がある。\n参照資料は RC11 論文 §3.2 および Proposition 1 (references/preflight/rc11/paper.pdf.txt)、RC11 の CAT 定義 (references/preflight/dartagnan/rc11.cat)、GenMC README (references/preflight/genmc/README.md)。2025 年の訂正 (references/preflight/rc11/corrigendum.html) の変更対象は PSC であり、このケースの導出は ATOMICITY、synchronizes-with、COHERENCE を用いる。",
+    "limitations": "有限モデルと指定 property の安全性に結論を限定する。境界に達した後の実行、CUTOFF した waiter の read への到達、進行性、公平性、待機時間、steal、shuffle、node の再利用は検査範囲外。抽出元の実装全体や実機上の挙動は検査していない。",
+    "model_asset_id": "be220eae-22a6-4e2d-b642-f489de1ee7ae"
+  }
+}
