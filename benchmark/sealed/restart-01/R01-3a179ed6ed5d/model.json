@@ -1,0 +1,15 @@
+{
+  "enter": "release",
+  "deref_access": "acquire",
+  "deref_pointer": "acquire",
+  "deref_global": "acquire",
+  "advance_access": "seq_cst",
+  "leave": "seq_cst",
+  "cut_pointer": "release",
+  "scan_access": "acquire",
+  "scan_head": "acquire",
+  "link_success": "acq_rel",
+  "link_failure": "acquire",
+  "adjust_refs": "acq_rel",
+  "drop_ref": "acq_rel"
+}

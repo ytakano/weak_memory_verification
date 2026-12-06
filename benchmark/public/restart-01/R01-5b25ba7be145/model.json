@@ -1,0 +1,257 @@
+{
+  "reference_model": "GNU C and x86-TSO",
+  "bounds": {
+    "mutex": 1,
+    "holder": 1,
+    "combiner": 1,
+    "requester": 1,
+    "successor": 1,
+    "requests": 1,
+    "request_executions": 1,
+    "notifications": 1,
+    "wait_repeats": "state-preserving stutter"
+  },
+  "initial": {
+    "mutex": 1,
+    "tail": "C",
+    "next": {
+      "C": null,
+      "R": null,
+      "N": null
+    },
+    "completion_word": {
+      "R": 256,
+      "N": 256
+    },
+    "result": 0,
+    "combiner_queue_position": "head"
+  },
+  "participants": {
+    "holder": [
+      {
+        "id": "H0",
+        "kind": "load32",
+        "cell": "mutex"
+      },
+      {
+        "id": "H1",
+        "kind": "store32",
+        "cell": "mutex",
+        "value": 0,
+        "when": "H0=1",
+        "end": "release"
+      }
+    ],
+    "requester": [
+      {
+        "id": "R0",
+        "kind": "locked-cas32",
+        "cell": "mutex",
+        "compare": 0,
+        "update": 1,
+        "expected_path": "failed contended request"
+      },
+      {
+        "id": "R1",
+        "kind": "initialize",
+        "effect": "Initialize R's node and record its unique continuation."
+      },
+      {
+        "id": "R2",
+        "kind": "locked-exchange64",
+        "cell": "tail",
+        "update": "R",
+        "result": "prevR"
+      },
+      {
+        "id": "R3",
+        "kind": "store64",
+        "cell": "prevR.next",
+        "value": "R",
+        "when": "prevR is nonnull"
+      },
+      {
+        "id": "R4",
+        "kind": "load8",
+        "cell": "completion_word.R.locked",
+        "on_nonzero": "R4",
+        "on_zero": "R5"
+      },
+      {
+        "id": "R5",
+        "kind": "load8",
+        "cell": "completion_word.R.completed",
+        "on_zero": "ordinary handoff, no observed delegated completion",
+        "on_nonzero": "R6"
+      },
+      {
+        "id": "R6",
+        "kind": "load",
+        "cell": "result",
+        "effect": "Record delegated completion result."
+      }
+    ],
+    "successor": [
+      {
+        "id": "N0",
+        "kind": "locked-cas32",
+        "cell": "mutex",
+        "compare": 0,
+        "update": 1,
+        "expected_path": "failed contended waiter"
+      },
+      {
+        "id": "N1",
+        "kind": "initialize",
+        "effect": "Initialize N's node and its distinct continuation."
+      },
+      {
+        "id": "N2",
+        "kind": "locked-exchange64",
+        "cell": "tail",
+        "update": "N",
+        "result": "prevN"
+      },
+      {
+        "id": "N3",
+        "kind": "store64",
+        "cell": "prevN.next",
+        "value": "N",
+        "when": "prevN is nonnull"
+      },
+      {
+        "id": "N4",
+        "kind": "load8",
+        "cell": "completion_word.N.locked",
+        "on_nonzero": "N4",
+        "on_zero": "handoff reached"
+      }
+    ],
+    "combiner": [
+      {
+        "id": "C0",
+        "kind": "load32",
+        "cell": "mutex",
+        "on_nonzero": "C0",
+        "on_zero": "C1"
+      },
+      {
+        "id": "C1",
+        "kind": "locked-cas32",
+        "cell": "mutex",
+        "compare": 0,
+        "update": 8,
+        "on_failure": "C0",
+        "on_success": "C2"
+      },
+      {
+        "id": "C2",
+        "kind": "load64",
+        "cell": "tail",
+        "effect": "If tail=C try C3; otherwise use C5."
+      },
+      {
+        "id": "C3",
+        "kind": "locked-cas64",
+        "cell": "tail",
+        "compare": "C",
+        "update": null,
+        "on_success": "C4",
+        "on_failure": "C5"
+      },
+      {
+        "id": "C4",
+        "kind": "store32",
+        "cell": "mutex",
+        "value": 1,
+        "end": "ordinary acquisition with no delegation"
+      },
+      {
+        "id": "C5",
+        "kind": "load64",
+        "cell": "C.next",
+        "on_null": "C5",
+        "on_value": "C6"
+      },
+      {
+        "id": "C6",
+        "kind": "store32",
+        "cell": "mutex",
+        "value": 8
+      },
+      {
+        "id": "C7",
+        "kind": "load64",
+        "cell": "C5.next",
+        "effect": "Null selects C8; N selects C11."
+      },
+      {
+        "id": "C8",
+        "kind": "store32",
+        "cell": "mutex",
+        "value": 1
+      },
+      {
+        "id": "C9",
+        "kind": "store8",
+        "cell": "completion_word.R.locked",
+        "value": 0
+      },
+      {
+        "id": "C10",
+        "kind": "fence",
+        "ordering": "Full",
+        "end": "ordinary handoff, completion flag stays zero"
+      },
+      {
+        "id": "C11",
+        "kind": "context-switch",
+        "compiler_ordering": "Memory",
+        "when": "C5=R and C7=N",
+        "effect": "Begin R continuation on the combiner's processor."
+      },
+      {
+        "id": "C12",
+        "kind": "load64",
+        "cell": "R.next",
+        "effect": "Derive following waiter N; no additional delegation in the declared boundary."
+      },
+      {
+        "id": "C13",
+        "kind": "store",
+        "cell": "result",
+        "value": 1
+      },
+      {
+        "id": "C14",
+        "kind": "context-switch",
+        "compiler_ordering": "Memory",
+        "effect": "Return from R continuation to the same combiner."
+      },
+      {
+        "id": "C15",
+        "kind": "store16",
+        "cell": "completion_word.R",
+        "value": 1
+      },
+      {
+        "id": "C16",
+        "kind": "store32",
+        "cell": "mutex",
+        "value": 1
+      },
+      {
+        "id": "C17",
+        "kind": "store8",
+        "cell": "completion_word.N.locked",
+        "value": 0,
+        "end": "handoff to following waiter"
+      }
+    ]
+  },
+  "boundary_path": "Study the continuation where both registrations contend, R follows C, N follows R, and the delegated request is R. Ordinary no-delegation exits are prefixes outside the completion observation condition.",
+  "observation": {
+    "condition": "R5 reads completed=1 and R6 executes",
+    "required": "R6 reads result 1."
+  }
+}

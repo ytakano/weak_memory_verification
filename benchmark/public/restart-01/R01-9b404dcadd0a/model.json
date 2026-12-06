@@ -1,0 +1,185 @@
+{
+  "reference_model": "Rust atomics",
+  "bounds": {
+    "writers": 1,
+    "readers": 1,
+    "parent_edges": 1,
+    "node3": 1,
+    "node15": 1,
+    "replacement_attempts": 1,
+    "point_lookups": 1,
+    "freeze_attempts_per_cell": 1
+  },
+  "initial": {
+    "parent_edge": {
+      "bits": 128,
+      "value": "old",
+      "alignment": 16
+    },
+    "old_header": {
+      "type": "Node3",
+      "keys": [
+        0,
+        1,
+        2
+      ],
+      "frozen": false
+    },
+    "old_children": [
+      {
+        "value": "v0",
+        "frozen": false
+      },
+      {
+        "value": "v1",
+        "frozen": false
+      },
+      {
+        "value": "v2",
+        "frozen": false
+      }
+    ],
+    "new_node": "unpublished",
+    "lookup_key": 1,
+    "growth_key": 3
+  },
+  "participants": {
+    "writer": [
+      {
+        "id": "W0",
+        "kind": "load",
+        "cell": "parent_edge",
+        "ordering": "Acquire",
+        "result": "old"
+      },
+      {
+        "id": "W1",
+        "kind": "load+cas",
+        "cell": "old_header",
+        "load_ordering": "Relaxed",
+        "success_ordering": "Relaxed",
+        "failure_ordering": "Relaxed",
+        "update": "set frozen flag, preserve values"
+      },
+      {
+        "id": "W2",
+        "kind": "load+cas",
+        "cell": "old_children[0]",
+        "load_ordering": "Relaxed",
+        "success_ordering": "Relaxed",
+        "failure_ordering": "Relaxed",
+        "update": "set frozen flag, preserve values"
+      },
+      {
+        "id": "W3",
+        "kind": "load+cas",
+        "cell": "old_children[1]",
+        "load_ordering": "Relaxed",
+        "success_ordering": "Relaxed",
+        "failure_ordering": "Relaxed",
+        "update": "set frozen flag, preserve values"
+      },
+      {
+        "id": "W4",
+        "kind": "load+cas",
+        "cell": "old_children[2]",
+        "load_ordering": "Relaxed",
+        "success_ordering": "Relaxed",
+        "failure_ordering": "Relaxed",
+        "update": "set frozen flag, preserve values"
+      },
+      {
+        "id": "W5",
+        "kind": "load_each",
+        "cells": [
+          "old_children[0]",
+          "old_children[1]",
+          "old_children[2]"
+        ],
+        "ordering": "Relaxed",
+        "effect": "Copy the three valid key/value bindings into local construction data and clear frozen flags."
+      },
+      {
+        "id": "W6",
+        "kind": "fence",
+        "ordering": "Acquire"
+      },
+      {
+        "id": "W7",
+        "kind": "initialize",
+        "cell": "new_node",
+        "value": {
+          "type": "Node15",
+          "keys": [
+            0,
+            1,
+            2
+          ],
+          "children": [
+            "v0",
+            "v1",
+            "v2"
+          ],
+          "empty_slots": 12
+        }
+      },
+      {
+        "id": "W8",
+        "kind": "strong_cas",
+        "cell": "parent_edge",
+        "expected": "old",
+        "desired": "new",
+        "success_ordering": "AcqRel",
+        "failure_ordering": "Acquire"
+      },
+      {
+        "id": "W9",
+        "kind": "retire",
+        "cell": "old_node",
+        "when": "W8 succeeds",
+        "effect": "Register retirement and defer reclamation."
+      }
+    ],
+    "reader": [
+      {
+        "id": "R0",
+        "kind": "load",
+        "cell": "parent_edge",
+        "ordering": "Acquire",
+        "result_domain": [
+          "old",
+          "new"
+        ]
+      },
+      {
+        "id": "R1",
+        "kind": "header-use",
+        "cell": "R0.header",
+        "ordering": "Relaxed",
+        "effect": "Record initialization-before-use and select slot for lookup key 1."
+      },
+      {
+        "id": "R2",
+        "kind": "load",
+        "cell": "R0.children[R1.slot]",
+        "ordering": "Acquire",
+        "when": "R1 selects slot for key 1",
+        "effect": "Select child value; a freeze flag does not change that value."
+      },
+      {
+        "id": "R3",
+        "kind": "return",
+        "when": "R2 completes",
+        "effect": "Record selected node, value and the R1 observation."
+      }
+    ]
+  },
+  "observation": {
+    "at": [
+      "R1",
+      "R3"
+    ],
+    "condition": "R0 reads new",
+    "required": "W7 happens-before R1; on completion R3 returns v1 from that node."
+  }
+}

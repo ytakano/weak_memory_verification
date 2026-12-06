@@ -1,0 +1,167 @@
+{
+  "model": "GNU C compiler ordering and x86-TSO",
+  "initial": {
+    "global_writer_version": 0,
+    "global_commit_version": 0,
+    "local_writer_version": "MAX",
+    "copy_link": null,
+    "copy_header": null,
+    "copy_payload": null,
+    "original_payload": 0,
+    "run_counter": [
+      0,
+      0,
+      0
+    ],
+    "reader_local_version": [
+      0,
+      0
+    ]
+  },
+  "bounds": {
+    "objects": 1,
+    "log_slots": 1,
+    "writer_sections": 1,
+    "readers": 2,
+    "sections_per_reader": 1,
+    "write_set_entries": 1
+  },
+  "ordering": {
+    "volatile": "Keep order among volatile accesses and source control and address dependencies.",
+    "lock_full": "GNU full compiler memory barrier and TSO locked RMW.",
+    "locked_rmw_without_compiler_memory_order": "Same locked TSO operation and predecessor buffer drain as lock_full. For compiler issue, apply the projection below.",
+    "full": "GNU full compiler memory barrier and TSO full fence.",
+    "plain": "One aligned word, subject to the stated GNU ordering and TSO rules.",
+    "compiler_issue_projection": "Use the event order for issue. When W9 has no full compiler ordering, only the plain payload stores W6 and W7 may be deferred across W9, up to W10. Preserve their same-location order and dependencies. W8c and the copy header and link operations stay in place. TSO maintains issue order for buffer entries."
+  },
+  "writer": [
+    {
+      "id": "W0",
+      "event": "Increment writer run counter to 1",
+      "order": "lock_full"
+    },
+    {
+      "id": "W1",
+      "event": "Read global writer and commit versions in that order",
+      "order": "volatile"
+    },
+    {
+      "id": "W3",
+      "event": "Initialize the log slot header for this origin, writer and section",
+      "order": "plain"
+    },
+    {
+      "id": "W4",
+      "event": "Install copy_link by successful CAS from null to log slot",
+      "order": "lock_full"
+    },
+    {
+      "id": "W5",
+      "event": "Read original_payload",
+      "order": "plain"
+    },
+    {
+      "id": "W6",
+      "event": "Initialize copy_payload with W5's value",
+      "order": "plain"
+    },
+    {
+      "id": "W7",
+      "event": "Write update value 1 to copy_payload",
+      "order": "plain"
+    },
+    {
+      "id": "W8a",
+      "event": "Store writer run counter 2 and advance the local write-set tail",
+      "order": "volatile"
+    },
+    {
+      "id": "W8b",
+      "event": "Read global_writer_version",
+      "order": "volatile"
+    },
+    {
+      "id": "W8c",
+      "event": "Store local_writer_version as W8b + 1",
+      "order": "volatile"
+    },
+    {
+      "id": "W9",
+      "event": "Increment global_writer_version with locked RMW",
+      "order": "locked_rmw_without_compiler_memory_order"
+    },
+    {
+      "id": "W10",
+      "event": "Begin quiescence with the full fence",
+      "order": "full"
+    },
+    {
+      "id": "W11",
+      "event": "Sample R0 then R1 run counters, marking readers with odd samples for waiting",
+      "order": "volatile"
+    },
+    {
+      "id": "W12",
+      "event": "Check marked readers in R0 then R1 order, in each iteration re-reading the run counter first. Accept a changed run counter, or read the reader's local version and accept version >= 1. Repeated failures leave the writer at this event.",
+      "order": "volatile"
+    },
+    {
+      "id": "W13",
+      "event": "Read copy_payload, then write the resulting value to original_payload",
+      "order": "plain"
+    },
+    {
+      "id": "W14",
+      "event": "Clear copy_link after W13",
+      "order": "volatile"
+    },
+    {
+      "id": "W15",
+      "event": "Restore local_writer_version to MAX",
+      "order": "volatile"
+    },
+    {
+      "id": "W16",
+      "event": "Increment global_commit_version to 1 with locked RMW",
+      "order": "lock_full"
+    }
+  ],
+  "each_reader": [
+    {
+      "id": "R0",
+      "event": "Increment own run counter to 1",
+      "order": "lock_full"
+    },
+    {
+      "id": "R1",
+      "event": "Read global writer version and store the result to the own local version position",
+      "order": "volatile"
+    },
+    {
+      "id": "R2",
+      "event": "Read global commit version; if equal to R1 use original_payload directly",
+      "order": "volatile"
+    },
+    {
+      "id": "R3",
+      "event": "On unequal versions, read copy_link. If null, choose original_payload",
+      "order": "volatile"
+    },
+    {
+      "id": "R4",
+      "event": "If link is nonnull, read the header for writer identity, then read local_writer_version. Choose copy_payload only if the observed local_writer_version is <= R1; otherwise choose original_payload.",
+      "order": "volatile"
+    },
+    {
+      "id": "R5",
+      "event": "Read and return the chosen payload; record source object and value",
+      "order": "plain"
+    },
+    {
+      "id": "R6",
+      "event": "Store own run counter 2",
+      "order": "volatile"
+    }
+  ],
+  "property": "Every R5 observation of copy_payload returns the initialized update value 1."
+}

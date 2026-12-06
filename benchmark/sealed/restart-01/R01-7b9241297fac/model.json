@@ -1,0 +1,144 @@
+{
+  "model": "Linux 6.8 LKMM with call_rcu/read-side API contract",
+  "initial": {
+    "tail_prev": "target",
+    "target_prev": "head",
+    "target_tag": "untagged",
+    "target_start": 1,
+    "target_last": 1,
+    "target_height": 1,
+    "target_value": "value",
+    "target_refs": 1,
+    "callback_pending": false
+  },
+  "bounds": {
+    "levels": 1,
+    "intervals": 1,
+    "readers": 1,
+    "updaters": 1,
+    "callback_actors": 1,
+    "searches": 1,
+    "unlinks": 1,
+    "callbacks": 1
+  },
+  "reader": [
+    {
+      "id": "R0",
+      "operation": "rcu_read_lock"
+    },
+    {
+      "id": "R1",
+      "operation": "atomic_long_read_acquire",
+      "location": "tail_prev",
+      "result": "current"
+    },
+    {
+      "id": "R2",
+      "operation": "load",
+      "location": "current.last",
+      "guard": "current is target"
+    },
+    {
+      "id": "R3",
+      "operation": "atomic_long_read_acquire",
+      "location": "current.prev_and_tag",
+      "guard": "current is target and R2 >= 1"
+    },
+    {
+      "id": "R4",
+      "operation": "load",
+      "location": "current.start",
+      "guard": "R3 did not return DELETED"
+    },
+    {
+      "id": "R5",
+      "operation": "load",
+      "location": "current.value",
+      "guard": "R4 <= 1"
+    },
+    {
+      "id": "R6",
+      "operation": "rcu_read_unlock",
+      "after": "the selected return path"
+    }
+  ],
+  "updater": [
+    {
+      "id": "U0",
+      "operation": "load",
+      "locations": [
+        "target_start",
+        "target_last",
+        "target_height"
+      ],
+      "guard": "neighbor relation includes the target"
+    },
+    {
+      "id": "U1",
+      "operation": "atomic_long_cond_read_acquire",
+      "location": "target.prev_and_tag",
+      "guard": "tag is not LOCKED"
+    },
+    {
+      "id": "U2",
+      "operation": "atomic_long_try_cmpxchg",
+      "order": "full_on_success",
+      "location": "target.prev_and_tag",
+      "old": [
+        "head",
+        "untagged"
+      ],
+      "new": [
+        "head",
+        "DELETED"
+      ]
+    },
+    {
+      "id": "U3",
+      "operation": "atomic_long_read_acquire",
+      "location": "target.prev_and_tag",
+      "result": "pred=untagged(RF)"
+    },
+    {
+      "id": "U4",
+      "operation": "atomic_long_try_cmpxchg",
+      "order": "full_on_success",
+      "location": "tail_prev",
+      "old": "target",
+      "new": "pred"
+    },
+    {
+      "id": "U5",
+      "operation": "atomic_fetch_sub_release",
+      "location": "target_refs",
+      "amount": 1
+    },
+    {
+      "id": "U6",
+      "operation": "call_rcu",
+      "guard": "U5 returned 1",
+      "callback": "C1"
+    }
+  ],
+  "callback_actor": [
+    {
+      "id": "C0",
+      "operation": "finish_grace_period_for",
+      "registration": "U6"
+    },
+    {
+      "id": "C1",
+      "operation": "record_reclamation",
+      "object": "target",
+      "after": "C0"
+    }
+  ],
+  "paths": {
+    "upper_levels": "Fixed empty higher links, with no writers; record their Acquire reads as a prefix of R1.",
+    "head": "Fixed nonmatching sentinel. Reaching head, including by following a DELETED tag in R3, ends the search without returning target.",
+    "skip_target": "R1 may read target or the post-unlink head link under LKMM. Source branch and address dependencies are kept.",
+    "cas_failure": "No participating writer changes these two CAS locations other than U2 and U4. At U2 the target's original tag is untagged, and U4 is the only unlink.",
+    "rcu": "C0 is the end of a grace period for the callback enqueued by U6. Use the selected implementation's ordering between link removal, concurrent read-side sections and callback execution."
+  },
+  "property": "If R2, R3, R4 or R5 accesses target, C1 may not reclaim it before R6. Inspect complete traces and prefixes."
+}

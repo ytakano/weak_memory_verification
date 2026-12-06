@@ -1,0 +1,158 @@
+{
+  "reference_model": "GNU C and x86-TSO",
+  "bounds": {
+    "locks": 1,
+    "old_holders": 1,
+    "waiters": 2,
+    "numa_ids": [
+      0,
+      1
+    ],
+    "acquire_calls_per_waiter": 1,
+    "release_calls_per_participant": 1,
+    "wait_repeats": "state-preserving stutter",
+    "queue_relink": 0
+  },
+  "initial": {
+    "lock32": 1,
+    "tail": null,
+    "next": {
+      "A": null,
+      "B": null
+    },
+    "payload": 0,
+    "holder": "H",
+    "waiters": [
+      "A",
+      "B"
+    ]
+  },
+  "participants": {
+    "holder": [
+      {
+        "id": "H0",
+        "kind": "store",
+        "cell": "payload",
+        "value": 1
+      },
+      {
+        "id": "H1",
+        "kind": "store8",
+        "cell": "lock32.locked",
+        "value": 0,
+        "end": "release"
+      }
+    ],
+    "waiter": [
+      {
+        "id": "W0",
+        "kind": "locked-cas16",
+        "cell": "lock32.low16",
+        "compare": 0,
+        "update": 1,
+        "on_success": "W12",
+        "on_failure": "W1"
+      },
+      {
+        "id": "W1",
+        "kind": "initialize",
+        "effect": "X.next=null, X.lstatus=WAIT, initial wait count=0, fixed NUMA ID 0 or 1",
+        "next": "W2"
+      },
+      {
+        "id": "W2",
+        "kind": "locked-exchange64",
+        "cell": "tail",
+        "update": "X",
+        "result": "prev",
+        "on_nonnull": "W3",
+        "on_null": "W5"
+      },
+      {
+        "id": "W3",
+        "kind": "store64",
+        "cell": "prev.next",
+        "value": "X",
+        "next": "W4"
+      },
+      {
+        "id": "W4",
+        "kind": "load8",
+        "cell": "X.lstatus",
+        "on_locked": "W6",
+        "on_wait": "W4"
+      },
+      {
+        "id": "W5",
+        "kind": "locked-or32",
+        "cell": "lock32",
+        "mask": 256,
+        "next": "W6"
+      },
+      {
+        "id": "W6",
+        "kind": "load8",
+        "cell": "lock32.locked",
+        "on_zero": "W7",
+        "on_held": "W6"
+      },
+      {
+        "id": "W7",
+        "kind": "locked-cas8",
+        "cell": "lock32.locked",
+        "compare": 0,
+        "update": 1,
+        "on_success": "W8",
+        "on_failure": "W6"
+      },
+      {
+        "id": "W8",
+        "kind": "load64",
+        "cell": "X.next",
+        "on_nonnull": "W11",
+        "on_null": "W9"
+      },
+      {
+        "id": "W9",
+        "kind": "locked-cas64",
+        "cell": "tail",
+        "compare": "X",
+        "update": null,
+        "on_success": "W10",
+        "on_failure": "W8"
+      },
+      {
+        "id": "W10",
+        "kind": "locked-and32",
+        "cell": "lock32",
+        "mask": 4294967039,
+        "next": "W12"
+      },
+      {
+        "id": "W11",
+        "kind": "store8",
+        "cell": "next.lstatus",
+        "value": 1,
+        "next": "W12"
+      },
+      {
+        "id": "W12",
+        "kind": "load",
+        "cell": "payload",
+        "effect": "Record acquired waiter and observed value.",
+        "next": "W13"
+      },
+      {
+        "id": "W13",
+        "kind": "store8",
+        "cell": "lock32.locked",
+        "value": 0,
+        "end": "release"
+      }
+    ]
+  },
+  "observation": {
+    "condition": "W12 reached by a waiter",
+    "required": "W12 reads payload 1."
+  }
+}

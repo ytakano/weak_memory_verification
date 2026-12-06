@@ -1,0 +1,19 @@
+# 遷移規則
+
+nullポインタ、4つの異なる整列node、activeを表すheadの下位1 bitを区別する。各参加者の初期カウンタは0。事前にnodeを初期化する。固定の3参加者のいずれかが各割当てを担当し、担当者の割当てカウンタを増やす。3の倍数でglobal epochをAcqRel fetch_addして返った旧値+1をbirthとし、それ以外はglobalのAcquire読取り値をbirthとする。初期globalと各accessは0。headは全て0から始まり、対象を指す初期公開は並行部分より先行する。
+
+## Reader
+
+1. enterは自己vectorのheadへactive/nullをstoreし、局所handleを0とする。
+2. derefはaccessをAcquireで読み、共有ポインタとglobalをAcquireで読む。accessとglobalが異なるならglobal値をaccessへSeqCstでstoreしてポインタとglobalの読取りへ戻る。等しければ得たポインタを返す。区間内の利用を観測点として置く。
+3. leaveは自己vectorのheadを0へSeqCstで交換し、旧値のactive bitを除いた先頭からリストをたどる。各nodeのnextと代表へのリンクを辿り、代表refsをAcqRel fetch_subする。旧値が1のときその代表を回収対象とする。局所回収リストへ入れた代表からバッチ全体にfree callbackを行う。
+
+## 退役
+
+1. 最初に対象を共有位置から切り離す。切離しは呼出し側契約の一部で、選択したモデルのpointerへのRelease storeとして表す。他の3nodeは初期公開しない。retireに入るnodeのbirthを読み、min epochを更新する。バッチは先頭追加で、最古nodeを代表とする。代表refsの初期値は0。他の各nodeの代表リンクはその代表を指す。4件目には代表からバッチ先頭へリンクを作るまでの私有初期化を行う。
+2. vector 0〜3を順に検査する。accessのAcquire値がmin epoch未満なら当該vectorを飛ばす。条件を満たすときheadをAcquireで読む。inactiveなら先へ進む。activeなら現nodeのnextに旧非tag headを通常書込みし、現nodeとtag 1をheadへweak CASで登録する。失敗値で繰り返し、自発失敗も認める。成功時に対象vectorの登録数を1増やし、次のバッチnodeを使用する。
+3. 代表refsへ登録数をAcqRel fetch_addし、旧値がその算術上の反数なら回収リストへ入れる。refsの減算が加算に先行し得るため、負数を捨てずに単語幅の算術で扱う。回収リストから各バッチnodeへのfree callbackを発生させ、完了したバッチをリセットする。
+
+## グラフの選択
+
+参加者の経路と分岐からsequenced-beforeを作る。C/C++のatomic objectごとにmodification orderを与え、loadとRMWの読取りには同位置・同値のwriteを割り当てる。RMWの直前値制約、coherence、release sequence、synchronizes-with、happens-beforeとSeqCstを保つ。next・batch_link・batch_nextの通常アクセスは、対応する格納箇所と寿命を保ち、公開順序で保護されたと決め打ちしない。退役バッチから保護期間中の対象へのfree callbackが起きる接頭辞が評価対象である。未定義の普通アクセスを、メモリモデルで許されるfreeとして扱わない。

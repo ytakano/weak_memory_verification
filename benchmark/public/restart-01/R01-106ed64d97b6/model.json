@@ -1,0 +1,170 @@
+{
+  "model": "Linux 5.4 LKMM",
+  "initial": {
+    "holder": "H",
+    "locked": true,
+    "pending": false,
+    "tail": "D",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "numa": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "next": [
+      "B",
+      "C",
+      "D",
+      null
+    ],
+    "head": "A",
+    "next_permission": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "wcount": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sleader": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "last_visited": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "bounds": {
+    "locks": 1,
+    "queues": 1,
+    "owners_initially": 1,
+    "waiters": 4,
+    "numa_values": 2,
+    "policy_choices": 1,
+    "actual_relinks": 1,
+    "lock_unlock_per_waiter": 1
+  },
+  "owner": [
+    {
+      "id": "H0",
+      "operation": "Clear lock byte",
+      "order": "smp_store_release"
+    }
+  ],
+  "shuffle": [
+    {
+      "id": "S0",
+      "operation": "If A observed the lock occupied and invokes a shuffle, choose the fixed default or fixed custom policy once for the invocation",
+      "order": "program"
+    },
+    {
+      "id": "S1",
+      "operation": "Read A.last_visited; take A as prev and last if the read returns null",
+      "order": "smp_load_acquire"
+    },
+    {
+      "id": "S2",
+      "operation": "Read A.nid and wcount, compiler barrier, set initial wait count if zero, clear A.sleader",
+      "order": "plain; barrier; smp_store_release for wcount"
+    },
+    {
+      "id": "S3",
+      "operation": "If probabilistic selection declines the shuffle, use the observed A.next as sleader and go to S11; otherwise scan",
+      "order": "READ_ONCE for next"
+    },
+    {
+      "id": "S4",
+      "operation": "Read prev.next; stop on null or packed tail and choose last as sleader with prev as qend",
+      "order": "READ_ONCE for next, atomic_read for tail"
+    },
+    {
+      "id": "S5",
+      "operation": "Compare current.nid with A.nid using the selected pure policy; continue past B. For a matching non-tail node read its successor and stop if null.",
+      "order": "READ_ONCE for current.next"
+    },
+    {
+      "id": "S6",
+      "operation": "Set the matching node's wcount to A's wcount; remember current, prev, last and successor locally; detach current by setting prev.next to successor",
+      "order": "smp_store_release for wcount, plain store for link"
+    },
+    {
+      "id": "S7",
+      "operation": "Read last.next and assign it to current.next",
+      "order": "plain load then plain store"
+    },
+    {
+      "id": "S8",
+      "operation": "Set last.next to current; the new links are committed to the program history",
+      "order": "plain store"
+    },
+    {
+      "id": "S9",
+      "operation": "Execute the ordering operation immediately after the three link writes",
+      "order": "compiler_only_barrier"
+    },
+    {
+      "id": "S10",
+      "operation": "Advance last and current; recheck the saved successor's tail identity and end the scan at D",
+      "order": "atomic_read for tail"
+    },
+    {
+      "id": "S11",
+      "operation": "If a sleader was selected, publish its sleader flag and, if qend differs from it, publish its last_visited link",
+      "order": "smp_store_release for each publication"
+    }
+  ],
+  "handoff": [
+    {
+      "id": "Q0",
+      "operation": "Wait for own lstatus indication, then apply the acquire-after-control-dependency operation; A initially has head permission",
+      "order": "READ_ONCE followed by smp_acquire__after_ctrl_dep"
+    },
+    {
+      "id": "Q1",
+      "operation": "Wait until the pending and locked bits are clear, then apply acquire-after-control-dependency. A may perform the permitted shuffle while waiting",
+      "order": "atomic_read followed by smp_acquire__after_ctrl_dep"
+    },
+    {
+      "id": "Q2",
+      "operation": "If this node is the tail with no pending or locked flags, claim and clear tail in the same CAS; otherwise set locked and continue to Q3",
+      "order": "atomic_try_cmpxchg_relaxed on packed word or WRITE_ONCE on locked"
+    },
+    {
+      "id": "Q3",
+      "operation": "In contended branch read own next and use waiting until non-null if necessary",
+      "order": "smp_load_acquire then smp_cond_load_relaxed if initial null"
+    },
+    {
+      "id": "Q4",
+      "operation": "Notify observed successor with lstatus=1; return acquired",
+      "order": "smp_store_release"
+    },
+    {
+      "id": "Q5",
+      "operation": "Release after returning acquired",
+      "order": "smp_store_release to lock byte"
+    }
+  ],
+  "ordering": {
+    "compiler_only_barrier": "Constrain compiler movement with barrier(), impose no LKMM cross-thread memory-order constraint.",
+    "initialization": "The fixed links and node fields precede the bounded execution. Memory access to a next field named by a saved node has an address dependency on this choice; same-thread conditions and field identities are preserved.",
+    "shuffle_bounds": "Allow the no-invocation and early-return paths and finite waits. No later invocation after the one budgeted call. S6, S7 and S8 remain separate, with current accounted for locally between detach and reinsertion.",
+    "handoff_bounds": "Follow Q events at most once for each waiter with finite blocked prefixes. The last-waiter CAS path returns acquired after success without notification."
+  },
+  "property": "At completed shuffle and each next-permission transfer, every registered waiter is either reachable from the live queue head, is the recipient of head permission, is held locally by the shuffler while detached, or has acquired or completed its lock operation."
+}
