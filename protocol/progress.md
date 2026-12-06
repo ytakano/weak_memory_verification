@@ -2,7 +2,19 @@
 
 ## 現在地
 
-`P3-rerun-01` の公開予備実験144件は終端・独立採点済み。X13の追加公開証拠と独立適合確認を受け、本評価2,658割付を再凍結した。新世代のP4は未起動。2026-12-06（JST）のユーザー指示で失効とした旧P3・P4は履歴に保全している。 [再試行の決定](p3/rerun-01.md) [凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) [実験統括の指示](../prompt.md) [引き渡し台帳](handoffs.jsonl)
+現在は新世代 `restart-01`。公開実装の候補15件を初期台帳に登録した。まず全件の一次資料・実装版・切り出し範囲・実装系列を確認し、新しいトレーニング／テスト分割を固定する。 [実験計画2.0](../plan-v2.0.md) [対象台帳](restart-01/targets.md) [新規セッション用プロンプト](../prompt.md) [引き渡し台帳](handoffs.jsonl)
+
+| 段階 | 新世代の状態 |
+|---|---|
+| 対象の登録 | 候補15件と初回に検証する性質の案を登録済み |
+| 版・契約・系列・分割 | 確認待ち |
+| 基準版・変異版・独立参照判定 | 未着手 |
+| 公開トレーニング・汎用SKILL | 未着手 |
+| テストの凍結・起動 | 未着手 |
+
+## 旧世代の履歴
+
+`P3-rerun-01` の公開予備実験144件は終端・独立採点済み。手法別v1と本評価2,658割付は計画1.7の凍結履歴として保全している。 [再試行の決定](p3/rerun-01.md) [計画1.7の凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) [当時の実験統括の指示](../prompt-p3-rerun-01.md)
 
 | 段階 | 状態 | 最終判定の根拠 |
 |---|---|---|
@@ -12,9 +24,8 @@
 | P3a | 72件終端・独立受入済み | [P3a独立監査](../adjudication/p3-rerun-01/P3a-audit.json) |
 | P3b | v1を本評価用skillとして受入 | [v1受入版](../skills/evaluated/p3-rerun-01/v1/accepted_for_main.json) |
 | P3c | 72件終端・独立受入済み | [P3c独立監査](../adjudication/p3-rerun-01/P3c-audit.json) |
-| 本評価の再凍結 | 完了。X7・X13はA1、本評価用skillはv1 | [独立承認](../adjudication/p3-rerun-01/P3c-freeze-decision.json)・[凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) |
-| P4 | 新世代は未起動。旧実行結果と予約は失効 | [旧P4停止記録](../runs/p4/operator/runner/operator-stop.json) |
-| P5〜P9 | 未着手 | [本評価・集計・論文化の完了条件](../plan.md#16-実施段階と完了条件) |
+| 計画1.7の本評価再凍結 | 履歴として保全。X7・X13はA1、本評価用skillは手法別v1 | [独立承認](../adjudication/p3-rerun-01/P3c-freeze-decision.json)・[凍結manifest](../adjudication/p3-rerun-01/P3c-frozen-manifest.json) |
+| 計画1.9 | 設計案を履歴として保全。公開側の準備とテストは未着手 | [計画1.9](../plan-v1.9.md) |
 
 ## P3-rerun-01の結果
 
