@@ -1,0 +1,128 @@
+# restart-01 一次資料・実装の照合（OS01〜OS07）
+
+2026年12月6日の調査。実験には、対象操作を提供する公式公開ブランチの調査時点の先頭を採用し、完全なコミット SHA で固定する。論文との対応は、著者の論文・公開ガイド・固定ソースを照合した範囲で記す。下記の有限境界は後続のケース作成で使用する抽出条件。
+
+## OS01
+
+**Arctic**
+
+- **出典と版**　OSDI 2026 論文の更新・置換と回収を参照。採用版は `nwtnni/arctic` の `main`、`00e054f01d82746c50e07f218b3f001a714602b9`、crate `arctic-map` 0.1.4。既定の `smr-seize`（`Default = Seize`）と固定 lockfile の `portable-atomic` 1.15.0 を選択する。著者の評価用タグが指す Arctic 本体 `7489ee75757eed261afcd9fe8ce7baa91332ac8f` は、固定評価ハーネスの lockfile にも記載されている。採用版ではソース構成、atomic ラッパーおよび既定 SMR が異なる。論文版との対応は置換・公開・探索の操作に限定する。 [論文](https://www.usenix.org/system/files/osdi26-ni.pdf) [採用版](https://github.com/nwtnni/arctic/commit/00e054f01d82746c50e07f218b3f001a714602b9) [著者の評価設定](https://github.com/nwtnni/index-bench/blob/4d186cd5db37a7b10abc94cdec1b8488f5b71dc6/archive/README.md) [評価版の依存固定](https://github.com/nwtnni/index-bench/blob/520fa1fe72d7327cf14779ae09ef3ca4bb9f51d6/Cargo.lock)
+- **抽出・性質**　`upsert_with_raw` の `Insert::Replace` 分岐で旧ノードを freeze し、置換ノードを初期化して親 edge を packed CAS（成功 AcqRel、失敗 Acquire）で置換する。`get_raw` と `traverse_value` は edge を Acquire で読む。読取りが置換済み edge を観測して選んだ子ノードのヘッダーと既存キーの対応が初期化済みであることを検証する。`raw::node::replace` に含まれるコピー元 edge の Relaxed 読取りと Acquire fence をイベントとして保存する。 [置換と探索](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/concurrent/map.rs#L1248) [探索カーソル](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/raw/cursor.rs#L134) [ノード初期化](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/raw/node.rs#L120)
+- **モデル・原実装の前提**　Rust の atomic ordering を参照し、x86-64 の 16 バイトに整列した packed edge を一個の原子的な場所とする。`Atomic128` の backend に 128-bit CAS の原子性を仮定する。guard が有効な間は raw pointer の参照先が生存し、初期化は公開 CAS の前に完了する。 [Atomic ラッパー](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/sync.rs) [Rust atomic 契約](https://doc.rust-lang.org/std/sync/atomic/index.html)
+- **有限境界**　2スレッド（更新1、探索1）、親 edge 1、旧 Node3 と新 Node15 各1、既存の単一バイト枝3と追加予定の枝1。初期状態は共通 prefix 下の枝3本が初期化済みの満杯な Node3。更新者が追加キーの挿入に先立って行う最初の置換 CAS を1回、reader は既存キーの探索を1回とする。固定の長さのキーを使い、置換時の旧ノードの retire は記録するが、全ノードを探索終了まで生存させる。他 writer の競合、再利用、scan は境界外。探索がどちらの親 edge を観測したかを記録する。
+
+## OS02
+
+**ShflLock**
+
+- **出典と版**　SOSP 2019 論文。採用版は `sslab-gatech/shfllock` の `master`、`0f3273ecfb4311ef9722fbd4e0881c00740e9e66`。README で論文の non-blocking ShflLock に対応付けられた userspace AQS spin variant の `aqs_spinlock` を選び、`COND_VAR=0` とする。`ulocks/src/aqs.c` とヘッダーを照合した。論文の比較に使った実行物と同じビット列かは未確認。 [論文](https://gts3.org/assets/papers/2019/kashyap:shfllock.pdf) [採用版と variant](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/README.md) [ビルド対象](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/Makefile.config#L38)
+- **抽出・性質**　`__aqs_mutex_lock` の tail 交換、`prev->next` 公開、待機状態、lock byte 取得 CAS、後続ノードの通知と、`__aqs_mutex_unlock` の lock byte 解除を含む。先行保持者の critical section の書込みを、後続の実際の lock 取得者が観測することを検証する。次候補の `lstatus` 通知は lock の取得イベントから区別する。 [取得・待機列公開](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/src/aqs.c#L337) [解除](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/src/aqs.c#L498)
+- **モデル・原実装の前提**　GNU C の `__sync_*`、`READ_ONCE`／`WRITE_ONCE`、asm の compiler barrier、x86-64 TSO を対応付ける。packed lock の byte／word アクセスの重なり、整列および RMW 幅を保持する。キューノードは通知完了までそのスレッドが確保し、NUMA ID は固定。 [同期プリミティブ](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/include/aqs.h)
+- **有限境界**　3スレッド（先行保持者1、待機者2）、ロック1、待機ノード2、NUMA ID は2値、共有 payload は1語で初期値0。保持者が保持中でキュー空の状態から開始し、保持者は payload を1へ書いて解除を1回、待機者は各1回 acquire・payload 読取り・release。待機状態の有限な接頭辞を保持する。キュー末尾を追い越す必要がない最小の引継ぎ境界とし、入れ替えそのものの確認は OS07 に含める。
+
+## OS03
+
+**Read-Log-Update**
+
+- **出典と版**　SOSP 2015 論文と著者の README。採用版は `rlu-sync/rlu` の `master`、`ae47f5b7d13f31909209f2c20bf1187055794934`。README は RLU v1.0（2015-08-23）を記載し、採用コミットは `RLU_free` の `self == NULL` 修正も含む。userspace の `RLU_TYPE_FINE_GRAINED`、`max_write_sets=1` を採用。論文試行のコミットは未確認。 [会議公開の論文](https://sigops.org/s/conferences/sosp/2015/current/2015-Monterey/077-matveev-online.pdf) [採用コミット](https://github.com/rlu-sync/rlu/commit/ae47f5b7d13f31909209f2c20bf1187055794934) [設定と使用契約](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/README-RLU.md)
+- **抽出・性質**　`rlu_try_lock` の copy 位置 CAS と copy 初期化、`rlu_reader_unlock` から `rlu_sync_and_writeback` に至る writer version 公開、reader 開始時の version 取得、`rlu_deref_slow_path` の他 writer の copy 選択、reader 終了までを残す。copy 位置 CAS の後に payload がコピーされるので、他の reader が copy を選ぶ根拠は version と `is_steal` の条件を合わせて評価する。公開済みとして選んだ他 writer の copy が初期化・更新済みであることを検証する。 [copy 位置と初期化](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.c#L905) [version 公開](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.c#L549) [copy 選択](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.c#L803)
+- **モデル・原実装の前提**　GNU C の `volatile` アクセスと `__sync_*` のコンパイル契約を介し、x86-64 TSO で評価する。登録済みスレッドは各自の RLU section でだけ `RLU_DEREF` を使う。writeback は関連する reader の quiescence を待ち、ログの生存を保つ。 [アトミックと barrier の定義](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.c#L87)
+- **有限境界**　3スレッド（writer 1、reader 2）、元オブジェクト1、copy/log slot 1、payload 1語。節開始前に全員を登録し、global writer/commit version は0、元 payload は0、copy ポインタは空、thread-local writer version は初期値。writer は1 section で object lock・copy payload の1への更新・commit を各1回行い、reader は各1 section につき dereference と読取りを1回行う。成立する reader の選択と quiescence を残し、version wrap、ログ再利用、物理解放、複数 writer は境界外。
+
+## OS04
+
+**TCLocks**
+
+- **出典と版**　OSDI 2023 論文。`rs3lab/TCLocks` の `master`、`bbfb9f00a12af51dff6ca291cb9829a82960c2ef` にある userspace LiTL の KOMB（`komb.c`、`komb.h`、`combiner.h`）を採用。単一 mutex の条件変数を使わない経路（`COND_VAR=0`）を選ぶ。著者ガイドは同じディレクトリを論文実験の userspace 実装と説明する。論文の VM・実行物と現在の選択ソースの同一性は未確認。 [論文](https://www.usenix.org/system/files/osdi23-gupta.pdf) [著者の評価ガイド](https://rs3lab.github.io/TCLocks/docs/artifact.html) [採用版](https://github.com/rs3lab/TCLocks/commit/bbfb9f00a12af51dff6ca291cb9829a82960c2ef)
+- **抽出・性質**　`__komb_spin_lock_longjmp` で依頼ノードを tail 交換と `prev->next` により公開する。`run_combiner`／`execute_cs` から依頼元の continuation に移り、代理 CS の結果書込みを行い、`__komb_mutex_unlock` で combiner に戻る。`clear_locked_set_completed` が `locked_completed` を1回の16-bit WRITE_ONCE で書き、依頼元は `locked` の解除後に `completed` を調べる。依頼元が完了を観測した場合に代理実行の結果を読めることを検証する。 [代理処理と完了](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/komb.c#L227) [キューと依頼元の完了読取り](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/komb.c#L299) [フィールドの配置](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/include/komb.h#L110)
+- **モデル・原実装の前提**　GNU C と x86-64 TSO。inline asm のメモリ clobber と `__sync_*` または実命令に相当するイベント、および aligned 16-bit store に重なる二つの byte 読取りの配置を保持する。抽出では、保管した stack が依頼ノードと対応し、combiner が依頼元に代わりその継続を一度実行して戻る契約を置く。依頼側の元スレッドは待機中に同じ継続を実行せず、stack は通知確認まで再利用しない。 [context switch](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/komb.c#L135) [代理 CS の復帰](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/komb.c#L526)
+- **有限境界**　4スレッド（先行保持者、combiner、依頼元、後続待機者）、mutex 1、キューノード3、依頼1、結果1語で初期値0。先行保持者が保持し、先頭になる combiner ノードがある合法な接頭辞から開始。依頼の登録・代理実行・結果1の書込み・完了通知・確認後の読取りを各1回、後続待機者の登録は1回。後続ノードがある分岐を用い、`run_combiner` が代理せず単に次へ渡す末尾分岐と区別。複数ロック、入れ子、別の依頼、NUMA 再配置は境界外。
+
+## OS05
+
+**IntervalVM**
+
+- **出典と版**　SOSP 2025 論文の Linux 6.8 上の interval skiplist。採用版は `travis1829/linux` の `v6.8-interval_vm`、`5d8367899b229502628db00d76b65e490481dd89`。著者の artifact repository `kaist-cp/interval-vm` の `b520264ccfba29745250384e519eec8d8d509887` はこのブランチを完全ソースの参照先とする。同 repo のインストールスクリプトに合わせて `CONFIG_INTERVAL_VM=y`、`CONFIG_SHARDED_MMAP_LOCK=y`、`CONFIG_PER_VMA_LOCK` 無効を選ぶ。Zenodo v1 の DOI は `10.5281/zenodo.16917120`。記録上の ZIP は `interval-vm-artifact-sosp2025.zip`、公開 MD5 は `51a473a53fe7cd2af6810a21876ef4f7`。ZIP と分割 tar は未取得で、梱包ソースと採用コミットの同一性は未確認。 [論文](https://travis1829.github.io/assets/pdf/interval-vm.pdf) [採用 Linux 版](https://github.com/travis1829/linux/commit/5d8367899b229502628db00d76b65e490481dd89) [著者 artifact](https://github.com/kaist-cp/interval-vm/tree/b520264ccfba29745250384e519eec8d8d509887) [設定スクリプト](https://github.com/kaist-cp/interval-vm/blob/b520264ccfba29745250384e519eec8d8d509887/scripts/install-linux-ivm.sh) [Zenodo v1](https://zenodo.org/records/16917120)
+- **抽出・性質**　`__isl_find_node` の Acquire link 探索、`__isl_remove` の論理削除と物理的 unlink、`isln_decrement_refs` の最終参照減少、`call_rcu` で登録した `isln_destructor` を対象とする。保護された先行 reader がノードを参照する期間に、回収を実行しないことを検証する。reader は node の利用を RCU read-side section 内に収める。 [探索](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/interval_skiplist_rev.c#L1036) [unlink](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/interval_skiplist_rev.c#L1465) [最終参照と回収](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/interval_skiplist_rev.c#L82)
+- **モデル・原実装の前提**　採用ツリーの LKMM と Linux 6.8 RCU API 契約。論理削除用 pointer tag、link の acquire/release、参照数と `call_rcu` の関係を保つ。抽出では callback 実行者は独立のイベント参加者とし、grace period を RCU の契約で与える。ノードを reader が観測した場合の生存性を評価する。 [LKMM](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/tools/memory-model/linux-kernel.cat) [RCU の契約](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/Documentation/RCU/whatisRCU.rst)
+- **有限境界**　reader 1、updater 1、callback 実行者1。skiplist 1、固定 sentinel と有効ノード1、対象区間 `[1,1]`、高さ1で始め、上位レベルが空である探索を要約する。最下位の公開済みリンクおよび参照数1から、reader の section と key 1 の探索・利用、updater の rmw 経路での削除・unlink・最終参照減少、grace period 後の callback を各1回。区間分割・併合、ページテーブル、再挿入、アドレスの再利用は境界外。
+
+## OS06
+
+**Silo**
+
+- **出典と版**　SOSP 2013 論文の record 更新・読取り。採用版は `stephentu/silo` の `master`、`cc11ca1ea949ef266ee12a9b1c310392519d9e3b`。README は現在の既定 index を Masstree とし、`MASSTREE=0` で旧 index を選べると記す。設定は `MASSTREE=0`、`MODE=perf` を採り、固定 tuple を初期条件として直接扱う。論文は index を Masstree-inspired と記し、record の commit 順序を別に説明する。採用版での Masstree 依存は `.gitmodules` と採用コミットの更新で確認した。論文当時の実行物との同一性は未確認。 [論文](https://people.csail.mit.edu/stephentu/papers/silo.pdf) [採用コミット](https://github.com/stephentu/silo/commit/cc11ca1ea949ef266ee12a9b1c310392519d9e3b) [固定版 README](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/README.md) [Masstree の依存](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/.gitmodules)
+- **抽出・性質**　`tuple.h` の `dbtuple::stable_read` → `record_at` → `reader_stable_version`／`reader_check_version` と、writer の `lock` → `write_record_at` の in-place 経路 → `unlock` を照合した。成功して返る読取りの payload が採用した TID に対応する一貫した値であることを検証する。TID を保持する `version` と検証用カウンタ・flag の `hdr` は別の場所として扱う。 [チェックと読取り](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/tuple.h#L681) [in-place 更新](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/tuple.h#L855) [解除とカウンタ更新](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/tuple.h#L379)
+- **モデル・原実装の前提**　GNU C++ の `volatile` と compiler fence、整列ヘッダーの CAS・読取り・書込みと x86-64 TSO。in-place 更新は最新 tuple のロックを writer が所有し、write-intent を立て、`can_overwrite_record_tid` と buffer 容量の条件を満たす。固定 tuple の生存期間は外部契約とする。 [in-place 許容条件](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/txn_proto2_impl.h#L752) [compiler fence](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/macros.h#L69)
+- **有限境界**　writer 1、reader 1、常に参照可能な最新 tuple 1。初期ヘッダーは version 0、lock／modifying／write-intent はクリア、旧 TID と payload 2語 `(0,0)` が対応。writer は同じ read-only epoch に収まる次の TID と `(1,1)` を1回 in-place で書き、解除。reader は `allow_write_intent=false` で1回操作し、最大2回の version 検査を観測する。未完了の接頭辞は成功として数えない。カウンタ wrap、tuple の移動・解放、index 探索、複数 record の serializability は境界外。
+
+## OS07
+
+**SynCord**
+
+- **出典と版**　OSDI 2022 論文と著者の NUMA-aware policy ガイド（図5）。基盤は `rs3lab/SynCord-linux` の `shfllock-syncord`、`0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532`。policy framework は `rs3lab/SynCord` の `main`、`a2641f3cc403514c16b24e29035736f538952e99`。Linux 5.4、著者の `config-syncord` と `numa-grouping` policy を選ぶ。比較に用いた statically configured `shfllock` は `f10a5fdf10c0094cfcd975628eec8f7082f4b48e`。固定基盤と policy ファイルは確認したが、論文実験 VM のバイナリ同一性は未確認。 [論文](https://www.usenix.org/system/files/osdi22-park.pdf) [著者の評価ガイド](https://rs3lab.github.io/SynCord/docs/artifact.html) [基盤](https://github.com/rs3lab/SynCord-linux/commit/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532) [framework](https://github.com/rs3lab/SynCord/commit/a2641f3cc403514c16b24e29035736f538952e99) [ShflLock の移植](https://github.com/rs3lab/SynCord-linux/commit/f10a5fdf10c0094cfcd975628eec8f7082f4b48e)
+- **抽出・性質**　`kernel/locking/qspinlock.c` の `queued_spin_lock_slowpath`、`shuffle_waiters` の `default_cmp_func`／`syncord_should_reorder` 分岐、待機者リンクの付替えと後続通知を抽出する。ShflLock 移植で受け継いだ shuffler の走査、tail 保護、リンクの付替えを用いる。動的な NUMA comparator の選択を許しても、登録が完了した待機者がキューまたは引渡し先から欠落しないことを検証する。`numa-grouping.pfile` の比較は既定の NUMA ID 等値判定と同じ条件で、比較関数の切替と同一 NUMA 待機者の移動を扱う。 [基盤 shuffler](https://github.com/rs3lab/SynCord-linux/blob/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532/kernel/locking/qspinlock.c#L274) [policy 定義](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/src/concord/policy/numa-grouping/numa-grouping.pfile) [policy 接続 patch](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/src/concord/patches/numa-grouping.patch)
+- **モデル・原実装の前提**　固定 Linux 5.4 ツリーの LKMM。per-CPU ノードの占有、packed tail、acquire/release の link・通知を保持する。選択 policy は順序の比較結果だけを返し、ノードの所有権やリンクを書き換えない。後続ケースでは policy が安全に選択され、生存中の policy を hook が呼び出せることを外部契約とする。handler 内の BPF 命令、livepatch の適用、VM 設定はその契約の外側に置く。 [採用 LKMM](https://github.com/rs3lab/SynCord-linux/blob/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532/tools/memory-model/linux-kernel.cat)
+- **有限境界**　5スレッド（既存保持者1、待機者4）、ロック1、per-CPU 待機ノードは各待機者1、NUMA ID は0/1。保持者が保持し、先頭 shuffler を含む4人の待機列 `0→1→0→1` が合法に形成された状態を使う。3番目の待機者は末尾ではなく、先頭の後ろに移動できる。policy 選択は shuffle 呼び出しの境界で1回、実際のリンク付替え1回、元の保持者の解除1回、待機者の取得・解除は各最大1回。整合判定では in-flight の付替えに含まれるローカル保持も区別し、付替え完了時および引継ぎ後に各待機者の所在を確認する。CPU 移動、割込みによる入れ子、キャンセル、進行性・性能は境界外。
+
+## 系列に渡す照合結果
+
+- OS02 と OS07 は同じ ShflLock 系列。公式ガイドは Linux 5.4 への移植と SynCord の policy 追加を明記し、固定コードでは userspace AQS と Linux 版の shuffler が名前、tail 回避、同じ NUMA グループの付替え手順を共有する。
+- OS04 の repository には比較実装用 `shfllock` ブランチ `1d79ca480110109198c18d7da832dc1da0e0ea2a` がある。選んだ KOMB は queue node とロック処理を備え、抽出の中心は continuation の代理実行と完了通知。比較用 ShflLock 本体は採用範囲外。 [比較ブランチ](https://github.com/rs3lab/TCLocks/commit/1d79ca480110109198c18d7da832dc1da0e0ea2a)
+- OS06 と EX02 には実装全体の依存関係がある。固定 tuple の検査と in-place 更新には Masstree の leaf 検査および leaf 更新処理を含めず、抽出時は `MASSTREE=0` とする。OS01 の評価ハーネスにも Masstree fork があるが、比較用インデックスとして接続される。Arctic の固定本体の依存と抽出操作はこれを使わない。 [Arctic 評価ハーネスの比較依存](https://github.com/nwtnni/index-bench/blob/520fa1fe72d7327cf14779ae09ef3ca4bb9f51d6/.gitmodules)
+- OS03 は論文上の RCU の拡張で、抽出範囲は RLU 固有の reader/version/log copy プロトコル。OS05 は interval skiplist が呼び出す Linux RCU を外部契約として扱う。
+
+## 取得した固定ソースの SHA-256
+
+GitHub Contents API の base64 応答を復号したファイル原バイトの SHA-256。clone、ビルド、ベンチマーク実行は行っていない。論文 PDF と公開評価ガイドはブラウザで内容を読み、原バイトを取得できなかったため、この表の対象は GitHub から実際に取得したファイル。PDF を取得するためのローカルコマンドは sandbox の loopback 初期化で停止した。
+
+| 対象 | 固定ソース | SHA-256 |
+|---|---|---|
+| OS01 | [`README.md`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/README.md) | `9f7282800ba6a44880443237f106ca58e24d6cb44ea68f354574f580ad45a392` |
+| OS01 | [`Cargo.toml`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/Cargo.toml) | `5b4298a36dd90e7846880b63e806a712e4593b40b7cb5b5c83ef1d1e529571af` |
+| OS01 | [`Cargo.lock`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/Cargo.lock) | `d2b31a9dc276ec7bc7c1cff2e7155e29c453509c746946db7fdf33408b4214fa` |
+| OS01 | [`src/sync.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/sync.rs) | `e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6` |
+| OS01 | [`src/concurrent/map.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/concurrent/map.rs) | `a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62` |
+| OS01 | [`src/raw/cursor.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/raw/cursor.rs) | `791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad` |
+| OS01 | [`src/raw/node.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/raw/node.rs) | `9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f` |
+| OS01 | [`src/raw/edge.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/raw/edge.rs) | `e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958` |
+| OS02 | [`README.md`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/README.md) | `f59a0cac95a577088e735d3041f8dcf80f8b0418ae8a7473323c1595556ca6f9` |
+| OS02 | [`ulocks/README.md`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/README.md) | `d9a0edd37f7555017f954c9900e5a8d0758af38ba21cfe6aeb100df25c75e62f` |
+| OS02 | [`ulocks/src/aqs.c`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/src/aqs.c) | `b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a` |
+| OS02 | [`ulocks/include/aqs.h`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/include/aqs.h) | `4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281` |
+| OS02 | [`ulocks/Makefile`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/Makefile) | `a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f` |
+| OS03 | [`README-RLU.md`](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/README-RLU.md) | `0ea564878418f32ef1ba3013e37e6fc65b4a8ad93aa1f9f537002231f0392bb7` |
+| OS03 | [`rlu.c`](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.c) | `14fcc66ca9006670140ced6927bb8e90bfa753f8dca54dfc49ebed2ad4590bfc` |
+| OS03 | [`rlu.h`](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/rlu.h) | `5ae988e8f06b279e472b1b98beade9ce0d0e395171598f8d03a05fd296a5b80c` |
+| OS03 | [`Makefile`](https://github.com/rlu-sync/rlu/blob/ae47f5b7d13f31909209f2c20bf1187055794934/Makefile) | `f3e0c8e0785a1e9d7c322ee7aa91f4e5401fe7cfe81ab38acd420a39577c9f06` |
+| OS04 | [`src/userspace/litl/src/komb.c`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/komb.c) | `12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e` |
+| OS04 | [`src/userspace/litl/include/komb.h`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/include/komb.h) | `1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa` |
+| OS04 | [`src/userspace/litl/include/combiner.h`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/include/combiner.h) | `843b97000f0aa4a98697a1bf452af67c880caa2af925a10c999dcee7fe18c280` |
+| OS04 | [`scripts/run-userspace-benchmark.sh`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/scripts/run-userspace-benchmark.sh) | `f826faa525159e45ba0dadd6fbb7b93b3aec53b9d0850bc42cf5cfa33f4fcb01` |
+| OS05 | [`lib/interval_skiplist_rev.c`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/interval_skiplist_rev.c) | `5c49f5de597f0b44da468571d54b9bb447fc75411630b66890d67bf30b078047` |
+| OS05 | [`lib/interval_skiplist_state.c`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/interval_skiplist_state.c) | `ca507196887d179c5c3a262885d6f9a32e7d0c202ac9d00266b0e6ff741ff253` |
+| OS05 | [`include/linux/interval_skiplist_rev.h`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/include/linux/interval_skiplist_rev.h) | `9d056541d2b7790471b1e8f7fbd213a3ded0a57faeae6186f31348db2da583c4` |
+| OS05 | [`lib/Makefile`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/lib/Makefile) | `d3e00227bc5e8e4bcf9ebd2a4128d4f1678d72ca4ff507d5c7d2c065a5344190` |
+| OS05 | [`tools/memory-model/linux-kernel.cat`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/tools/memory-model/linux-kernel.cat) | `7a4dd2a8646d7ede296d9e6ef156a5b99e9d1176f35bddafa822086eb5be68e8` |
+| OS05 | [`Documentation/RCU/whatisRCU.rst`](https://github.com/travis1829/linux/blob/5d8367899b229502628db00d76b65e490481dd89/Documentation/RCU/whatisRCU.rst) | `7cfc3cd9711a600c63c7c16c8171ca930cf193aa634f82fcd9886be6af99be56` |
+| OS05 | [`README.md`](https://github.com/kaist-cp/interval-vm/blob/b520264ccfba29745250384e519eec8d8d509887/README.md) | `3cbb423fbec8b5093c001d09309f3396ba2e0f5a213596e69c368e90d2978505` |
+| OS05 | [`scripts/install-linux-ivm.sh`](https://github.com/kaist-cp/interval-vm/blob/b520264ccfba29745250384e519eec8d8d509887/scripts/install-linux-ivm.sh) | `06309455e35748b9a5520e48f182fa74cb5fb3e8cf4871ed3ebe882ca3bb0410` |
+| OS06 | [`README.md`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/README.md) | `df2d9e940680e51f2335984d5b63a3c0ec0b225e50c6ceb428fc96742e6c6434` |
+| OS06 | [`.gitmodules`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/.gitmodules) | `5920fa6a8813226092811431348f012bf235ff8847beb845f2adec157acb7447` |
+| OS06 | [`tuple.h`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/tuple.h) | `dba3be68693896556bc57970c62b76f0bb3a19777115138856830eba3b7f537d` |
+| OS06 | [`txn_proto2_impl.h`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/txn_proto2_impl.h) | `c390bb7697d0cc47422fd08f870521efcd771a5ebcf73ff4856d3adfd5840f97` |
+| OS06 | [`amd64.h`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/amd64.h) | `ac152dd5a009ec1c8565b960eeca8e2482c27ddd3fe970613ff7595fc9b84170` |
+| OS06 | [`Makefile`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/Makefile) | `d7d1786898dbab99b69ceb264bba20ecb70dda84e69638701684785757df39a2` |
+| OS07 | [`kernel/locking/qspinlock.c`](https://github.com/rs3lab/SynCord-linux/blob/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532/kernel/locking/qspinlock.c) | `239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6` |
+| OS07 | [`tools/memory-model/linux-kernel.cat`](https://github.com/rs3lab/SynCord-linux/blob/0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532/tools/memory-model/linux-kernel.cat) | `ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51` |
+| OS07 | [`src/concord/patches/numa-grouping.patch`](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/src/concord/patches/numa-grouping.patch) | `4d0fe68d881cb6eb759d121e2ccb2bdf143021100715f568fc3864df9a6b04b7` |
+| OS07 | [`scripts/config-syncord`](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/scripts/config-syncord) | `4f68afcbfe35b82324203f84f8f63f76db4060b5061b00ffad1517db8ea5393d` |
+| OS07 | [`kernel/locking/qspinlock.c`](https://github.com/rs3lab/SynCord-linux/blob/f10a5fdf10c0094cfcd975628eec8f7082f4b48e/kernel/locking/qspinlock.c) | `394dff5737f4860cec5d266e0154364171344b0a93c3cc118a304679954a8721` |
+| OS07 | [`src/concord/policy/numa-grouping/numa-grouping.pfile`](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/src/concord/policy/numa-grouping/numa-grouping.pfile) | `7b7405c83fca6d40bc85d54062282f9f44f9e341f1eebe5ceb75867925ebfd50` |
+| OS07 | [`src/concord/list_APIs.h`](https://github.com/rs3lab/SynCord/blob/a2641f3cc403514c16b24e29035736f538952e99/src/concord/list_APIs.h) | `f7b4e2446fd7db6b7cec37aa78bbb866da03a88dc63e71e467e569a143c014b3` |
+| OS02 | [`ulocks/src/Makefile`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/src/Makefile) | `8f7f2effd4f2ae09ca0bad65ed2979fc058118091d5ffef224e8e646323a3b9f` |
+| OS02 | [`ulocks/Makefile.config`](https://github.com/sslab-gatech/shfllock/blob/0f3273ecfb4311ef9722fbd4e0881c00740e9e66/ulocks/Makefile.config) | `e3ae44644e758a7003d8d12ab598fb49ed2b0a31f34ddf043b96dde0f16f3394` |
+| OS04 | [`src/userspace/litl/src/Makefile`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/src/Makefile) | `f308bd129e0b9bea6cfcf82bb226881fa3fb513bca861ecb4367b0a8a5911c8e` |
+| OS04 | [`src/userspace/litl/Makefile`](https://github.com/rs3lab/TCLocks/blob/bbfb9f00a12af51dff6ca291cb9829a82960c2ef/src/userspace/litl/Makefile) | `edaebcd13d5e8034313fa9e33b67766082db159bcbdd46eae4aed38ef069d848` |
+| OS01 | [`src/concurrent/smr.rs`](https://github.com/nwtnni/arctic/blob/00e054f01d82746c50e07f218b3f001a714602b9/src/concurrent/smr.rs) | `50a561835e00de227bc6dfc8c811b56b4ec1f4a50b580fdfea50f7dad34e4b08` |
+| OS06 | [`macros.h`](https://github.com/stephentu/silo/blob/cc11ca1ea949ef266ee12a9b1c310392519d9e3b/macros.h) | `2c10e600ecb8d7a977133e3e589cce8a54e553a1432e46880811d9bda671d5a7` |
