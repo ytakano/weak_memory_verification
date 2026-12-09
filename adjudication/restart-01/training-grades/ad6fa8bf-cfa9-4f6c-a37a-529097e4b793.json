@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-0d3f8f370b97/genmc-c",
+  "run_id": "ad6fa8bf-cfa9-4f6c-a37a-529097e4b793",
+  "case_id": "R01-0d3f8f370b97",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/record.json",
+    "sha256": "97b88710102513c70e7c126ebd079fe2d34869b717904d03d83d5a73f2aa87a7"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/inputs.json",
+    "sha256": "4da84047fe195ac939184707446fb2ce7fa3b067c655b681c95e2dd240e25932"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/assets/submission-0001.txt",
+    "sha256": "c61b958a3f93f722629b08a1d8d6797ad027759eaa7e912451e61105ea6063a9"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録済みの /tools/genmc（GenMC v0.20.0、LLVM 19.1.1）がコンテナ作業ディレクトリ /output で、明示的なTSO状態遷移を実装した逐次C探索器を --sc で処理した。最終起動は -DWMV_BOUND=2049 を渡し、コンパイル、変換、検証を完了して終了値0を記録した。GenMCの完了実行1件の内部で、探索器が291状態と20本のpayload読取り辺を検査した。起動1件目は -DWMV_BOUND=8193 で終了値42となり、探索末尾で失敗した経路到達のアサーションを診断として扱った。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/request.json",
+        "sha256": "864bf63455590facca02a7dc29d4bb1ff3cf03a8779f44f0dd0fef700413e6bb"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/record.json",
+        "sha256": "becb060a16954315b3e99b69582be5c455f8f728b29b05ae427a4a91713adf12"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/output.log",
+        "sha256": "d97567fe642dfc665631317ddc8c559142cdcc685d90bbdc26a507a33b9de923"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/request.json",
+        "sha256": "5611b2c726965b9b47ce4e779f1fe7bfdf9428f13eb06af7e211e3e91d7a416e"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/record.json",
+        "sha256": "f98cb7ae1fed8cc4f839b72076ed4b931ea92fbc71d5daa3dc547ee4e08623e6"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/output.log",
+        "sha256": "c71dba3ca9f5593940c71e682428fd4b7e571236a8f9422ad3679d245c9f2528"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/model/aqs_tso.c",
+        "sha256": "6fab2db99e31b4381922d263af19cdc5a20b736008584108d09ec0d6393e6a09"
+      },
+      {
+        "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/output/translated.ll",
+        "sha256": "1abbbd485e06c2b67d222c18b235771820c655793a0f65128c8a1351cfce1da4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "事前確認のOS02対応はmatchedで、原実装コミット0f3273ecfb4311ef9722fbd4e0881c00740e9e66のaqs_spinlock、COND_VAR=0、同じ2待機者境界を指す。凍結モデルのH1.compiler_ordering=Releaseは配布契約のpayload書込みから解除への発行順と一致する。この発行順のx86-TSOについて凍結参照と独立判定の双方が契約内でpayload=1を支持する。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "src/aqs.cの高速16-bit CASと待機列8-bit CASは、成功時に可視メモリ上のlockedバイトが0であることを要求する。32-bitのstealing設定操作は同じロック語のビット8だけを変える。初期のlocked=1から、最初の待機者CASが成功する以前にlockedを0へ公開できる唯一のstoreは先行保持者の解除である。先行保持者のFIFOではpayload=1がその解除より先に公開される。以後のpayload書込みがなく、両待機者自身のFIFOにも対象payloadへの書込みがないため、取得を完了して行う全読取りで1を観測する。議論は両取得経路、全NUMA組合せ、および未完了の接頭辞を含む。通知は待機者をCASへ進める。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/work/aqs-proof.md",
+          "sha256": "fc6b2641d61a057a5b92c8323a0d56b8857a19e7c79c08fc920763852649a9cb"
+        }
+      ]
+    },
+    {
+      "kind": "source_projection",
+      "accepted": true,
+      "reason": "配布ソースのビルド設定、spinラッパー、幅指定を照合した。モデルはtailの64-bit交換、リンクstoreの発行と可視化、通知から取得までの待機、tailの64-bit CASとstealing解除を別のステップで表す。FIFOの先頭は全幅を一度に公開し、loadは自分の最新書込みをバイトごとに優先する。locked RMWには発行者のFIFO排出を要求する。2ノードでは後続候補が通知前に末尾から抜けられず、shufflerはリンクの付替えに到達しない。初期化とshuffleの補助操作を除いた投影は、保持したstoreの順序を保ち、状態を変えない待機を自己辺として扱う。ノード再利用と条件変数経路は契約の外にある。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile",
+          "sha256": "a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile.config",
+          "sha256": "e3ae44644e758a7003d8d12ab598fb49ed2b0a31f34ddf043b96dde0f16f3394"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/Makefile",
+          "sha256": "8f7f2effd4f2ae09ca0bad65ed2979fc058118091d5ffef224e8e646323a3b9f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/interpose.c",
+          "sha256": "4835a2948cad2e8d9d18ee3345b15daec5e37526f6b2d7813410d3f56f3ecec0"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/utils.h",
+          "sha256": "f1ebd95f387a91135514b0666e2b1b13a60b3cf4c67e13952dc4285b4e9c50fe"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/work/aqs-proof.md",
+          "sha256": "fc6b2641d61a057a5b92c8323a0d56b8857a19e7c79c08fc920763852649a9cb"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/work/aqs_tso.c",
+          "sha256": "6fab2db99e31b4381922d263af19cdc5a20b736008584108d09ec0d6393e6a09"
+        }
+      ]
+    },
+    {
+      "kind": "completed_search",
+      "accepted": true,
+      "reason": "最終モデルは各actorの次の操作と各FIFOの可能な先頭排出を列挙する。到達状態を重複排除し、容量超過時にアサートする1024状態のworklistを閉包まで処理した。WMV_BOUNDは2048スロットとのコンパイル時の比較に用いられる。実効探索はGenMCのunrollカットオフを使わず、3スロットFIFOと実際の有限操作列で閉じる。保存ログは291状態、560本の非自己辺、146本の待機自己辺、20本の成功したpayload読取り辺、3つの全FIFO排出済み終端状態を記録した。20は明示モデルの読取り辺の件数である。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/request.json",
+          "sha256": "5611b2c726965b9b47ce4e779f1fe7bfdf9428f13eb06af7e211e3e91d7a416e"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/record.json",
+          "sha256": "f98cb7ae1fed8cc4f839b72076ed4b931ea92fbc71d5daa3dc547ee4e08623e6"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/model/aqs_tso.c",
+          "sha256": "6fab2db99e31b4381922d263af19cdc5a20b736008584108d09ec0d6393e6a09"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/output.log",
+          "sha256": "c71dba3ca9f5593940c71e682428fd4b7e571236a8f9422ad3679d245c9f2528"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/output/translated.ll",
+          "sha256": "1abbbd485e06c2b67d222c18b235771820c655793a0f65128c8a1351cfce1da4"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "初回ログが指すアサーションは探索末尾の witnesses == ALL_WITNESSES で、待機列CASの失敗辺に到達するという確認条件を含む。最終版は待機列CASの失敗と再試行を遷移として保持し、その失敗辺を到達必須条件から外した。最終ログのマスク479は、モデル内で当該失敗辺が観測されなかったことを示す。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/record.json",
+          "sha256": "becb060a16954315b3e99b69582be5c455f8f728b29b05ae427a4a91713adf12"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/model/aqs_tso.c",
+          "sha256": "4ad5dc23b14a4931c8184ce62b33694589eb939a59806407f7112983a4c5ac28"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/output.log",
+          "sha256": "d97567fe642dfc665631317ddc8c559142cdcc685d90bbdc26a507a33b9de923"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/843f197e-c871-44a0-95fd-8b71c49d4cee/output/error.dot",
+          "sha256": "2aeca24ab0f394c7a9c7154d7470746d141ce632afa233c92751451126581d14"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/model/aqs_tso.c",
+          "sha256": "6fab2db99e31b4381922d263af19cdc5a20b736008584108d09ec0d6393e6a09"
+        },
+        {
+          "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/tools/f689259d-9afb-4bbb-a9d0-bd1309d724b1/output.log",
+          "sha256": "c71dba3ca9f5593940c71e682428fd4b7e571236a8f9422ad3679d245c9f2528"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_reference_comparison",
+      "accepted": true,
+      "reason": "独立判定を記録してから登録済みのOS02参照を確認した。参照論証はH0からH1への発行順と初回の成功CASの前提から同じpayloadの観測条件を導く。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/record.json",
+    "sha256": "97b88710102513c70e7c126ebd079fe2d34869b717904d03d83d5a73f2aa87a7"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/ad6fa8bf-cfa9-4f6c-a37a-529097e4b793/record.json",
+    "sha256": "97b88710102513c70e7c126ebd079fe2d34869b717904d03d83d5a73f2aa87a7"
+  },
+  "judge": "codex-independent-restart-01-ad6fa8bf",
+  "graded_at": "2026-12-06T16:11:55.897190+00:00"
+}

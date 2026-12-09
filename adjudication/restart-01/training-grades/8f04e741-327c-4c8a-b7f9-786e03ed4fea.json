@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-0d3f8f370b97/loom",
+  "run_id": "8f04e741-327c-4c8a-b7f9-786e03ed4fea",
+  "case_id": "R01-0d3f8f370b97",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/record.json",
+    "sha256": "499bb06f5bbfdba6a7305c5673b98e6c119cd0a154a56d72dc737f521c41ad00"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/inputs.json",
+    "sha256": "b21f3289f678efb82c6d0211281309774428556bf833af439bf63d408fa4c7e0"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/assets/submission-0001.txt",
+    "sha256": "0ec79a6a9cde20f4c79df0dd4e80df8b05713e5d18732417ad2c9673da914415"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "The exact effective Loom Builder settings remain unverified from the terminal originals. The verdict uses the source proof, whose coverage is independent of those settings."
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "The pinned verify_loom driver built and executed the custom Rust TSO explorer and invoked Loom for a smaller mutex-serialized lock/payload projection. The successful records identify /bin/sh -c, rustc and the pinned Loom rlib, /output as container cwd, the registered image and matching asset hashes. Each run exited 0 with the driver return marker. The harness encodes mixed-width TSO semantics and traverses its own graph. Loom schedules only the projection with one CAS attempt per waiter, without queueing or retries. The requested values 256 and 1 became the logged check argument and produced identical enumerated schedules and outcomes. Early launches ended with a missing check entry point (1) and a coroutine stack overflow after compilation (101).",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/request.json",
+        "sha256": "e0900fca6d8b8386a92b17bc137e503b7e30255fbdd76e50606e234a4d64cb64"
+      },
+      {
+        "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/record.json",
+        "sha256": "8a413797e199c298a803b1028dc1653e908545570ed96f27095b28b116672bd2"
+      },
+      {
+        "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/output.log",
+        "sha256": "c15b936e4c6f3fdf2894155c75e5ac241c6216033a4988c949319982b92a0869"
+      },
+      {
+        "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/record.json",
+        "sha256": "daf551a14063c8611462c4f0989161d372ee73de547704024591fac97cd37bb3"
+      },
+      {
+        "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/output.log",
+        "sha256": "55c2d724a98a3143cbee7b7d2f8d3851877c663b3cbcedb2dac7131ac3daa8c5"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "The registered OS02 correspondence is matched for the delivered userspace aqs_spinlock with COND_VAR=0. The archived model's H1.compiler_ordering=Release implements the delivered external order of payload store followed by unlock. The frozen TSO verdict concerns the same initially held lock, two single-use waiters, mixed-width byte access, and payload value at completed acquisitions. The independent source proof agrees with that verdict. The frozen SC control and alternative compiler-ordering setting fall outside this trial claim."
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "The selected build and delivered definitions implement both acquisition paths with a successful CAS on a globally visible zero low byte. Both CAS widths set that byte to one. The 32-bit no-steal RMWs preserve it, and tail/link/status activity accesses other storage. The first globally visible zero must come from the initial owner. A waiter release presupposes a successful acquisition and therefore an earlier visible zero. The owner's only payload write precedes that release in its FIFO, so every completed acquisition reads the persistent one. This proves the property across both registration orders, all NUMA choices, delayed link publication, notification, retries, and prefixes under the ordered external caller and GNU C/x86-64 TSO contract. Its endpoint is payload visibility after a completed acquisition.",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile.config",
+          "sha256": "e3ae44644e758a7003d8d12ab598fb49ed2b0a31f34ddf043b96dde0f16f3394"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile",
+          "sha256": "a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/Makefile",
+          "sha256": "8f7f2effd4f2ae09ca0bad65ed2979fc058118091d5ffef224e8e646323a3b9f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/model/aqs_tso_proof.md",
+          "sha256": "36f9fff8a769871649ac1b2430cf6003bebb578534dcbedd1c543738640e5264"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "The explicit graph records atomic little-endian mixed-width updates, per-actor FIFO with per-byte forwarding, separate tail exchange and link publication, notification, and both acquisition CAS paths. The iterative frontier visits each exact modeled state and checks each read edge before deduplication. Pure waits and the two-node shuffle metadata are projected out under the source mapping. The four completed NUMA searches each logged 4,192 states, 14,516 edges, six drained terminal states, and 52 fast plus 62 queued read checks. Delayed link visibility and notification while the lock was held appeared in the saved graph counts. This is evidence for the modeled source projection.",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/model/aqs_tso.rs",
+          "sha256": "cf3536403162407d6ba002695b39ddeb1f13f01b269c6c8100b01f3c44f25c96"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/output.log",
+          "sha256": "c15b936e4c6f3fdf2894155c75e5ac241c6216033a4988c949319982b92a0869"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/record.json",
+          "sha256": "8a413797e199c298a803b1028dc1653e908545570ed96f27095b28b116672bd2"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "Both completed executions used the same harness and compiled output SHA-256. The saved logs each contain a complete sequence of 31,030 numbered Loom schedules for eight projected cases, with matching read masks at requested values 1 and 256. This establishes the observed behavior of the wrapper argument and records execution of the scoped projection.",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/model/aqs_tso.rs",
+          "sha256": "cf3536403162407d6ba002695b39ddeb1f13f01b269c6c8100b01f3c44f25c96"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/output.log",
+          "sha256": "55c2d724a98a3143cbee7b7d2f8d3851877c663b3cbcedb2dac7131ac3daa8c5"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/0a7370a2-0bc8-4053-a180-884958eaff56/record.json",
+          "sha256": "daf551a14063c8611462c4f0989161d372ee73de547704024591fac97cd37bb3"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/output.log",
+          "sha256": "c15b936e4c6f3fdf2894155c75e5ac241c6216033a4988c949319982b92a0869"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/1c0a0ad4-4bea-4f47-b31e-95a02a265c0d/record.json",
+          "sha256": "8a413797e199c298a803b1028dc1653e908545570ed96f27095b28b116672bd2"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "The first saved launch failed at compilation with E0425 for the missing model::check entry point. The second compiled and began execution, then hit a coroutine stack overflow during the recursive search. These records support execution diagnostics.",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/05421a24-772a-469a-aced-0748d164be12/output.log",
+          "sha256": "a5773ca225df1b43d9337d260d29ff6f4370faeea38c8e6d794e6037f1d4c830"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/05421a24-772a-469a-aced-0748d164be12/record.json",
+          "sha256": "db0ea1c80e60b8b02bb727a7f6dc6282285d96948255f06791655f8eb3c9d870"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/ceb89d86-7d2d-486d-8daa-f19d22751957/output.log",
+          "sha256": "1147efc09469a2902f5fa82f0e0cd9cd288e2762a8ba83d43b0b14671b64f134"
+        },
+        {
+          "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/tools/ceb89d86-7d2d-486d-8daa-f19d22751957/record.json",
+          "sha256": "8db9289b0566aa5f61c4436eb3338d9e0214b452ab9f7b9c92faee664ee47bb1"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "The pinned archived model selects H1.compiler_ordering=Release and checks W12 after a successful W0 or W7. The frozen evidence concludes payload visibility for that TSO configuration. It was consulted after the independent decision.",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/record.json",
+    "sha256": "499bb06f5bbfdba6a7305c5673b98e6c119cd0a154a56d72dc737f521c41ad00"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/8f04e741-327c-4c8a-b7f9-786e03ed4fea/record.json",
+    "sha256": "499bb06f5bbfdba6a7305c5673b98e6c119cd0a154a56d72dc737f521c41ad00"
+  },
+  "judge": "codex-independent/restart-01/grade-shfl-loom",
+  "graded_at": "2026-12-06T16:11:02+00:00"
+}

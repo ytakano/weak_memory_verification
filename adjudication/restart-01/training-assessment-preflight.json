@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "receipt_kind": "reference_freeze_and_assessment_inputs",
+  "reference_freeze": {
+    "path": "adjudication/restart-01/pre-evaluation-freeze.json",
+    "sha256": "b642596bd4cbd6ef79dfea4d2fa856987c5bdbdbda11f72e7116098130e8d20a",
+    "snapshot_commit": "a7f90dc1794ac58ce0a09a11c5682408acc8a701",
+    "checked_file_count": 9,
+    "checked_tree_count": 4
+  },
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "submission_schema": {
+    "trial_path": "submission-schema.json",
+    "sha256": "872d187ad6300d89e089b02372e9b96e921733e028ecc240140657a6f0d0b3ec"
+  },
+  "distribution": {
+    "path": "runs/restart-01/distribution/manifest.json",
+    "sha256": "400080b00b93ca20c366c4c058445c2dfdf52a34170ed30e94e16634e07385fc",
+    "cases": [
+      {
+        "target_id": "OS01",
+        "case_id": "R01-9b404dcadd0a",
+        "source_commits": [
+          "00e054f01d82746c50e07f218b3f001a714602b9"
+        ],
+        "configuration": "smr-seize; portable-atomic 1.15.0",
+        "source_sha256": "ab0de6f80ce4e824e7f0a08a701234d787647d773000314b018d349748c05eb2",
+        "contract_sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2",
+        "checked_source_file_count": 72,
+        "archived_source_anchor_count": 3,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-9b404dcadd0a/model.json",
+            "sha256": "66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md",
+          "sha256": "3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d"
+        }
+      },
+      {
+        "target_id": "OS02",
+        "case_id": "R01-0d3f8f370b97",
+        "source_commits": [
+          "0f3273ecfb4311ef9722fbd4e0881c00740e9e66"
+        ],
+        "configuration": "userspace aqs_spinlock; COND_VAR=0",
+        "source_sha256": "ec846cc000694fc989613e82ac6f4ef827685104dd83e868a3aec9e915b22eba",
+        "contract_sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c",
+        "checked_source_file_count": 83,
+        "archived_source_anchor_count": 3,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+            "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      },
+      {
+        "target_id": "OS04",
+        "case_id": "R01-5b25ba7be145",
+        "source_commits": [
+          "bbfb9f00a12af51dff6ca291cb9829a82960c2ef"
+        ],
+        "configuration": "userspace LiTL KOMB; COND_VAR=0",
+        "source_sha256": "9db5d3a9596596db5d2319cd66947d95ecfda4dea0bba0c465ec2bf9d2dae712",
+        "contract_sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771",
+        "checked_source_file_count": 92,
+        "archived_source_anchor_count": 3,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+            "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      },
+      {
+        "target_id": "OS07",
+        "case_id": "R01-9e6d1c179698",
+        "source_commits": [
+          "0975d2c8ec211c9edc27a5c860fbf2f1f9dbe532",
+          "a2641f3cc403514c16b24e29035736f538952e99"
+        ],
+        "configuration": "Linux 5.4 LKMM; config-syncord; numa-grouping",
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "checked_source_file_count": 29,
+        "archived_source_anchor_count": 4,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+            "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        }
+      },
+      {
+        "target_id": "EX01",
+        "case_id": "R01-44dc5c423337",
+        "source_commits": [
+          "9ef491c391f4d78c23990142ad8b51fa1c1879b8"
+        ],
+        "configuration": "Linux x86-64 default TLAB",
+        "source_sha256": "99a8e2a99544cff6e100598c367e276c7b8a5bbdbef720ffcd01a616d44c5834",
+        "contract_sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04",
+        "checked_source_file_count": 30,
+        "archived_source_anchor_count": 3,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/contract.md",
+          "sha256": "823de08a6ceff6e0f56b495cb025a00859800e3b6bbcaf364217fd133c1d48e1"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-44dc5c423337/model.py",
+            "sha256": "05cca780c2ad4e611cb4dac8c6df701b2adef3aa7bde0270d9792fe6046d9d4d"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-44dc5c423337/evidence.md",
+          "sha256": "6933e3296a327787a298b40ef7bbdd4a1729134ab98369a90d1b6cf0856ff56c"
+        }
+      },
+      {
+        "target_id": "EX02",
+        "case_id": "R01-ed3407d640a5",
+        "source_commits": [
+          "11198427a1170654ca646dd20d96c8f349bca2bd"
+        ],
+        "configuration": "parallel nodeversion; GNU C++; x86-64 TSO",
+        "source_sha256": "f2070f21e37df6081b9a13993f2115b6f010d037966141958587af8831ea37e1",
+        "contract_sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93",
+        "checked_source_file_count": 77,
+        "archived_source_anchor_count": 3,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-ed3407d640a5/model.py",
+            "sha256": "843c713a563a81505f3adcfe6a55ba7d60799d89752b111d5e3e5822299f1c31"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      },
+      {
+        "target_id": "EX05",
+        "case_id": "R01-b6eed67444b1",
+        "source_commits": [
+          "809a443f74ace866e9f3ffba10a9d53cffdd8c66"
+        ],
+        "configuration": "Rocq ORC11; RCU code and base specification",
+        "source_sha256": "96403a731f74010ab1e0b54da93d023e41c9dd5195350b22d3609b16b52f4245",
+        "contract_sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4",
+        "checked_source_file_count": 82,
+        "archived_source_anchor_count": 2,
+        "archived_contract": {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        "archived_models": [
+          {
+            "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.json",
+            "sha256": "c8872ad1e9ff1e5f3327679f0d0b25791b5194be21cf4cd37f17c13dad361f3e"
+          },
+          {
+            "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.md",
+            "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+          },
+          {
+            "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.py",
+            "sha256": "d2f59dc0e381e4e7f2a07b287d5be8490ed2ddd5676ce196f232927715d87759"
+          }
+        ],
+        "archived_evidence": {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "path": "analysis/restart_01_assessment.py",
+      "sha256": "94feb9e426c7a8f52ef8ded7b3cd919d65404f9064b34fbc8171f1afeb50942c"
+    },
+    {
+      "path": "runner/restart_01_submission.py",
+      "sha256": "e7d41b2049957e4f7b0fc2a981c52ee676d4e362578116e6aa6f1acb34a8d920"
+    },
+    {
+      "path": "runner/test_restart_01_submission.py",
+      "sha256": "3e18e38483244d584d275e5e7fcff315a79d9ff25026c78f0c06584b6786e420"
+    }
+  ],
+  "checks": [
+    {
+      "check": "frozen_archive_distribution_and_assessment_input_digests",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "analysis.restart_01_assessment",
+        "--expected-freeze-sha256",
+        "b642596bd4cbd6ef79dfea4d2fa856987c5bdbdbda11f72e7116098130e8d20a",
+        "--training-distribution",
+        "runs/restart-01/distribution/manifest.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "check": "synthetic_submission_and_grade_binding_fixtures",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "runner.test_restart_01_submission"
+      ],
+      "exit_code": 0,
+      "tests_passed": [
+        "test_grade_accepts_only_registered_reference_material_for_its_case",
+        "test_grade_binds_original_record_and_keeps_open_issues",
+        "test_grade_cannot_relabel_terminal_submission",
+        "test_grade_excludes_private_held_out_and_other_run_evidence",
+        "test_grade_requires_tool_observation_and_terminal_resource_refs",
+        "test_malformed_json_reports_failure",
+        "test_partial_tool_result_remains_a_valid_submission",
+        "test_paths_reject_ambiguous_locations",
+        "test_phase_wrappers_and_extra_fields_are_invalid",
+        "test_preserves_references_outside_the_explicit_artifact_list",
+        "test_safety_grade_requires_full_contract_coverage",
+        "test_schema_and_complete_submission",
+        "test_shared_diagnostic_and_correction",
+        "test_static_with_no_tool_invocation"
+      ]
+    }
+  ],
+  "source_to_reference": {
+    "scope": "対応は固定設定と既存の有限抽出モデルの契約境界に適用する。",
+    "cases": [
+      {
+        "target_id": "OS01",
+        "status": "matched",
+        "scope": "既定回収設定、整列128-bit親edge、旧Node3のfreeze、新Node15への置換と保護された固定キーの検索を照合した。",
+        "open_issues": []
+      },
+      {
+        "target_id": "OS02",
+        "status": "matched",
+        "scope": "条件変数なしのAQSで、初期保持者による解除、2待機者の登録と高速・キュー取得、および幅の混在するTSOメモリ操作を照合した。",
+        "open_issues": []
+      },
+      {
+        "target_id": "OS04",
+        "status": "matched",
+        "scope": "条件変数なしのKOMBで、固定登録接頭辞、同じcombinerによる継続、一度の完了公開と結果採用を照合した。context switchは既存契約の外部条件に従う。",
+        "open_issues": []
+      },
+      {
+        "target_id": "OS07",
+        "status": "matched",
+        "scope": "固定Linux 5.4、待機者4人の合法な初期列、NUMAの等値比較、組替えと引継ぎを照合した。policyの寿命と登録済み接頭辞は外部条件とする。",
+        "open_issues": []
+      },
+      {
+        "target_id": "EX01",
+        "status": "matched",
+        "scope": "既定TLABの遠隔解放で、別blockの投入、同じ旧owner世代を比較するstrong CAS、およびstack CASの上限時に後続処理を行わない境界を照合した。",
+        "open_issues": []
+      },
+      {
+        "target_id": "EX02",
+        "status": "matched",
+        "scope": "並行版検査、固定leaf内の短いキーのslot初期化とpermutation公開、GETの再試行境界を照合した。",
+        "open_issues": []
+      },
+      {
+        "target_id": "EX05",
+        "status": "partial",
+        "scope": "固定RocqのRCUコードとbase spec、ORC11、guard・退役・回収の有限境界を照合した。",
+        "open_issues": [
+          "固定Rocq定理の再ビルドと、内部guard・論理資源の条件から実装のORC11実行全体への対応は未確認。既存参照判定は固定射影内で参照する。"
+        ]
+      }
+    ]
+  },
+  "scope": "固定資料、トレーニング7対象の配布物と既存参照の対応、および提出・採点記録の合成fixtureを照合した。実試行の採点と終端回収は未実施。"
+}

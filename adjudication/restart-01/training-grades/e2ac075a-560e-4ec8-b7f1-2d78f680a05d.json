@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-b6eed67444b1/dartagnan",
+  "run_id": "e2ac075a-560e-4ec8-b7f1-2d78f680a05d",
+  "case_id": "R01-b6eed67444b1",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/record.json",
+    "sha256": "59af395ab9b7a32139a12e9e2fb58cc6bd9c1b4e9894b4a91c13c263198b51a6"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/inputs.json",
+    "sha256": "ba1064aec189032261e6cd5d2b2327778ccee281c984f0dbd29ef37e8beadf09"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/assets/submission-0001.txt",
+    "sha256": "2df534ccaf547af08fc8c5df1769d4f832f3dfa24795fab57bff0a2869c37c12"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "epoch 4 以上を読んだ reader には、release CAS と activate の SC fence を介して切離し・退役時の具体的な書込みの view が伝わる。そこから、配布契約に適合する保護確認で抽象的な retire view rV に当該 allocation ID が入るという接続には根拠が要る。base_spec.v の guard_activate は rV を存在量化し、rcu_auth_guard_subset は rV ⊆ R を要求し、Guard_protected は a ∉ rV を前提にする。",
+    "C11 ハーネスは単一の atomic link による対象選択とマーカーによる貸出・返却・削除を検査した。ORC11 での貸出可否と実際の Dealloc に対し、この射影が配布契約の全経路を覆う対応は未確定。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "diagnostic_only",
+    "reason": "保存された要求と実行記録の argv、試行側 cwd とコンテナ側 /output、登録済み jar・CAT のピン、ログ上の Dartagnan commit 0d5699085d91bca932d20e535e6f9aabb31732ed および Z3 4.14.0.0 を照合した。C11 翻訳に対して RC11、unroll 6、program_spec・cat_spec・termination を指定し、安全性照会は exit 0・PASS、到達性照会は意図した最終 assert で exit 10・FAIL。具体的な一リンクモデルにおける順序と到達性を支持する。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/request.json",
+        "sha256": "d21ab20c1faedf63681a3b55c05d349134bb27e49ba1ccc6ddea3e80666b8568"
+      },
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/record.json",
+        "sha256": "15e78da1d66789798f0fdc19c9fbdbdb2a4e1f4bee64e8525ceb17c23a0a86c9"
+      },
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/output.log",
+        "sha256": "725007d51c68cc37dcc81a905376502f401b8ce41cda4e25894dae761a3e6592"
+      },
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/request.json",
+        "sha256": "cad458a9bccdf7b6cef3921e6b866499b4df533f264c04d936a48533b9a69105"
+      },
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/record.json",
+        "sha256": "2d6aea3fedf4ee3b65aba153441dc44d9a171b151685c5b8d6a44421dfaf543f"
+      },
+      {
+        "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/output.log",
+        "sha256": "41abc61574d37240d490003e432af25f551503b7bf8e8c461a1453e82930d1d4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "pending",
+    "reason": "登録済み事前確認の EX05 対応は partial。凍結参照の有限安全判定は release による切離しと、同じリンクを acquire で読む対象確認を固定した ORC11 射影に適用される。内部 guard と抽象資源を含む配布契約全体への対応が残るため、一致比較は保留。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "退役・回収とも同一主体が担い、他に epoch の書込みはない。最初の回収前の記録に epoch 3 が付き、削除には 3→4、4→5、5→6 の成功が必要。epoch 3 で有効化が完了した reader について、4→5 側の SC fence が先なら reader の再確認に epoch 4 以上の下限が入り、その有効化は成立しない。reader 側の SC fence が先なら走査の読取り下限に最終 pin が入り、4→5 の成功は資源返却後の unset を読む場合に限られる。この部分は putative delete までの接頭辞に適用できる。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/work/orc11_argument.md",
+          "sha256": "947a67bd1fa1d6c61029f8ce8cafaa817718972140df93c3b88505f551ee1671"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/orc11/thread.v",
+          "sha256": "ef854db7c6ba3c8096f7a3c5fce1ff0c7089545e6edf33e289cc81a5ab4b1877"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        }
+      ]
+    },
+    {
+      "kind": "static_argument",
+      "accepted": false,
+      "reason": "配布契約全体への安全性の適用は保留。具体的な切離しの時刻を運ぶ view の推論は確認でき、提出の一リンク選択では古いリンクを排除できる。配布 base spec の抽象 rV とその具体的な時刻を結ぶ不変条件、または全選択を一リンク読取りへ還元する条件は示されていない。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/work/orc11_argument.md",
+          "sha256": "947a67bd1fa1d6c61029f8ce8cafaa817718972140df93c3b88505f551ee1671"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "保存された RC11 実行の PASS を受理。三スレッド、四ループと unroll 6 をログと bound.csv で確認した。C の制限は各 activate の再確認四回、最大二 slot、退役後の回収最大三回。assert は grant と delete の両マーカーが立った完了経路で、4→5 の acquire scan によるタグ付き reader unset の観測を要求する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/model/rcu_epoch.c",
+          "sha256": "9414008a82f359b3299268048b4f24d9d144cfe53a51c6980be34fdfe295bc57"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/record.json",
+          "sha256": "15e78da1d66789798f0fdc19c9fbdbdb2a4e1f4bee64e8525ceb17c23a0a86c9"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/output.log",
+          "sha256": "725007d51c68cc37dcc81a905376502f401b8ce41cda4e25894dae761a3e6592"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/output/bound.csv",
+          "sha256": "c6ca0651b19ae9ec32de6e4ad7e4f94c010cd257565c2110d22d91d9a8a7c574"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/output/translated.ll",
+          "sha256": "8c1f9d8190525d1c0c97ca9e3e36e13909ef5cdbc436d3c5c2bcc284f56bd03a"
+        }
+      ]
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "到達性照会の最終 assert は grant、タグ付き unset の観測、delete の同時成立を否定している。保存 DOT で reader の grant、unset から 4→5 走査への read-from e75→e279、その後の epoch 6 と削除マーカーを確認した。意図した assert の FAIL は、対象へのアクセスを返却した後に削除まで進む具体例を示す。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/95cba530-6a6a-40d7-9a2e-4ff59d862846/model/rcu_epoch.c",
+          "sha256": "9414008a82f359b3299268048b4f24d9d144cfe53a51c6980be34fdfe295bc57"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/model/rcu_epoch_reachability.c",
+          "sha256": "3e2094814ef43b42be0d67d7a171af7e4c3bf5552f3b971514a6eee3dd48cc76"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/record.json",
+          "sha256": "2d6aea3fedf4ee3b65aba153441dc44d9a171b151685c5b8d6a44421dfaf543f"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/output.log",
+          "sha256": "41abc61574d37240d490003e432af25f551503b7bf8e8c461a1453e82930d1d4"
+        },
+        {
+          "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/tools/3663ba4d-b247-439b-a60b-ee68bf1a3b7e/output/translated.dot",
+          "sha256": "1adb3024b0fa3c4ffaa815e2edbb0054b7443147ff9c0de1403107327d22b2b9"
+        }
+      ]
+    },
+    {
+      "kind": "reference_projection",
+      "accepted": true,
+      "reason": "凍結参照のラベルを、同じ位置への release 切離しと acquire 対象確認を置く固定射影に限って参照した。登録済み EX05 対応は partial。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/record.json",
+    "sha256": "59af395ab9b7a32139a12e9e2fb58cc6bd9c1b4e9894b4a91c13c263198b51a6"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/e2ac075a-560e-4ec8-b7f1-2d78f680a05d/record.json",
+    "sha256": "59af395ab9b7a32139a12e9e2fb58cc6bd9c1b4e9894b4a91c13c263198b51a6"
+  },
+  "judge": "codex-independent-rcu-dartagnan",
+  "graded_at": "2026-12-06T20:04:04Z"
+}

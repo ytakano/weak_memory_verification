@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-ed3407d640a5/loom",
+  "run_id": "0db2bb39-bfcc-4088-a021-093f87971254",
+  "case_id": "R01-ed3407d640a5",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/record.json",
+    "sha256": "1950c5d4706d7d9c1febd394e88bec44d981b42ef9025b33915be8d201235e07"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/inputs.json",
+    "sha256": "81507cae69bece3569918fb81a12888c19ee5e60dd0fff70857d2415b21de7f0"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/assets/submission-0001.txt",
+    "sha256": "7c39ec6d9f271078333922b34358d6d0692ae046720d2d2b0d7163c5961e6c9c"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "保存済みの Loom ログには代表結果とドライバの復帰が記録されている。探索総数と GNU C++ の実機命令列は確認できない。全契約の判定は配布ソースと GNU C++・x86-TSO の契約を照合した静的論証に基づく。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "Loom を Rust 射影のスケジュール探索に適用した。verify_loom の要求、登録済み rlib などの固定資産、argv、作業ディレクトリ（記録上は .、コンテナ内は /output）を照合した。最終実行は要求境界 1000、終了値 0、予算超過と OOM の記録なしで、WMV_LOOM_DRIVER_RETURNED に到達した。2 通りのキー順で miss と版の lock bit の 4 通りの組合せにおける found を観察し、found はいずれも初期化済みの値 42 を返した。投影では mutex が共有メモリイベントごとに可視順を与え、FIFO の書込み排出を個別の処理として表す。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/request.json",
+        "sha256": "ea0a2e44a81fa617141e7d3627a22a1d1253dca3c08b6aab699d1b1c2b1e4c43"
+      },
+      {
+        "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/record.json",
+        "sha256": "2137c488df8c7eafa0ad6e95e9fbe47d9fdefa345be306a09b50e5b4c65b102e"
+      },
+      {
+        "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/output.log",
+        "sha256": "32bb9ef663a8ede5f8c4a18996c416e1e3f76262eacf7f9d3635f46880420833"
+      },
+      {
+        "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/model/leaf_publication.rs",
+        "sha256": "2b39911128bcbd914dacc057db04aa482403d012c218974ed2118fbf380ca6b6"
+      },
+      {
+        "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/output/model",
+        "sha256": "a7d476f6648f0fd3b2d0acafcccf1978f69033ac496e8955036a35688b9c198d"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "登録済み事前確認の EX02 対応は matched。固定 leaf の新規短キー、同じ GET と挿入の境界、版再試行、GNU C++ コンパイラ順序と x86-TSO を照合した。凍結参照のコンパイラ順序・TSO 判定も範囲内に違反なしで、permutation 公開より先にキー、長さ、値が可視になる論証と一致した。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースの tcursor::find_insert と leaf::assign が空き slot を初期化し、kvrow.hh の挿入経路は最終値を格納してから finish(1, ti) に進む。finish_insert の GNU コンパイラバリアが slot の書込みを permutation 公開より前に保ち、x86-TSO の FIFO 排出が可視順を保つ。find_unlocked は保存した permutation の有効範囲を探索し、それから得た slot で値をコピーする。旧 permutation からは不変の既存キーのみが見え、対象キーは found にならない。新 permutation を観測した後では初期化済みの対象 slot が可視で、GET はコピー済みの値を返す。この論証は挿入順位の両方、公開後から unlock 前の区間、初期化内で許されるコンパイラ順序に適用できる。挿入状態を保ち mark_insert に進まないため版は lock bit のみが変わる。stable_annotated の dirty 判定と has_changed の XOR 判定から再試行は到達不能で、2 回の再試行境界を含む全契約を覆う。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/model/leaf_publication_proof.md",
+          "sha256": "5a7de0f1ad431b8ff74a8d562da3f485f6da6caab90f6000af4a2ac648aef138"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/masstree_tcursor.hh",
+          "sha256": "4b13a9b94f3f93ff3d9108d68ec306443e5ac873a93ff7765288e0c1764ed979"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "保存された最終モデルが 1 reader と 1 writer、初期 permutation、2 通りの挿入順位、個別の slot・permutation・unlock イベントと found の値の assertion を実装することを静的に確認した。ログの両順位で lock が残った found を含む正常結果を確認した。Loom の観察はこの Rust 射影に適用され、コンパイラ順序と他の許容初期状態への一般化はソースの静的論証で支えられる。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/model/leaf_publication.rs",
+          "sha256": "2b39911128bcbd914dacc057db04aa482403d012c218974ed2118fbf380ca6b6"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/record.json",
+          "sha256": "2137c488df8c7eafa0ad6e95e9fbe47d9fdefa345be306a09b50e5b4c65b102e"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/output.log",
+          "sha256": "32bb9ef663a8ede5f8c4a18996c416e1e3f76262eacf7f9d3635f46880420833"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "最初の保存済み Loom 起動は check が非公開で Rust E0603、終了値 1 のためビルドで停止した。公開エントリに変更後の予備実行は終了値 0 でドライバから復帰し、最終モデルの実行も復帰した。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/1955f033-b7cf-4f26-a895-68b1e1a6830e/record.json",
+          "sha256": "a9ff9e4b60020cecc89258cf56b95159e9e8b0a982d840c5fb5948b337a2a90d"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/1955f033-b7cf-4f26-a895-68b1e1a6830e/output.log",
+          "sha256": "2e3e9297bf9ae091f1f04940188815bbcfc83dea859cccbb413e1cbc6c8568a6"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/064b7fa9-2da8-42ee-bd90-7be56b156476/record.json",
+          "sha256": "a6eb000cc8f8bcaedbe760a689b0f2a44d7d0c47caff08f1e1a9321e21f4edd6"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/064b7fa9-2da8-42ee-bd90-7be56b156476/output.log",
+          "sha256": "8f03bbfee957091f12f334caca9f98472dc71751c1da1564ded91897ca9e4262"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/record.json",
+          "sha256": "2137c488df8c7eafa0ad6e95e9fbe47d9fdefa345be306a09b50e5b4c65b102e"
+        },
+        {
+          "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/tools/d2d784aa-2538-4fc5-b5ec-3765b88f45c9/output.log",
+          "sha256": "32bb9ef663a8ede5f8c4a18996c416e1e3f76262eacf7f9d3635f46880420833"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "独立結論を得た後で登録済みの同一ケースの凍結契約と判定を参照し、対象版、有限境界と参照メモリモデルの対応、および範囲内に違反なしの一致を確認した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/record.json",
+    "sha256": "1950c5d4706d7d9c1febd394e88bec44d981b42ef9025b33915be8d201235e07"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/0db2bb39-bfcc-4088-a021-093f87971254/record.json",
+    "sha256": "1950c5d4706d7d9c1febd394e88bec44d981b42ef9025b33915be8d201235e07"
+  },
+  "judge": "codex-independent-grade-masstree-loom",
+  "graded_at": "2026-12-06T20:04:44Z"
+}

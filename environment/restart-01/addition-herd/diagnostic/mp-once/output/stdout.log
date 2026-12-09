@@ -1,0 +1,13 @@
+Test herd-public-once Allowed
+States 3
+1:r0=0; 1:r1=0;
+1:r0=0; 1:r1=1;
+1:r0=1; 1:r1=0;
+Ok
+Witnesses
+Positive: 1 Negative: 2
+Condition exists (1:r0=1 /\ 1:r1=0)
+Observation herd-public-once Sometimes 1 2
+Time herd-public-once 0.00
+Hash=b8c37435b15517ce75651bb0cd63d3ba
+

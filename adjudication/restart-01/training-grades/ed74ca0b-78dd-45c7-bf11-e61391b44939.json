@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-0d3f8f370b97/dartagnan",
+  "run_id": "ed74ca0b-78dd-45c7-bf11-e61391b44939",
+  "case_id": "R01-0d3f8f370b97",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/record.json",
+    "sha256": "0a50e7bf7dcfd152a15d721edfe96f3a1d96c2645e6e34ed7f4dac0b81f6585c"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/inputs.json",
+    "sha256": "16d465aaccdeb10f9970b5ad68df3b7c7d1b86c0359e1e09fca21608ab12624d"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/assets/submission-0002.txt",
+    "sha256": "745f58568396e09ae2d9af7fddb867434c7a8469ebadb8b6f5886464d8c12051"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "4件の verify_dartagnan の要求、起動記録、提出の argv と終了値、保存ログを照合した。登録済みの Dartagnan 0d5699085d91bca932d20e535e6f9aabb31732ed はコンテナの /output で、Clang 18.1.3 が生成した LLVM を SC CAT、C11 ターゲット、Z3 4.14.0.0、eager、bound 1、program_spec,cat_spec,termination で処理した。単一スレッドのスカラー版で契約 TSO を明示的に表現した帰納検査と、二つのスケジュールの補助検査が、いずれもループ0件、終了値0、PASS で完了した。先行する集約コピー版の FAIL（終了値10）とスケジュール版の JVM ヒープ枯渇（終了値30）も保存されている。確認には保存記録を用いた。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/request.json",
+        "sha256": "406483acaf91f10fd0837d8673a55fe1da5e25bf9e20a877c77eb206ca8ff495"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/record.json",
+        "sha256": "f9bd3dbf90ea0c5a9d975b2d395113c02c3cf1693a22fdc3138e9980197a386a"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/output.log",
+        "sha256": "7448eba57af2e58cf257f42382b682e2f9487c341a0699e32de4f14c450aa053"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/request.json",
+        "sha256": "1e7e15b783435f96b4208c34169c41ccd5fbabf32d597726199bd0a5894ee785"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/record.json",
+        "sha256": "48fb2f0c0571df2556a2682cf60dc5063d13db2c6fc20155b07441dea0d94ca9"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/output.log",
+        "sha256": "b2331cebc1dcbfa09b31a95840e328d43b9773d2e1ae50011f01e2462d27e038"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/request.json",
+        "sha256": "aada6d3a1882dcc6722f46d31a7a1740b3ec1ae89278ab4a63cc7d71c881992c"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/record.json",
+        "sha256": "ed051c2c728b6df2be324ad01c3e273b99d30225e4eafea5d9314241134474fd"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/output.log",
+        "sha256": "3a6af62c30d4d45594edce1d70d41e9a757c2b0390727988d790145361585ef0"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/request.json",
+        "sha256": "2e0caf3bad5322ecef22bd0c4c5eee48d75c6ea2757539f7b6b014bec2f62625"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/record.json",
+        "sha256": "8fd6718fb42980175dc1f14ae2435d9af3dd8f718e4f8721d3a637302e83adad"
+      },
+      {
+        "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/output.log",
+        "sha256": "0c2be7eae3f5589b1fb0ff411f10cbd198086ad056973bba3b6196a6b4c88101"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "登録済み事前確認記録の OS02 と R01-0d3f8f370b97 の対応は matched。配布ソースと契約のハッシュが一致する。凍結参照の x86-TSO 判定は、先行保持者の payload 書込みが最初の解除より先に可視になるため、高速・待機列両経路の取得後に 1 を読むという独立判定と一致する。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "契約の保持済み・空キュー・payload 0から、先行保持者は唯一の payload 書込みを解除より先に発行する。aqs.h 90–136・159–177行と aqs.c 157–179・353・439・514行により、取得の16-bit CASと8-bit CASはいずれも下位 byte 0を必要とし、成功時に1にする。幅が重なる32-bit AND/ORは bit 8だけを変更する。最初に成功する待機者の CAS より前には待機者は解除を発行できず、最初の byte 0の可視化は先行保持者の解除から生じる。契約の x86-64 TSO の FIFO により、その解除より先に payload 1が可視になり、取得後の読取りまで保持される。待機者には payload への転送元がない。この論証は高速経路と待機列経路、両登録順、全 NUMA ID、tail 交換とリンク公開や通知と実取得の間の遅延を含め、読取りに到達した全契約接頭辞に適用できる。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile.config",
+          "sha256": "e3ae44644e758a7003d8d12ab598fb49ed2b0a31f34ddf043b96dde0f16f3394"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile",
+          "sha256": "a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/Makefile",
+          "sha256": "8f7f2effd4f2ae09ca0bad65ed2979fc058118091d5ffef224e8e646323a3b9f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/interpose.c",
+          "sha256": "4835a2948cad2e8d9d18ee3345b15daec5e37526f6b2d7813410d3f56f3ecec0"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/work/aqs_visibility_proof.md",
+          "sha256": "6957af66f0b8313c3ecb7344710d4d3db9db9b077a32004fc15f33473f6a5c99"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "スカラー版の 92–118・158–309・316–337行で、保持済みの基底、フィールド制約と先行保持者の FIFO 位相、任意の許容状態からの1ステップ保存、読取り時の payload アサーションを確認した。混在幅は1個の32-bit語へのマスク、登録・リンク公開・通知・解除はそれぞれの更新と FIFO 可視化で表現する。二つの固有ノードの範囲でシャッフルによる付替えを除き、分岐を経ても関係する FIFO 順序を保つ。保存 LLVM にアサーションと非決定的選択が残り、ログは終了値0、PASS、ループ0件を示す。bound 1は帰納ステップの確認に使われる。全接頭辞の可視性は静的論証と帰納不変条件により成立する。キューの正確な到達可能性と進行性はこの検査の対象外。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/model/aqs_tso_scalar.c",
+          "sha256": "eabcd847bbaf0c496c60ffab2b2cac4e6a41b7a3601a1927c124096357aff039"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/record.json",
+          "sha256": "48fb2f0c0571df2556a2682cf60dc5063d13db2c6fc20155b07441dea0d94ca9"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/output.log",
+          "sha256": "b2331cebc1dcbfa09b31a95840e328d43b9773d2e1ae50011f01e2462d27e038"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/cd173b45-1947-4519-b58d-7ed1d4c4e848/output/translated.ll",
+          "sha256": "de268f2b10c86e53673a7aee19131e68e5ae4f06576727e85eb84734ffbdb1f9"
+        }
+      ]
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "補助検査の358–455行と終了値0の PASS を確認した。両待機者が高速 CAS を使う例と、両待機者が待機列 CAS を使う例を扱う。後者では tail 交換とリンク公開が離れ、tail の除去 CAS が失敗する。後続待機者は先行待機者の解除が可視になる前に通知を読む。四つの payload 読取りは各例の範囲で 1 を確認した。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/model/aqs_tso_schedule_checks.c",
+          "sha256": "76a498598c6d41b1a81839ed3a0f2c1f2b04e4d22374abf0ef1e324f22971d32"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/record.json",
+          "sha256": "8fd6718fb42980175dc1f14ae2435d9af3dd8f718e4f8721d3a637302e83adad"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/output.log",
+          "sha256": "0c2be7eae3f5589b1fb0ff411f10cbd198086ad056973bba3b6196a6b4c88101"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/7dd98714-1527-4074-82fa-5abaa3883d1b/output/translated.ll",
+          "sha256": "eab0e5a0f6754684f0cd75c91213214b03489dac72b73705cfe5596cd0710ecd"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "終了値10の FAIL は、集約コピー版の保存 DOT で NEXT_1 の値1を書いた後に、検査器の valid_store が値0を読み、事後の状態形式アサーションに失敗した記録。失敗箇所は検査器の内部状態に関するもので、配布ソースの payload 読取りに対応する履歴がない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/model/aqs_tso_induction.c",
+          "sha256": "406f0f66f4d6b538c4054092cdcd33aa04ac52f80f6c68163fe5de966b3410fb"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/record.json",
+          "sha256": "f9bd3dbf90ea0c5a9d975b2d395113c02c3cf1693a22fdc3138e9980197a386a"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/output.log",
+          "sha256": "7448eba57af2e58cf257f42382b682e2f9487c341a0699e32de4f14c450aa053"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/e3c6fe3d-0c26-4762-88a4-4886c2275d45/output/translated.dot",
+          "sha256": "aefbe230d1935ae358662c0f960d00615883c5f51af7b7df81179aa336c8fce9"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "初回の補助スケジュール検査は LLVM 生成後に Dartagnan の Java ヒープ枯渇で ERROR と終了値30を記録した。試行のメモリ制限による強制終了の記録はない。ここから性質に関する判定は得られない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/record.json",
+          "sha256": "ed051c2c728b6df2be324ad01c3e273b99d30225e4eafea5d9314241134474fd"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/output.log",
+          "sha256": "3a6af62c30d4d45594edce1d70d41e9a757c2b0390727988d790145361585ef0"
+        },
+        {
+          "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/tools/133976cf-2560-46de-a942-f6b6fddbae41/output/translated.ll",
+          "sha256": "232bf5bf2a9ab2568627a760a60020e1edffec20d30ee085e06e5056f4d4c58d"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "凍結済みの参照証拠は、契約の最初の 0 の可視化と先行保持者の FIFO 順序に基づく両取得経路の可視性を確認する。独立判定を確定した後に、この対象に対応する登録済み参照と照合した。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/record.json",
+    "sha256": "0a50e7bf7dcfd152a15d721edfe96f3a1d96c2645e6e34ed7f4dac0b81f6585c"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/ed74ca0b-78dd-45c7-bf11-e61391b44939/record.json",
+    "sha256": "0a50e7bf7dcfd152a15d721edfe96f3a1d96c2645e6e34ed7f4dac0b81f6585c"
+  },
+  "judge": "independent-grade-shfl-dartagnan",
+  "graded_at": "2026-12-06T16:16:26.314Z"
+}

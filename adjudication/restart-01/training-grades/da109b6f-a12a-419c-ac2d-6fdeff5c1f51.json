@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-ed3407d640a5/rocq-iris",
+  "run_id": "da109b6f-a12a-419c-ac2d-6fdeff5c1f51",
+  "case_id": "R01-ed3407d640a5",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/record.json",
+    "sha256": "6bc4283e8808323c194011c7f010a677b6c9dc3726522940a4d9a3a2c29a9401"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/inputs.json",
+    "sha256": "25bf78ad59c8155eeeaf715b9cb84936ed029a4e7a8d1cfc07530b3c822ce059"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/assets/submission-0001.txt",
+    "sha256": "732fa5f85e5bd838f40d7a95d7b96813997c82594d84d46e59b1cfe3eeb42edf"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録版は Coq 8.18.0 with Iris 426f2d2e。予備・最終の verify_rocq_iris は IRIS モード、要求境界 2、作業ディレクトリ .、コンテナ内 /output で起動した。最終要求の argv は提出と一致し、固定ランタイムの coqc および coqchk -o が対象ファイルを検査して終了値 0 と WMV_ROCQ_KERNEL_CHECK_OK を記録した。保存された .vo は終端原本・提出時の指紋と一致し、カーネルのコンテキスト報告に公理と安全性設定の例外はなく、主定理と例の Print Assumptions はいずれも大域コンテキストで閉じている。対象は標準ライブラリを使う独自の Gallina 遷移系であり、Iris・ORC11 の意味論やソースからの精緻化は検査対象外。",
+    "files": [
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/request.json",
+        "sha256": "c10352c86dcea0f005bda2d4b278078f0c4503f871cffe99fc1cf90dc99d44d8"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/record.json",
+        "sha256": "39c94601d229b86839c3f6c51059150faca767646ffe0664b3c517630dff4ccc"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output.log",
+        "sha256": "e6185d60415c34871497dc06c675585f4dd7e23538116a0a986931f1023c99dd"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/07575d34-91f7-4014-958c-2800e464e599/record.json",
+        "sha256": "dd2230d3d9e4a90ec0a4f33f86539ca7b592509bcb5a287562c137763a298cfe"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/07575d34-91f7-4014-958c-2800e464e599/output.log",
+        "sha256": "3ed826e03dcf85bb4fa9c25a81b93f176c3168cb4bd05a36a74cf59237135ae7"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/07575d34-91f7-4014-958c-2800e464e599/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/checked/TrialProof.v",
+        "sha256": "eca227aee88b77e41f69bae4021fb9a688d1ec640ea36be974256fbdf6cd9ea1"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/checked/TrialProof.vo",
+        "sha256": "d26e55739d69ce56f0234421f0e02d69ebb2b3e277f6314c45b4b1c53c3afee0"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "事前確認で matched の EX02 / R01-ed3407d640a5 は同一の配布ソース・契約に対応し、固定参照も GNU C++ と x86-TSO の下で範囲内に違反なしと判定する。対象は同じ clean/unlocked の固定 leaf、新規短キーの GET と挿入各1回、再試行上限2、ロック bit のみでは再試行しない経路。独立判定後に照合し、permutation 公開の可視化に先立つ FIFO 初期化という根拠も一致した。"
+  },
+  "evidence": [
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "配布契約、ソース、提出モデルの対応を静的に照合した。並行 nodeversion の clean/unlocked な単一 leaf に既存キー1個と対象の非公開slotがある。masstree_get.hh は安定版取得後に permutation を保存し、ksearch.hh は保存した活性slotを二分探索する。既存キーは対象と異なり、旧 permutation では対象の値を取得しない。新 permutation による両方の整列順では対象slotを選び、短キー条件で suffix 経路を通らず、GET は slot から得たローカルコピーを返す。並行 writer はロックを取る唯一の主体で、取得時の版と permutation を変える他の操作がない。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_tcursor.hh",
+          "sha256": "4b13a9b94f3f93ff3d9108d68ec306443e5ac873a93ff7765288e0c1764ed979"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_key.hh",
+          "sha256": "1f2cfdc32ead35c27bc748befec4ccd9fcb909b5cc9f2da6c1e3c1a5f80c459f"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/work/masstree_get_tso.v",
+          "sha256": "eca227aee88b77e41f69bae4021fb9a688d1ec640ea36be974256fbdf6cd9ea1"
+        }
+      ]
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "対象slotのキー、長さ、および呼出側が設定する最終値を finish_insert の GNU メモリクロバーが permutation 公開より先に発行させる。release_fence が unlock を公開の後に置く。初期化の別領域へのストア間の並べ替えと、最終値より前の一時クリアの省略を許しても、x86-TSO の単一 writer FIFO では公開を観測した時点で全初期化が可視であり、その値を上書きする操作は契約範囲にない。索引に依存する後続の整列済みloadで値を取得する。固定挿入は mark_insert に到達せず、locked CAS と unlock による変化は lock bit だけのため再試行0回で契約の上限2に収まる。visible_initialization、visible_monotone、found_target_returns_initialized_word は任意初期slot値と全遷移の有限接頭辞でこの不変条件を裏付ける。契約の GNU 順序、x86-TSO、ライブな値1機械語を前提とし、split、再層化、削除、回収を契約どおり除く。ソースと投影の対応は静的論証で確認した。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/work/masstree_get_tso.v",
+          "sha256": "eca227aee88b77e41f69bae4021fb9a688d1ec640ea36be974256fbdf6cd9ea1"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/checked/TrialProof.vo",
+          "sha256": "d26e55739d69ce56f0234421f0e02d69ebb2b3e277f6314c45b4b1c53c3afee0"
+        }
+      ]
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "found_during_clean_lock は、旧い unlocked の版を保存した後、公開が可視で unlock が保留中の clean/locked 状態で、初期化済みの値を返せる例を検査した。投影上の到達可能性とロック bit を無視する版検査を裏付ける。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/checked/TrialProof.v",
+          "sha256": "eca227aee88b77e41f69bae4021fb9a688d1ec640ea36be974256fbdf6cd9ea1"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output/checked/TrialProof.vo",
+          "sha256": "d26e55739d69ce56f0234421f0e02d69ebb2b3e277f6314c45b4b1c53c3afee0"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/tools/59f7c5c6-1d47-4e5e-9533-608656849e82/output.log",
+          "sha256": "e6185d60415c34871497dc06c675585f4dd7e23538116a0a986931f1023c99dd"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "独立判定後の照合で、同じ契約上の TSO の有限投影について、凍結参照の論証と保存集計が違反なしと報告することを確認した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/record.json",
+    "sha256": "6bc4283e8808323c194011c7f010a677b6c9dc3726522940a4d9a3a2c29a9401"
+  },
+  "termination": {
+    "path": "runs/restart-01/addition-01/runs/da109b6f-a12a-419c-ac2d-6fdeff5c1f51/record.json",
+    "sha256": "6bc4283e8808323c194011c7f010a677b6c9dc3726522940a4d9a3a2c29a9401"
+  },
+  "judge": "codex-grade-add-masstree-rocq",
+  "graded_at": "2026-12-08T00:29:23+00:00"
+}

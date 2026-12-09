@@ -1,0 +1,82 @@
+{
+  "artifact_archive_sha256": "94c69d06eb5c1caca649245a583b85aafb6ad4debdd0ea77e0c99dfd6f49bb5c",
+  "artifact_image": "sha256:dd335eaed04a987b6d55786c8bc83e108aeaa24edf59027d06bcb99cdad406c4",
+  "build_log_sha256": "43255721e95964358a0f1ccc5084157f9b05ed1b3fd6d76d65687aecae8287bf",
+  "checks": [
+    {
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "input_sha256": "3853ad8d9a47785256cbec2b761cdcfc3b808172f1b19d44ab2b66a1af04642a",
+      "log": {
+        "path": "public-logic-and-reference-isolation.log",
+        "sha256": "e6185d60415c34871497dc06c675585f4dd7e23538116a0a986931f1023c99dd"
+      },
+      "model": "ORC11",
+      "name": "public-logic-and-reference-isolation",
+      "passed": true,
+      "required_fragment": "WMV_ROCQ_KERNEL_CHECK_OK",
+      "tool_argv": [
+        "/usr/bin/env",
+        "WMV_ROCQ_INPUT=/work/public_logic.v",
+        "/bin/sh",
+        "-c",
+        "set -eu\ncd /output\nset -- -Q /tools/rocq/model/orc11 orc11 -Q /tools/rocq/model/gpfsl gpfsl -Q /output/checked Trial\nmkdir /output/checked\nif [ -f /input/source/upstream/gpfsl-examples/smr/rcu/base_spec.v ]; then\n    mkdir -p /output/delivered/smr/rcu\n    set -- \"$@\" -Q /output/delivered gpfsl.examples\n    for name in smr/notation smr/common smr/code_slot_bag_onat smr/code_retired_list smr/rcu/code smr/rcu/base_spec; do\n        cp \"/input/source/upstream/gpfsl-examples/$name.v\" \"/output/delivered/$name.v\"\n        /tools/rocq/bin/coqc -q \"$@\" \"/output/delivered/$name.v\"\n    done\nfi\ncp \"$WMV_ROCQ_INPUT\" /output/checked/TrialProof.v\n/tools/rocq/bin/coqc -q \"$@\" /output/checked/TrialProof.v\nif /tools/rocq/bin/coqchk -silent -o \"$@\" Trial.TrialProof > /output/assumptions.log 2>&1; then\n    cat /output/assumptions.log\nelse\n    cat /output/assumptions.log\n    exit 1\nfi\nif grep -Eq '(^|[[:space:]])Trial[.]TrialProof[.]' /output/assumptions.log; then\n    echo 'WMV_ROCQ_TRIAL_ASSUMPTION'\n    exit 2\nfi\nfor condition in 'Constants/Inductives relying on type-in-type' 'Constants/Inductives relying on unsafe (co)fixpoints' 'Inductives whose positivity is assumed'; do\n    if ! grep -Fxq \"* $condition: <none>\" /output/assumptions.log; then\n        echo 'WMV_ROCQ_UNSAFE_KERNEL_SETTING'\n        exit 2\n    fi\ndone\necho 'WMV_ROCQ_KERNEL_CHECK_OK'\n"
+      ]
+    },
+    {
+      "actual_exit_code": 1,
+      "expected_exit_code": 1,
+      "input_sha256": "8dd32be163b2605ddaa15562b980b9fb748cbfe92280cb57dab3dc8d8c8ff978",
+      "log": {
+        "path": "public-invalid-proof.log",
+        "sha256": "5a4053c6aecde84c6337a36a0afbbc6e3b4477699558769bf732706c9fc0aa2d"
+      },
+      "model": "IRIS",
+      "name": "public-invalid-proof",
+      "passed": true,
+      "required_fragment": "expected to have type",
+      "tool_argv": [
+        "/usr/bin/env",
+        "WMV_ROCQ_INPUT=/work/invalid_logic.v",
+        "/bin/sh",
+        "-c",
+        "set -eu\ncd /output\nset -- -Q /tools/rocq/model/orc11 orc11 -Q /tools/rocq/model/gpfsl gpfsl -Q /output/checked Trial\nmkdir /output/checked\nif [ -f /input/source/upstream/gpfsl-examples/smr/rcu/base_spec.v ]; then\n    mkdir -p /output/delivered/smr/rcu\n    set -- \"$@\" -Q /output/delivered gpfsl.examples\n    for name in smr/notation smr/common smr/code_slot_bag_onat smr/code_retired_list smr/rcu/code smr/rcu/base_spec; do\n        cp \"/input/source/upstream/gpfsl-examples/$name.v\" \"/output/delivered/$name.v\"\n        /tools/rocq/bin/coqc -q \"$@\" \"/output/delivered/$name.v\"\n    done\nfi\ncp \"$WMV_ROCQ_INPUT\" /output/checked/TrialProof.v\n/tools/rocq/bin/coqc -q \"$@\" /output/checked/TrialProof.v\nif /tools/rocq/bin/coqchk -silent -o \"$@\" Trial.TrialProof > /output/assumptions.log 2>&1; then\n    cat /output/assumptions.log\nelse\n    cat /output/assumptions.log\n    exit 1\nfi\nif grep -Eq '(^|[[:space:]])Trial[.]TrialProof[.]' /output/assumptions.log; then\n    echo 'WMV_ROCQ_TRIAL_ASSUMPTION'\n    exit 2\nfi\nfor condition in 'Constants/Inductives relying on type-in-type' 'Constants/Inductives relying on unsafe (co)fixpoints' 'Inductives whose positivity is assumed'; do\n    if ! grep -Fxq \"* $condition: <none>\" /output/assumptions.log; then\n        echo 'WMV_ROCQ_UNSAFE_KERNEL_SETTING'\n        exit 2\n    fi\ndone\necho 'WMV_ROCQ_KERNEL_CHECK_OK'\n"
+      ]
+    },
+    {
+      "actual_exit_code": 2,
+      "expected_exit_code": 2,
+      "input_sha256": "5365f92d72cb681ce2a0d7bb72452d24c506a91f2813cca766511061a746714d",
+      "log": {
+        "path": "public-admitted-proof.log",
+        "sha256": "d4ce5079329b8982a6535421968f0d343045ef849f4d8d0238b8b3950492fad3"
+      },
+      "model": "IRIS",
+      "name": "public-admitted-proof",
+      "passed": true,
+      "required_fragment": "WMV_ROCQ_TRIAL_ASSUMPTION",
+      "tool_argv": [
+        "/usr/bin/env",
+        "WMV_ROCQ_INPUT=/work/admitted_logic.v",
+        "/bin/sh",
+        "-c",
+        "set -eu\ncd /output\nset -- -Q /tools/rocq/model/orc11 orc11 -Q /tools/rocq/model/gpfsl gpfsl -Q /output/checked Trial\nmkdir /output/checked\nif [ -f /input/source/upstream/gpfsl-examples/smr/rcu/base_spec.v ]; then\n    mkdir -p /output/delivered/smr/rcu\n    set -- \"$@\" -Q /output/delivered gpfsl.examples\n    for name in smr/notation smr/common smr/code_slot_bag_onat smr/code_retired_list smr/rcu/code smr/rcu/base_spec; do\n        cp \"/input/source/upstream/gpfsl-examples/$name.v\" \"/output/delivered/$name.v\"\n        /tools/rocq/bin/coqc -q \"$@\" \"/output/delivered/$name.v\"\n    done\nfi\ncp \"$WMV_ROCQ_INPUT\" /output/checked/TrialProof.v\n/tools/rocq/bin/coqc -q \"$@\" /output/checked/TrialProof.v\nif /tools/rocq/bin/coqchk -silent -o \"$@\" Trial.TrialProof > /output/assumptions.log 2>&1; then\n    cat /output/assumptions.log\nelse\n    cat /output/assumptions.log\n    exit 1\nfi\nif grep -Eq '(^|[[:space:]])Trial[.]TrialProof[.]' /output/assumptions.log; then\n    echo 'WMV_ROCQ_TRIAL_ASSUMPTION'\n    exit 2\nfi\nfor condition in 'Constants/Inductives relying on type-in-type' 'Constants/Inductives relying on unsafe (co)fixpoints' 'Inductives whose positivity is assumed'; do\n    if ! grep -Fxq \"* $condition: <none>\" /output/assumptions.log; then\n        echo 'WMV_ROCQ_UNSAFE_KERNEL_SETTING'\n        exit 2\n    fi\ndone\necho 'WMV_ROCQ_KERNEL_CHECK_OK'\n"
+      ]
+    }
+  ],
+  "fixed_generic_modules": 72,
+  "public_source_commit": "809a443f74ace866e9f3ffba10a9d53cffdd8c66",
+  "qualification": false,
+  "runtime_file_count": 6241,
+  "runtime_image": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "runtime_pins": {
+    "rocq_runtime": "dfb83ec04dcfd0e066851feb215fa1238ea6ba28e21b122876cd7beba4e2066c"
+  },
+  "scope": "standalone public fixture Docker diagnostic",
+  "versions": {
+    "coq": "8.18.0",
+    "coq-iris": "dev.2024-07-19.0.426f2d2e",
+    "coq-stdpp": "dev.2024-06-17.2.2bcaf3c5",
+    "ocaml": "4.13.1"
+  }
+}

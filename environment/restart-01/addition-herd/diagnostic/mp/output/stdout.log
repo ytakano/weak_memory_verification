@@ -1,0 +1,13 @@
+Test herd-public-release-acquire Allowed
+States 3
+1:r0=0; 1:r1=0;
+1:r0=0; 1:r1=1;
+1:r0=1; 1:r1=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:r0=1 /\ 1:r1=0)
+Observation herd-public-release-acquire Never 0 3
+Time herd-public-release-acquire 0.00
+Hash=c2a1b9afc18f255e5d165176f732aadb
+

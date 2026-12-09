@@ -1,0 +1,154 @@
+{
+  "generation": "restart-01",
+  "stage": "pre_evaluation",
+  "status": "frozen",
+  "snapshot_commit": "a7f90dc1794ac58ce0a09a11c5682408acc8a701",
+  "scope": "配布用に抽出したモデルの契約と有限境界に対する既存の参照判定。今後のソース起点の試行結果とは別に保管する。",
+  "targets_by_split": {
+    "training": [
+      "OS01",
+      "OS02",
+      "OS04",
+      "OS07",
+      "EX01",
+      "EX02",
+      "EX05"
+    ],
+    "test": [
+      "OS03",
+      "OS05",
+      "OS06",
+      "EX03",
+      "EX04",
+      "EX06",
+      "snmalloc",
+      "wCQ"
+    ]
+  },
+  "coverage": {
+    "targets": 15,
+    "case_slots": 30,
+    "accepted_reference_inputs": 27,
+    "verified_input_files": 74,
+    "verified_reference_evidence_files": 27
+  },
+  "reference_model": {
+    "violation": {
+      "count": 11,
+      "case_ids": [
+        "R01-0dca900c77a5",
+        "R01-1b87cd2e51b1",
+        "R01-38023f368619",
+        "R01-3a179ed6ed5d",
+        "R01-69fc33c65613",
+        "R01-7f10424812bd",
+        "R01-8be1278ea50c",
+        "R01-d8d4cd90e8b0",
+        "R01-f4d144611875",
+        "R01-f690c1031041",
+        "R01-ff4461421acc"
+      ]
+    },
+    "bounded_no_violation": {
+      "count": 14,
+      "case_ids": [
+        "R01-0d3f8f370b97",
+        "R01-106ed64d97b6",
+        "R01-44dc5c423337",
+        "R01-5b25ba7be145",
+        "R01-5e689dd08098",
+        "R01-7b9241297fac",
+        "R01-8085ec0a2929",
+        "R01-9b404dcadd0a",
+        "R01-9e6d1c179698",
+        "R01-b6eed67444b1",
+        "R01-cd46f75e18b6",
+        "R01-ed3407d640a5",
+        "R01-f50365ecee06",
+        "R01-ff0358919d7f"
+      ]
+    },
+    "unresolved": {
+      "count": 2,
+      "case_ids": [
+        "R01-45adeff04b28",
+        "R01-4dba891c965e"
+      ]
+    }
+  },
+  "sc_control": {
+    "violation": {
+      "count": 5,
+      "case_ids": [
+        "R01-1b87cd2e51b1",
+        "R01-d8d4cd90e8b0",
+        "R01-f4d144611875",
+        "R01-f690c1031041",
+        "R01-ff4461421acc"
+      ]
+    },
+    "bounded_no_violation": {
+      "count": 20,
+      "case_ids": [
+        "R01-0d3f8f370b97",
+        "R01-0dca900c77a5",
+        "R01-106ed64d97b6",
+        "R01-38023f368619",
+        "R01-3a179ed6ed5d",
+        "R01-44dc5c423337",
+        "R01-5b25ba7be145",
+        "R01-5e689dd08098",
+        "R01-69fc33c65613",
+        "R01-7b9241297fac",
+        "R01-7f10424812bd",
+        "R01-8085ec0a2929",
+        "R01-8be1278ea50c",
+        "R01-9b404dcadd0a",
+        "R01-9e6d1c179698",
+        "R01-b6eed67444b1",
+        "R01-cd46f75e18b6",
+        "R01-ed3407d640a5",
+        "R01-f50365ecee06",
+        "R01-ff0358919d7f"
+      ]
+    },
+    "unresolved": {
+      "count": 2,
+      "case_ids": [
+        "R01-45adeff04b28",
+        "R01-4dba891c965e"
+      ]
+    }
+  },
+  "unprepared_case_slots": {
+    "R01-6457d0ab8058": {
+      "target": "EX01",
+      "status": "弱化不適用"
+    },
+    "R01-9d4fa33b7fd2": {
+      "target": "EX06",
+      "status": "弱化不適用"
+    },
+    "R01-d97a2fa49128": {
+      "target": "OS05",
+      "status": "未作成・弱化条件未確定"
+    }
+  },
+  "snapshot_files_sha256": {
+    "protocol/restart-01/cases.md": "3e78ad8be22d7f5d30b48a2de82dfdbf85638f719a30446091be4a199adcdfe0",
+    "adjudication/restart-01/reference-review.md": "84539a513920aac91dd020c83aed9f874ae122f00e6c7466aaffdbb35adaefbc",
+    "protocol/restart-01/targets.md": "55ac5a7d366b1bc4d685495be34c700da10b6020d49b662e14230c8db51e80b7",
+    "protocol/restart-01/families-and-split.md": "a6be711662231daaa7d5fa6ef0d15172e43f4cb589676b76e7d702785c52909a",
+    "protocol/restart-01/family-review.md": "ccf21946d9b30aff54e4615c7f96923ba75134b9ffef922cd1941792392c8936",
+    "protocol/restart-01/case-authoring-os.md": "a0538736a086cde1d6ea9e2e08cf4956ff4feee8be397af8c49057aad94514db",
+    "protocol/restart-01/case-authoring-ex.md": "3f95b16e53fb977ac35f49c66e907bac35edba8f3e77a12d82ee185ec0060066",
+    "protocol/restart-01/source-review-os.md": "5122eba175550ee3c9e61f136a833b16fb4e8db4877a4e9cd35f157ff49b3e85",
+    "protocol/restart-01/source-review-ex.md": "f1184c4225b86027805066a679ed15109501ff226af14352ee68e4a75e0ce243"
+  },
+  "snapshot_git_trees": {
+    "benchmark/public/restart-01": "cee01179113d70fdbc46f9d6e1449968759087b6",
+    "benchmark/sealed/restart-01": "9c827c758652c0dbac20640e1d690488148aafa5",
+    "adjudication/restart-01/reference-cases": "d810adf4987952847f0f054699e021c1e7c923e0",
+    "adjudication/restart-01/wcq-recheck": "531d7a5e8f329f1ab9b787f8b6c27f7bd6820337"
+  }
+}

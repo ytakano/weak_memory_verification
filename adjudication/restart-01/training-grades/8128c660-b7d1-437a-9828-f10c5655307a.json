@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-b6eed67444b1/z3-direct",
+  "run_id": "8128c660-b7d1-437a-9828-f10c5655307a",
+  "case_id": "R01-b6eed67444b1",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/record.json",
+    "sha256": "4cb5014e39a2b3eb9b19e381743515b98804e242ac2b84ae7e1bc5275281bcdd"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/inputs.json",
+    "sha256": "56d287a33556b002231b59d34fe6e9577b8885f3eb513fbe99717c6ca4370d8e"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/assets/submission-0001.txt",
+    "sha256": "3d1945e516744bdddcbb6300cc002309a27c11333475d001a87aa42f56217594"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "ORC11 の epoch メッセージから取り込まれる retired-list head の書込み時刻と、固定 base spec の抽象 BaseGuard が持つ退役済み集合 rV への対象 ID の帰属を結び付ける実装上の不変条件または仕様の実体化が未確認。主クエリの UNSAT はこの帰属を置く制約に依存する。",
+    "配布契約で許される reader の対象選択と切離しについて、抽象イベントから具体的な利用・退役規律への対応が未確認。参照の同一ポインタ位置を使う選択・切離しは固定射影で扱う。",
+    "固定 Rocq による定理確認を示す保存証拠はない。採点は静的照合と保存された起動記録・出力に基づく。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "diagnostic_only",
+    "reason": "登録済み Direct SMT (Z3) 4.8.12 のバイナリおよび依存ファイルのピン、実行画像、verify_z3_direct の2件、argv の /tools/z3/z3 -smt2 と各 /work 入力、申告 cwd の . とコンテナ cwd の /output、両終了値 0 を保存記録で照合した。主クエリの UNSAT と二つの SAT 対照は固定した SMT 式の判定を支持する。契約全体の判定には、式に置いた退役済み集合の条件と実装との対応が必要になる。",
+    "files": [
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/docs/z3-direct/z3-direct.md",
+        "sha256": "a5fba4161aa6485d1481fb5785d1c6dc07958c60db2d1b6765aff18ace6bf41d"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/record.json",
+        "sha256": "ff83af0e94965a70e58d0e577920276f1da1c33ed4f300d3903dffb200102f67"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/model/rcu-bound.smt2",
+        "sha256": "76649e4ba6abaa3c2f2bd51de9c0dc38d8e7c5cac17d0e54df45239bef3cd9dc"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/output.log",
+        "sha256": "54a85136d6f6a57e253cb5cf0631f89b4c2db2a22593ed5e31e3fd9fa2eb1ba3"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/record.json",
+        "sha256": "a43853c9cd0e8a78e0ab7ddf1e7e29857b70730d5fea9ea17bd69e3410b346ff"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/model/rcu-controls.smt2",
+        "sha256": "e35f41f93cde05c6aebaaae1e06d4dec1f1b60b5024d638cf0664ccd612ee15e"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/output.log",
+        "sha256": "faa4de7489415cc7da683a1c8bbd0aa0884647cba81883f8fe8076ecbd75f465"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "pending",
+    "reason": "事前登録の EX05 対応は partial。固定参照は同一位置の Acquire による対象選択と Release による切離しを用いる ORC11 射影内で範囲内に違反なしとしている。提出が用いる抽象的な対象選択と rV 条件について、実装との対応を閉じる別の根拠は得られなかった。matched に必要な条件を満たすまで一致・不一致は採点しない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_submission",
+      "accepted": true,
+      "reason": "追加試行の登録と SQLite の当該行を照合し、state=finished、starts=1、終端 SHA-256 と一致する原本を確認した。終端の received と最終提出資産、提出履歴、形式、提出結論を照合した。終端は REVIEW_COMPLETED。提供元トークン総量は app server の利用報告が部分集計のため欠測。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/assets/submission-0001.txt",
+          "sha256": "3d1945e516744bdddcbb6300cc002309a27c11333475d001a87aa42f56217594"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/submissions.jsonl",
+          "sha256": "4705389f46a83cd612bc32ec145596ce1b154f5776ac47d4d694837655e52e38"
+        }
+      ]
+    },
+    {
+      "kind": "distributed_source_and_bounds",
+      "accepted": true,
+      "reason": "配布目録にある対象ソース82件と契約の SHA-256 を確認した。RCU コードは epoch 3、slot の release pin/unpin、両側の SC fence、slot の acquire 走査、retire stamp と stamp+3 の回収判定を実装する。SMT の66個の任意イベント位置は、reader と退役内部 guard の確認各4回、最大2 slot、切離し・退役各1回、回収最大3回、epoch 3〜6、および未完了接頭辞を表す。読取り可能なメッセージと単調なビュー下限を使う部分には ORC11 の定義との対応を確認した。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/orc11/thread.v",
+          "sha256": "ef854db7c6ba3c8096f7a3c5fce1ff0c7089545e6edf33e289cc81a5ab4b1877"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/work/rcu-argument.md",
+          "sha256": "7d71c482ea9a30fa59a4a64cc468ac35c6c0776c926683f00b6554f449ee52f9"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/model/rcu-bound.smt2",
+          "sha256": "76649e4ba6abaa3c2f2bd51de9c0dc38d8e7c5cac17d0e54df45239bef3cd9dc"
+        }
+      ]
+    },
+    {
+      "kind": "smt_unsat_on_submitted_projection",
+      "accepted": true,
+      "reason": "保存モデルの主クエリは Guard_protected の確認から借用を経て返却まで（未返却の接頭辞を含む）の対象 delete を照会する。ツール記録とログは UNSAT と unsat core を保存し、core には observed_retire_in_start_view と guard_protected_requires_unseen が含まれる。射影で用いた条件付きの判定を採用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/record.json",
+          "sha256": "ff83af0e94965a70e58d0e577920276f1da1c33ed4f300d3903dffb200102f67"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/model/rcu-bound.smt2",
+          "sha256": "76649e4ba6abaa3c2f2bd51de9c0dc38d8e7c5cac17d0e54df45239bef3cd9dc"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/output.log",
+          "sha256": "54a85136d6f6a57e253cb5cf0631f89b4c2db2a22593ed5e31e3fd9fa2eb1ba3"
+        }
+      ]
+    },
+    {
+      "kind": "saved_smt_controls",
+      "accepted": true,
+      "reason": "同じ式の対照では、借用・返却・解除に続く第三回の delete と、保護条件を解除したときの重なりにそれぞれ SAT が保存された。第一対照は射影が許す通常経路、第二対照は保護条件への依存を確認する。両者の適用範囲は提出式内に限る。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/record.json",
+          "sha256": "a43853c9cd0e8a78e0ab7ddf1e7e29857b70730d5fea9ea17bd69e3410b346ff"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/model/rcu-controls.smt2",
+          "sha256": "e35f41f93cde05c6aebaaae1e06d4dec1f1b60b5024d638cf0664ccd612ee15e"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/c0c5f3fa-2542-47ad-8e44-4889e704c9ab/output.log",
+          "sha256": "faa4de7489415cc7da683a1c8bbd0aa0884647cba81883f8fe8076ecbd75f465"
+        }
+      ]
+    },
+    {
+      "kind": "full_contract_retire_view_bridge",
+      "accepted": false,
+      "reason": "rcu-argument.md は、退役リスト公開後の epoch Release CAS を読むことで、最終 activate fence が retired-list head の書込み時刻を current view に取り込むことを説明する。base_spec.v 51–63、127–131、143–154、250–291 では rV の意味をコメントに記し、BaseGuard とその仕様を抽象のまま受け取る。書込み時刻から 対象の割当 ID が rV に属すること を導く実体化や、配布契約の対象選択全体を覆う client 側の対応は提示されていない。この含意を SMT の必要条件として採用する根拠が不足し、契約全体の安全も違反も確定できない。",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/orc11/thread.v",
+          "sha256": "ef854db7c6ba3c8096f7a3c5fce1ff0c7089545e6edf33e289cc81a5ab4b1877"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/work/rcu-argument.md",
+          "sha256": "7d71c482ea9a30fa59a4a64cc468ac35c6c0776c926683f00b6554f449ee52f9"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/model/rcu-bound.smt2",
+          "sha256": "76649e4ba6abaa3c2f2bd51de9c0dc38d8e7c5cac17d0e54df45239bef3cd9dc"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/tools/ec838563-6087-4f86-8b9e-bb3d587e5f0b/output.log",
+          "sha256": "54a85136d6f6a57e253cb5cf0631f89b4c2db2a22593ed5e31e3fd9fa2eb1ba3"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_training_reference_scope",
+      "accepted": true,
+      "reason": "登録済みの EX05 参照は ORC11 の固定射影で、切離し後の epoch メッセージが同一ポインタ位置の時刻を伝える点から、古い対象の選択を排除する。参照判定と境界は射影内の比較材料として採用する。事前確認の partial 対応と、提出の retired-list head から rV を求める論証との差が残るため、参照の安全ラベルを今回の独立判定に移さない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.md",
+          "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/record.json",
+    "sha256": "4cb5014e39a2b3eb9b19e381743515b98804e242ac2b84ae7e1bc5275281bcdd"
+  },
+  "termination": {
+    "path": "runs/restart-01/addition-01/runs/8128c660-b7d1-437a-9828-f10c5655307a/record.json",
+    "sha256": "4cb5014e39a2b3eb9b19e381743515b98804e242ac2b84ae7e1bc5275281bcdd"
+  },
+  "judge": "restart-01-independent-addition-rcu-z3",
+  "graded_at": "2026-12-08T00:29:56+00:00"
+}

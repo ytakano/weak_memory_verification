@@ -1,0 +1,8 @@
+  1:	proc  0 (:init:) /work/violation.pml:1 (state 1)	[x = 1]
+pan:1: assertion violated (x==2) (at depth 2)
+spin: trail ends after 2 steps
+#processes 1:
+  2:	proc 0 (:init:)  /work/violation.pml:1 (state  2) (invalid end state)
+		assert((x==2))
+global vars:
+	byte   x:	1

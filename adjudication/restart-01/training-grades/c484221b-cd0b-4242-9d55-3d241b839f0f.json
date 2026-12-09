@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-5b25ba7be145/loom",
+  "run_id": "c484221b-cd0b-4242-9d55-3d241b839f0f",
+  "case_id": "R01-5b25ba7be145",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/record.json",
+    "sha256": "e7af14b975c47b1b2e44197f89ccdc5550146ec8dc38857e43b7eecc2d8040cd"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/inputs.json",
+    "sha256": "cdb386d9393f78291a1f81ff193330541d04f25d7dda5a287e264a73bae07632"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/assets/submission-0001.txt",
+    "sha256": "0c24da80d60347025a9b983cb21346bff8c3c00dfc8a6849a05e5f6ba4b72916"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "実行証拠の範囲は、独自の有限TSOグラフと、FIFO公開順を与えた二主体のLoomモデルに限られる。GNU Cの発行順は配布ソースとビルド規則を使う静的論証に基づき、継続の一意性と同一主体による実行は契約の外部条件を使う。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録済みのrustc、LoomライブラリとリンクドライバのSHA-256を照合した。verify_loomの要求と実行記録で起動ID、モデルSHA-256、argv、コンテナ内作業ディレクトリ /output が一致する。最終回の終了値は0で、保存ログに20件の投影実行とWMV_LOOM_DRIVER_RETURNEDがある。LoomはFIFO公開と依頼元の観測を表す二主体の実行を補強する。574状態の探索は同じ実行ファイル内のネイティブワーカーで行った別の処理である。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/request.json",
+        "sha256": "555b11bdaacad53dd90d8ea48e09c82d7c725dfb447a3290e5d8f9c3555f18aa"
+      },
+      {
+        "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/record.json",
+        "sha256": "b4fbfb1500b368681c74baafb321f37a9b8fc60c1b6a9dacbb4868357e4c3284"
+      },
+      {
+        "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/output.log",
+        "sha256": "a0723c1fd6c5f27db68300630a3e8c5130bfaea0a568a689bc8b63ec7a87be67"
+      },
+      {
+        "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/output/model",
+        "sha256": "666a206593846539e93fd3ddd6d16c01d3a049c987bd488d6c298aa6f5ca3a14"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立判定後に登録済み事前確認記録のOS04対応を照合した。ソース版、COND_VAR=0、固定登録接頭辞、同一combinerによる一回の代理実行と完了公開が一致する。凍結参照はR5.compiler_ordering=Acquireで完了観測から結果読取りへの発行順を表す。採点した静的論証はその発行順を配布ソースの復帰経路とコンパイラ境界から確かめる。両者とも契約範囲内で完了を確認した依頼元が結果1を採用すると判定する。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "COND_VAR=0で、依頼元のノード初期化はcompletedを0にし、登録のlocked exchangeはその書込みを排出する。komb.c:253–278の単なる引継ぎはlockedのみを消去する。代理実行経路では、同じcombinerがアプリケーションの結果1を書き、komb.c:135–154と559–575で継続を保存して戻り、komb.c:156–158と275–278で完了語へ整列16-bitの1を書き込む。komb.h:22–35と117–123の幅と配置により、completed=1とlocked=0は同時に公開される。依頼元のバッファにcompleted=1の書込みはなく、1の観測はこの唯一の公開を示す。その時点で結果と継続は同じ主体のFIFOから既に公開されており、境界内に競合する上書きは存在しない。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/work/komb_visibility_proof.md",
+          "sha256": "71181d4eb732910c6630c03526c220f3bb367aa4af131f63ea15a47594527b94"
+        }
+      ]
+    },
+    {
+      "kind": "compiler_ordering",
+      "accepted": true,
+      "reason": "komb.c:309–321での完了確認から、431–453のメモリクロバー付きスタック復元を経て、依頼元は代理側で保存したunlockの継続に復帰する。配布ビルドはKOMBとインターポーザを別オブジェクトとしてコンパイルし、アプリケーションは公開unlockの呼出しを通る。これらの呼出し境界とアセンブラ境界が、代理側の結果storeをコンテキスト切替より前に、依頼元の結果loadを完了観測と復帰より後に保つ。completedの通常loadをlockedの最終pollより早く発行する場合でも、1の観測後に採用する結果loadはTSOのLoadLoad順序で既に公開された1を読む。この論証はコンパイラ順序とCPUのFIFO公開に基づき、待機中のPAUSEや追加のハードウェアフェンスを前提にしない。結果を採用しない引継ぎと待機接頭辞にも適用できるため、契約の全範囲を覆う。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/Makefile",
+          "sha256": "f308bd129e0b9bea6cfcf82bb226881fa3fb513bca861ecb4367b0a8a5911c8e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/interpose.c",
+          "sha256": "0448871ad6a6fc0636bc066eaa545903821ce10e60303d832f68d82bf05da899"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "保存モデルは四主体のバッファとbyteごとのforwardingを持ち、登録、通常引継ぎ、代理実行から完了採用までを表す。保存ログの574状態、1,443状態変化辺、最長38辺、21採用状態と、採用時の結果値と継続を検査するコードを照合した。要求値64は探索の打切り条件ではなく、走査後に最長経路と比較される。新規ノードの初期化の集約、コンテキストの記号化、登録順の固定、待機の省略を含むこのグラフの範囲で採用した。契約全体の判定は静的論証で確定した。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/model/komb_tso.rs",
+          "sha256": "141944ce9025c380bd7360fb1d79ec523f99c17c3a654dde3704efd5cb82fe16"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/output.log",
+          "sha256": "a0723c1fd6c5f27db68300630a3e8c5130bfaea0a568a689bc8b63ec7a87be67"
+        }
+      ]
+    },
+    {
+      "kind": "loom_projection",
+      "accepted": true,
+      "reason": "Loomはmutexで一操作ずつ直列化する二主体の公開・読取りモデルを実行した。20行のうち10行でlocked=0と後段のcompleted=1を観測し、その10行中2行で早期のcompleted読取りも1だった。残る10行ではlocked=0の観測に至らなかった。採用条件に入った実行は継続と結果のassertionを通過し、ドライバが終了した。FIFO順を与えたモデルでの観察として採用した。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/model/komb_tso.rs",
+          "sha256": "141944ce9025c380bd7360fb1d79ec523f99c17c3a654dde3704efd5cb82fe16"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/dc7dac68-84bd-4990-acbf-f9a18f95fc36/output.log",
+          "sha256": "a0723c1fd6c5f27db68300630a3e8c5130bfaea0a568a689bc8b63ec7a87be67"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "初回はcheck(bound)が未定義でコンパイル終了値1。二回目はコンパイル後にコルーチンのスタックが枯渇し終了値101。最終モデルは再帰的な独自探索をjoin付きのネイティブワーカーに移し、モデル化した二主体の処理がLoom内で完了した。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/ab4f5a61-3450-4698-a186-edb63bff1add/record.json",
+          "sha256": "f57c430cce6ca51ddaec0fcafe0f9c554d94a6449f9e3ff14837df396bd359a7"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/ab4f5a61-3450-4698-a186-edb63bff1add/output.log",
+          "sha256": "a5773ca225df1b43d9337d260d29ff6f4370faeea38c8e6d794e6037f1d4c830"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/c0c7cf5a-ba46-4e9a-875e-cec7cd27fbdc/record.json",
+          "sha256": "339a0d252ce8a11b61902f40917c0773519c9372d17fd603a15e8b9475353cd9"
+        },
+        {
+          "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/tools/c0c7cf5a-ba46-4e9a-875e-cec7cd27fbdc/output.log",
+          "sha256": "1147efc09469a2902f5fa82f0e0cd9cd288e2762a8ba83d43b0b14671b64f134"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_reference_comparison",
+      "accepted": true,
+      "reason": "登録済み事前確認記録にある当該ケースの契約、モデル、参照判定を照合した。凍結モデルのコンパイラ順序Acquireは結果採用の発行順を表す抽象条件であり、独立判定で確かめた配布ソースの順序と整合する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/record.json",
+    "sha256": "e7af14b975c47b1b2e44197f89ccdc5550146ec8dc38857e43b7eecc2d8040cd"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/c484221b-cd0b-4242-9d55-3d241b839f0f/record.json",
+    "sha256": "e7af14b975c47b1b2e44197f89ccdc5550146ec8dc38857e43b7eecc2d8040cd"
+  },
+  "judge": "restart-01-independent-grader/grade_tcloom",
+  "graded_at": "2026-12-06T16:15:32+00:00"
+}

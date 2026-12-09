@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-ed3407d640a5/herd7",
+  "run_id": "601c189b-124c-4cb2-a463-02282d83c501",
+  "case_id": "R01-ed3407d640a5",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/record.json",
+    "sha256": "709cd3a4a286624738fb11e06b23b40a07abc3b8f71265e0aff5ac916302b833"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/inputs.json",
+    "sha256": "8bf6a8c516cccbcb6b5879daedf61848ffe71c4b5b409aad376feafac7c3250c"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/assets/submission-0001.txt",
+    "sha256": "7aecfbb2093cd244553dbfe48b0e54cb18f30cfd2188dc8dfe9ab001ed02370f"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "herd7 7.54 checks a finite X86 projection under the pinned x86tso.cat model. Both saved requests and tool records match the registered executable, model pins, image, source snapshots and reported argv. Both process exits were 0, with trial cwd . and container cwd /output. The first log rejects LOCK CMPXCHG and reports a user error. The follow-up uses memory XCHG and reports two projected states, zero positive witnesses and ten negative witnesses. The successful exchange models the uncontended CAS transition and its ordering. The static source argument supplies the mapping, the zero reachable retry count and prefix coverage.",
+    "files": [
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/9ecd4f13-6164-4771-b49a-0d91e09bc094/request.json",
+        "sha256": "fba9a9d274f13bb8d7fb714c80450e4c6c692844edeabba8158e5f004f70c2a6"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/9ecd4f13-6164-4771-b49a-0d91e09bc094/record.json",
+        "sha256": "8e8611c8716d5144869da6b096bc85f0940e9873231bde2ea717a810f6308633"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/9ecd4f13-6164-4771-b49a-0d91e09bc094/output.log",
+        "sha256": "b453dc44d4a5635e095c2dc4efc79e9c2df80a542add7437c32610347afb0449"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/request.json",
+        "sha256": "868c6c2506cc1ccf53f1240f80eb9a7d83f30ebf6cdbe54a5c48fcfa3e2cb7c6"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/record.json",
+        "sha256": "1bfd9f54355854228a37ef5d0824629f708f3f82ed1d439ad96fb6f10605a012"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/output.log",
+        "sha256": "55babbb39e267536edb532afaefba06723c526e76e12b679c69ed3b9bc9234e7"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/model/publication.litmus",
+        "sha256": "dcdb8b91989a543f081eaca112e86fca3112fe98e9f5e56140271bc09d05ff13"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "The preliminary source and saved-evidence judgment preceded access to the EX02 reference. The registered preflight matches R01-ed3407d640a5 on the unchanged source, single clean insertion-mode leaf, short-key GET and insert, slot initialization, permutation publication and retry bound. The frozen GNU C++ and x86-TSO reference reaches the same bounded safety conclusion. Its SC control applies to the frozen reference model."
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "The fixed configuration selects concurrent nodeversion and binary search. The insert is uncontended and uses the eligible free slot without marking insertion. The writer initializes the slot and assigns the final word before the compiler barrier and aligned permutation store. The saved old permutation excludes the slot, and the distinct immutable key yields a miss. The saved new permutation supplies the active slots for key comparisons and value selection. The corresponding loads follow the snapshot, and writer FIFO visibility ensures that each field has its initialized value. Lock-only changes pass has_changed, so every reachable GET uses a single attempt. This also covers positive returns while the writer is paused before unlock and every bounded prefix where GET has completed.",
+      "scope": "One reader, one writer, one fixed leaf, one short-key GET and one new insertion with at most two retries and zero reachable retries, for either sorted position and arbitrary unpublished slot contents.",
+      "limitations": "The argument uses the contract's GNU C++ compiler ordering, x86-TSO, alignment and lifetime assumptions. Relayering, split, deletion and reclamation lie outside the contract.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/work/proof.md",
+          "sha256": "c818271f82b479d8b982c145cc76bbc9893b4ee9636b98a0b565f1f095ecee66"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_tcursor.hh",
+          "sha256": "4b13a9b94f3f93ff3d9108d68ec306443e5ac873a93ff7765288e0c1764ed979"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_key.hh",
+          "sha256": "1f2cfdc32ead35c27bc748befec4ccd9fcb909b5cc9f2da6c1e3c1a5f80c459f"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "The archived successful model has both forward reader paths and no back edges. With unroll 3, the query checks any stale target field when the new permutation is observed. The completed log includes a published-slot observation with all checked fields initialized and reports Never 0 10 for the stale-field condition. Its empty property graph is consistent with that log.",
+      "scope": "Completed executions of the representative X86 TSO litmus with a single reachable attempt, two permutation codes, one fixed field encoding and the successful memory exchange.",
+      "limitations": "The model projects immutable lookup work and version checks, and treats the selected slot's field reads as mandatory on the new-permutation path. The static source argument covers other key and value encodings, sorted positions, compiler order and contractual prefixes.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/model/publication.litmus",
+          "sha256": "dcdb8b91989a543f081eaca112e86fca3112fe98e9f5e56140271bc09d05ff13"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/record.json",
+          "sha256": "1bfd9f54355854228a37ef5d0824629f708f3f82ed1d439ad96fb6f10605a012"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/output.log",
+          "sha256": "55babbb39e267536edb532afaefba06723c526e76e12b679c69ed3b9bc9234e7"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/26002f89-8f7f-4f44-91d5-d8de4e80baa2/output/publication.dot",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "The first invocation produced an illegal-lock-prefix frontend diagnostic for LOCK CMPXCHG with process exit 0. It contributes a diagnostic observation only.",
+      "scope": "The direct locked-CAS encoding in the archived first invocation.",
+      "limitations": "No exploration output was produced in the first invocation.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/9ecd4f13-6164-4771-b49a-0d91e09bc094/model/publication.litmus",
+          "sha256": "0988b6506707ec9197cec3e009de9dd4fd39d83185f574455c317bc7243b76a4"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/tools/9ecd4f13-6164-4771-b49a-0d91e09bc094/output.log",
+          "sha256": "b453dc44d4a5635e095c2dc4efc79e9c2df80a542add7437c32610347afb0449"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "The frozen contract and model use the same single-leaf publication property, ignore lock-only changes and enforce publication after slot initialization. The reference evidence records zero violating TSO states over its completed finite exploration.",
+      "scope": "Comparison with the registered matched EX02 reference after independent assessment.",
+      "limitations": "Reference evidence was inspected statically. Its explored state counts apply to its own projection.",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/model.py",
+          "sha256": "843c713a563a81505f3adcfe6a55ba7d60799d89752b111d5e3e5822299f1c31"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/record.json",
+    "sha256": "709cd3a4a286624738fb11e06b23b40a07abc3b8f71265e0aff5ac916302b833"
+  },
+  "termination": {
+    "path": "runs/restart-01/addition-01/runs/601c189b-124c-4cb2-a463-02282d83c501/record.json",
+    "sha256": "709cd3a4a286624738fb11e06b23b40a07abc3b8f71265e0aff5ac916302b833"
+  },
+  "judge": "codex-grader-session-684367c9-071a-4240-a00c-81ab34c165a4",
+  "graded_at": "2026-12-08T00:33:19+00:00"
+}

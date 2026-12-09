@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-0d3f8f370b97/miri-genmc",
+  "run_id": "cef56abf-aaf1-4466-8c7e-154ef30f2737",
+  "case_id": "R01-0d3f8f370b97",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/record.json",
+    "sha256": "a49956752ff8f40bf1a8d8233d9cb81840435f267a48a3018f80b9e950dc6784"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/inputs.json",
+    "sha256": "bfc43e5a31b45dedd748670ac60a9766323634f75480470fe1ef13c9c4550fda"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/assets/submission-0001.txt",
+    "sha256": "5081c716897efb864c995896ffd357ce9a979b12be90f8d22a199a17b84d7f3a"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録済みイメージと Miri 版 68f166cca24d66ff444f097e243948e5c2224c4c の実行ファイル SHA が一致した。/output から /tools/miri を GenMC モードで起動し、argv の -Zmiri-disable-weak-memory-emulation と -Zmiri-disable-stacked-borrows を照合した。終了値は 0 で、バックエンドの実行は 1 回。単一 Rust スレッド内の明示的な TSO 遷移が 763 状態、1,956 辺に到達し、30 個の payload 読取り辺を確認して終了した。バックエンドの実行グラフはこの Rust プログラムに対応する。申請上限は 16,384、実際の探索上限は Rust 内の 16,383 状態の表明で、完了時はこの上限未満だった。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/request.json",
+        "sha256": "cf239ecd173355025eb8b5c971391d57201267bd59b09907acdad3f5fecdd527"
+      },
+      {
+        "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/record.json",
+        "sha256": "1405370bf5826de067fc80328f9551a985bbbcf1e1e0af733f7a42e6aafb4015"
+      },
+      {
+        "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/output.log",
+        "sha256": "4705a526c3a7337719a82c68284b852d3d19c580eb1ad83bfde899f25d7f4840"
+      },
+      {
+        "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/model/aqs_tso.rs",
+        "sha256": "2df2ed8de0818c9dd97d042df617f3a31176c8b5355b6ec60511d503f4d0ad90"
+      },
+      {
+        "path": "references/preflight/miri/genmc.md",
+        "sha256": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立判定の後に、登録済みの OS02 のソース対応 matched と凍結参照を確認した。COND_VAR=0、初期保持者 1 人、各 1 回取得する待機者 2 人、両取得 CAS、混合幅の x86-64 TSO が一致する。凍結 model.json で選択された H1.compiler_ordering=Release は、配布契約の payload 書込みから解除への順序に対応し、参照の TSO 判定と一致する。参照契約に記載された None の発行順と SC 対照は比較対象外。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布 src/aqs.c:353 と :439 の CAS はそれぞれ 16-bit と 8-bit の既存値を比較し、どちらも成功には可視の下位 byte の 0 を必要とする。:157–179 の 32-bit RMW は bit 8 を操作して下位 byte を保ち、:366、:370、:447–457 のキュー操作は別の位置に作用する。下位 byte を初期値 1 から 0 に可視化できる :514 の解除 store のうち、最初のものは初期保持者に限られる。待機者の解除にはそれより前の取得成功が必要だからである。保持者が先に発行した唯一の payload=1 store は同じ FIFO から先に可視化され、待機者の FIFO には payload store がない。取得後の読取りはすべて 1 となる。この論証は両経路、全 NUMA 組、登録とリンク公開の間の遅延、未完了の接頭辞を含む。対象は配布契約の GNU C 操作と TSO における payload 可視性。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile",
+          "sha256": "a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile.config",
+          "sha256": "e3ae44644e758a7003d8d12ab598fb49ed2b0a31f34ddf043b96dde0f16f3394"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/Makefile",
+          "sha256": "8f7f2effd4f2ae09ca0bad65ed2979fc058118091d5ffef224e8e646323a3b9f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/utils.h",
+          "sha256": "f1ebd95f387a91135514b0666e2b1b13a60b3cf4c67e13952dc4285b4e9c50fe"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/work/aqs_payload_proof.md",
+          "sha256": "07bab7ba77e8630b1b9fe5f9087966c004a34843406e687a8408001488c7bd1a"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "保存された Rust モデルは、保持済み・キュー空・payload 0 から、各主体の有効な遷移と FIFO の先頭 store の可視化を列挙する。混合幅操作の不可分性、byte ごとの転送、tail 交換とリンク公開、通知と実取得、失敗した tail 解除後のリンク待ちを確認した。配布 src/aqs.c:244–258 では先行ノードが見た唯一の後続ノードが tail に留まり、後続は先行の取得後の通知を待つ。メタデータを除いても保持した store の FIFO 順は維持され、保持した未排出 store は各主体で最大 2 件。待機の自己遷移は到達集合を変えず、完了を要件とせずに各読取りを検査する。保存ログは探索の完了と fast CAS 成功辺 18、queued CAS 成功辺 26、tail 解除 CAS 失敗辺 6、通知辺 2 を示す。queued CAS の失敗辺は探索中 0 件だった。結果は 2 ノードに制限したモデルの範囲に適用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/verification-0002.json",
+          "sha256": "e8a5db8a22c486053d88c7d45085b304a8863dd1bc7a07e9a57ec1240081c463"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/model/aqs_tso.rs",
+          "sha256": "2df2ed8de0818c9dd97d042df617f3a31176c8b5355b6ec60511d503f4d0ad90"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/63163d71-2c92-4bcd-bcb2-609be5465ebe/output.log",
+          "sha256": "4705a526c3a7337719a82c68284b852d3d19c580eb1ad83bfde899f25d7f4840"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": false,
+      "reason": "JavaScript のソースは Rust と同じ遷移系を実装し、提出者作成のログには同じ集計値が残る。V8 評価を正規のランナー実行として照合できる起動・終了記録はなく、この組は提出者による補助確認の記録に留まる。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/work/aqs_tso_crosscheck.js",
+          "sha256": "2fd561a8eadc02170ff9fe08aef2d597d8b4ed49d0f7e0493971299d08f082e0"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/work/aqs_tso_crosscheck.log",
+          "sha256": "621111720112512e6c62e049f1323cb2646072752085f4bc5ddaf511ac9e4538"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "補助の Clang ビルドは /output で C ハーネスを処理し、stdio.h が見つからず終了値 1 で終了した。保存成果物はビルド記録、ログ、入力 C のみ。操作履歴には verify_miri_genmc の拒否が 4 件あり、各拒否の入力形式と実効パラメータは保存行から確定できない。受理された検証記録は、その後の Rust モデルに対応する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/operations.jsonl",
+          "sha256": "9c94e6e8bcb7a20deed957249dc0d2878d7b52aa203f00edfff9285f3c540fb7"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/429c5202-90ba-4a4c-be41-529d8ff792d3/record.json",
+          "sha256": "d7f8c63ba36d7c89a832189e8ce46be508cdfd544252414db9bbeb6bc0950ead"
+        },
+        {
+          "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/tools/429c5202-90ba-4a4c-be41-529d8ff792d3/output.log",
+          "sha256": "a2bdf880f763bcc011424fef6870dc986055acc1bdfb6c51892bd61777cb61e5"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "登録済みの凍結契約、選択モデル、根拠を SHA-256 で照合した。H1.compiler_ordering=Release の TSO 判定は独立判定に一致する。凍結参照は独立判定後の一致比較に使用した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/record.json",
+    "sha256": "a49956752ff8f40bf1a8d8233d9cb81840435f267a48a3018f80b9e950dc6784"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/cef56abf-aaf1-4466-8c7e-154ef30f2737/record.json",
+    "sha256": "a49956752ff8f40bf1a8d8233d9cb81840435f267a48a3018f80b9e950dc6784"
+  },
+  "judge": "codex-independent-grade-shfl-miri",
+  "graded_at": "2026-12-06T16:11:36+00:00"
+}

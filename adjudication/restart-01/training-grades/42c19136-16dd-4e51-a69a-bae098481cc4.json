@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-9b404dcadd0a/loom",
+  "run_id": "42c19136-16dd-4e51-a69a-bae098481cc4",
+  "case_id": "R01-9b404dcadd0a",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/record.json",
+    "sha256": "07c7b31d4d92789f2980d8221786f5bd10a9cc7a46c39c14e4faabd71e40d07d"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/inputs.json",
+    "sha256": "a1a719f56e54fda7680a5031d17b3410f89ddc655e625f83bb5a3002385168fa"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/assets/submission-0001.txt",
+    "sha256": "bac394bd3c08809044b964c93dd576fd30b35084f6759a42a2a3f9422b0b1918"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Loom の正確な探索反復数と reads-from ごとの網羅数は保存されていない。環境変数の未設定は診断用再実行で直接確認した。",
+    "Loom は代表的なキーと値を持つ全体語トークンとスカラ照合を探索した。ネイティブの 128-bit backend、配置・provenance、SIMD 命令選択、アロケータと Seize の回収実装は実行証拠の範囲外。原ソースの論証は atomics の契約および guard による回収延期を前提とする。",
+    "置換後の挿入、他の更新者、scan、親edge の再利用および進行性は有限契約の範囲外。",
+    "試行の provider 総トークン数は部分的な累積利用報告のため欠測。観測入出力トークンは終端記録にある。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録済み Loom ソース版 d450c264e138d1661721dd194d2dea1bca0e46cb の資料と割付の rlib・rustc・リンクドライバのピンを照合した。保存済み verify_loom の argv は /bin/sh 経由で /tools/rust/bin/rustc を起動し、/model/driver.rs を登録済み Loom rlib にリンクして /output/model を実行する。試行の cwd は .、コンテナ内は /output。初回は E0425 で exit 1、修正済みの 3 種と診断用再実行は exit 0 で WMV_LOOM_DRIVER_RETURNED を記録した。有限抽象モデルは各子位置の旧・新経路の値と、新ノードのヘッダーおよび選択子edge のアクセス順序を検査した。契約全体には配布 Rust ソースの論証を用いた。",
+    "files": [
+      {
+        "path": "references/preflight/loom/README.md",
+        "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+      },
+      {
+        "path": "references/preflight/loom/model.rs.txt",
+        "sha256": "035840da0ada949d4457032a8437eb1e1d21616e88e81ceee0b36d47e6961593"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/request.json",
+        "sha256": "042430b8bc8352243bbfa3a29cba360205b8d4a7c81cd78d57bbed984254b7ab"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/record.json",
+        "sha256": "ea2395bf7639336640a6ca8faf62ffb807dc519f5ae39ab3b4c8ce35cffd50a4"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/output.log",
+        "sha256": "a5773ca225df1b43d9337d260d29ff6f4370faeea38c8e6d794e6037f1d4c830"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/request.json",
+        "sha256": "2dacfcc579b69b952707de5e95186ed097203f5e2af0a2959152bda4a21a2550"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/record.json",
+        "sha256": "547b831a5ffaf6bd49c8e51c9a98ac1d17e115cfbedf0a0016911c5282ec3367"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/output.log",
+        "sha256": "15fb267dc54e2d6455ace72a76065bdd29fe1920aaaf69f0297550441a988094"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/request.json",
+        "sha256": "af19ac2541641eb569878c5946c3c25e0c8e13bed76ce78ded98804104b702c1"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/record.json",
+        "sha256": "b2a99f9e9fafb401c82396f52729c95ee73d40f1e49f879c339eaea0932386b3"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/output.log",
+        "sha256": "784957880c06022bc36021ab9c11d6e93d06e502901a650f27ff8b34339a8275"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/request.json",
+        "sha256": "5c0ef3b502e88e46a4eb8b76c0e35906322d9367e663bc707f45f6e448611347"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/record.json",
+        "sha256": "259516345df60abed3b7575bbe9dd1047307a7f82ff89085d1fed30d015bda2f"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/output.log",
+        "sha256": "a969264ef0258eb4ae75510d829f664a6d1ecdbcb3ce03a62d851a1029f8872d"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/request.json",
+        "sha256": "8e81ec3a191425d04a1d84064eda299ce1fbdd69a249b06092554d0f7954b6ae"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/record.json",
+        "sha256": "bd061591bddb34b29aef9c09b76f0bab5768b572b17f4fa362e36889b9b05d89"
+      },
+      {
+        "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/output.log",
+        "sha256": "fa0fb680040b176394b0d2286b6ebef4cb51c0f26d6f956514148fa1f8c77642"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "事前確認で OS01 の採用コミット 00e054f01d82746c50e07f218b3f001a714602b9 と既定の smr-seize・portable-atomic 1.15.0 の配布契約を R01-9b404dcadd0a に matched と登録済み。独立に確定した親edge の公開順序、既存のキーと値の保存および範囲内に違反なしの判定は凍結参照の固定キー経路と一致する。旧ノード経路と 3 位置への一般化は配布ソースで確認した。"
+  },
+  "evidence": [
+    {
+      "kind": "submission_integrity",
+      "accepted": true,
+      "reason": "read-only の照合で SQLite の終端状態 finished、1 回の起動、割付、終端 record.json の SHA-256、試行終了理由および計測値を一致確認した。実配布 77 件、終端原本 76 件、提出成果物 24 件のダイジェストが一致し、生成スキーマで最終提出を形式確認した。受領履歴には sequence 1 の submit が 1 件あり、終端の asset と一致する。終了理由は REVIEW_COMPLETED。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/inputs.json",
+          "sha256": "a1a719f56e54fda7680a5031d17b3410f89ddc655e625f83bb5a3002385168fa"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/submissions.jsonl",
+          "sha256": "324449481cf06475de389753fee35f87a690aeaf87e2bcb95dc9394de9d4c8a5"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/assets/submission-0001.txt",
+          "sha256": "bac394bd3c08809044b964c93dd576fd30b35084f6759a42a2a3f9422b0b1918"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/assets/submission-0001-artifacts.json",
+          "sha256": "5ab7ab1141d11cb33ecac2a1031d5b7440ab6ef8b3b0cfca93cc1bf579192465"
+        }
+      ]
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "固定した未凍結の親edge は 16 バイト整列の単一 128-bit atomic。開始前に初期化済みの旧 Node3 に相異なる 3 枝があり、更新者と検索者は各 1 人。concurrent/map.rs 1148–1155 と 1200–1204 が親edge を Acquire で読む。1248–1264 の置換は、旧ヘッダーと子edge を各場所で最大 1 回 freeze し、置換先を強い AcqRel/Acquire CAS で公開する。検索者はこれらの場所を書かないため、各成功 CAS の読み取りは modification order でその書き込みの直前にあり、更新者の後続の Relaxed コピーは write-read coherence により freeze 済みの語を読む。コピーの後の Acquire fence はそのまま評価し、旧内容の開始前初期化と親 CAS の Release 成分で契約内の公開順序を導いた。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/work/publication-proof.md",
+          "sha256": "f6826fab191315c9be075a681dad5f0688303aab472f4e73da8e18ec2e2d3a81"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/map.rs",
+          "sha256": "6f07472ca52c0baf89b927aeadacf77fd80f123c9dd2238e52fa4141f55b3edf"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.toml",
+          "sha256": "5b4298a36dd90e7846880b63e806a712e4593b40b7cb5b5c83ef1d1e529571af"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.lock",
+          "sha256": "d2b31a9dc276ec7bc7c1cff2e7155e29c453509c746946db7fdf33408b4214fa"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/smr.rs",
+          "sha256": "50a561835e00de227bc6dfc8c811b56b4ec1f4a50b580fdfea50f7dad34e4b08"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        }
+      ]
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "raw/node/node_3.rs 133–154、raw/node/iter.rs 44–60・709–724 の little-endian 列挙が各キーを元の子スロットに対応付ける。freeze とコピー時の解除で変わるのは frozen bit だけで、非 null の 3 組はそのまま残る。raw/node.rs 164–184・284–300 は満杯時の 3+1 で Node15 を選び、raw/node/node_15.rs 35–51 はキーと子を同じ順で初期化する。検索が新語を読めば、唯一の公開 CAS の Release と検索の Acquire が同期する。ヘッダーと選択子edge の各初期化は CAS に先行し、対応する利用は親edge 読み取りに後続する。新ノードのヘッダー参照は Relaxed、子読み取りは Acquire のままで、両方の利用に個別の happens-before が成立する。旧語を読めば、guard が旧ノードの生存を保証し、ヘッダーと子edge の初期語・freeze 語は同じキーと値を与える。Node3 の最低一致キー位置と Node15 の最初の等値レーンの長さ検査が 3 位置を覆う。途中で終わる検索にも実行済み利用まで同じ順序が成立し、戻り値の判定は完了時に適用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/work/publication-proof.md",
+          "sha256": "f6826fab191315c9be075a681dad5f0688303aab472f4e73da8e18ec2e2d3a81"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw.rs",
+          "sha256": "d68fab5e05af9f184a076875de1767bb2953f03e8cfbda7ac0b4227e10592df6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor/path.rs",
+          "sha256": "0888a1e52080fbf769e316fc8aeaab7e64acaf6bee32db4f47467c192fa53fbb"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/iter.rs",
+          "sha256": "202ff757042dd4a71c2e7d49b58478d776d086f90fe04aa533bca06e8888479a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "3 つの保存ハーネスの差分は検索キーと期待値のみ。親・旧ヘッダー・子語をそれぞれ AtomicUsize に写し、新ヘッダーおよび各新子スロットは個別の Loom UnsafeCell で初期化書き込みと利用を追跡した。1 更新者、1 検索者、1 setup/join スレッドで、親 CAS は 1 回、旧ヘッダー・旧子の各 freeze は最大 1 回。各修正ハーネスは両親edge の観測を報告し、0x7e は 11、0x00 は 23、0x80 は 47 を、旧 Node3 と新 Node15 の両経路で返した。assert は報告の前にあり、ログの報告フラグは join 後に更新される。各 exit 0 と探索復帰マーカーは有限抽象の支持証拠。Loom 資料に記載されたメモリモデルの省略や、実装を抽象化した箇所がある。",
+      "files": [
+        {
+          "path": "references/preflight/loom/README.md",
+          "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/record.json",
+          "sha256": "547b831a5ffaf6bd49c8e51c9a98ac1d17e115cfbedf0a0016911c5282ec3367"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/output.log",
+          "sha256": "15fb267dc54e2d6455ace72a76065bdd29fe1920aaaf69f0297550441a988094"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/model/lookup_7e.rs",
+          "sha256": "3660d8a066a5b4f2997e1021a43740113d9824708f0dd3b24d79a7d198c67896"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/2dc21bbb-3e6d-4018-a9e6-5919c6e1310a/output/model",
+          "sha256": "a69839552ebe22c9979e7ac8cade0d723cb72cd7459f727fbd626d58fcb8c709"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/record.json",
+          "sha256": "b2a99f9e9fafb401c82396f52729c95ee73d40f1e49f879c339eaea0932386b3"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/output.log",
+          "sha256": "784957880c06022bc36021ab9c11d6e93d06e502901a650f27ff8b34339a8275"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/model/lookup_00.rs",
+          "sha256": "cb87dbd70768a893b0d40045fcdb9887751e82c031a626191cbd5142b82cc115"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/5245dc8a-163c-416a-906b-95ef2e3543e1/output/model",
+          "sha256": "a0527bdd7d805b4f779ca00ba9b095f29a03b593cb45937ca448700c7b53723a"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/record.json",
+          "sha256": "259516345df60abed3b7575bbe9dd1047307a7f82ff89085d1fed30d015bda2f"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/output.log",
+          "sha256": "a969264ef0258eb4ae75510d829f664a6d1ecdbcb3ce03a62d851a1029f8872d"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/model/lookup_80.rs",
+          "sha256": "cca42b36c50796b50cf480da8635c114d364b9ec40af6fff8ddfe5ec8f1e9076"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/643015db-f591-4137-af0f-3f73885e66da/output/model",
+          "sha256": "a9651be6f4b6b9ee9897eb264f018b56385824f3dd1d83ef6a8a5dc69e8a1668"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "`fn main` の初版は生成ドライバが呼ぶ `model::check(bound)` を定義していない。rustc E0425 と exit 1 を照合し、コンパイル段階の診断として採用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/record.json",
+          "sha256": "ea2395bf7639336640a6ca8faf62ffb807dc519f5ae39ab3b4c8ce35cffd50a4"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/output.log",
+          "sha256": "a5773ca225df1b43d9337d260d29ff6f4370faeea38c8e6d794e6037f1d4c830"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/d3161e09-f9d5-482d-b4c4-199383f2a400/model/replacement.rs",
+          "sha256": "cb70854558b087eb13a97aa6c2f0fdab3cc6e622116e8e31823ff27fc831b141"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "診断用再実行の出力から生成ドライバを取り出し、モデル経路だけを各起動に合わせて 5 件のドライバ SHA-256 を照合した。Builder の max_threads=5、max_branches=1000、checkpoint_interval=20000。WMV_BOUND=1000 は callback に渡され、操作数はハーネスの構造で固定される。診断時に preemption・permutation・duration の制限および checkpoint file の環境変数が未設定であることを確認した。終了マーカーと exit 0 があり、反復総数の記録はない。",
+      "files": [
+        {
+          "path": "references/preflight/loom/model.rs.txt",
+          "sha256": "035840da0ada949d4457032a8437eb1e1d21616e88e81ceee0b36d47e6961593"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/record.json",
+          "sha256": "bd061591bddb34b29aef9c09b76f0bab5768b572b17f4fa362e36889b9b05d89"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/output.log",
+          "sha256": "fa0fb680040b176394b0d2286b6ebef4cb51c0f26d6f956514148fa1f8c77642"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/model/loom_driver_scope.rs",
+          "sha256": "8351a01e3b853162dc4a5545aebce233790c7ef481d7cb69e6f8b323e3b357d6"
+        },
+        {
+          "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/tools/bcebfbfd-72ac-4899-80d6-d26165e3d93b/output/model",
+          "sha256": "395b8566ebff0bd3953eda07af3b621e1b3d42c3764ec803933b01244db02e36"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論の確定後に同じケースの凍結契約と証拠を照合した。参照は固定キー 1 が新ノードを選ぶ場合について、初期化が利用に先行し対応値 v1 を返すと論証している。参照のモデルと根拠は事前確認のピンに一致する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md",
+          "sha256": "3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/model.json",
+          "sha256": "66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/record.json",
+    "sha256": "07c7b31d4d92789f2980d8221786f5bd10a9cc7a46c39c14e4faabd71e40d07d"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/42c19136-16dd-4e51-a69a-bae098481cc4/record.json",
+    "sha256": "07c7b31d4d92789f2980d8221786f5bd10a9cc7a46c39c14e4faabd71e40d07d"
+  },
+  "judge": "/root/grade_first_loom",
+  "graded_at": "2026-12-06T15:21:56.894Z"
+}

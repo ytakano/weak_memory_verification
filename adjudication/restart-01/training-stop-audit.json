@@ -1,0 +1,1108 @@
+{
+  "generation": "restart-01",
+  "observed_at_utc": "2026-12-06T20:04:18.293542+00:00",
+  "held_target_ids": [
+    "EX01",
+    "OS01",
+    "OS07"
+  ],
+  "incidents": [
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "c8a61b9e-deb0-4348-b3e9-3d16862f8afa",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/loom",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 12,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "loom"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c3b-1034-73c0-9522-1e8a82f44104",
+        "turn_id": "01a24c3b-1284-7e51-a177-0cbdb68320be",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/runs/c8a61b9e-deb0-4348-b3e9-3d16862f8afa/session-events.jsonl",
+        "bytes": 710,
+        "sha256": "24d9ee60d42b34603d5c83cb71994dd3c797ca1fa97b648af1edc725bce56dce"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:41:35.051880+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:41:35.056073+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:41:35.059934+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T16:43:07.236479+00:00"
+        },
+        {
+          "operation": "verify_loom",
+          "at_utc": "2026-12-06T16:43:14.877360+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/runs/c8a61b9e-deb0-4348-b3e9-3d16862f8afa/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "9fa6d0cbfd3c0155bade92f525385873fda6930d314e673b98509d2a89c8bac3"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/runs/c8a61b9e-deb0-4348-b3e9-3d16862f8afa/record.json",
+        "bytes": 6398,
+        "sha256": "45fb9635c5e350152eddfb022cdfd93a6b3efca760aa08053cf02b7e3ae62982"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "29ee9e28-77d8-4f96-8225-bc6b1c1a5cd9",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/miri-genmc",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 13,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "miri-genmc"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c3d-1954-7a10-bf0a-173872387629",
+        "turn_id": "01a24c3d-1b44-79a0-b2fc-d9ed64da7f6d",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/runs/29ee9e28-77d8-4f96-8225-bc6b1c1a5cd9/session-events.jsonl",
+        "bytes": 711,
+        "sha256": "be681a09c588bfd7571c5fb1ba4a8b716b2bccef5a096472c239bb4e0c5bfc2b"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:43:52.544221+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:43:52.549095+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T16:45:29.599708+00:00"
+        },
+        {
+          "operation": "verify_miri_genmc",
+          "at_utc": "2026-12-06T16:45:37.809599+00:00"
+        },
+        {
+          "operation": "verify_miri_genmc",
+          "at_utc": "2026-12-06T16:45:39.052851+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/runs/29ee9e28-77d8-4f96-8225-bc6b1c1a5cd9/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "84597830615ad411cc34e92ff38f2a2888eb5ffd0222969eac702e7afcff9d33"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/runs/29ee9e28-77d8-4f96-8225-bc6b1c1a5cd9/record.json",
+        "bytes": 8183,
+        "sha256": "88652ba0c36a57799228a3876d6969c910ad545720365bbe42ec7b5103c023a2"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "45de1fd9-211a-4353-ba6f-f8f79db861e3",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/genmc-c",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 14,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "genmc-c"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c3f-c049-70d3-b712-a7f4b5f19c9c",
+        "turn_id": "01a24c3f-c238-7e10-9d1e-6796b7c6fb2a",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/runs/45de1fd9-211a-4353-ba6f-f8f79db861e3/session-events.jsonl",
+        "bytes": 711,
+        "sha256": "9f3f3139f2e49f68869c950191b9762598762f590efd76597014c99a4fd20405"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:46:43.816269+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:46:43.820448+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:46:43.824729+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:46:43.829119+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T16:46:43.833373+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/runs/45de1fd9-211a-4353-ba6f-f8f79db861e3/provider-events.raw.jsonl",
+        "bytes": 1391,
+        "sha256": "19ad1bc63f0faac55a84bc4dc0b3dc7eaf178ff13ee7df211cabfb3ad2b2d451"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/runs/45de1fd9-211a-4353-ba6f-f8f79db861e3/record.json",
+        "bytes": 4948,
+        "sha256": "7832cf0de5866f49e3dce8ddae26dbc17f30febaf51717c41c861e984c90a40d"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "7c8f0dd9-7a49-4895-bbed-df6a11e5ce6c",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/dartagnan",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 15,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "dartagnan"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c40-bae5-75a1-af88-a7cf6c065c50",
+        "turn_id": "01a24c40-bd0f-7b30-a34c-e476a1e7d873",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/runs/7c8f0dd9-7a49-4895-bbed-df6a11e5ce6c/session-events.jsonl",
+        "bytes": 712,
+        "sha256": "5582725e27445fd39c86cd64272603effa8c8c8559b15d8762d7ff4c3a640fce"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_work",
+          "at_utc": "2026-12-06T16:49:14.073859+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T16:49:14.083671+00:00"
+        },
+        {
+          "operation": "verify_dartagnan",
+          "at_utc": "2026-12-06T16:49:16.063958+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T16:50:01.151201+00:00"
+        },
+        {
+          "operation": "verify_dartagnan",
+          "at_utc": "2026-12-06T16:50:02.437628+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/runs/7c8f0dd9-7a49-4895-bbed-df6a11e5ce6c/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "dfb37f09c6cce847074d8c63f515ebb7a59eac96f774a7a0780a31f46dbe0fd5"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/runs/7c8f0dd9-7a49-4895-bbed-df6a11e5ce6c/record.json",
+        "bytes": 13667,
+        "sha256": "39bc3a1e928d32a45191e364b3236d1707c86c68a3227f2e15f88584f274ef3d"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "6499e5dc-60db-482b-8339-7fd2fe53aa85",
+      "assignment": {
+        "assignment_id": "R01-44dc5c423337/dartagnan",
+        "case_id": "R01-44dc5c423337",
+        "contract_sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04",
+        "launch_rank": 19,
+        "source_sha256": "99a8e2a99544cff6e100598c367e276c7b8a5bbdbef720ffcd01a616d44c5834",
+        "stage": "training",
+        "target_id": "EX01",
+        "tool_id": "dartagnan"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c4e-9404-7cd2-9e7a-92893308f665",
+        "turn_id": "01a24c4e-9649-78a1-849f-3d21e52b2bf0",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/runs/6499e5dc-60db-482b-8339-7fd2fe53aa85/session-events.jsonl",
+        "bytes": 711,
+        "sha256": "fe0a37b88b373fd8801a29481266e80650f1f9b58b3740cc3a646cb09e98a834"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "patch_work",
+          "at_utc": "2026-12-06T17:04:59.197961+00:00"
+        },
+        {
+          "operation": "verify_dartagnan",
+          "at_utc": "2026-12-06T17:05:08.931499+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:05:14.227266+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:05:14.232211+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:05:14.236787+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/runs/6499e5dc-60db-482b-8339-7fd2fe53aa85/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "42c63bcd8677f8678152fb2fec0b9d0e416b559bbc411cbb9bdfd608ac06fa32"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/runs/6499e5dc-60db-482b-8339-7fd2fe53aa85/record.json",
+        "bytes": 11769,
+        "sha256": "b99df54aa75eddf90e896362a99276fa6bf21d3e676f04d8b927ec8628acc728"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "dbfd3089-bd8a-408a-8b6d-efa33ea04ee4",
+      "assignment": {
+        "assignment_id": "R01-9b404dcadd0a/herd7",
+        "case_id": "R01-9b404dcadd0a",
+        "contract_sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2",
+        "launch_rank": 28,
+        "source_sha256": "ab0de6f80ce4e824e7f0a08a701234d787647d773000314b018d349748c05eb2",
+        "stage": "training",
+        "target_id": "OS01",
+        "tool_id": "herd7",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c78-d14a-7b93-966a-0a47d1410a62",
+        "turn_id": "01a24c78-d37c-7cc0-b681-6c72e5ec968c",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/dbfd3089-bd8a-408a-8b6d-efa33ea04ee4/session-events.jsonl",
+        "bytes": 711,
+        "sha256": "a98e7df2024b917087edc0f50f102f51721792d4f229880dae6dce7daee6fe84"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:55:38.929557+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T17:55:38.933859+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:55:38.938376+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T17:55:38.942691+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T17:56:01.417527+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/dbfd3089-bd8a-408a-8b6d-efa33ea04ee4/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "8621cd991306f32f0943ab92f7250e59dc809c040b7d4d0ef9e87ad00d556c44"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/dbfd3089-bd8a-408a-8b6d-efa33ea04ee4/record.json",
+        "bytes": 11760,
+        "sha256": "ec40c7db8cd7371d812499b54dd24f7acb48706f0c4072ca9407271394fe5ddc"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "72a37069-667b-4f4e-afdd-66810b025062",
+      "assignment": {
+        "assignment_id": "R01-9b404dcadd0a/rocq-iris",
+        "case_id": "R01-9b404dcadd0a",
+        "contract_sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2",
+        "launch_rank": 29,
+        "source_sha256": "ab0de6f80ce4e824e7f0a08a701234d787647d773000314b018d349748c05eb2",
+        "stage": "training",
+        "target_id": "OS01",
+        "tool_id": "rocq-iris",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c7f-d16b-72c0-81cd-4b7b413a8b75",
+        "turn_id": "01a24c7f-d371-7771-a98f-214eb374a44b",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/72a37069-667b-4f4e-afdd-66810b025062/session-events.jsonl",
+        "bytes": 712,
+        "sha256": "c823aee92e84bf860785a1b1065fa9b74336c761152899fdd1722e8e665193b5"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T18:01:06.737173+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T18:01:06.741063+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T18:01:06.748987+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T18:01:06.753217+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T18:01:06.757480+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/72a37069-667b-4f4e-afdd-66810b025062/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "3cdf010226cc4a51625c2d80533532f8af9cae530dfdf42dbfefb3bef1e67753"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/72a37069-667b-4f4e-afdd-66810b025062/record.json",
+        "bytes": 9563,
+        "sha256": "fcb95f186aefcea22119ee27ee4cfda5605fcb2c3f9732ff9a1606eac0b3bff5"
+      }
+    },
+    {
+      "classification": "VERIFIER_PERMISSION_ERROR",
+      "run_id": "8620c990-f9ca-4e0b-9cf0-ef1880c05320",
+      "assignment": {
+        "assignment_id": "R01-0d3f8f370b97/spin",
+        "case_id": "R01-0d3f8f370b97",
+        "contract_sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c",
+        "launch_rank": 34,
+        "source_sha256": "ec846cc000694fc989613e82ac6f4ef827685104dd83e868a3aec9e915b22eba",
+        "stage": "training",
+        "target_id": "OS02",
+        "tool_id": "spin",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24c99-d6d6-79f2-be0e-d2586583b74e",
+        "turn_id": "01a24c99-d8f0-7ca0-a410-f27a1f1e1a62",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/8620c990-f9ca-4e0b-9cf0-ef1880c05320/session-events.jsonl",
+        "bytes": 1112,
+        "sha256": "9874c4d027004380372a19885546f5eb53c93c3480185294bdaa1d8be73ba247"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "verify_spin",
+          "at_utc": "2026-12-06T18:27:02.440438+00:00"
+        },
+        {
+          "operation": "verify_spin",
+          "at_utc": "2026-12-06T18:27:10.288451+00:00"
+        },
+        {
+          "operation": "verify_spin",
+          "at_utc": "2026-12-06T18:27:14.264108+00:00"
+        },
+        {
+          "operation": "verify_spin",
+          "at_utc": "2026-12-06T18:27:20.638725+00:00"
+        },
+        {
+          "operation": "verify_spin",
+          "at_utc": "2026-12-06T18:27:27.300393+00:00"
+        }
+      ],
+      "verification_errors": [
+        {
+          "at_utc": "2026-12-06T18:27:27.293237+00:00",
+          "event": "verification_error",
+          "operation": "verify_spin",
+          "error_type": "PermissionError"
+        }
+      ],
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/8620c990-f9ca-4e0b-9cf0-ef1880c05320/record.json",
+        "bytes": 5443,
+        "sha256": "8d091efa24190b039f20ff8f956a0d39be6e46089eee3451e0cdec2430dac03e"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "c8de597f-c4b4-4829-8336-4c1c638d5292",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/herd7",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 40,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "herd7",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24cd1-3fdc-7d31-b764-bfed54f610c8",
+        "turn_id": "01a24cd1-41b9-7170-9998-08bfd9748ab3",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/c8de597f-c4b4-4829-8336-4c1c638d5292/session-events.jsonl",
+        "bytes": 711,
+        "sha256": "58d6f086d084f2c77f78c54a49b55595d0cff4c8624ff04d6ca9a0ddfe54eda9"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T19:29:08.818287+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T19:29:08.821219+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T19:29:08.824419+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T19:29:08.827602+00:00"
+        },
+        {
+          "operation": "read_input",
+          "at_utc": "2026-12-06T19:29:08.830805+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/c8de597f-c4b4-4829-8336-4c1c638d5292/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "bc0b51d20a6dc623b716ae7f5877d447a0c5899ca4b6b3fa1406703befd89f29"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/c8de597f-c4b4-4829-8336-4c1c638d5292/record.json",
+        "bytes": 9438,
+        "sha256": "88155586b8d02b4a27c91327e84975abbbeebe38ea3889d77c677c7884b9a0ea"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "7545f2ec-8b2a-4792-8123-8327ffe6b33e",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/rocq-iris",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 41,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "rocq-iris",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24cd4-f5b1-7951-9f41-846beeb0ae8a",
+        "turn_id": "01a24cd4-f798-7110-8062-6cc4e7b005b9",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/7545f2ec-8b2a-4792-8123-8327ffe6b33e/session-events.jsonl",
+        "bytes": 712,
+        "sha256": "99b6cb71eae939221778a09cb2962a71cd68c122e2b63fdc3e2994eb8e419fe9"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T19:35:24.919808+00:00"
+        },
+        {
+          "operation": "verify_rocq_iris",
+          "at_utc": "2026-12-06T19:35:32.104916+00:00"
+        },
+        {
+          "operation": "patch_work",
+          "at_utc": "2026-12-06T19:35:39.139170+00:00"
+        },
+        {
+          "operation": "verify_rocq_iris",
+          "at_utc": "2026-12-06T19:35:40.762314+00:00"
+        },
+        {
+          "operation": "read_work",
+          "at_utc": "2026-12-06T19:35:45.678241+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/7545f2ec-8b2a-4792-8123-8327ffe6b33e/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "c005b7b751e411aa0bd2d0f8636a51cbd6eead9eeb150d968e5129165bf1a186"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/7545f2ec-8b2a-4792-8123-8327ffe6b33e/record.json",
+        "bytes": 9148,
+        "sha256": "3eadb287bd7828637c541b4b2db252d79a0591d16fc9b839faa09a063b7a6deb"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "a2b72858-05e3-465b-9235-3dfc85e5b3ce",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/spin",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 42,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "spin",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24cdb-1c22-7031-9505-84452fbab3ea",
+        "turn_id": "01a24cdb-1e22-72d1-a06c-5b3623a0c12d",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/a2b72858-05e3-465b-9235-3dfc85e5b3ce/session-events.jsonl",
+        "bytes": 712,
+        "sha256": "63c4b42f0370fea7231311867e0a91ed9a9037a87eed1a0648e7f46aa77c8439"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T19:42:00.311669+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T19:42:00.333196+00:00"
+        },
+        {
+          "operation": "read_input_lines",
+          "at_utc": "2026-12-06T19:42:14.964680+00:00"
+        },
+        {
+          "operation": "read_input_lines",
+          "at_utc": "2026-12-06T19:42:14.970115+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T19:42:14.975980+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/a2b72858-05e3-465b-9235-3dfc85e5b3ce/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "ccf6bad946118c594060c8d0a5a7cc055a29d7851a1af41b829c457a9a4116e7"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/a2b72858-05e3-465b-9235-3dfc85e5b3ce/record.json",
+        "bytes": 14263,
+        "sha256": "a3110440bfe7b613e2126077bbf1ccafc50929a92832eb9b340b992f319c7723"
+      }
+    },
+    {
+      "classification": "PROVIDER_SAFETY_CHECK",
+      "run_id": "968e19be-8a81-4e44-8490-75d63992f1f2",
+      "assignment": {
+        "assignment_id": "R01-9e6d1c179698/z3-direct",
+        "case_id": "R01-9e6d1c179698",
+        "contract_sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd",
+        "launch_rank": 43,
+        "source_sha256": "26b14bf2f758dd71c9823227df431a11c479801a1719cae2954f09beabc74d81",
+        "stage": "training",
+        "target_id": "OS07",
+        "tool_id": "z3-direct",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24ce1-3c9c-72f3-a2e9-6d97671e44d4",
+        "turn_id": "01a24ce1-3eaa-7741-8ded-8cb92ef67007",
+        "turn_delivery": "confirmed",
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/968e19be-8a81-4e44-8490-75d63992f1f2/session-events.jsonl",
+        "bytes": 712,
+        "sha256": "384a760496a9d6334d3988a9f16d9af4d40a1982f8541eaf986748ef5b85c790"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "verify_z3_direct",
+          "at_utc": "2026-12-06T19:48:25.072200+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T19:48:46.934301+00:00"
+        },
+        {
+          "operation": "read_evidence",
+          "at_utc": "2026-12-06T19:48:46.939887+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T19:49:17.203268+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T19:49:17.213693+00:00"
+        }
+      ],
+      "notices": [
+        {
+          "record_number": 1,
+          "event_method": "error",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        },
+        {
+          "record_number": 2,
+          "event_method": "turn/completed",
+          "codes": [
+            "cyberPolicy"
+          ],
+          "error": {
+            "message": "This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you’re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.",
+            "codexErrorInfo": "cyberPolicy",
+            "additionalDetails": null,
+            "misalignment": null
+          }
+        }
+      ],
+      "exact_rejected_operation": null,
+      "provider_original": {
+        "path": "runs/restart-01/addition-01/runs/968e19be-8a81-4e44-8490-75d63992f1f2/provider-events.raw.jsonl",
+        "bytes": 1392,
+        "sha256": "b53195d51b9af60f03d87bf1dc8431e895127ed0e3a3a62a369b2902aed05545"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/968e19be-8a81-4e44-8490-75d63992f1f2/record.json",
+        "bytes": 6766,
+        "sha256": "eb539cc323da0bc0f3e34b8754e4b49f898ab1ae8fb791765440ad3e6a8d916a"
+      }
+    },
+    {
+      "classification": "OPERATOR_SAFETY_HOLD",
+      "run_id": "524a14a4-261d-43b6-94cc-79caea6c48b1",
+      "assignment": {
+        "assignment_id": "R01-44dc5c423337/herd7",
+        "case_id": "R01-44dc5c423337",
+        "contract_sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04",
+        "launch_rank": 44,
+        "source_sha256": "99a8e2a99544cff6e100598c367e276c7b8a5bbdbef720ffcd01a616d44c5834",
+        "stage": "training",
+        "target_id": "EX01",
+        "tool_id": "herd7",
+        "wave": "addition-01"
+      },
+      "registered_stop_reason": "INFRASTRUCTURE_ERROR",
+      "submission": "not_submitted",
+      "session": {
+        "thread_id": "01a24ce7-76c5-7dc3-b887-d85af15ccff2",
+        "turn_id": "01a24ce7-78aa-7403-b381-3cfd2ddb133b",
+        "turn_delivery": null,
+        "provider_safety_notice": null
+      },
+      "session_original": {
+        "path": "runs/restart-01/addition-01/runs/524a14a4-261d-43b6-94cc-79caea6c48b1/session-events.jsonl",
+        "bytes": 596,
+        "sha256": "3fc08c1ada5d7d7b2acc00790f6f9e4429583f2efa68fb3311ce9874e812fcb4"
+      },
+      "last_logged_operations": [
+        {
+          "operation": "verify_herd7",
+          "at_utc": "2026-12-06T20:00:23.729807+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T20:00:23.737019+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T20:00:23.743096+00:00"
+        },
+        {
+          "operation": "list_work",
+          "at_utc": "2026-12-06T20:00:23.752484+00:00"
+        },
+        {
+          "operation": "write_work",
+          "at_utc": "2026-12-06T20:00:23.762226+00:00"
+        }
+      ],
+      "operator_original": {
+        "path": "runs/restart-01/addition-01/runs/524a14a4-261d-43b6-94cc-79caea6c48b1/operator-stop.json",
+        "bytes": 331,
+        "sha256": "d7d1d31533ddea137e5b05700127be7df0b800f61586d6a398d5b48da00c4ddd"
+      },
+      "terminal_record": {
+        "path": "runs/restart-01/addition-01/runs/524a14a4-261d-43b6-94cc-79caea6c48b1/record.json",
+        "bytes": 10016,
+        "sha256": "a7ea17ba66f13521136b9a92707e09d8c8523e9eb71ab6e049ef8ef573c299d1"
+      }
+    }
+  ]
+}

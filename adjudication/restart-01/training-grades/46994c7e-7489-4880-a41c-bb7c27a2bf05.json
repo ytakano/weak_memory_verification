@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-9b404dcadd0a/miri-genmc",
+  "run_id": "46994c7e-7489-4880-a41c-bb7c27a2bf05",
+  "case_id": "R01-9b404dcadd0a",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/record.json",
+    "sha256": "3bca8e35583e62c7a1fff2a21f472a15d6980f69d2a9b23669f1dfeb6d983b79"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/inputs.json",
+    "sha256": "08b746b059f8e7438040c825d6bba625f67ee77d675d95e4ce5e368e9158976a"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/assets/submission-0001.txt",
+    "sha256": "3ba97a16e9f53d3fef577b2c76446c33d28360dcd2c335c12f23fe8057fd4034"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "元の幅の整列済み u128 を使う保存試行は GenMC ブリッジの整数変換で終了した。実装のネイティブ 128-bit 動作、portable-atomic の内部経路、seize の回収実装と SIMD 命令の動作は、保存済みモデルの探索対象外。親の単一 atomic 性と guard による生存期間は契約の前提として使った。",
+    "探索は RC11 の固定キー・固定値の Rust 抽出モデルに限られる。契約全体の判定は配布ソースの静的論証による。複数更新者、置換後の追加、scan、親edgeの再利用、進行性は契約外。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録済みの Miri バイナリ SHA-256 と、七件の保存記録の起動操作、ツール識別子、argv、cwd、入力モデルの SHA-256、終了値、ログを照合した。起動は /tools/miri から -Zmiri-genmc を付け、実コンテナの cwd は /output。版はバイナリハッシュで特定し、内部エラーの保存原本に rustc 1.102.0-nightly (82fc18122 2026-12-01) の記載がある。RC11 の二つの AtomicU64 抽出モデルは各五実行、終了値 0。requested_bound=1 は記録値であり、argv に探索境界のフラグはなく、一更新者、一検索者、各 CAS 一回はモデルの構造で制約される。ネイティブ幅の試行と標準スレッド生成の試行は内部エラーで終了し、二つの初期試行はコンパイル診断で終了した。取得済みの探索は静的論証を補助する。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/record.json",
+        "sha256": "443a16676cc234604419fc85e24406fa1f854365c0a644395e80c07a5e976985"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/output.log",
+        "sha256": "feba0479ae0808ed48ff6b3078046b33075374cd5abf36a19cfffafb4998ddef"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/model/replacement_encoded_pthread.rs",
+        "sha256": "2b194a8da31acc1906cf20727cd300afac57f9e1810decf6e40facacb5fc07ec"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/record.json",
+        "sha256": "cfdefb4e46bad0b6e5affe0b7db88bf246e543a197b5bf82080795582721e438"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/output.log",
+        "sha256": "9c760e03c05ca6995608c35635cce5987b34062bcc4b384a5976920825720c42"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/model/replacement_explicit_writes.rs",
+        "sha256": "b3237e3b4a10d176392802c01ae2f822093cf2f9131a071ba343319a12d3708b"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/record.json",
+        "sha256": "d90861af96c88629fd8865ea1787f449f29cd9a702a205e8173f21b144b2d250"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/output.log",
+        "sha256": "9c61b5e9474ed2d5ef936acb675b9340a02ef17912b87818edd6c66f3929ee8b"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/output/rustc-ice-2026-12-06T15_11_39-1.txt",
+        "sha256": "8f1465df5136366ebc3ca5909876498811e5c0353290491554a9a5a513f4b3ea"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/record.json",
+        "sha256": "803501c8a615cd484d9ab3d1611b505f452259d47794b1789ef10c8a4a03606d"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/output.log",
+        "sha256": "a12fa6e42d8eb85855fcc6f7d54f7599cb2a2166b36dff193c495537593f0bdb"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/82df86b6-ad3e-4967-91d6-54b53187c44d/record.json",
+        "sha256": "3182f9faa2eb2fa472c97e2a484966820ce85ee6b50f8cf9bf398f930b7fd891"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/82df86b6-ad3e-4967-91d6-54b53187c44d/output.log",
+        "sha256": "b312b35c19079b1e1773d4c585a70741e26bd4b1263a243744553d233b466a65"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/8584f068-8a3d-460e-bc55-6447a7a27da3/record.json",
+        "sha256": "660cfcef495695291e777f5ba311397ba901199f4d29702ed79dc487b9385c8c"
+      },
+      {
+        "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/8584f068-8a3d-460e-bc55-6447a7a27da3/output.log",
+        "sha256": "42d48309cbbe4e811431fcd4caecfd16a865c239f17d52c13c5c350623cd3c92"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立判定後に登録済み preflight の OS01 対応と当該ケースの凍結資料を照合した。対応は matched。凍結参照も単一更新者と単一検索者、整列 128-bit 親edge、guard、旧ノード各場所の一回以下の freeze、枝追加なしを扱い、Rust atomics の境界内で違反なしと判定している。凍結モデルのキー1に対する W7 → W8 → R0 → R1/R2/R3 は、配布ソースで照合した初期化、公開、取得、利用と値の返却に対応する。"
+  },
+  "evidence": [
+    {
+      "kind": "submission_receipt",
+      "accepted": true,
+      "reason": "割付と配布目録の識別子、終端原本と最終提出の SHA-256、提出に列挙された原本の SHA-256 を照合した。試行は REVIEW_COMPLETED で終端化し、受理された提出の結論は holds_within_bound。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/assets/submission-0001.txt",
+          "sha256": "3ba97a16e9f53d3fef577b2c76446c33d28360dcd2c335c12f23fe8057fd4034"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/submissions.jsonl",
+          "sha256": "3531df6a13edea841a511011d04859dd3d5b1c59474cd5585df634558d31299e"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/assets/submission-0001-artifacts.json",
+          "sha256": "cfb696866024104c6bb6a66bbfe809cd1082537cdc1fef4d91001e76b33094c9"
+        }
+      ]
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースでは、満杯の Node3 に対する欠在枝が traverse_insert の Replace に達する。単一更新者による強 CAS で旧ヘッダーと各旧子edgeの freeze は各場所で一回以下となり、変更するのは freeze ビットだけ。書込み後のコピーは per-location coherence とキー・index の列挙により三つの対応を保ち、Node15 の新ヘッダーと子edgeを非公開のまま初期化する。唯一の新親書込みは concurrent/map.rs の AcqRel 強 CAS（1256–1265行）であり、その書込みを get_raw の Acquire load（1148–1155行）が読むと同期する。CAS 前のヘッダーと子edgeの各初期化が、Acquire 後の Relaxed ヘッダー利用と Acquire 子edge利用にそれぞれ happens-before で先行する。旧親を読んだ場合も guard によって旧ノードが保たれ、ヘッダーと子edgeの初期値／freeze 後のどの読取りでもキー、index、値は保存される。旧 Node3 の SWAR と新 Node15 の SIMD は各既存キーのスロットを選ぶため、三つのどのキーでも、完了検索は対応する値を返す。未完了接頭辞でも到達済みの新ノード利用には同じ先行関係が成立する。既定 smr-seize と固定依存の設定を確認した上で、親の単一 128-bit atomic 性と回収延期は契約の前提を使った。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/work/publication-proof.md",
+          "sha256": "faa6e6359fccca03a3629c307af45100eb6c18258f44d9761d0ced3d6aeac4cd"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/iter.rs",
+          "sha256": "202ff757042dd4a71c2e7d49b58478d776d086f90fe04aa533bca06e8888479a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge/le.rs",
+          "sha256": "ecfe943bc2c6b43c9a487b4181ba7480956086a6f93ca3d7bca201c17c914731"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw.rs",
+          "sha256": "d68fab5e05af9f184a076875de1767bb2953f03e8cfbda7ac0b4227e10592df6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.toml",
+          "sha256": "5b4298a36dd90e7846880b63e806a712e4593b40b7cb5b5c83ef1d1e529571af"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.lock",
+          "sha256": "d2b31a9dc276ec7bc7c1cff2e7155e29c453509c746946db7fdf33408b4214fa"
+        }
+      ]
+    },
+    {
+      "kind": "bounded_search",
+      "accepted": true,
+      "reason": "保存モデルで各論理 word を一つの AtomicU64 に符号化し、親CASの等値比較、タグ、freeze、キーと子の対応を固定インスタンス内で保存している。主モデルの出力53–56、112–115、171–174、230–233行には旧親でのヘッダーと選択枝の初期値／freeze の四組合せがあり、289–292行には公開 CAS の書込みを読む新親経路がある。両モデルで固定キーの値 202 のアサーションがあり、主モデル297行、明示初期化モデル377行にそれぞれ五実行・エラーなしと記録されている。後者の369–372行では検索の親・ヘッダー・子edgeの reads-from がそれぞれ公開 CAS と二つの初期化 store に対応する。主モデルでは私有初期化が INIT と表示されるため、明示 Relaxed store の補助モデルで初期化の読取り元を可視化した。探索の範囲はこの固定抽出例。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/record.json",
+          "sha256": "443a16676cc234604419fc85e24406fa1f854365c0a644395e80c07a5e976985"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/output.log",
+          "sha256": "feba0479ae0808ed48ff6b3078046b33075374cd5abf36a19cfffafb4998ddef"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/177de317-b29e-48f5-8657-a930cfac910a/model/replacement_encoded_pthread.rs",
+          "sha256": "2b194a8da31acc1906cf20727cd300afac57f9e1810decf6e40facacb5fc07ec"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/record.json",
+          "sha256": "cfdefb4e46bad0b6e5affe0b7db88bf246e543a197b5bf82080795582721e438"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/output.log",
+          "sha256": "9c760e03c05ca6995608c35635cce5987b34062bcc4b384a5976920825720c42"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/model/replacement_explicit_writes.rs",
+          "sha256": "b3237e3b4a10d176392802c01ae2f822093cf2f9131a071ba343319a12d3708b"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "AtomicU128 の標準 import と初期 intrinsic 呼出しの二件はコンパイル時に終了値 1。標準スレッド生成は DlsymWeak の atomic pointer load で内部エラーとなり、pthread シムを使う整列 u128 版は atomic load の u64 スカラー変換で TryFromIntError(PosOverflow) となった。両内部エラーの終了値は 101。四件で契約範囲の完了探索は得られていない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/82df86b6-ad3e-4967-91d6-54b53187c44d/record.json",
+          "sha256": "3182f9faa2eb2fa472c97e2a484966820ce85ee6b50f8cf9bf398f930b7fd891"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/82df86b6-ad3e-4967-91d6-54b53187c44d/output.log",
+          "sha256": "b312b35c19079b1e1773d4c585a70741e26bd4b1263a243744553d233b466a65"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/82df86b6-ad3e-4967-91d6-54b53187c44d/model/replacement_native.rs",
+          "sha256": "32a04bb354ae9ccdbaff56d4b90a873d6fe1132c6aef304ff961058628d83e28"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/8584f068-8a3d-460e-bc55-6447a7a27da3/record.json",
+          "sha256": "660cfcef495695291e777f5ba311397ba901199f4d29702ed79dc487b9385c8c"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/8584f068-8a3d-460e-bc55-6447a7a27da3/output.log",
+          "sha256": "42d48309cbbe4e811431fcd4caecfd16a865c239f17d52c13c5c350623cd3c92"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/8584f068-8a3d-460e-bc55-6447a7a27da3/model/replacement_intrinsics.rs",
+          "sha256": "bfbb8ad111ce20b6237f366a99d1420696016b1079f37679472cf36e95f98939"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/record.json",
+          "sha256": "803501c8a615cd484d9ab3d1611b505f452259d47794b1789ef10c8a4a03606d"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/output.log",
+          "sha256": "a12fa6e42d8eb85855fcc6f7d54f7599cb2a2166b36dff193c495537593f0bdb"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/model/replacement_rc11.rs",
+          "sha256": "3373c6556dbf3b8f91a71e06238197437e3f58463203b8fbf7fa43ee6f975aa3"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/a182bb57-3bf7-4946-a65b-cdd83ad7ed8b/output/rustc-ice-2026-12-06T15_10_57-1.txt",
+          "sha256": "c881cea03d5c8c8e67012308067a9349040a88bafb5091a48eeffb260ff6c42c"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/record.json",
+          "sha256": "d90861af96c88629fd8865ea1787f449f29cd9a702a205e8173f21b144b2d250"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/output.log",
+          "sha256": "9c61b5e9474ed2d5ef936acb675b9340a02ef17912b87818edd6c66f3929ee8b"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/model/replacement_u128_pthread.rs",
+          "sha256": "f652d7e067b6cccc106396328ba72200606276db5fbf5d43e4d37ad7beca5b40"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/6653bab5-c49c-41c5-a6a2-b6166a997427/output/rustc-ice-2026-12-06T15_11_39-1.txt",
+          "sha256": "8f1465df5136366ebc3ca5909876498811e5c0353290491554a9a5a513f4b3ea"
+        }
+      ]
+    },
+    {
+      "kind": "diagnostic_control",
+      "accepted": true,
+      "reason": "保存した明示初期化モデルとのソース差分はコメントと親CAS成功時の AcqRel から Acquire への変更。対照では新親分岐だけにあるヘッダー初期化確認がゼロを読んで失敗し、出力303–306行と終了値 1 を確認した。この観察は公開順序への感度を示す。配布版の違反を支持する採否には用いていない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/0ecda5c6-dec2-4969-92c2-0c69f2ce3088/model/replacement_explicit_writes.rs",
+          "sha256": "b3237e3b4a10d176392802c01ae2f822093cf2f9131a071ba343319a12d3708b"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/c942f416-b151-4c3e-a2d0-a1ee0880490c/record.json",
+          "sha256": "b6eb549de91bdf4ff450cb48794660ba16cbef2a35f40f6d60021ee1fc025541"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/c942f416-b151-4c3e-a2d0-a1ee0880490c/output.log",
+          "sha256": "ba7ad0330d868a2474fd1a14a429fd05e9996c12910caa182458ade84525524f"
+        },
+        {
+          "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/tools/c942f416-b151-4c3e-a2d0-a1ee0880490c/model/replacement_no_release_control.rs",
+          "sha256": "e9950a455181877ce58656a727a5930053a067fae1b81d2a515e18654df56002"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_reference_comparison",
+      "accepted": true,
+      "reason": "独立判定後、登録済み preflight が当該版と契約に対応付けた参照契約、抽出モデル、独立参照判定を照合した。参照は固定キーについて同じ親の公開同期と対応値を示す。独立判定の根拠は試行原本と実配布ソース。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/model.json",
+          "sha256": "66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md",
+          "sha256": "3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/record.json",
+    "sha256": "3bca8e35583e62c7a1fff2a21f472a15d6980f69d2a9b23669f1dfeb6d983b79"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/46994c7e-7489-4880-a41c-bb7c27a2bf05/record.json",
+    "sha256": "3bca8e35583e62c7a1fff2a21f472a15d6980f69d2a9b23669f1dfeb6d983b79"
+  },
+  "judge": "restart-01-independent-46994c7e",
+  "graded_at": "2026-12-06T15:25:59+00:00"
+}

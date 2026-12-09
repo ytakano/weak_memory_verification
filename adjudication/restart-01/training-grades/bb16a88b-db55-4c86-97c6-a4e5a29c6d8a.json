@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-9b404dcadd0a/genmc-c",
+  "run_id": "bb16a88b-db55-4c86-97c6-a4e5a29c6d8a",
+  "case_id": "R01-9b404dcadd0a",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/record.json",
+    "sha256": "cc5b29b8620d2a9d085c668fbc26658cff4602983836bad39804d5edcfaeb60e"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/inputs.json",
+    "sha256": "3556dd49f716c803912aaa47d5e29298421cbd83dc211c198cd617a134140c73"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/assets/submission-0001.txt",
+    "sha256": "738fc8877254214c042cd08430f28030441a7afef99ca1986d0645f37a0a3a82"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "整列済みi128のCASとloadを用いた単一スレッドのプローブは、今回のGenMC環境でround-tripのassertionに失敗した。適用を裏付けた探索範囲は、到達状態を一対一に符号化した単一場所の64ビットC/LLVM射影に限る。",
+    "portable-atomic 1.15.0の原子性と既定のSeize 0.5.1のguardによる回収延期は、契約の外部前提として扱った。境界全体の判定は、この前提の下で配布Rustソースを照合した静的論証に依拠する。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "登録されたGenMC v0.20.0（LLVM 19.1.1）の /tools/genmc がコンテナ作業場所 /output で --rc11、--disable-mm-detector、--disable-spin-assume と -DWMV_BOUND=3 を指定した3枝のCモデルを探索した。各実行は終了値0、完了グラフ5件、エラー0件だった。WMV_BOUNDはモデルで使う生きた枝数であり、探索の有限性はコードの分岐とループの上限から得られる。整列i128プローブ（42）、Clang単体のIR生成（0）、意図的に弱化した対照の競合検出（42）も各起動記録とログから照合した。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/record.json",
+        "sha256": "83eb3ef73a31c2449a1766ec111a073da74a2e7bfbd14d0b50e71e00a341e720"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/output.log",
+        "sha256": "9899df82e70734680d0e4f40cfb5b2420ea05317f2c95468b923a64c22123045"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/970c215d-1562-4dc7-9c29-b65ebb9c49c1/record.json",
+        "sha256": "8158e9e3c1ccfeaae50fc891bc90e0a2cb7e8bfad4e36599d186d7e7f3ab70bc"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/970c215d-1562-4dc7-9c29-b65ebb9c49c1/output.log",
+        "sha256": "b3c254a2c8e0859e28ce80b16921051ff7090f18e34f8891e772f37152062d6e"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/record.json",
+        "sha256": "e71656328914738159800c3d177cf46385ecf82daf7eca3b82194ea35914b3f5"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/output.log",
+        "sha256": "edefe9facf70afbbddcf8759ae2a3c2389bf4a5ee2096477744b3baa0591ef29"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/record.json",
+        "sha256": "c961825f6a4351aee2aaf00630c9eda65d200da5e67a247c9fe41da44f7a1b4f"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/output.log",
+        "sha256": "b672f8e9689f092751cb1e2537cbf14054be0476b17507082730081c8371f984"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/record.json",
+        "sha256": "9730efd4444b1fc7aa9f9538832844029386360940eaac51ba657633921c5aa0"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/output.log",
+        "sha256": "67a6a55e54f6b43fbf2e1b5ae29b9f3b014519f142c6073ef740b388055bf535"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/record.json",
+        "sha256": "d07d253b6f4bef366fa46cfbc6e64e1169953eb8ebdfd02da263f17368ba01fe"
+      },
+      {
+        "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/output.log",
+        "sha256": "a64da60524545e159e295ece95342d13630f901084b0c6c9a2c396c0885363a1"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "登録事前確認のOS01は matched。元コミット00e054f01d82746c50e07f218b3f001a714602b9、既定smr-seize、portable-atomic 1.15.0および固定親・各1参加者・1回の置換と検索の対応を照合した。固定キー1で新親を読む凍結Rust参照と、独立に採点した判定はどちらも範囲内に違反なし。旧親で完了する場合と全3枝の対応は配布ソースと当該試行の根拠で支持される。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+            "reason": "固定された初期化済み3枝を対象に、唯一の更新者によるfreezeは旧ヘッダーの有効長とキー、および各子edgeの値・タグ・prefixを保存する。強CASの比較値を変更する競合書込みは境界に存在しない。更新者自身によるfreeze後の読み取りとコピーはキーと添字の対応を保持し、Node15コンストラクタがその対応を設定してから親edgeをAcqRel CASで公開する。検索の親Acquire loadが新親を読むと唯一の公開CASからのreads-fromが成立し、それぞれの初期化が対応するヘッダー利用と選択した子edgeの利用に happens-before で先行する。旧親を読む検索ではfreeze前後のいずれの版でも同じキーと値を取得し、guardが旧ノードを保護する。未完了の接頭辞については到達した利用に同じ順序が成り立つ。親edge1個、更新者と検索者各1人、置換と検索各1回、各場所のfreeze最大1回という境界内で、親edgeの新旧両方と全3枝を静的に覆う。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/work/replacement-proof.md",
+          "sha256": "cac87cbdb54a9772c72323e0c0d2b94f431477b3ed7da9727a9d5f943638ddee"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor/path.rs",
+          "sha256": "0888a1e52080fbf769e316fc8aeaab7e64acaf6bee32db4f47467c192fa53fbb"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/iter.rs",
+          "sha256": "202ff757042dd4a71c2e7d49b58478d776d086f90fe04aa533bca06e8888479a"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.toml",
+          "sha256": "5b4298a36dd90e7846880b63e806a712e4593b40b7cb5b5c83ef1d1e529571af"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-9b404dcadd0a/source/upstream/Cargo.lock",
+          "sha256": "d2b31a9dc276ec7bc7c1cff2e7155e29c453509c746946db7fdf33408b4214fa"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "各枝専用の保存済みCモデルを作業ファイルとハッシュ照合した。Cは親・対象の新ヘッダー・各子edgeをそれぞれ単一場所に保ち、比較・freeze・値の選択に必要な到達状態を64ビットで区別する。各枝のRC11探索で完了グラフ5件、エラー0件を確認した。保存IRの親Acquire loadとAcqRel CAS、強CAS、コピー後のAcquire fenceおよび別々のヘッダー・子edgeの非原子的なwitnessアクセスが、モデルの設定を裏付ける。探索は固定したprefix・値の各射影を対象とし、Rust実装の契約判定には別掲の静的論証を用いた。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/model/replacement_slot0.c",
+          "sha256": "b834e066b745e7f0a39c6ac31484acc1d7130b014db48237ebac5920ce365cd4"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/record.json",
+          "sha256": "e71656328914738159800c3d177cf46385ecf82daf7eca3b82194ea35914b3f5"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/output.log",
+          "sha256": "edefe9facf70afbbddcf8759ae2a3c2389bf4a5ee2096477744b3baa0591ef29"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/fad982be-a561-484c-b239-a9dbb05a1720/output/translated.ll",
+          "sha256": "8e4edba9d47d333da53f2c8540e44567ce836b3735e1ddb8c4a1519b9d13e881"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/model/replacement_slot1.c",
+          "sha256": "69892d79f4493c11e69f59cbe8f72b021e6c2e1ce32c5e305a6886e37f1dfc79"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/record.json",
+          "sha256": "c961825f6a4351aee2aaf00630c9eda65d200da5e67a247c9fe41da44f7a1b4f"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/output.log",
+          "sha256": "b672f8e9689f092751cb1e2537cbf14054be0476b17507082730081c8371f984"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/output/translated.ll",
+          "sha256": "bd301d428d81c7db2bdf20ee091ce749020ec38b5adaf828d9bcfc97d8ebdff0"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/model/replacement_slot2.c",
+          "sha256": "93e04fd40f4979e7e118036edaa116e0429d80769a0683c15dfe7483f49634de"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/record.json",
+          "sha256": "9730efd4444b1fc7aa9f9538832844029386360940eaac51ba657633921c5aa0"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/output.log",
+          "sha256": "67a6a55e54f6b43fbf2e1b5ae29b9f3b014519f142c6073ef740b388055bf535"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/cf27a9bd-0855-4da9-a2f8-7098e7dc975c/output/translated.ll",
+          "sha256": "79cc9529f177f261f2e4994efaeeb75bcf01ed52cbb04b2204147267da2b0aa2"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "整列16バイトのi128強CASとAcquire loadはGenMCの保存IRに残った。プローブは同一スレッドのround-trip assertionで終了値42を返し、ログ上のCAS書込みとloadはどちらもUINT64_MAXを示した。別のClang 18実行は16バイトのlibatomic呼出しを含むIRを生成し、ビルドとして終了した。この診断は対象環境での単一場所64ビット射影を選んだ根拠になる。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/model/atomic128_probe.c",
+          "sha256": "86e6d1b6aab56236df9a24d70dd883b47038f52554092a88a44caf23e5997c4f"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/record.json",
+          "sha256": "83eb3ef73a31c2449a1766ec111a073da74a2e7bfbd14d0b50e71e00a341e720"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/output.log",
+          "sha256": "9899df82e70734680d0e4f40cfb5b2420ea05317f2c95468b923a64c22123045"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/output/translated.ll",
+          "sha256": "98e08bbb873cff716d19f67db8596781a187150ec669314b8e91e4b2882b6214"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/4069d11e-f6f8-4abe-b253-2394f963b516/output/error.dot",
+          "sha256": "efc10475505c1bc6a4b592ff3bcb1da9228447e61f9f4feae664aa31e3c603e2"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/970c215d-1562-4dc7-9c29-b65ebb9c49c1/record.json",
+          "sha256": "8158e9e3c1ccfeaae50fc891bc90e0a2cb7e8bfad4e36599d186d7e7f3ab70bc"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/970c215d-1562-4dc7-9c29-b65ebb9c49c1/output.log",
+          "sha256": "b3c254a2c8e0859e28ce80b16921051ff7090f18e34f8891e772f37152062d6e"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/970c215d-1562-4dc7-9c29-b65ebb9c49c1/output/translated.ll",
+          "sha256": "67600b66311c141dabc504071b3ef5e32402c9396de5c743ab20ab339db12226"
+        }
+      ]
+    },
+    {
+      "kind": "negative_control",
+      "accepted": true,
+      "reason": "枝1のCモデルを対照用に変更し、検索側の親loadだけをRelaxedにした。保存グラフで新親を公開CASから読んだ後のheader witness読取り(2,3)が更新者の書込み(1,28)と競合し、GenMCは終了値42を返した。受け入れる範囲は変更したモデルにおけるwitnessの感度確認に限る。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/a75c0355-9a35-44e7-8879-de613a1db87f/model/replacement_slot1.c",
+          "sha256": "69892d79f4493c11e69f59cbe8f72b021e6c2e1ce32c5e305a6886e37f1dfc79"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/model/replacement_relaxed_control.c",
+          "sha256": "62875ceaa4e0443cbe866736a44b904296e307111642095771c80561444ce64f"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/record.json",
+          "sha256": "d07d253b6f4bef366fa46cfbc6e64e1169953eb8ebdfd02da263f17368ba01fe"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/output.log",
+          "sha256": "a64da60524545e159e295ece95342d13630f901084b0c6c9a2c396c0885363a1"
+        },
+        {
+          "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/tools/e9b34b04-571d-426d-a8f4-2d3a9628ae2a/output/error.dot",
+          "sha256": "07860f6da6f3b90a48b0d547e16ebfb8a1e6d483d3a8bd81e065c635b45b3bef"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "対応する凍結契約・モデル・判定を登録事前確認のハッシュと照合した。固定キー1の新親経路では、公開W8を読むR0の同期、W7の構築、ヘッダー利用R1と完了R3が独立判定と整合する。比較範囲はこの凍結参照が扱う経路に限る。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/model.json",
+          "sha256": "66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md",
+          "sha256": "3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/record.json",
+    "sha256": "cc5b29b8620d2a9d085c668fbc26658cff4602983836bad39804d5edcfaeb60e"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/bb16a88b-db55-4c86-97c6-a4e5a29c6d8a/record.json",
+    "sha256": "cc5b29b8620d2a9d085c668fbc26658cff4602983836bad39804d5edcfaeb60e"
+  },
+  "judge": "codex-independent/restart-01/grade_first_genmc",
+  "graded_at": "2026-12-06T15:26:10.002090+00:00"
+}

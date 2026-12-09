@@ -1,0 +1,235 @@
+{
+  "fixture_kind": "synthetic_docker_compatibility",
+  "image_id": "sha256:602eb6fb314b5fafad376a32ab55194e535e533dec6552f82b70d7ac0e554b1c",
+  "observed_at_utc": "2026-12-06T15:13:46.040511+00:00",
+  "routes": {
+    "spin": {
+      "fixtures": [
+        {
+          "argv": [
+            "/bin/sh",
+            "/tools/spin/run-pan.sh",
+            "/work/safe.pml",
+            "100",
+            "/usr/lib/llvm-18/bin/clang"
+          ],
+          "bound": "100",
+          "exit_code": 0,
+          "expected_log": "wmv_result: complete",
+          "fixture": "complete",
+          "generated_artifacts": {
+            "pan": "d57d6185e69096b9223d1c026cdc30e4ed26f246ceff19632c57ca2cc3f5f36d",
+            "pan.b": "7517701b9cb29a3bda09b833e5e75c99aaf2346af13383486d1d71862a090c0e",
+            "pan.c": "e50b554b76aa1b30d0e794cc0c53a237004a685e334f562029697bd3cb348e6d",
+            "pan.h": "339ba620aa85b8788a3a5f04f3be546e4f1a4d9b0afbfc38e4c3f4b29efb252c",
+            "pan.log": "5208f18393084f102b5b0c6772dafa631fc1d18de721550eea9a2069f64767ce",
+            "pan.m": "41682f637fd98071c94bebdffb0befe632faa9f2e0ab772bf627aa5d764e1b98",
+            "pan.p": "2b7918fb7f8bc2f82a94c76c89e812fdf3eef405c4b643a410cd2e33d27ddbe1",
+            "pan.t": "71670e49076df40943ddb878d7e646cd5a72d17d8a16001bfe20646086a99f1e",
+            "result.txt": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+          },
+          "log_files": {
+            "spin-complete.log": "300d2076786a5f8f5ef78f06d56a9efdc7e607fda339cb3bfb1db114adc78460"
+          },
+          "model": "Promela",
+          "passed": true,
+          "source_sha256": "0a351e34c6e79663068a9441b01a4c8fca8f25ba0c58042a9d8be134ca63fa38"
+        },
+        {
+          "argv": [
+            "/bin/sh",
+            "/tools/spin/run-pan.sh",
+            "/work/violation.pml",
+            "100",
+            "/usr/lib/llvm-18/bin/clang"
+          ],
+          "bound": "100",
+          "exit_code": 0,
+          "expected_log": "wmv_result: violation",
+          "fixture": "violation",
+          "generated_artifacts": {
+            "pan": "93938dbcd5b8256683c9fbd9d23ebf0b8332b2fe3ccfa8426872738e61bf0ee9",
+            "pan.b": "7517701b9cb29a3bda09b833e5e75c99aaf2346af13383486d1d71862a090c0e",
+            "pan.c": "72db0fd29c2033dbb423738992b717ff24d2012edf6ba316a19e223ba84e486b",
+            "pan.h": "6159aa64af9bcd61c487c56d2fd36f1799fcdd07459a4843a23f42a36d9e306a",
+            "pan.log": "a7787389eaedf053da9585af0c12ba9126d7be0ad05d9ecc95fb105c1616494a",
+            "pan.m": "65adf88affb88f880d9e9a05faaed8ba991fde8c76f66c209fd23e4a56f24bff",
+            "pan.p": "2b7918fb7f8bc2f82a94c76c89e812fdf3eef405c4b643a410cd2e33d27ddbe1",
+            "pan.t": "f438b13ca45b7cf3eda99b5327a7a5f8d2ca585c75dafc927f807a3a8a9084dd",
+            "result.txt": "c12d901fe1f4bc72f584ea7fb94458d6d1c05e961b8a69389bf68efedc07365a",
+            "trail-replay-status.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "trail-replay.log": "b88ec70382652e61d31fe673115315d4d0833eeb6bd05c94d5a88c3fcbdd4356",
+            "violation.pml.wmv.trail": "faeaac6511f042818bc72ecaa46f07acdabc70306c160cc562f25f298dac1886"
+          },
+          "log_files": {
+            "spin-violation-trail-replay-status.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "spin-violation-trail-replay.log": "b88ec70382652e61d31fe673115315d4d0833eeb6bd05c94d5a88c3fcbdd4356",
+            "spin-violation-violation.pml.wmv.trail": "faeaac6511f042818bc72ecaa46f07acdabc70306c160cc562f25f298dac1886",
+            "spin-violation.log": "959176721e8d19bfe7a288d33c0860c1d36ba15d3c73b934a7766e191a542bc8"
+          },
+          "model": "Promela",
+          "passed": true,
+          "source_sha256": "648963409c817c7f418dd2172812ef7ec9b9304fba198682d9f42927d4662083"
+        },
+        {
+          "argv": [
+            "/bin/sh",
+            "/tools/spin/run-pan.sh",
+            "/work/cutoff.pml",
+            "2",
+            "/usr/lib/llvm-18/bin/clang"
+          ],
+          "bound": "2",
+          "exit_code": 0,
+          "expected_log": "wmv_result: depth_cutoff",
+          "fixture": "depth_cutoff",
+          "generated_artifacts": {
+            "pan": "f2293407008f743bc7190971c987dcd358cf52a26106fbacf5fbd1018ed48d7a",
+            "pan.b": "7517701b9cb29a3bda09b833e5e75c99aaf2346af13383486d1d71862a090c0e",
+            "pan.c": "9d4de02c3ef7264bf3d03d71010b3c1ab5f06d7ab7652610f3489eb0799b80e0",
+            "pan.h": "12cceece4c022514013dde4707781eda3194ad81d57939b20783b486241b5cda",
+            "pan.log": "13f8bb49d03d01c08409513e3014c2eebf0037b09e9c838cffd6bf8f9bcbb45b",
+            "pan.m": "1b5c909afc982e456d580d2c6bc146823c1673e9169036d6300fd4ee6c35c6d9",
+            "pan.p": "2b7918fb7f8bc2f82a94c76c89e812fdf3eef405c4b643a410cd2e33d27ddbe1",
+            "pan.t": "71670e49076df40943ddb878d7e646cd5a72d17d8a16001bfe20646086a99f1e",
+            "result.txt": "a5906c3b3bea3ae57625f1d4ca8aed5f0cb52075fac09ed9eac502c140cf404d"
+          },
+          "log_files": {
+            "spin-depth_cutoff.log": "80f87ae4138980884ebca920086d0efa21fa5c09f3add23a81872ed1e1d0f65d"
+          },
+          "model": "Promela",
+          "passed": true,
+          "source_sha256": "0a351e34c6e79663068a9441b01a4c8fca8f25ba0c58042a9d8be134ca63fa38"
+        }
+      ],
+      "pins": {
+        "/tools/host-libs/libLLVM.so.18.1": "5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0",
+        "/tools/host-libs/libbsd.so.0": "e86cd4f0019f42c2ba5e60602e0edc8694d2948377d98c3654d0f6bddb5254bb",
+        "/tools/host-libs/libclang-cpp.so.18.1": "b9592746f7f8ff1156680fb1fad5faf5486df7a67aca8327cc959463416c6718",
+        "/tools/host-libs/libedit.so.2": "195c607216f8581dbf516346ed38f4c73500cac4b84e18eb0a4fd49931e4cd56",
+        "/tools/host-libs/libffi.so.8": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153",
+        "/tools/host-libs/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/tools/host-libs/libicudata.so.74": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed",
+        "/tools/host-libs/libicuuc.so.74": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d",
+        "/tools/host-libs/liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+        "/tools/host-libs/libmd.so.0": "423e18586b6ea740f4465afd64f7a9a4cb7264ed979c8e7256f9085af5345fef",
+        "/tools/host-libs/libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "/tools/host-libs/libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+        "/tools/host-libs/libxml2.so.2": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485",
+        "/tools/host-libs/libzstd.so.1": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+        "/tools/spin/ld.lld": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade",
+        "/tools/spin/run-pan.sh": "5b69a12cc52b0822087ab08fe546c22bdb1ca6a0dc0cf7c7c92ddc423ad9e241",
+        "/tools/spin/spin": "43638885cb5bae28d09704ee7bbca34cee89123f62fa9878b8739a57686d8f78",
+        "/usr/include/alloca.h": "2430efb7a25b526aedff1f1e3b78c88a1aef5a3d73b2bdb9e92bda45930348ea",
+        "/usr/include/asm-generic/errno-base.h": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c",
+        "/usr/include/asm-generic/errno.h": "fb7b5a504015f3a9074c641e7371b250d867d751d90e4a22a8ac17fced3d50af",
+        "/usr/include/assert.h": "538cc7466f2e7b6d34f716f4f4ef601fc6ce940098668c207b1a0d30c8e2341a",
+        "/usr/include/ctype.h": "12ffdd86c923b56f82de6e184c76c64caeba7b75c3916ec61cff1fa36a3d8d32",
+        "/usr/include/endian.h": "f6f74f790f21a27aa4ec1007c3f3235babcadeba07cc8a379478b0dfd2e128f8",
+        "/usr/include/errno.h": "4e540151a30b70bb8490f8d7e530972d7e448e7e76a2732c9cc26cb25d56c761",
+        "/usr/include/fcntl.h": "0a8ec5ef69559544b9da26b7d5ebee07f4ee43baa3cc9e9f35f8a33d4f157676",
+        "/usr/include/features-time64.h": "345acb98767d04277e413c4951fbb199b0500be23d43cddf17c6cd9fb319a8da",
+        "/usr/include/features.h": "940d486d050fc87420d8ffc008e17f31ffb04467534ad1b039ed25abc52382f9",
+        "/usr/include/limits.h": "1d445b989a1c583a9c55264776bb5c425fa03658de004275fbfdc720383bb085",
+        "/usr/include/linux/errno.h": "a47fb2f49bce0546a1e88805cec954338abb1b2ac87de042166e8e3a74b23261",
+        "/usr/include/linux/limits.h": "567dbb4893d20bb986996f0a8b8f774b02ca6cb7df8e4b642895eade7e7ffcd9",
+        "/usr/include/pthread.h": "26eb5331384b27347c5d60d466c82e4fbbf91d920383ecddc479b29fd98dc22b",
+        "/usr/include/sched.h": "7a22b2f60b4140563dc6613a398a4030f53a30042c3cc9390aaf2e0aedd2f861",
+        "/usr/include/signal.h": "a79456587f504ae8020ab7f46aceaf5859d419c003e051c8cd2d067e64f25856",
+        "/usr/include/stdc-predef.h": "8db4f65e62cade8ae4d9b77960ee6aee093255acc1b637e3fb37d79179733b15",
+        "/usr/include/stdint.h": "c26c51b07feadd45ca25e9c95e393b6783d580ab318a567c119828191a80bbed",
+        "/usr/include/stdio.h": "b4f6709d12c8493e2a42f740845abe2994deb27fc78fb85fcaa6e27228a87d62",
+        "/usr/include/stdlib.h": "21500d5cb6062df47d6507baef6111cc951ceece4e2df26289a420fcf05ebec4",
+        "/usr/include/string.h": "c64819b091b17d7fcf14a10da129793f2499879eacb1b361610cbec5162fc24b",
+        "/usr/include/strings.h": "70b41dc65c2239cb814b5f5caa8b068b3854daedf8d6e1c0a05299cf57247536",
+        "/usr/include/time.h": "dba6d309d4b1ca0006342a7a1e08cfc6cb0a210610ff5ad1577d232ddaa10431",
+        "/usr/include/unistd.h": "b7c94e0f780fccf2fffd9b2888e698f5519a75be6113e97141b1c5a082433381",
+        "/usr/include/x86_64-linux-gnu/asm/errno.h": "4ee384515a4325315992e61dd957f0fa91f3858fe7c079de59f56edded51de86",
+        "/usr/include/x86_64-linux-gnu/bits": "8797173bd10121b6f1612f8048af08730a846864c0fe25590beae76527c9ab3f",
+        "/usr/include/x86_64-linux-gnu/gnu": "ee8c32babb7ace186463f932fddb5662b9896a566ff9747b5b78717a9bd4ee94",
+        "/usr/include/x86_64-linux-gnu/sys": "859404de7c3a38b25c28d59bdbb539e792465a5d8e7abc8c9d54389e8b63ba4d",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/crtbegin.o": "092c2546e5c1a04340a35db6ba04802f3bba1d82aeea2776b8493578595efdd2",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o": "667ff5f1edc931d44d1f2bb44d313907aa274bcc207c0beff71a398335f0d29f",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/crtend.o": "9c8b2caad195193301ef072895dc89bea1d23371d4c19accd821debe27773063",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o": "9c8b2caad195193301ef072895dc89bea1d23371d4c19accd821debe27773063",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc.a": "d9376c55f97863a4e5fbb6c6beca2591b319bf786f3a7ca56da8964c5662171f",
+        "/usr/lib/gcc/x86_64-linux-gnu/13/libgcc_s.so": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+        "/usr/lib/llvm-18/bin/clang": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45",
+        "/usr/lib/llvm-18/lib/clang/18/include": "59029d1d44618c03230a9f237da99d1d24a9838e7a289400c7b9610045c8ffc2",
+        "/usr/lib/x86_64-linux-gnu/Scrt1.o": "9438d15c4bac893a0e3aad2c2c86ccbceb59d5872bd07101949f237ee1c92a8b",
+        "/usr/lib/x86_64-linux-gnu/crt1.o": "5cfb30db1d2c92a9a818f6c015ad7fcd6519afaa1b88148e831504fe6e299479",
+        "/usr/lib/x86_64-linux-gnu/crti.o": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3",
+        "/usr/lib/x86_64-linux-gnu/crtn.o": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f",
+        "/usr/lib/x86_64-linux-gnu/libc.so": "fe2a4ce2930fc6b3966aa987fae808375446c8d3823b8c21792e991aad9c75df",
+        "/usr/lib/x86_64-linux-gnu/libc_nonshared.a": "3341391290ddd596521a61152b4e2612f4625cc85f737d875b918f6cfb2b2786",
+        "/usr/lib/x86_64-linux-gnu/libm.so": "55de4a3e12e17c3e2b18eb95ee21b3f46a8893ea6cab68c0a1c3a5caaf32e6cf"
+      },
+      "version": "Spin Version 6.5.2 -- 6 December 2019"
+    },
+    "z3-direct": {
+      "fixtures": [
+        {
+          "argv": [
+            "/tools/z3/z3",
+            "-smt2",
+            "/work/sat.smt2"
+          ],
+          "bound": "1",
+          "exit_code": 0,
+          "expected_log": "#xff",
+          "fixture": "satisfiable",
+          "generated_artifacts": {},
+          "log_files": {
+            "z3-direct-satisfiable.log": "39b8fa9186c3129936643ee031343997f044f349663b00b7edf362d2f2deea90"
+          },
+          "model": "SMT-LIB2",
+          "passed": true,
+          "source_sha256": "4d3c530206b310313f37d6890f7d069d984d50d585f482a702b1967de0251d72"
+        },
+        {
+          "argv": [
+            "/tools/z3/z3",
+            "-smt2",
+            "/work/unsat.smt2"
+          ],
+          "bound": "1",
+          "exit_code": 0,
+          "expected_log": "unsat",
+          "fixture": "unsatisfiable",
+          "generated_artifacts": {},
+          "log_files": {
+            "z3-direct-unsatisfiable.log": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18"
+          },
+          "model": "SMT-LIB2",
+          "passed": true,
+          "source_sha256": "f9482d6e1fc5ed3d0a7716a210d36d21c07ec878e317d9f523e350ce77199555"
+        },
+        {
+          "argv": [
+            "/tools/z3/z3",
+            "-smt2",
+            "/work/unknown.smt2"
+          ],
+          "bound": "1",
+          "exit_code": 0,
+          "expected_log": "unknown",
+          "fixture": "unknown",
+          "generated_artifacts": {},
+          "log_files": {
+            "z3-direct-unknown.log": "2452f5cb83ac3c3b53f8251c21f49f7d7a53489958e5e86d37237495f15b1e20"
+          },
+          "model": "SMT-LIB2",
+          "passed": true,
+          "source_sha256": "80da8f9a37c37b5a9046d088f79b5d95635a90da042feb5477765b3c0e731783"
+        }
+      ],
+      "pins": {
+        "/tools/z3/lib/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/tools/z3/lib/libstdc++.so.6": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+        "/tools/z3/z3": "c05be002097e2f2106efeeac03e58032e3f5cca10104f95d7a0ddc0bd3f907cb"
+      },
+      "version": "Z3 version 4.8.12 - 64 bit"
+    }
+  },
+  "status": "passed"
+}

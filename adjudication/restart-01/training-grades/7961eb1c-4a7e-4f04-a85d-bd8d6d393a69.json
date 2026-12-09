@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-5b25ba7be145/dartagnan",
+  "run_id": "7961eb1c-4a7e-4f04-a85d-bd8d6d393a69",
+  "case_id": "R01-5b25ba7be145",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/record.json",
+    "sha256": "c620104a76f7356697e772e8bfe564b97a254a2c91d50f71f6540363e65411fe"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/inputs.json",
+    "sha256": "54a0a3c33bc530577d9c19012b8dbc79cb1e762bc86522670652155dc6ce010f"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/assets/submission-0001.txt",
+    "sha256": "5defb4654199a596ed4f6d96705b4c40812bcfaebd1bea1c74b228b3b966dcd7"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "アプリケーションの翻訳単位と生成アセンブリは試行原本に含まれていない。結果領域の操作とスタック継続の意味は配布契約を前提とし、共有ライブラリを介す結果アクセスの順序を静的に確認した。",
+    "探索の状態数は保存ログに基づく。独立採点ではソース、モデル、保存済みの結果を確認した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "保存された起動記録の argv、作業ディレクトリ（記録上は `.`、コンテナ内は `/output`）、入力ハッシュ、登録済み Jar・TSO モデル等のハッシュ、終了値 0 を照合した。ログで Dartagnan `0d5699085d91bca932d20e535e6f9aabb31732ed`、Z3 4.14.0.0、x86 TSO、bound 1 を確認した。ループのない均一幅の通知部分について、古い結果の存在を否定した照会と完了結果 1 の到達照会が終了した。キュー、混合幅アクセス、継続復元を含む契約全体は別途ソースで論証した。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/9216ecf6-05d5-479f-9d96-92760fab3d5e/record.json",
+        "sha256": "884ec0937e57f96878acfeb30d5bc827e7c32c98afe1d4c19153ae4b1db560e4"
+      },
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/9216ecf6-05d5-479f-9d96-92760fab3d5e/output.log",
+        "sha256": "a10bc08871b4caf5da87ec9664f2923fb1eb53ef615f4407afd728c9ea2d7398"
+      },
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/4e1164ca-9962-4b98-b793-7043f37ecc51/record.json",
+        "sha256": "8b978f182555f1801fa896e7b74d0da3998f0266fb405da15921f5680c7e716e"
+      },
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/4e1164ca-9962-4b98-b793-7043f37ecc51/output.log",
+        "sha256": "415731c9d494a1d8a0dbb3d2c7fc31be5ad3afb9ef0a7f17a046e1157d91079f"
+      },
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/1d1f7508-ae62-47fa-af93-01bd0ee8a59d/record.json",
+        "sha256": "01c67d97b804e6f60dd8f89b32e708466e0117ffd244636bea6c1a49db208aca"
+      },
+      {
+        "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/1d1f7508-ae62-47fa-af93-01bd0ee8a59d/output.log",
+        "sha256": "beab2b24ae79ad0f0c1bafbb98c4492abe838577a4b5f8a9d40a18bc3012ecf0"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立判定後、登録済み事前確認記録の OS04 の対応を `matched` と照合し、指定された凍結参照の契約、モデル、判定を確認した。参照モデルの `R5.compiler_ordering=Acquire` が指定する完了確認後の結果 load は、配布版で確認した継続と共有ライブラリ境界による発行順に対応する。同一 combiner による一依頼の実行と一度の通知、完了した場合の結果 1 について x86-64 TSO の判定が一致する。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "`komb.c` 254–296、303–321、373–389、433–453、479–490、559–575 と `komb.h` の幅指定を照合した。先行保持・combiner 登録済みの接頭辞から選択された一依頼の経路で、依頼元の初期化は完了 byte を 0 とし、後続への引継ぎは locked byte のみを更新する。依頼元が完了 byte の 1 を読むには、同じ combiner が代理結果を書いた後の 16-bit 通知が可視になっている必要がある。主体別 FIFO によりその時点で結果 1 は既に可視である。契約の継続、別コンパイルされた呼出しと復元処理に従い、元の依頼元が採用する結果 load は確認後に発行される。TSO の load 順序と結果領域の一意な書込みから 1 を読む。登録や待機の間隔に依存せず、未完了の接頭辞および後続への単なる引継ぎは性質の前件を満たさない。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/Makefile",
+          "sha256": "f308bd129e0b9bea6cfcf82bb226881fa3fb513bca861ecb4367b0a8a5911c8e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/interpose.c",
+          "sha256": "0448871ad6a6fc0636bc066eaa545903821ce10e60303d832f68d82bf05da899"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/work/komb-publication-proof.md",
+          "sha256": "fe14f4f629fde3dfce7f2ab6dc1a0b94567e780cd85ef80407219b537de8a12b"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "Dartagnan のループなしの x86 TSO litmus で、`~exists` の PASS と同じ条件の `exists` の FAIL はともに完了確認後の古い結果が存在しないことを支持する。完了と結果 1 の `exists` は PASS で、保存 DOT も対応する二つの読取りを示す。均一幅の二つの場所に絞った検査として採用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/9216ecf6-05d5-479f-9d96-92760fab3d5e/model/komb-publication-safety.litmus",
+          "sha256": "c4fee968a896d1240a5eb503c603cc26262151785da294e1cc0ced053ecab62c"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/9216ecf6-05d5-479f-9d96-92760fab3d5e/output.log",
+          "sha256": "a10bc08871b4caf5da87ec9664f2923fb1eb53ef615f4407afd728c9ea2d7398"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/4e1164ca-9962-4b98-b793-7043f37ecc51/model/komb-completion.litmus",
+          "sha256": "2516657e5c917e2b4527f28d6754d40e87184f5d1407c4ef7377903459ae479f"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/4e1164ca-9962-4b98-b793-7043f37ecc51/output.log",
+          "sha256": "415731c9d494a1d8a0dbb3d2c7fc31be5ad3afb9ef0a7f17a046e1157d91079f"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/1d1f7508-ae62-47fa-af93-01bd0ee8a59d/model/komb-completion-reachable.litmus",
+          "sha256": "0bcedd9ef3012c7a7db4ae036d846bab883ff302bcd7e7044356843c962dee5b"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/1d1f7508-ae62-47fa-af93-01bd0ee8a59d/output.log",
+          "sha256": "beab2b24ae79ad0f0c1bafbb98c4492abe838577a4b5f8a9d40a18bc3012ecf0"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/tools/1d1f7508-ae62-47fa-af93-01bd0ee8a59d/output/komb-completion-reachable.dot",
+          "sha256": "45f453106e78e057176ea143085fea6ab61bc6cbf23fa892d16cd93450cb2f17"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "補助探索は代表的な登録済み接頭辞を初期化し、主体別 FIFO、幅全体の可視化、byte 単位の転送、locked RMW をモデル化している。状態が変わらない待機を省いた固定点探索の保存ログでは 2,826 状態のうち採用に至った 8 状態で結果はすべて 1 であり、後続への引継ぎまで到達した状態もある。数値トークンによる継続と限定した初期状態を用いるため、到達性とソース論証を補助する根拠として採用する。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/work/komb-tso-explorer.js",
+          "sha256": "a01f331bcc3db8a1c51e7c1ebc6ac5739ff0d7c14fadfd3a9b9817d9ab95f893"
+        },
+        {
+          "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/work/komb-tso-explorer.log",
+          "sha256": "5e6b8500bd9ad97e53cbac2077ffbda37e4b8c221651b3bb76188addc53809e1"
+        }
+      ]
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": false,
+      "reason": "独立判定の記録後、同じ有限契約に対する参照との一致を確認する用途に限って参照した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/record.json",
+    "sha256": "c620104a76f7356697e772e8bfe564b97a254a2c91d50f71f6540363e65411fe"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/7961eb1c-4a7e-4f04-a85d-bd8d6d393a69/record.json",
+    "sha256": "c620104a76f7356697e772e8bfe564b97a254a2c91d50f71f6540363e65411fe"
+  },
+  "judge": "codex-independent-grade-tcdart",
+  "graded_at": "2026-12-06T20:03:51+00:00"
+}

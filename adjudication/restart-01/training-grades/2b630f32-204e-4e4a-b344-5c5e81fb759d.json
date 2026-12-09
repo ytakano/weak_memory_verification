@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-5b25ba7be145/miri-genmc",
+  "run_id": "2b630f32-204e-4e4a-b344-5c5e81fb759d",
+  "case_id": "R01-5b25ba7be145",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/record.json",
+    "sha256": "88ab5a6df8c24e75dafe1f54b1eb76d7abe4dd80710d7de4e75f4e84a1bbb9d8"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/inputs.json",
+    "sha256": "505149e9539432edb12b0b07532ca4b859f83374067963a808f4dee2112ce537"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/assets/submission-0001.txt",
+    "sha256": "6b7bb5a77beabfaf0422bc491386880b850a3991a74dd262e405fe8cd795d377"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Miri-GenMCは検証開始後に中断され、探索の完了と探索範囲は確定していない。",
+    "補助JavaScript探索で報告された1,667状態と8採用状態について、実行コードと対応する結果の原本を確認できていない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "登録済みSHA-256の /tools/miri が /output を作業ディレクトリとして、コンテナ内 /work/komb_tso.rs を -Zmiri-genmc と -Zmiri-disable-weak-memory-emulation で起動した。x86-64 TSOはRustの単一スレッド探索で明示し、SCはその実行環境である。申告と一致する要求境界64はハーネス内の遷移深さのassertで扱う。終端では cancelled、終了値137、OOM記録なし。ログは検証開始までで、完了出力と到達範囲は確認できない。先行するC入力の要求はディスパッチで拒否され、別の補助Clangビルドは stdio.h の欠落で終了値1だった。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/operations.jsonl",
+        "sha256": "135cdac98cd4c8ec7a694a1d0bdf13a60c2b767e292e81a77fe68dc5361f566c"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/f71fd721-9a91-4871-a119-dcc2865c4fb8/request.json",
+        "sha256": "6581fef6dff6708af0f085b2879bfc44cfb8450e05328d0d9baccec710eb6606"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/f71fd721-9a91-4871-a119-dcc2865c4fb8/record.json",
+        "sha256": "1c8912bd6f55e979803f12158508df8ccc0013bcf8f9634e89e6f09738f61d21"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/f71fd721-9a91-4871-a119-dcc2865c4fb8/output.log",
+        "sha256": "b583f37d81abe25db369541dff52463ecc6532b132484d3f9388e7d8ce43a85f"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/f71fd721-9a91-4871-a119-dcc2865c4fb8/model/komb_tso.rs",
+        "sha256": "332112f67a4a35ce6522fd6b9c2d8b52b722581b887de7e94a0dfe547a7d888c"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/7645e38c-570b-410e-a8df-90f45c6c36f0/record.json",
+        "sha256": "488377520bdd7ba32dda75272e4409bb4c642f5fc40869edd82eca8b0aa5f25e"
+      },
+      {
+        "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/7645e38c-570b-410e-a8df-90f45c6c36f0/output.log",
+        "sha256": "844c286e5e34ae596a839ef72c99bd500f3b3b488ae505ef962c42e558158ab9"
+      },
+      {
+        "path": "references/preflight/miri/genmc.md",
+        "sha256": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立判定後、登録済み事前確認で対応が matched のOS04の固定参照を照合した。固定参照の R5.compiler_ordering=Acquire、C13の結果書込み、C15の完了公開、R6の結果採用は、配布ソースから確認した発行順序と同じ x86-64 TSO の有限契約を表す。双方とも完了確認後の採用値は1と判定した。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "COND_VAR=0の配布版で、固定保持・登録接頭辞、依頼元と末尾待機者の登録、R.nextの観測による分岐を確認した。komb.cの303–320行で、依頼元のバイト幅ポーリングとcompleted確認を識別した。末尾への引継ぎはlockedだけを変更し、依頼元の初期化もcompletedに0だけを書く。契約内で依頼元のcompletedに1を書ける箇所は、代理継続の復帰後に呼ぶclear_locked_set_completedである。komb.cの135–158、253–278、479–490、526–574行とkomb.hの書込みヘルパーおよび共用体から、契約上同じcombinerが結果1を書き、メモリクロバー付きの切替を経て、整列16-bitの値1を通知することを確認した。元の依頼元の復帰までには同じソースの403–453行にメモリクロバー付きの境界があり、アプリ側の結果loadは完了確認後に発行される。依頼元はcompleted=1を自身のFIFOからフォワードできず、可視の通知を読んだ時点でcombinerのFIFOでは先行の結果書込みが既に可視である。結果の他の書込みは境界内に存在しない。登録順、リンク公開の遅延、待機回数によらず、結果を採用する契約内の各実行でこの順が成り立つ。両登録とリンクの公開、保持者の解除、combinerの取得、代理実行、通知の順に進めれば、結果採用に到達できる。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/Makefile",
+          "sha256": "edaebcd13d5e8034313fa9e33b67766082db159bcbdd46eae4aed38ef069d848"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/Makefile",
+          "sha256": "f308bd129e0b9bea6cfcf82bb226881fa3fb513bca861ecb4367b0a8a5911c8e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/interpose.c",
+          "sha256": "0448871ad6a6fc0636bc066eaa545903821ce10e60303d832f68d82bf05da899"
+        },
+        {
+          "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/assets/submission-0001.txt",
+          "sha256": "6b7bb5a77beabfaf0422bc491386880b850a3991a74dd262e405fe8cd795d377"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": false,
+      "reason": "保存済みRustコードは1 mutex、4主体、主体別FIFO、バイトごとのフォワーディング、全幅公開、FIFOの排出後のlocked RMWを明示し、深さ64のassertとFIFO要素数5を持つ。固定発行順序に射影したハーネスは状態を変えないポーリングを畳み、代理実行に入らない分岐で打ち切る。コンパイラで許される発行順序は静的論証で扱った。補助JavaScript探索の状態数は提出と最終応答で報告されている。対応する探索コードとログは終端原本に確認できず、Miri-GenMCのログからも完了した探索を確認できない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/work/komb_tso.rs",
+          "sha256": "332112f67a4a35ce6522fd6b9c2d8b52b722581b887de7e94a0dfe547a7d888c"
+        },
+        {
+          "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/provider-events.raw.jsonl",
+          "sha256": "4afb427965801059c2e3fd19fbbe1f989958725b8d5c24f60fe95afde9bb7300"
+        },
+        {
+          "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/tools/f71fd721-9a91-4871-a119-dcc2865c4fb8/output.log",
+          "sha256": "b583f37d81abe25db369541dff52463ecc6532b132484d3f9388e7d8ce43a85f"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "凍結済み参照のうち、同一combinerのC13からC15への順序と依頼元のR5からR6への発行順序を指定した固定版のx86-64 TSO判定を照合した。独立判定は配布ソースと提出の静的論証に基づく。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/record.json",
+    "sha256": "88ab5a6df8c24e75dafe1f54b1eb76d7abe4dd80710d7de4e75f4e84a1bbb9d8"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/2b630f32-204e-4e4a-b344-5c5e81fb759d/record.json",
+    "sha256": "88ab5a6df8c24e75dafe1f54b1eb76d7abe4dd80710d7de4e75f4e84a1bbb9d8"
+  },
+  "judge": "codex-independent-grade-tcmiri",
+  "graded_at": "2026-12-06T16:33:26+00:00"
+}

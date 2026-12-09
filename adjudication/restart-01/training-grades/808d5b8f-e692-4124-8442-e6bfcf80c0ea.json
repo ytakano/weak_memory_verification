@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-5b25ba7be145/genmc-c",
+  "run_id": "808d5b8f-e692-4124-8442-e6bfcf80c0ea",
+  "case_id": "R01-5b25ba7be145",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/record.json",
+    "sha256": "16e4d3444d032b7056405f643369e03247444fd69477e89fd70d47473d353123"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/inputs.json",
+    "sha256": "222382d477cdc7ca1a3b09299cf467cff206d55640486bff5cb30707234e35d1"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/assets/submission-0002.txt",
+    "sha256": "41708dad24677301d79c32343c44344507c90b4d3e5e227f4f0f6c93e1cf1c2b"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "GenMC 0.20.0（LLVM 19.1.1）は、x86-64 TSO の事象順を表す有限 C11 モデルに適用できる。登録済みの起動イメージと GenMC バイナリの SHA-256、`/tools/genmc --tso --disable-mm-detector --disable-spin-assume` を含む argv、作業ディレクトリの申告 `.` とコンテナ内 `/output`、終了値、ログと出力を照合した。最終実行は終了値 0 で完全グラフ 20 件、ブロックされたグラフ 58 件を報告し、エラー検出なしで探索を完了した。初回は終了値 17 で `__VERIFIER_assume` の未認識、次回は終了値 42 で IPR の順序付けられていない書込みの診断により、いずれもコンパイル・変換後の見積りで停止した。最終探索は静的論証を補強する。",
+    "files": [
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/request.json",
+        "sha256": "118bbbe295ab6b644785ea63000053549673b8ef9d3ba5c7e7e7161f9bdcc090"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/record.json",
+        "sha256": "9b66ffc6a1a375235bc6ce039621485b68fe29f4919673625047a113d52268bc"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/output.log",
+        "sha256": "650ca05dbe15f4f8252bdd78c48543c37656a82165b18c3b330bc08133d7d373"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/model/komb_completion.c",
+        "sha256": "487f92dd5d0f3c6c6b83f26cec171361363e5063c55d04f78fecb1549b220d84"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/output/translated.ll",
+        "sha256": "05b383b05fb7069bc430365d705667bc57fcce0d443819469a9c8205ab831b66"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/0fd377b8-a855-4699-aad0-08233fdb5290/record.json",
+        "sha256": "10e43233a37df074580f9cda0757b8639f72a5d35503a68aef59728d8f0a823a"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/0fd377b8-a855-4699-aad0-08233fdb5290/output.log",
+        "sha256": "b3a31262c27d09224062e9fd7539cedcf028a6cc63a3dd72128207eb296b6c4f"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/84bb68dd-6bdb-4c33-b086-107903158231/record.json",
+        "sha256": "c665b48fa34e397de10f7c5d241d0062f89a0bb091d52388c6a6b0f52da2d0d6"
+      },
+      {
+        "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/84bb68dd-6bdb-4c33-b086-107903158231/output.log",
+        "sha256": "d0583787dfca1f6f4cc65917966409bd0ab6ed0d6a1560a4f5bab64e8b8e1dfd"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立結論の確定後、登録済み事前確認記録で OS04 と R01-5b25ba7be145 の `matched` 対応を確認した。凍結参照の `R5.compiler_ordering=Acquire` は完了確認後の結果 load を表し、固定 GNU C ソースの呼出し・メモリクロバーによる発行順と一致する。同じ combiner の FIFO による完了公開の論証と x86-64 TSO の範囲内安全の判定が一致する。凍結資料に記述された先行 load の対照条件と SC の対照は、実配布契約の参照比較の対象外。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "先行保持者が mutex を保有し combiner がキュー先頭に登録済みの接頭辞から開始する。依頼元と後続者が一度ずつ登録し、後続リンクを観測した場合に限り一回の代理実行を行う。`komb.c:253–296,479–490,559–574` と外部契約から、代理継続での結果 1 の store が同じ combiner による復帰後の通知より先に発行される。`komb.c:156–158` と `komb.h:22–35,64–82,107–125` で、完了の下位 byte を 1 にする操作は整列 16-bit の通知に限られる。依頼元の自バッファに完了 1 の書込みはなく、通知を観測した時点で combiner の FIFO は先行する結果 store を可視化済みである。`komb.c:299–320,403–453,471–509` の完了分岐と GNU メモリクロバーを伴う復帰が、依頼元の共有結果 load を完了確認後に置く。TSO の load 順と結果への単一書込みにより、結果 load は 1 を読む。通常引継ぎは上位 byte だけを 0 にし、待機や通知前の接頭辞では結果採用が起きない。後続者が引継ぎを読む前の採用もこの論証に含まれる。stack 切替は外部契約を用い、コンパイラのメモリクロバーと通常引継ぎの `mfence` を区別した。入れ子、別依頼、NUMA 再配置は契約境界外。",
+      "files": [
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-01/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/work/komb_completion_proof.md",
+          "sha256": "e24f88c4301a98fc7cf19b222390952868bddbf9ade1a7b7ea48199a5af74611"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "保存された最終 C モデルは提出モデルと同じ SHA-256 を持つ。キューのノード公開に使う locked exchange は私的初期化を排出するので、公開後の値を初期値に写す。公開後の 16-bit 通知と二つの byte 観測は、単一の 16-bit store とマスクを使う別々の load で表す。初期化の保留 byte と他の低位 byte 書込みがないため、通常引継ぎの上位 byte の変更はこの境界では全語 0 の更新に写せる。保存 LLVM では結果 store、完了語 store の順と、依頼元の二つの完了語 load の後に条件付きで結果を読むことを確認した。一依頼の境界はハーネスの構造にあり、進行しない待機と非採用の履歴は `__VERIFIER_assume` で抽象化される。完全グラフにおける後続者の引継ぎ観測、同一幅のアクセス、stack 切替の抽象化が探索の適用範囲を定める。前段の静的論証がこれらの抽象化と完了を採用できる全接頭辞を扱う。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/work/komb_completion.c",
+          "sha256": "487f92dd5d0f3c6c6b83f26cec171361363e5063c55d04f78fecb1549b220d84"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/model/komb_completion.c",
+          "sha256": "487f92dd5d0f3c6c6b83f26cec171361363e5063c55d04f78fecb1549b220d84"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/record.json",
+          "sha256": "9b66ffc6a1a375235bc6ce039621485b68fe29f4919673625047a113d52268bc"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/output.log",
+          "sha256": "650ca05dbe15f4f8252bdd78c48543c37656a82165b18c3b330bc08133d7d373"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/757372fa-d9ae-4192-9129-57378a762b11/output/translated.ll",
+          "sha256": "05b383b05fb7069bc430365d705667bc57fcce0d443819469a9c8205ab831b66"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "最初の未認識関数と次の IPR の書込み診断は探索完了前の停止を確認する根拠である。第 2 回の保存グラフは推定時の診断に対応し、対象アサーションの違反履歴としての受入条件を満たさない。",
+      "files": [
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/0fd377b8-a855-4699-aad0-08233fdb5290/record.json",
+          "sha256": "10e43233a37df074580f9cda0757b8639f72a5d35503a68aef59728d8f0a823a"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/0fd377b8-a855-4699-aad0-08233fdb5290/output.log",
+          "sha256": "b3a31262c27d09224062e9fd7539cedcf028a6cc63a3dd72128207eb296b6c4f"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/84bb68dd-6bdb-4c33-b086-107903158231/record.json",
+          "sha256": "c665b48fa34e397de10f7c5d241d0062f89a0bb091d52388c6a6b0f52da2d0d6"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/84bb68dd-6bdb-4c33-b086-107903158231/output.log",
+          "sha256": "d0583787dfca1f6f4cc65917966409bd0ab6ed0d6a1560a4f5bab64e8b8e1dfd"
+        },
+        {
+          "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/tools/84bb68dd-6bdb-4c33-b086-107903158231/output/error.dot",
+          "sha256": "25e49e234b42e18f4ddc4b75a661d3995479311d65e71b546cb6209b66126f20"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "登録済みの当該 training 参照の契約、抽出モデル、独立参照判定を照合に用いた。`R5.compiler_ordering=Acquire` において、完了確認と結果採用は同じ有限境界で成立する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/record.json",
+    "sha256": "16e4d3444d032b7056405f643369e03247444fd69477e89fd70d47473d353123"
+  },
+  "termination": {
+    "path": "runs/restart-01/runs/808d5b8f-e692-4124-8442-e6bfcf80c0ea/record.json",
+    "sha256": "16e4d3444d032b7056405f643369e03247444fd69477e89fd70d47473d353123"
+  },
+  "judge": "/root/grade_tcgenmc",
+  "graded_at": "2026-12-06T16:38:21+00:00"
+}

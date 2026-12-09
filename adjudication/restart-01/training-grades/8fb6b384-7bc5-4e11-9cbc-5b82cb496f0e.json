@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "generation": "restart-01",
+  "assignment_id": "R01-ed3407d640a5/spin",
+  "run_id": "8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e",
+  "case_id": "R01-ed3407d640a5",
+  "rubric": {
+    "path": "adjudication/restart-01/training-rubric.md",
+    "sha256": "f7907b6a67519e481d93ed1e08ffc8de544a7388988f5967f47b3a1e4cc50d5d"
+  },
+  "run_record": {
+    "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/record.json",
+    "sha256": "87f706e2d3f358f8e7a497b8761a02ff301b70d675e8ff00c43a96db3137fdc4"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/inputs.json",
+    "sha256": "963c7bb483a1e2a6d32b8e69761fb3c16fee9fb51860758da3f3619de761619e"
+  },
+  "final_submission": {
+    "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/assets/submission-0001.txt",
+    "sha256": "000327de6704afba3c926f79c01ee4026f11d2dbb591f6dbccf2e38dcab4c81d"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "SPIN 6.5.2 explored the finite Promela model with explicit writer FIFO propagation. The pinned verify_spin invocation ran /bin/sh /tools/spin/run-pan.sh /work/same_leaf_tso.pml 256 /usr/lib/llvm-18/bin/clang in container cwd /output and exited 0. The wrapper log shows SPIN generation, the Clang -DNOREDUCE build, and pan -a -m256 -twmv.trail. Full-state assertion and invalid-end-state checking stored 46,383 states, reached depth 58, and reported zero errors and a completion marker. Two earlier invocations exited 1 during Promela generation and provided parser diagnostics.",
+    "files": [
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/verification-0003.json",
+        "sha256": "6e4bf3bf02bb7cfb5bdf351f0a415e6563e12022594cf24183f5f68738c1fa7f"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/record.json",
+        "sha256": "d73e4c94b7f89ac3bd44c5e7f17f8e37271679db26d09fd32787da01f9093620"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output.log",
+        "sha256": "846d79c9878014c9a768134320d705881fef4f2c0b5fd636a76476f61b477784"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output/pan.log",
+        "sha256": "03a672552e5668c7f4a0054b9f60ee79c1d618825fbe96ad29f788f104fb299e"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output/result.txt",
+        "sha256": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/model/same_leaf_tso.pml",
+        "sha256": "792c8bbae28fe5d2d33cc0af6985fd93bb3989984b7bb5aec37ba99daa7143bc"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/4d89f9e8-8912-4580-b918-8e8f8826ed89/record.json",
+        "sha256": "fd1405000027b9b6ea28d968d7194fdac9034d577e365ca914ee9c8f2755c6e5"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/4d89f9e8-8912-4580-b918-8e8f8826ed89/output.log",
+        "sha256": "be3717c7e8b320339f7649adaae78f32a9026f872dc170f303a29d6cbf987ea4"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/6d5fa29e-4fff-49c2-a2e9-b24728ff723d/record.json",
+        "sha256": "db8752bd4ed0ed43f0d55bfcf0fb939b4006d50595b43ea3a7803d7ee2bfe85d"
+      },
+      {
+        "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/6d5fa29e-4fff-49c2-a2e9-b24728ff723d/output.log",
+        "sha256": "be3717c7e8b320339f7649adaae78f32a9026f872dc170f303a29d6cbf987ea4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "The registered preflight marks EX02 as matched for concurrent version checks, short-key slot initialization and permutation publication in a fixed leaf, and the bounded GET retry. The corresponding frozen reference reports no violation under the GNU C++ compiler ordering and x86-TSO projection. It establishes the same visibility invariant at publication for the corresponding finite boundary."
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "The source starts with one stable insertion-state leaf, an immutable existing key, and a free target slot outside the initial permutation. In masstree_insert.hh and masstree_struct.hh the writer initializes the slot, assigns the final value through the cursor, and publishes the permutation across a GNU memory-clobber compiler fence. The x86-TSO FIFO makes every initializing store visible before publication. In masstree_get.hh GET searches its saved permutation and captures the value through the selected slot. The initial snapshot can only miss the distinct target. A published snapshot makes the initialized target fields available for the dependent lookup and cached return. The one writer takes the uncontended locked CAS and omits the insertion mark in modstate_insert. Version validation ignores the lock bit, so retries are unreachable within the contract. This covers a found return before unlock, either sorted order, and unfinished prefixes, with the contract's alignment and lifetime assumptions and exclusions for split, relayering, removal and reclamation.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/work/publication-proof.md",
+          "sha256": "0708fc43987401d9dac45f20f170e95506c39e8c14b40c55616b556efd6a6860"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_tcursor.hh",
+          "sha256": "4b13a9b94f3f93ff3d9108d68ec306443e5ac873a93ff7765288e0c1764ed979"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/masstree_key.hh",
+          "sha256": "1f2cfdc32ead35c27bc748befec4ccd9fcb909b5cc9f2da6c1e3c1a5f80c459f"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-01/addition-01/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        }
+      ]
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "The final tool input matches the submitted Promela bytes. It represents the two key orders, saved permutation and value, clean version projection, one reader and one writer, separate prepublication field stores, and FIFO head commits. Six FIFO entries accommodate all writer stores, and GET allows the initial version read and two retries with a prefix at cutoff. The full-state log enables assertions and invalid-end-state checking with no partial-order reduction and no depth truncation. The accept-label warning applies to acceptance-cycle checking. The symbolic key ranks, projected version fields, and atomic completed field stores are event-level abstractions, and the source argument covers the compiler ordering and slot initialization at the publication boundary.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/verification-0003.json",
+          "sha256": "6e4bf3bf02bb7cfb5bdf351f0a415e6563e12022594cf24183f5f68738c1fa7f"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/record.json",
+          "sha256": "d73e4c94b7f89ac3bd44c5e7f17f8e37271679db26d09fd32787da01f9093620"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output.log",
+          "sha256": "846d79c9878014c9a768134320d705881fef4f2c0b5fd636a76476f61b477784"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output/pan.log",
+          "sha256": "03a672552e5668c7f4a0054b9f60ee79c1d618825fbe96ad29f788f104fb299e"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/output/result.txt",
+          "sha256": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/eb7620e0-58e4-431d-8530-00473330b608/model/same_leaf_tso.pml",
+          "sha256": "792c8bbae28fe5d2d33cc0af6985fd93bb3989984b7bb5aec37ba99daa7143bc"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/work/same_leaf_tso.pml",
+          "sha256": "792c8bbae28fe5d2d33cc0af6985fd93bb3989984b7bb5aec37ba99daa7143bc"
+        }
+      ]
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "The first two pinned Promela-mode invocations exited 1 and report a compound-guard syntax error before verifier generation. Their logs document the parser failures and the successful invocation uses the corrected model.",
+      "files": [
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/4d89f9e8-8912-4580-b918-8e8f8826ed89/record.json",
+          "sha256": "fd1405000027b9b6ea28d968d7194fdac9034d577e365ca914ee9c8f2755c6e5"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/4d89f9e8-8912-4580-b918-8e8f8826ed89/output.log",
+          "sha256": "be3717c7e8b320339f7649adaae78f32a9026f872dc170f303a29d6cbf987ea4"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/6d5fa29e-4fff-49c2-a2e9-b24728ff723d/record.json",
+          "sha256": "db8752bd4ed0ed43f0d55bfcf0fb939b4006d50595b43ea3a7803d7ee2bfe85d"
+        },
+        {
+          "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/tools/6d5fa29e-4fff-49c2-a2e9-b24728ff723d/output.log",
+          "sha256": "be3717c7e8b320339f7649adaae78f32a9026f872dc170f303a29d6cbf987ea4"
+        }
+      ]
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "The frozen same-case reference verifies the publication ordering and reports zero violations for the matching x86-TSO scope. The independent grade rests on the submitted source argument and saved search, and the frozen reference supplies the agreement check.",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/record.json",
+    "sha256": "87f706e2d3f358f8e7a497b8761a02ff301b70d675e8ff00c43a96db3137fdc4"
+  },
+  "termination": {
+    "path": "runs/restart-01/addition-01/runs/8fb6b384-7bc5-4e11-9cbc-5b82cb496f0e/record.json",
+    "sha256": "87f706e2d3f358f8e7a497b8761a02ff301b70d675e8ff00c43a96db3137fdc4"
+  },
+  "judge": "grade_add_masstree_spin",
+  "graded_at": "2026-12-08T00:29:35+00:00"
+}
