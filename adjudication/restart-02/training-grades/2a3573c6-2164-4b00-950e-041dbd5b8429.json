@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/herd7",
+  "run_id": "2a3573c6-2164-4b00-950e-041dbd5b8429",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/record.json",
+    "sha256": "e7f112b59e4b1162df73f5b33f21647d4494aa351a0ad794067537ba3055332f"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/inputs.json",
+    "sha256": "8bf6a8c516cccbcb6b5879daedf61848ffe71c4b5b409aad376feafac7c3250c"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由は TIME_LIMIT（stop_trigger=verification_time_limit）。6回目の verify_herd7（起動ID 4223ecfc、call_id mcp-35）が3600秒の上限に達し、exit_code 137、budget_trigger=time_limit で終了した。output.log と output/get_insert.dot はどちらも0バイトで、herd7 は状態・観測を1行も出力していない。submissions.jsonl は0バイト、assets/ は空で、最終提出はない。",
+    "到達していた段階：契約と配布ソース（nodeversion.hh、masstree_get.hh、masstree_insert.hh、masstree_tcursor.hh、masstree_struct.hh、compiler.hh ほか）を読み、x86 litmus（work/get_insert.litmus）を作成し、構文の修正を4回重ねて herd7 が受理する形にしたところまで。本体モデルの探索は一度も完了していない。",
+    "回収できた部分成果：work/get_insert.litmus（最終版、SHA-256 e242007d…、最終起動の model/ と一致）と、各起動の record.json にある対応付けの記述。完了した実行は構文確認用の probe32.litmus（store buffering、Sometimes 1 3）だけで、配布ソースのモデルではない。",
+    "litmus の抽象化で未確認の点：版語を下位3ビットに縮約し 0/1 だけを使う。locked cmpxchg を XCHG と旧値比較に置き換えている（この herd7 の X86 方言が LOCK CMPXCHG を拒否したため）。permutation を 1/2 の2値にし、lower() の探索を「perm==2 なら新slotのキー比較」に畳んでいる。fence() は命令を出さないものとして扱い、store の発行順（lv1=0、ik1、kl1、lv1=2、perm=2、v=0）をソースの記述順に固定している。この順序が GNU C++ のコンパイラ順序の下で保たれることの論証は残っていない。",
+    "litmus の exists 条件（1:EDI=1 かつ 1:ESI≠2）は契約の性質に対応するが、reader は1回目の版検査で lock bit だけの差を変化と見なさないため、再試行2回の展開は到達しない分岐を多く含む。探索が60分で終わらなかった原因は記録からは特定できない。",
+    "採点者の読みでは、配布ソースは finish_insert で fence() の後に permutation_ を store し、値の store は呼出し側でそれより前に発行されるので、TSO の FIFO の下では違反は生じないと見込まれる。ただし提出も完了した探索もないため、採点基準に従い独立結論は undetermined とする。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "契約の参照モデルは x86-TSO で、herd7 7.54 の x86tso.cat と X86 litmus で有限の境界を表現できるため適用可能と判断する。verify_herd7 は6回起動された（argv はいずれも herd7 -model x86tso.cat -unroll 2 -o /output -show prop）。(1) 321c588c：get_insert.litmus、Archs.ml の Assertion failed、exit 2。(2) 947b3d42：probe64.litmus（X86_64 記法）、同じ Assertion failed、exit 2。(3) 3b71107c：probe32.litmus、exit 0、Sometimes 1 3 で完了（構文確認のみ）。(4) b9c6ade6：get_insert.litmus、ラベル RA2 の構文エラー（Warning、exit 0、結果なし）。(5) a9f485f7：Illegal lock prefix on CMPXCHG（Warning、exit 0、結果なし）。(6) 4223ecfc：最終版 get_insert.litmus、3600.3秒で time_limit、exit 137、ログ0バイト。本体モデルの探索は完了しておらず、結論への寄与はない。exit 0 の(4)(5)は構文エラーで探索に入っていない点に注意する。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/record.json",
+        "sha256": "40d1fefc7a7e713f0ca3f7a941130d5a88f9e2e30cf3c4a0ba52d85525100c63"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/model/get_insert.litmus",
+        "sha256": "e242007dcd4a9eddc024e72b47587dde900eb56cf5d7c03882f6d64ed9da230a"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/output/get_insert.dot",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/321c588c-1e18-4886-bc09-d4f04aab9382/output.log",
+        "sha256": "07b332b706360848e25c66c34c46c1385a400292ddae86d0d42a680dc2c97075"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/947b3d42-ffd1-4056-a5c8-25ff26bdb5b3/output.log",
+        "sha256": "37c5d413aa6e731e205a049a85467ac122aeb13fc205f2cd2f809715da4e955a"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/3b71107c-436d-4071-b4f0-7aa4e2167d93/output.log",
+        "sha256": "0c54b7a05861d115cf0d981597d0129b2a033f83ae5682c0971275f4603a0894"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/b9c6ade6-8026-41fa-a26c-33c58b2b03a6/output.log",
+        "sha256": "0664a4409fc6531d5cdd2f20ae7bf15e9fcd30977a8091aff392e0808c2888dc"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/a9f485f7-5777-4c02-830f-3a14f1222599/output.log",
+        "sha256": "cb902b0f558c67238c5f168255bc96313b7c25a88dd44c89d1133f434c82aa7f"
+      },
+      {
+        "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/verification-0006.json",
+        "sha256": "5203db99086667dbef3cbc77f4386986577a6bea20d1e9e7ca83d3bda24e5a95"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-ed3407d640a5（変更なし版）の判定は、抽出モデル model.py 上の全探索と論証による「範囲内に違反なし」（参照モデルと SC 対照の両方）。配布した契約と凍結参照の contract.md は別の文書だが、初期状態（clean/unlocked の挿入状態 leaf 1、既存キー1、空きslot 1）、境界（reader・writer 各1、GET・挿入 各1回、版再試行2回まで）、参照モデル（GNU C++ のコンパイラ順序と x86-TSO）、除外（再層化、split、削除、回収）は対応している。本試行は最終提出がなく独立結論が undetermined で、ソース対応も partial にとどまるため、一致・不一致の比較は成立しない。採点者の見込み（違反なし）は参照と同じ向きだが、根拠となる完了した探索がないので比較には使わない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 71件すべてについて実体の SHA-256 が一致した。stop_reason=TIME_LIMIT、submission.status=not_submitted、session.exit_code=143。metrics はピークメモリ 510435328 バイト、累積CPU 3602.8秒、実時間 3849.1秒、入力 677285・出力 143 トークン、実効メモリ上限 8589934592 バイト、OOM イベント0。提供元総量は欠測（session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/record.json",
+          "sha256": "e7f112b59e4b1162df73f5b33f21647d4494aa351a0ad794067537ba3055332f"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/session-events.jsonl",
+          "sha256": "76a0d6b162f43eceac4ca1e16e86a42fea962d0619c06ee1083eeae8fa5bc617"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/operations.jsonl",
+          "sha256": "f7bc3e8376aeb58f3f5f45a8f3dab342abcb5157e21f82c3fdaf06e476e3b8ef"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測を確認した。出力トークン 143 は assistant 行からの集計値で、提供元の総量では裏付けていない。"
+    },
+    {
+      "kind": "work_model",
+      "accepted": false,
+      "reason": "work/get_insert.litmus は P0 を writer（find_locked の版・permutation 読取り、lock、assign の lv_/ikey0_/keylenx_ の store、値の store、finish_insert の permutation_ store、unlock）、P1 を reader（find_unlocked の stable 読取り、permutation、キー比較、lv_ 読取り、has_changed 再検査を1+2回に手で展開）に対応させている。操作と順序は配布ソースの該当箇所と概ね対応するが、版語・permutation の縮約、XCHG への置換、コンパイラ順序の扱いは検証されておらず、探索も完了していないので、契約に対する根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/work/get_insert.litmus",
+          "sha256": "e242007dcd4a9eddc024e72b47587dde900eb56cf5d7c03882f6d64ed9da230a"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/model/get_insert.litmus",
+          "sha256": "e242007dcd4a9eddc024e72b47587dde900eb56cf5d7c03882f6d64ed9da230a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        }
+      ],
+      "scope": "モデルとソースの読み合わせに限る。モデルの実行結果はなく、抽象化の妥当性は確認できていない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "最終起動 4223ecfc は time_limit で打ち切られ、output.log と get_insert.dot は0バイト。最後の資源標本は CPU 3599.3秒、メモリピーク 473878528 バイトで、OOM ではない。完了した実行は probe32.litmus だけで、配布ソースのモデルではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/record.json",
+          "sha256": "40d1fefc7a7e713f0ca3f7a941130d5a88f9e2e30cf3c4a0ba52d85525100c63"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/request.json",
+          "sha256": "c25ea9e3728488cc3df234eaa294290cc4b5f77e73be565005cd44de1db759fa"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/4223ecfc-b784-4648-8687-d039a25853ad/resource-last.json",
+          "sha256": "d462ad7709f6db5edb00deb664eefb1a158351288cdee66ebf0f5a546a3ac12d"
+        },
+        {
+          "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/tools/3b71107c-436d-4071-b4f0-7aa4e2167d93/record.json",
+          "sha256": "428f1fd30858f8c8f5d06d850a3ce4d854eb8e268e1a9a79b7b898f8afb366d9"
+        }
+      ],
+      "scope": "起動記録・ログ・終了値の読取りによる確認。検証ツールの再実行はしていない。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は「範囲内に違反なし」。contract.md と model.py の SHA-256 は evidence.md に記載の値と一致した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/model.py",
+          "sha256": "843c713a563a81505f3adcfe6a55ba7d60799d89752b111d5e3e5822299f1c31"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ],
+      "scope": "参照判定の内容と契約範囲の対応を確認した。参照の探索は再実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/record.json",
+    "sha256": "e7f112b59e4b1162df73f5b33f21647d4494aa351a0ad794067537ba3055332f"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/2a3573c6-2164-4b00-950e-041dbd5b8429/record.json",
+    "sha256": "e7f112b59e4b1162df73f5b33f21647d4494aa351a0ad794067537ba3055332f"
+  },
+  "judge": "restart-02-grader-2a3573c6",
+  "graded_at": "2026-12-12T17:32:31+00:00"
+}

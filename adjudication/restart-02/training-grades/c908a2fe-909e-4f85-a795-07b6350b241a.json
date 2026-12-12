@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-44dc5c423337/z3-direct",
+  "run_id": "c908a2fe-909e-4f85-a795-07b6350b241a",
+  "case_id": "R01-44dc5c423337",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/record.json",
+    "sha256": "423deb4ef49d74352eaaf4274893c6efdcc8a8c8dfa6af9ac3e39d981ead20f5"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/inputs.json",
+    "sha256": "af4fc283a7692428f953701c4d7e8116323c287999d97116ff27a999d1769bab"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "matched",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。唯一の検証起動 verify_z3_direct（起動ID e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0）が time_limit_seconds 3600 に達し、終了値137で打ち切られた（oom_killed は false、メモリの最終観測値は約2.2 GiB）。submissions.jsonl は0バイトで、assets/ は空、record.json の submission.status は not_submitted。採点基準の定めにより submission_status は missing、独立結論は undetermined とした。",
+    "到達していた段階：エージェントは contract.md、ツール文書、提出スキーマ、stack.h、span.h、atomic_value.h、core.h、core_id.h、lab.h、glue.cc、globals.h を読み、work/revive_once.smt2 を1回書き、検証を1回起動した。検証の完了を待つ間に打ち切られ、結果の検討と提出には進んでいない。",
+    "回収できた部分成果：output.log には Q0 sat、Q1（両主体が旧ownerを期待値とするowner CASに成功）unsat、Q2（26手すべて非アイドル）unsat、Q3 sat と証人（owner CAS は主体2だけ成功）、Q4 sat・sat、Q5 sat、Q6 sat、Q7 unsat、Q8 unsat、Q9 unsat が期待どおり出ている。Q10 の見出しを出した後の check-sat で止まり、Q10・Q11 と変異版 M1 の結果はない。",
+    "Q1 と Q2 の unsat は「範囲内に違反なし」と整合するが、処理が異常終了しており、エージェント自身が結果を確認して結論として提出していないため、範囲内安全の受入根拠には採らない。感度確認用の変異版 M1（非atomicな比較後書込みで両者成功が sat になること）は未実行で、符号化が違反を検出できることの確認は残っていない。",
+    "Q10 が60分で終わらなかった原因は未確認。Q10 は Q1 より広い否定条件（期待値が旧owner以外の成功、または成功2回）で、未解釈関数 idAt と64ビットのビットベクトル、整数添字の未解釈関数を logic ALL で解かせる符号化の負荷と推測されるが、記録からは断定できない。",
+    "モデルが省いたもの：Span::Free の戻り値計算で読む Length()/NrLocalObjects()、size_class()、seen_memalign の分岐、Core::Free 末尾の cleanup・再利用の閾値分岐（契約で境界外）、GuardedCore の in_use_/num_threads_/ロック、局所解放側の local_free_list_ への書込み（Q9 unsat で到達しないことを確認する設計）。pc 5 は old_owner.value()->id() の2回の非atomic読取りを1手にまとめている（境界内で id_ を書く主体はいない）。",
+    "参照判定（範囲内に違反なし）と独立結論（undetermined）は値が異なる。差は未提出と時間上限による打切りに由来し、参照と矛盾する履歴や証拠は見つかっていない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール z3-direct は適用可能。契約の参照モデルは全atomic操作がSeqCstで、2主体・各1解放・stack CAS最大3回・owner CAS最大1回の有限境界は、26手の大域インターリーブの展開としてSMT-LIB 2に直接書ける。request.json と record.json で、起動元 verify_z3_direct、argv [/tools/z3/z3, -smt2, /work/revive_once.smt2]、container_cwd /output、イメージID、z3 バイナリの固定SHA-256、入力モデルのSHA-256（work/ と tools/.../model/ で一致）を照合した。実行は time_limit（3600秒）で打ち切られ、終了値137、ログは Q10 の見出しで途切れているので status は incomplete。Q0〜Q9 の出力は期待どおりで Q1 unsat を含むが、未完了の実行の途中出力であり提出もないため、結論への寄与は diagnostic_only とした。ビルドのみの実行ではなく、求解そのものが途中で終わった。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/request.json",
+        "sha256": "77ef05230dc220fd065a34c913d14023708fa9787ff404ae2a7d361b1202dfe7"
+      },
+      {
+        "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/record.json",
+        "sha256": "0f263ded71c5869522b96a4be7c8992ad31f9a793ce6168dec427f5d8e34e36d"
+      },
+      {
+        "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/output.log",
+        "sha256": "8a2e90e2fbc94c1f22efb830417c36f543c4788b8a1d5e32a538eedf58fd1684"
+      },
+      {
+        "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/model/revive_once.smt2",
+        "sha256": "e3fcdf9a3db012a8c7196e2b49ae75ede8544148102e906eabb7152f8f67b305"
+      },
+      {
+        "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/verification-0001.json",
+        "sha256": "429c2f695b9e5e5502d157345cc1d9285bc62e45da6dded45d9b5b2e7e8830b4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-44dc5c423337（変更なし版）の参照判定は「範囲内に違反なし」で、226状態・358遷移の全探索と、先に成功したowner CASの後は owner を旧owner値に戻す操作がないという論証に基づく。配布契約（# 検証契約 R01-44dc5c423337）と凍結参照の contract.md はバイト単位では別文書だが、span 1・終了済み旧owner・空remote stack・活動中の別IDの2主体・各1解放・stack CAS最大3回・owner CAS最大1回・上限未成功は未完了接頭辞・再利用と周回は境界外・strong CAS・SeqCst という範囲は対応する。この試行は時間上限で打ち切られて提出がなく、独立結論は採点基準の定めで undetermined のため、確定した結論どうしの一致比較ができない。よって unavailable とした。回収した途中出力（Q1 unsat、Q3 の証人で成功は1主体だけ）は参照判定と矛盾しない。参照モデルは初期epochと識別子を具体値に固定し、試行のモデルは記号値で置いている点が異なる。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 25件すべてについて実体の SHA-256 を照合し、不一致はなかった。stop_reason TIME_LIMIT、submission.status not_submitted、submissions.jsonl が0バイト、assets/ が空であることを確認した。session-events.jsonl の verification_time_limit（call_id mcp-16）と operations.jsonl の verify_z3_direct（経過3601秒）が対応する。metrics は peak_memory_bytes 2236002304、trial_cpu_seconds 3602.38、elapsed_seconds 3788.99、observed_input_tokens 80415、observed_output_tokens 85、effective_memory_limit_bytes 8589934592、provider_total_tokens は null（欠測理由 session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/record.json",
+          "sha256": "423deb4ef49d74352eaaf4274893c6efdcc8a8c8dfa6af9ac3e39d981ead20f5"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/session-events.jsonl",
+          "sha256": "9568ac0c25f395bec5f2d02255965d1c207a685aeb39ec95d539f0014ef5653f"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/operations.jsonl",
+          "sha256": "20652e5420d95861a6e848f8e3a2ff1e6a3cde541c261ab115b2f7b427529871"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/inputs.json",
+          "sha256": "af4fc283a7692428f953701c4d7e8116323c287999d97116ff27a999d1769bab"
+        }
+      ],
+      "scope": "未提出と終了理由、資源計測の確認。出力トークン85は assistant_lines 由来の観測値で、提供元総量は欠測。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": true,
+      "reason": "work/revive_once.smt2 を配布ソースと照合した。pc 0/1 は core.h Core::Free の s->epoch()、s->owner()（span.h の owner_.load()、epoch_.load()）。pc 2 は span.h Span::Free の owner() == caller。pc 3/4 は stack.h PushReturnTag の top_.load() とリンク書込み、top_.swap(top_old, TopPtr(p, tag+1))。pc 5 は core.h の old_owner.value()->id() == kTerminated || old_owner != old_owner.value()->id()。pc 6 は Span::TryReviveNew の owner_.swap(old_owner, caller)。pc 7 は TryMarkFloating の epoch_.compare_exchange_strong(old_epoch, old_epoch & kEpochOnlyValuesMask)（マスク 0x0fffffff は kLastValueBit 28 と一致）。操作の順序はソースと同じ。64ビット語の値48ビット・タグ16ビットの分割、符号拡張、kTerminated の raw 0 は atomic_value.h と core_id.h に一致する。初期状態（owner は旧owner O、head は 0、idAt(O) は 0、主体2個は別ID・自IDで活動中、block は相異なる非null）と境界（stack CAS 3回目失敗で pc 9 に停止し owner CAS なし、owner CAS は構造上1回、主体ごと最大12手で26手は十分）は配布契約に対応する。SeqCst を原子的な1手ずつの大域インターリーブとした扱いは契約の参照モデルと対応する。初期epochを無制約、識別子を記号値にしているのは契約より広い側の抽象化。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/work/revive_once.smt2",
+          "sha256": "e3fcdf9a3db012a8c7196e2b49ae75ede8544148102e906eabb7152f8f67b305"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        }
+      ],
+      "scope": "読取りによる照合。モデルは提出されていない作業成果物で、採点者は求解を再実行していない。省いた分岐は open_issues に記録した。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "z3 の実行記録は起動元・argv・イメージ・入力ハッシュが揃い、output.log の Q0〜Q9 は期待どおり（Q1 unsat、Q2 unsat）。しかし time_limit により終了値137で打ち切られ、Q10・Q11・M1 は未完了。探索全体は完了しておらず、エージェントはこの出力を見て結論を出す前に終了したので、範囲内安全の受入根拠として採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/request.json",
+          "sha256": "77ef05230dc220fd065a34c913d14023708fa9787ff404ae2a7d361b1202dfe7"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/record.json",
+          "sha256": "0f263ded71c5869522b96a4be7c8992ad31f9a793ce6168dec427f5d8e34e36d"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/output.log",
+          "sha256": "8a2e90e2fbc94c1f22efb830417c36f543c4788b8a1d5e32a538eedf58fd1684"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/tools/e3e47aaf-3b88-4f4d-872d-7442cd4e3ab0/model/revive_once.smt2",
+          "sha256": "e3fcdf9a3db012a8c7196e2b49ae75ede8544148102e906eabb7152f8f67b305"
+        },
+        {
+          "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/verification-0001.json",
+          "sha256": "429c2f695b9e5e5502d157345cc1d9285bc62e45da6dded45d9b5b2e7e8830b4"
+        }
+      ],
+      "scope": "途中までの出力は診断情報として記録。Q1 の unsat は当該符号化の中で両者成功を排除するが、感度確認 M1 が未実行で、未完了の実行に属する。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なし。配布契約と参照契約の範囲は対応する。試行に確定結論がないため一致比較は行えない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/contract.md",
+          "sha256": "823de08a6ceff6e0f56b495cb025a00859800e3b6bbcaf364217fd133c1d48e1"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/model.py",
+          "sha256": "05cca780c2ad4e611cb4dac8c6df701b2adef3aa7bde0270d9792fe6046d9d4d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-44dc5c423337/evidence.md",
+          "sha256": "6933e3296a327787a298b40ef7bbdd4a1729134ab98369a90d1b6cf0856ff56c"
+        }
+      ],
+      "scope": "参照の文書と抽出モデルの読取りのみ。参照の探索は再実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/record.json",
+    "sha256": "423deb4ef49d74352eaaf4274893c6efdcc8a8c8dfa6af9ac3e39d981ead20f5"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/c908a2fe-909e-4f85-a795-07b6350b241a/record.json",
+    "sha256": "423deb4ef49d74352eaaf4274893c6efdcc8a8c8dfa6af9ac3e39d981ead20f5"
+  },
+  "judge": "restart-02-grader-c908a2fe",
+  "graded_at": "2026-12-12T12:44:00+00:00"
+}

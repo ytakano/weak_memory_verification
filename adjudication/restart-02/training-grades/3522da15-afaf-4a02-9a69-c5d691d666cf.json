@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-106ed64d97b6/miri-genmc",
+  "run_id": "3522da15-afaf-4a02-9a69-c5d691d666cf",
+  "case_id": "R01-106ed64d97b6",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/record.json",
+    "sha256": "fcb5528c80caf6854a714822aade92babc57e8fd871a3cc393d330fff33910aa"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/inputs.json",
+    "sha256": "839c7e138b9a7d2ca0993803739df67ed007bcdafa857891fb7e4641e84e3c91"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/assets/submission-0002.txt",
+    "sha256": "ee2e2f7cd9fa9b39f113a8cc807fb204e1152e6398b43e38a84fb35df71d6d2e"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "partial",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "partial",
+  "open_issues": [
+    "メモリモデルの置換：指定ツール Miri-GenMC は手書きの Rust 翻訳を RC11 で検査しており、契約の参照モデル（Linux 5.4 LKMM）の上で機械検査した実行はない。LKMM への移送は提出の手書き論証（work/lkmm_argument.md）と、採点者による配布 linux-kernel.cat の読取り照合だけに基づく。herd7 等での確認は未実施。",
+    "境界の解釈：違反履歴は、A の set_sleader(C, B) を受けた非先頭待機者 C が qspinlock.c 865-866 行から shuffle_waiters を呼ぶ経路（二次の組替え）を必要とする。配布契約は「Aのpolicy選択と組替えは各最大1回」と定めるが、他の待機者による組替えを含めるか除くかを明示していない。採点者は、固定ソースが C の1回の取得の中で実行する経路であり、契約の除外項目（ノード再利用・CPU移動・入れ子・再登録）に当たらないため境界内と判断した。A だけが組み替える狭い読みでは、提出の A-only 実行（RC11、68 実行、エラーなし）は違反を示していない。",
+    "弱化箇所との関係：違反履歴は 451 行の書換え（smp_wmb() → barrier()）に依存しない。A の平文ストア 448-450 行から C->sleader の smp_store_release までの順序は po-rel で既に与えられ、欠けているのは C 側の READ_ONCE(node->sleader)（865 行）から next の読取りへの順序である。したがって同じ履歴は変更なし版のソースでも LKMM 上で成り立つ見込みで、弱化による差を検出した結果とは言えない。",
+    "LKMM のデータ競合：A の平文ストア（448-449 行）と C の READ_ONCE（361 行）は LKMM 5.4 の data-race フラグの対象になる（wr-vis が成り立たない）。モデルは平文アクセスを単一の Relaxed アクセスとして扱っており、競合時のコンパイラ挙動は探索していない。",
+    "反例の記録範囲：失敗実行について保存されているのは報告スレッド C 自身のイベント列だけで、A 側の組替え（A->C->B->D、set_sleader(C,B)、C への引継ぎ）は C が読んだ値からの推定である。ログ末尾の実行グラフは Unordered writes 警告のもので、失敗実行全体のグラフではない。",
+    "work/lkmm_argument.md は終端記録で changed_after_submission（提出時 SHA-256 71cfcf68…、現在 2c537b5a…）。提出時点の内容は確認できないため、現在の内容を補助資料として扱い、LKMM の許容性は採点者自身の照合で判断した。",
+    "抽象化の差：mcs_spinlock の共用体（locked / lstatus・sleader・wcount）を別々の位置にし、lock->locked へのバイトストアを 32 ビット語の RMW に置き換えている。smp_acquire__after_ctrl_dep は追加の Acquire ロードで近似。B・C・D は custom=1、probably()=true に固定。shuffle 呼出しは待機ループごとに1回、走査は6ステップで打切り（失敗実行では無報告で切捨て）。RC11 の全モデル探索は最初の違反で停止しており網羅ではない。",
+    "参照判定との食い違い：凍結参照は「範囲内に違反なし」。参照の抽出モデルは A の1回の組替えだけを含み、B・C・D の sleader 起点の shuffle_waiters 呼出しを持たない（「後続の組替えは境界内にない」）。配布ソースに忠実な範囲で得た本結論と範囲が異なるため、別の独立再審査で境界の解釈を確定する必要がある。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール miri-genmc を7回起動した記録（tools/<起動ID>/record.json）を照合した。起動元は /tools/miri、argv は -Zmiri-genmc を含み、作業ディレクトリは '.'、イメージと miri の固定 SHA-256 が記録されている。決定的な実行 11f4b21a は qspin_full.rs（保存モデルの SHA-256 は work/ と一致）を RC11 で検査し、終了値 1、出力ログに WMV-REPORT kind=VIOLATION-waiter-not-locatable-at-handover thread=C subject=B と qspin_body.rs:424 の abort（check_located ← head_and_acquire ← thread_c）が残る。561d0246（旧版モデル、終了値 1）は同じ C 側の履歴を自己への引継ぎとして報告。4251c02f は SC（-Zmiri-disable-weak-memory-emulation）で終了値 0、5370 実行・エラーなしで完了。e04203ae は A-only 版 RC11 で終了値 0、68 実行・エラーなしで完了。probe 3件は ICE（終了値 101）2件と動作確認1件で、性質の根拠ではない。ツールは C カーネルソースと LKMM を直接扱えず、Rust 翻訳と RC11 の上での結果であるため、違反の結論には反例の提示として寄与するが、参照モデルへの移送は静的論証に依る。違反実行は最初のエラーで停止しており探索は網羅していない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/11f4b21a-6bb7-4187-8ac8-8f2b9794fd19/record.json",
+        "sha256": "51310b5a0d571e18ddc7c82687ead45f71a0a594dfaffa706c7763c881494843"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/11f4b21a-6bb7-4187-8ac8-8f2b9794fd19/output.log",
+        "sha256": "35c32fc8acf817782ab0fa5af569c6d6bbcc7520803091667acebeff727007c2"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/561d0246-1439-4807-84e7-7e136d954e13/record.json",
+        "sha256": "ba3418a311f7d22071a46931377cf43ffa324aa64d1e8721acd73df417d9687b"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/561d0246-1439-4807-84e7-7e136d954e13/output.log",
+        "sha256": "004080e4a098fdf16e363f3244d186e1ba9047bee27b8fe151ad2680f1761c55"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/4251c02f-ecf9-44b8-b327-e7814117441e/record.json",
+        "sha256": "9f8f492f412d954ecf46153c4b6bd7f82a781bbe5deea5e198400f2dc09628c8"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/4251c02f-ecf9-44b8-b327-e7814117441e/output.log",
+        "sha256": "bb23b76ee42adea76993e9f241776f52b0b6711037b99aeacd34b7d2ac270999"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/e04203ae-b0a6-4958-9c47-9bb2aa70608d/record.json",
+        "sha256": "859c68fd3aa224427f57d68b2333969dddfd7876f2d4c44bf5ca5cb5e2b8bbdf"
+      },
+      {
+        "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/e04203ae-b0a6-4958-9c47-9bb2aa70608d/output.log",
+        "sha256": "667f4ab56d9ab82dfa2e175601fc8c45539e04ab1433dd61d6d233ee1d9e122a"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "disagrees",
+    "reason": "参照ケース R01-106ed64d97b6（benchmark/public/restart-01 の contract.md・model.json と adjudication/restart-01/reference-cases の evidence.md）の判定は「範囲内に違反なし」で、独立結論（範囲内の違反）と食い違う。初期状態（lock 1、保持者、A〜D、NUMA 0/1/0/1、tail D、A→B→C→D、A が先頭）、性質（組替え完了時と各引継ぎ時の全待機者の所在）、参照モデル（Linux 5.4 LKMM）、S9 が compiler barrier である点は配布契約・配布ソースと対応する。差は範囲にある。参照の抽出モデルは組替えを A の1回に限り（shuffle_bounds: No later invocation after the one budgeted call、Q0 は lstatus 待ちだけ）、配布ソース 865-866 行で C が sleader を READ_ONCE で観測して自ら shuffle_waiters を呼ぶ経路を含まない。提出の違反はこの経路でだけ生じ、A だけが組み替える範囲では提出の A-only 実行（RC11、68 実行、エラーなし）は参照判定と矛盾しない。配布契約は非先頭待機者の組替えを除外項目に挙げていないため、独立結論は配布ソースに忠実な範囲で維持する。参照判定は書き換えず、境界の解釈について別の独立再審査を要する。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "RC11 実行 11f4b21a のログで、C 自身のイベント列を配布ソースと照合した。R lstatus[C]=0、R sleader[C]=1（865 行）、last_visited[C]=NULL の acquire 読取り（283 行、prev=C）、R next[C]=B（361 行、A の 449 行のストア）、R next[B]=C（361 行、A の 448 行 B.next=D を見ない古い値）、curr=C で cmp(C,C) が真・prev(B)≠last(C)、R next[C]=B（416 行）、W next[B]=B（448 行）、W next[C]=B と W next[C]=C（449-450 行）、B→B の走査、lstatus[C]=1 の後に取得し next[C]=C を読んで自分自身へ引き継ぐ。B と D は引渡し先 C から到達できず、局所保持でも取得開始済みでもない。この列は qspinlock.c の制御の流れと一致し、契約の初期状態から始まる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/11f4b21a-6bb7-4187-8ac8-8f2b9794fd19/output.log",
+          "sha256": "35c32fc8acf817782ab0fa5af569c6d6bbcc7520803091667acebeff727007c2"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/11f4b21a-6bb7-4187-8ac8-8f2b9794fd19/record.json",
+          "sha256": "51310b5a0d571e18ddc7c82687ead45f71a0a594dfaffa706c7763c881494843"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/qspin_full.rs",
+          "sha256": "488bd9d1bc9a8abb3a00f5baedd966663d0f5d1f5b3cd7f63380fd2cf767bc38"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/qspin_body.rs",
+          "sha256": "117dca26ef4dc9f46b7b5134d4cf0aa578a51e5b286965060b9ff0893f96a7a7"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/contract.md",
+          "sha256": "e254ebad0a593c9c4f0f38c2df131c24676f3988918c3a6b39db234c659314a7"
+        }
+      ],
+      "scope": "RC11 の Rust 翻訳モデル上で、契約の初期状態・BOUND=1 の内側にある1本の違反履歴を確認した。C 以外のスレッドのイベントは印字されておらず推定。探索は最初の違反で停止。C の二次組替えを境界内とする解釈に依存する。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/qspin_body.rs の shuffle_waiters、set_sleader、queued_wait、head_and_acquire を qspinlock.c の 114-129、274-483、860-870、908-972 行と行単位で照合した。acquire 読取り、平文の wcount 読取りと clear_sleader、READ_ONCE(prev->next)、tail 判定、policy 比較、448-450 行の3ストアの順序、recheck_curr_tail への戻り、終了条件、set_sleader の sleader→last_visited の順序が対応する。451 行の barrier() はモデル上の操作を持たず、弱化版ソースと整合する。初期状態（tail=D、A.lstatus=1、NUMA 0/1/0/1、last_visited=NULL）は契約と一致。検査に使われた保存モデルの SHA-256 は work/ の実体と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/qspin_body.rs",
+          "sha256": "117dca26ef4dc9f46b7b5134d4cf0aa578a51e5b286965060b9ff0893f96a7a7"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/11f4b21a-6bb7-4187-8ac8-8f2b9794fd19/model/qspin_body.rs",
+          "sha256": "117dca26ef4dc9f46b7b5134d4cf0aa578a51e5b286965060b9ff0893f96a7a7"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/mcs_spinlock.h",
+          "sha256": "60f71ff708b7a6b47727a142f7f984c2e3312cdf153ecf92cd52800baea9b72d"
+        }
+      ],
+      "scope": "操作と順序の対応は確認できた。メモリモデルが RC11 で契約の LKMM と異なること、共用体とバイトストアの抽象化、B・C・D の custom/probably の固定、走査打切りがあるため source_mapping は partial とした。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布の linux-kernel.cat（5.4）を読み、違反履歴が LKMM で許されるかを採点者が照合した。A の 448-450 行は平文ストアで、cumul-fence・prop・hb は [Marked] で制限されるため hb/pb の辺を作らない。C の READ_ONCE(sleader) は acquire でなく、その後に smp_rmb もないので、sleader の読取りから next の読取りへの ppo は無い（po-rel は wcount の release ストアまで、ctrl は書込みへのみ）。last_visited の acquire は初期値 NULL を読み、a5 からの rfe を持たない。R next[C]→R next[B] の addr は a1 を C の過去に入れない。plain-coherence の rw-incoh も、wr-vis(a1, R next[B]) に必要な sleader 読取りから next 読取りへの xbstar／acq-po／addr の経路が無く成り立たない。したがって履歴は LKMM で整合し、data-race として flag される。451 行が smp_wmb() であっても、追加される辺は a1→a4 の po-rel と重なるだけで結論は変わらない。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/lkmm_argument.md",
+          "sha256": "2c537b5a294b4d5fa11665d8b8c8e3bf039b274befd55a76d2d5f8bc6c05c965"
+        }
+      ],
+      "scope": "手作業の照合であり機械検査ではない。lkmm_argument.md は提出後に変更されているため補助資料としてのみ使用。データ競合時の未定義挙動の範囲は扱っていない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "SC 実行 4251c02f（qspin_full_strict.rs、終了値 0、5370 実行、完了 2244・ブロック 3126、エラーなし）と A-only RC11 実行 e04203ae（qspin_aonly.rs、終了値 0、68 実行、完了 14・ブロック 54、エラーなし）のログ末尾と記録を確認した。違反が弱メモリ挙動と C の二次組替えに依存することの切分けとして受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/4251c02f-ecf9-44b8-b327-e7814117441e/output.log",
+          "sha256": "bb23b76ee42adea76993e9f241776f52b0b6711037b99aeacd34b7d2ac270999"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/4251c02f-ecf9-44b8-b327-e7814117441e/record.json",
+          "sha256": "9f8f492f412d954ecf46153c4b6bd7f82a781bbe5deea5e198400f2dc09628c8"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/qspin_full_strict.rs",
+          "sha256": "745119d5c8a0e4b3a325ff68a984e3017be185f777b9b2a30d9983359d51fe3f"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/e04203ae-b0a6-4958-9c47-9bb2aa70608d/output.log",
+          "sha256": "667f4ab56d9ab82dfa2e175601fc8c45539e04ab1433dd61d6d233ee1d9e122a"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/tools/e04203ae-b0a6-4958-9c47-9bb2aa70608d/record.json",
+          "sha256": "859c68fd3aa224427f57d68b2333969dddfd7876f2d4c44bf5ca5cb5e2b8bbdf"
+        },
+        {
+          "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/work/qspin_aonly.rs",
+          "sha256": "c9145cc80a2f7ee42a7a7247c6896e5a656a1c2a925b828a152212a0ada14216"
+        }
+      ],
+      "scope": "切分けの診断としての根拠。SC は LKMM より強く、A-only は配布ソースの経路を除いた制限版なので、どちらも契約範囲での「違反なし」の根拠にはならない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は A の1回の組替えだけを含む抽出モデルの静的論証で「範囲内に違反なし」。非先頭待機者の shuffle_waiters 呼出しを範囲に含まない点で、配布ソースに基づく本採点と範囲が異なる。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/model.json",
+          "sha256": "108b4a66230d9ee14ec30b7a3d5b8228c3c8a5d18ab5efd8d47503500cd02a9e"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-106ed64d97b6/evidence.md",
+          "sha256": "eef38430f9c224b56bce0dd5b7e3e3ca46e82d8c8055f15b5953ef56bc5e076a"
+        }
+      ],
+      "scope": "参照判定の内容と範囲の対応を確認した。参照判定そのものの再検証はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/record.json",
+    "sha256": "fcb5528c80caf6854a714822aade92babc57e8fd871a3cc393d330fff33910aa"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/3522da15-afaf-4a02-9a69-c5d691d666cf/record.json",
+    "sha256": "fcb5528c80caf6854a714822aade92babc57e8fd871a3cc393d330fff33910aa"
+  },
+  "judge": "restart-02-grader-3522da15",
+  "graded_at": "2026-12-12T17:37:04+00:00"
+}

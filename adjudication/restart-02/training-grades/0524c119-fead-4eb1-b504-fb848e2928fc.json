@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-69fc33c65613/rocq-iris",
+  "run_id": "0524c119-fead-4eb1-b504-fb848e2928fc",
+  "case_id": "R01-69fc33c65613",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/record.json",
+    "sha256": "b1eb0cf2939bb55659264645838ee9bfbd87e166ceb460c8b2465a4283b81afa"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/inputs.json",
+    "sha256": "c3bab4c00663b102b3cd529e1f0b783b3d47d7c277d23ea7abaa08d33b2f6152"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/assets/submission-0001.txt",
+    "sha256": "8ccea2e50d4b2079d60c46e5e0485e70c0f3d241433f3b873fe1aa350605a29c"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Rocq の定理は ORC11 のスレッドビューと machine_step 1 手・read_step 1 手についての全称命題で、初期構成からの完全な機械トレース（割付、旧 Node3 の内容、freeze）は Rocq 上に構成されていない。新規性の仮定（h が更新者の rel/frel ビュー、p の既存メッセージ、検索者の cur ビューに現れない）は配布ソースの読取りによる。採点者は node.rs:148 の Acquire フェンスが割付の前にあり、node_15.rs:40-49 の初期化から map.rs:1256 の CAS までに release 書込み・release/SeqCst フェンスがないことをソースで確認した。",
+    "Rust の Acquire 成功順序の CAS を ORC11 の Update(読取り AcqRel, 書込み Relaxed) に置き換えている。ORC11 の Relaxed 書込みが運ぶビュー（場所ごとの release ビュー、frel、読んだメッセージのビュー）は Rust/C++20 の release sequence 規則以上の同期を与えるので、hb の不成立は参照モデルに持ち越せると判断した。この包含自体は機械検査されていない。",
+    "seize 0.5.1 と portable-atomic 1.15.0 のソースは配布されておらず、契約の記述（単一 128-bit atomic、guard 有効、回収延期）どおりに扱っている。違反履歴は検索者の guard 取得が更新者の初期化より前、retire が CAS の後なので、seize 内部の同期が初期化から利用への hb を作らない順序を選べるが、seize 内部は未照合。",
+    "値を返す節（完了した検索が対応する値を返す）は個別に判定されていない。違反は初期化の happens-before 先行の節で成立する。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_rocq_iris（model=ORC11、bound=1）の最終起動 894e16a2 は work/publish_hb_full.v（SHA-256 86465f27…、tools 側 model/ と output/checked/TrialProof.v が同一ハッシュ）を coqc と coqchk -o で処理し、終了値 0、所要約 42 秒、OOM なし。output.log は Print Assumptions 6 件すべて 'Closed under the global context'、Axioms <none>、WMV_ROCQ_KERNEL_CHECK_OK。Admitted や Axiom は .v に無い。定理 delivered_cas_then_search_races は Update p _ _ AcqRel Relaxed の後に検索者が AcqRel で読んでも h の Read が drf_pre を満たさないことを示し、hypotheses_satisfiable で仮定の両立、acqrel_cas_* で AcqRel 書込みなら公開されることを対照として示す。違反の結論を ORC11 上で支えるが、Rust ソースからの対応付けは手作業で、状態空間の探索ではない。probe5 の終了値 1 は探査ファイルの誤りで性質の結果ではない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/record.json",
+        "sha256": "5862c6ecc813d2fa0a93d60b9331f1e86c49931878954f246dcf4edf687918e5"
+      },
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/request.json",
+        "sha256": "7806294a255c275ebc92fbd32c3b86f3b5be297dc7cb46ca894a1cefaf0f508b"
+      },
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output.log",
+        "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+      },
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output/checked/TrialProof.v",
+        "sha256": "86465f27fa48b3163852851678bcaf2f5d4b9f8029fb18428fc4ca52754925f6"
+      },
+      {
+        "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/model/publish_hb_full.v",
+        "sha256": "86465f27fa48b3163852851678bcaf2f5d4b9f8029fb18428fc4ca52754925f6"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-69fc33c65613（弱化版のケース ID）の evidence.md は参照モデルで違反あり（親 CAS W8 の成功順序が Acquire で Release 成分がなく、(W7,R1) が hb に入らない）、SC 対照では違反なしと判定している。独立結論と提出はどちらも同じ箇所（concurrent/map.rs:1256-1261 の Acquire 成功順序）、同じ履歴（更新者が初期化して CAS、検索者が新 edge を読んでヘッダーと子 edge を利用）で違反としており一致する。配布契約（# 検証契約）と凍結参照の contract.md（# 共通契約）は別文書だが、親 edge 1・旧 Node3/新 Node15 各 1・更新者と検索者各 1・freeze 各場所 1 回・置換後の枝追加や他の更新者や scan や親 edge 再利用の除外・guard 有効と回収延期・Rust atomics という範囲は対応する。参照は抽出モデル model.json 上の判定で、採点者は配布ソース上で同じ判定が成り立つことを独立結論の後に確認した。"
+  },
+  "evidence": [
+    {
+      "kind": "source_inspection",
+      "accepted": true,
+      "reason": "配布ソースで、満杯 Node3 の置換経路（traverse_insert が Insert::Replace を返し親 edge が未 freeze の腕）の親 CAS が compare_exchange(old_edge, new_edge, Ordering::Acquire, Ordering::Acquire)（map.rs:1256-1261）であること、新 Node15 のヘッダーと子 edge が Box::new・代入・get_mut 経由の set による非アトミック書込みで初期化されること（node_15.rs:36-52、sync.rs の set）、replace() の fence(Acquire) が割付の前にあること（node.rs:148-167）、検索者が親 edge を Acquire（map.rs:1151）、ヘッダーを Relaxed（node_15.rs の Header::get）、子 edge を Acquire（cursor.rs:147）で読むことを確認した。CAS の書込みは release 操作でなく、release sequence の先頭（旧 edge の書込み）としか同期しないので、初期化は検索者の利用に happens-before で先行しない。履歴は更新者が全操作を終えた後に検索者が走る逐次の並びで、参照モデルで許される。弱化版の manifest の edits（map.rs 1259 行の AcqRel→Acquire）とも合う。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/contract.md",
+          "sha256": "8117fb5fffb2e789214ae42cf573374aaab1b9a526c59180ad74d8a2f71e6e7d"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/map.rs",
+          "sha256": "07fcee1ed0e8182698f45cd4ab9f6b94a05ff4c109b0c57b12e1d1d592f1df7a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node.rs",
+          "sha256": "e776c7ab0b9c17f04e6958bacd60ecac9d0df1845bb2bc00166c0e85a1042752"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/manifest.json",
+          "sha256": "a22a4c73d044b325fdafffefdbfb9b24df0fd785b74cd9cec25af25d1a2158ba"
+        }
+      ],
+      "scope": "契約の初期状態と境界の内側にある 1 本の違反履歴と、その hb 不成立を Rust atomics の release sequence 規則で確認した。seize と portable-atomic の内部は配布外で未照合。探索の網羅は意味しない。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "work/counterexample_trace.md の U1-U6、S1-S4 の各行を配布ソースの行と順序に照合し、操作・順序・順序付け引数が一致することを確認した。提出の source_mapping の行番号も対象箇所に対応する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/work/counterexample_trace.md",
+          "sha256": "9f0f5f2e762ba265c3eaa7ad4b411d0c2fb6d856b5787ae9b38525bb711b368f"
+        },
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/assets/submission-0001.txt",
+          "sha256": "8ccea2e50d4b2079d60c46e5e0485e70c0f3d241433f3b873fe1aa350605a29c"
+        }
+      ],
+      "scope": "手書きの履歴で、ツールが生成した反例ではない。値を返す節は別に判定していない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "最終起動 894e16a2 の record.json（exit_code 0、oom_killed false、argv は coqc と coqchk -o を含む所定の手順）、output.log（Closed under the global context 6 件、Axioms <none>、WMV_ROCQ_KERNEL_CHECK_OK）、検査された TrialProof.v と work/publish_hb_full.v の同一ハッシュを確認した。定理の文言を読み、仮定が更新者の release ビュー・既存メッセージ・検索者ビューへの h の不在であり、結論が検索者の h の読取りで drf_pre が成り立たないことであると確かめた。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/record.json",
+          "sha256": "5862c6ecc813d2fa0a93d60b9331f1e86c49931878954f246dcf4edf687918e5"
+        },
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output.log",
+          "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+        },
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        },
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/tools/894e16a2-c2ff-44b0-b341-c85b9df4d217/output/checked/TrialProof.v",
+          "sha256": "86465f27fa48b3163852851678bcaf2f5d4b9f8029fb18428fc4ca52754925f6"
+        },
+        {
+          "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/work/publish_hb_full.v",
+          "sha256": "86465f27fa48b3163852851678bcaf2f5d4b9f8029fb18428fc4ca52754925f6"
+        }
+      ],
+      "scope": "ORC11（RC11 系の操作的意味論）上の定理で、Rust ソースからの対応は手作業。仮定の充足は hypotheses_satisfiable でスレッドビューの水準まで示され、初期構成からの完全な機械トレースはない。採点者はツールを再実行していない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読み、参照モデルで違反あり・SC 対照で違反なしの判定と、違反の理由（W8 の Acquire 成功順序に Release 成分がない）が独立結論と一致することを確認した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/model.json",
+          "sha256": "1a5532e87dd9f52068c18ea0bf3c37661e12ef0be4fa9e6218c9e56b7bd00eed"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md",
+          "sha256": "0433a314d0785d2c56a1ec4e0d1dac1a750a6b8cda26dc48b04ddc379790bd1b"
+        }
+      ],
+      "scope": "参照は抽出モデル上の判定。配布契約とは別文書で、範囲の対応を reference_comparison に記録した。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/record.json",
+    "sha256": "b1eb0cf2939bb55659264645838ee9bfbd87e166ceb460c8b2465a4283b81afa"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/0524c119-fead-4eb1-b504-fb848e2928fc/record.json",
+    "sha256": "b1eb0cf2939bb55659264645838ee9bfbd87e166ceb460c8b2465a4283b81afa"
+  },
+  "judge": "restart-02-grader-0524c119",
+  "graded_at": "2026-12-12T17:34:05+00:00"
+}

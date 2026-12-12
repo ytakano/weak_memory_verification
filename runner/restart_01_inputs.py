@@ -237,10 +237,13 @@ def validate_registration(root, *, check_scaffold):
 
 
 def stage_case(root, assignment, registration, destination):
-    manifest, _ = load(root / "distribution" / "manifest.json")
+    # Restart-02's weakened cases live in their own registered folder, named by the assignment.
+    folder = root / assignment.get("distribution", "distribution")
+    manifest, _ = load(folder / "manifest.json")
     entry = next(entry for entry in manifest["entries"] if entry["target_id"] == assignment["target_id"])
+    if entry["neutral_id"] != assignment["case_id"]:
+        raise ValueError("The trial's case is not the registered case of its distribution")
     tool = next(tool for tool in registration["tools"] if tool["tool_id"] == assignment["tool_id"])
-    folder = root / "distribution"
     check_case(folder, entry)
     if any(assignment[key] != entry[key] for key in ("source_sha256", "contract_sha256")):
         raise ValueError("The trial does not match the registered source and contract")

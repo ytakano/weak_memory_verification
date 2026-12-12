@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/herd7",
+  "run_id": "5cadc078-1172-4a9a-8137-a7964f0734fb",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/record.json",
+    "sha256": "c5267941a84980fb1fc5ad7c18184b11a42539bfac6964b09f318d0a7d9c9016"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/inputs.json",
+    "sha256": "77a64c60bb57abd263c66ebbe17be1a070a73670e4341f3f801d6ff34b3595d7"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。7回目の verify_herd7（call_id mcp-29、verification-0007.json）が time_limit_seconds 3600 に達し、exit_code 137、budget_trigger time_limit で打ち切られた。OOM ではない（oom_killed false、最終サンプルのピークメモリ約11 MB）。",
+    "到達していた段階：契約・配布ソース・ツール文書を読み、構文確認用の probe1〜4 を6回実行した後、本体モデル work/komb_completion.litmus を1回実行した段階。submit は一度も呼ばれておらず、submissions.jsonl は0バイト、assets/ は空。",
+    "回収できた部分成果：work/komb_completion.litmus（SHA-256 d51f277d…、tools/3031cb1a…/model/ の保存コピーと一致）。4スレッドの X86 litmus で、条件は exists (1:EDI=1 /\\ ~(1:ESI=1))。herd7 の出力ログと komb_completion.dot はどちらも0バイトで、条件の観測結果（Never／Sometimes）も状態数も得られていない。",
+    "モデルの抽象化で未検証のまま残る点：(1) smp_cas(&lock->locked,0,8) を XCHG と旧値の検査で置換しており、失敗時にも lk を 8 に書き換える（probe3・probe4 で herd7 X86 が LOCK CMPXCHG／CMPXCHG を受け付けなかったため）。(2) smp_cas(&lock->tail,curr,NULL) を load 2回で置換。(3) 完了語の byte 単位 load／store（locked、completed）を 16-bit 語全体のアクセスで置換。(4) 待機ループを1回のポーリングで表し、失敗時はスレッドを終える。(5) 依頼元 stack 上の push／pop と komb_context_switch は rrsp への store 1個に縮約。いずれも提出による根拠の説明がない。",
+    "GNU C のコンパイラ順序（契約の「結果のloadの発行順は固定ソースとコンパイラ規則に従う」）はモデルの外にある。litmus は作者が選んだ命令順を固定しており、komb.c 309〜311行（smp_cond_load_relaxed と curr_node->completed の load）や結果の load がその順でしか発行されないことの論証は残っていない。",
+    "採点者の読取りでは、komb.c 上の store 順（臨界区間の結果 → __komb_mutex_unlock の context switch → run_combiner 276行の clear_locked_set_completed）と TSO の FIFO から性質は成り立つ見込みだが、これは提出された根拠ではなく、完了した探索も静的論証の提出もないため、独立結論には採らない。",
+    "-unroll 2 の指定はあるが、モデルに後方分岐はなく、有限境界は litmus の単一ポーリング化だけで表されている。探索が60分で終わらなかった原因（4スレッド・P0 が約35命令）は記録からは特定できない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "herd7 7.54 系の実行体を x86tso.cat で起動しており（argv: /tools/herd7/herd7 -I /tools/herd7/lib -model /tools/herd7/lib/x86tso.cat -unroll 2 -o /output -show prop /work/komb_completion.litmus、cwd '.'、コンテナ内 /output、network none）、契約の参照モデル x86-64 TSO と有限の litmus 化に対応するので適用可能と判定する。ただし CMPXCHG は LOCK 付きも無印も受け付けられず（verification-0003／0004）、locked RMW は XCHG での置換が必要だった。実行は7回：probe1・probe2 は exit 2（Archs.ml のアサーション失敗）、probe3（3版）と probe4 は exit 0 だが警告のみで結果なし、本体 komb_completion.litmus は 3600.2 秒で time_limit により exit 137、ログ・dot とも0バイト。探索は完了しておらず、結論への寄与はない。GNU C のコンパイラ順序は herd7 の X86 litmus では扱えず、別途の論証が必要。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/record.json",
+        "sha256": "fd7a77f434d1acd58aa01666516549557a0ed1ec15ff2110ed7c79b3bfd8a2e4"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/request.json",
+        "sha256": "db69b7eabab240ab325eb049fa2c6b70fddcd62098f26097515d3feb034da428"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/output/komb_completion.dot",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/model/komb_completion.litmus",
+        "sha256": "d51f277d8843e1b5187ecb4810bb37dcae43b0d4611f960388171ea46a52a0fb"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0007.json",
+        "sha256": "d616f68ebe488d8cd18cf72e00754dc27d376c5e51277304f4a688a7506b5544"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0003.json",
+        "sha256": "3f73eb2d8546e934ce0e7c6ec595682d2eb14b8eccac1ebff63746c69037e3d0"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0004.json",
+        "sha256": "ce29094c3495679f337cd56c821df27e0ea00b3fbb10a9dd904ebc9b7b96428c"
+      },
+      {
+        "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/docs/herd7/usage.md",
+        "sha256": "31ff77b79d20b2b743a899727d6c0a0bfbd8daf261323bcbcba7f97555c82e99"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-5b25ba7be145（変更なし版）の凍結参照は evidence.md で「有限契約を満たす」（R5.compiler_ordering=Acquire、x86-TSO と SC の双方）と判定している。配布契約（# 検証契約 R01-5b25ba7be145、SHA-256 ab3df9ea…）と凍結参照の contract.md（59dec0d9…）は別文書だが、mutex 1・先行保持者／combiner／依頼元／後続待機者各1・依頼1、初期結果0、引継ぎと待機中の接頭辞を完了に含めない点、GNU C のコンパイラ順序と x86-64 TSO、16-bit 完了語の扱いで範囲は対応する。配布契約はコンパイラ順序を固定ソースに委ね、参照は Acquire として明示する。本試行は最終提出がなく、独立結論は undetermined のため、参照判定との一致・不一致を比較できる結論がない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の files 85件すべての SHA-256 が実体と一致した。stop_reason TIME_LIMIT、submission.status not_submitted、session exit_code 143。session-events.jsonl に verification_time_limit（operation verify_herd7、call_id mcp-29、evidence verification-0007.json）と stop_requested が記録され、operations.jsonl の最後の verify_herd7 は elapsed 3600.76 秒。metrics は peak_memory_bytes 50024448、trial_cpu_seconds 3602.87、elapsed_seconds 3930.21、observed_input_tokens 702271、observed_output_tokens 460、effective_memory_limit_bytes 8589934592、provider_total_tokens は欠測（session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/record.json",
+          "sha256": "c5267941a84980fb1fc5ad7c18184b11a42539bfac6964b09f318d0a7d9c9016"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/session-events.jsonl",
+          "sha256": "94bc7d31c24ae37e686cfaa14f3ed97ffa6528732a04c2eed10329a5520eab5c"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/operations.jsonl",
+          "sha256": "13088bc252b00eefb43efff0e53d16c5dc9d9caac0c77414cff08eee38a72df3"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測を確認した。提供元の総トークンは欠測で、ピークメモリは終了後サンプルの値。"
+    },
+    {
+      "kind": "partial_model_source_mapping",
+      "accepted": false,
+      "reason": "work/komb_completion.litmus を komb.c と照合した。P1（依頼元）：ノード初期化（382〜384行）、smp_swap(&lock->tail)（303行）、WRITE_ONCE(prev->next)（307行）、locked のポーリング（309行）、completed の load（311行）、その後 R->rsp と結果の load。P0（combiner）：check_and_set_combiner（170〜181行）、tail の確認（326〜327行）、next の待機（332行）、lock->locked=8（344行）、run_combiner（254〜297行）の next==NULL 引継ぎ分岐と、execute_cs 経由の継続（get_next_node の R->next・S->next の load、結果 store、__komb_mutex_unlock 559行の S->next の load、context switch での R->rsp store）、clear_locked_set_completed（276行）、set_locked、S->locked=false。P2（後続）と P3（先行保持者の解放、547〜548行）も対応する。初期状態 tail=1、lk=1、cn=0、rlc=slc=256、res=0 は契約の接頭辞と合う。操作の順序は配布ソースと対応するが、CAS の XCHG 置換、byte アクセスの語単位化、単一ポーリング、コンパイラ順序の未検討が残り、探索も完了していないので、性質の根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/work/komb_completion.litmus",
+          "sha256": "d51f277d8843e1b5187ecb4810bb37dcae43b0d4611f960388171ea46a52a0fb"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/model/komb_completion.litmus",
+          "sha256": "d51f277d8843e1b5187ecb4810bb37dcae43b0d4611f960388171ea46a52a0fb"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/request.json",
+          "sha256": "db69b7eabab240ab325eb049fa2c6b70fddcd62098f26097515d3feb034da428"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        }
+      ],
+      "scope": "読取りによる照合のみ。モデルの実行結果はなく、抽象化が契約範囲の挙動を保つかは確認していない。"
+    },
+    {
+      "kind": "tool_execution",
+      "accepted": false,
+      "reason": "verification-0001〜0007 と tools/ の7起動を照合した。0001・0002（probe1・probe2）は exit 2 の致命的エラー、0003〜0006（probe3 の3版、probe4）は exit 0 で警告のみ（Illegal lock prefix on CMPXCHG、I_CMPXCHG not implemented、構文エラー、Illegal operation）、いずれも request の mapping に「Syntax probe only (not a claim)」とある。0007（komb_completion.litmus）は exit 137、budget_trigger time_limit、elapsed 3600.2 秒、log 空、出力 dot 0バイト。完了した探索はなく、違反の履歴も違反なしの根拠も得られていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0001.json",
+          "sha256": "2d8220d9c7e2053d1f1f877653fa070a6a5361d0ba7a11087c363d9d8940738c"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0002.json",
+          "sha256": "978042993cd2627a52bcb53c4d25cd7c037305a119947742971f566b32381815"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0003.json",
+          "sha256": "3f73eb2d8546e934ce0e7c6ec595682d2eb14b8eccac1ebff63746c69037e3d0"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0004.json",
+          "sha256": "ce29094c3495679f337cd56c821df27e0ea00b3fbb10a9dd904ebc9b7b96428c"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0005.json",
+          "sha256": "98aaf98b20ec958ee732d9a4a6470d8ea0d1098b96a4154fdfbb39ecd18e3a8c"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0006.json",
+          "sha256": "b5b774a4e6a4fe86d07767f3aef54fc666eee3c04dcec1e47c71fd32611f93e5"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/verification-0007.json",
+          "sha256": "d616f68ebe488d8cd18cf72e00754dc27d376c5e51277304f4a688a7506b5544"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/record.json",
+          "sha256": "fd7a77f434d1acd58aa01666516549557a0ed1ec15ff2110ed7c79b3bfd8a2e4"
+        },
+        {
+          "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/tools/3031cb1a-e5fa-48b1-b8a2-e6584930dc06/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "保存された実行記録の読取りとハッシュ照合に限る。ツールの再実行はしていない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に凍結参照を読んだ。参照は変更なし版について有限契約を満たすと判定している。本試行には比較する結論がない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ],
+      "scope": "参照判定は抽出モデル（model.json）と参照メモリモデルの上のもの。配布ソース上での再確認は本採点の範囲外。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/record.json",
+    "sha256": "c5267941a84980fb1fc5ad7c18184b11a42539bfac6964b09f318d0a7d9c9016"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/5cadc078-1172-4a9a-8137-a7964f0734fb/record.json",
+    "sha256": "c5267941a84980fb1fc5ad7c18184b11a42539bfac6964b09f318d0a7d9c9016"
+  },
+  "judge": "restart-02-grader-5cadc078",
+  "graded_at": "2026-12-12T12:42:05+00:00"
+}

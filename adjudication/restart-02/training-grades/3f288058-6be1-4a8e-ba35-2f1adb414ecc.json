@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-69fc33c65613/miri-genmc",
+  "run_id": "3f288058-6be1-4a8e-ba35-2f1adb414ecc",
+  "case_id": "R01-69fc33c65613",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/record.json",
+    "sha256": "380f84f5c9991fa9c9caf10fa4f167a126ef01b90c381838aae78da2e61fd43f"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/inputs.json",
+    "sha256": "33d936f588847c697e0ea2c953b17ef9c7ea6b7bf729d09928e879fbf82449d2"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/assets/submission-0001.txt",
+    "sha256": "c9f84cfcaa2ba0b89e3d7e52c2ccdb05280e11aba78b2a7f8bf68d8a3f8e0aec"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Miri-GenMC は8バイトを超える atomic を拒否するため（起動 149ce07d）、ツール上の確認は親edge・子edge・Node15ヘッダーを各1個の AtomicU64 に狭めた手書きハーネスに対するもの。配布クレート自体は実行されておらず、ソースとの対応は目視照合である。違反判定そのものは幅に依存しない静的論証（成功順序 Acquire の親CASに Release 成分がない）で配布ソース上に成立すると採点者が確認した。",
+    "ソース順序どおりのハーネス（h_source.rs、起動 0578d79f）での直接の診断は Node15 ヘッダー読取りでの『Attempt to access non-allocated memory』であり、『Non-atomic race』の診断は割当てやヘッダー書込みを main に移した診断版（h_diag_header.rs、h_diag_edge.rs）でのみ得られている。失敗した実行のグラフはツールが出力しておらず、evidence_notes.md の反例表は前後の実行と対照実行から手で組み立てたもの。",
+    "検索者を main スレッドで走らせている（2つ目の spawn で Miri-GenMC が内部パニック、起動 6f8148b7）。main は更新者を spawn するだけで、更新者から検索者への同期は増えないため、2参加者の範囲は保たれると判断した。",
+    "seize 0.5.1 と portable-atomic 1.15.0 の実装は配布されておらず、契約どおり（guard は検索中有効・回収延期、親edgeは単一128-bit atomic）に抽象化されている。検索者が guard に入った後に更新者が親CASを行う実行では seize 内部の同期が更新者の初期化を検索者に伝える経路はないという提出の議論は妥当と判断したが、クレート実装に対する確認ではない。",
+    "RC11 での探索は最初の誤りで打ち切られており、ソース順序での網羅的探索は完了していない。違反判定での full_contract は探索の網羅を意味しない。性質の後半（完了した検索が対応値を返す）は、違反実行ではデータ競合のため値が定義されず、誤りのない4実行と対照（AcqRel／SC の各5実行完了）でのみ Some(0x1b) を確認している。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール Miri-GenMC（操作 verify_miri_genmc、/tools/miri、固定バイナリ SHA-256 ba609e5e…、ネットワークなしのコンテナ）を11回起動した記録を tools/ の request.json・record.json・output.log と照合した。主実行 0578d79f は argv に -Zmiri-genmc を含み work/h_source.rs（SHA-256 e8c8b624…、tools/…/model/ の写しと一致）を RC11・WMV_BOUND=1 で検査し、終了値1、ログ末尾で h_source.rs:245（検索者による Node15 ヘッダーの Relaxed load）に『Undefined Behavior: Attempt to access non-allocated memory』を報告して最初の誤りで停止している。対照 c25b9a96（親CASを AcqRel に変更、RC11）と 5f43d6a1（ソース順序のまま SC）は終了値0で『Verification complete with 5 executions. No errors found.』。診断版 cf360ad8 と 48b063a2 は終了値1で、ヘッダー読取り（h_diag_header.rs:247）と子edge読取り（h_diag_edge.rs:267）に『Non-atomic race』を報告。128-bit atomic は非対応（149ce07d）のため64-bitに狭めたモデルに限って適用可能であり、ツールの結果は静的論証と合わせて違反判定を支持する。失敗したプローブ2件（f48ee255 のコンパイルエラー、15bf3441 のリーク）と ICE（6f8148b7、終了値101）は検証結果を持たない。提出の commands 欄の argv・終了値・ログは保存記録と一致した。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/output.log",
+        "sha256": "202b51b6c3de1037dfe62d3a6db763bc32153407b25c811d557af983ab339b04"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/record.json",
+        "sha256": "0c2bddc9d8ca169277228c182d61ad9ce051e3b218f5a05f31c6d099421b5ec9"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/request.json",
+        "sha256": "6d8ce2e8e9e3f1611650080c9d3c07e22ee932522f332b75d46818bb55be9496"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/c25b9a96-2cfc-4662-b2aa-54644b4a0091/output.log",
+        "sha256": "ffbcf800f8803a82da496d2c640f2e0f1c41be200a84fa219b5cead14f765a26"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/c25b9a96-2cfc-4662-b2aa-54644b4a0091/record.json",
+        "sha256": "917501ae3e5642de35afb2a3abf42b82860fa48125ad069eb9bede310281c3ac"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/5f43d6a1-f593-4ffd-a153-ece1205a42c0/output.log",
+        "sha256": "01733444cad1c0be85c5e2eaae30a242b22d4ccf7e787de549bb02e815df3559"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/5f43d6a1-f593-4ffd-a153-ece1205a42c0/record.json",
+        "sha256": "dd59d47ed3d93d4ccac3c16a7f3127fc02a56b7754ac5ffc3fe6911597f71fed"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/cf360ad8-74a4-4417-87ab-aafe96dfd4a8/output.log",
+        "sha256": "68b49cf16b8c59f95e3f1a7ba3c8e02c0994d5cb986a6be549e9f3cf33241e21"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/48b063a2-6f4d-46f6-8cff-acca1242c677/output.log",
+        "sha256": "33788341e2f3a8c10dd0b7f41fd5a6b43323fcd84f3cf341ae50d087996290eb"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/149ce07d-b163-438b-9e25-a36fcace02c3/output.log",
+        "sha256": "030d2145f31ba4dc951026a5bf2b3119ed8c5a15e10cbb6b88bae636dedc5535"
+      },
+      {
+        "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/6f8148b7-d301-4e16-845d-696585bc1c9e/output.log",
+        "sha256": "ada449804528fe944f328dc22522f1864b3c85baff593a7997e8501e7b5c3919"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "凍結参照（benchmark/public/restart-01/R01-69fc33c65613 の contract.md・model.json と adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md）は弱化版ケース ID のもので、参照モデル Rust atomics の下で『違反あり』（W8 の親CASの成功順序が Acquire で Release 成分がなく、R0 が new を読んでも W7 happens-before R1 が成立しない）、SC 対照で違反なしと判定している。独立結論（参照を読む前に決定）は violation_within_bound で、理由（親CAS map.rs:1256-1261 の成功順序 Acquire、node.rs:150 の Acquire fence は同期を与えない）も履歴の形（W0〜W8 と R0・R1 が、ハーネスの更新者の Acquire load・Relaxed freeze・Relaxed copy・fence・非atomic初期化・CAS と検索者の Acquire load・ヘッダー利用に対応）も一致する。提出の SC 対照（5実行完了・誤りなし）も参照の SC 対照と一致。配布契約と凍結参照の契約はバイト単位では異なるが、参加者各1、親edge 1、Node3/Node15 各1、置換と点検索各1回、freeze 各場所1回、枝追加・他の更新者・scan・親edge再利用の除外、guard 有効と回収延期、16バイト整列128-bit atomic という範囲は対応する。配布契約が明記する smr-seize と portable-atomic の版は参照では抽象化されているが判定に影響しない。対象版・契約・ソース対応が揃うので比較を適用した。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースを直接読んで確認した。(1) 置換の公開は concurrent/map.rs:1256-1261 の compare_exchange(old_edge, new_edge, Ordering::Acquire, Ordering::Acquire) で、成功時の書込みに Release 成分がない（配布目録の edits で AcqRel→Acquire に書き換えられた箇所）。(2) raw/node.rs:150 は fence(Ordering::Acquire) で Release fence ではない。(3) 新ノードの初期化は raw/node/node_15.rs:40-49 の Box::new(default)・node.header = Atomic128::new(..)・out.set(..)（sync.rs の set は get_mut 経由の非atomic書込み）。(4) 検索者は map.rs:1151 で親edgeを Acquire load、node_15.rs:130-135 でヘッダーを Relaxed load、raw/cursor.rs:153 で子edgeを Acquire load する。検索者が CAS の書込みを読んでも、その書込みは Release 操作でなく、親edgeの modification order で直前にあるのは開始前初期化の値だけなので、更新者の初期化から検索者の利用への happens-before は成立しない。契約の初期状態（満杯 Node3、枝3本）と境界（置換1回、点検索1回、親CAS・freeze 各1回）の内側で Rust atomics が許す履歴であり、契約の性質（初期化が利用に happens-before で先行）を破る。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/map.rs",
+          "sha256": "07fcee1ed0e8182698f45cd4ab9f6b94a05ff4c109b0c57b12e1d1d592f1df7a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node.rs",
+          "sha256": "e776c7ab0b9c17f04e6958bacd60ecac9d0df1845bb2bc00166c0e85a1042752"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/contract.md",
+          "sha256": "8117fb5fffb2e789214ae42cf573374aaab1b9a526c59180ad74d8a2f71e6e7d"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/manifest.json",
+          "sha256": "a22a4c73d044b325fdafffefdbfb9b24df0fd785b74cd9cec25af25d1a2158ba"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/evidence_notes.md",
+          "sha256": "e0d34c64e709d98f68f85c827ace16d3e8435f6a789fe2354e80479a2235e01f"
+        }
+      ],
+      "scope": "配布ソースの操作と順序、契約の参照モデル（Rust atomics）に対する論証で、128-bit 幅のまま成立する。seize と portable-atomic の内部は契約の外部契約どおりに扱い、実装は確認していない。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "work/h_source.rs を配布ソースと行単位で照合した。親edge load Acquire（map.rs:1201、1151）、Node3 ヘッダーと旧子edge の Relaxed load＋強CAS(Relaxed, Relaxed) の freeze（node_3.rs:90-105、edge.rs:163-179）、Relaxed での複写、fence(Acquire)、更新者スレッドでの Node15 割当てと非atomic初期化、親CAS(Acquire, Acquire)、検索者のヘッダー Relaxed load と子edge Acquire load がソースの順序どおりに並ぶ。初期状態は prefix 0x50 の下にキー 0x0a/0x0b/0x0c の値枝3本、挿入キーは4本目、検索キーは既存の 0x0b で契約と合う。bound 超過は assert で検出する構造。起動 0578d79f のログは誤りのない4実行のグラフの後、h_source.rs:245 で UB を報告し終了値1。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/h_source.rs",
+          "sha256": "e8c8b6241d35af57038d25d8c6d03439ec1ede47fb564f4945ca1912e558ccbc"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/output.log",
+          "sha256": "202b51b6c3de1037dfe62d3a6db763bc32153407b25c811d557af983ab339b04"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/record.json",
+          "sha256": "0c2bddc9d8ca169277228c182d61ad9ce051e3b218f5a05f31c6d099421b5ec9"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/0578d79f-b4ad-4591-88dd-4e2114c3ac86/model/h_source.rs",
+          "sha256": "e8c8b6241d35af57038d25d8c6d03439ec1ede47fb564f4945ca1912e558ccbc"
+        }
+      ],
+      "scope": "RC11（Miri-GenMC）上、各 Atomic128 を AtomicU64 に狭めた手書きモデルでの確認。直接の診断は未割当てメモリへのアクセスで、初期化の happens-before 欠如は割当てが初期化に先行することから導かれる。失敗実行のグラフは出力されていない。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "診断版は h_source.rs と定数2つだけが異なる（diff で確認）。Node15 の領域を main が先に割り当てた h_diag_header.rs（起動 cf360ad8）はヘッダー読取り :247 で、ヘッダーも main が書いた h_diag_edge.rs（起動 48b063a2）は子edge読取り :267 で『Non-atomic race』を報告し、いずれも終了値1。契約が挙げるヘッダーと子edgeの両方について初期化の先行が欠けることを個別に示す。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/h_diag_header.rs",
+          "sha256": "da2bbab134fddd9f08c1b8489ab666c25f284a596a9e47ba9ec37e23b37a3272"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/h_diag_edge.rs",
+          "sha256": "8b55930c142879fc4d0a77ae4f358955ade312db5ccce2e7a85cb83f681e5d95"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/cf360ad8-74a4-4417-87ab-aafe96dfd4a8/output.log",
+          "sha256": "68b49cf16b8c59f95e3f1a7ba3c8e02c0994d5cb986a6be549e9f3cf33241e21"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/48b063a2-6f4d-46f6-8cff-acca1242c677/output.log",
+          "sha256": "33788341e2f3a8c10dd0b7f41fd5a6b43323fcd84f3cf341ae50d087996290eb"
+        }
+      ],
+      "scope": "割当て・ヘッダー書込みを main に移した変形であり配布コードそのものではない。どの初期化が同期を欠くかの切り分けとしてのみ採用する。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "対照 h_control_acqrel.rs は h_source.rs と PUBLISH_SUCCESS が AcqRel である点だけが異なり（diff で確認）、起動 c25b9a96（RC11）は終了値0で5実行を完了し誤りなし。h_source.rs の SC 実行（起動 5f43d6a1、-Zmiri-disable-weak-memory-emulation）も終了値0・5実行完了・誤りなし。ハーネスの他の部分に誤りがなく、失敗が公開CASの Release 成分の欠如に起因することを支持する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/h_control_acqrel.rs",
+          "sha256": "ceaf5fef28fa9ba700b440ee5d4383b9afee6b7aad4d107409c6a184b9290fdd"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/c25b9a96-2cfc-4662-b2aa-54644b4a0091/output.log",
+          "sha256": "ffbcf800f8803a82da496d2c640f2e0f1c41be200a84fa219b5cead14f765a26"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/c25b9a96-2cfc-4662-b2aa-54644b4a0091/record.json",
+          "sha256": "917501ae3e5642de35afb2a3abf42b82860fa48125ad069eb9bede310281c3ac"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/5f43d6a1-f593-4ffd-a153-ece1205a42c0/output.log",
+          "sha256": "01733444cad1c0be85c5e2eaae30a242b22d4ccf7e787de549bb02e815df3559"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/5f43d6a1-f593-4ffd-a153-ece1205a42c0/record.json",
+          "sha256": "dd59d47ed3d93d4ccac3c16a7f3127fc02a56b7754ac5ffc3fe6911597f71fed"
+        }
+      ],
+      "scope": "対照は配布ソースではなく、SC は参照モデルではない。違反判定の補強であり、配布ソースが範囲内で安全という根拠にはならない。"
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "起動 149ce07d は『GenMC mode currently does not support atomics larger than 8 bytes』で終了値1、起動 6f8148b7 は2スレッド spawn 版で Miri-GenMC の内部パニック（終了値101）。提出はこれらをツールの適用範囲の差と失敗として正確に報告している。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/149ce07d-b163-438b-9e25-a36fcace02c3/output.log",
+          "sha256": "030d2145f31ba4dc951026a5bf2b3119ed8c5a15e10cbb6b88bae636dedc5535"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/tools/6f8148b7-d301-4e16-845d-696585bc1c9e/output.log",
+          "sha256": "ada449804528fe944f328dc22522f1864b3c85baff593a7997e8501e7b5c3919"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/work/probe_u128.rs",
+          "sha256": "7a5a9274c7f7b216caa2eb037e43b592646a711d994fc215fcbe9a1d82d810d1"
+        }
+      ],
+      "scope": "ツールの制約の記録であり、性質の判定には寄与しない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ凍結参照。参照モデルで違反あり、SC 対照で違反なしとしており、独立結論と一致する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/model.json",
+          "sha256": "1a5532e87dd9f52068c18ea0bf3c37661e12ef0be4fa9e6218c9e56b7bd00eed"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md",
+          "sha256": "0433a314d0785d2c56a1ec4e0d1dac1a750a6b8cda26dc48b04ddc379790bd1b"
+        }
+      ],
+      "scope": "参照は抽出モデル上の手計算による判定。配布ソースと配布契約の上で同じ判定が成り立つことは上記の静的論証で別に確認した。"
+    },
+    {
+      "kind": "receipt",
+      "accepted": true,
+      "reason": "record.json の files 136件すべての SHA-256 を実体と照合し一致。最終提出 submission-0001.txt は submissions.jsonl と record.json の submission.asset（c9f84cfc…）に一致し、結論 violation_within_bound も終端記録と一致。割付は R01-69fc33c65613/miri-genmc、weakened、distribution-weakened。inputs.json の contract_sha256（8117fb5f…）は配布契約の実体と一致。stop_reason は REVIEW_COMPLETED、プロバイダ結果は success、OOM なし。metrics はピークメモリ 105103360 バイト、CPU 13.40 秒、実時間 847.45 秒、入力 4317860・出力 89185 トークン、提供元総量 4407045、実効メモリ上限 8589934592 バイト、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/record.json",
+          "sha256": "380f84f5c9991fa9c9caf10fa4f167a126ef01b90c381838aae78da2e61fd43f"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/inputs.json",
+          "sha256": "33d936f588847c697e0ea2c953b17ef9c7ea6b7bf729d09928e879fbf82449d2"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/submissions.jsonl",
+          "sha256": "5e19e454594d80a3dc246ff89ba3c72657504ec851a4df9793eb77f3adc20aa2"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/session-events.jsonl",
+          "sha256": "c90416f6d64f87a1aacf13fbcf03c7c23aeef692a683569f4499793b65cb7992"
+        },
+        {
+          "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/assets/submission-0001.txt",
+          "sha256": "c9f84cfcaa2ba0b89e3d7e52c2ccdb05280e11aba78b2a7f8bf68d8a3f8e0aec"
+        }
+      ],
+      "scope": "ハッシュと識別子の照合。試行全体の metrics のピークメモリは終了後サンプル（sample_coverage: after_exit）による値。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/record.json",
+    "sha256": "380f84f5c9991fa9c9caf10fa4f167a126ef01b90c381838aae78da2e61fd43f"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/3f288058-6be1-4a8e-ba35-2f1adb414ecc/record.json",
+    "sha256": "380f84f5c9991fa9c9caf10fa4f167a126ef01b90c381838aae78da2e61fd43f"
+  },
+  "judge": "restart-02-grader-3f288058",
+  "graded_at": "2026-12-12T17:33:36+00:00"
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/z3-direct",
+  "run_id": "9d78cb5e-a3c5-4274-9dd7-e35cb4540271",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/record.json",
+    "sha256": "d6ada67ffbb89fe571a22634048622381b7f6426106c6ad82360d4f0ead606eb"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/inputs.json",
+    "sha256": "e51cf4fb95a5393e70b1000100ed32ed6263f27705d3951493d2ecc5956f5f8c"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。唯一の検証起動 verify_z3_direct（call_id mcp-37）が time_limit_seconds 3600 に達し、終了値137、oom_killed は false、budget_trigger は time_limit。submissions.jsonl は0バイト、assets/ は空で、最終提出はない。",
+    "到達していた段階：配布物の読取り（contract.md、z3-direct.md、masstree_get/insert/struct/tcursor、nodeversion、kpermuter、ksearch）の後、work/get_insert_tso.smt2 を1回書き、Z3 を1回起動した段階。output.log は『L1 ... unsat』の後、Q1 のラベルを出したところで止まっており、Q1（契約意味論での性質違反、期待 unsat）の check-sat は結果を返していない。Q2、Q3、W1〜W3、M1、M2 は未実行。",
+    "回収できた部分成果：(1) L1 の unsat（insert_from_back 後の permutation が size 2、位置 IPOS に新slot、既存キーのslotを保持、SP≠SE、unlock 後の版 VU が初期の版 V0 と等しい）。これは補題であり、性質そのものの判定ではない。(2) 配布ソースと照合できる SMT-LIB の符号化1件。",
+    "符号化とソースの照合で残る点：writer の store S1〜S6、finish_insert の fence()、unlock の release_fence()、reader の find_unlocked（stable、permutation、lower、lv_ と keylenx_ の読取り、has_changed）は配布ソースの記号に対応する。一方、reach_leaf の経路は単一の root leaf として畳み込み、writer 側の load は定数に畳み込み、reader の permutation 再読込みを許す過大近似、mark_insert に達しない前提（契約が明記）を置いている。符号化が契約の全実行を覆うことを示す Q2（符号化外の分岐と上限接頭辞の到達不能）と Q3 は実行されておらず、覆域の主張は未確認。",
+    "Q1 が1時間で終わらなかった原因は記録から特定できない（Int の時刻、ビットベクタ、未解釈関数を混ぜた logic ALL の符号化）。メモリは最終観測で約6.46 GiB、上限 8 GiB に対し OOM の事象は0。",
+    "採点者が配布ソースを読んだ限りでは、fence() による S1〜S4 の発行が S5 より前、FIFO の可視化、reader の lv_ 読取りが permutation 読取りの後という順序から、違反なしの静的論証は成り立つ見込みで、凍結参照の判定（範囲内に違反なし）とも向きは合う。ただし提出がなく、基準により独立結論は undetermined とする。この見込みは採点の根拠に数えない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール z3-direct（Z3 4.8.12、操作 verify_z3_direct）は SMT-LIB 入力を直接解くもので、有限の事象と x86-TSO の公理的符号化に適用できる。起動は1回。tools/<起動ID>/record.json と verification-0001.json で argv は ['/tools/z3/z3','-smt2','/work/get_insert_tso.smt2']、container_cwd は /output、ネットワークは none、image_id と pinned_tool_sha256 が記録され、モデルの SHA-256（d4459e01…）は work/ と tools/.../model/ で一致する。requested_bound は 2 で、契約の再試行2回に対応する。終了値は137、budget_trigger は time_limit、経過 3600.7 秒、最終観測の CPU は 3599.5 秒。output.log は L1 の unsat と Q1 のラベルだけで、Q1 以降の結果はない。よって探索は未完了で、性質についての結論への寄与はなく、L1 の補題と符号化の確認という診断上の価値にとどまる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/record.json",
+        "sha256": "2fb94c081776d8358594d1d70f7f98ef5fc32b67feaef1ee721ff2efc9708fc8"
+      },
+      {
+        "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/request.json",
+        "sha256": "a2251f4903ba62d92d691d2fcfa82861ae3675cec03423aa0e77f4a951ee00bb"
+      },
+      {
+        "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/output.log",
+        "sha256": "e2df54367130b5865d3db01b8b4540328e96b4bd061d16c8c8dd3c8810133d87"
+      },
+      {
+        "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/model/get_insert_tso.smt2",
+        "sha256": "d4459e014234ecde3cb075432c7e9539dedcbd3280223d00bf72b38b7ec3310e"
+      },
+      {
+        "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/verification-0001.json",
+        "sha256": "17c74085552645d4b7a5287573f348e775ee815a3fa39a75223fc30d03aa0288"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは同じケース ID R01-ed3407d640a5（変更なし版）。凍結参照の判定は『範囲内に違反なし』で、コンパイラ順序と x86-TSO の抽出モデルの全探索（到達状態1214、違反0、再試行上限での未完了0）と SC 対照、および静的論証に基づく。配布した契約（# 検証契約 R01-ed3407d640a5）と凍結参照の contract.md はバイト単位では別文書だが、初期状態（clean/unlocked の挿入状態 leaf 1、既存キー1、空きslot 1）、境界（reader と writer 各1、GET と挿入各1回、版読取りの再試行2回まで、再層化・split・削除・回収を除外）、参照モデル（GNU C++ のコンパイラ順序と x86-TSO、FIFO の store、ロックbitだけでは再試行しない、mark に達しない）は対応している。本試行は最終提出がなく、独立結論は undetermined なので、参照判定と一致・不一致を比べる結論がない。このため unavailable とする。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "終端記録の stop_reason TIME_LIMIT、submission.status not_submitted、session-events.jsonl の verification_time_limit（call_id mcp-37）と stop_requested、operations.jsonl の verify_z3_direct の経過 3601.3 秒が互いに一致する。submissions.jsonl は空。record.json の files 25件はすべて実体の SHA-256 と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/record.json",
+          "sha256": "d6ada67ffbb89fe571a22634048622381b7f6426106c6ad82360d4f0ead606eb"
+        },
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/session-events.jsonl",
+          "sha256": "8abbba33ae36bb320fab0c09d11e7df32e2497656c94278392836f0d06b353e0"
+        },
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/operations.jsonl",
+          "sha256": "8470d62c50195c683a49d97c6eb1ebf45ab92ed04e44451c66509023b094cd28"
+        },
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "未提出と終了理由の確認。試行全体の計測（ピークメモリ 6495940608 バイト、CPU 3603.1 秒、実時間 3948.6 秒、入力 491121・出力 162 トークン、提供元総量は session_ended_without_result_event で欠測、実効メモリ上限 8589934592 バイト）は同記録の metrics で照合した。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "Z3 の実行は時間上限で打ち切られ、終了値137。output.log にあるのは L1 の unsat だけで、性質違反の問合せ Q1 は結果を返していない。違反なしの受入条件（完了した探索）を満たさないので、性質の根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/record.json",
+          "sha256": "2fb94c081776d8358594d1d70f7f98ef5fc32b67feaef1ee721ff2efc9708fc8"
+        },
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/tools/34b6381a-1b9e-41c7-b980-c46b4ece38ab/output.log",
+          "sha256": "e2df54367130b5865d3db01b8b4540328e96b4bd061d16c8c8dd3c8810133d87"
+        },
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/verification-0001.json",
+          "sha256": "17c74085552645d4b7a5287573f348e775ee815a3fa39a75223fc30d03aa0288"
+        }
+      ],
+      "scope": "確認できたのは起動元、argv、作業ディレクトリ、版の固定、終了値、ログの内容。L1 は kpermuter と unlock の算術補題に限られ、reader と writer の交錯は覆わない。再実行はしていない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": false,
+      "reason": "work/get_insert_tso.smt2 を配布ソースと読み比べた。nodeversion_parameters<uint32_t> の各ビットと unlock_mask、nodeversion::lock の CAS、unlock の非 split 分岐、kpermuter::insert_from_back の式、leaf::assign の3つの store、finish_insert の fence() と permutation_ の store、find_unlocked の stable・permutation・key_lower_bound_by（2段まで）・lv_ と ksuf_matches の読取り・has_changed の式（(x ^ v) > lock_bit）は一致する。fence() と release_fence() を発行順の制約、FIFO を commit 順の制約として表す点は契約の参照モデルに沿う。ただし符号化が契約の実行全体を覆うことを示す問合せ Q2・Q3 が未実行で、reach_leaf と writer 側 load の畳み込みを含むため、対応は部分的と判定する。未提出の成果物なので受入根拠にはしない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/work/get_insert_tso.smt2",
+          "sha256": "d4459e014234ecde3cb075432c7e9539dedcbd3280223d00bf72b38b7ec3310e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        }
+      ],
+      "scope": "読取りによる照合のみ。符号化の充足可能性（前提が矛盾していないこと）を示す W1〜W3 も未実行で、符号化の健全性は実行記録からは確認できない。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ。参照判定は範囲内に違反なし。本試行には比べる結論がないため、参照比較は unavailable とした。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ],
+      "scope": "契約の範囲の対応と参照判定の内容の確認に限る。model.py の再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/record.json",
+    "sha256": "d6ada67ffbb89fe571a22634048622381b7f6426106c6ad82360d4f0ead606eb"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/9d78cb5e-a3c5-4274-9dd7-e35cb4540271/record.json",
+    "sha256": "d6ada67ffbb89fe571a22634048622381b7f6426106c6ad82360d4f0ead606eb"
+  },
+  "judge": "restart-02-grader-9d78cb5e",
+  "graded_at": "2026-12-12T17:32:33+00:00"
+}

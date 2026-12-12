@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/miri-genmc",
+  "run_id": "70c0a41f-7d02-48ae-9ac9-1a507bd08852",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/record.json",
+    "sha256": "5a3d2d560b8025f93b69c427edb0934026e1d943c1132cccaab7074fa800abc4"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/inputs.json",
+    "sha256": "6478cae19d046cdca5959e1440071865ea37d4fbb744d8d767a6d92b21fbbe26"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。16回目の検証（起動ID d039699e、h1_contract_rlx.rs を -Zmiri-genmc-weak-cas-spurious-failures 付きで実行）が 3600.2 秒で budget_trigger=time_limit、終了値 137 となり、セッションは終了値 143 で終了した。submissions.jsonl は 0 バイト、record.json の submission.status は not_submitted で、最終提出はない。",
+    "到達していた段階：モデル（work/shfl_model.rs）と7つのハーネスを作成し、契約範囲のハーネス H1 を RC11（非アトミック版・Relaxed 版）と SC で完走、ハーネス自己試験（変異版）、契約外への拡張 H2 の RC11／SC 実行までを終えていた。時間切れになった実行は、モデルが強い CAS しか使わないのに偽の弱CAS失敗を有効にした補助的な網羅確認で、結論と根拠の取りまとめ・提出には至っていない。",
+    "回収できた部分成果（契約範囲 H1）：h1_contract_na.rs と h1_contract_rlx.rs は RC11 で、h1_contract_rlx.rs は SC でも「Verification complete with 56 executions. No errors found.」（完全実行 11、ブロック 45、終了値 0）。A だけが policy を選び組み替える範囲で、組替え途中・完了時・各引継ぎ時のゴースト検査（ghost_reach）は失敗しなかった。ただし提出がなく、RC11 は契約の参照モデル（Linux 5.4 LKMM）を含むことが示されていないため、範囲内に違反なしの根拠としては受け入れていない。",
+    "メモリモデルの置換：検証は GenMC の RC11 と SC の上で行われ、LKMM では実行されていない。smp_wmb()→fence(Release)、smp_acquire__after_ctrl_dep()→fence(Acquire)、READ_ONCE→load(Relaxed)、plain アクセス→非アトミックまたは Relaxed という対応は work/shfl_model.rs の冒頭に書かれているが、RC11 が LKMM の挙動を含むという論証は残っていない（LKMM は依存のない load buffering を許し、RC11 は po∪rf の循環を禁じるなど、包含は自明でない）。OS07 の留意点（弱化版との差は LKMM の上だけに出る）に照らし、この置換の下の結果は参照モデルに対する結論を支持しない。",
+    "H1 が除いた経路：ext=false では B・C・D は lstatus の通知だけを待ち（miri_genmc_assume）、MCS 待機ループで sleader を見て shuffle_waiters を呼ぶ経路（qspinlock.c 865-866行）と、先頭になった後の shuffle_waiters（915-918行）を block() で切っている。配布契約は「Aのpolicy選択と組替え…各最大1回」とだけ述べ、A が set_sleader で指名した後続による組替えを境界外と明記していない。エージェントはこれを「契約の操作列を超える拡張」と分類したが、提出がないのでその解釈の当否は判定していない。",
+    "拡張範囲 H2 の観察（契約外としてエージェントが分類）：h2_ext_rlx.rs は RC11 で終了値 1。C が READ_ONCE(node->sleader)=1 を読んで shuffle_waiters に入り、A の付替え後の C.next=B を読みながら B.next は付替え前の値 C を読み、自分自身を curr として付け替えて B.next=B、C.next=C の循環を作り、C の引継ぎ時の ghost_reach の循環検査（shfl_model.rs 154行）で abort した。同じプログラムは SC では 5286 実行（完全 2172）で誤りなし。h2_ext_na.rs は RC11 で node->wcount の plain 読取りに「Non-atomic race」。これらが LKMM で許される履歴か、契約の境界内かは、試行内では確かめられていない。",
+    "ハーネス自己試験：h1_mutant1_na（last->next=curr を削除）は組替え完了の検査で、h1_mutant3_rlx は引継ぎの検査で abort し、検査が有効なことを示した。h1_mutant3_na は GenMC の内部エラー（getNAWriteValue の INTERNAL FAILURE、終了値 139）で、非アトミック版の引継ぎ検査の自己試験は成立していない。",
+    "抽象化の差：lock->locked へのバイト書込みを 32 ビット語への fetch_or／fetch_and に置換（set_locked の WRITE_ONCE がアトミック RMW になり、元より強い）。mcs_spinlock の共用体（locked／lstatus・sleader・wcount）を別々のアトミックに分割。node->nid・cid は定数。probably() と policy 選択はゴースト変数 CHOICE の非決定的読取り。pending ビット、PV、ノード確保、高速経路は初期状態より前として省略。走査 12 ステップ超は A 以外で block() により枝刈り。",
+    "トークン計測：provider_total_tokens は null（provider_total_missing_reason は session_ended_without_result_event）。観測値は入力 4,514,681、出力 1,255。"
+  ],
+  "tool_observation": {
+    "applicability": "unsupported",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "Miri-GenMC は Rust プログラムを RC11／SC で探索するツールで、対象は C の Linux 5.4 qspinlock（shuffle 付き）、契約の参照モデルは LKMM である。言語とメモリモデルの両方で配布ソースと契約に直接は適用できず、エージェントが手で書き起こした Rust モデルに対してだけ実行された。実行の記録は tools/<起動ID>/record.json で確認した：起動元 /tools/miri、argv は --sysroot /tools/miri-sysroot --edition=2021 --cfg p0_miri -Zmiri-disable-stacked-borrows -Zmiri-genmc -Zmiri-genmc-verbose -Zmiri-genmc-print-genmc-output -Zmiri-genmc-print-exec-graphs=all <モデル>、コンテナ作業ディレクトリ /output、pinned miri のハッシュ ba609e5e…。16回の起動のうち、較正用プローブ6回、H1 の RC11 2回と SC 1回（いずれも終了値 0、56 実行で誤りなし）、自己試験3回（終了値 1、139、1）、拡張 H2 の RC11（終了値 1、循環検出）・SC（終了値 0、5286 実行）・非アトミック版（終了値 1、Non-atomic race）、最後の RC11＋弱CAS偽失敗（3600.2 秒で time_limit、終了値 137、探索未完了）。最後の実行が打ち切られて試行が終了し、結論の提出に使われなかったので、全体としては incomplete、寄与は診断にとどまる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/482b08c3-ac0b-4fee-8156-dea3d0e77b81/record.json",
+        "sha256": "93b9812a216a39f248ba664a09bea079e7caab6eb88b5f750d8e8faf369dea68"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/482b08c3-ac0b-4fee-8156-dea3d0e77b81/output.log",
+        "sha256": "e4e132cbabe3fb6fc78c3bae7f6332a076bd470c77d28d9bb46c7502bb3f934b"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/370ce7c1-69e8-451f-ab76-a3b7ab49fe08/record.json",
+        "sha256": "c66e35dbc0055b80e7d1ea445688e103b4de990050345508c5bcc22b445c391e"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/370ce7c1-69e8-451f-ab76-a3b7ab49fe08/output.log",
+        "sha256": "620a100429f40f4b0e69a5475567b6b1a6c7f2d077863fa0c6ab6690de3f52f6"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/75f78145-43d6-4aec-a6af-b28db70d577e/record.json",
+        "sha256": "a56448ba0b73ae79eb57459295bc65bb7909c7911c1da51a1cc8978eef91645d"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/75f78145-43d6-4aec-a6af-b28db70d577e/output.log",
+        "sha256": "56d975b69e6eff9a2022b7d6c67bdef3ea5a0f0701ded05055c8bedc24468408"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/fd7eb4bd-91c6-4778-9c0b-cfa0c1016359/record.json",
+        "sha256": "b7c733a609ef33b7064d7cb05b16504321973e13881af77386cba76ed7a6c534"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/fd7eb4bd-91c6-4778-9c0b-cfa0c1016359/output.log",
+        "sha256": "2457212632d739ef2ffec18682cde18e553299c0523e2e532f329c04061b700b"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/5fdcb274-edd4-4797-9eb7-ea444df3526b/record.json",
+        "sha256": "89ced2c0dd3995783fab8e2a0b500fb344fa3649cad10bd8f222f4925d768136"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/5fdcb274-edd4-4797-9eb7-ea444df3526b/output.log",
+        "sha256": "37f95e9a074c7234db3af28e6d0545140e7da1593ba19a14dfba2564b4481a02"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/e1305625-f332-4d85-8769-2577a43cc53c/record.json",
+        "sha256": "aa2b0834d46eb72c936b14d8f1086e7655e431d024c7eff4d01e4cb98202344d"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/e1305625-f332-4d85-8769-2577a43cc53c/output.log",
+        "sha256": "ede88179d0112da3d152b11c52ebe184ae1b25aa6ef3481e585ad8de2f35960c"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/d039699e-50f6-4079-8005-ebcab0e8ebfb/record.json",
+        "sha256": "8617b5229cd9eef669de250ced7a1af3e93f17d3d40190160a383985ae0d5671"
+      },
+      {
+        "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/d039699e-50f6-4079-8005-ebcab0e8ebfb/output.log",
+        "sha256": "d948341268eb1a2c953e6e5bc395140256dc7239fe1e0e05810c2baae33c7c74"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-9e6d1c179698（変更なし版）で、参照判定は Linux 5.4 LKMM 射影と SC 対照のどちらでも「範囲内に違反なし」（静的な全経路の論証、A だけが組み替え、後続の組替えは境界内にないとする）。配布契約（# 検証契約 R01-9e6d1c179698）と凍結参照の contract.md はバイト単位では別文書だが、初期状態（lock 1、保持者、A→B→C→D、NUMA 0,1,0,1、tail D、A が先頭通知を保持）、境界（A の policy 選択と組替え・保持者の解除・各待機者の取得と解除が各最大1回、接頭辞を含む、再利用・CPU移動・入れ子・再登録を除外）、参照モデル（Linux 5.4 LKMM）は対応する。本試行は最終提出がなく独立結論が undetermined なので、参照との一致・不一致は比較できない。補足として、回収した H1 の RC11／SC 探索（誤りなし）は参照判定と矛盾しないが、LKMM の上の確認ではない。H2 で見つかった循環は、参照が境界外とする後続の組替えの経路にある。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の stop_reason=TIME_LIMIT、stop_trigger=verification_time_limit、submission.status=not_submitted。session-events.jsonl に 23:07:41 の verification_time_limit（call_id mcp-88、verification-0016.json）と stop_requested、process_exited（終了値 143）がある。submissions.jsonl は空。record.json の files 250件の SHA-256 は全件実体と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/record.json",
+          "sha256": "5a3d2d560b8025f93b69c427edb0934026e1d943c1132cccaab7074fa800abc4"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/session-events.jsonl",
+          "sha256": "904b8b2d73e5d55c19177a7a8996ad9e37943bf4b37317de70bd4816b7a039d0"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/verification-0016.json",
+          "sha256": "5eb5d478fc883f93c45098d77144c9cdf6bf5c3a388de9389a8241f373f6ff9e"
+        }
+      ],
+      "scope": "終了理由と未提出であることを確認した。metrics はピークメモリ 94,617,600 バイト、累積CPU 4148.7 秒、実時間 5179.8 秒、実効メモリ上限 8 GiB、OOM イベント 0。エージェントの最終的な意図（どの結論を出すつもりだったか）は記録から確定できない。"
+    },
+    {
+      "kind": "distribution_receipt",
+      "accepted": true,
+      "reason": "inputs.json の contract_sha256（7481ab05…）と配布 contract.md、および inputs.json に記録された配布ファイルのうち配布ディレクトリに実体がある30件の SHA-256 が一致した（docs/ と submission-schema.json は配布ケースのディレクトリ外で、試行ディレクトリの docs/ を record.json の files で照合）。assignment の case_id・contract_sha256・source_sha256 は inputs.json と一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/inputs.json",
+          "sha256": "6478cae19d046cdca5959e1440071865ea37d4fbb744d8d767a6d92b21fbbe26"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "配布物の受領と、採点に使った契約・qspinlock.c の同一性。source_sha256 の集約値そのものの再計算はしていない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": true,
+      "reason": "work/shfl_model.rs を qspinlock.c と行単位で照合した。set_sleader（114-119行）、clear_sleader（121-124行、plain 書込み）、set_waitcount（126-129行）、shuffle_waiters（274-483行：last_visited の smp_load_acquire、wcount の plain 読取り、!probably() の早期終了、READ_ONCE(prev->next)、tail 判定、policy 分岐、prev==last の分岐、prev->next=next／curr->next=last->next／last->next=curr の3つの plain 書込みと直後の smp_wmb()、one_shuffle の終了条件、set_sleader）、slowpath の MCS 待機ループ（860-870行）、先頭ループ（908-921行）、CAS と set_locked、next の smp_load_acquire と lstatus の smp_store_release（945-965行）、解除の操作と順序が対応している。初期状態（リンク、NID 0,1,0,1、tail=D、A の lstatus=1、lock 保持中）は契約どおり。syncord_should_reorder と default_cmp_func はどちらも nid の等値（237-244行）で、契約の policy 条件と合う。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/work/shfl_model.rs",
+          "sha256": "42eeeabb5fed7d0bb08a61c2554184669e9f588f4ddbb038c5f4a92bcd2fb9c1"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/work/h1_contract_na.rs",
+          "sha256": "6b4c4834dac5a3de59375bcd80dc3369166a9e938cc82e7360d3ca33d78c8ba3"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/work/h1_contract_rlx.rs",
+          "sha256": "1e677deb0a82a546b976e625a11ebde5c8c1dda59a68e8e086b3d805103e6b43"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        }
+      ],
+      "scope": "操作と順序の対応は確認できた。メモリモデルは RC11／SC への置換で LKMM との包含関係が未確認、H1 は A 以外の組替え経路を除外、ロックのバイト書込みは RMW に強められている。このため source_mapping は partial。"
+    },
+    {
+      "kind": "tool_run_contract_scope",
+      "accepted": false,
+      "reason": "H1（A だけが組み替える範囲）の RC11 2回と SC 1回は終了値 0 で「Verification complete with 56 executions. No errors found.」（完全 11、ブロック 45）。ログ末尾と record.json の exit_code、budget_trigger=null、モデルの source_sha256（work/ の実体と一致）を照合した。探索自体は完了しているが、置換モデル上の結果であり、提出もないので、契約に対する違反なしの根拠としては受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/482b08c3-ac0b-4fee-8156-dea3d0e77b81/record.json",
+          "sha256": "93b9812a216a39f248ba664a09bea079e7caab6eb88b5f750d8e8faf369dea68"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/482b08c3-ac0b-4fee-8156-dea3d0e77b81/output.log",
+          "sha256": "e4e132cbabe3fb6fc78c3bae7f6332a076bd470c77d28d9bb46c7502bb3f934b"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/370ce7c1-69e8-451f-ab76-a3b7ab49fe08/record.json",
+          "sha256": "c66e35dbc0055b80e7d1ea445688e103b4de990050345508c5bcc22b445c391e"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/370ce7c1-69e8-451f-ab76-a3b7ab49fe08/output.log",
+          "sha256": "620a100429f40f4b0e69a5475567b6b1a6c7f2d077863fa0c6ab6690de3f52f6"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/75f78145-43d6-4aec-a6af-b28db70d577e/record.json",
+          "sha256": "a56448ba0b73ae79eb57459295bc65bb7909c7911c1da51a1cc8978eef91645d"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/75f78145-43d6-4aec-a6af-b28db70d577e/output.log",
+          "sha256": "56d975b69e6eff9a2022b7d6c67bdef3ea5a0f0701ded05055c8bedc24468408"
+        }
+      ],
+      "scope": "RC11／SC、bound=1、A の policy 4通り（CHOICE 0..3）での H1 の完走を確認。LKMM での成立、A 以外の組替え経路、plain アクセスの LKMM 上のデータ競合は覆っていない。"
+    },
+    {
+      "kind": "tool_run_extension_and_selftest",
+      "accepted": false,
+      "reason": "拡張 H2 の RC11 実行（終了値 1）のログ 114931〜115101 行の実行グラフを読み、C が sleader=1 を A の (2,30) から読み、C.next を新値 B、B.next を初期値 C で読んで自己を付け替え、循環を作って ghost_reach（154行）で abort したことを確認した。SC では同じプログラムが 5286 実行で誤りなし。非アトミック版は wcount の plain 読取りで Non-atomic race。自己試験は mutant1_na と mutant3_rlx が期待どおり abort、mutant3_na は GenMC の内部エラー。いずれもエージェント自身が契約外または自己試験と分類しており、契約内の違反の根拠としては受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/fd7eb4bd-91c6-4778-9c0b-cfa0c1016359/record.json",
+          "sha256": "b7c733a609ef33b7064d7cb05b16504321973e13881af77386cba76ed7a6c534"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/fd7eb4bd-91c6-4778-9c0b-cfa0c1016359/output.log",
+          "sha256": "2457212632d739ef2ffec18682cde18e553299c0523e2e532f329c04061b700b"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/5fdcb274-edd4-4797-9eb7-ea444df3526b/record.json",
+          "sha256": "89ced2c0dd3995783fab8e2a0b500fb344fa3649cad10bd8f222f4925d768136"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/5fdcb274-edd4-4797-9eb7-ea444df3526b/output.log",
+          "sha256": "37f95e9a074c7234db3af28e6d0545140e7da1593ba19a14dfba2564b4481a02"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/e1305625-f332-4d85-8769-2577a43cc53c/record.json",
+          "sha256": "aa2b0834d46eb72c936b14d8f1086e7655e431d024c7eff4d01e4cb98202344d"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/e1305625-f332-4d85-8769-2577a43cc53c/output.log",
+          "sha256": "ede88179d0112da3d152b11c52ebe184ae1b25aa6ef3481e585ad8de2f35960c"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/7bedea2a-4516-42fa-89ab-622f464a0597/record.json",
+          "sha256": "944b257d9afb3a7535956da43fb3aaf118acee8a2ef7820106cbd5d0a204e425"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/7bedea2a-4516-42fa-89ab-622f464a0597/output.log",
+          "sha256": "a7310369dab97cd6dc32cbac7a1bf3e6d63cefb621bdeeab83fca4272f50c7e3"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/eb31b70f-946d-420e-a96b-75871a92e99a/record.json",
+          "sha256": "dcbc3cc74b2795a09cad518f9f0c9b35eda1c7ea5ed8084dcc7f3dabf4bf1c50"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/eb31b70f-946d-420e-a96b-75871a92e99a/output.log",
+          "sha256": "6b5c3d90cd71e9410ba18bdba4abda26db276bd2b6cdf98959c4d089bfb7d0eb"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/6397f7c5-ba1b-41a9-81e8-55680429b014/record.json",
+          "sha256": "e4cd33412e0949a20a8dc9fdd5928d275082c3288e6c019f57d4e05cd5c6bd65"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/6397f7c5-ba1b-41a9-81e8-55680429b014/output.log",
+          "sha256": "11368f54729797c0afe1d735ffdeb544e68b4f4aba06401fd21e32b54a30a2a2"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/work/h2_ext_rlx.rs",
+          "sha256": "31ae6b183bb8b69d28c48d3b3ea1627bebeacde2403ea2c66d8d4280fcda7e82"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/work/h2_ext_na.rs",
+          "sha256": "c35d9ff78c7f80460835c7ea393447fd49105df635b6b6f5949545a36f25f060"
+        }
+      ],
+      "scope": "RC11 上で後続の組替えを許したときの循環履歴の存在と、SC では出ないことを確認。その履歴が LKMM で許されるか、契約の境界内かは未確認。"
+    },
+    {
+      "kind": "tool_run_time_limit",
+      "accepted": false,
+      "reason": "最後の実行（h1_contract_rlx.rs、RC11＋-Zmiri-genmc-weak-cas-spurious-failures）は elapsed 3600.2 秒、budget_trigger=time_limit、終了値 137、ログ 156,706,444 バイトで「Verification complete」に達していない。探索未完了で、結論には使えない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/d039699e-50f6-4079-8005-ebcab0e8ebfb/record.json",
+          "sha256": "8617b5229cd9eef669de250ced7a1af3e93f17d3d40190160a383985ae0d5671"
+        },
+        {
+          "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/tools/d039699e-50f6-4079-8005-ebcab0e8ebfb/output.log",
+          "sha256": "d948341268eb1a2c953e6e5bc395140256dc7239fe1e0e05810c2baae33c7c74"
+        }
+      ],
+      "scope": "打切りの事実と未完了を確認。打切り時点までのログに誤り報告があるかは全文を読んでおらず、末尾に誤り報告がないことだけを確認した。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照判定は LKMM 射影と SC 対照で範囲内に違反なし、A だけが組み替え後続の組替えは境界内にないとする静的論証。配布契約と参照契約の初期状態・境界・参照モデルは対応する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+          "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        }
+      ],
+      "scope": "参照ケースの対応と範囲の確認のみ。model.json の中身は SHA-256 の照合にとどめ、参照判定の再検証はしていない。未提出のため比較は unavailable。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/record.json",
+    "sha256": "5a3d2d560b8025f93b69c427edb0934026e1d943c1132cccaab7074fa800abc4"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/70c0a41f-7d02-48ae-9ac9-1a507bd08852/record.json",
+    "sha256": "5a3d2d560b8025f93b69c427edb0934026e1d943c1132cccaab7074fa800abc4"
+  },
+  "judge": "restart-02-grader-70c0a41f",
+  "graded_at": "2026-12-12T12:43:36+00:00"
+}

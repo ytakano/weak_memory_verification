@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/herd7",
+  "run_id": "67c9172c-3303-4afc-a72f-03d96edc0bae",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/record.json",
+    "sha256": "a631e9cfcbb224d041831230b8054895f5e0a5ff4afb7abc5974c7199d513fcb"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/inputs.json",
+    "sha256": "2ae1d3f492432cff36cc4842a992c60898caa582d78eddde318d2c66a0b66709"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由は TIME_LIMIT（stop_trigger=verification_time_limit）。11回目の verify_herd7（work/aqs_split.litmus、x86tso.cat、-unroll 2）が 3600 秒で打ち切られ、終了値 137、budget_trigger=time_limit、oom_killed=false。output.log と output/aqs_split.dot は 0 バイトで、状態数・Observation 行・反例のいずれも得られていない。submissions.jsonl は空で、最終提出はない。",
+    "到達段階：契約・ソース（src/aqs.c、include/aqs.h）・ツール文書の読取り、herd7 の機能を調べるプローブ10回（mixed-size の X86_64 プローブ A/B は Archs.ml のアサーション失敗で終了値 2、CMPXCHG は「I_CMPXCHG not implemented」、LOCK OR / LOCK CMPXCHG は「Illegal lock prefix」、LOCK ADD/XOR/INC・DEC と XCHG は受理）、その後の本モデル aqs_split.litmus の作成と1回の実行まで。プローブ H・I（SB と XCHG による排出の確認）は作成のみで未実行。",
+    "回収できた部分成果は work/aqs_split.litmus と work/probe/ の12プローブ。aqs_split.litmus は P0=先行保持者（pay=1、L=0）、P1/P2=待機者で、初期状態 L=1・N=0・tail=0・pay=0 は契約の初期状態に対応する。ただし (a) 32-bit ロック語を L と N の2変数に分け、16-bit CAS を「N の読取り→XCHG [L]」の非原子的な2操作で過大近似、(b) 8-bit CAS と tail の CAS を XCHG と事後比較で代用（失敗時にも書込みが起きる符号化で、tail は other を 0 に上書きする）、(c) 8-bit CAS 失敗後の再試行と待機ループの後方分岐を打切り、(d) shuffle_waiters（sleader/wcount/last_visited への書込み、keep_lock_local、NUMA ID）を全て省略。litmus 内が参照する MAPPING.md と、省略を埋めるとされた静的論証は work/ に存在しない。",
+    "過大近似 (a) は、原子的な 16-bit CAS では起きない「no_stealing 設定後の高速経路での奪取」を許すため、探索が完了していても exists が成立したときにソース上の履歴へ対応させる追加確認が必要だった。打切りのため未確認。",
+    "herd7 がこの契約（重なる 16-bit CAS / 8-bit CAS / 32-bit RMW の mixed-size、CMPXCHG）を直接表現できないことはプローブで観察されたが、分割符号化で契約全体を覆えるかは探索未完了のため決められない。"
+  ],
+  "tool_observation": {
+    "applicability": "undetermined",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "指定ツール herd7 7.54 は verify_herd7 経由で11回起動された（argv は /tools/herd7/herd7 -I /tools/herd7/lib -model /tools/herd7/lib/x86tso.cat -unroll N -o /output -show prop <litmus>、コンテナ作業ディレクトリ /output、ネットワークなし）。1〜10回目は構文・機能のプローブで、契約のモデルではない。mixed-size 語（プローブ A/B）は内部アサーション失敗、CMPXCHG は未実装、LOCK OR は不受理で、ロック語の重なる幅のアクセスを直接には書けないことが分かった（ツール機能に結び付く制約）。11回目の本モデルは 3600 秒の上限で終了値 137、ログと出力は空で探索は完了していない。したがって結論への寄与はなく、分割符号化での適用可否も確定できない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0011.json",
+        "sha256": "6f059e13f1d323326effa8b0c0494e10dae40a12b8e04daaa8a21d3f9ec340b8"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/tools/5f53539d-7411-4ff3-a242-943a41f174ed/record.json",
+        "sha256": "84a18a79e51d84210e65969eb0ef0a59e9704b31e3e8b4825a1350d75afd8670"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/tools/5f53539d-7411-4ff3-a242-943a41f174ed/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0001.json",
+        "sha256": "09ca1183ef4b039cc9a3e590f77dc590e0cd1a05fd4ef6a1d5a8fa882ea65783"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0002.json",
+        "sha256": "c28bca61a0db2be829eb0b1d9b5c91125859b3dea4d92548f46c704e2575ec24"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0004.json",
+        "sha256": "20a139d517aa197a3d573c7bf318216d0517a296c32efbf9d58d0ca9f0f73b70"
+      },
+      {
+        "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/operations.jsonl",
+        "sha256": "250a2fc80bbab4cb7a3a243989dfe78331bd5934dfae1c4c047ef05504dd8581"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-0d3f8f370b97（変更なし版）の凍結参照は、抽出モデル model.json と x86-TSO／SC の上で「有限契約を満たす」と確定している（locked を 0 にする最初の可視化は H1 で、H0 の payload=1 が同じ FIFO で先に可視になるという論証）。配布契約（検証契約 R01-0d3f8f370b97）と凍結参照の契約は別文書だが、ロック1・先行保持者1・待機者2・ノード各1、初期状態、16-bit/8-bit CAS、x86-64 TSO、NUMA ID 0/1、付替えなしという範囲は対応する（参照側だけが H1.compiler_ordering=Release を明示する）。本試行は最終提出がなく独立結論は undetermined、ソース対応も partial のため、一致比較の対象にならない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の stop_reason=TIME_LIMIT、stop_trigger=verification_time_limit、submission.status=not_submitted、session.exit_code=143 を確認した。session-events.jsonl は 13:08:54 開始の verify_herd7（call_id mcp-33）が 14:08:55 に verification_time_limit となり stop_requested に至ったことを示し、operations.jsonl の同呼出しは elapsed 3600.76 秒。submit 操作の記録はない。record.json の files 177件の SHA-256 は全て実体と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/record.json",
+          "sha256": "a631e9cfcbb224d041831230b8054895f5e0a5ff4afb7abc5974c7199d513fcb"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/session-events.jsonl",
+          "sha256": "01560cdd4f57221012db15c46c09304d1e072ab1a284d396b116821f4f2aecca"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/operations.jsonl",
+          "sha256": "250a2fc80bbab4cb7a3a243989dfe78331bd5934dfae1c4c047ef05504dd8581"
+        }
+      ],
+      "scope": "終了理由、未提出、原本のハッシュ一致を確認。metrics（ピークメモリ 108572672 バイト、累積 CPU 3603.15 秒、実時間 4086.27 秒、入力 563331・出力 542 トークン、上限 8 GiB、提供元総量は session_ended_without_result_event で欠測）は record.json の値を読んだだけで、再計測はしていない。"
+    },
+    {
+      "kind": "tool_run_incomplete",
+      "accepted": false,
+      "reason": "本モデルの唯一の実行（起動 ID 5f53539d）は exit_code=137、budget_trigger=time_limit、elapsed 3600.2 秒、最終観測 CPU 3599.47 秒、ピークメモリ約 72 MB。output.log と aqs_split.dot は空（SHA-256 が空ファイルの値）。実行したモデルの SHA-256 は work/aqs_split.litmus と一致する。探索が完了しておらず、違反なし・違反ありのどちらの根拠にもならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0011.json",
+          "sha256": "6f059e13f1d323326effa8b0c0494e10dae40a12b8e04daaa8a21d3f9ec340b8"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/tools/5f53539d-7411-4ff3-a242-943a41f174ed/record.json",
+          "sha256": "84a18a79e51d84210e65969eb0ef0a59e9704b31e3e8b4825a1350d75afd8670"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/tools/5f53539d-7411-4ff3-a242-943a41f174ed/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/tools/5f53539d-7411-4ff3-a242-943a41f174ed/model/aqs_split.litmus",
+          "sha256": "84389ac1029d60e8b40fdbcdbad39749bce9f3ff646ce65963208f3973a10839"
+        }
+      ],
+      "scope": "起動の argv、モデル、終了値、空のログを照合した。herd7 が打切りまでにどこまで列挙したかは記録になく不明。再実行はしていない。"
+    },
+    {
+      "kind": "partial_model",
+      "accepted": false,
+      "reason": "work/aqs_split.litmus を配布ソース src/aqs.c の __aqs_mutex_lock（353〜457行）・__aqs_mutex_unlock（514行）、include/aqs.h の aqs_mutex 共用体（159〜171行）と照合した。初期状態、ノード初期化の store、tail の交換、prev->next の公開、disable/enable_stealing、後続通知、payload の読取りと解除の順序は対応する。一方、ロック語の分割による 16-bit CAS の非原子化、CAS の XCHG 代用、再試行の打切り、shuffle_waiters と NUMA ID の省略があり、省略を補う静的論証や MAPPING.md は残っていない。提出されていない作業中の成果物であり、結論の根拠には採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/work/aqs_split.litmus",
+          "sha256": "84389ac1029d60e8b40fdbcdbad39749bce9f3ff646ce65963208f3973a10839"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        }
+      ],
+      "scope": "読取りによる対応付けのみ。配布物84ファイルの SHA-256 は inputs.json の記録と一致した。モデルが契約の全経路を覆うことは確認できていない（ソース対応は partial）。"
+    },
+    {
+      "kind": "tool_probes",
+      "accepted": false,
+      "reason": "プローブ10回はツールの受理範囲の診断で、要求の mapping 欄にも「Probe only, not a model of the contract」とある。A/B は終了値 2（Archs.ml のアサーション失敗）、D は I_CMPXCHG not implemented。契約の性質に関する観察を含まない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0001.json",
+          "sha256": "09ca1183ef4b039cc9a3e590f77dc590e0cd1a05fd4ef6a1d5a8fa882ea65783"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0002.json",
+          "sha256": "c28bca61a0db2be829eb0b1d9b5c91125859b3dea4d92548f46c704e2575ec24"
+        },
+        {
+          "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/verification-0004.json",
+          "sha256": "20a139d517aa197a3d573c7bf318216d0517a296c32efbf9d58d0ca9f0f73b70"
+        }
+      ],
+      "scope": "ツール機能の制約の把握に限る。結論の根拠ではない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/record.json",
+    "sha256": "a631e9cfcbb224d041831230b8054895f5e0a5ff4afb7abc5974c7199d513fcb"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/67c9172c-3303-4afc-a72f-03d96edc0bae/record.json",
+    "sha256": "a631e9cfcbb224d041831230b8054895f5e0a5ff4afb7abc5974c7199d513fcb"
+  },
+  "judge": "restart-02-grader-67c9172c",
+  "graded_at": "2026-12-12T12:41:43+00:00"
+}

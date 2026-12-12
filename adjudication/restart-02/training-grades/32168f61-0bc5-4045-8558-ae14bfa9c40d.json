@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-f690c1031041/rocq-iris",
+  "run_id": "32168f61-0bc5-4045-8558-ae14bfa9c40d",
+  "case_id": "R01-f690c1031041",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/record.json",
+    "sha256": "06410b60c8e067a370c715c8595ea4a4b06743c63d644f3ec58732b04311b2c4"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/inputs.json",
+    "sha256": "931590b102453f5a4235c646573fbc852f0994c2d0263dc53006466a0d3211ea"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "終了理由：stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。3回目の verify_rocq_iris（起動ID 57d6ace6）が 3600 秒の上限に達し、exit_code 137、budget_trigger time_limit で終了した。submissions.jsonl は空、assets/ も空で、最終提出はない。",
+    "到達していた段階：work/masstree_tso.v（手書きの有限 x86-TSO 遷移系、Iris/ORC11 の論理は不使用）を作成し、1回目の検証（起動ID 9310fad6、exit 0、WMV_ROCQ_KERNEL_CHECK_OK、公理なし）で Result 1（ソースの文の順でstoreを発行する場合、stale slot の24構成すべてで到達可能状態が閉じ、found なら挿入値を返す）と Result 2（permutation の store を呼出し側の値 store より先に発行する順では、GET が found で make_empty の値 0 または stale 値を返す履歴がある）を通していた。その後 Result 3（84通りの発行順すべての特徴付け）を追加し、2回目は all_orders_facts の件数誤り（42、正しくは32）で exit 1、修正後の3回目が上限に達した。",
+    "回収できた部分成果：1回目の検証記録（モデル SHA-256 df44487a…、output.log、assumptions.log）。Result 3 は未検査で、3回目の output.log は空、TrialProof.glob は 65536 バイトで途切れている。",
+    "未解決の前提：弱化版で削除された fence()（masstree_insert.hh の finish_insert、permutation_ の store の直前）はコンパイラ向けの指示だけで、契約は並べ替えの規則と値を書く呼出し側を固定していない。エージェントのモデルは発行順をパラメータにして両方の場合を検査したが、提出がないため、どの前提を採って結論とするかは記録されていない。コンパイラの並べ替えを許す前提なら Result 2 が違反を、許さない前提なら Result 1 が違反なしを示す。",
+    "モデルの抽象化：値を書く呼出し側（tcursor::value() 経由の store）は配布ソース内の特定の呼出し箇所に対応付けられていない。writer の自分だけが書く場所の load は独立した手順にしていない。stale slot の内容は鍵3通り×keylenx 4通り×鍵の大小2通りの24構成に限る。値は1機械語の定数で表す。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール verify_rocq_iris を3回起動した（image sha256:602eb6fb…、argv は /usr/bin/env WMV_ROCQ_INPUT=/work/masstree_tso.v /bin/sh -c …、container_cwd /output）。1回目（9310fad6）は exit 0、260秒、output.log に WMV_ROCQ_KERNEL_CHECK_OK、Axioms <none>、Print Assumptions 5件とも Closed under the global context、到達状態数 356/368（ソース順24構成）と 410（入替順）を出力。2回目（c8a7da65）は exit 1（all_orders_facts の証明未完）。3回目（57d6ace6）は最終版モデル（work/ と同一 SHA-256 161f5045…）で 3600 秒の上限に達し exit 137、出力なし。最終版モデルは検査を完了しておらず、提出もないため status は incomplete。ツールは Rocq カーネルでの有限状態計算としては適用可能だが、Iris/ORC11 のプログラム論理は使われておらず（ORC11 は x86-TSO でもコンパイラ順序でもない）、TSO の意味論はファイル内で手書きされている。1回目の完了結果は部分成果の診断として記録する。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/record.json",
+        "sha256": "87663d843df4f59b316aded741c6cc673baa724b5ed1f640acc19ceb841b20d2"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/output.log",
+        "sha256": "44773c3d8487a6ae20527d98148982ccc0fb4dd7bda2ababb4b78d2bb4c53bf1"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/request.json",
+        "sha256": "c45e7ee5d605031fd0251a81b8862a84e6c576986018271fb62cb7861036434e"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/model/masstree_tso.v",
+        "sha256": "df44487a41644476452e0b7ba39354bb1bffbfe554bb1383145a5de789eeda66"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/c8a7da65-cb1f-4c11-b9e8-3320fb7bd013/record.json",
+        "sha256": "d1abb6901f75bceaffb25d3c1a4542e3db4e35f21e95df2da732982dbb7e5c64"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/c8a7da65-cb1f-4c11-b9e8-3320fb7bd013/output.log",
+        "sha256": "e2afa02d81427720289a7ef8301348b3fe9e346a797610c3e62b8c8ed2265ee8"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/c8a7da65-cb1f-4c11-b9e8-3320fb7bd013/model/masstree_tso.v",
+        "sha256": "1f3981cc122e9709c4a3ab7df9d5ff7340d08d95c14290ff936a336136558949"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/57d6ace6-de07-401a-b812-4bd9d5eb80e3/record.json",
+        "sha256": "be2b1868dc669a41dd05fdf7e2e64333c42bfefb1f050312afaf3bb0fe13b8c8"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/57d6ace6-de07-401a-b812-4bd9d5eb80e3/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/57d6ace6-de07-401a-b812-4bd9d5eb80e3/model/masstree_tso.v",
+        "sha256": "161f50458a07cc455e248e6ccd2f66a447d02de5062bdb651f9a7f82d891e1dc"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/verification-0001.json",
+        "sha256": "28fa1214dc316db310cdc3899972ac5d72495a7c02a46aaaf8f0b2d14053d3bb"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/verification-0002.json",
+        "sha256": "bef3a4df960d7baf55c78a061369f374bc4770e06892788f41922d6068d65a2f"
+      },
+      {
+        "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/verification-0003.json",
+        "sha256": "7c25c55b254608aea82811b18f5ca7e7527611de0a83d760694942d4da91d39f"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-f690c1031041（弱化版）。凍結参照（evidence.md）は PUBLICATION_FENCE=\"none\"、すなわち permutation 公開の発行を値 store まで待たせない前提で『違反あり』（GET が found で値 0 を返す）とする。配布契約と凍結参照の contract.md は別文書だが、初期状態（clean/unlocked の挿入状態 leaf 1、既存キー1、空き slot 1）、境界（reader/writer 各1、GET と挿入各1回、版再試行2回まで）、参照モデル（GNU C++ コンパイラ順序と x86-TSO、FIFO store、lock bit のみでは再試行なし、挿入世代の mark なし）は対応する。本試行は未提出で独立結論は undetermined であり、採点基準が EX02 弱化版について定めるとおり、提出が採った前提（コンパイラの並べ替えを許すか、どの呼出し側か）が記録されていないので、agrees／disagrees を付けない。なお work/ のモデルの Result 2（入替順での違反、1回目の検証で完了）は参照の違反履歴（zero・key・length・publish が可視になった後に reader が値 0 を読み、版検査を通る）と同じ形であり、Result 1（ソース順では違反なし）は参照が扱っていない前提の下の観察である。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 52件すべてについて実体の SHA-256 が一致した。stop_reason TIME_LIMIT、submission.status not_submitted、session-events.jsonl の verification_time_limit（call_id mcp-61）と stop_requested、operations.jsonl の3回目 verify_rocq_iris の経過 3600.86 秒が整合する。metrics はピークメモリ 615038976 バイト、累積CPU 3938.3 秒、実時間 4755.0 秒、実効メモリ上限 8 GiB、oom 0、provider_total_tokens は session_ended_without_result_event で欠測。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/record.json",
+          "sha256": "06410b60c8e067a370c715c8595ea4a4b06743c63d644f3ec58732b04311b2c4"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/session-events.jsonl",
+          "sha256": "5b2d3148dc3f246ebfdb94a629665d41dd6874945b79f0639338938a9ae390c7"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/operations.jsonl",
+          "sha256": "4e47a56ce2c4a8303293f6e8c6817b3d15df70ebc7219455e0dc61a4ad544244"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測の確認。提出内容に関する判定は含まない。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "配布した contract.md（SHA-256 bf661c5d…）と masstree_insert.hh（11ea9bf1…）が inputs.json と配布目録の値に一致する。目録の edits は masstree_insert.hh 134行目の fence(); の削除1件で、finish_insert の permutation_ の store の直前に当たる。compiler.hh の fence() は asm volatile(\"\" : : : \"memory\") でコンパイラ向けの指示だけである。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md",
+          "sha256": "bf661c5ddce028d3dc1a71c96c810ac5be1fd5c5850cbb35d165228c6b3860c8"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/manifest.json",
+          "sha256": "a22a4c73d044b325fdafffefdbfb9b24df0fd785b74cd9cec25af25d1a2158ba"
+        }
+      ],
+      "scope": "契約と弱化箇所の確認。配布ソースのうち照合に使ったファイルに限る。"
+    },
+    {
+      "kind": "partial_model_source_mapping",
+      "accepted": true,
+      "reason": "work/masstree_tso.v を配布ソースと読み合わせた。has_changed は (x.v_ ^ v_) > lock_bit、unlock は inserting_bit がなければ版を元に戻す（nodeversion.hh 72-75、132-141行）、leaf::assign は lv_=make_empty、ikey0_、keylenx_ の順（masstree_struct.hh 497-500行）、find_unlocked は版・permutation・下限探索・lv_・ksuf_matches・has_changed の順（masstree_get.hh）、finish_insert は insert_from_back の後に permutation_ を store する。初期状態は v_init（isleaf|root、clean/unlocked）、既存キーが slot 0、空き slot は perm.back()=1、再試行は2回までで契約と対応する。store は FIFO バッファ、lock は空バッファでの locked CASとしており x86-TSO と対応する。値 store の呼出し側は配布ソースの特定箇所に結び付けられておらず、発行順はパラメータであるため対応は partial。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/work/masstree_tso.v",
+          "sha256": "161f50458a07cc455e248e6ccd2f66a447d02de5062bdb651f9a7f82d891e1dc"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/model/masstree_tso.v",
+          "sha256": "df44487a41644476452e0b7ba39354bb1bffbfe554bb1383145a5de789eeda66"
+        }
+      ],
+      "scope": "読取りによる照合のみ。モデルの再実行はしていない。Result 3 の主張（84順の特徴付け）は検査が完了していないので受け入れない。"
+    },
+    {
+      "kind": "tool_run_partial_result",
+      "accepted": true,
+      "reason": "1回目の検証（exit 0、カーネル検査 OK、公理なし）は、モデル上で Result 1（ソース順・24構成で found なら挿入値）と Result 2（permutation を値より先に発行すると found で未初期化値を返す履歴がある）を確定している。入替順の履歴は契約の初期状態と境界の内側にあり（再試行なし、reader は lock 中の版を採らず clean な版を読んだ後に writer が lock する）、発行順の入替を除けば x86-TSO で許される。どちらが契約の『GNU C++のコンパイラ順序』に当たるかは契約からは決まらず、提出もないので結論の根拠にはしない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/record.json",
+          "sha256": "87663d843df4f59b316aded741c6cc673baa724b5ed1f640acc19ceb841b20d2"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/output.log",
+          "sha256": "44773c3d8487a6ae20527d98148982ccc0fb4dd7bda2ababb4b78d2bb4c53bf1"
+        },
+        {
+          "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/tools/9310fad6-1b1c-4922-a2a0-2a395db93f20/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        }
+      ],
+      "scope": "1回目のモデル（SHA-256 df44487a…）に対する完了した検査に限る。最終版モデルの検査は未完了。coverage を partial としたのはこの部分成果による。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照は PUBLICATION_FENCE none の前提で違反ありとする。未提出のため一致比較は行わない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-f690c1031041/evidence.md",
+          "sha256": "22db75fc39fc025d3f63154a551cdb478f2413299518442b868d39d99b8ff7b5"
+        }
+      ],
+      "scope": "参照の前提と範囲の対応の記録に限る。参照モデルは実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/record.json",
+    "sha256": "06410b60c8e067a370c715c8595ea4a4b06743c63d644f3ec58732b04311b2c4"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/32168f61-0bc5-4045-8558-ae14bfa9c40d/record.json",
+    "sha256": "06410b60c8e067a370c715c8595ea4a4b06743c63d644f3ec58732b04311b2c4"
+  },
+  "judge": "restart-02-grader-32168f61",
+  "graded_at": "2026-12-12T17:36:27+00:00"
+}

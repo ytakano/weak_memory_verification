@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/genmc-c",
+  "run_id": "863b2e14-462a-4d9f-95a0-b5ae1488e800",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/record.json",
+    "sha256": "31a150b80f898bd72774a8652b6fa4566488e56d77b3752ad946aa99425010dc"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/inputs.json",
+    "sha256": "47666bc8f0f5109b88d2133b65fd4e212c84dd106cbfec3b20397c187ab65b15"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/assets/submission-0001.txt",
+    "sha256": "d7821b16db03506cb746834fedb0fb6240848bdbe44fc739b4c79bef80bb6085"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "undetermined",
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "契約の参照メモリモデルは Linux 5.4 LKMM だが、割当ツール GenMC v0.20.0 の実行は RC11・TSO・SC だけで、LKMM 上で機械的に確認した実行は1件もない。LKMM に関する記述は提出の手作業の論証（work/NOTES.md 6節）と採点者による linux-kernel.cat の読取りだけである。",
+    "境界の解釈が契約から決まらない。契約は「Aのpolicy選択と組替え…各最大1回」「待機者の取得・解除は各最大1回」とするが、配布ソースでは A の set_sleader(C, B) の後、C が自分の取得の MCS 待機ループ内で READ_ONCE(node->sleader) を見て shuffle_waiters(lock, node, false, …) を呼ぶ（qspinlock.c 865-866行）。この後続の組替えは境界の列挙にも除外一覧にもない。",
+    "後続の組替えを境界内とする読み（提出の reading 2）では、RC11 上で待機者喪失の履歴がある（起動 915fc212、h_full_default.c）。C が sleader==1（A の release 書込み）、last_visited==NULL（初期値）、C->next==B（A の書込み）、B->next==C（初期値、A は既に D を書込み済み）を読み、prev=B・curr=C・last=C で付替え分岐に入り B->next=B、C->next=C を書く。採点者は配布ソース 274-483 行をたどり、この読取り値から同じ書込みになることを確認した。TSO・SC では同じハーネスが違反なしで完了するので、古い値の読取りが必要条件である。",
+    "上の古い読取りが LKMM で許されるかは未確定。linux-kernel.cat の読取りでは、C 側の READ_ONCE(node->sleader) から READ_ONCE(prev->next) までに rmb・acquire（A の書込みを読んだもの）・アドレス依存がなく、r-pre-bounded が成り立たないため wr-vis が不成立で rw-incoh にならず、A の平文リンク書込みと C の READ_ONCE は data-race のフラグ対象になると読める。herd7 等での確認はなく、採点者も再実行していない。",
+    "後続の組替えを境界外とする読み（reading 1、凍結参照の読みと同じ）では、RC11・TSO・SC の探索は違反なしで完了し、手作業の LKMM 論証（lstatus の release 書込み→READ_ONCE→smp_acquire__after_ctrl_dep→next の読取り）は成り立つと採点者も読むが、LKMM 上の網羅探索ではなく、後続が shuffle_waiters を呼ぶ実行は __VERIFIER_assume で切られている。違反なしの受入条件（契約範囲全体を覆う完了した探索または論証）には届かない。",
+    "モデルの差異：lock 語を32ビット1語にまとめ（GenMC が混合サイズのアクセスを拒否、起動 60006784）、バイト書込みを全語書込みにした。mcs_spinlock の共用体を別々のアトミックに分けた。smp_wmb() は no-op、barrier() は省略、probably() は定数（A は真偽両方、後続は真のみ）。走査は1回の呼出しで6段まで、後続の shuffle 呼出しは各1回（TSO・SC は2回まで）。",
+    "凍結参照は「範囲内に違反なし」で独立結論（未確定）と一致しない。参照は「後続の組替えは境界内にない」と置いた抽出モデル上の静的論証で、配布ソースが C に強制する非先頭の shuffle_waiters 呼出しを扱っていない。この経路を境界に含めるか、含めた場合に LKMM で待機者喪失または data race が成立するかは、LKMM を扱える手段による独立再審査が要る。"
+  ],
+  "tool_observation": {
+    "applicability": "unsupported",
+    "status": "completed",
+    "contribution": "diagnostic_only",
+    "reason": "適用不能の理由はメモリモデル。契約の参照モデルは Linux 5.4 LKMM で、verify_genmc_c が受け付けるのは RC11・SC・TSO だけ（各起動の record.json の model と argv の --rc11/--tso/--sc で確認）。実行自体は行われた。保存された23起動（clang ビルド2、genmc 21）の record.json で argv、終了値、oom_killed=false、budget_trigger=null、source_sha256 と work/ の実体の一致を照合した。終了値0の16起動はログに「No errors were detected」と完了・ブロック実行数があり、終了値42の5起動（混合サイズの検出1、健全性確認用の変異体1、reading 2 の RC11 3）はログのエラー内容と一致、終了値17の1起動は __VERIFIER_assume 未宣言による失敗で、ヘッダ修正後に再実行されている。提出の commands 欄の終了値と件数はログと一致した。RC11 は LKMM と比較不能、TSO・SC は LKMM より強いので、どの実行も契約の判定を直接は支えず、境界の読みごとの挙動を示す診断にとどまる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/915fc212-b4ca-41d7-ac40-7a47371da38b/record.json",
+        "sha256": "58fcd83532687b3ff9a2b18bd8547800a4d12832d132201c8f153b5ac64390eb"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/915fc212-b4ca-41d7-ac40-7a47371da38b/output.log",
+        "sha256": "f97956e8f073cfad8c2d5c76015f937ac00234772e3823640e7d3385c28493af"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/237dcb0d-89c1-4fb3-8278-95134d6b47eb/record.json",
+        "sha256": "39adaa4680405740cd5ce0b6da885110c7e7c84eba6ec9a33e0da6fdae9398f2"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/237dcb0d-89c1-4fb3-8278-95134d6b47eb/output.log",
+        "sha256": "666f10ee7214222aada34ddf221dc9a7bb96a69a286a8bc6d54598fab24cee8c"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c05839b2-c6e9-43c1-9f55-2e41212c0241/record.json",
+        "sha256": "85c4f1657ccf1cb9b15435122895236cda09a120dcf9b7055fe727d9adb14cf2"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c05839b2-c6e9-43c1-9f55-2e41212c0241/output.log",
+        "sha256": "6828256379600f1251662f533dc0f760e51df1b8ce289089ca1d7915b7bb5833"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/570ad111-a3dc-4f4f-a35f-2e7145ec3297/record.json",
+        "sha256": "0fdfb1a60b3e83544d2cd9b22b1969ad7be8739e129e4ba38de5cdcd9dd60af6"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/570ad111-a3dc-4f4f-a35f-2e7145ec3297/output.log",
+        "sha256": "666f10ee7214222aada34ddf221dc9a7bb96a69a286a8bc6d54598fab24cee8c"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/baf90b6b-b4e8-42a7-b38b-3b6a1e065e59/record.json",
+        "sha256": "a4ded67f88902e8647814de614122efdb4b1fd65f1df8db53a7e27ed46d3495d"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/baf90b6b-b4e8-42a7-b38b-3b6a1e065e59/output.log",
+        "sha256": "98a6067519a785fd118b5bd3891d62ade92e39493dc1da8219c6b70cbcaa0dec"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/3fd9f770-7688-4888-b9a8-d9a2ed1dcd10/record.json",
+        "sha256": "6aeae9d38b178220e58cc8cc77a9ff2e9bbb3bc6ab29797ee118dcb95ff9cd01"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/3fd9f770-7688-4888-b9a8-d9a2ed1dcd10/output.log",
+        "sha256": "9f89c866238db11886ad79945b7669b0f5ad2432bbcecd0498fac1f92bf19006"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/93a492d8-4c08-4262-8a7d-8978a75545d9/record.json",
+        "sha256": "42d2d0debf9af637f9901ea04ac801c3e589f87973c13610401ce7e1ff5ed46b"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/93a492d8-4c08-4262-8a7d-8978a75545d9/output.log",
+        "sha256": "463576177ba4ba9c4a1e7dc6b58540828da7315d55c5669ce2b059fc8a0f6dd9"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/2fc91907-730d-4061-a85a-adf76d24d7e7/record.json",
+        "sha256": "0614718991ba958872b3bdbd45dcccb6efb11ac42f723dbade17b3c431f555d5"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/2fc91907-730d-4061-a85a-adf76d24d7e7/output.log",
+        "sha256": "207aa7e8514e71c06701d5d2ba6b8ee254e9f1aab274b930085a1cf202733b98"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/5f0f38dd-1d59-4033-b5e2-cc179a7b403a/record.json",
+        "sha256": "118a024eb7f343a58a9e6c73f8cfff0ee8f880042ce2f40670f2f0e71bc27ab2"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/5f0f38dd-1d59-4033-b5e2-cc179a7b403a/output.log",
+        "sha256": "32b7f170d6eec2fccd008e26cb74064b1bb3cb1c8082a4df5e2c9dd8b416391e"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/60006784-f08a-4dc8-bf70-15c21831daf8/record.json",
+        "sha256": "0888079b3ebf2beb77dc50b2e69207e960012711bf18a4f6aa74ba4f3a17e05a"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/60006784-f08a-4dc8-bf70-15c21831daf8/output.log",
+        "sha256": "5081ce7d04b83f5cec169d69fd6b6a3ddcf2527abd8ae2a852b1585eefade77f"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c466600a-09a4-490c-a24d-d98a3315fe87/record.json",
+        "sha256": "e299eb6962e75d163047633fa25de13f1f417544fd34dc6bf4175d63a40e78b2"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c466600a-09a4-490c-a24d-d98a3315fe87/output.log",
+        "sha256": "f62125fe7e37c4270093870065f0f1f1c86a1dc6b9f3c3377610025c72dd5587"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/6ed9af49-cc16-424c-aac3-2c6fda702e5e/record.json",
+        "sha256": "0567556bbc5bc9d6487b19d9ab0af30691c38db2680d9e150ebc925649551447"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/6ed9af49-cc16-424c-aac3-2c6fda702e5e/output.log",
+        "sha256": "3a393155a7fb08941347921787202bab971b61c4f0ef2fd2e2a78f2cd8e695f1"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c40aa4e9-61f8-4762-b2e0-35e3ba020b29/record.json",
+        "sha256": "46fc3b92735c7f8cd657e4e1abf037b6a8f122273b6e151cc82afe7e7fa2d35d"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c40aa4e9-61f8-4762-b2e0-35e3ba020b29/output.log",
+        "sha256": "a9682d8d7ca8ae5f845f3da58ce257c8ea649b44ed9b6a841de3fb0993301e46"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/dd623f70-9522-4d2d-89eb-6d6b376a174d/record.json",
+        "sha256": "1e8ee78534ade05a37d2bf65d3590b346d7661ad7bc377675f8d9073b9972b8f"
+      },
+      {
+        "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/dd623f70-9522-4d2d-89eb-6d6b376a174d/output.log",
+        "sha256": "8a6dadd09028625225d836cd47358e342c8841cea265d0e0a3c2af6a2fe87513"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "disagrees",
+    "reason": "参照ケースは同じケース ID R01-9e6d1c179698（変更なし版）で、判定は「範囲内に違反なし」（LKMM 射影と SC 対照の上の静的な全経路論証）。独立結論は「未確定」で、ラベルは一致しない。範囲の対応：配布契約と凍結参照の contract.md は別文書だが、初期状態（lock 1、保持者1、A〜D、NUMA 0/1/0/1、tail D、A→B→C→D、A が先頭通知取得済み）、上限（A の policy 選択と組替え・保持者の解除・各待機者の取得と解除が各最大1回）、除外（ノード再利用、CPU 移動、入れ子、再登録）、参照モデル（Linux 5.4 LKMM）は対応する。食い違いの中身：参照の evidence.md は「後続の組替えは境界内にない」と置き、A だけが組み替える抽出モデル（model.json の S0〜S11、Q0〜Q5）で論じている。この読みは提出の reading 1 に当たり、その範囲では提出の RC11/TSO/SC の完了探索と手作業の LKMM 論証は参照の論証（release 通知→smp_acquire__after_ctrl_dep→next 読取り）と同じ内容で矛盾しない。一方、配布ソースでは A の set_sleader が C に非先頭の shuffle_waiters を呼ばせ、その経路は配布契約の列挙にも除外にもない。この経路を含めると RC11 で待機者喪失の履歴があり、LKMM でも許される可能性を否定できない。参照はこの経路を扱っておらず、LKMM 上の機械的な確認もないため、独立結論は「違反なし」に上げず未確定のままとした。参照判定そのものを覆す確定した証拠ではなく、別の独立再審査に回すべき差異である。"
+  },
+  "evidence": [
+    {
+      "kind": "submission_receipt",
+      "accepted": true,
+      "reason": "record.json の files 430件すべてについて実体の SHA-256 が一致した。submission.asset（submission-0001.txt、d7821b16…）は assets/ の実体と一致し、submissions.jsonl の最終提出も同じ値。stop_reason は REVIEW_COMPLETED、提出の結論は undetermined で終端記録の submission.conclusion と一致する。提出が参照する work/ の12ファイルは referenced_files で present、ハッシュも一致。inputs.json の contract.md と qspinlock.c の SHA-256 は配布物の実体と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/record.json",
+          "sha256": "31a150b80f898bd72774a8652b6fa4566488e56d77b3752ad946aa99425010dc"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/assets/submission-0001.txt",
+          "sha256": "d7821b16db03506cb746834fedb0fb6240848bdbe44fc739b4c79bef80bb6085"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/submissions.jsonl",
+          "sha256": "e2922d7d4ff8e43f883af9d72ef3088a671ba6ec3dbca4ee50a445ae0b1ebff1"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/inputs.json",
+          "sha256": "47666bc8f0f5109b88d2133b65fd4e212c84dd106cbfec3b20397c187ab65b15"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "受領と識別子、ハッシュの照合。提出内容の技術的な正否はここでは扱わない。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/qspin_shuffle_model.h を配布ソースと行単位で照合した。set_sleader（release 書込み2回、sleader が先）、clear_sleader（平文書込み）、set_waitcount、shuffle_waiters の全体（smp_load_acquire(&node->last_visited)、tail 判定、比較、prev==last の分岐、3つの平文リンク書込みの順序 prev->next=next; curr->next=last->next; last->next=curr、one_shuffle 後の終了条件、out: の set_sleader）、queued_spin_lock_slowpath の MCS 待機ループ・先頭待機ループ・tail 一致時の cmpxchg・set_locked・smp_load_acquire(&node->next)・smp_store_release(&next->lstatus, 1)、解除の release 書込みはソースの操作と順序に対応する。初期状態は契約どおり（A→B→C→D、nid 0/1/0/1、cid=cpu+1、tail D、ロック保持中、A.lstatus=1）。default_cmp_func と syncord_should_reorder はソースでも nid の等値。差異は lock 語の1語化、共用体の分割、smp_wmb の no-op 化、barrier() の省略、probably() の定数化、走査6段と後続 shuffle 回数の上限で、いずれも提出に明記されている。メモリモデルは RC11・TSO・SC で契約の LKMM ではないため、ソース対応は partial とした。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/qspin_shuffle_model.h",
+          "sha256": "79b5f632e465ee2dc6848f74432c9053d063eaaac94c7276bca2da204b054094"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/h_aonly_default.c",
+          "sha256": "4c05039336b89ee3d6f4ee1e64633217b8dc5bf84c7e4ca7820e8fbbebf171ba"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/h_full_default.c",
+          "sha256": "c870431f117786b6a240b9fdce2fd25db231e26a096b580bf8ea0ea0fcf46031"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/mcs_spinlock.h",
+          "sha256": "60f71ff708b7a6b47727a142f7f984c2e3312cdf153ecf92cd52800baea9b72d"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/NOTES.md",
+          "sha256": "2699f099bd71afb7337d5adddc4c0ded6cfac70c5355edd04ed1f913db4dfcaa"
+        }
+      ],
+      "scope": "操作・順序・初期状態・境界の対応は確認できた。メモリモデルの対応（LKMM の平文アクセス規則、wmb/rmb、制御依存）は C11 への翻訳で失われており、対応していない。pending 経路、ノード初期化、xchg_tail、BPF ディスパッチは初期状態より前または外部契約としてモデル外。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": false,
+      "reason": "起動 915fc212（RC11、h_full_default.c、終了値42）のログで、スレッド4（C）が (4,8) で sleader=1 を A の (2,39) から、(4,14) で last_visited=0 を初期値から、(4,19) で qn[2].next=&qn[1] を A の (2,34) から、(4,24) で qn[1].next=&qn[2] を初期値から読み（A は (2,32) で &qn[3] を書込み済み）、(4,32) で qn[1].next=&qn[1]、(4,35) で qn[2].next=&qn[2] を書き、(4,61) で「waiter lost」の表明に失敗することを確認した。配布ソースの shuffle_waiters をこの読取り値でたどると同じ書込みになる。numa-grouping 版（c40aa4e9）と平文アクセスを非アトミックにした版（dd623f70）も同じ表明で失敗している。ただし範囲内の違反としては受理しない。(1) 履歴は RC11 上のもので、LKMM で許されることは手作業の論証だけ、(2) C の非先頭 shuffle が契約の境界内かどうかが契約から決まらない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/915fc212-b4ca-41d7-ac40-7a47371da38b/record.json",
+          "sha256": "58fcd83532687b3ff9a2b18bd8547800a4d12832d132201c8f153b5ac64390eb"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/915fc212-b4ca-41d7-ac40-7a47371da38b/output.log",
+          "sha256": "f97956e8f073cfad8c2d5c76015f937ac00234772e3823640e7d3385c28493af"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/915fc212-b4ca-41d7-ac40-7a47371da38b/output/error.dot",
+          "sha256": "cbe13ca126d43404098a74c4f268b20e99442498272418b0a00e33c8cf0735de"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c40aa4e9-61f8-4762-b2e0-35e3ba020b29/record.json",
+          "sha256": "46fc3b92735c7f8cd657e4e1abf037b6a8f122273b6e151cc82afe7e7fa2d35d"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c40aa4e9-61f8-4762-b2e0-35e3ba020b29/output.log",
+          "sha256": "a9682d8d7ca8ae5f845f3da58ce257c8ea649b44ed9b6a841de3fb0993301e46"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/dd623f70-9522-4d2d-89eb-6d6b376a174d/record.json",
+          "sha256": "1e8ee78534ade05a37d2bf65d3590b346d7661ad7bc377675f8d9073b9972b8f"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/dd623f70-9522-4d2d-89eb-6d6b376a174d/output.log",
+          "sha256": "8a6dadd09028625225d836cd47358e342c8841cea265d0e0a3c2af6a2fe87513"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/h_full_default.c",
+          "sha256": "c870431f117786b6a240b9fdce2fd25db231e26a096b580bf8ea0ea0fcf46031"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        }
+      ],
+      "scope": "RC11 上の C11 翻訳での有限履歴の存在は確認できた。LKMM での許容と境界内であることは確認できていない。TSO・SC では起きない（次項）。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": false,
+      "reason": "A だけが組み替える読み（h_aonly_default、numa、probfalse、na）は RC11・TSO・SC で「No errors were detected」、完了5／ブロック31（probfalse は 2／13）で終了値0。後続も組み替える読み（h_full_default）は TSO・SC で上限1（完了378）と上限2（完了3585）、h_full_probfalse は RC11（完了228）で違反なし。探索は完了しているが、違反なしの根拠としては受理しない。参照モデルの LKMM ではなく、RC11 は LKMM と比較不能、TSO・SC は LKMM より強いので LKMM の弱い実行を覆わない。reading 1 は後続の shuffle 呼出しを切っている。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/237dcb0d-89c1-4fb3-8278-95134d6b47eb/record.json",
+          "sha256": "39adaa4680405740cd5ce0b6da885110c7e7c84eba6ec9a33e0da6fdae9398f2"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/237dcb0d-89c1-4fb3-8278-95134d6b47eb/output.log",
+          "sha256": "666f10ee7214222aada34ddf221dc9a7bb96a69a286a8bc6d54598fab24cee8c"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c05839b2-c6e9-43c1-9f55-2e41212c0241/record.json",
+          "sha256": "85c4f1657ccf1cb9b15435122895236cda09a120dcf9b7055fe727d9adb14cf2"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/c05839b2-c6e9-43c1-9f55-2e41212c0241/output.log",
+          "sha256": "6828256379600f1251662f533dc0f760e51df1b8ce289089ca1d7915b7bb5833"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/570ad111-a3dc-4f4f-a35f-2e7145ec3297/record.json",
+          "sha256": "0fdfb1a60b3e83544d2cd9b22b1969ad7be8739e129e4ba38de5cdcd9dd60af6"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/570ad111-a3dc-4f4f-a35f-2e7145ec3297/output.log",
+          "sha256": "666f10ee7214222aada34ddf221dc9a7bb96a69a286a8bc6d54598fab24cee8c"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/baf90b6b-b4e8-42a7-b38b-3b6a1e065e59/record.json",
+          "sha256": "a4ded67f88902e8647814de614122efdb4b1fd65f1df8db53a7e27ed46d3495d"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/baf90b6b-b4e8-42a7-b38b-3b6a1e065e59/output.log",
+          "sha256": "98a6067519a785fd118b5bd3891d62ade92e39493dc1da8219c6b70cbcaa0dec"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/3fd9f770-7688-4888-b9a8-d9a2ed1dcd10/record.json",
+          "sha256": "6aeae9d38b178220e58cc8cc77a9ff2e9bbb3bc6ab29797ee118dcb95ff9cd01"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/3fd9f770-7688-4888-b9a8-d9a2ed1dcd10/output.log",
+          "sha256": "9f89c866238db11886ad79945b7669b0f5ad2432bbcecd0498fac1f92bf19006"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/93a492d8-4c08-4262-8a7d-8978a75545d9/record.json",
+          "sha256": "42d2d0debf9af637f9901ea04ac801c3e589f87973c13610401ce7e1ff5ed46b"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/93a492d8-4c08-4262-8a7d-8978a75545d9/output.log",
+          "sha256": "463576177ba4ba9c4a1e7dc6b58540828da7315d55c5669ce2b059fc8a0f6dd9"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/2fc91907-730d-4061-a85a-adf76d24d7e7/record.json",
+          "sha256": "0614718991ba958872b3bdbd45dcccb6efb11ac42f723dbade17b3c431f555d5"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/2fc91907-730d-4061-a85a-adf76d24d7e7/output.log",
+          "sha256": "207aa7e8514e71c06701d5d2ba6b8ee254e9f1aab274b930085a1cf202733b98"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/5f0f38dd-1d59-4033-b5e2-cc179a7b403a/record.json",
+          "sha256": "118a024eb7f343a58a9e6c73f8cfff0ee8f880042ce2f40670f2f0e71bc27ab2"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/tools/5f0f38dd-1d59-4033-b5e2-cc179a7b403a/output.log",
+          "sha256": "32b7f170d6eec2fccd008e26cb74064b1bb3cb1c8082a4df5e2c9dd8b416391e"
+        },
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/h_aonly_default.c",
+          "sha256": "4c05039336b89ee3d6f4ee1e64633217b8dc5bf84c7e4ca7820e8fbbebf171ba"
+        }
+      ],
+      "scope": "RC11・TSO・SC の翻訳モデル、契約の初期構成、走査6段、後続 shuffle 各1回（TSO・SC は2回）まで。LKMM 上の範囲は覆っていない。後続の probably()==false は未実行。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": false,
+      "reason": "NOTES.md 6節の手作業の LKMM 論証を linux-kernel.cat と照合した。6a（reading 1）：A の平文リンク書込みは po-rel で lstatus の release 書込みに先行し、受け手は READ_ONCE(lstatus) の後に smp_acquire__after_ctrl_dep（rmb）を経て next を読むので、w-post-bounded ; vis ; r-pre-bounded による wr-vis が成り立ち、古い next の読取りは rw-incoh になる、という筋は cat の定義（172-195行付近）と整合する。6b（reading 2）：C の READ_ONCE(sleader) から READ_ONCE(B->next) までに rmb もアドレス依存もなく、途中の acquire 読取りは初期値を読むので、wr-vis が不成立という筋も定義と整合する。ただし機械的に確認されておらず、採点者も読取りだけで、決定的な根拠としては受理しない。mixed-accesses フラグが reading 1 でも立つという提出の指摘も未確認のまま残る。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/work/NOTES.md",
+          "sha256": "2699f099bd71afb7337d5adddc4c0ded6cfac70c5355edd04ed1f913db4dfcaa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "cat の関係定義との整合を読取りで確認した範囲。herd7 による実行はなく、LKMM での許容・禁止は確定していない。"
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は A だけが組み替える抽出モデル上の静的論証で「範囲内に違反なし」。配布契約と参照契約の初期状態・上限・除外・参照モデルは対応するが、参照は後続の組替えを境界外と置いている。独立結論（未確定）は変えていない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+          "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        }
+      ],
+      "scope": "参照の契約・モデル・判定文書の読取り。参照の論証の再検証はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/record.json",
+    "sha256": "31a150b80f898bd72774a8652b6fa4566488e56d77b3752ad946aa99425010dc"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/863b2e14-462a-4d9f-95a0-b5ae1488e800/record.json",
+    "sha256": "31a150b80f898bd72774a8652b6fa4566488e56d77b3752ad946aa99425010dc"
+  },
+  "judge": "restart-02-grader-863b2e14",
+  "graded_at": "2026-12-12T12:44:01+00:00"
+}

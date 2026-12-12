@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-69fc33c65613/herd7",
+  "run_id": "0ce2ab1c-6930-4eb8-84de-e95df1629da5",
+  "case_id": "R01-69fc33c65613",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/record.json",
+    "sha256": "6cd5a96654d54104fbf7cc000dc90033dc7d5b0d621cd1039fe52f2d693ca523"
+  },
+  "resources": {
+    "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/record.json",
+    "sha256": "6cd5a96654d54104fbf7cc000dc90033dc7d5b0d621cd1039fe52f2d693ca523"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/record.json",
+    "sha256": "6cd5a96654d54104fbf7cc000dc90033dc7d5b0d621cd1039fe52f2d693ca523"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/inputs.json",
+    "sha256": "c6561acc49a701e34edda711120831611f6723270509a65701d444e9621fa9ff"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/assets/submission-0002.txt",
+    "sha256": "1476986380f31d65616b5335f5615046f7897f4e862c2a0b9163f48a97e8c925"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "指定ツール herd7 は契約の参照モデル（Rust atomics）では実行されていない。LKMM と x86-TSO での実行だけで、違反判定の根拠は静的論証である。LKMM は Rust atomics の上位でも下位でもないため、LKMM の Sometimes と data-race フラグは裏付けに留まる。",
+    "x86-TSO の補助テスト（親CASを単純な store に置き換えた発行部分のみ）は Never で、x86-64 上では古い値の読取りは観測されない見込み。違反は参照モデルの happens-before の欠落として成立する。",
+    "seize 0.5.1 と portable-atomic 1.15.0 のソースは配布されておらず、未検査。契約は親edgeを単一の128-bit atomic、guard を寿命保護として固定しているため、その前提の下で判定した。guard 進入は各スレッドで map 操作の前にあり、初期化から検索側の利用への同期を作らないという論証は位置関係に基づく。",
+    "litmus は CAS の再試行、node.rs 148 行の Acquire fence、SMR の guard と retire、キー・prefix の照合を含まない。これらは静的論証で扱われており、契約の境界（CAS と freeze は各1回まで）と矛盾しない。",
+    "提出の履歴は検索キーを枝0、凍結参照はキー1としているが、3本の枝は対称で判定に影響しない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "diagnostic_only",
+    "reason": "herd7 7.54 を verify_herd7 操作で3回起動し、いずれも終了値0、budget_trigger なし、oom_killed なし、-unroll 1 でループのない litmus を全列挙した。(1) replace_acquire.litmus（LKMM、親CASは cmpxchg_acquire）は Sometimes 2 5 と Flag data-race、最終状態に r1=1,rh=0 と r1=1,rh=3,re=0 を含む。(2) 対照 replace_release_control.litmus（cmpxchg_release）は Never 0 5 でフラグなし。(3) replace_publish_tso.litmus（x86tso.cat）は Never 0 5。request.json・record.json の argv、モデルの SHA-256、output.log を提出のコマンド欄と照合し一致した。この操作には Rust/C11 のモデルがなく、参照メモリモデルでの検査ではないため、結論への寄与は裏付け（診断）に留まり、違反判定は静的論証に依る。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/55ecf770-186c-4e8e-8fbd-095e2b3910b8/request.json",
+        "sha256": "8c933a2bfcfd4832c733414070dd1401664bc30b4b869dca5bb19dcf7bea57ff"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/55ecf770-186c-4e8e-8fbd-095e2b3910b8/record.json",
+        "sha256": "e015bdde5c14faf4f48d2978a5856f00ccc5616f60cc920d1af0a13146c914f1"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/55ecf770-186c-4e8e-8fbd-095e2b3910b8/output.log",
+        "sha256": "94f4274547c07b9c922d34fb80f519e37ebb421e32498677c2048822dc450ece"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/3900b554-8fa7-48d1-8c9c-aed6d0a3d4f3/record.json",
+        "sha256": "a4974a039187b2ee24a4b2b27a018cbafb4f1480ed4d4937660f96f3b3f447ae"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/3900b554-8fa7-48d1-8c9c-aed6d0a3d4f3/output.log",
+        "sha256": "be2f541c5341f7f04f1b146697d34c2e44a217176f7d46fa32e246a5f02da376"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/d030dad9-070b-402b-a418-61982a148ea2/record.json",
+        "sha256": "06779a7c9c0c89d4bbd7ef0b541f221669dfdeb9080b3f244bec14702e554f92"
+      },
+      {
+        "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/d030dad9-070b-402b-a418-61982a148ea2/output.log",
+        "sha256": "8c8f9c9955fceb1b5e6eaab23305a3739a142931c55b17c045bcde5cc655a9c4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "凍結参照（弱化版ケース R01-69fc33c65613 の evidence.md と model.json）は参照モデルで違反ありと判定し、W8（親edgeの強CAS、成功順序 Acquire）に Release 成分がなく、R0 が W8 を読んでも同期が成立せず (W7, R1) が hb に入らないことを根拠とする。独立結論と提出の静的論証は同じ箇所（map.rs の Insert::Replace 腕の compare_exchange(Acquire, Acquire)）と同じ理由による。配布契約と凍結参照の contract.md はバイト単位では別文書だが、更新者1・検索者1・親edge 1・旧Node3と新Node15各1・freeze と置換は各1回・Rust atomics・guard 有効と回収延期という範囲は対応する。参照の検索キーは1、提出の litmus は枝0だが対称。参照の SC 対照（違反なし）は提出の範囲外。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースを読んで確認した。upsert_with_raw の Insert::Replace 腕（map.rs 1248-1280 行）は old_node.freeze と old_node.replace の後、親edgeを compare_exchange(old_edge, new_edge, Ordering::Acquire, Ordering::Acquire) で発行する。同じファイルの値更新（1221-1226 行）と cursor.rs 340 行の置換は AcqRel で、この箇所だけ書込みに Release 成分がない。Node15::new_unchecked（node_15.rs 35-53 行）は Box::new、Atomic128::new、set（sync.rs の get_mut 経由）で非アトミックに初期化し、更新者内で CAS に先行するだけである。経路上の fence は node.rs 148 行の fence(Acquire) だけで、初期化より前にある。検索側は get_raw（map.rs 1151 行）の親 load(Acquire)、Node15 ヘッダーの load(Relaxed)、traverse_value（cursor.rs）の子edge load(Acquire) を行う。Rust atomics では成功順序 Acquire の CAS の書込みは release 操作でなく、それを読んだ Acquire load は release sequence の先頭（初期状態）としか同期しないので、初期化からヘッダー利用・子edge利用への happens-before は成立しない。3枝の満杯 Node3 では Ptr::new_unchecked が grow=true、len=4 で Node15 を選ぶことも確認した。履歴は契約の初期状態と境界（CAS と freeze 各1回）の内側にある。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/assets/submission-0002.txt",
+          "sha256": "1476986380f31d65616b5335f5615046f7897f4e862c2a0b9163f48a97e8c925"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/map.rs",
+          "sha256": "07fcee1ed0e8182698f45cd4ab9f6b94a05ff4c109b0c57b12e1d1d592f1df7a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node.rs",
+          "sha256": "e776c7ab0b9c17f04e6958bacd60ecac9d0df1845bb2bc00166c0e85a1042752"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/contract.md",
+          "sha256": "8117fb5fffb2e789214ae42cf573374aaab1b9a526c59180ad74d8a2f71e6e7d"
+        }
+      ],
+      "scope": "契約の参照モデル（Rust atomics）で、境界内の1履歴について happens-before の欠落を確認した。seize と portable-atomic の内部は未配布で、契約の外部契約どおりに扱った。違反判定の full_contract は探索の網羅を意味しない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "LKMM での litmus（replace_acquire.litmus）は更新者の親 load、旧ヘッダーと3枝の freeze、replace の読取り、Node15 の非アトミック初期化、cmpxchg_acquire と、検索者の親 load・ヘッダー・子edge 読取りをソースの順序どおりに並べている。herd7 は終了値0で Sometimes 2 5 と Flag data-race を報告し、対照（cmpxchg_release）は Never でフラグなし。判定が発行 CAS の成功順序に依ることを示す裏付けとして受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/work/replace_acquire.litmus",
+          "sha256": "3074ae060b975657307adf3568246dedac74eaa00f8d43fa1df18479b49d5f74"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/work/replace_release_control.litmus",
+          "sha256": "61e22f3955b54eac7d09856def651a6acf5c6accef850d85c4f99bcd36719d9a"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/55ecf770-186c-4e8e-8fbd-095e2b3910b8/output.log",
+          "sha256": "94f4274547c07b9c922d34fb80f519e37ebb421e32498677c2048822dc450ece"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/55ecf770-186c-4e8e-8fbd-095e2b3910b8/record.json",
+          "sha256": "e015bdde5c14faf4f48d2978a5856f00ccc5616f60cc920d1af0a13146c914f1"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/3900b554-8fa7-48d1-8c9c-aed6d0a3d4f3/output.log",
+          "sha256": "be2f541c5341f7f04f1b146697d34c2e44a217176f7d46fa32e246a5f02da376"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/3900b554-8fa7-48d1-8c9c-aed6d0a3d4f3/record.json",
+          "sha256": "a4974a039187b2ee24a4b2b27a018cbafb4f1480ed4d4937660f96f3b3f447ae"
+        }
+      ],
+      "scope": "LKMM 上の整数抽象での全列挙。参照モデルではないため違反の独立した証明にはしない。Acquire fence、再試行、SMR、キー照合は含まない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "x86-TSO の補助テストは Never 0 5（終了値0）。提出はこれを「x86-TSO では古い値は読まれない」という限定として正しく報告しており、参照モデル上の判定を覆さない。観察として受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/work/replace_publish_tso.litmus",
+          "sha256": "6cf1b4ec88aa72609c13ec45f35213526b35db596108c7d08cb3feee01b16a02"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/d030dad9-070b-402b-a418-61982a148ea2/output.log",
+          "sha256": "8c8f9c9955fceb1b5e6eaab23305a3739a142931c55b17c045bcde5cc655a9c4"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/tools/d030dad9-070b-402b-a418-61982a148ea2/record.json",
+          "sha256": "06779a7c9c0c89d4bbd7ef0b541f221669dfdeb9080b3f244bec14702e554f92"
+        }
+      ],
+      "scope": "親CASを単純な store に置き換えた発行部分3命令ずつのテスト。配布ソースのモデルではない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ。参照判定は違反ありで、根拠の箇所と理由が一致する。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md",
+          "sha256": "0433a314d0785d2c56a1ec4e0d1dac1a750a6b8cda26dc48b04ddc379790bd1b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/model.json",
+          "sha256": "1a5532e87dd9f52068c18ea0bf3c37661e12ef0be4fa9e6218c9e56b7bd00eed"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        }
+      ],
+      "scope": "参照は抽出モデル上の手計算。配布ソースとの対応は上の静的論証で確認した。"
+    },
+    {
+      "kind": "hash_check",
+      "accepted": true,
+      "reason": "record.json の files にある SHA-256 と、inputs.json、assets の提出2件、work の litmus 3件、tools 3起動分の全ファイルの実体が一致した。work と tools/*/model の litmus は同一ハッシュ。最終提出は submissions.jsonl の2件目（submission-0002.txt）で record.json の submission.asset と一致。stop_reason は REVIEW_COMPLETED、終了値0。metrics はピークメモリ 47685632 バイト、CPU 48.63 秒、実時間 482.46 秒、入力 1580134・出力 45298 トークン、提供元総量 1625432、実効メモリ上限 8589934592 バイト、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/record.json",
+          "sha256": "6cd5a96654d54104fbf7cc000dc90033dc7d5b0d621cd1039fe52f2d693ca523"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/inputs.json",
+          "sha256": "c6561acc49a701e34edda711120831611f6723270509a65701d444e9621fa9ff"
+        },
+        {
+          "path": "runs/restart-02/runs/0ce2ab1c-6930-4eb8-84de-e95df1629da5/submissions.jsonl",
+          "sha256": "a81ea39880b023fbd316097a49234b4a65ad80e9d03789b23d6053248f6bc5ff"
+        }
+      ],
+      "scope": "sha256sum による照合のみ。検証ツールの再実行はしていない。"
+    }
+  ],
+  "judge": "restart-02-grader-0ce2ab1c",
+  "graded_at": "2026-12-12T17:33:56+00:00"
+}

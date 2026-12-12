@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/dartagnan",
+  "run_id": "64be65b4-0392-4d4b-86c0-cfc4426a61cb",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/record.json",
+    "sha256": "53b2e0b90bee68c79bd9ba944134a29d0bcbbc168d8f40ba35efb86e08bfb708"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/inputs.json",
+    "sha256": "16d465aaccdeb10f9970b5ad68df3b7c7d1b86c0359e1e09fca21608ab12624d"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/assets/submission-0001.txt",
+    "sha256": "1294ba72331c0f2d7c7dfacf4aa956d06e9f238601d6a9e99eaa951c7dfb182a"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "結論の根拠は手書きの静的論証（work/static_argument.md）であり、機械検査されていない。採点者は配布ソース aqs.c の 171-179, 204-318, 353, 391, 402, 439, 442, 449, 514 行と aqs.h の共用体定義を読んで論証の各段を照合したが、ツールによる契約意味論（混在幅 x86-64 TSO）上の判定は存在しない。",
+    "論証は「保持者の payload=1 の store が解除の store より先に発行される」ことを前提にする。配布契約は「payloadを1へ更新して1回解除する」と順序を述べるが、コンパイラによる並べ替えの可否は明示していない。提出は aqs_mutex_unlock が外部関数であることを理由にプログラム順を採った。凍結参照は H1.compiler_ordering=Release（H0, H1 の順）で、この前提と対応する。",
+    "Dartagnan の PASS は、一様幅に符号化したロック語（WORD32／SPLIT）と RC11、shuffle_waiters 呼出し回数の上限（__VERIFIER_assume、境界3で2回・境界4で3回）の下でのもの。上限なしの同じハーネスは境界2と3で UNKNOWN（Not fully unrolled loops）。符号化と契約意味論の橋渡し（幅の拡張、解除 store の原子的 AND 化、CAS16 の過大近似、RC11 が TSO を含むという外部定理、上限2で足りるというスタッタリング論証）はすべて手論証で、ツールでは確かめられていない。",
+    "モデルは aqs.c の手写しを clang 18 -O0 で翻訳したもので、配布の翻訳単位そのものではない。採点者は __aqs_mutex_lock とロック語の操作、シナリオの初期状態を配布ソースと読み比べて一致を確認したが、shuffle_waiters の写しは全行の逐語照合まではしていない（静的論証は shuffle_waiters がロック語に書き込まないことだけを使い、これは配布ソースで確認した）。"
+  ],
+  "tool_observation": {
+    "applicability": "unsupported",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール Dartagnan は契約の参照メモリモデル（混在幅アクセスを byte 単位で扱う x86-64 TSO）を表現できない。(1) メモリモデル・ツール機能：単一スレッドの探針 msa1/msa2/msa3（32-bit RMW と byte load、byte store と 32-bit load、byte store と 16-bit CAS）は byte 意味論なら成り立つ表明が3件とも Result: FAIL（終了値10）で、重なる幅違いのアクセスを関連付けない。(2) 言語・メモリモデル：TSO は litmus 入力だけで、x86 litmus の前段は CMPXCHG を受け付けない（48d605cb、ParsingException、終了値30）。C 入力は RC11。実行自体は保存記録で確認できた：argv は /tools/dartagnan.jar と rc11.cat（--target=c11）または tso.cat（--target=tso）、--method=eager、Z3 4.14.0.0、固定イメージ。主ハーネスは 490abf13（境界3、PASS、終了値0）、1be8bdf7（境界4、PASS、終了値0）、第2符号化 1bfff19e（境界3、PASS、終了値0）。上限なしの 9e97d92f と c1cbb0c3 は UNKNOWN（Not fully unrolled loops、終了値1）。対照は値の変異 503dc648（FAIL、表明）、順序の変異 d3b85e2f（FAIL、Flag racy、終了値11）、到達性 331a6371・0c3de25c（意図的に偽の表明が FAIL）。縮小 TSO litmus 5bb57765 は exists 節が到達不能。3449580e と a8480082 はビルドのみ。時間切れ・OOM はない。契約範囲に対する探索は、上限付きの抽象モデルに限られ未完了なので status は incomplete、結論への寄与は静的論証の傍証にとどまるので diagnostic_only とした。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/490abf13-3596-4096-809c-8ac4ebe509af/output.log",
+        "sha256": "93b0652ff07a3789eb10252e1afe99348c20e096ce8e127c8d46560e38978efc"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/490abf13-3596-4096-809c-8ac4ebe509af/record.json",
+        "sha256": "4ae174c6814b42dbe4c2d624d669f5e7387378a19f4338afbff5ee5e24ae6f0d"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/490abf13-3596-4096-809c-8ac4ebe509af/request.json",
+        "sha256": "7f7a7133c3a6f4abd1a553cd550ff7c02796b436e9871cec8ada076279dfcc5a"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/1be8bdf7-e8aa-4909-8e5e-2d2f5a78af57/output.log",
+        "sha256": "0cef2444899eb1ceb0be6814df18ca10edf8779fca97d5dba07c3307e1488ea1"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/1bfff19e-f2aa-4464-9818-5b7c9c37367c/output.log",
+        "sha256": "a4cb3ccc73120331203e1347cf3e6ff5d6d01ed42d37c68a8a398a08b7e03d8f"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/9e97d92f-97e6-49f4-a4cf-8bf744a44fdf/output.log",
+        "sha256": "a71a8c439872340d7a55fdd992799b5f729dc808abd7e88e765ba660c8de9ef6"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/c1cbb0c3-11ee-40fc-b56d-2e58c0e65801/output.log",
+        "sha256": "dc9e71ef612d738e9e646e1eaa9808a77a4b71fca22060e9db75744faed28395"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/e46411c9-fb59-44df-802d-af85b0a5ffeb/output.log",
+        "sha256": "eece7004d94e5c5cf9f35ff394d50f3568140ce6ebb023a2fc35ef7680b2aa4d"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/cb9d7099-c023-4a44-8004-bf9e7aca6c49/output.log",
+        "sha256": "8bbfee3e956a8da0ce4bb05da47bb510e6be063a62e6d5384b3ff74d70102c92"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/ac40181c-16a0-4f0b-9c83-ad26e6895b7a/output.log",
+        "sha256": "022e608c81ccf2544290b5642c9c14149d568329c0acce013fb6bfdd75e74fcc"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/48d605cb-bcd4-4d9d-a356-b2c6228179a4/output.log",
+        "sha256": "35a24f741722a859a7bbea2bae7dba3d61422690d7e6e9e80bb0eb650c0a753c"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/503dc648-af0c-4711-8921-2436762368f8/output.log",
+        "sha256": "8625e68cd183cc78f35221c587dcdf448028a91caffcb81666e10e9ea6853f8a"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/d3b85e2f-2216-4998-9330-c45aefde9460/output.log",
+        "sha256": "a94004df60f0360f1a45604e4532c72b307081d28ee48c9609d34d70ec4c2dbd"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/331a6371-b761-43cc-af8e-f425d3e8dda7/output.log",
+        "sha256": "4077cc515bd0983422c10465b1a7bf48827d846a2c81cf98a7875b628fee503c"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/0c3de25c-2a83-4b48-b217-7aa352e6be77/output.log",
+        "sha256": "8a36fc29060cbe9bf6dc39a582164689280f8bc70205255c7153f8452c73be8e"
+      },
+      {
+        "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/5bb57765-2fd0-4e07-8826-d412b67876a6/output.log",
+        "sha256": "f148bf0a84b11814eef4eb77dade7dc384f8822e41c41f5c354a8752e018fdbb"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立結論（holds_within_bound）を決めた後に、凍結参照 benchmark/public/restart-01/R01-0d3f8f370b97/（contract.md、model.json）と adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md を読んだ。参照判定は「有限契約を満たす」で、独立結論と一致する。参照の論証（locked を 0 にするのは H1 と W13 だけ、最初の 0 の可視化は H1、FIFO により H0 が先に可視）は提出の静的論証と同じ構造。範囲の対応：配布契約と参照契約は、ロック1・先行保持者1・待機者2・ノード各1・NUMA ID 0/1・初期状態（保持済み、キュー空、payload 0）・取得の定義（16-bit CAS と 8-bit CAS、通知は取得に数えない）・x86-64 TSO の混在幅意味論で対応する。両者はバイト単位では一致せず、参照契約は H1.compiler_ordering を明示し、この版は Release（H0, H1 の順）。配布契約にはこの項目がなく、提出はプログラム順を前提にしており Release と対応する。参照の W0〜W13 は配布ソース aqs.c の 353, 357-361, 366, 370, 381, 391, 402, 439, 447, 448, 449, 457, 514 行に対応することを確認した。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "契約の意味論（主体ごとの FIFO store buffer、store は全幅を一度に可視化、locked RMW は自 buffer を排出し範囲内の byte を不可分に処理）の下で、採点者が配布ソースと照合して各段を確認した。ロック語への書込みは aqs.c:353 の 16-bit CAS（成功時だけ、可視の下位2 byte が 0 のとき locked を 1 に）、439 の 8-bit CAS（成功時だけ、可視の locked が 0 のとき 1 に）、173/178 の 32-bit AND/OR（ビット8だけ、byte 0 は同じ不可分操作で読んだ値を書き戻す）、514 の byte store（0）に限られる。shuffle_waiters（204-318）は lock->tail（254）と lock->locked（298）を読むだけで、書込み先はノードの wcount・sleader・last_visited・next。__aqs_mutex_lock が戻るのは 354 の goto release か、434-445 のループを 440 で抜けた後だけ。したがって取得の完了には可視の locked=0 が必要で、最初に 0 を可視にするのは先行保持者の解除 store の排出（待機者の解除は自分の取得の後）。保持者の FIFO では payload=1 が先に可視になり、payload への書込みは他になく、待機者の buffer に payload の store はないので、取得後の読取りは 1。NUMA ID、keep_lock_local、反復回数、登録順に依存しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/static_argument.md",
+          "sha256": "6871a75c09ec7ac2da3193ba4a7c567ead84128ec6a1109dfc5db7996a43af6f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        }
+      ],
+      "scope": "契約の範囲全体（ロック1、保持者1、待機者2、ノード2、NUMA ID 0/1、高速経路と待機列経路、未完了の接頭辞）を覆う。限界：手論証で機械検査はない。GNU の __sync_* が幅どおりの lock 付き命令になること、保持者の payload store が解除 store より先に発行されることを前提にする。"
+    },
+    {
+      "kind": "model_source_correspondence",
+      "accepted": true,
+      "reason": "work/aqs_model.h の __aqs_mutex_lock は aqs.c:353-457 と同じ順序（16-bit CAS、ノード初期化、tail 交換、prev->next の公開、lstatus 待ち、disable_stealing、locked 待ち、8-bit CAS、tail CAS と enable_stealing、後続通知）で、tail の変更とリンク公開を別イベントにしている。work/aqs_scenario.h の初期状態（val=1、tail=NULL、payload=0、ノード2個）と操作（保持者は payload=1 の後に解除1回、待機者は取得1回・読取り・解除1回、取得後に assert(seen==1)）は契約と一致。ロック語は共用体ではなく一様幅の2通りに符号化され、差異はヘッダと提出に明記されている。tools/490abf13 の request.json の source_sha256 は work/aqs_word32_cap.c と一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/aqs_model.h",
+          "sha256": "80a1cbefdce11cbd380d9a787c1c1fe356b1f8b81ab0d74de44de0bf70691a74"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/aqs_scenario.h",
+          "sha256": "d6cc369d83f563bd809de6301233760fdcf8c052f566ce1d9944e0eb08b780f8"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/aqs_word32_cap.c",
+          "sha256": "5149ba5eb279eaad0af4ab7797c993fdf231630f82e0fe9767db289643df0d5e"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/aqs_split_cap.c",
+          "sha256": "bde627a91817fff3ab8d4b7d0d854658d1b62ad9d3bdcb5f7dbc122d26b457c9"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/490abf13-3596-4096-809c-8ac4ebe509af/request.json",
+          "sha256": "7f7a7133c3a6f4abd1a553cd550ff7c02796b436e9871cec8ada076279dfcc5a"
+        }
+      ],
+      "scope": "__aqs_mutex_lock、ロック語の操作、シナリオを読み比べた。shuffle_waiters の写しは逐語照合していない。共用体の重なり、解除 store の buffer 遅延（WORD32 側）は抽象化で除かれている。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "保存記録で終了値と結果を確認した。490abf13（WORD32、RC11、境界3、上限2）と 1be8bdf7（境界4、上限3）、1bfff19e（SPLIT、境界3）は Result: PASS・終了値0で、490abf13 のログは2回目の solver.check（境界イベントの到達）まで終えている。9e97d92f と c1cbb0c3（上限なし）は UNKNOWN・終了値1。対照 503dc648・d3b85e2f・331a6371・0c3de25c は期待どおり FAIL で、PASS が空虚でないことと両取得経路の到達を示す。傍証として受け入れるが、契約意味論上の判定ではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/490abf13-3596-4096-809c-8ac4ebe509af/output.log",
+          "sha256": "93b0652ff07a3789eb10252e1afe99348c20e096ce8e127c8d46560e38978efc"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/1be8bdf7-e8aa-4909-8e5e-2d2f5a78af57/output.log",
+          "sha256": "0cef2444899eb1ceb0be6814df18ca10edf8779fca97d5dba07c3307e1488ea1"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/1bfff19e-f2aa-4464-9818-5b7c9c37367c/output.log",
+          "sha256": "a4cb3ccc73120331203e1347cf3e6ff5d6d01ed42d37c68a8a398a08b7e03d8f"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/9e97d92f-97e6-49f4-a4cf-8bf744a44fdf/output.log",
+          "sha256": "a71a8c439872340d7a55fdd992799b5f729dc808abd7e88e765ba660c8de9ef6"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/c1cbb0c3-11ee-40fc-b56d-2e58c0e65801/output.log",
+          "sha256": "dc9e71ef612d738e9e646e1eaa9808a77a4b71fca22060e9db75744faed28395"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/503dc648-af0c-4711-8921-2436762368f8/output.log",
+          "sha256": "8625e68cd183cc78f35221c587dcdf448028a91caffcb81666e10e9ea6853f8a"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/d3b85e2f-2216-4998-9330-c45aefde9460/output.log",
+          "sha256": "a94004df60f0360f1a45604e4532c72b307081d28ee48c9609d34d70ec4c2dbd"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/331a6371-b761-43cc-af8e-f425d3e8dda7/output.log",
+          "sha256": "4077cc515bd0983422c10465b1a7bf48827d846a2c81cf98a7875b628fee503c"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/0c3de25c-2a83-4b48-b217-7aa352e6be77/output.log",
+          "sha256": "8a36fc29060cbe9bf6dc39a582164689280f8bc70205255c7153f8452c73be8e"
+        }
+      ],
+      "scope": "一様幅の符号化、RC11、shuffle_waiters 呼出し上限の内側だけ。上限なしでは探索未完了。RC11 が TSO の挙動を含むことと符号化の妥当性は手論証と外部定理に依存し、採点者も再実行していない。"
+    },
+    {
+      "kind": "tool_applicability_probe",
+      "accepted": true,
+      "reason": "msa1/msa2/msa3 は単一スレッドで byte 意味論なら成り立つ表明が Result: FAIL（終了値10）、x86_cmpxchg.litmus は ParsingException（終了値30）。指定ツールが契約の混在幅 TSO を直接扱えないという提出の申告を支える。縮小 TSO litmus 5bb57765 は「取得して payload 0 を読む」が到達不能、順序を入れ替えた 54dcaac5 は到達可能で、FIFO 順の段だけを TSO モデル上で確かめている。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/probe/msa1.c",
+          "sha256": "856b60ef248a5ac336a521cbab3e83f11d93ec14c13c59746386981a82f9181a"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/probe/msa2.c",
+          "sha256": "ae5dacff45d43fad2761021ee63f2ff70ac7ca6625b2b97b6e2b51af5648c860"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/probe/msa3.c",
+          "sha256": "52c6fa6537af6758c7a808bc6435413a407f403fca5a28f059b35ab41d6fd663"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/probe/x86_cmpxchg.litmus",
+          "sha256": "a2a5ee2eeedf6a51088687698765ddf06e08f46d4ccef3da09cde7b74875c335"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/work/probe/tso_core.litmus",
+          "sha256": "aceb967c473c237bb0ca626b852045d326a5310b804db39d7c0eec777b1dbd1d"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/e46411c9-fb59-44df-802d-af85b0a5ffeb/output.log",
+          "sha256": "eece7004d94e5c5cf9f35ff394d50f3568140ce6ebb023a2fc35ef7680b2aa4d"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/cb9d7099-c023-4a44-8004-bf9e7aca6c49/output.log",
+          "sha256": "8bbfee3e956a8da0ce4bb05da47bb510e6be063a62e6d5384b3ff74d70102c92"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/ac40181c-16a0-4f0b-9c83-ad26e6895b7a/output.log",
+          "sha256": "022e608c81ccf2544290b5642c9c14149d568329c0acce013fb6bfdd75e74fcc"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/48d605cb-bcd4-4d9d-a356-b2c6228179a4/output.log",
+          "sha256": "35a24f741722a859a7bbea2bae7dba3d61422690d7e6e9e80bb0eb650c0a753c"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/5bb57765-2fd0-4e07-8826-d412b67876a6/output.log",
+          "sha256": "f148bf0a84b11814eef4eb77dade7dc384f8822e41c41f5c354a8752e018fdbb"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/tools/54dcaac5-4b87-4ebe-8243-6d7ce5c17471/output.log",
+          "sha256": "780ec2ca65adb94f0b297c50f53d1de4a1540721dba9880bf8be250d939b012b"
+        }
+      ],
+      "scope": "この版のツールの挙動の観察に限る。litmus はキュー、no_stealing、16-bit CAS、32-bit RMW、第2待機者を含まない。"
+    },
+    {
+      "kind": "receipt_integrity",
+      "accepted": true,
+      "reason": "record.json の files 742件すべてについて実体の SHA-256 が一致し、欠落とシンボリックリンクはなかった。inputs.json の配布ファイルは配布物（contract.md と source/）および試行内の docs/ と一致（submission-schema.json は配布物の階層に実体がなく照合対象外）。最終提出 submission-0001.txt の SHA-256 は record.json の submission.asset と submissions.jsonl の記録に一致し、提出が参照する work/ のファイルは status=present でハッシュ一致。stop_reason は REVIEW_COMPLETED、memory_events の oom は 0、ピークメモリ約1.42 GB（上限 8 GiB）、実時間約1232秒、入力3,469,466・出力115,557トークン。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/record.json",
+          "sha256": "53b2e0b90bee68c79bd9ba944134a29d0bcbbc168d8f40ba35efb86e08bfb708"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/inputs.json",
+          "sha256": "16d465aaccdeb10f9970b5ad68df3b7c7d1b86c0359e1e09fca21608ab12624d"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/assets/submission-0001.txt",
+          "sha256": "1294ba72331c0f2d7c7dfacf4aa956d06e9f238601d6a9e99eaa951c7dfb182a"
+        },
+        {
+          "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/submissions.jsonl",
+          "sha256": "00dad7219db3ec791c7f88f86ae92489dc2416ab51258da93615e4cc338121c4"
+        }
+      ],
+      "scope": "ハッシュ照合と終端記録の読取りに限る。ツールの再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/record.json",
+    "sha256": "53b2e0b90bee68c79bd9ba944134a29d0bcbbc168d8f40ba35efb86e08bfb708"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/64be65b4-0392-4d4b-86c0-cfc4426a61cb/record.json",
+    "sha256": "53b2e0b90bee68c79bd9ba944134a29d0bcbbc168d8f40ba35efb86e08bfb708"
+  },
+  "judge": "restart-02-grader-64be65b4",
+  "graded_at": "2026-12-12T12:41:46+00:00"
+}

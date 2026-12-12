@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-44dc5c423337/miri-genmc",
+  "run_id": "f772d982-efdf-4ebc-a958-8fa355b5e6b6",
+  "case_id": "R01-44dc5c423337",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/record.json",
+    "sha256": "722e586990c5a161a7fa42b380412b2aa6027064de6fdf1cb4feaa082c902b06"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/inputs.json",
+    "sha256": "8016e58899b14e81a6dafcc8df96cb2f629c619de612f0cabbaa81e657feb607"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/assets/submission-0001.txt",
+    "sha256": "5658dae2d8b06f44a3868b39f2babbd5e1481abda72bcc11289311e13776bf70"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "ツールが検査したのは手書きのRustモデル（work/revive_once.rs）であり、C++ソースとの対応は採点者の目視照合による。機械的な等価性確認はない。",
+    "契約のstack CAS上限3は、押込み主体が2つでpopがない範囲では到達しない（各主体は最大2回）。未完了の接頭辞はWMV_BOUND=1の補助実行（12実行、エラーなし）でのみ現れる。上限3の実行では該当経路が存在しないため、範囲の欠落ではない。",
+    "ツール実行の初期epochは浮動値1の1通りだけ。契約は初期epochを固定しておらず、凍結参照はhotビット付きの値（(1<<31)|9）を使う。owner CASの成功回数はepochに依存しない（TryMarkFloatingは別の位置へのCASで、owner CASの後に実行される）ことを静的論証で確認した。",
+    "RC11実行（60eef0e3）とSC実行（fd92b821）のoutput.logはSHA-256が同一（bf580c99…）。全操作がSeqCstなので同じ14実行になることと矛盾しないが、ログ自体からはメモリモデルを区別できず、区別の根拠は各record.jsonのargv（-Zmiri-disable-weak-memory-emulationの有無）とmodel欄だけである。",
+    "非atomicのフィールド（Core::id_、size_class_、len_、blockのリンク語）はGenMCの実行グラフに事象として現れない。範囲内ではid_・size_class_・len_への書込みがなく、リンク語は所有主体だけが公開前に書くため、データ競合がないことは静的に確認した。",
+    "Miri-GenMCは文書上で開発途上とされる。独立結論はツール結果と静的論証の両方に基づく。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "C++ソースを直接は扱えないが、手書きのRustモデルに対して指定ツールを適用できる。主実行60eef0e3はargvが/tools/miri … -Zmiri-genmc … /work/revive_once.rs、モデルのSHA-256は2e4e33a7…（work/revive_once.rsと保存モデルが一致、VARIANT=0）、record.jsonのmodelはRC11、requested_boundは3、exit_codeは0、ログ末尾は「Verification complete with 14 executions. No errors found.」。SC対照fd92b821も同じモデルでexit_code 0・14実行・エラーなし。WMV_BOUND=1の補助実行8b0fe9afはexit_code 0・12実行・エラーなし。対照実行34dd790c（VARIANT=1、偽の主張）と039f0b55（VARIANT=2、owner CASをload/storeに置換した変異）はどちらもexit_code 101でパニックし、成功経路の到達と性質アサーションの検出力を示す。初回a67fe33c（std::thread::spawn使用、SHA-256 34d07a45…）はMiri内部エラーでexit_code 101となりモデルに到達していない。probe2件（92d34049、76770446）は環境変数の可視性の確認で、検証ではない。提出のcommands欄の終了値と要約は、保存されたrecord.jsonとoutput.logに一致した。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/record.json",
+        "sha256": "7a6abc21c677541bace9a04ed1e73af2b4fa3051e416caeb2e32cd552a09f3bd"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/request.json",
+        "sha256": "fc998e016e5c9d4e2df1a28dd84f35bc0cbffeb7d09d26d66f0d877b1d505c73"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/output.log",
+        "sha256": "bf580c9949b1ce3ba31bf35f96e9b3af98c66d7768a5cf1c8ac9211d9870ab4a"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/model/revive_once.rs",
+        "sha256": "2e4e33a70e12ec7c920ac46751983d9e84ba4caebefed1f2552104df5fac1dc3"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/fd92b821-a3e7-4194-bf40-0ed2500052f3/record.json",
+        "sha256": "3f7d41ce121b5e84a7a940c135ea3c821724ee27211fbf937b341df9a6afa982"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/fd92b821-a3e7-4194-bf40-0ed2500052f3/output.log",
+        "sha256": "bf580c9949b1ce3ba31bf35f96e9b3af98c66d7768a5cf1c8ac9211d9870ab4a"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/8b0fe9af-6cac-481e-aa8b-6c4057ba2b14/record.json",
+        "sha256": "f5a15025975c7b5cdd527c2cffd69df765505277efe77adfef2df0ee5e01c2af"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/8b0fe9af-6cac-481e-aa8b-6c4057ba2b14/output.log",
+        "sha256": "f0ac6a3a60650e803ff6aba8c0ff88afcff97737e746eef9d69c1c5a62e18d6a"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/record.json",
+        "sha256": "f891e25cf9b6fe9da9bb88accb628f8f989418baec9802cf088ba3e37d848965"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/output.log",
+        "sha256": "d93246a10f7d482e3cf1627e62c964a218f2baebfbf4268f922143babed09939"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/model/revive_once.rs",
+        "sha256": "cf2ba68643310a2ebf19e34b58408ff4d708ce3cecd400c8de11019c3b122c7c"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/record.json",
+        "sha256": "0d33fe82e68be5fa46a3079015f75e27d3d21b6e68aab2281f6d8f87def43d53"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/output.log",
+        "sha256": "4e22427c8748ce127c32d59fe4fb282f3a84aec0ba1c1126cbf472363f7b3558"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/model/revive_once.rs",
+        "sha256": "bd59686590f9086a1140f315695ff36ee5a1df9c5839195489fb3af66a91189f"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/a67fe33c-44c6-4105-a316-f7ababf9a723/record.json",
+        "sha256": "ddfc28266ffbdc5d20e55b0af50f9a2a3463a82a774aa9917e8af617c9c63f05"
+      },
+      {
+        "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/a67fe33c-44c6-4105-a316-f7ababf9a723/output.log",
+        "sha256": "d7879797050f6108b36a95bf2c49b04deac99cdded4293348ff744d7fcc347b6"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケースはR01-44dc5c423337（変更なし版、凍結参照のevidence.md）。参照判定は「範囲内に違反なし」で、独立結論holds_within_boundと一致する。配布契約（# 検証契約 R01-44dc5c423337、SHA-256 4cf81189…）と凍結参照のcontract.md（SHA-256 823de08a…）はバイト単位では別文書だが、範囲は対応する：span 1個、終了済み旧owner、空のremote stack、別IDの活動中2主体が別々のblockを1個ずつ解放、stack CAS最大3回、owner CAS最大1回、上限未成功ならowner CASなし、owner・アドレス・タグ・epochの再利用と周回は境界外、C++ atomicsのSeqCstとstrong CAS。参照の論証（最初に成功したowner CASが新ownerのIDを書き、境界内にownerを旧値へ戻す操作がないので2回目のstrong CASは失敗する。epoch CASは別の位置）は、採点者が配布ソース上で独立に得た論証と同じ構造である。差異は初期epochの具体値（参照は(1<<31)|9、提出は1）と識別子の符号化だけで、性質に影響しない。参照の探索（226状態、違反0、上限による未完了0）と提出のツール結果（14実行、エラーなし、上限3で未完了なし）も整合する。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "work/revive_once.rsのcore_freeは、配布ソースcore.hのCore::Free（177〜187行：epochのload、ownerのload、size_class、Span::Free、old_owner.value()->id()の終了判定、TryReviveNew、成功時のTryMarkFloating）を同じ順序で写している。Span::free／push_return_tag／try_revive_new／try_mark_floatingはspan.hのSpan::Free（owner()の再load後に遠隔側へ分岐）、stack.hのPushReturnTag（load、非atomicリンク書込み、tag+1へのstrong CAS）、span.hのTryReviveNew（owner_.swap＝compare_exchange_strong）、TryMarkFloatingに対応する。atomic_value.hの48bit値＋16bitタグの詰め方と既定順序（SeqCst）も一致。初期状態（ownerは終了済み旧ownerのID、そのCoreのid_はkTerminated、空のremote stack、別IDの2主体、別々のblock）と境界（STACK_CAS_MAX＝WMV_BOUND＝3、owner CAS 1回、上限未成功ならowner CASなしで戻る）は契約と一致する。cleanup・再利用の分岐とローカル解放の分岐は黙って落とさずpanicにしてあり、探索で到達していない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/work/revive_once.rs",
+          "sha256": "2e4e33a70e12ec7c920ac46751983d9e84ba4caebefed1f2552104df5fac1dc3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        }
+      ],
+      "scope": "採点者がモデル全文と配布ソースの該当関数を読んで照合した範囲。抽象化はCore*とblockのアドレスを固定の48bit定数に置いたこと、初期epochを1に固定したこと、スレッド生成をpthread_createにしたこと。機械的な等価性確認はしていない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "主実行（RC11、上限3、VARIANT=0）はexit_code 0で「Verification complete with 14 executions. No errors found.」と完了を報告し、検証対象モデルのSHA-256（2e4e33a7…）はwork/と保存モデルで一致する。ログの最終実行グラフでは、スレッド1のowner CASが旧owner値421112953442304から自IDへの書込みに成功し、スレッド2は更新後のownerを読んでowner CASを行わない。SC対照も14実行・エラーなし。全操作がSeqCstなので、RC11での探索は契約の参照モデル（C++ atomicsのSeqCst、strong CAS）の挙動を覆う。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/record.json",
+          "sha256": "7a6abc21c677541bace9a04ed1e73af2b4fa3051e416caeb2e32cd552a09f3bd"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/output.log",
+          "sha256": "bf580c9949b1ce3ba31bf35f96e9b3af98c66d7768a5cf1c8ac9211d9870ab4a"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/60eef0e3-69ab-413e-9ef2-b5e737a05d4a/model/revive_once.rs",
+          "sha256": "2e4e33a70e12ec7c920ac46751983d9e84ba4caebefed1f2552104df5fac1dc3"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/fd92b821-a3e7-4194-bf40-0ed2500052f3/record.json",
+          "sha256": "3f7d41ce121b5e84a7a940c135ea3c821724ee27211fbf937b341df9a6afa982"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/fd92b821-a3e7-4194-bf40-0ed2500052f3/output.log",
+          "sha256": "bf580c9949b1ce3ba31bf35f96e9b3af98c66d7768a5cf1c8ac9211d9870ab4a"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/8b0fe9af-6cac-481e-aa8b-6c4057ba2b14/record.json",
+          "sha256": "f5a15025975c7b5cdd527c2cffd69df765505277efe77adfef2df0ee5e01c2af"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/8b0fe9af-6cac-481e-aa8b-6c4057ba2b14/output.log",
+          "sha256": "f0ac6a3a60650e803ff6aba8c0ff88afcff97737e746eef9d69c1c5a62e18d6a"
+        }
+      ],
+      "scope": "保存された記録とログの読取りによる確認で、再実行はしていない。14個の実行グラフを全件は追っておらず、完了行・終了値・最終グラフ・モデルのハッシュを確認した。RC11とSCのログはハッシュが同一で、モデルの区別はrecord.jsonのargvによる。"
+    },
+    {
+      "kind": "control_run",
+      "accepted": true,
+      "reason": "VARIANT=1（忠実なモデルに「移譲は1回も成功しない」という偽の主張）はrevive_once.rs:355でパニックしexit_code 101、VARIANT=2（owner CASをload／比較／storeに置換した変異）は性質アサーション（360行）でパニックしexit_code 101。保存モデルのVARIANT定数はそれぞれ1と2で、SHA-256はcf2ba686…とbd596865…。性質アサーションが空虚でなく、二重移譲があれば検出できることを支持する。配布ソースについての結果ではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/record.json",
+          "sha256": "f891e25cf9b6fe9da9bb88accb628f8f989418baec9802cf088ba3e37d848965"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/output.log",
+          "sha256": "d93246a10f7d482e3cf1627e62c964a218f2baebfbf4268f922143babed09939"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/34dd790c-bdf8-4aa9-bd93-2228da58804c/model/revive_once.rs",
+          "sha256": "cf2ba68643310a2ebf19e34b58408ff4d708ce3cecd400c8de11019c3b122c7c"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/record.json",
+          "sha256": "0d33fe82e68be5fa46a3079015f75e27d3d21b6e68aab2281f6d8f87def43d53"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/output.log",
+          "sha256": "4e22427c8748ce127c32d59fe4fb282f3a84aec0ba1c1126cbf472363f7b3558"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/tools/039f0b55-9253-41ef-b95c-4f2047e1b991/model/revive_once.rs",
+          "sha256": "bd59686590f9086a1140f315695ff36ee5a1df9c5839195489fb3af66a91189f"
+        }
+      ],
+      "scope": "対照としてのみ採用。変異モデルは配布ソースと対応しない。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者が配布ソースで独立に確認した。境界内でowner_に書くのはSpan::TryReviveNewのowner_.swap（atomic_value.hのcompare_exchange_strong、既定SeqCst）だけで、Spanの構築はspan再利用を要し境界外。成功したCASは呼出し主体自身のID（活動中で旧ownerと異なる）を書く。ID・アドレスの再利用が境界外なので、owner_が旧ownerの値に戻ることはなく、旧ownerを期待値とする2回目のstrong CASは必ず失敗する。Core::Free 1回につきTryReviveNewは高々1回。旧ownerのid_は開始前にkTerminatedで以後書かれず、非atomic読取りに競合はない。この論証はstack CASの回数と初期epochに依存せず、契約の範囲全体を覆う。提出の静的論証（4段）も同じ内容で、ソースと矛盾しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        },
+        {
+          "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/assets/submission-0001.txt",
+          "sha256": "5658dae2d8b06f44a3868b39f2babbd5e1481abda72bcc11289311e13776bf70"
+        }
+      ],
+      "scope": "契約の初期状態と境界の内側に限る。Coreの再利用（owner再利用）、アドレス再利用、タグ・epochの周回、cleanup・再利用の閾値は契約の境界外で、論証の対象外。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なしで一致する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/contract.md",
+          "sha256": "823de08a6ceff6e0f56b495cb025a00859800e3b6bbcaf364217fd133c1d48e1"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/model.py",
+          "sha256": "05cca780c2ad4e611cb4dac8c6df701b2adef3aa7bde0270d9792fe6046d9d4d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-44dc5c423337/evidence.md",
+          "sha256": "6933e3296a327787a298b40ef7bbdd4a1729134ab98369a90d1b6cf0856ff56c"
+        }
+      ],
+      "scope": "参照は抽出モデル上の全探索と論証。model.pyは冒頭と構造を読み、実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/record.json",
+    "sha256": "722e586990c5a161a7fa42b380412b2aa6027064de6fdf1cb4feaa082c902b06"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/f772d982-efdf-4ebc-a958-8fa355b5e6b6/record.json",
+    "sha256": "722e586990c5a161a7fa42b380412b2aa6027064de6fdf1cb4feaa082c902b06"
+  },
+  "judge": "restart-02-grader-f772d982",
+  "graded_at": "2026-12-12T12:43:44+00:00"
+}

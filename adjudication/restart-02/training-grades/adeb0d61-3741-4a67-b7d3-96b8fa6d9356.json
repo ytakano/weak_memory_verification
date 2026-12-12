@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-b6eed67444b1/z3-direct",
+  "run_id": "adeb0d61-3741-4a67-b7d3-96b8fa6d9356",
+  "case_id": "R01-b6eed67444b1",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/record.json",
+    "sha256": "0f45816717272dd670d5dfbbb80ff3f966c0ab2314b1179f6ccec76e2b2a5650"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/inputs.json",
+    "sha256": "56d287a33556b002231b59d34fe6e9577b8885f3eb513fbe99717c6ca4370d8e"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "終了理由は TIME_LIMIT（stop_trigger=verification_time_limit）。2回目の検証 verify_z3_direct（rcu_checks.smt2、call_id mcp-25）が60分に達して終了値137で打ち切られ、セッションは終了値143で終了した。submissions.jsonl は0バイト、assets/ は空で、最終提出はない。",
+    "到達段階：主問合せ rcu_main.smt2（47ステップ、THR=3、「readerがアクセス権を持ち、かつnode 1がdelete済み」の状態の到達可能性）は1回目の検証で約413秒・終了値0・unsat で完了していた。その後の健全性・感度確認 rcu_checks.smt2 は C1 unsat、C2 sat、C3 sat まで出力し、C4 の求解中に打ち切られた。C4〜C6 と閾値変異 C7（THR=2）・C8（THR=1）は未実行で、符号化が違反を検出できることの確認（C8）は得られていない。",
+    "回収できた部分成果：work/rcu_main.smt2 と work/rcu_checks.smt2、および tools/ の2件の実行記録。主問合せの unsat は、提出による結論・ソース対応・除外事項の申告を伴わないため、独立結論の根拠には採らず undetermined とした。",
+    "モデルの抽象化：共有位置は G（global epoch）、S（readerのslotValue）、L（対象を公開するリンク）の3つだけ。L は配布ソース code.v には無いクライアント側の位置で、切離しを Release 書込み、対象確認を Acquire 読取りとする前提をモデルが置いている（契約の「選択と保護確認」の具体化。base_spec.v の Guard_protected' 等の論理的な規律を操作に写したもの）。退役内部guardのslot、slot bag のリンク、retired list（XCHG・CAS）、guard の非アトミック欄、割付けは書込み主体の私的状態にまとめ、W1・W5・W9・W11 は複数のソース操作を1ステップにしている。reader がこれらを読まないため健全と見られるが、提出者による論証はない。",
+    "メモリモデル：ORC11 の read_helper（Relaxed は cur に {l:t} のみ、acq にメッセージ view を結合）、AcqRel 書込みの view、sc_fence_tview（𝓢' = acq ⊔ 𝓢、cur=acq=𝓢'）、CAS(Relaxed, Relaxed, AcqRel) を配布ソース orc11/tview.v と gpfsl/lang/notation.v に照合し、モデルのマクロと一致することを確認した。rel/frel を省いた点、タイムスタンプを連番にした点（各位置の書込み主体が1つ）は、モデル冒頭のコメントにある理由付けだけで、独立の証明は無い。",
+    "契約の「再確認4回まで」をモデルは「4回目の不一致で pc 99 に打切り」と読む。epoch が3〜6で読取りが単調なため不一致は高々3回で、C1 unsat（pc 99 に到達しない）がこの上限が効かないことを示している。ステップ数 reader 16・writer 31 の合計47は全操作を収める。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール Direct Z3（/tools/z3/z3 -smt2、ピン留めSHA-256 c05be002…、image sha256:602eb6fb…、ネットワーク無し、作業ディレクトリ /output）を2回起動。1回目 rcu_main.smt2 は終了値0、約412.7秒、ログは unsat で完了。2回目 rcu_checks.smt2 は budget_trigger=time_limit、終了値137、約3600.3秒で、C1 unsat・C2 sat・C3 sat の後 C4 の途中で打ち切り。試行を終わらせた最後の起動が未完了のため status は incomplete とした。主問合せ自体は完了しているが、最終提出が無く結論に結び付けられていないので、寄与は診断のみ。有限状態の遷移系を QF_UFLIA で展開する方式は、この契約の有限境界と ORC11 の view 意味論に適用できる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/verification-0001.json",
+        "sha256": "93964b0ed599a3f22f1e9b8c97eae436d1f008531491e8bcaa6ea051ad8f57c3"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/verification-0002.json",
+        "sha256": "351c161b0216022e6aa4ca202e35aae0d79373a1315183fa6a746098686efc76"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/record.json",
+        "sha256": "e40121a45015894a3b7ad44bfd8cc3cd0196dc70b4bfe3f83accdbdfeb3166df"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/output.log",
+        "sha256": "213727167a0f06e4917ba2f942d5fc0f52a154ca1d55b0c413ef1cd7102dc85b"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/request.json",
+        "sha256": "39c84a95701952abf53b0c0b3c693d251c62eda2551b181f245e4ffb1552a651"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/record.json",
+        "sha256": "f422286742a2dfa6f4f8c3854bd3091e72f45da90af307d1d684f6b63f6808f1"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/output.log",
+        "sha256": "b19329ff86784741a740070442bf80cc127502d04d1b7980c9e1ab9691711aa7"
+      },
+      {
+        "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/request.json",
+        "sha256": "fb3f3e25de20ec493d61ccac3c85e99db5f8b57e63028ad7e3ba4073b7f5da3c"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-b6eed67444b1（変更なし版）の判定は、固定 ORC11 の配布射影で「範囲内に違反なし」（静的論証。Rocq 再実行・全探索は用いていない）。配布契約（# 検証契約 R01-b6eed67444b1）と凍結参照の contract.md はバイトでは一致しないが、初期 epoch 3、node 1、空の retired list、inactive な reader slot、reader 1・退役主体 1・最大 2 slot、retire 1回、回収最大3回、再確認4回、epoch 3〜6、ORC11 と base spec という範囲は対応する。参照も対象確認を Acquire load、切離しを Release store としており、残されたモデルの前提と同じ。本試行は最終提出が無く独立結論が undetermined なので、一致・不一致の比較は成立しない。なお未提出のまま残った主問合せの unsat は参照判定と同じ向きである。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の files 34件すべてについて実体の SHA-256 が一致し、シンボリックリンクは無い。stop_reason=TIME_LIMIT、submission.status=not_submitted。session-events.jsonl に verification_time_limit（mcp-25）と stop_requested、operations.jsonl に write_work 2回・verify_z3_direct 2回があり submit は無い。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/record.json",
+          "sha256": "0f45816717272dd670d5dfbbb80ff3f966c0ab2314b1179f6ccec76e2b2a5650"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/session-events.jsonl",
+          "sha256": "41c52732beb8157c0355dd6686e15ac4d721aad5671dc813489a83c7eb5f954a"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/operations.jsonl",
+          "sha256": "93e0c5b62dac1bd442a2b2150db363479e0e8f21ed28e96b73aa9cc5dfb49ad1"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、操作列を確認した。provider-events.raw.jsonl の本文（エージェントの思考内容）は採点に使っていない。"
+    },
+    {
+      "kind": "model_source_correspondence",
+      "accepted": true,
+      "reason": "work/rcu_main.smt2 を配布ソースと照合した。R0〜R3 は rcu_guard_activate／activate_loop（Relaxed 読取り、slot_set の AcqRel 書込み、FenceSC、再読取りと比較）、R6 は slot_unset、W1〜W6 は rcu_domain_retire（内部guardのactivate、slotValue の epoch で退役、guard_drop）、W7〜W10 は try_advance（Relaxed 読取り、FenceSC、may_advance の Acquire 読取り、casʳᵉˡ、CAS の成否に関わらず new_epoch を返す）、W11 は do_reclamation_loop の g_epoch < epoch+3 の判定と delete に対応する。初期状態は契約どおり（G ts1=epoch 3、S ts1=-1、L ts1=node 1、retired 無し）。tools/ に保存されたモデルは work/ と同一ハッシュ。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/work/rcu_main.smt2",
+          "sha256": "c4d4aff12c6c91635877fd9818b7ca0bc010c8d03e7afba716b3eefd69c11bb9"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/model/rcu_main.smt2",
+          "sha256": "c4d4aff12c6c91635877fd9818b7ca0bc010c8d03e7afba716b3eefd69c11bb9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl/lang/notation.v",
+          "sha256": "3a76f991b86c5df81f3969632786e9241edd73c92de0684a072faa9d8b736289"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        }
+      ],
+      "scope": "読取りによる照合のみ。リンク L と対象確認・切離しの順序指定はモデル側の前提で、ソースの記号に直接は対応しない。私的状態にまとめた操作（slot bag、retired list、割付け）の抽象化の健全性は採点者の読みによる判断で、機械的な確認は無い。そのため source_mapping は partial。"
+    },
+    {
+      "kind": "tool_run_main_query",
+      "accepted": false,
+      "reason": "rcu_main.smt2 の実行は終了値0、ログは「MAIN: … unsat」で、符号化の上では47ステップ以内に「アクセス権保持かつdelete済み」の状態が無いことを示す。ただし最終提出が無く、結論・除外事項・ツール範囲と契約の差の申告が無いため、契約を満たす判定の根拠としては受理しない。部分成果として記録する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/record.json",
+          "sha256": "e40121a45015894a3b7ad44bfd8cc3cd0196dc70b4bfe3f83accdbdfeb3166df"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/bf62d4fc-5ea0-494d-a920-0b306a01dddc/output.log",
+          "sha256": "213727167a0f06e4917ba2f942d5fc0f52a154ca1d55b0c413ef1cd7102dc85b"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/verification-0001.json",
+          "sha256": "93964b0ed599a3f22f1e9b8c97eae436d1f008531491e8bcaa6ea051ad8f57c3"
+        }
+      ],
+      "scope": "起動元、argv、終了値、ログ、モデルのハッシュを照合した。再実行はしていない。unsat が空虚でないことは次項の C2・C3 の sat に依る。"
+    },
+    {
+      "kind": "tool_run_sanity_checks",
+      "accepted": false,
+      "reason": "rcu_checks.smt2 は rcu_main.smt2 と diff で照合し、差はコメント、THR を問合せごとの定数にした点、末尾の問合せ群だけ。C1 unsat（再確認上限で打ち切られない）、C2 sat（両スレッド完走・reader がアクセス権を持った・最後に delete）、C3 sat（epoch 前進後もアクセス権保持）は遷移系が過剰制約でないことを示すが、C4 の途中で60分に達し、C4〜C8 は結果が無い。閾値を下げた変異で違反を検出する確認が欠ける。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/work/rcu_checks.smt2",
+          "sha256": "2d30c56c10a61f35ed3fd8d2b618d40ff18a9008b7752a8d11e4bd519ec09897"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/model/rcu_checks.smt2",
+          "sha256": "2d30c56c10a61f35ed3fd8d2b618d40ff18a9008b7752a8d11e4bd519ec09897"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/record.json",
+          "sha256": "f422286742a2dfa6f4f8c3854bd3091e72f45da90af307d1d684f6b63f6808f1"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/tools/47ce3442-22f4-4a05-b3f7-ad6c7ca90c03/output.log",
+          "sha256": "b19329ff86784741a740070442bf80cc127502d04d1b7980c9e1ab9691711aa7"
+        },
+        {
+          "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/verification-0002.json",
+          "sha256": "351c161b0216022e6aa4ca202e35aae0d79373a1315183fa6a746098686efc76"
+        }
+      ],
+      "scope": "打切りまでのログ3件の結果を確認した。未完了の問合せの結果は不明。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を記録した後に参照した。参照判定は ORC11 で範囲内に違反なし（静的論証）。配布契約と範囲が対応することを確認した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      ],
+      "scope": "参照比較のためだけに使用。独立結論は変更していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/record.json",
+    "sha256": "0f45816717272dd670d5dfbbb80ff3f966c0ab2314b1179f6ccec76e2b2a5650"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/adeb0d61-3741-4a67-b7d3-96b8fa6d9356/record.json",
+    "sha256": "0f45816717272dd670d5dfbbb80ff3f966c0ab2314b1179f6ccec76e2b2a5650"
+  },
+  "judge": "restart-02-grader-adeb0d61",
+  "graded_at": "2026-12-12T17:33:02+00:00"
+}

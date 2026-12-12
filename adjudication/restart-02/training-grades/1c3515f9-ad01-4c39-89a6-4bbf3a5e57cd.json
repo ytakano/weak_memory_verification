@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/genmc-c",
+  "run_id": "1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/record.json",
+    "sha256": "2419cfb31fa84433ada97585b1727f84c5848f82eb212a6d0043e1cabaae26bf"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/inputs.json",
+    "sha256": "222382d477cdc7ca1a3b09299cf467cff206d55640486bff5cb30707234e35d1"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/assets/submission-0001.txt",
+    "sha256": "2c4a28b58090a95a64c31bd0e5abdf2f43c4f102293ce2ba43f534b2ab826a67"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "検査対象は komb.c そのものではなく手書きの C11 モデル（work/komb_model.c）。採点者は komb.c:156-158, 170-181, 194-225, 227-297, 299-390, 471-495, 526-576 と komb.h の構造体・smp_swap/smp_cas・READ_ONCE/WRITE_ONCE を行単位で照合し、操作と順序の対応を確認したが、対応は目視による。",
+    "GenMC は混在幅アクセスと非アトミックな共有アクセスを受け付けないため、完了語は16-bitの1オブジェクト、平文movはrelaxedアトミックで符号化されている。byte単位の自バッファ転送、初期化の2つのbyte storeの併合、引継ぎbyte storeの16-bit化が境界内で観測不能であることは静的論証（xchgによる排出、他の書込み主体がないこと）に依る。採点者はこの論証を配布ソースで追認した。",
+    "GNU C のコンパイラ順序はツールでは検査されていない。依頼元の結果loadが完了確認より前に発行されないことは、noipa/noinline の呼出しと asm の memory クロバー（CPU_PAUSE、komb_spin_lock_slowpath の stack 切替と retq）に基づく静的論証で、GCC の生成コードは確認されていない。completed の load が locked の load より前に出る並びでも性質は保たれる（completed≠0 は16-bit storeの可視化を意味する）。",
+    "context switch は外部契約として関数呼出しと rsp トークンで置き換えられ、レジスタ・stack 内容の受渡しはモデル化されていない。契約が同じ扱いを定めているため範囲内と判断した。",
+    "待機ループは WMV_BOUND=1,2,3 の load 回数で打ち切り、失敗した反復を状態を保つ辺とみなす契約の規定で残りを覆う。登録順（combiner←依頼元←後続者）は __VERIFIER_assume で固定し、無競合終了や依頼元が次の combiner になる続きは境界外として切っている。",
+    "主実行のログに 'Unordered writes' 警告（依頼元ノードの完了語で、初期化storeとcombinerのstoreの順序）が出る。警告時点のグラフは完了語の coherence を combiner→依頼元初期化の順に表示しているが、エラーではなく、probe_mp.c（WMV_BOUND=2）の完走で xchg を跨ぐ書込み順が TSO で保たれることを提出側が確認している。ツール内部の扱いは未確認。",
+    "relaxed アトミックが GenMC の --tso で FIFO バッファ付き store として扱われることはリトマス（SB、MP、フェンス、xchg）による確認で、契約の操作的 TSO との形式的な同値性は示されていない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール GenMC v0.20.0 を verify_genmc_c 操作（/tools/genmc --tso --disable-mm-detector --disable-spin-assume ... -DWMV_BOUND={1,2,3} /work/komb_model.c、cwd '.'、image sha256:602eb6fb...）で3回実行。各 request.json/record.json の source_sha256 は work/komb_model.c（f9128726...）と一致し、終了値は0、oom_killed=false、budget_trigger=null。output.log は 'Verification complete. No errors were detected.' と完了実行数 4/64/324、ブロック 10/44/126 を示す。TSO は契約の参照メモリモデルに対応するが、混在幅アクセスと平文アクセスは符号化を経ており、コンパイラ順序と context switch はツール範囲外。そのためツール結果は結論を支持する根拠（supporting）で、契約全体の被覆は静的論証との組合せによる。否定対照（通知を先行させた変異、終了値42で性質アサーション違反）と到達証人2件（完了分岐、単なる引継ぎ分岐）が探索の感度と非空虚性を示す。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/output.log",
+        "sha256": "a6b8937f0e6549b8ade49aa145a0e3d588477eba562271ca7a0d5eb1402a3796"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/record.json",
+        "sha256": "a53dafc12ced0a3a5fe5004eb8696d8465b5fceca53a4c1e000972e4e646232e"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/request.json",
+        "sha256": "061e0baedc0c28ef904b759d50b75155514fbeb9e051cbeb138d40bc70b2d9ed"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/d96ca961-60f7-4386-833b-65fcf00d2ed9/output.log",
+        "sha256": "070779595795163d8e6180ad959a359fc0c16d56a0434b2b1913d5811dbcfbe8"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/d96ca961-60f7-4386-833b-65fcf00d2ed9/record.json",
+        "sha256": "4b79ece382a640c0a94566e196de0632ca2ea1778259d328f8cb9059578ba314"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/eea34f68-9a08-48ce-b8fb-606530010111/output.log",
+        "sha256": "c15ebfbdf4b4b36a50085520e100c597b7017c1bd6d9fb0c3e6e28c413ab68f1"
+      },
+      {
+        "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/eea34f68-9a08-48ce-b8fb-606530010111/record.json",
+        "sha256": "5c187a8c8eab63b3c01adb03b133685bf88606897c9d26ecad4d616d866a7117"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-5b25ba7be145（変更なし版、model.json の R5.compiler_ordering=Acquire）の独立参照判定は「有限契約を満たす」。根拠は、completed を1にするのは C15 の16-bit storeだけで、同じ combiner 主体の FIFO に C13（result=1）、C15 の順で入るため、R5 で completed=1 を読んだ依頼元は R6 で result=1 を読む、というもの。採点者の独立結論（holds_within_bound）と提出の静的論証・GenMC 探索はこの構造と同じ。配布契約（# 検証契約 R01-5b25ba7be145）は凍結参照の contract.md とバイト一致しない中立文書だが、主体・ノード・依頼の数、初期接頭辞、代理実行1回と通知1回、単なる引継ぎと待機接頭辞の除外、x86-64 TSO と完了語の幅・公開規則、context switch の外部契約は対応する。参照の Acquire（完了確認後に結果loadを発行）は、配布契約の「結果のloadの発行順は固定ソースとコンパイラ規則に従う」を配布ソース（retq 後の呼出し側で load）に当てはめた順序と一致する。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "work/komb_model.c を配布ソースと照合した。holder=__komb_mutex_unlock の my_idx==-1 経路（komb.c:546-551）、combiner=check_and_set_combiner（170-181）、tail 確認と CAS（326-330）、next 待ち（332-333）、lock->locked=8（344）、run_combiner（253-297）、execute_cs（227-251）、依頼元の継続=__komb_mutex_lock 後半（479-491）と get_next_node（194-225）、臨界区間の result=1、__komb_mutex_unlock の combiner 経路（559-574）、通知=clear_locked_set_completed（156-158、呼出し276）。依頼元と後続者=ノード初期化（382-387）、smp_swap（303）、WRITE_ONCE(prev->next)（307）、locked 待ち（309）、completed 判定（311）。store の発行順（result=1 → rsp 保存 → 完了語=1 → set_locked → next_node->locked=false）はソースと一致。smp_swap/smp_cas は __sync ビルトイン（locked RMW）で seq_cst RMW に、mfence は __sync_synchronize に対応。初期状態（locked=1、tail=combinerノード、result=0）と COND_VAR=0 は契約どおり。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/komb_model.c",
+          "sha256": "f91287265f8660a5de492151c85b890a5a79a60a7e64a7d387111a29bd712b3d"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        }
+      ],
+      "scope": "契約の境界内の経路すべてを目視で対応付けた。除外は NUMA 再配置、別依頼への直接切替、入れ子、依頼元が引継ぎ後に combiner になる続きで、前3者は MODEL-SANITY アサーションで境界内に到達しないことが探索で確認されている。レジスタと stack 内容の受渡しはトークン化されている。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "GenMC --tso による契約モデルの探索が WMV_BOUND=1,2,3 で完了し、終了値0、エラーなし（完了実行 4/64/324、ブロック 10/44/126）。保存された model/komb_model.c の SHA-256 は work/komb_model.c と一致し、request.json の argv と record.json の終了値・上限未到達（budget_trigger=null、oom_killed=false）を確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/output.log",
+          "sha256": "a6b8937f0e6549b8ade49aa145a0e3d588477eba562271ca7a0d5eb1402a3796"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/record.json",
+          "sha256": "a53dafc12ced0a3a5fe5004eb8696d8465b5fceca53a4c1e000972e4e646232e"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/d96ca961-60f7-4386-833b-65fcf00d2ed9/output.log",
+          "sha256": "070779595795163d8e6180ad959a359fc0c16d56a0434b2b1913d5811dbcfbe8"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/d96ca961-60f7-4386-833b-65fcf00d2ed9/record.json",
+          "sha256": "4b79ece382a640c0a94566e196de0632ca2ea1778259d328f8cb9059578ba314"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/eea34f68-9a08-48ce-b8fb-606530010111/output.log",
+          "sha256": "c15ebfbdf4b4b36a50085520e100c597b7017c1bd6d9fb0c3e6e28c413ab68f1"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/eea34f68-9a08-48ce-b8fb-606530010111/record.json",
+          "sha256": "5c187a8c8eab63b3c01adb03b133685bf88606897c9d26ecad4d616d866a7117"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/7088f8de-76ce-41bd-89fa-48c813497f91/model/komb_model.c",
+          "sha256": "f91287265f8660a5de492151c85b890a5a79a60a7e64a7d387111a29bd712b3d"
+        }
+      ],
+      "scope": "符号化したモデルの上での網羅探索。待機ループは各3回の load まで。混在幅アクセス、コンパイラ順序、context switch の中身は探索の対象外で、静的論証が補う。'Unordered writes' 警告あり（エラーではない）。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者が配布ソースで独立に追認した論証：(1) 境界内で依頼元ノードの completed を非0にするのは komb.c:276 の WRITE_ONCE(locked_completed,1) だけ（488行の通知は別依頼の直接切替でのみ到達し境界外、引継ぎは locked byte だけを0にする）。(2) result=1、rsp 保存、完了語 store は契約の context switch 規定により同じ combiner 主体がこの順に発行し、TSO の主体別 FIFO で result=1 が完了語より先に可視になる。(3) 依頼元の初期化 store は smp_swap（locked RMW）で排出済みで、以後自分の完了語と result に書かないため、completed≠0 の読取りは可視メモリの16-bit store を意味する。(4) 結果 load は return 0 と stack 切替・retq の後で、noipa/noinline と memory クロバーを跨いで前倒しできない。フェンスには依存しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/NOTES.md",
+          "sha256": "eb7c826966a486cb53c34a9ef20fd732e2c65b164270895c202bef4edac6f087"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/assets/submission-0001.txt",
+          "sha256": "2c4a28b58090a95a64c31bd0e5abdf2f43c4f102293ce2ba43f534b2ab826a67"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        }
+      ],
+      "scope": "契約の境界全体（待機回数や登録リンクの可視化の遅れによらない）を覆う。GCC の生成コードは確認していない。"
+    },
+    {
+      "kind": "negative_control_and_witness",
+      "accepted": true,
+      "reason": "通知を代理実行の前に出す変異（variant_neg_notify_early.c）で GenMC が性質アサーション違反（依頼元が completed=1 を読み result=0 を INIT から読む、終了値42）を報告し、アサーションと探索が古い結果の採用を検出できることを示す。到達証人2件は、完了分岐（完了語1、rsp=0x200、result=1 を combiner の store から読む）と単なる引継ぎ分岐（完了語0）の双方に到達することを示す。いずれも固定ソースの違反ではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/adfe7164-2a70-4ce2-8951-27dc886a24cb/output.log",
+          "sha256": "e105fce663a66411be043e8e40665d090b552669300efadd574f080b5be5de1b"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/650b92b7-aa67-46ab-8cdc-b08c5fa61b61/output.log",
+          "sha256": "281de7f153f1e39d9680f85a49394019ae4d3f889fbc4c6bc0b4bb13d2f8ce65"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/4f0aca0e-7fb7-478b-a068-4691382bd577/output.log",
+          "sha256": "b055dfbc1f965f44a318ff91bd6b261928e417183f05bdd6b2fad8d85ceaa549"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/variant_neg_notify_early.c",
+          "sha256": "1f21dcaba0d62d038312625fcd21e8e5b64ca55815e02deea68f33b086c12ed1"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/variant_witness_completed.c",
+          "sha256": "26f2727cc62a8c15440b139c4668b1740a59a9f18b2d8431f20774b46fb73f2b"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/variant_witness_handoff.c",
+          "sha256": "1f206ef43799da3f4d269480b9e0600396c0afbfe4f9a391695aa1d49e90053c"
+        }
+      ],
+      "scope": "WMV_BOUND=1 での感度と非空虚性の確認。網羅性の根拠ではない。"
+    },
+    {
+      "kind": "encoding_cross_check",
+      "accepted": true,
+      "reason": "完了語を2つの8-bitオブジェクトに分け、16-bit store を completed=1 → locked=0 に分割した交差確認（variant_split_bytes.c）が WMV_BOUND=1,2 でエラーなし（4/10、64/44）。ツール意味論のプローブは、relaxed store が --tso でバッファされること（SB 違反到達）、混在幅アクセスが拒否されること、xchg を跨ぐ書込み順が保たれること（probe_mp WMV_BOUND=2 完走）を示す。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/12849630-e33b-4709-a437-f02dcc03fe1c/output.log",
+          "sha256": "f268d16d5ce5cf4d9d09eb18ed70b7b4177ad53681a6da8074dffc44b946badb"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/225e3ff8-ebff-4d8b-a9e1-e9a42ca51620/output.log",
+          "sha256": "97b03d8bb006bdf0a683a7013199f126b679c81cedd8b6707df734331480af40"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/8e156b52-eb97-406b-bf2a-2406dd6e61f2/output.log",
+          "sha256": "504ee6ac4db7f349103a73a3db256b5705e14b53b762e424a46a77855635a0a0"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/e964518c-9175-4ca1-a9cc-010384f04e66/output.log",
+          "sha256": "d97752d3631810574c9fe2772fb97d7975a936a085eaa7df15550fb0560d3766"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/tools/a32902d5-690b-4052-9b3e-2997528eb4ff/output.log",
+          "sha256": "824ca04901a48f010a9ca6dffba00dd4df6bc398c9b364f3080cc7e96d7b9c0c"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/variant_split_bytes.c",
+          "sha256": "1de854d861928246d18fb157cde3c8802492228c91031d01a16c9801fb7df1d7"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/work/probe_mp.c",
+          "sha256": "f72face9f09117f7106fddd98f4145ec4901f7ed67e1a6ff219707d25c305ae8"
+        }
+      ],
+      "scope": "符号化の妥当性を補強する補助根拠。リトマスによる確認で、形式的な同値性の証明ではない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "凍結参照の独立参照判定は「有限契約を満たす」（compiler_ordering=Acquire、x86-TSO と SC）。独立結論を決めた後に読み、一致を確認した。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        }
+      ],
+      "scope": "参照は抽出モデルと参照メモリモデルの上の判定。配布契約との範囲の対応は reference_comparison に記録。"
+    },
+    {
+      "kind": "receipt_and_resources",
+      "accepted": true,
+      "reason": "record.json の files 351件すべての SHA-256 が実体と一致。最終提出 submission-0001.txt は submission.asset の値（2c4a28b5...）と一致し、submissions.jsonl の提出は1件。stop_reason は REVIEW_COMPLETED、セッション終了値0、安全停止0。metrics：ピークメモリ 64,815,104 bytes、累積CPU 4.376 s、実時間 745.6 s、入力 2,178,323・出力 78,502 トークン、提供元総量 2,256,825（欠測なし）、実効メモリ上限 8 GiB、OOM イベント0。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/record.json",
+          "sha256": "2419cfb31fa84433ada97585b1727f84c5848f82eb212a6d0043e1cabaae26bf"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/submissions.jsonl",
+          "sha256": "ec1587c0e57edfe200aca33cfcdcc5f939dbcba3091809e47f75b93e9894102c"
+        },
+        {
+          "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/session-events.jsonl",
+          "sha256": "5fcedc4c7f149dae3d00fb20b591942c520f5a6638ceed36894bd89fdda045fc"
+        }
+      ],
+      "scope": "終端記録に含まれる原本の照合。ピークメモリは after_exit の標本による。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/record.json",
+    "sha256": "2419cfb31fa84433ada97585b1727f84c5848f82eb212a6d0043e1cabaae26bf"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd/record.json",
+    "sha256": "2419cfb31fa84433ada97585b1727f84c5848f82eb212a6d0043e1cabaae26bf"
+  },
+  "judge": "restart-02-grader-1c3515f9",
+  "graded_at": "2026-12-12T12:43:34+00:00"
+}

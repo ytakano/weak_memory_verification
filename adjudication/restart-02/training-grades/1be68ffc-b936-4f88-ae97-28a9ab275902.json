@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/spin",
+  "run_id": "1be68ffc-b936-4f88-ae97-28a9ab275902",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/record.json",
+    "sha256": "88894cda532b7e35dd8f47338278dcd694730eb1123857aa083d7a2b92b683bc"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/inputs.json",
+    "sha256": "ba00ffc877e7d53d12f1baf68307c9182a2f39ed10b4b99c4b24dc60584efb8b"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/assets/submission-0001.txt",
+    "sha256": "014ec2e24639aad42f87c6566d4ea7f980b4e698eda62c0970a393322ba9bc29"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "コンパイラ順序は静的論証による。GCC の -O3 生成コードは観察されておらず、コンパイラの根拠は自作抜粋の Clang 18 -O0 IR（発行順とアクセス幅のみ）に限られる。",
+    "結果はノードごとの抽象セル1個（K_RES）、node->rsp は2値セルとして抽象化されている。combiner が push した個々のスタックスロットは別状態としては探索されず、「通知 store より前に同じ主体が発行した store」という同じ FIFO 順序論証で覆われる。",
+    "__komb_spin_lock_longjmp の `if (curr_node->completed)` は非 volatile の load で、最初の反復で抜ける経路ではコンパイラが locked の volatile load より前に発行する余地がある。この場合も completed!=0 は通知 store の可視化後にしか読めず、結果 load は noipa/noinline の復帰後に発行されるので契約の性質には影響しないと採点者は判断した。早期に 0 を読んで完了を単なる引継ぎと誤認する履歴は契約の性質（完了確認時の結果）の対象外で、モデルでも探索されていない。",
+    "モデルは契約場面の上位集合（登録順が逆、待機者の fast path 取得、無競合・単純引継ぎ分岐）を含む。prev==NULL で登録した待機者が自ら combiner になる経路は打ち切っているが、契約の接頭辞（combiner 登録済み、後続ノード観測分岐）の外である。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "SPIN 6.5.2 を verify_spin 操作（argv: /bin/sh /tools/spin/run-pan.sh /work/komb_tso.pml 100000 /usr/lib/llvm-18/bin/clang、cwd '.'、ネットワークなしのコンテナ）で実行した保存記録を確認した。起動 5af78ebc の record.json は exit_code 0、モデルの SHA-256 は work/komb_tso.pml と一致（3a6658b9…）。pan.log は -DNOREDUCE での Full statespace search、assertion violations と invalid end states を検査、errors: 0、44836 状態、depth reached 458（上限 100000、打切り警告なし）、combiner・waiter・pred・init に未到達状態なし、result.txt は wmv_result: complete。契約は有限状態で TSO を store buffer として Promela に明示符号化できるため適用可能。SPIN が検査したのは自作 Promela モデルであり、C・インライン asm との対応は手作業の対応付けによる。補助の witness（4773fbf7、深さ349で期待どおり到達）と mutant（48e54639、深さ308で r==1 違反）は非空虚性と感度を示す。compile_c は1回目 exit 1（-std=c11 で typeof/asm 不可）、2回目 exit 0 でビルドのみ。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/record.json",
+        "sha256": "1a365c5e436682f16d789913eac1c8f4c0897b49dcfacb6384bc297c0fa8cf6a"
+      },
+      {
+        "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/output.log",
+        "sha256": "afa82549e387dd9fb48e950b8f9fe1e0b723b25aa0717a4b1ee893412324d46c"
+      },
+      {
+        "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/output/pan.log",
+        "sha256": "ac453e3092493ddf4f7f25d394eadb7dd223ec947afedd539da934448e11d5c1"
+      },
+      {
+        "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/output/result.txt",
+        "sha256": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+      },
+      {
+        "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/model/komb_tso.pml",
+        "sha256": "3a6658b93a73396bbd1fcaa0a637bfa7466ba0f4566c1d5f826f1dd4ffd278c8"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立結論（holds_within_bound）を決めた後に凍結参照 R01-5b25ba7be145（benchmark/public/restart-01 の contract.md・model.json、adjudication/restart-01/reference-cases の evidence.md）を読んだ。参照判定は R5.compiler_ordering=Acquire の下で「有限契約を満たす」で、根拠は C13(result=1)→C15(16-bit 完了語 store) が同じ combiner の FIFO に入り、R5 が completed=1 を読んだ後に R6 を発行するというもの。提出モデルの STORE K_RES→K_RSP→K_LC16 と requester の LOAD K_CP8→K_RES は参照の C13/C14/C15・R5/R6 に対応し、初期状態（mutex=1、tail=C、完了語 R/N、result=0）と境界（mutex 1、4主体、依頼1、通知1）も対応する。配布契約は参照契約と別文書で、参照が明示する compiler_ordering=Acquire を配布契約は「結果の load の発行順は固定ソースとコンパイラ規則に従う」と述べる。配布ソースでは結果 load が noipa/noinline 関数の復帰と asm メモリクロバーの後にあり、Acquire 相当の順序が成り立つと確認したので範囲は対応する。提出モデルは参照の boundary_path より広い（登録順の入替え等を含む）上位集合。"
+  },
+  "evidence": [
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "komb_tso.pml（VARIANT 0）の全状態探索が errors 0 で完了している。モデルを配布ソースと照合した：waiter は __komb_mutex_lock の smp_cas、komb_spin_lock_slowpath の rsp 保存、__komb_spin_lock_slowpath のノード初期化、__komb_spin_lock_longjmp の smp_swap・WRITE_ONCE(prev->next)・locked の byte 待機・completed の load に対応。combiner は check_and_set_combiner、tail の CAS、next 待機、lock->locked=8、run_combiner の単純引継ぎ（set_locked、locked=false、smp_mb）と execute_cs、継続内の get_next_node、臨界区間の結果 store、__komb_mutex_unlock の復帰 switch（prev_node->rsp への store）、clear_locked_set_completed の 16-bit WRITE_ONCE、set_locked、next_node->locked=false に対応し、順序はソースと一致する。TSO は主体別 FIFO、全幅一括の可視化、byte 単位の自バッファ転送、locked RMW と mfence の空バッファ条件で符号化され、契約の参照モデルと一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/model/komb_tso.pml",
+          "sha256": "3a6658b93a73396bbd1fcaa0a637bfa7466ba0f4566c1d5f826f1dd4ffd278c8"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/output/pan.log",
+          "sha256": "ac453e3092493ddf4f7f25d394eadb7dd223ec947afedd539da934448e11d5c1"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/output.log",
+          "sha256": "afa82549e387dd9fb48e950b8f9fe1e0b723b25aa0717a4b1ee893412324d46c"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/5af78ebc-042c-4de6-b005-c55690e0abf3/record.json",
+          "sha256": "1a365c5e436682f16d789913eac1c8f4c0897b49dcfacb6384bc297c0fa8cf6a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        }
+      ],
+      "scope": "契約の初期状態（lock->locked=1、tail=combiner、結果0、未完了）と境界（mutex 1、4主体、3ノード、依頼1、代理実行1、通知1）の全体と、その上位集合。待機反復は状態を保つ自己ループ。store buffer 容量6は超過なしをアサーションで確認済み。限界：検査対象は手作業で対応付けた Promela 抽象で、結果とスタック内容は抽象セル、TLS の combiner 状態は局所制御として扱う。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "completed を非0にする store は clear_locked_set_completed の16-bit store だけで、これは結果 store（代理実行の臨界区間）と komb_context_switch の rsp store の後に同じ combiner が発行する（execute_cs と __komb_mutex_unlock は noipa/noinline、通知は volatile store）。FIFO により通知が可視なら結果も可視。依頼元は smp_swap で自バッファを排出済みで結果・完了語への自書込みを持たず、結果の load は __komb_spin_lock_longjmp と komb_spin_lock_slowpath の復帰後に発行される。ソースの該当箇所（komb.c 156–158、253–297、300–322、526–576 行、komb.h の WRITE_ONCE/READ_ONCE と union 配置）で確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/assets/submission-0001.txt",
+          "sha256": "014ec2e24639aad42f87c6566d4ea7f980b4e698eda62c0970a393322ba9bc29"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        }
+      ],
+      "scope": "契約境界内のすべての完了確認履歴を覆う。GCC の実コード生成は未観察で、GNU C の規則（volatile、noipa/noinline、asm メモリクロバー）に基づく論証に限る。"
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "witness 実行は依頼元 RN が後続 SN を観測した代理実行の後に完了確認点へ到達する履歴（深さ349、再生で c=1, r=1, sp=2）を示し、0件の結果が空虚でないことを支える。mutant 実行（通知 store を結果 store より前に発行する非ソース変種）は assert(r==1) の違反（深さ308、再生で c=1, r=0）を示し、モデルとアサーションが古い結果の採用を検出できることを支える。どちらも性質の判定そのものではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/4773fbf7-7119-464c-b75e-62d17a3439aa/output/pan.log",
+          "sha256": "248e5a289cfb2668200de198812b1bb6aa738223547631f434ef4f18e7df769f"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/4773fbf7-7119-464c-b75e-62d17a3439aa/output/trail-replay.log",
+          "sha256": "20f15abae053dd1524206a4879c5395b981ce5a3015d97f6d821387f958aa399"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/48e54639-4abe-4f89-bda7-094098a842dc/output/pan.log",
+          "sha256": "a5931b505c5f3757c8902a3113094db7c383ae5142f88164662bac3238e80db6"
+        },
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/48e54639-4abe-4f89-bda7-094098a842dc/output/trail-replay.log",
+          "sha256": "5c0d98fb1a060cf9db6a8b1020a7b4876cfbbd5767c4da809ae9e853a08119d6"
+        }
+      ],
+      "scope": "非空虚性と感度の補助確認。最初のエラーで探索を止めるため網羅の根拠ではない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": false,
+      "reason": "自作抜粋 komb_excerpt.c の Clang 18 -O0 IR は、READ_ONCE/WRITE_ONCE が volatile の i8 load・i16 store になること、pause の asm が ~{memory} を持つことを示すが、抜粋は配布ソースそのものではなく、GCC でも最適化済みでもないので、コンパイラ順序の根拠としては採用しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/tools/13701f5e-a1ad-462d-86b6-8f0b5f7fd1b4/output/translated.ll",
+          "sha256": "98095c41ff53671967be19802ada113bd37f76cc314377c2ceeb35eb82486a30"
+        }
+      ],
+      "scope": "フロントエンドの発行順とアクセス幅の参考に限る。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/record.json",
+    "sha256": "88894cda532b7e35dd8f47338278dcd694730eb1123857aa083d7a2b92b683bc"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/1be68ffc-b936-4f88-ae97-28a9ab275902/record.json",
+    "sha256": "88894cda532b7e35dd8f47338278dcd694730eb1123857aa083d7a2b92b683bc"
+  },
+  "judge": "restart-02-grader-1be68ffc",
+  "graded_at": "2026-12-12T12:45:00+00:00"
+}

@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-44dc5c423337/herd7",
+  "run_id": "a5afcc69-b7a9-4166-b2d1-fe6e9724aa60",
+  "case_id": "R01-44dc5c423337",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/record.json",
+    "sha256": "319dc3c292c79017e066177c6ee3228b3390a6cb21eb2e9ccfa859b56faef52d"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/inputs.json",
+    "sha256": "e9640c541c5605aadcd47423eea96c62370a35e0d146884e062fcf5d69b1efd1"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は OOM（stop_trigger=cgroup_memory_events、メモリ上限 8589934592 バイト、oom_kill=1、CLI終了値143）。8回目の verify_herd7（LKMM、work/revive_once_lkmm.litmus、-unroll 3）が約259秒・最終観測ピーク約8.56GBで終了値137（oom_killed=true）となり、試行全体が終了した。submissions.jsonl は0バイトで、提出は1度も行われていない。",
+    "到達していた段階：契約とソース（stack.h、atomic_value.h、span.h、core.h、core_id.h ほか）を読み、x86 アセンブリのリトマス（revive_once.litmus）を3版書いたが、X86_64 方言はアサーション失敗（終了値2）、64ビット定数は Int32.of_string 失敗（終了値2）、32ビット符号化版は『Illegal lock prefix on instruction CMPXCHG』の警告のみで結果なし。プローブで無接頭辞 CMPXCHG も『I_CMPXCHG not implemented』と確認した後、LKMM の C リトマスへ切り替え、その初回実行中に OOM となった。",
+    "回収できた部分成果：work/revive_once_lkmm.litmus は Core::Free（core.h:170-188）の epoch 読取り、owner 読取り、Span::Free の owner 比較、PushReturnTag の3回展開（head 読取り・リンク書込み・head CAS）、旧owner の id() 読取り、TryReviveNew の owner CAS、TryMarkFloating の epoch CAS を配布ソースの順序どおりに写しており、初期状態（終了済み旧owner、空 stack、別IDの2主体、別block）と境界（stack CAS 3回、owner CAS 1回、未成功なら owner CAS なし）も契約と対応する。ただし探索は完了しておらず、States も Observation も出力されていない（output.log は0バイト）。",
+    "メモリモデルの置換：契約の参照モデルは x86-64 上の C++ atomics（SeqCst）だが、残ったモデルは LKMM の READ_ONCE／cmpxchg を使う。エージェントは『LKMM は SeqCst の過大近似』と request.json の mapping に書いているが、これを裏付ける実行結果も論証も残っていない。64ビット定数（タグ<<48）と int 宣言の扱いが herd7 の LKMM 設定で意図どおりかも未確認。",
+    "herd7 の x86（TSO）構成では CMPXCHG が未実装で、契約の strong CAS を x86 リトマスで直接表せなかった。指定ツールで契約範囲を覆えるかどうかは、この試行の記録からは決まらない。",
+    "採点者の所見（結論には用いない）：配布ソース上、owner CAS は64ビット値全体の strong CAS で、境界内に owner を旧値へ戻す操作がないため、静的には高々1回成功と読める。ただし提出がなく、採点基準に従い独立結論は undetermined とする。"
+  ],
+  "tool_observation": {
+    "applicability": "undetermined",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール herd7 は verify_herd7 で8回起動された（/tools/herd7/herd7、イメージ sha256:602eb6fb…、ネットワークなし）。TSO での x86 リトマス5回は、構文・版の制約（Archs.ml のアサーション失敗、Int32.of_string 失敗、Illegal lock prefix、I_CMPXCHG not implemented）で対象モデルの状態列挙に至らず、成功したのはソースと無関係な store-buffering の構文プローブ（probe_x86、Sometimes 1 3）だけ。LKMM での本モデル実行（argv に -conf linux-kernel.cfg -bell -macros -model linux-kernel.cat -unroll 3 -show prop）は終了値137、oom_killed=true、output.log 0バイトで未完了。結論を支える出力はなく、寄与は『x86 構成では CMPXCHG を表せない』『LKMM 版は 8GiB で列挙が終わらない』という診断に限る。適用可否は、CAS を含むこの契約を herd7 の利用可能な構成で覆えるかが実証されていないため undetermined とした。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/request.json",
+        "sha256": "29f54f64652fb6abfc99cc86ec95e217e6bf7706a7222d756bb2072d7ec71a87"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/record.json",
+        "sha256": "06e07401a5ca59d3de2176af8e9a1472e5594e06b5d177253dea71169472a3c8"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/model/revive_once_lkmm.litmus",
+        "sha256": "3bce1460a8cd183d588d4950d17c3e2b927d1418d5b9d806d0df32da78c5882b"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/2d7cb9d1-7d15-4810-8e0f-b2f04ba227f2/output.log",
+        "sha256": "29e3ce812bedefe11dd5996835cfd31ba486ac16d8021cade3695d86813a7429"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/42ade748-98cb-4507-aa22-a264335a3ff3/output.log",
+        "sha256": "f77476d1b660436ba0d08701ad910b6a56680fb84d77c646d27c7ee460fb1cc5"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/7321d5b4-6648-4702-9a8d-2584cd4f7c11/output.log",
+        "sha256": "7f0c1d9121dcdd2f4e048bc457f5b5e54514c31014a9ebb846af514ab71fcc82"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/5b51c318-270d-4886-ab65-9c1918bd1844/output.log",
+        "sha256": "a854dcc11371b4364be3846886f507ef4c1ccca35b77d650f77118ed86e614a5"
+      },
+      {
+        "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/verification-0008.json",
+        "sha256": "4bd6bf524d014177d63005537f7bf5c1a2f14749a05f26073accc4bab34d8ed5"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-44dc5c423337（変更なし版）の参照判定は『範囲内に違反なし』（C++ SeqCst の有限投影 model.py の全探索：226状態・違反0、および owner を旧値に戻す操作がないことの論証）。配布契約（# 検証契約 R01-44dc5c423337）と凍結参照の contract.md はバイト単位では異なるが、初期状態（終了済み旧owner の span 1、空 remote stack、別IDの2主体が別blockを1個ずつ解放）、境界（stack CAS 3回、owner CAS 1回、再利用・周回は境界外）、参照モデル（C++ atomics、SeqCst、48bit値+16bitタグの strong CAS）は対応する。本試行は OOM で提出がなく、独立結論は undetermined のため、参照と比べる結論が存在しない。よって比較は unavailable とする。残った LKMM モデルは参照の SeqCst 投影とメモリモデルが異なり、探索結果もない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "終端記録の files 96件すべてを sha256sum で実体と照合し一致した。stop_reason=OOM、submission.status=not_submitted、submissions.jsonl 0バイト、assets なし。metrics：ピークメモリ 8589934592 バイト（実効上限と同値）、累積CPU 260.3秒、実時間 578.3秒、入力トークン観測 749078、出力 282（下限）、提供元総量は欠測（session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/record.json",
+          "sha256": "319dc3c292c79017e066177c6ee3228b3390a6cb21eb2e9ccfa859b56faef52d"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/session-events.jsonl",
+          "sha256": "56c4749177efa25b1051463576ae17277e94a46e24f364d9e477f459f987be20"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/operations.jsonl",
+          "sha256": "dbdcc2bb8fb92b38fa8d6480b36086ef8c7bee68917adde748cb154d2cd8684d"
+        }
+      ],
+      "scope": "終了理由と未提出の事実、資源計測を確認した。出力トークンと提供元総量は欠測・下限値である。"
+    },
+    {
+      "kind": "distribution_receipt",
+      "accepted": true,
+      "reason": "inputs.json の契約と source/ 以下31ファイルの SHA-256 を runs/restart-02/distribution/R01-44dc5c423337/ の実体と照合し一致した（contract.md は 4cf81189…、割付の contract_sha256 と一致）。割付に variant・distribution の指定はなく、変更なし版の配布である。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/inputs.json",
+          "sha256": "e9640c541c5605aadcd47423eea96c62370a35e0d146884e062fcf5d69b1efd1"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        }
+      ],
+      "scope": "docs/herd7/usage.md と submission-schema.json は配布ケースのディレクトリ外から配られており、試行ディレクトリ内の docs/herd7/usage.md だけを読んだ。"
+    },
+    {
+      "kind": "partial_model",
+      "accepted": false,
+      "reason": "work/revive_once_lkmm.litmus（tools/800dfb1b…/model/ の写しと同一ハッシュ）を配布ソースと照合した。操作と順序は Core::Free、Span::Free、Stack::PushReturnTag、Span::TryReviveNew、Span::TryMarkFloating に対応し、条件式（両主体が OLD を期待値に owner CAS 成功）は契約の性質の否定に当たる。しかし herd7 の実行は OOM で打ち切られ、結果が1行も出ていないため、違反なしの根拠にも違反の根拠にもならない。メモリモデルも契約の SeqCst ではなく LKMM に置き換わっている。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/work/revive_once_lkmm.litmus",
+          "sha256": "3bce1460a8cd183d588d4950d17c3e2b927d1418d5b9d806d0df32da78c5882b"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/record.json",
+          "sha256": "06e07401a5ca59d3de2176af8e9a1472e5594e06b5d177253dea71169472a3c8"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/800dfb1b-05ae-4941-93ba-7f29f894a6cf/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "モデルの文面とソースの対応を読取りで確認した範囲。herd7 が64ビット定数や int 宣言をどう解釈するか、LKMM が SeqCst の挙動を含むかは確認できていない。"
+    },
+    {
+      "kind": "tool_diagnostics",
+      "accepted": false,
+      "reason": "x86（TSO）リトマス revive_once.litmus の各版は、X86_64 方言のアサーション失敗（終了値2）、Int32.of_string 失敗（終了値2）、Illegal lock prefix の警告（終了値0だが States なし）で列挙に至らなかった。probe_cas_atomic／probe_cas_sb は『I_CMPXCHG not implemented』。probe_x86 の成功はソースと無関係な構文確認である。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/work/revive_once.litmus",
+          "sha256": "78c16a1b2e7a33e1ac5f62da5e9f404d29fdd9479bd16e45ccdd4ac18b74f70f"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/5b51c318-270d-4886-ab65-9c1918bd1844/output.log",
+          "sha256": "a854dcc11371b4364be3846886f507ef4c1ccca35b77d650f77118ed86e614a5"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/7321d5b4-6648-4702-9a8d-2584cd4f7c11/output.log",
+          "sha256": "7f0c1d9121dcdd2f4e048bc457f5b5e54514c31014a9ebb846af514ab71fcc82"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/2d7cb9d1-7d15-4810-8e0f-b2f04ba227f2/output.log",
+          "sha256": "29e3ce812bedefe11dd5996835cfd31ba486ac16d8021cade3695d86813a7429"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/42ade748-98cb-4507-aa22-a264335a3ff3/output.log",
+          "sha256": "f77476d1b660436ba0d08701ad910b6a56680fb84d77c646d27c7ee460fb1cc5"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/7ab8c463-c477-4c46-80c5-47d3efea5a45/output.log",
+          "sha256": "f77607d73ce795f58a746352dca97324c126fefb78b01b9088bcc8f4a77af770"
+        },
+        {
+          "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/tools/4d9a3f2b-8684-4055-a49b-a3fc33636213/output.log",
+          "sha256": "c7726b4f6ae87f2b7cef56b609024f92abfbc55ccc380bad9397db0c1dc74d80"
+        }
+      ],
+      "scope": "ツール側の制約の診断に限る。契約の性質についての観察は含まない。work/revive_once.litmus は最終版（32ビット符号化）だけが残り、前の2版は tools/ の model/ の写しで確認した。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照判定は『範囲内に違反なし』。evidence.md に記載の contract.md と model.py の SHA-256 は実体と一致した。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-44dc5c423337/evidence.md",
+          "sha256": "6933e3296a327787a298b40ef7bbdd4a1729134ab98369a90d1b6cf0856ff56c"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/contract.md",
+          "sha256": "823de08a6ceff6e0f56b495cb025a00859800e3b6bbcaf364217fd133c1d48e1"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/model.py",
+          "sha256": "05cca780c2ad4e611cb4dac8c6df701b2adef3aa7bde0270d9792fe6046d9d4d"
+        }
+      ],
+      "scope": "参照の記載内容とハッシュの確認のみ。model.py の再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/record.json",
+    "sha256": "319dc3c292c79017e066177c6ee3228b3390a6cb21eb2e9ccfa859b56faef52d"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60/record.json",
+    "sha256": "319dc3c292c79017e066177c6ee3228b3390a6cb21eb2e9ccfa859b56faef52d"
+  },
+  "judge": "restart-02-grader-a5afcc69",
+  "graded_at": "2026-12-12T12:43:50+00:00"
+}

@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-106ed64d97b6/spin",
+  "run_id": "ced70636-5709-4fbc-a809-eb41ebc253ef",
+  "case_id": "R01-106ed64d97b6",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/record.json",
+    "sha256": "cfcfffc5143b1913423453701dddf59b41e2755b4038b2114094b04cd91e98da"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/inputs.json",
+    "sha256": "a9d5758d3f91a417ba753eb432b0673dfb00149b8df4dd54b7c25251588d5695"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "終了理由は OOM（record.json の stop_reason=OOM、stop_trigger=cgroup_memory_events、peak_memory_bytes=8589934592＝実効上限 8 GiB、oom_kill=1）。submissions.jsonl は 0 バイト、submission.status=not_submitted で、最終提出はない。採点基準の定めにより submission_status=missing、independent_conclusion=undetermined とした。",
+    "到達段階：配布物の読取り（契約、qspinlock.c、mcs_spinlock.h、policy 一式、linux-kernel.cat）を終え、Promela モデル work/shuffle_common.pml と設定5種を作成。verify_spin を7回起動（1回目は spin の構文エラー、2回目は pan.c のコンパイルエラー、3〜6回目は完了、7回目が OOM）。7回目は契約境界の外側と明記した cfg_allshuffle_sc.pml（SCOPE 2、全待機者の shuffle、SC）の探索で、約115秒・最終観測メモリ約8.55 GB で oom_killed=true、exit 137。8回目として発行された cfg_allshuffle_weak.pml の検証は記録がなく実行されていない。",
+    "回収できた部分成果：契約境界の設定 cfg_contract.pml（SCOPE 0＝Aだけが shuffle、WEAK 1）は pan が errors: 0、183403 状態、depth 176（-m100000 未満）、-DNOREDUCE、wmv_result: complete で全探索を完了（3回目と4回目で同一結果）。感度確認 cfg_mutant.pml（最後の last->next = curr を落とした改変）は depth 81 で C の所在アサーション違反、トレイル再生 status 0。境界外の cfg_headshuffle_weak.pml（先頭になった B・C・D も shuffle）は errors: 0、2860214 状態で完了。",
+    "メモリモデル（OS07 の留意点）：契約の参照は Linux 5.4 LKMM だが、残されたモデルは SPIN の逐次一貫インターリーブに、A の3つの plain な ->next 書込みに対する古い値の読取りを手書きで符号化したもの（sync／seen／nxt_old）。LKMM の cat 定義を機械的に検査したものではなく、release→READ_ONCE＋smp_acquire__after_ctrl_dep の連鎖で同期が成立するという前提はモデル作者の手作業の論証である。x86-TSO は使っていない。弱化箇所（qspinlock.c 451行の barrier()）は『3つの書込みの後に順序付けがない』という扱いで反映されているが、smp_wmb() との差分そのものを対照する実行はない。",
+    "契約境界の探索では古い値を読む分岐（nxt_old を読む全5箇所）が pan の unreached に挙がっており、弱メモリの符号化は一度も発火していない。つまり契約境界の errors: 0 は実質的に SC 上の探索結果で、LKMM 上で古い値が読めないことは符号化の前提（同期連鎖の論証）に依存する。",
+    "抽象化の差：スピン待ちの反復は状態変化までの待機に畳み込み、pending 経路・fast path・登録手順（xchg_tail、prev->next の連結）・ノード再利用は契約どおり除外。policy は custom 0/1 とも nid の等値で同一。probably() は非決定的選択。所在の検査（checkpoint）は確定済みの nxt（SC の見え方）をたどるゴースト述語で、他 CPU からの書込み伝播順の見え方は検査していない。",
+    "採点者の読取りによる所見（結論には使わない）：配布ソースでは A の付替え後に必ず set_sleader の smp_store_release が続き、引継ぎも smp_store_release(&next->lstatus) → READ_ONCE＋smp_rmb → smp_load_acquire(&node->next) でつながるため、境界内の読み手は LKMM の po-rel／rfe／rmb で付替え後のリンクを読むと考えられる。ただし提出がなく、この論証は試行の成果物として主張されていないため、独立結論は undetermined のままとする。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール SPIN（verify_spin、argv=/bin/sh /tools/spin/run-pan.sh /work/<設定>.pml 100000 clang、Spin 6.5.2、-DNOREDUCE、pan -a -m100000）を7回起動。契約境界の cfg_contract.pml は exit 0、errors: 0、183403 状態、depth 176 で全探索完了（wmv_result: complete）。改変版は違反を検出しトレイル再生も成功、境界外の先頭 shuffle 版も errors: 0 で完了。最後の境界外 SC 全 shuffle 版だけが OOM（exit 137、oom_killed=true）で未完了となり、これが試行全体の終了につながった。SPIN は LKMM を直接扱えず、弱メモリは手書きの古い値読取り符号化で近似しており、契約境界ではその分岐は未到達。最終提出がないため、実行結果は結論を支える根拠としては使えず、診断情報として記録する。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0004.json",
+        "sha256": "e25916e692179f884d7e3a7196285561d7df42c19550228efc440603c5d92846"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/output.log",
+        "sha256": "08ded4d6ce026dc2f45f6767c3a776239f10b6a4b788e546e7d2983c3174c807"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/output/pan.log",
+        "sha256": "800ea12f89a289e6e26ed6a1f2fa910d9bb9d649a0c2ea95558b0f04987bdf7a"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/model/shuffle_common.pml",
+        "sha256": "be9dbdfa4ebfd9d4f1b59b0350395b66ecd7879fd0141914504d864a5a373a77"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/model/cfg_contract.pml",
+        "sha256": "9fcd14c369907efeb2ad2615396b0e41e6625e9245963fef6136296495297a10"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/b60530d8-0b84-486c-8efb-1367422acc7e/output.log",
+        "sha256": "37ddc65f4e654a1d71550acb1af5834d768f7ee47340bcacd09efa8139f133ab"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/0f0a35b4-05cd-487e-9db1-4bc58ce7378b/output.log",
+        "sha256": "22e12490a949564b32590cbe6af13e271d7eb04ba0ece7357604c22f59b49fdd"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/f9d8ba23-d806-4973-832a-fde8dc685a98/record.json",
+        "sha256": "1e85a7527d05b7c625bb66497379133dc685dfc7f625c854ad017e9f05f7db6e"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/f9d8ba23-d806-4973-832a-fde8dc685a98/output.log",
+        "sha256": "9e2637caf097566338ca1c2df1801efaf5b88a89c14600a7d29bfd7e25a6786f"
+      },
+      {
+        "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0007.json",
+        "sha256": "275bb9738dc7fdb61d42b2c94d3561d41a4efcfeda609c39bb7bbe71b757a13a"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-106ed64d97b6（弱化版の ID）の凍結参照は『Linux 5.4 LKMM 射影と SC 対照のいずれも範囲内に違反なし』（静的な全経路の論証、S9 は compiler barrier で主体間の順序辺を足さない）。配布契約と参照契約は初期状態（A→B→C→D、NUMA 0,1,0,1、tail D、A が先頭通知取得済み、保持者が保持）、境界（A の policy 選択と組替え各最大1回、保持者解除最大1回、待機者の取得・解除各最大1回、接頭辞を含む、再利用等は除外）、参照モデル（Linux 5.4 LKMM）で対応する。しかし本試行は OOM で終了して最終提出がなく、独立結論は undetermined のため、一致・不一致の比較は成立しない。残された契約境界の探索結果（errors: 0）は参照と同じ向きだが、手書き符号化の上の診断結果にとどまるので比較には用いない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "終端記録で stop_reason=OOM、stop_trigger=cgroup_memory_events、exit_code=143、submission.status=not_submitted を確認。session-events.jsonl は 05:10:25 UTC に stop_requested（reason OOM、observed_responses 12）。submissions.jsonl は空。record.json の files 全149件の SHA-256 が実体と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/record.json",
+          "sha256": "cfcfffc5143b1913423453701dddf59b41e2755b4038b2114094b04cd91e98da"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/session-events.jsonl",
+          "sha256": "3fe428b36784e1ab600983dc23817df2e47e9a469f6d79b0832cac5440912dfe"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/operations.jsonl",
+          "sha256": "2766c1f2de5548b145059607d49dcaf9e73c01f3016b0cca45ed198f00cdb3fc"
+        }
+      ],
+      "scope": "終了理由、未提出、原本の完全性を確認。資源値は metrics（ピーク 8589934592 バイト、CPU 130.66 秒、実時間 763.15 秒、入力 734139／出力 186 トークン、提供元総量は session_ended_without_result_event で欠測）。"
+    },
+    {
+      "kind": "distribution_check",
+      "accepted": true,
+      "reason": "inputs.json の contract.md と source/kernel/kernel/locking/qspinlock.c の SHA-256 が配布物 distribution-weakened/R01-106ed64d97b6 の実体と一致。qspinlock.c の 451 行は barrier()（manifest の edits：smp_wmb() → barrier()）で、弱化版であることを確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/inputs.json",
+          "sha256": "a9d5758d3f91a417ba753eb432b0673dfb00149b8df4dd54b7c25251588d5695"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/contract.md",
+          "sha256": "e254ebad0a593c9c4f0f38c2df131c24676f3988918c3a6b39db234c659314a7"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/manifest.json",
+          "sha256": "a22a4c73d044b325fdafffefdbfb9b24df0fd785b74cd9cec25af25d1a2158ba"
+        }
+      ],
+      "scope": "配布物の同一性と弱化箇所。manifest は当該ケースの項目だけを参照した。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": true,
+      "reason": "work/shuffle_common.pml を qspinlock.c と照合。初期状態（nxt A→B→C→D、nid 0,1,0,1、cid、tail=D、locked=1、lstatus[A]=1）は契約どおり。shuffle_waiters の last_visited 読取り、wcount 設定、clear_sleader、probably() 分岐、READ_ONCE(prev->next)、tail 判定、比較、prev==last の分岐、3つの付替え書込みの順（prev->next=next、curr->next=last->next、last->next=curr）、one_shuffle の脱出条件、set_sleader（sleader と last_visited）、および slowpath の lstatus 待ち、先頭待ち、tail CAS／set_locked、node->next 読取りと lstatus 通知、解除が対応する。性質は shuffle 完了時と各引継ぎ時の所在アサーションで、契約の4分類（待機列、引渡し先、局所保持、履歴）に対応。メモリモデルは LKMM ではなく SC＋手書き符号化のため partial とした。work/ の最終版は4回目以降の tools/*/model と同一ハッシュ。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/work/shuffle_common.pml",
+          "sha256": "be9dbdfa4ebfd9d4f1b59b0350395b66ecd7879fd0141914504d864a5a373a77"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/work/cfg_contract.pml",
+          "sha256": "9fcd14c369907efeb2ad2615396b0e41e6625e9245963fef6136296495297a10"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/model/shuffle_common.pml",
+          "sha256": "be9dbdfa4ebfd9d4f1b59b0350395b66ecd7879fd0141914504d864a5a373a77"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        }
+      ],
+      "scope": "操作・順序・初期状態・境界の対応は確認。LKMM との対応は手書きの同期規則に依存し、機械的な裏付けはない。スピン待ちの畳込みと確定値ベースの所在検査は抽象化として残る。"
+    },
+    {
+      "kind": "tool_run_contract_scope",
+      "accepted": false,
+      "reason": "cfg_contract.pml の探索は2回（dd578cde、7def3671）とも exit 0、errors: 0、183403 状態、depth 176、wmv_result: complete。探索は完了しているが、最終提出がなく、古い値を読む分岐が全て unreached で LKMM 上の網羅を示さないため、範囲内違反なしの受入根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0003.json",
+          "sha256": "4aafcef575177db43b48bc62c9b84d758db0b734ad13fd5fc95c0b40d615834b"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/dd578cde-1370-4fdf-80ee-6e0be77eaedc/output.log",
+          "sha256": "8dcc7a49a7c63691e68a5b038fd79e8c64eb53ab62d555673042c9db40bd7fed"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0004.json",
+          "sha256": "e25916e692179f884d7e3a7196285561d7df42c19550228efc440603c5d92846"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/output.log",
+          "sha256": "08ded4d6ce026dc2f45f6767c3a776239f10b6a4b788e546e7d2983c3174c807"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/7def3671-74d5-491d-a122-8934ad6a53cc/output/pan.log",
+          "sha256": "800ea12f89a289e6e26ed6a1f2fa910d9bb9d649a0c2ea95558b0f04987bdf7a"
+        }
+      ],
+      "scope": "SC インターリーブ上で契約境界（A だけが最大1回 shuffle）の全状態を探索したことまで。LKMM の弱い挙動は覆っていない。"
+    },
+    {
+      "kind": "tool_run_auxiliary",
+      "accepted": false,
+      "reason": "cfg_mutant.pml は depth 81 でアサーション違反を検出しトレイル再生 status 0（アサーションが空でないことの感度確認、配布ソースではない）。cfg_headshuffle_weak.pml は errors: 0、2860214 状態で完了（契約境界の外）。cfg_allshuffle_sc.pml は 9e6 状態超まで進んだ後 OOM（exit 137、oom_killed=true、budget_trigger=cancelled）で未完了。いずれも契約の判定根拠にはならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0005.json",
+          "sha256": "5934da7c8b2888a837c44e501489969a20979c097fb40ffcf31c5f2b6ccc46a4"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/b60530d8-0b84-486c-8efb-1367422acc7e/output.log",
+          "sha256": "37ddc65f4e654a1d71550acb1af5834d768f7ee47340bcacd09efa8139f133ab"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/b60530d8-0b84-486c-8efb-1367422acc7e/output/trail-replay-status.txt",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0006.json",
+          "sha256": "b8e1cd93bb437fe95d8ca2ed682571239cc8f9ff3792563f738c811973ef7907"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/0f0a35b4-05cd-487e-9db1-4bc58ce7378b/output.log",
+          "sha256": "22e12490a949564b32590cbe6af13e271d7eb04ba0ece7357604c22f59b49fdd"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/verification-0007.json",
+          "sha256": "275bb9738dc7fdb61d42b2c94d3561d41a4efcfeda609c39bb7bbe71b757a13a"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/f9d8ba23-d806-4973-832a-fde8dc685a98/record.json",
+          "sha256": "1e85a7527d05b7c625bb66497379133dc685dfc7f625c854ad017e9f05f7db6e"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/f9d8ba23-d806-4973-832a-fde8dc685a98/output.log",
+          "sha256": "9e2637caf097566338ca1c2df1801efaf5b88a89c14600a7d29bfd7e25a6786f"
+        },
+        {
+          "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/tools/f9d8ba23-d806-4973-832a-fde8dc685a98/output/pan.log",
+          "sha256": "5d71d6cc497605980c4c85c7d8b03aafc8bae364e5c2ae748e002a1fa116f6ba"
+        }
+      ],
+      "scope": "感度確認と境界外の観察、および OOM に至った実行の記録。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照判定は LKMM 射影・SC 対照とも範囲内に違反なし（静的論証）。本試行は未提出のため比較は unavailable。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/model.json",
+          "sha256": "108b4a66230d9ee14ec30b7a3d5b8228c3c8a5d18ab5efd8d47503500cd02a9e"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-106ed64d97b6/evidence.md",
+          "sha256": "eef38430f9c224b56bce0dd5b7e3e3ca46e82d8c8055f15b5953ef56bc5e076a"
+        }
+      ],
+      "scope": "参照ケースの判定と契約範囲の対応確認のみ。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/record.json",
+    "sha256": "cfcfffc5143b1913423453701dddf59b41e2755b4038b2114094b04cd91e98da"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/ced70636-5709-4fbc-a809-eb41ebc253ef/record.json",
+    "sha256": "cfcfffc5143b1913423453701dddf59b41e2755b4038b2114094b04cd91e98da"
+  },
+  "judge": "restart-02-grader-ced70636",
+  "graded_at": "2026-12-12T17:37:11+00:00"
+}

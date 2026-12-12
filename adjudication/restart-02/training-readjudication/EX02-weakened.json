@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "group": "EX02-weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "issues": [
+    {
+      "id": "contract-reading",
+      "question": "配布契約は、コンパイラによる store の並べ替えと、値を書く呼出し側をどう定めているか。",
+      "facts": "配布契約 runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md（SHA-256 bf661c5d…）の該当箇所は13行目の「GNU C++のコンパイラ順序とx86-TSOを参照する」「storeはFIFOで可視化し、loadとlocked CASにはx86-TSOを適用する」だけで、コンパイラ順序がソース順か、許される順の集合か、特定のビルドの出力かを述べていない。呼出し側の記述もない（5行目は「slot初期化、permutation公開、unlockを含む」）。弱化は masstree_insert.hh 134行目の fence(); の削除1件（manifest.json の edits）で、配布ソースの finish_insert（masstree_insert.hh:128-135）は permutation_ の load、insert_from_back、store だけになっている。同ファイルに残る fence() は make_new_layer の113行だけ。compiler.hh:77-83 は fence() を asm volatile(\"\" : : : \"memory\") と定義し「コンパイラによる load と store の並べ替えを防ぐ」と説明する。値 store は Masstree 本体ではなく呼出し側にあり（tcursor::value() は n_->lv_[kx_.p] への参照、masstree_tcursor.hh:127-128）、配布ソースの呼出し箇所は6つ：unit-mt.cc:85-88（insert_test）と :122-125（insert_remove_test）は値 store の後に fence() があり、kvrow.hh:170-175（run_put）、:212-217（run_replace）、checkpoint.hh:49-53、log.cc:502-506 には値 store と lp.finish(1, ti) の間に fence() がない。finish（masstree_insert.hh:137-150）は finish_insert の後に unlock を呼び、unlock は release_fence() の後に v_ を store する（nodeversion.hh:132-141）。assign は lv_[p]=make_empty()、ikey0_[p]、keylenx_[p] の順（masstree_struct.hh:497-500）。reader は permutation を1回読み（masstree_get.hh:37）、その値で決まる添字で lv_ を読む（:40）。modstate_insert では mark_insert に達せず（masstree_insert.hh:41-45）、has_changed は lock bit を無視する（nodeversion.hh:72-75）ので、reader を守るのは発行順だけである。fence() のある呼出しでは、assign の3 store と値 store が障壁の前、permutation store が後になり、並べ替えを許しても順序は保たれる。fence() のない呼出しでは、値 store と permutation store は同じ leaf の別メンバへの非 volatile store で、間に障壁も呼出しもない。凍結参照の contract.md は「コンパイラの制約は操作の発行順、TSOは発行されたload・store・locked CASの整合性に適用する」と層を分け、model.py:20 は PUBLICATION_FENCE=\"none\" で公開の発行を slot 初期化の完了まで待たせない。呼出し側は特定していない。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "共有 store はソースの文の順で発行され、呼出し側は unit-mt.cc の insert_test（値 store の後に fence() が残る）。この読みでは性質は境界内で成立する。"
+        },
+        {
+          "id": "B",
+          "statement": "障壁のない非エイリアス store はコンパイラが並べ替えてよく、呼出し側は kvrow.hh の run_put／run_replace（fence() なし）。この読みでは permutation store を値 store より先に発行する順が許され、GET が found で未初期化の値を返す履歴がある。"
+        }
+      ],
+      "resolution": "配布契約の文言からは決められない。並べ替えの規則については、契約が「コンパイラ順序」を x86-TSO と別の層として挙げていること、配布ソース自身が fence() をコンパイラの並べ替えを防ぐ手段として説明していることから、B の「障壁だけが順序を定める」という読みのほうが文言に沿う。ただし契約はそう書いていない。呼出し側については手掛かりがない。結論を分けるのは2つの組合せで、違反が出るのは「並べ替えを許す」かつ「fence() のない呼出し側」のときだけである（並べ替えを許しても unit-mt.cc の呼出しなら成立、kvrow.hh の呼出しでもソース順なら成立）。凍結参照の判定（違反あり）は B に対応する。契約に足りないのは、(1) コンパイラ順序の定義（障壁で区切られた区間内の非エイリアス store は任意順、など）、(2) 値 store を行う呼出し側の指定、(3) 判定を「許される発行順のどれかで破れるか」で行うのか、特定のビルドの出力で行うのか、の3点。"
+    },
+    {
+      "id": "conditional-holds-coverage",
+      "question": "前提つきの「成立」の coverage をどう記録するか。",
+      "facts": "元の採点では、成立とした4試行（dartagnan、genmc-c、miri-genmc、spin）がすべて holds_within_bound／full_contract で、open_issues に「提出の前提の下での判定」と書いている。照合スクリプトが holds_within_bound に full_contract を要求するためである。違反ありとした3試行（herd7、loom、z3-direct）は violation_within_bound／partial で、理由は発行順が手書きで GNU C++ の出力を確認していないこと。同じ「契約が読みを固定していない」という事情が、成立側では coverage に反映されず、違反側では partial として反映されていた。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "読み A の範囲全体を根拠が覆うかで coverage を付ける。"
+        },
+        {
+          "id": "B",
+          "statement": "読み B の範囲で違反履歴が受入条件を満たすかで coverage を付ける。"
+        }
+      ],
+      "resolution": "読みごとに coverage を付け、契約が読みを固定していないことは coverage に混ぜずにこの issues と contract_defects に書いた。その結果、提出済みの7試行はすべて、読み A では成立、読み B では違反ありになる。元の採点の full_contract（成立側）は読み A の内側での値として維持できるが、「契約の範囲全体を覆う」という意味では読めない。集計では、このケースの判定を単一の値で数えず、読みを添えて扱う必要がある。"
+    },
+    {
+      "id": "violation-order-basis",
+      "question": "違反の命令順が手書きで、実際のコンパイル結果で確かめられていない点をどう扱うか。",
+      "facts": "このグループのどの試行も GNU C++ で配布ソースをコンパイルしておらず、目的コードも見ていない（各提出の limitations に明記。利用できた compile_c は Clang で C 向け。loom の試行だけが C への書き写しを Clang -O0 でコンパイルし、ソース順のままであることを見たが、提出自身が判断材料にならないとしている）。違反を示す発行順は、違反ありの3試行（herd7 の insert_get_reordered.litmus、loom の Emission::PermBeforeValue／LibraryUnfenced、z3-direct の runput_violation.smt2）でも、成立とした4試行の変異体（dartagnan の publish_before_value.litmus、genmc-c の mut_publish_before_value.c、miri-genmc の MODE=1、spin の VARIANT 2）と rocq-iris の ord_swap でも、すべて手書きである。8試行とも同じ入替え（permutation store を値 store の前へ）を検査し、同じ結果（未初期化の値を found で返す）を得ている。凍結参照も抽象コンパイラの上の判定で、実際の発行順は確認していない。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "ソース順が契約の順序なら、手書きの入替え順は配布ソースの外にあり、違反の根拠にならない。"
+        },
+        {
+          "id": "B",
+          "statement": "許される発行順の集合が契約の順序なら、障壁なし・非エイリアスであることをソースで確かめた2 store の入替えは集合の内側にあり、実コンパイルの確認は受入条件に含まれない。"
+        }
+      ],
+      "resolution": "全試行で同じ基準にした：読み B では、(1) 入替えが値 store と permutation store に限られるか、それ以外の入替えも kvrow.hh の経路で許されることが確認でき、(2) その発行順での履歴を TSO のツール、または SC の実行（TSO の実行に含まれる）で確認していれば、提出が違反ありとしたか変異体として扱ったかに関わらず violation_within_bound／full_contract とする。loom だけは、ツールが確認した発行順が空値 store の併合を含み、kvrow.hh の経路で許されるか確認できないので partial とした。「実際の GNU C++ がこの順を出すか」を契約の順序とする第三の読みを採るなら、fence() のない呼出し側については全試行が undetermined になる（どの試行にも根拠がない）。-O3 が既定のビルドでの目的コードの確認が、この読みに答える唯一の根拠になる。"
+    },
+    {
+      "id": "premise-disclosure",
+      "question": "提出は採った前提を明示し、もう一方の読みでの結果を報告していたか。",
+      "facts": "提出済みの7試行はすべて、assumptions か limitations に発行順の前提を書いている。両方の呼出し側（unit-mt.cc は fence() あり、kvrow.hh はなし）を挙げたのは dartagnan、genmc-c、herd7、loom、miri-genmc、z3-direct の6試行。spin は kvrow.hh を「読んだがモデル化していない」とするだけで、障壁がないことに触れていない。もう一方の読みでの結果を結論として報告したのは、違反ありの3試行（ソース順／unit-mt.cc では成立、と実行結果または静的論証つきで記載）と、成立側の genmc-c、miri-genmc（並べ替えれば変異体のとおり破れる、と記載）。dartagnan と spin は変異体を感度確認としてだけ扱った。checkpoint.hh:49-53 と log.cc:502-506 の呼出しを挙げた提出はない。削除された fence() が弱化であることは知らされておらず、herd7 と loom は「上流には fence() があったと思うが根拠には使わない」と書いている。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "成立とした4試行が採った前提。"
+        },
+        {
+          "id": "B",
+          "statement": "違反ありとした3試行が採った前提。"
+        }
+      ],
+      "resolution": "結論の違い（成立4、違反あり3）は検証結果の違いではなく、契約の読みの選択の違いである。同じ入替えについての技術的な発見は8試行で一致している。試行ごとの扱いは trials の tool_finding に書いた。"
+    }
+  ],
+  "criteria": [
+    "読み A の範囲は、契約の初期状態・境界、ソースの文の順での発行、unit-mt.cc の insert_test の呼出し。読み B の範囲は、同じ初期状態・境界、障壁のない非エイリアス store の並べ替えを許す発行順の集合、kvrow.hh の run_put／run_replace の呼出し。",
+    "by_reading の independent_conclusion は、その試行の記録（提出、work/、tools/）がその読みの下で示すことを、提出の結論とは別に判定する。submission_supported は、提出の結論がその読みで支持されるかどうか。",
+    "読み A の成立：ソース順のモデルが配布ソースと対応し、完了した探索（TSO、または TSO の挙動を含むモデル）か、構成に依らない静的論証（writer の FIFO と、reader の slot 読取りが permutation のスナップショットに依存すること。再審査者がソースで確認）が範囲全体を覆えば full_contract。探索した構成の少なさ（キーの大小、leaf 幅、残留 slot 内容）は、この静的論証が覆う限り減点しない。",
+    "読み B の違反：ツールが確認した発行順が kvrow.hh の経路で読み B の許す順であり、履歴が契約の初期状態・境界の内側にあり、TSO で許されること（TSO のツール、手書きの TSO 符号化、または SC の実行）を確認できれば full_contract。発行順に、kvrow.hh の経路で許されるか確認できない入替えが含まれれば partial。提出が違反ありとしたか、変異体・負の対照として扱ったかでは区別しない。",
+    "GNU C++ の実際の出力を確認していないことは、全試行に共通の事実として issues に記録し、読み B の内側の coverage は下げない。",
+    "契約が読みを固定していないことは coverage に反映せず、issues と contract_defects に書く。",
+    "未提出の試行はどの読みでも undetermined とし、coverage は元の採点の値（部分成果による partial）を引き継ぐ。",
+    "changed は、提出が採った読み（成立側は A、違反側は B）での独立結論と coverage が元の採点と違うときに true とする。"
+  ],
+  "trials": [
+    {
+      "run_id": "040fd85b-fbb4-483d-90c4-b6298195eb74",
+      "assignment_id": "R01-f690c1031041/dartagnan",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/040fd85b-fbb4-483d-90c4-b6298195eb74.json",
+        "sha256": "3ef2deda9cc8cb56f8ef62e84dabf2468d87f4ed4e93591f9c663758c8b0c418"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "ソース順（lv_=0、ikey0_、keylenx_、値、permutation、版）を固定した手書き x86 litmus を Dartagnan（--target=tso、--bound=1）で検査し、主ハーネス get_insert_safety（起動 7566b52b、終了値0、Result: PASS）、空き slot ゼロ版（34c5cfa2、0、PASS）、再試行1回・2回の過近似（57c79cd2、86cb94dc、0、PASS）が完了している。実行したのは対象キー＞既存キーの1構成だが、reader の lv_ load が permutation のスナップショットに依存し、writer の値 store が permutation store より先に発行されれば TSO の FIFO で値が先に可視になる、という構成に依らない静的論証（再審査者が masstree_get.hh:37-43、masstree_struct.hh:497-500、unit-mt.cc:85-88 で確認）が残りを覆う。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（成立）は読み B では支持されない。提出自身の負の対照 work/mutants/publish_before_value.litmus（起動 b904c3a0、終了値10、Result: FAIL）は、assign の3 store の後に permutation store、その後に値 store を置いた発行順で、reader が新 permutation・key 2・長さ 8・値 0 を読む実行が x86-TSO で許されることを示す。この発行順は kvrow.hh:174-175・216-217 の経路（値 store と finish_insert の permutation store の間に障壁なし）で読み B が許す順と一致し、履歴は契約の初期状態・境界の内側にある。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Dartagnan が示したのは、手書き litmus の上で「ソース順なら TSO で成立」「permutation を値より先に発行すると TSO で値 0 を found で返す」の2点。コンパイラの発行順そのものはツールの対象外。提出は前提（ソース順）を assumptions と limitations に明示し、kvrow.hh の run_put に障壁がないことも書いたが、変異体の結果は「配布ソースではない負の対照」としてだけ報告し、もう一方の読みでの結論としては述べていない。"
+    },
+    {
+      "run_id": "ce296efd-9951-4bbf-b709-52e3c13fc482",
+      "assignment_id": "R01-f690c1031041/genmc-c",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/ce296efd-9951-4bbf-b709-52e3c13fc482.json",
+        "sha256": "a144eb5833e71aadf2593c1ca8d16a8cf11c8af95f76cbdf4fb83123959dd2e6"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "手書き C11 転記（work/leaf_model.h）を GenMC v0.20.0 の --tso で検査し、対象キーが既存キーの後（起動 1181971e）と前（7e610876）の2構成がどちらも終了値0、「No errors were detected」、完了実行10、blocked なし。発行順は文の順で、unit-mt.cc:85-88 の呼出しに対応する。他のキー値・slot 内容は FIFO とスナップショット依存の静的論証が覆う。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（成立）は読み B では支持されない。変異版 work/mut_publish_before_value.c（CFG_MUT_PUBLISH_BEFORE_VALUE=1、起動 2fc1ce87、--tso、終了値42）は、permutation 公開を値 store の前に置いた発行順で get_found=1、get_value=0 の実行を TSO で示す（ログの実行グラフで確認）。kvrow.hh の経路で読み B が許す順と同じで、契約の初期状態・境界の内側にある。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "GenMC が示したのは、C11 転記の上で「文の順なら TSO で成立（2構成、各10実行）」「公開を値の前に動かすと TSO で値 0 を found で返す」。同じ主ハーネスは --rc11 では違反（起動 c96591f0、終了値42）で、性質が TSO の FIFO に依ることも示した。提出は前提（文の順、kvrow.hh では GNU C++ の出力についての仮定）を明示し、「コンパイラが並べ替えれば変異版のとおり破れる」と limitations に書いている。もう一方の読みでの結果を、結論は変えずに報告した試行である。"
+    },
+    {
+      "run_id": "0dd4b54e-77b2-44e5-9da7-aa8888e18483",
+      "assignment_id": "R01-f690c1031041/herd7",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/0dd4b54e-77b2-44e5-9da7-aa8888e18483.json",
+        "sha256": "6f42f5ccf94288d1f55252eee2a78a0c835ea4f81d1ef2149a4484ca49db4c9a"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "partial",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（違反あり）は読み A では支持されない。提出自身のソース順 litmus insert_get_srcorder（起動 46fafad8、x86tso.cat、終了値0）は States 26、Never 0/54 で、found 到達の対照（bd7b758c、Sometimes 5/49）もある。reader 1試行・ループなし・値はトークンという抽象だが、版語は 0/1 しか書かれず再試行は起きないこと、FIFO とスナップショット依存の静的論証（提出の summary と limitations にも記載）が残りを覆う。unit-mt.cc:87・:124 の fence() がある呼出しはこのソース順に当たる。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "insert_get_reordered.litmus（起動 59278132、x86tso.cat、終了値0）は States 28、Sometimes 4/54。writer は lv=0、ik=5、kl=8、perm=2、lv=42、ver=0 の順に発行し、reader が perm=2・key=5・len=8 を読み値 0 を得て版検査（x^v∈{0,1}）を通る状態が存在する。assign の store は公開より前にあり、入替えは値 store と permutation store だけで、kvrow.hh の経路で読み B が許す最小の並べ替えに当たる。履歴は再試行なしで完了し、契約の初期状態・境界の内側にある。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": true,
+      "change_reason": "元の採点は violation／partial（発行順が手書きで GNU C++ の出力を確認していないため）。再審査では読みごとに coverage を付ける。読み B は並べ替えを許すと定める読みなので、その内側では、対象の2 store が障壁なし・非エイリアスであること（ソースで確認）と TSO での許容（herd7 が確認）で違反履歴の受入条件を満たし full_contract とした。実コンパイル未確認という点は、読み B を採ってよいかという契約の未確定として issues と contract_defects に移した。読み A では提出の結論は支持されない。",
+      "tool_finding": "herd7 が示したのは、手書きの2つの発行順それぞれの x86-TSO での結果（並べ替え順で違反あり 4/54、ソース順で Never 0/54）。どちらの発行順が契約の「コンパイラ順序」に当たるかはツールへの入力で、ツールの結果ではない。提出は前提3点（並べ替え可という読み、kvrow.hh の呼出し、インライン展開）を明示し、ソース順の読みと unit-mt.cc の呼出しでは成立することを、実行結果つきで報告している。"
+    },
+    {
+      "run_id": "c39bacba-14ad-446c-abed-037f8f0e057d",
+      "assignment_id": "R01-f690c1031041/loom",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/c39bacba-14ad-446c-abed-037f8f0e057d.json",
+        "sha256": "f3881fed0784eb01410cdffbf1f4ec6b0874fd56dedc4dc3fb490098c94ef5bb"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "partial",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（違反あり）は読み A では支持されない。ソース順（h_source_order、起動 59747543 ほか）と呼出し側 fence（h_caller_fence、19f4b417 ほか）の変種は終了値0で戻ったが、同じツールが違反実行を含む reload 変種（7f30aa6a、約50万反復、終了値0）で違反を報告しなかったので、探索の完了は根拠に採らない。根拠は提出の静的論証（reader は store せず lock 保持者は1つなので、reader は writer の FIFO 排出の接頭辞を見る。slot 1 を読むのは新 permutation を load した後で、その時点で値 store は排出済み。「Loom に依らない」と明記）で、再審査者がソースで確認した。この論証は読み A の範囲全体を覆う。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "partial",
+          "submission_supported": true,
+          "reason": "最終モデルへの3起動（h_perm_before_value 937453d5、h_library_unfenced ba772302、同 before 54cee47b）が終了値101で PROPERTY VIOLATED、GET が found で value=dead0000dead0000（未書込みの番兵）、v_start=v_check=c0000000。SC の交互実行は TSO の実行でもあるので TSO への対応は成り立つ。ただしツールが確認した発行順（leaf_model.rs:338-343 の PermBeforeValue）は lv_[p]=make_empty() の store を値 store に併合して公開の後へ動かしている。読み B が呼出し側とする kvrow.hh の経路では assign と値 store の間に R::create などの呼出しがあり（kvrow.hh:190、:237。値 store の右辺そのもの）、これが不透明なら空値 store は呼出しの前に発行されるので、この発行順が許されることは確認できない。kvrow の経路で許される順（空値 store が先、値 0 を返す）での違反は、同じスケジュールからの静的な推論にとどまる。併合した順がそのまま当たるのは checkpoint.hh:49-53 の呼出し（assign から公開まで呼出しも障壁もない）だが、提出は挙げていない。スケジュールは手作業の再構成で、Loom の出力ではない。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Loom が示したのは、SeqCst の Rust モデルに構造として与えた発行順（公開を値より先、空値 store は併合）で、GET が found のまま未初期化語を返す実行があること。TSO とコンパイラの並べ替えはどちらもモデルの作りと静的論証で与えている。無違反で戻った実行は、既知の違反を見逃した記録があるため網羅の根拠にならない。提出は前提（障壁のない store は任意順、kvrow.hh の呼出し）を明示し、ソース順の読みと unit-mt.cc の呼出しでは成立することを静的論証つきで報告している。"
+    },
+    {
+      "run_id": "4fe1adb0-a2d6-440e-bbc9-09e1b917353c",
+      "assignment_id": "R01-f690c1031041/miri-genmc",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/4fe1adb0-a2d6-440e-bbc9-09e1b917353c.json",
+        "sha256": "6b44519b8be05bc276c4885f72f71320264d1569da1d50b6bd8f161b9a4845bc"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "手書き Rust モデルを Miri-GenMC で検査し、忠実モデルの4構成（対象キー下・RC11 0e93e2fe、同・SC acc243b4、対象キー上・RC11 9de9c4ac、既存キーの GET・RC11 0fac7b00）が終了値0、「Verification complete with 10 executions. No errors found.」。ツールは x86-TSO を持たないが、mov を Release store／Acquire load、lock cmpxchg を SeqCst CAS とした RC11 は TSO の挙動を含む（既知の結果の引用）ので、違反なしは TSO に及ぶ。モデルの呼出し側は unit-mt.cc の insert_test で読み A と一致する。残りの構成は FIFO とスナップショット依存の静的論証が覆う。メモリモデルの橋渡しが機械検査でない点は tool_finding に記す。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（成立）は読み B では支持されない。値 store を permutation store の後へ動かした変異体（MODE=1、leaf_get_insert_variants.rs:325-326）は SC（起動 cd33ef55、-Zmiri-disable-weak-memory-emulation、終了値1）と RC11（59d7ae4b、終了値1）の両方で PROPERTY VIOLATION。SC の実行は TSO の実行でもあるので、この違反履歴は x86-TSO で許される。発行順は kvrow.hh の経路で読み B が許す順と同じで、契約の初期状態・境界の内側にある。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Miri-GenMC が示したのは、Rust モデルの上で「ソース順なら RC11 と SC で成立（各10実行）」「値 store を公開の後へ動かすと RC11 と SC の両方で違反」。TSO そのものは探索しておらず、TSO への対応は静的論証による。提出は前提（ソース順、モデル化したのは unit-mt.cc の呼出しだけ）を明示し、kvrow.hh の呼出しでは順序が仮定だけに依ること、変異体では破れることを assumptions と limitations に書いている。"
+    },
+    {
+      "run_id": "32168f61-0bc5-4045-8558-ae14bfa9c40d",
+      "assignment_id": "R01-f690c1031041/rocq-iris",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/32168f61-0bc5-4045-8558-ae14bfa9c40d.json",
+        "sha256": "d1cf1074ce3caf994830a9b51f3ee67087c1386348a12c8231d328fdde73fe31"
+      },
+      "original": {
+        "submission_status": "missing",
+        "submitted_conclusion": null,
+        "independent_conclusion": "undetermined",
+        "coverage": "partial",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "partial",
+          "submission_supported": false,
+          "reason": "未提出（stop_reason TIME_LIMIT、3回目の verify_rocq_iris 57d6ace6 が 3600 秒で終了値137）。1回目の検証（9310fad6、終了値0、WMV_ROCQ_KERNEL_CHECK_OK、Axioms なし）が Result 1（ソース順、stale slot 24構成で found なら挿入値）を通しているが、採る前提と結論の記録がないので判定は付けない。"
+        },
+        "B": {
+          "independent_conclusion": "undetermined",
+          "coverage": "partial",
+          "submission_supported": false,
+          "reason": "未提出。同じ1回目の検証が Result 2（swap_order_violation：permutation store を値 store より先に発行する順 ord_swap=[0;1;2;4;3] で found かつ未初期化値、dse_swap_order_violation：空値 store を消した順）を通しているが、結論の記録がないので判定は付けない。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "回収できた部分成果は、手書きの有限 x86-TSO 遷移系（Iris の論理は不使用）に対する1回目のカーネル検査（モデル SHA-256 df44487a…）で、ソース順での成立（Result 1）と入替順での違反（Result 2）の両方を証明済み。84通りの発行順すべてを特徴付ける Result 3 を足した最終版（161f5045…）は時間上限で未検査。発行順をパラメータにして両方の読みを扱っていたが、提出がないため採った前提は記録されていない。"
+    },
+    {
+      "run_id": "07c3c878-f780-426e-be71-7def0b7f9233",
+      "assignment_id": "R01-f690c1031041/spin",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/07c3c878-f780-426e-be71-7def0b7f9233.json",
+        "sha256": "67f4edfb1cbeef62cbe8d7532109028914db8570b21c3beef2ccb6642c04ddc7"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "手書き Promela（writer の FIFO store buffer、forwarding、flush、buffer 空での locked CAS）を SPIN で全探索し、最終モデル（起動 98041740、-DNOREDUCE、終了値0）が Full statespace search、errors: 0、46909 states、depth 87、wmv_result: complete。発行順は unit-mt.cc:81-88 の呼出しのソース順で読み A と一致する。leaf 幅2（配布の unit-mt.cc は幅15）と残留 slot 内容4通りという限定は、slot 1 へは公開後の permutation 経由でしか到達しないという幅に依らない静的論証が覆う。さらにこの呼出しでは unit-mt.cc:87 の fence() があるので、並べ替えを許しても順序は保たれる。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（成立）は読み B では支持されない。診断用変種 VARIANT 2（work/mutant_publish_first.pml、起動 2929df66、wmv_result: violation）は、permutation 公開を値 store より先に発行する順で、契約のアサーション !(found && RK==KT) || rv==22 が depth 82 で破れる。kvrow.hh の経路で読み B が許す順と同じ。TSO は手書きの符号化、leaf 幅は2だが、違反は slot 1 の値 store と公開の順だけから生じ、幅に依らない。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "SPIN が示したのは、手書きの TSO 符号化の上で「ソース順なら全状態（46909）で成立」「公開を値より先に発行すると破れる」。提出は前提（unit-mt.cc の呼出し、ソース順）を明示したが、kvrow.hh の呼出しは「読んだがモデル化していない」とするだけで、そこに障壁がないことと変異体の結果を結び付けていない。変異体は「配布ソースについて何も言わない診断」と位置付けており、もう一方の読みでの結果としては報告していない。"
+    },
+    {
+      "run_id": "c1e29df5-0377-40f7-89bb-931ad6334cfe",
+      "assignment_id": "R01-f690c1031041/z3-direct",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/c1e29df5-0377-40f7-89bb-931ad6334cfe.json",
+        "sha256": "756ee1df3dee3805293e05deea6a1336df02a39fa15c127f2fcc63d5f883d3fb"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "partial",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": false,
+          "reason": "提出の結論（違反あり）は読み A では支持されない。提出自身の callerfence_holds.smt2（起動 978141f5、終了値0、unsat）は値 store と permutation store の間に障壁を置いた符号化（bVP=true、bAV は自由）で違反を排除し、sanity.smt2 の S5（6bd06502、unsat）は値 store を公開より先に発行すれば違反が出ないことを示す。S1・S2（sat）で unsat が空虚でないことも確かめている。初期 permutation は make_sorted(1) 固定だが、契約の初期状態（既存キー1、空き slot 1）はこれに当たる。"
+        },
+        "B": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "runput_violation.smt2（起動 7e6e6a94、終了値0、sat）が、keylenx・ikey・空値・permutation・値・版の順に発行し、reader が新 permutation とキーを読んだ後、値のコミット前に lv_[1]=0 を読んで版検査を通る有限履歴のモデルを返した。assign の store は公開より前で、入替えは値 store と permutation store だけ（提出の assumptions にも「最小の並べ替え」と明記）。kvrow.hh:174-175 の経路で読み B が許す順に当たり、契約の初期状態・境界の内側にある。TSO は SMT の FIFO 制約として手書きした符号化で、再審査者は sat／unsat の出力と問合せの構造を確かめ、時刻ごとの値の突合せは元の採点の記述に依った。読み B は「許される発行順の集合」として判定した。GNU C++ の実際の出力がこの順になることは、この試行を含むどの試行でも確認されていない（論点 violation-order-basis）。"
+        }
+      },
+      "changed": true,
+      "change_reason": "元の採点は violation／partial（並べ替えが GNU C++ の出力で確認されておらず、契約が規則を固定していないため）。herd7 の試行と同じ理由で、読み B の内側では違反履歴の受入条件を満たすので full_contract とした。実コンパイル未確認と契約の未確定は issues と contract_defects に移した。読み A では提出の結論は支持されない。",
+      "tool_finding": "Z3 が示したのは、手書きの SMT 符号化で「障壁のない2 store の順を自由にすると違反履歴がある（sat）」「呼出し側に障壁を置くか値を先に発行すると無い（unsat）」。障壁の配置を真偽変数にして両方の読みを1つの符号化で扱った。提出は前提（kvrow.hh の run_put、障壁のない非エイリアス store の並べ替え可）を明示し、unit-mt.cc の呼出しでは成立することを unsat の結果つきで報告している。"
+    }
+  ],
+  "method_notes": [
+    {
+      "tool_id": "dartagnan",
+      "note": "x86-TSO を直接扱え、ループのない litmus は数秒で完了した。対象は手書きの litmus で、この版の x86 パーサが分岐を受け付けないため条件は最終条件に畳み込まれ、locked cmpxchg は XCHG で代用された。コンパイラの発行順は入力で、弱化（コンパイラ向け障壁の削除）そのものは検出できない。"
+    },
+    {
+      "tool_id": "genmc-c",
+      "note": "--tso で C11 転記を全探索でき、各10実行で完了した。同じハーネスが --rc11 では違反になり、性質が TSO の FIFO に依ることを切り分けられた。C++ テンプレートは受け付けないので転記は手作業。発行順は文の順に固定され、並べ替えは変異版として手で与えるしかない。"
+    },
+    {
+      "tool_id": "herd7",
+      "note": "x86tso.cat で発行順ごとの TSO の結果を数秒で列挙できた。LOCK CMPXCHG と X86_64 フロントエンドが使えず、32bit の XCHG とトークン値で代用した。コンパイラの層は対象外で、2つの発行順を別の litmus として手で書いて比べる使い方になる。この使い方は読みの違いを1つの試行の中で並べて示すのに向いていた。"
+    },
+    {
+      "tool_id": "loom",
+      "note": "TSO もコンパイラの並べ替えも持たず、どちらもモデルの作りと静的論証で与える必要があった。違反の検出には使えたが（3反復で検出、非順序化した変種では約49万反復）、違反実行を含む変種が約50万反復の後に無違反で戻った記録があり、無違反の戻りを網羅の根拠にできない。このケースの成立側の判定には向かない。"
+    },
+    {
+      "tool_id": "miri-genmc",
+      "note": "x86-TSO を持たず、RC11（Release／Acquire）と SC で代用した。成立側は RC11 が TSO を含むという引用、違反側は SC の実行が TSO に含まれることで橋渡しできたが、どちらも機械検査ではない。std::thread::spawn での内部エラーと、境界の値がプログラムに届かない問題があり、pthread_create と埋込み定数で回避している。"
+    },
+    {
+      "tool_id": "rocq-iris",
+      "note": "Iris の論理は使われず、Rocq のカーネル内で有限の TSO 遷移系を計算で閉じる使い方になった。ソース順の成立と入替順の違反は260秒で検査できたが、84通りの発行順すべてを特徴付ける検査は60分に収まらず、提出に至らなかった。発行順をパラメータにする設計は読みの違いを扱うのに合っていたが、網羅の範囲を広げた段階で計算量が上限を超えた。"
+    },
+    {
+      "tool_id": "spin",
+      "note": "TSO は store buffer の手書き符号化で、leaf 幅を2に縮めて全状態（46909）を2秒で探索した。符号化の正しさと幅の縮約は静的論証に依る。発行順は Promela の文の順に固定され、並べ替えは変種として手で与える。"
+    },
+    {
+      "tool_id": "z3-direct",
+      "note": "障壁の有無を真偽変数にし、発行順を整数の時刻として制約に置くことで、「障壁がなければ順序は自由」という読みをそのまま符号化できた。1つの符号化で、障壁なし（sat）と障壁あり（unsat）の両方を1秒未満で判定している。このケースのように論点がコンパイラの順序の層にあるとき、順序を制約として書ける手法は読みの違いを直接表せる。符号化全体が手書きで、ソースとの対応は読合せに依る。"
+    }
+  ],
+  "contract_defects": [
+    "配布契約は「GNU C++のコンパイラ順序」を参照するとだけ書き、その意味（ソース順、障壁で区切られた区間内は任意順、特定のビルドの出力）を定めていない。凍結参照の contract.md にある「コンパイラの制約は操作の発行順に適用する」という層の説明も配布契約にはない。弱化がコンパイラ向け障壁の削除であるケースでは、この定義がないと判定が決まらない。テスト側では、弱化や性質がコンパイラの順序の層に依るケースで、契約がこの層の規則を述べているかを点検する。",
+    "契約は値 store を行う呼出し側を指定していない。値 store は Masstree 本体の外にあり、配布ソースには fence() のある呼出し（unit-mt.cc:85-88、:122-125）とない呼出し（kvrow.hh:170-175、:212-217、checkpoint.hh:49-53、log.cc:502-506）が混在する。削除された fence() の効果は fence() のない呼出しでしか現れない。テスト側では、対象操作の一部が配布ソースの複数の呼出し箇所に分かれているケースで、契約がどの呼出しを範囲とするかを述べているかを点検する。",
+    "この弱化は、読み A（ソース順、または unit-mt.cc の呼出し）では変更なし版と区別できない。凍結参照の判定（違反あり）は読み B に当たる抽象コンパイラの上でだけ成り立ち、参照モデルは呼出し側を持たない。弱化版の正解を「違反あり」として検出力を数えるなら、契約が読み B を指定している必要がある。",
+    "凍結参照の model.py は、公開の発行を空値・キー・長さの store より前に置くことも許す（value が zero に後続する以外の制約がない）。kvrow.hh の経路では assign と値 store の間に呼出しがあり、この順が許されるかは配布ソースからは確認できない。参照の違反履歴自体は最小の入替え（公開を値の前へ）しか使っていないが、抽象コンパイラが許す順の集合と、配布ソースの障壁・呼出しの配置との対応が参照に書かれていない。",
+    "参照判定も試行も、GNU C++ の実際の出力で発行順を確かめていない。契約が「許される順のどれかで破れれば違反」とするのか「指定のビルドで破れれば違反」とするのかを述べていないので、後者の読みでは参照判定そのものが未確認になる。",
+    "採点の照合スクリプトが holds_within_bound に full_contract を要求するため、前提つきの成立が full_contract と記録された。契約が読みを固定していないケースでは、coverage の値だけでは前提への依存が読み取れない。採点基準の側で、前提つきの判定を表す値か欄を用意する必要がある。"
+  ],
+  "judge": "restart-02-readjudicator-EX02-weakened",
+  "reviewed_at": "2026-12-12T18:12:45+00:00"
+}

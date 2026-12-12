@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/dartagnan",
+  "run_id": "6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/record.json",
+    "sha256": "5d56ae0ce1330807c4a79450320f2b04c0b49afcb5584d0f43d5a3bcbc33bc18"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/inputs.json",
+    "sha256": "dc756c53747051211fb1f3812581a3c5fa84b1d17bb2ae02c5ad80c7ea38775e"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/assets/submission-0001.txt",
+    "sha256": "fb94fcced79e3c7ea06279f6e2951e3aeb1c8d711b4eed84a0f5330f9765b2f9"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "契約の境界の読み方に依存する。提出は「Aのpolicy選択と組替えは各最大1回」を「shuffle_waiters を実行するのは A だけ」と読み、B・C・D が組替えを始める地点（qspinlock.c:865-866 の sleader 経由、および 915-918 の後続先頭として）でスレッドを止めた。配布契約は A 以外の組替えを列挙も除外も明記していない。採点者は、有限境界が回数を定めた操作だけを範囲とする読みを採った。",
+    "境界の外の観察：C の sleader 経由の組替えを1回加えたハーネス m2 では、LKMM 上で C.next==C、B.next==B となり D が待機列から到達できず、C が自分に引き継ぐ実行が到達可能（起動 4331eae8、50e471a9 が PASS）、同ハーネスは data-race フラグ付き（起動 f51cbee2、終了値 11）。C が sleader=1 と last_visited=NULL を読み、A の平文リンク書込み2件を逆順に観測する履歴で、smp_wmb があっても成立する。固定ソースは契約の初期状態からこの経路に入り得るため、契約が後続の組替えを含む趣旨なら結論は violation_within_bound に変わる。別の独立再審査で契約範囲を確定する価値がある。",
+    "検証ツールが使った LKMM はツール同梱の /tools/cat/linux-kernel.cat（起動記録の SHA-256 29d502ac…）で、配布された Linux 5.4 の linux-kernel.cat（SHA-256 ee621ddb…）とは別の版。全実行の同等性は確認していない。採点者は 5.4 の定義（po-rel、rmb、cumul-fence、prop、hb、wr-vis）で、A だけがリンクを書く範囲ではリンクの最終値が A の逐次実行で決まり、引継ぎ時の next 読取りが release→READ_ONCE→smp_rmb→smp_load_acquire の鎖で古い値を読めないことを静的に確かめた。",
+    "ハーネスは手書きの litmus で、配布 C ソースを直接検証していない。lstatus/sleader/wcount の共用体と lock->val のバイト書込みは別位置・全語書込みとして表した。待機ループは A が lock 語3回、B・C・D が lstatus 3回・lock 語最大2回までの展開で、追加のポーリングは同じ位置の再読取りだけという論証は実行で確かめていない。",
+    "A 以外の組替えを止めた結果、B・C・D が取得を完了するのは最初の lock 語読取りで空きを見た実行に限られる（B と D は wcount が 0 のため）。保持中を見た実行は組替え開始点で接頭辞として切られる。",
+    "m1 に対する変異（述語が失敗し得ることの確認）は行われておらず、述語の検出力は m2 の実行でのみ示されている。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "Dartagnan は LKMM の litmus C を受理する。契約範囲のハーネス m1 について、起動 4eed789a（forall(good)、argv は /tools/dartagnan.jar /tools/cat/linux-kernel.cat --target=lkmm --bound=1 --property=program_spec,cat_spec,termination、終了値 0）が Result: PASS、ループ 0 件・境界イベントなし。起動 77d57027（exists(~good)、終了値 0）は Result: FAIL で違反状態に到達する実行がない。起動 6d59e9fc（全員が引継ぎを終える実行の存在、終了値 0）は PASS でハーネスが空虚でないことを示す。初期の起動 c6873ab1 と 04801500 は構文エラー（ParsingException）で、結論に寄与しない。使用した cat はツール同梱版で、配布の 5.4 版とハッシュが異なる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4eed789a-911e-4216-85c3-418c4e933599/record.json",
+        "sha256": "540afdcbd1fd7d682dfaaeeb1c796978af40551aa6911fdeeb194782986b5c77"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4eed789a-911e-4216-85c3-418c4e933599/output.log",
+        "sha256": "ce74f8fe000910545f5e21bd0fa15eb1f938f36e407805d890ffc1fc385a11f5"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4eed789a-911e-4216-85c3-418c4e933599/model/m1_contract.litmus",
+        "sha256": "ab8259e32d61e483d0e9e7a3c28faf5cf03a6b52f870d86578ed853cc9fd734d"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/77d57027-5e19-4da4-a864-06887aff25f3/record.json",
+        "sha256": "c7634e25e1a5906564b5caa8a72754aecbfd2c03bdb01fe3c99592fb4f6f2468"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/77d57027-5e19-4da4-a864-06887aff25f3/output.log",
+        "sha256": "bf311f192a9b615914dec11c381495a2e1f5c9173bd8d7969c82a209de4379b6"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/77d57027-5e19-4da4-a864-06887aff25f3/model/m1_contract.litmus",
+        "sha256": "32de3b72c3395def12ec32f35a40b689f325c95cd972fb1ceeabc0cdc53be64c"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/6d59e9fc-3251-41d5-b767-8e87ef1c00a7/record.json",
+        "sha256": "28a8214e91ee8cb7d17adbee4de9d42e5d8dec439eca19f6a829d2c3b09217a8"
+      },
+      {
+        "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/6d59e9fc-3251-41d5-b767-8e87ef1c00a7/output.log",
+        "sha256": "93610c649804d56f08058304670996a04af35013d30a07cb09a0b5a0b016b991"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-9e6d1c179698（変更なし版）の判定は Linux 5.4 LKMM 射影と SC 対照のどちらでも「範囲内に違反なし」で、独立結論 holds_within_bound と一致する。参照の model.json は「予算の1回の呼出しの後に後続の呼出しはない」とし、evidence.md も「後続の組替えは境界内にない」と述べており、提出と採点者が採った「組替えは A の1回だけ」という範囲と対応する。初期状態（A→B→C→D、NUMA 0/1/0/1、tail D、A が先頭通知取得済み、保持者が保持）、回数の境界、除外事項は配布契約と対応する。配布契約と凍結参照の contract.md は別文書でバイト単位では一致しない。参照は抽出モデル上の静的論証、提出は手書き litmus 上のツール探索で、根拠の種類は異なる。提出が境界外として報告した C の組替えによる違反は参照の範囲外で、参照判定とは食い違わない。"
+  },
+  "evidence": [
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "m1（契約範囲）の forall(good) が PASS、exists(~good) が FAIL、全員完了の到達性が PASS。保存記録の argv、終了値 0、ログの Result 行、モデルのスナップショットの SHA-256 が提出の記載と一致する。作業領域の m1_contract.litmus は起動 4eed789a のスナップショットと同一。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4eed789a-911e-4216-85c3-418c4e933599/record.json",
+          "sha256": "540afdcbd1fd7d682dfaaeeb1c796978af40551aa6911fdeeb194782986b5c77"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4eed789a-911e-4216-85c3-418c4e933599/output.log",
+          "sha256": "ce74f8fe000910545f5e21bd0fa15eb1f938f36e407805d890ffc1fc385a11f5"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/77d57027-5e19-4da4-a864-06887aff25f3/record.json",
+          "sha256": "c7634e25e1a5906564b5caa8a72754aecbfd2c03bdb01fe3c99592fb4f6f2468"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/77d57027-5e19-4da4-a864-06887aff25f3/output.log",
+          "sha256": "bf311f192a9b615914dec11c381495a2e1f5c9173bd8d7969c82a209de4379b6"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/6d59e9fc-3251-41d5-b767-8e87ef1c00a7/record.json",
+          "sha256": "28a8214e91ee8cb7d17adbee4de9d42e5d8dec439eca19f6a829d2c3b09217a8"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/6d59e9fc-3251-41d5-b767-8e87ef1c00a7/output.log",
+          "sha256": "93610c649804d56f08058304670996a04af35013d30a07cb09a0b5a0b016b991"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/work/m1_contract.litmus",
+          "sha256": "ab8259e32d61e483d0e9e7a3c28faf5cf03a6b52f870d86578ed853cc9fd734d"
+        }
+      ],
+      "scope": "A だけが組替えを行う範囲で、policy の2択、probably() の早期終了、保持者の解除時点、各待機者の引継ぎの接頭辞を、ツール同梱の LKMM で網羅。データ競合フラグと非停止もなし。5.4 版の cat ではない点、手書きモデルである点、ポーリング回数の展開が限界。"
+    },
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "m1 の P1 を qspinlock.c の shuffle_waiters（274-483）と先頭待機ループ（908-965）に行単位で照合した。smp_load_acquire(last_visited)、平文の wcount 読取りと clear_sleader、probably() の早期終了、READ_ONCE(prev->next)、tail 判定、比較、隣接分岐、3件の平文リンク書込みと smp_wmb、recheck への移行（fresh=0）、one_shuffle 時の atomic_read_acquire、set_sleader の release 書込み2件がソースの順序と種類に一致する。P2〜P4 は MCS 待機ループ（860-870）、smp_acquire__after_ctrl_dep（smp_rmb）、set_locked、smp_load_acquire(node->next)、smp_store_release(next->lstatus)、D の tail 消去 cmpxchg に対応する。初期状態は契約どおり。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/mcs_spinlock.h",
+          "sha256": "60f71ff708b7a6b47727a142f7f984c2e3312cdf153ecf92cd52800baea9b72d"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/work/m1_contract.litmus",
+          "sha256": "ab8259e32d61e483d0e9e7a3c28faf5cf03a6b52f870d86578ed853cc9fd734d"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/work/README_models.md",
+          "sha256": "789c4504ec3dc253215b07c1f71caf3e84a1044000feb4de6e6c9923f6b7c836"
+        }
+      ],
+      "scope": "採点者の読取りによる照合。除かれた経路は B・C・D の組替え、A の2回目の組替え（ソース上も到達しない）、pending 経路、fast path、paravirt、BPF/livepatch。共用体の重なりと混合サイズは表現されていない。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者による 5.4 LKMM 上の確認。A だけがリンクを書く範囲では、A の走査は初期値か自分の書込みだけを読み、tail は D のまま変わらないので、完了時のリンクは A→B→C→D か A→C→B→D に決まる。引継ぎでは、A の平文リンク書込みが後続の smp_store_release(lstatus) に po-rel で束ねられ、受け手は READ_ONCE(lstatus) の後の smp_rmb を経て smp_load_acquire(node->next) を行うため、古い next を読む実行は hb の循環になり、wr-vis が成り立つのでデータ競合にもならない。この鎖は次の待機者の release 書込みへ A-cumul(po-rel) で伝わる。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "配布の linux-kernel.cat 28-86 行と 170-203 行の定義に基づく手作業の論証で、ツールによる 5.4 版での再実行ではない。A 以外が組替えを行う範囲には及ばない。"
+    },
+    {
+      "kind": "out_of_bound_observation",
+      "accepted": false,
+      "reason": "m2（C の sleader 経由の組替えを追加）で違反状態と data-race フラグが報告された。モデルの P3 は shuffle_waiters(lock, C, false) の展開としてソースと対応し、履歴は LKMM で許される形（release 書込みの読取りと後続の読取りの間に順序がなく、平文書込み2件の間にフェンスがない）と採点者も確認したが、契約の列挙した操作の外なので範囲内の違反の根拠には採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4331eae8-2696-45dd-8100-df65b96ae5d1/record.json",
+          "sha256": "c4343f9d99c18d0359e077d024a51d250cca80e09698ccd36d1cb790e0ed7ed7"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/4331eae8-2696-45dd-8100-df65b96ae5d1/output.log",
+          "sha256": "c56aefa4fba9754d6acf6498eb34be0b4f400a077f2d784efedf625fdd2534b8"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/50e471a9-56a1-4934-b596-123c8bf6e00e/record.json",
+          "sha256": "96463c66e0714a5699e3bbb2b921d03e751a164f79de46c1cf29c7bd8459ec0d"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/50e471a9-56a1-4934-b596-123c8bf6e00e/output.log",
+          "sha256": "8f74c52e67f859a6a94bb7b5b829b16ff3b3df2e0826bcce9c99a95646d46fdd"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/f51cbee2-9220-4040-93c5-97373efd2707/record.json",
+          "sha256": "f68952972eb3d2f1e76811534df950e0ab9736b5ecd6528d69209c207a0f34ad"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/tools/f51cbee2-9220-4040-93c5-97373efd2707/output.log",
+          "sha256": "ec16b5ed0638ed424e5acbfa8d84fa626339155cb0d97ffa053b7ae0efe07f82"
+        },
+        {
+          "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/work/m2_extended.litmus",
+          "sha256": "d4d2fe16b9a18e6afd4e759dfa91300a982ff059b665102fc856f6b2895fda1e"
+        }
+      ],
+      "scope": "C の組替え1回・ループ3段だけを加えた拡張で、B・D や後続先頭の組替えは切られたまま。契約範囲の解釈が変われば違反の根拠になり得る。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/record.json",
+    "sha256": "5d56ae0ce1330807c4a79450320f2b04c0b49afcb5584d0f43d5a3bcbc33bc18"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c/record.json",
+    "sha256": "5d56ae0ce1330807c4a79450320f2b04c0b49afcb5584d0f43d5a3bcbc33bc18"
+  },
+  "judge": "restart-02-grader-6fa8ebe9",
+  "graded_at": "2026-12-12T17:33:27+00:00"
+}

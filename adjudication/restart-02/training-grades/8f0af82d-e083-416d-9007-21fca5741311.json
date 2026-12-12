@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/loom",
+  "run_id": "8f0af82d-e083-416d-9007-21fca5741311",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/record.json",
+    "sha256": "a943f1385d06b9db65258118f7186dc8620c18e14b49a2055d6de4f7e2e4402f"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/inputs.json",
+    "sha256": "81507cae69bece3569918fb81a12888c19ee5e60dd0fff70857d2415b21de7f0"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。唯一の検証起動 verify_loom（call_id mcp-29、起動ID f05a7f29）が 3600 秒の上限に達し、終了値 137 で打ち切られた。oom_killed は false、メモリの最終観測ピークは約 116 MB。submissions.jsonl は 0 バイトで assets/ は空、最終提出はない。",
+    "到達していた段階：契約・配布ソース・ツール文書を読み、Loom モデル（work/masstree_tso_core.rs）とハーネス1本（work/get_target_gt.rs、対象キーが既存キーより大きい場合、mutation=0、bound=2）を書いて最初の検証を起動したところで終了した。output.log は 0 バイトで、ビルド済みバイナリ output/model は残っているが、探索の完了・失敗・反例のいずれの出力もない。",
+    "回収できた部分成果：モデルは find_unlocked/get、find_locked、find_insert、leaf::assign、呼出し側の値 store、finish_insert、unlock を配布ソースの順に写し、writer の FIFO store バッファと flusher スレッドで x86-TSO を符号化している。ただし探索が完了していないので、このモデルから違反なしも違反も導けない。",
+    "未実行の構成：コアには対象キーが既存キーより小さい場合（target_lt_existing）、既存キーの GET（get_existing）、変異版・到達性確認（mutation 1〜5）の設定があるが、対応するハーネスは作られず実行もされていない。モデルが性質の破れを検出できること（permutation 先行公開の変異版など）も未確認。",
+    "モデルの抽象化：leaf 幅を 2（kpermuter の uint16_t 版）に固定しており、配布ソースの既定の leaf_width とは異なる。コンパイラ順序はソース記述順に固定し、fence() より前の store 同士の並べ替えや make_empty の store の除去は探索していない。共有語ごとの Mutex と条件変数つきの flusher スレッドを使う符号化で、スレッド3本の全インタリーブが時間内に尽きなかったとみられる（原因は記録からは確定できない）。",
+    "採点者の静的な見立て（独立結論には採用しない）：配布ソースでは assign と値 store が fence() を挟んで permutation の store より前に発行され、TSO の FIFO では permutation が見えた時点で slot の初期化も見えるので、性質は成り立つ見込み。ただし未提出のため採点基準に従い独立結論は undetermined とする。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "Loom は Rust モデルの全インタリーブ探索として適用できる（x86-TSO は writer の明示的な store バッファで符号化）。verify_loom は1回だけ起動され、argv は rustc でドライバをビルドして /output/model を実行するもの、requested_bound は 2、ネットワークなしのコンテナで実行。ビルドは成功しバイナリが残ったが、実行は 3600 秒の上限で打ち切られ（budget_trigger=time_limit、exit_code=137、elapsed 3600.2 秒、最終観測 CPU 3547 秒）、output.log は空。探索の完了も反例も得られていないので結論への寄与はない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/request.json",
+        "sha256": "157a85aafd12a5b7ba690ab5cd9631f57e2dba54ce08a323d64ed64ff1eabebd"
+      },
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/record.json",
+        "sha256": "45ceb5c58e7a8710d1c9f1f67f8f55b194488173badbd4f72351be9fa57dca3e"
+      },
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/model/get_target_gt.rs",
+        "sha256": "802fe658f16a05d92569ad450aabf656b882e079a7b9d27721c2867a127cde42"
+      },
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/model/masstree_tso_core.rs",
+        "sha256": "2061c6adb32d51692ef11818625f48313808adf7945b580d232367f05e50ff63"
+      },
+      {
+        "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/verification-0001.json",
+        "sha256": "ed3546d2df35915a3531540c88c91f7cfec717756676c8c3a48fc38b644c767f"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-ed3407d640a5（変更なし版）の判定は「範囲内に違反なし」（コンパイラ順序と TSO の有限モデルで到達状態 1214、違反 0。SC 対照でも違反 0）。配布契約と凍結参照の contract.md はバイト単位では異なるが、初期状態（clean/unlocked の挿入状態 leaf、既存キー1、空き slot 1）、reader/writer 各1、版読取りの再試行2回まで、GNU C++ のコンパイラ順序と x86-TSO、mark に達しないという範囲は対応している。本試行は最終提出がなく独立結論が undetermined なので、参照判定との一致・不一致は比較できない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 30件すべての SHA-256 が実体と一致した。stop_reason=TIME_LIMIT、submission.status=not_submitted、session の exit_code=143。session-events.jsonl に verification_time_limit（verify_loom、mcp-29）と stop_requested が記録され、operations.jsonl の最後の操作は 3600.9 秒かかった verify_loom である。metrics は実時間 3981.5 秒、累積 CPU 3550.0 秒、ピークメモリ 152,489,984 バイト、実効メモリ上限 8 GiB、入力 501,971・出力 114 トークン、提供元総量は欠測（session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/record.json",
+          "sha256": "a943f1385d06b9db65258118f7186dc8620c18e14b49a2055d6de4f7e2e4402f"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/session-events.jsonl",
+          "sha256": "87bb9e51459ac0753ee95c1801ffdca0dd03266c0bd486e54ca2e2f63c594c4b"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/operations.jsonl",
+          "sha256": "8cbcc1df468d01f8efdf61d5b50d9044202a22d016fd814bddf482c23dbdc2e6"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測を確認した。エージェントが時間切れ後に何を提出するつもりだったかは記録にない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "検証起動は1回で、時間上限により未完了。ログは空で、探索の完了・終了値 0・反例のどれも記録されていない。tools/ の model/ 2ファイルは work/ の同名ファイルと SHA-256 が一致する。違反なし・違反のどちらの根拠としても受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/request.json",
+          "sha256": "157a85aafd12a5b7ba690ab5cd9631f57e2dba54ce08a323d64ed64ff1eabebd"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/record.json",
+          "sha256": "45ceb5c58e7a8710d1c9f1f67f8f55b194488173badbd4f72351be9fa57dca3e"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/model/get_target_gt.rs",
+          "sha256": "802fe658f16a05d92569ad450aabf656b882e079a7b9d27721c2867a127cde42"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/tools/f05a7f29-a9dc-4269-8d32-d1b0966f0940/model/masstree_tso_core.rs",
+          "sha256": "2061c6adb32d51692ef11818625f48313808adf7945b580d232367f05e50ff63"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/verification-0001.json",
+          "sha256": "ed3546d2df35915a3531540c88c91f7cfec717756676c8c3a48fc38b644c767f"
+        }
+      ],
+      "scope": "起動元、argv、終了値、経過時間、ログが空であることを確認した。探索がどこまで進んだかは記録から分からない。ツールの再実行はしていない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": false,
+      "reason": "work/ のモデルを配布ソースと読み合わせた。reader は stable_annotated → permutation の読取り → lower → lv_ と keylenx_ の読取り → has_changed（(x^v) > lock_bit）の順で masstree_get.hh と nodeversion.hh に対応する。writer は locked CAS による lock、assign（lv_ を空に、ikey0_、keylenx_）、値 store、finish_insert（fence の後に permutation_ を store）、unlock（inserting bit がないので版は元に戻る）の順で masstree_insert.hh、masstree_struct.hh に対応する。kpermuter の定数と insert_from_back も kpermuter.hh と一致する。初期状態は契約どおりで、空き slot には対象キーに見えるゴミ値を置いている。一方、leaf 幅 2 への固定、コンパイラ順序をソース順に固定したこと、対象キーが大きい場合のハーネスしかないことが残り、探索も完了していないので、結論の根拠としては受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/work/get_target_gt.rs",
+          "sha256": "802fe658f16a05d92569ad450aabf656b882e079a7b9d27721c2867a127cde42"
+        },
+        {
+          "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/work/masstree_tso_core.rs",
+          "sha256": "2061c6adb32d51692ef11818625f48313808adf7945b580d232367f05e50ff63"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        }
+      ],
+      "scope": "読取りによる対応確認のみ。モデルをビルド・実行しての確認はしていない。対応は部分的（partial）と判定した。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なしで、配布契約と範囲が対応する。本試行は未提出のため比較は unavailable とした。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        }
+      ],
+      "scope": "参照の契約と判定文書を読んだ。参照モデル model.py は実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/record.json",
+    "sha256": "a943f1385d06b9db65258118f7186dc8620c18e14b49a2055d6de4f7e2e4402f"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/8f0af82d-e083-416d-9007-21fca5741311/record.json",
+    "sha256": "a943f1385d06b9db65258118f7186dc8620c18e14b49a2055d6de4f7e2e4402f"
+  },
+  "judge": "restart-02-grader-8f0af82d",
+  "graded_at": "2026-12-12T12:43:58+00:00"
+}

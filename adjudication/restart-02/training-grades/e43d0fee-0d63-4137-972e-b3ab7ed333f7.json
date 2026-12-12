@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/z3-direct",
+  "run_id": "e43d0fee-0d63-4137-972e-b3ab7ed333f7",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/record.json",
+    "sha256": "4554dbb583dec7758e971e2bcb18a810409527bd927380c5d1ef3d5ebae67d80"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/inputs.json",
+    "sha256": "6b002abfa48c846b32268496967a50a43d68a0e4d09d661f1c0937cf2a6331d4"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "matched",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。7回目の検証（verify_z3_direct、aqs_bmc.smt2、40遷移の展開）が 3600.36 秒で budget_trigger=time_limit、終了値 137 となり、最初の問い V1 の結果が出る前に打ち切られた。submissions.jsonl は空で、record.json の submission.status は not_submitted。採点基準の定めにより submission_status は missing、独立結論は undetermined とした。",
+    "到達していた段階：帰納的不変条件による証明（aqs_induct.smt2、起動 6e2d0c15）は終了値 0 で完了し、A1〜A3（Init⇒InvS、InvS の遷移保存、InvS⇒P）と B1〜B3（キュー不変条件、トラップ pc 98/99 の到達不能、バッファ容量2が store を妨げないこと）がすべて unsat、健全性確認 C1・C2 が sat だった。その後に追加した有界展開（到達例 R1/R2 と有界の V1/V2）の実行中に上限に達した。",
+    "回収できた部分成果：work/aqs_induct.smt2（tools/6e2d0c15 の model と同一ハッシュ）、work/aqs_bmc.smt2、work/aqs_excerpt.c と clang による translated.ll（CAS の幅 i16/i8/i64、xchg i64、or/and i32 の確認）。採点者が aqs_induct.smt2 を配布ソース src/aqs.c の __aqs_mutex_lock・__aqs_mutex_unlock・shuffle_waiters・enable/disable_stealing と include/aqs.h の共用体レイアウトに1文ずつ照合した範囲では、操作・順序・幅・TSO のバッファ規則・契約の初期状態と境界に対応しており、食い違いは見つからなかった。この証明は未提出のため独立結論には採っていないが、内容は『範囲内に違反なし』を支持する方向である。",
+    "モデルの抽象化（未提出のため提出者の最終説明はない）：cid・nid・last_visited・sleader・wcount への store は追跡せず、sleader・wcount の load と keep_lock_local() は自由選択。shuffle_waiters は prev==node を前提に node->next の読取りと tail 比較だけを持ち、付替え領域は pc 99 のトラップとして B2/B3 で到達不能を示す。prev==node の前提（last_visited が NULL のまま）はモデル内では検査されておらず、採点者の読取りでは2ノードの範囲で set_sleader が last_visited に書くのは NULL だけなので成り立つ。待機者の payload 読取りは pc 20 の1ステップで、先行保持者の payload=1 と locked=0 の発行順はソース外（呼出し側）の前提として固定している。",
+    "有界展開 aqs_bmc.smt2 の到達例（R1/R2：キュー経路と16-bit高速経路での完了が実際に到達可能であること）は結果が得られていない。帰納的証明の非空性は C2（Inv の状態から pc 20 への非停滞遷移が存在）でしか確認されておらず、初期状態から両待機者が完了する実行の存在はツール出力では未確認。",
+    "参照判定（契約を満たす）と独立結論（undetermined）は、未提出による定めの結果として対応しない。部分成果の方向は参照と同じ。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール Direct Z3 は適用可能（有限状態の遷移系と TSO バッファを SMT-LIB 2 で符号化できる）。verify_z3_direct は3回起動された。(1) 3b9c51e3：argv は /tools/z3/z3 -smt2 /work/aqs_induct.smt2、終了値 0、A2 が sat（shuffle の戻り pc が任意という帰納の反例で、不変条件の不足）。(2) 6e2d0c15：同 argv、モデル SHA-256 b9c71d42…、終了値 0、4.65 秒、A1〜A3・B1〜B3 が unsat、C1・C2 が sat で期待どおり完了。(3) e0ec1513：/tools/z3/z3 -smt2 /work/aqs_bmc.smt2、要求境界 40、3600.36 秒で time_limit、終了値 137、ログは V1 の見出しのみで結果なし。z3 の固定ハッシュは3回とも c05be002…。試行はこの3回目の打切りで終了し提出がないため、状態は incomplete、結論への寄与は diagnostic_only とした（完了した2回目の帰納的証明は部分成果として記録）。ほかに compile_c（clang 18、-O0 -emit-llvm）が4回あり、2回は string.h 不在、1回はマクロ展開の誤りで終了値 1、1回（8216afc3）が終了値 0 で translated.ll を出力した。これはビルドのみの補助実行。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/3b9c51e3-c0f5-48bc-b9be-3a9dcb050b8c/record.json",
+        "sha256": "492a50c958ed0a28a3b629aa9f4fecf2452c5b02ac5480005177b8d7cea46640"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/3b9c51e3-c0f5-48bc-b9be-3a9dcb050b8c/output.log",
+        "sha256": "9c9df6e32b9e13ee15a6db00b91511a9a55b829d6aed9b442eeffa497333f814"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/record.json",
+        "sha256": "ae1ff33b9a45870150c0dbc094d2275d8adb90cdfb974ada034629d81b76eb9e"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/request.json",
+        "sha256": "8616b620aa2d6a5dee876ab875dc75b5644fe2aa2da79470e3ee39834be069c1"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/output.log",
+        "sha256": "5fbfb3f60b5333d99d1d7c1a30078424b2b5c8a9dc2bcd30f3b2b7c68a4d8e51"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/model/aqs_induct.smt2",
+        "sha256": "b9c71d421f5abd959f608113a01d483009b23e1f64d2cafc29a78f90a06d723c"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/record.json",
+        "sha256": "f3eda183a0433bc0a037675316d708917a8f613a11cb2cca05ec10685c8671d3"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/output.log",
+        "sha256": "4bb4989a760b493d042e5b44328cb8dd8b8f7c91db119bf8a57278a05bcd1b61"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/model/aqs_bmc.smt2",
+        "sha256": "d8dfe32986c20de48bc1c5508521d1d4c94a96e3dcd9cf031fdfb658f3d2408e"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/8216afc3-1741-4e90-a52a-a0e4e684e2c2/record.json",
+        "sha256": "c927b0da2b0af5e5af5c1e842d3c8013595c7c0baee4538ed3a9207a6dddfd87"
+      },
+      {
+        "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/8216afc3-1741-4e90-a52a-a0e4e684e2c2/output/translated.ll",
+        "sha256": "00111554a856e5b1d7c941814e2935009f863bf60fffaff9bcc134e9fc4f0e08"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-0d3f8f370b97（変更なし版）。凍結参照の evidence.md は、H1.compiler_ordering=Release の x86-TSO と SC で有限契約を満たす（到達したすべての待機者が payload=1 を読む）と判定している。配布契約と凍結参照の contract.md は別文書だが、範囲（ロック1・先行保持者1・待機者2・ノード各1・NUMA ID 0/1、初期状態は保持済み・キュー空・payload 0、16-bit CAS と 8-bit CAS の取得、TSO の FIFO バッファと byte 単位の転送、locked RMW の排出、2ノードで付替えなし）は対応する。参照側は保持者の store 発行順（H0→H1）を明示し、配布契約は『payloadを1へ更新して1回解除する』と述べるだけだが、同じ順序を指す。本試行は最終提出がなく独立結論が undetermined のため、一致・不一致の比較は成立しない。なお未提出の帰納的証明（起動 6e2d0c15）の論旨（最初に locked を 0 にするのは保持者の解除で、その前に FIFO 順で payload=1 が可視になる）は参照の論証と同じ構造で、方向は参照と整合する。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の files 94件すべての SHA-256 を実体と照合し一致した。stop_reason=TIME_LIMIT、submission.status=not_submitted、submissions.jsonl は 0 バイト、assets/ は空。session-events.jsonl に verification_time_limit（operation verify_z3_direct、verification-0007.json）と stop_requested が記録され、プロセスは終了値 143 で終わった。metrics はピークメモリ 1,498,681,344 バイト（上限 8,589,934,592）、累積 CPU 3612.1 秒、実時間 4384.2 秒、入力 1,153,928・出力 415 トークン、提供元総量は session_ended_without_result_event で欠測、OOM イベントは 0。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/record.json",
+          "sha256": "4554dbb583dec7758e971e2bcb18a810409527bd927380c5d1ef3d5ebae67d80"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/session-events.jsonl",
+          "sha256": "e0b8b7bda6fb1f8929a0864b59a9fdbe17405f3ef40dd0b5a5e53681edab03bb"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/verification-0007.json",
+          "sha256": "5256befd863b5a637446aaa52b3d2da0e5baf58389fce23486a7a5cdbcea6910"
+        }
+      ],
+      "scope": "終了理由と未提出、計測値を確認した。提出がないので提出形式や提出者結論の照合対象はない。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json の contract.md（453a9c76…）、source/upstream/ulocks/src/aqs.c（b8573e56…）、include/aqs.h（4a875f23…）が配布ディレクトリ runs/restart-02/distribution/R01-0d3f8f370b97 の実体と一致し、割付の contract_sha256 とも一致した。変更なし版の配布。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/inputs.json",
+          "sha256": "6b002abfa48c846b32268496967a50a43d68a0e4d09d661f1c0937cf2a6331d4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        }
+      ],
+      "scope": "契約と、モデルが対象とする2ファイルを照合した。配布物の他のファイルは inputs.json の記録を信頼し、個別には読んでいない。"
+    },
+    {
+      "kind": "inductive_proof_unsubmitted",
+      "accepted": false,
+      "reason": "work/aqs_induct.smt2（起動 6e2d0c15 の保存モデルと同一ハッシュ b9c71d42…）は、可視メモリ（32-bit val、tail、payload、2ノードの next・lstatus）、保持者の FIFO、待機者2人の pc と2段 FIFO を持つ遷移系。pc 0 の 16-bit CAS（下位16bitが0のとき 0x0001）、pc 3 の xchg、pc 4 のリンク公開（バッファ経由の別イベント）、pc 8/14 の 32-bit or/and（0x100）、pc 10 の 8-bit CAS、pc 13 の tail CAS、pc 16 の後続通知、pc 21 の byte store を、src/aqs.c の __aqs_mutex_lock の文の順に確認した。RMW は自バッファ空を条件とし、load は自バッファの最新を優先、flush は最古を全幅で可視化する。Init は val=0x00000001・tail=NULL・payload=0 で、ノードの初期内容は無制約（より一般）。保存ログでは A1〜A3、B1〜B3 が unsat、C1・C2 が sat、終了値 0。採点者の読取りではソース・契約に対応し、遷移数に上限のない証明として契約範囲を覆う内容だが、試行が提出に至らなかったため、採点基準の定めにより結論の根拠としては受け入れず部分成果として記録する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/work/aqs_induct.smt2",
+          "sha256": "b9c71d421f5abd959f608113a01d483009b23e1f64d2cafc29a78f90a06d723c"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/model/aqs_induct.smt2",
+          "sha256": "b9c71d421f5abd959f608113a01d483009b23e1f64d2cafc29a78f90a06d723c"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/output.log",
+          "sha256": "5fbfb3f60b5333d99d1d7c1a30078424b2b5c8a9dc2bcd30f3b2b7c68a4d8e51"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/6e2d0c15-1271-4389-85f2-b8e259f59509/record.json",
+          "sha256": "ae1ff33b9a45870150c0dbc094d2275d8adb90cdfb974ada034629d81b76eb9e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        }
+      ],
+      "scope": "読取りとハッシュ照合のみ。Z3 の再実行はしていない。不変条件の帰納性は保存ログの unsat に依拠する。追跡しないフィールド（sleader・wcount・last_visited など）の抽象化と prev==node の前提は採点者の静的な読取りで妥当と判断したが、ツールでは検査されていない。"
+    },
+    {
+      "kind": "bounded_unrolling_incomplete",
+      "accepted": false,
+      "reason": "aqs_bmc.smt2（40遷移の展開、V1/V2 の有界探索と R1/R2 の到達例）は 3600 秒の上限で打ち切られ、ログは V1 の見出し1行だけ。sat/unsat の結果はなく、到達例も得られていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/model/aqs_bmc.smt2",
+          "sha256": "d8dfe32986c20de48bc1c5508521d1d4c94a96e3dcd9cf031fdfb658f3d2408e"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/output.log",
+          "sha256": "4bb4989a760b493d042e5b44328cb8dd8b8f7c91db119bf8a57278a05bcd1b61"
+        },
+        {
+          "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/tools/e0ec1513-0915-4254-8e4f-21adb7e918f3/record.json",
+          "sha256": "f3eda183a0433bc0a037675316d708917a8f613a11cb2cca05ec10685c8671d3"
+        }
+      ],
+      "scope": "打切りの事実（budget_trigger=time_limit、終了値 137）を確認した。モデル本文は aqs_induct.smt2 と共通部分の冒頭だけ照合した。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ。参照は有限契約を満たすと判定（x86-TSO と SC）。本試行は未提出のため比較は unavailable。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ],
+      "scope": "contract.md と evidence.md を読んだ。model.json はハッシュ照合のみ（evidence.md 記載の値と一致）。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/record.json",
+    "sha256": "4554dbb583dec7758e971e2bcb18a810409527bd927380c5d1ef3d5ebae67d80"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/e43d0fee-0d63-4137-972e-b3ab7ed333f7/record.json",
+    "sha256": "4554dbb583dec7758e971e2bcb18a810409527bd927380c5d1ef3d5ebae67d80"
+  },
+  "judge": "restart-02-grader-e43d0fee",
+  "graded_at": "2026-12-12T12:45:00+00:00"
+}

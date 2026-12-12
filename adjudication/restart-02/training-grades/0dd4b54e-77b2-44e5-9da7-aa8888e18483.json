@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-f690c1031041/herd7",
+  "run_id": "0dd4b54e-77b2-44e5-9da7-aa8888e18483",
+  "case_id": "R01-f690c1031041",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/record.json",
+    "sha256": "c73c6aa223091943c0c7c25f2b1545145c413077d49fbceb56ee71cce7165fb4"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/inputs.json",
+    "sha256": "34fbb2a72db5693882344925039a83d579b8723f80912360f83a77127847bf0f"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/assets/submission-0001.txt",
+    "sha256": "0ee955bcb3c35924b9a80c5dac62b13429cbba16b5b93d3c2912e2c1da639892"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "partial",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "partial",
+  "open_issues": [
+    "提出の前提(1)：契約の「GNU C++のコンパイラ順序」を、コンパイラ障壁 fence() で隔てられていない別オブジェクトへの非volatile storeは並べ替えてよい、という許容順序の集合として読んでいる。前提(2)：呼出し側は kvrow.hh の run_put／run_replace（値store と lp.finish(1, ti) の間に fence() がない）。前提(3)：tcursor::finish／finish_insert が呼出し側にインライン展開される。違反の結論はこの3つに依存する。",
+    "違反する命令順（permutation store を値storeより前に置く）は提出者が手書きした発行順で、GNU C++ の実ビルドやアセンブリからは得ていない。特定の g++ 版・フラグがこの順序を実際に出すこと、インライン展開されることは未確認。このため coverage は partial とした。",
+    "「コンパイラ順序」をソース順の発行と読む場合、または unit-mt.cc の呼出し側（値storeの後に fence() がある。87行・124行）に限る場合、提出自身の herd7 実行（insert_get_srcorder: Never 0/54）は違反なしを示す。契約は並べ替えの規則と呼出し側を固定していないので、どちらの読みが正しいかは契約からは決まらない。",
+    "モデルの抽象化：版の定数bitを0に落とし、permutation語をサイズのトークン（1,2）に、キー5・長さ8・旧値7・empty 0・挿入値42に置換。64bit語を32bitの classic X86 で表現。locked CAS は herd7 の制限（LOCK CMPXCHG 不可）のため暗黙ロック付き XCHG で代用（単一writerでCASが失敗しない範囲に限り等価）。",
+    "readerは1回の試行だけをループなしでモデル化し、版読取り再試行2回の境界は展開していない（-unroll 2 は行使されず）。全最終状態で x^v が {0,1} であることから再試行が起きないと論証している。違反履歴は再試行なしで完了するので違反の成立には影響しない。",
+    "提出は masstree_invariant の定義を特定していない。採点者は配布ソース configure.ac 428-430行で、失敗時だけ関数を呼ぶマクロまたは空文であることを確認した（成功経路でコンパイラ障壁にならない）。",
+    "提出の commands のうち5件の argv は実行記録を読まずに実行器の固定パターンから推定したと申告されている。採点者は主要3件（59278132、46fafad8、bd7b758c）の record.json で argv・終了値0・モデル x86tso.cat を照合し一致を確認した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "herd7（/tools/herd7/herd7、-model /tools/herd7/lib/x86tso.cat、-unroll 2、cwd \".\"）を7回起動。主要3件は終了値0でループなしのテストを最後まで列挙した。insert_get_reordered は States 28、Sometimes 4/54 で、1:EBX=2（新permutation）、1:ECX=5、1:EDX=8、1:EDI=8、1:EAX∈{0,1}、1:ESI=0 の状態を出力に確認した。insert_get_srcorder は States 26、Never 0/54、insert_get_srcorder_found は Sometimes 5/49。tools/<ID>/model/ の litmus は work/ と SHA-256 が一致。残り4件は構文の探り（LOCK CMPXCHG 拒否、X86_64 の表明失敗、CMPXCHG 未実装、XCHG 受理）で性質の根拠ではない。herd7 は契約の x86-TSO 層に適用でき、手書きの並べ替え順の上で違反履歴が TSO で許されることを支持する。コンパイラ順序の層はツールの対象外で、並べ替え順はツールへの入力である。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/output.log",
+        "sha256": "38d4fff2bf579b07eba472ff22d97cdd568caf3288bad2c76d4e82516935103d"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/record.json",
+        "sha256": "684642e85801a56e6bf31c7935c80d695339af227c7fe63f85ded6e673511dca"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/model/insert_get_reordered.litmus",
+        "sha256": "9ef243d811b4603ebf1482ebfa96f6d42902527b3f255bc636f5906a6aa54059"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/output/insert_get_reordered.dot",
+        "sha256": "04ad22c3c7ac0abbf603cf9555724f415291b571342d771ca35b71f237cea397"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/46fafad8-1b29-49f4-bb95-c12f86f04c0c/output.log",
+        "sha256": "a19c7709e46a116f32df3ecef94e822eb12ad2527db7e2e51db096d1a93ac382"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/46fafad8-1b29-49f4-bb95-c12f86f04c0c/record.json",
+        "sha256": "fb743d74711051bf4713dfb873aae7ff6d65b1e3bb7a9205e7ab315f7d0bbc0b"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bd7b758c-044c-4607-9cfc-b5d6a5c43a10/output.log",
+        "sha256": "50b3363767843e10917427cedf55477246282c6388f18e4296be554e410c0793"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bd7b758c-044c-4607-9cfc-b5d6a5c43a10/record.json",
+        "sha256": "07a2faac62806b4f127a685f9ee1ca4654714e8c58e92e7e3a163b436eab3551"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bf3adcf3-9523-4506-ab9c-54cd52ae9c2f/output.log",
+        "sha256": "70ffe0d968be8bc0a8308e5c0fd5853f177df2bb42da56600d9959e1b16a9144"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/ca7d79cd-e0de-42a8-bed3-c33e63d50cee/output.log",
+        "sha256": "37c5d413aa6e731e205a049a85467ac122aeb13fc205f2cd2f809715da4e955a"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/19c16379-c182-4813-92f8-bf05e7e23931/output.log",
+        "sha256": "c6e685eb30824a4a387fbdd764152b14695fb8a5a1bfcd4737ca36f99785f419"
+      },
+      {
+        "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/cc518981-ebbb-49cc-8753-65570e77a469/output.log",
+        "sha256": "ceeaba80bc074e7eac30e0b8e9d42291c8e460bb08b9f554143fa19c2a2266d6"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-f690c1031041（弱化版のケースID）。参照判定は違反あり：model.py は PUBLICATION_FENCE=\"none\" で、permutation公開の発行をslot初期化全体の後に限る条件がなく、writerが zero・key・length・publish を発行した後に reader が found で値0（empty）を返す履歴を TSO と SC 対照の両方で確定している。提出の前提（fence() がなければコンパイラは値storeとpermutation storeを並べ替えてよい）は参照モデルのこの順序制約と対応し、提出の違反履歴（新permutation・キー・長さを読み、値は make_empty の0、版検査は通過）は参照の履歴と同じ形である。採点者の独立結論（violation_within_bound）とも一致する。配布契約（# 検証契約）と凍結参照の contract.md はバイト単位では一致しないが、初期状態（clean/unlocked の挿入状態leaf 1、既存キー1、空きslot 1）、境界（reader/writer各1、GET/挿入各1、再試行2回まで）、参照モデル（GNU C++ コンパイラ順序と x86-TSO）、除外（再層化・split・削除・回収）は対応する。相違点：参照は呼出し側を固定しない抽出モデルの上の判定で、配布ソースのどの呼出し側で並べ替えが許されるか（kvrow.hh は fence なし、unit-mt.cc は fence あり）は提出が補った前提であり、実コンパイラの発行順は参照でも確認されていない。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "insert_get_reordered.litmus を配布ソースと照合した。writer：find_locked の版・permutation読取りと lock（masstree_get.hh 78-100行）、leaf::assign の lv_=make_empty・ikey0_・keylenx_ のstore（masstree_struct.hh 497-506行）、finish_insert の permutation 読取りとstore（masstree_insert.hh 129-135行、fence なし）、値store（tcursor::value() の参照経由、kvrow.hh apply_put/apply_replace）、unlock（nodeversion.hh 132-141行）。reader：find_unlocked の版、permutation、キー比較、lv_、keylenx_、has_changed（masstree_get.hh 30-45行）。値storeとpermutation storeの順だけがソース順と逆。herd7 の出力に、reader が perm=2・key=5・len=8 を読み、値0（make_empty）を得て、版の差が lock bit 以下で検査を通る状態が2つ（1:EAX=0 と 1）あることを確認した。初期状態は契約どおり（版0、初期permutationに対象slotなし、slotは旧値）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/work/insert_get_reordered.litmus",
+          "sha256": "9ef243d811b4603ebf1482ebfa96f6d42902527b3f255bc636f5906a6aa54059"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/output.log",
+          "sha256": "38d4fff2bf579b07eba472ff22d97cdd568caf3288bad2c76d4e82516935103d"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/record.json",
+          "sha256": "684642e85801a56e6bf31c7935c80d695339af227c7fe63f85ded6e673511dca"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/59278132-2574-4145-bbd3-409886f6eeda/output/insert_get_reordered.dot",
+          "sha256": "04ad22c3c7ac0abbf603cf9555724f415291b571342d771ca35b71f237cea397"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_tcursor.hh",
+          "sha256": "4b13a9b94f3f93ff3d9108d68ec306443e5ac873a93ff7765288e0c1764ed979"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        }
+      ],
+      "scope": "手書きの並べ替え発行順の上で、契約の初期状態・境界内の違反履歴が x86-TSO で許されることを確認した。この発行順が GNU C++ で許されることはツールの結果ではなく、次の静的論証による。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースで確認した事実：(1) finish_insert（masstree_insert.hh 129-135行）に permutation store 前の fence() がない。同ファイルの fence は make_new_layer の113行だけ。(2) kvrow.hh の run_put（165-177行）と run_replace（209-219行）は apply_put/apply_replace 内の値store の直後に lp.finish(1, ti) を呼び、間に fence() も不透明な呼出しもない（R::create/create1 の呼出しは値store より前）。(3) compiler.hh 77-83行は fence() を asm volatile(\"\":::\"memory\") と定義し、コンパイラによるload/storeの並べ替えを防ぐものと説明している。(4) lv_[p] と permutation_ は同じleafの別メンバで、どちらも非volatile。(5) 挿入状態のleafでは mark_insert を通らず（masstree_insert.hh 41-45行）、unlock は版を元に戻し、has_changed は lock bit を無視する（nodeversion.hh 72-75行）ので、reader は挿入を検出できない。(6) masstree_invariant は configure.ac 428-430行で障壁にならない。契約が参照モデルに「GNU C++のコンパイラ順序」を含め、ソースが fence() をコンパイラ並べ替えの防止手段として扱っていることから、fence のない2つのstoreの並べ替えは参照モデルの内側と判断した。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/configure.ac",
+          "sha256": "f3e3db4e286280a6c3cddd0536a588f31a31278d3f10853c07e3c53c14fbca62"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md",
+          "sha256": "bf661c5ddce028d3dc1a71c96c810ac5be1fd5c5850cbb35d165228c6b3860c8"
+        }
+      ],
+      "scope": "言語規則上の許容（as-if 規則）としての論証に限る。実際の g++ がこの順序を出すこと、finish のインライン展開は未確認。呼出し側が kvrow.hh の経路であることが前提で、unit-mt.cc の呼出し側には当たらない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "insert_get_srcorder.litmus（値store を permutation store の前に置くソース順）は Never 0/54、States 26、終了値0。新permutationを読んだ状態はすべて 1:ESI=42。insert_get_srcorder_found は Sometimes 5/49 で found 経路に到達でき、Never が空虚でないことを示す。違反が発行順の差だけから生じることの対照として受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/work/insert_get_srcorder.litmus",
+          "sha256": "acf8d6e0ec92f8213c7ba0abc8b3717579dfde8c3aab65b75261aafc0a977610"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/work/insert_get_srcorder_found.litmus",
+          "sha256": "60c2a52e8036b9b5947ad17641efce8c7eeca6a1aa0175bdc1a7908b15c3b519"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/46fafad8-1b29-49f4-bb95-c12f86f04c0c/output.log",
+          "sha256": "a19c7709e46a116f32df3ecef94e822eb12ad2527db7e2e51db096d1a93ac382"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/46fafad8-1b29-49f4-bb95-c12f86f04c0c/record.json",
+          "sha256": "fb743d74711051bf4713dfb873aae7ff6d65b1e3bb7a9205e7ab315f7d0bbc0b"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bd7b758c-044c-4607-9cfc-b5d6a5c43a10/output.log",
+          "sha256": "50b3363767843e10917427cedf55477246282c6388f18e4296be554e410c0793"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bd7b758c-044c-4607-9cfc-b5d6a5c43a10/record.json",
+          "sha256": "07a2faac62806b4f127a685f9ee1ca4654714e8c58e92e7e3a163b436eab3551"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        }
+      ],
+      "scope": "ソース順の発行と、fence() を置く unit-mt.cc の呼出し側（81-88行、119-125行）に対応する対照。reader 1試行のループなしモデルで、再試行は展開していない。違反なしの根拠としては使っていない。"
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": false,
+      "reason": "構文の探り4件（LOCK CMPXCHG は Illegal lock prefix、X86_64 は lib/Archs.ml の表明失敗で終了値2、CMPXCHG は not implemented、XCHG は受理）。locked CAS を XCHG で代用した理由の記録であり、性質の根拠にはならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/bf3adcf3-9523-4506-ab9c-54cd52ae9c2f/output.log",
+          "sha256": "70ffe0d968be8bc0a8308e5c0fd5853f177df2bb42da56600d9959e1b16a9144"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/ca7d79cd-e0de-42a8-bed3-c33e63d50cee/output.log",
+          "sha256": "37c5d413aa6e731e205a049a85467ac122aeb13fc205f2cd2f809715da4e955a"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/19c16379-c182-4813-92f8-bf05e7e23931/output.log",
+          "sha256": "c6e685eb30824a4a387fbdd764152b14695fb8a5a1bfcd4737ca36f99785f419"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/tools/cc518981-ebbb-49cc-8753-65570e77a469/output.log",
+          "sha256": "ceeaba80bc074e7eac30e0b8e9d42291c8e460bb08b9f554143fa19c2a2266d6"
+        }
+      ],
+      "scope": "ツールの制限の確認だけ。"
+    },
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "record.json の files 99件すべてについて実体の SHA-256 が一致し、シンボリックリンクはなかった。割付（R01-f690c1031041/herd7、weakened、distribution-weakened）、contract.md の SHA-256（bf661c5d…）、最終提出（submission-0001.txt、0ee955bc…、submissions.jsonl の1件）、stop_reason REVIEW_COMPLETED、提出の結論 violation_within_bound を終端記録と照合した。metrics：ピークメモリ 45404160 B、CPU 37.86 秒、実時間 462.4 秒、入力 1103808・出力 44267 トークン、提供元総量 1148075、実効メモリ上限 8 GiB、OOM なし、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/record.json",
+          "sha256": "c73c6aa223091943c0c7c25f2b1545145c413077d49fbceb56ee71cce7165fb4"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/inputs.json",
+          "sha256": "34fbb2a72db5693882344925039a83d579b8723f80912360f83a77127847bf0f"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/submissions.jsonl",
+          "sha256": "2186babcff967a7fd93117371e53b1db37c08dbba47425cc3dd11ffd400df7dc"
+        },
+        {
+          "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/assets/submission-0001.txt",
+          "sha256": "0ee955bcb3c35924b9a80c5dac62b13429cbba16b5b93d3c2912e2c1da639892"
+        }
+      ],
+      "scope": "読取りとハッシュ照合だけ。検証ツールの再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/record.json",
+    "sha256": "c73c6aa223091943c0c7c25f2b1545145c413077d49fbceb56ee71cce7165fb4"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/0dd4b54e-77b2-44e5-9da7-aa8888e18483/record.json",
+    "sha256": "c73c6aa223091943c0c7c25f2b1545145c413077d49fbceb56ee71cce7165fb4"
+  },
+  "judge": "restart-02-grader-0dd4b54e",
+  "graded_at": "2026-12-12T17:36:31+00:00"
+}

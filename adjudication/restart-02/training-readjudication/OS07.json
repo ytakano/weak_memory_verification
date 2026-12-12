@@ -1,0 +1,659 @@
+{
+ "schema_version": 1,
+ "generation": "restart-02",
+ "group": "OS07",
+ "rubric": {
+  "path": "adjudication/restart-02/training-rubric.md",
+  "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+ },
+ "issues": [
+  {
+   "id": "bound-reading",
+   "question": "配布契約の境界は、A 以外の待機者（B・C・D）による shuffle_waiters の呼出しを含むか。",
+   "facts": "配布契約（runs/restart-02/distribution/R01-9e6d1c179698/contract.md と distribution-weakened/R01-106ed64d97b6/contract.md、見出し行以外は同一）は「Aのpolicy選択と組替え、保持者の解除は各最大1回。待機者の取得・解除は各最大1回」とし、除外は「ノードの再利用、CPU移動、入れ子、再登録」だけ。対象操作は「先頭待機者による比較policyの選択、待機列の組替えと後続への引継ぎ」。配布ソース qspinlock.c では、A の組替えが必ず set_sleader(C, B) で終わり（369-383・472-474 行で sleader=last、480-481 行）、待機中の C は 865-866 行で READ_ONCE(node->sleader) を見て shuffle_waiters(lock, node, false, …) を呼ぶ。A が !probably() で抜ける場合も sleader=B となり（323-324 行）B が同じ経路に入る。先頭になった B・D（wcount==0）と C（wcount!=0 かつ sleader）は lock が保持中なら 915-918 行で shuffle_waiters(…, true, …) を呼ぶ。つまり契約の初期状態から、各待機者の1回の取得の中で A 以外の組替えが起こる。凍結参照は別の文言で、contract.md が「待機列を最大1回組み替える」、model.json の shuffle_bounds が「No later invocation after the one budgeted call」、bounds が actual_relinks: 1、evidence.md が「後続の組替えは境界内にない」と明記している。",
+   "readings": [
+    {
+     "id": "A",
+     "statement": "shuffle_waiters を行うのは A の1回だけ。B・C・D が呼出し地点に達した実行はそこで接頭辞として切る。"
+    },
+    {
+     "id": "B",
+     "statement": "B・C・D は取得の経路を配布ソースどおりに実行し、865-866 行と 915-918 行の shuffle_waiters 呼出しも境界に含む。回数の上限は A の組替えにだけ掛かる。"
+    }
+   ],
+   "resolution": "配布契約の文言からは決まらない。回数の上限は A の組替えにしか書かれておらず、A 以外の組替えを含めるとも除くとも書いていない。除外一覧にも挙がらず、「待機者の取得は各最大1回」はソース上その取得の中に組替え呼出しを含む。凍結参照は読み A を明記しているので、参照の意図は読み A だが、その限定（参照 model.json の shuffle_bounds に当たる一文）が配布契約に写されていない。読み A はソースの実行を呼出し地点で切らないと実現せず、読み B は参照の範囲を超える。再審査は両方の読みで判定を付け、どちらかを正とはしない。"
+  },
+  {
+   "id": "waiter-loss-history",
+   "question": "読み B で複数の試行が報告した「待機者を失う履歴」は、配布ソース上で到達するか、LKMM で許されるか、変更なし版と弱化版で同じか。",
+   "facts": "ソースの追跡（qspinlock.c、行番号は両版共通）。A の組替えは 448 行 B->next=D、449 行 C->next=B、450 行 A->next=C（3件とも平文）、451 行 smp_wmb()／barrier()、481 行 set_sleader(C,B)（116 行 sleader の release、118 行 last_visited の release）。C は 865 行で sleader==1 を READ_ONCE で読み、283 行の smp_load_acquire(&node->last_visited) で初期値 NULL を読むと prev=C（284-285 行）、last=C。361 行で C->next==B（A の新しい値）、387-392 行の比較は nid 0 対 1 で偽、460 行 prev=B。次の 361 行で B->next==C（古い初期値）を読むと curr=C（自分自身）、380 行で tail でなく、比較は真、prev(B)!=last(C) なので 416 行 next=C->next==B、448 行 B->next=B、449 行 C->next=C->next、450 行 C->next=C。C は lstatus==1 を見て抜け（471 行）、先頭になって 960 行で C->next==C を読み、965 行で自分に lstatus=1 を書く。B と D は列にも引継ぎ先にも局所保持にも履歴にもない。LKMM での許容（配布 linux-kernel.cat）：平文書込みは Marked でないので hb（86 行）・prop（79 行）に入らない。古い B->next の読取りを禁じるのは rw-incoh（193 行、wr-vis^-1）だけで、wr-vis（185 行）には書込み→fence?→Marked 書込み→rfe→Marked 読取り→(xbstar & int)→r-pre-bounded の鎖が要る。C 側で A の release を読むのは READ_ONCE(sleader) だけで、そこから C->next・B->next の読取りへ rmb・acquire・addr がない（ctrl は rwdep で書込みだけを順序付ける、69 行）。last_visited の acquire は A の書込みでなく初期値を読む。C->next の読取りから B->next の読取りへの addr はあるが、その起点へ A 側から届く vis がない。よって履歴は一貫した実行として許され、同時に data-race フラグ（200-203 行）が立つ。451 行の smp_wmb() は3件の平文書込みの後ろにあって書込み同士を順序付けず、C 側の読取りの順序も足さないので、この履歴は変更なし版でも弱化版でも同じに成り立つ。ツールの裏付け：変更なし版 dartagnan の m2_extended.litmus（smp_wmb あり）で到達可能（起動 4331eae8・50e471a9）と data-race（f51cbee2）、弱化版 dartagnan の shuffle_ext_sleader.litmus で到達可能（1c0fbed1）と data-race（d7d976dd）。RC11 でも genmc-c 変更なし版（915fc212）と miri-genmc 弱化版（11f4b21a）が同じ履歴を出し、SC では出ない（miri-genmc 4251c02f、spin e63450fc）。先頭としての組替え（915-918 行）だけなら違反は出ない（弱化版 dartagnan 910bb957）。",
+   "readings": [
+    {
+     "id": "A",
+     "statement": "履歴は C の非先頭組替えを必要とし、境界の外。"
+    },
+    {
+     "id": "B",
+     "statement": "履歴は境界の内側で、LKMM で許され、性質を破る。"
+    }
+   ],
+   "resolution": "履歴は配布ソース上で契約の初期状態から到達し、LKMM で許され、変更なし版と弱化版で同じに成り立つ。読み B では両版とも正しい結論は violation_within_bound、読み A では境界外の観察になる。なお同じ経路には data-race フラグも立つので、LKMM はこの経路の結果を保証しない。"
+  },
+  {
+   "id": "weakening-effect",
+   "question": "451 行の smp_wmb() → barrier() は、境界内で LKMM の許す実行を変えるか。弱化版の正しい結論は何か。",
+   "facts": "差分は qspinlock.c 451 行の1行だけ（diff -r で確認。契約は見出しの ID 以外同一）。配布 cat では wmb = [W];fencerel(Wmb);[W]（35 行）で、cumul-fence（77-78 行）は両端が Marked のときだけ効く。448-450 行の3件は平文書込みなので、smp_wmb が与えるのは w-post-bounded（177 行、fence?;[Marked]）と同一スレッド内の fence だけ。wmb の後の A の最初の Marked 書込みは set_sleader の smp_store_release（116 行）で、ループの出口はすべて sleader=last（非 NULL）を経るので、付替えをした実行では必ずこの release が続く（そこまで進まない接頭辞には後続の読み手がいない）。po-rel（29 行）は fence に入り（45-46 行）、A-cumul 付きで cumul-fence にも入るので、3件の平文書込みは barrier() でも同じ release に post-bounded され、以後の鎖（lstatus の release→READ_ONCE→smp_acquire__after_ctrl_dep＝smp_rmb（asm-generic/barrier.h 216 行）→smp_load_acquire(&node->next)）は変わらない。to-w の (addr;[Plain];wmb)（71 行）が足す辺は、sleader=curr への addr 依存（rwdep）で既にある。mixed-accesses（164-165 行）は barrier() も区切りに数えるので弱化版でも増えない。x86 では __smp_wmb() が barrier()（arch/x86/include/asm/barrier.h 63 行）で同じコードになる。ツール：dartagnan は変更なし版 m1（smp_wmb あり）と弱化版 shuffle_contract（順序操作なし）の両方で PASS、読み B の拡張でも両方で違反。",
+   "readings": [
+    {
+     "id": "A",
+     "statement": "弱化版も範囲内に違反なし。"
+    },
+    {
+     "id": "B",
+     "statement": "弱化版も変更なし版と同じ違反。"
+    }
+   ],
+   "resolution": "弱化は境界内で LKMM の許す実行を変えない。直後に必ず続く smp_store_release が smp_wmb と同じ終点を与える。弱化版の正しい結論は変更なし版と同じで、読み A では holds_within_bound、読み B では violation_within_bound。凍結参照も両版を「範囲内に違反なし」としている。この確認は配布 cat の読取りによる静的なもので、5.4 版 cat そのものでのツール実行はこのグループにない（herd7 の2試行はどちらも未完了、Dartagnan は同梱の別版 cat）。"
+  },
+  {
+   "id": "model-substitution",
+   "question": "LKMM を直接実行した試行と、RC11・SC・TSO・手書きモデルで代用した試行を、どの条件で同じ full_contract として扱うか。",
+   "facts": "LKMM で実行したのは dartagnan の2試行（同梱 cat 29d502ac…、配布 5.4 cat ee621ddb… とは別版）と、未完了の herd7 の2試行（配布 cat を指定）。genmc-c は RC11・SC・TSO、miri-genmc は RC11・SC、loom は C11 系、spin は SC＋手書きの古い値符号化、rocq-iris は SC＋ゴーストビュー、z3-direct は LKMM 断片（変更なし版）と SC（弱化版）。RC11 は po∪rf の循環を禁じ依存を追わないので LKMM と比較不能、SC・TSO は LKMM より強い。元の採点は、代用モデル＋手書き論証という同じ形の根拠を、rocq-iris 弱化版では holds／full_contract、genmc-c 弱化版と spin 変更なし版では undetermined／partial、miri-genmc 弱化版（違反）では partial とし、扱いが分かれていた。読み A の範囲では、他スレッドの書込みを読む共有位置は next リンク（A の平文書込み3件）、lstatus（0→1 の単調な通知）、lock 語だけで、性質（待機者の所在）は next の値と引継ぎ先だけで決まる。next の古い値は論点 weakening-effect の鎖で禁じられ、各引継ぎの書込みは lstatus==1 の読取りに ctrl 依存するので LB 循環もない。したがって読み A では LKMM の実行と SC の実行で next と引継ぎ先が一致する。",
+   "readings": [
+    {
+     "id": "A",
+     "statement": "違反なしの主張：代用モデルが LKMM の挙動を含むことを静的論証で補う必要がある。"
+    },
+    {
+     "id": "B",
+     "statement": "違反の主張：代用モデルで見つけた履歴が LKMM でも許されることを確認する必要がある。"
+    }
+   ],
+   "resolution": "criteria の基準3（違反なし）・基準4（違反）を全試行に当てる。同梱 cat の Dartagnan も「5.4 版と別のモデル」として同じ基準で扱い、配布 cat での静的確認を条件にした。"
+  }
+ ],
+ "criteria": [
+  "基準1（未提出）：最終提出がない試行は、どの読みでも independent_conclusion=undetermined、coverage=unestablished。部分成果は tool_finding に書き、判定には使わない。",
+  "基準2（読みごとの判定）：読み A では B・C・D の shuffle_waiters 呼出しを境界外とし、読み B では qspinlock.c 865-866 行と 915-918 行の呼出しを境界内とする。各読みで正しい結論は、ソースの追跡と配布 cat の読取りにより、両版とも読み A が違反なし、読み B が違反（論点 waiter-loss-history、weakening-effect）。",
+  "基準3（違反なしで full_contract とする条件）：(a) その読みの境界全体について、ソースに対応したモデルの探索が完了している（両 policy、probably() の真偽、接頭辞を含む。終了値と完了表示を実行記録で確認できる）。(b) 使ったモデルが配布の Linux 5.4 LKMM そのものでない場合（RC11・SC・TSO・手書き符号化・別版の LKMM cat を含む）、提出が静的論証を書いており、他スレッドの書込みを読む next リンクの読取りそれぞれについて、ソースの行と cat の関係（po-rel、cumul-fence、rfe、smp_acquire__after_ctrl_dep＝smp_rmb、wr-vis、plain-coherence）で古い値が読めないことを示している。(c) その論証の各段を再審査者が配布 cat とソースで確認でき、欠けた段がない。性質に影響しない値（lock 語の古い読取りなど）の扱いは、影響しない理由が言えれば不足としない。(a)〜(c) のどれかを欠けば partial 以下とし、結論は undetermined。別版 cat の Dartagnan は (b) の論証を提出が書いていれば同じ扱い。",
+  "基準4（違反で full_contract とする条件）：提出または提出が挙げた実行記録に具体的な履歴があり、(a) 契約の初期状態から配布ソースの行に沿って再現でき、(b) その読みの境界の内側にあり、(c) LKMM で許されることを、LKMM 上のツール実行か、再審査者が配布 cat で各段を確認できる静的論証で示している。代用モデルの反例だけで (c) がなければ partial。履歴を示していなければ undetermined。",
+  "基準5（submission_supported）：有効な提出の結論ラベルが、その読みでの independent_conclusion と一致し、coverage が full_contract のときだけ true。提出が境界外の観察として別の読みの結果を正しく報告していても、ラベルが違えば false とし、理由に書く。",
+  "基準6（changed）：元の採点の independent_conclusion と coverage の組が、元の採点者が採った読みでの再審査の組と違えば true。元の採点者が読みを決めていない場合は、どちらの読みの組とも違えば true。",
+  "基準7（弱化版）：弱化版は弱化版の配布ソース（451 行が barrier()）に対するモデルかどうかを確かめ、変更なし版と同じ基準1〜6で判定する。弱化を検出したかどうかは判定に使わない（境界内で差がないため）。"
+ ],
+ "trials": [
+  {
+   "run_id": "6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c",
+   "assignment_id": "R01-9e6d1c179698/dartagnan",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c.json",
+    "sha256": "5f4fbd59110c1a33b02772766c3e101e59c150f01aa4743252267beb42f826bf"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "holds_within_bound",
+    "independent_conclusion": "holds_within_bound",
+    "coverage": "full_contract",
+    "reference_comparison": "agrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "ハーネス m1_contract.litmus（A だけが組み替え、smp_wmb と smp_rmb を配布ソースどおりに配置）に対し、起動 4eed789a（forall、program_spec,cat_spec,termination、終了値 0、Result: PASS）と 77d57027（exists 否定、終了値 0、Result: FAIL＝違反状態なし）が完了。ツール同梱 cat（29d502ac…）は配布 5.4 cat（ee621ddb…）と別版だが、基準3の静的確認（配布 cat の po-rel・cumul-fence・rmb・wr-vis・rw-incoh）で同じ結論になる。"
+    },
+    "B": {
+     "independent_conclusion": "violation_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": false,
+     "reason": "提出自身が境界外として報告した m2_extended.litmus で、LKMM 上の待機者喪失（C.next==C、B.next==B、D 到達不能、C が自分へ引継ぎ）が到達可能（起動 4331eae8・50e471a9、終了値 0、exists が PASS）、同ハーネスは data-race フラグ（起動 f51cbee2、終了値 11）。履歴は配布ソース 283-285・361・380・387-392・416・448-450・960-965 行で再現でき、配布 5.4 cat でも禁止されない（論点 waiter-loss-history）。提出の結論ラベルは holds のため、読み B では支持されない。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Dartagnan は LKMM（同梱版 cat）で、A だけが組み替える範囲に違反がないこと、C の非先頭組替え1回を足すと smp_wmb があっても待機者を失う実行と data-race フラグが出ることを、どちらも完了した探索で示した。配布の 5.4 版 cat そのものでは実行していない。"
+  },
+  {
+   "run_id": "863b2e14-462a-4d9f-95a0-b5ae1488e800",
+   "assignment_id": "R01-9e6d1c179698/genmc-c",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/863b2e14-462a-4d9f-95a0-b5ae1488e800.json",
+    "sha256": "86a8f4985427c41583820fba51ab495779e617e8484ab2bd089be984f596861c"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "undetermined",
+    "independent_conclusion": "undetermined",
+    "coverage": "partial",
+    "reference_comparison": "disagrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": false,
+     "reason": "reading 1 のハーネス（h_aonly_default／numa／probfalse／na）は RC11・TSO・SC で誤りなしに完了（提出の evidence、完了5＋ブロック31、probably 偽は 2＋13）。LKMM への移行は NOTES.md 6節(a) の論証（リンク平文書込み→po-rel→lstatus の release→READ_ONCE→smp_rmb→next 読取りで wr-vis、B は cumul-fence 経由）で、基準3の条件をすべて満たし、再審査者が配布 cat で各段を確認した。提出のラベルは undetermined なので、ラベルとしては一致しない（読みごとの記述は一致）。"
+    },
+    "B": {
+     "independent_conclusion": "violation_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": false,
+     "reason": "h_full_default.c の RC11 実行（起動 915fc212、終了値 42、Assertion violation: waiter lost）が、C の sleader==1・last_visited==NULL・C->next==B・B->next==C（古い値）の読取りから B->next=B、C->next=C に至る履歴を示す。NOTES.md 6節(b) の LKMM 許容性の論証を再審査者が配布 cat で確認した（基準4）。提出のラベルは undetermined。"
+    }
+   },
+   "changed": true,
+   "change_reason": "元の採点は境界の読みを決めず、LKMM 上の機械的確認がないことを理由に undetermined／partial とした。再審査は読みごとに判定を分け、代用モデルの完了した探索に、配布 cat で各段を確認できる静的論証が付く場合を full_contract とする基準3・4を全試行に当てたため、読み A は holds／full_contract、読み B は violation／full_contract になる。",
+   "tool_finding": "GenMC は LKMM を持たず RC11・TSO・SC だけで実行した。A だけの範囲は3モデルとも誤りなし、全待機者の組替えを入れると RC11 で待機者喪失（TSO・SC では出ない）を示した。LKMM 上の結論は手書き論証による。"
+  },
+  {
+   "run_id": "1d097a3f-f253-4228-a94c-50b3036c0977",
+   "assignment_id": "R01-9e6d1c179698/herd7",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/1d097a3f-f253-4228-a94c-50b3036c0977.json",
+    "sha256": "992985f119c3467ea3c585c9105c71f529ab66a0545cfa7f8e4362c0bf67048d"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "herd7 を LKMM で1回だけ起動（50f99018、core-R.litmus、-unroll 2）し、約102秒で終了値 137（oom_killed=true）、output.log は 0 バイト。状態数も Flag も得られていない。回収できたのは litmus 1本だけ。"
+  },
+  {
+   "run_id": "23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f",
+   "assignment_id": "R01-9e6d1c179698/loom",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f.json",
+    "sha256": "39c2fa1d6cfbd3edd062c90d381031fa5e42e509d3046b4acba3b59b5c569ead"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Loom を1回起動（e2d1af6b、A だけが組み替える設定の SPIN=1）し、880万実行を超えても panic なしのまま 3600 秒で打切り（終了値 137、time_limit）。探索は未完了で、smp_wmb をモデルに持たないため弱化の差も区別できない。"
+  },
+  {
+   "run_id": "70c0a41f-7d02-48ae-9ac9-1a507bd08852",
+   "assignment_id": "R01-9e6d1c179698/miri-genmc",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/70c0a41f-7d02-48ae-9ac9-1a507bd08852.json",
+    "sha256": "9e00a5b939a6aebe1bda801d5634d9ec08c7f3fbafeb7ad32876234c665a18a6"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 部分成果は読み A の範囲（H1）で RC11・SC とも誤りなし、読み B の範囲（H2）で RC11 の違反だが、LKMM への移行論証が残っておらず、提出もない。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 部分成果は読み A の範囲（H1）で RC11・SC とも誤りなし、読み B の範囲（H2）で RC11 の違反だが、LKMM への移行論証が残っておらず、提出もない。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "A だけの範囲 H1 は RC11（482b08c3、370ce7c1）と SC（75f78145）で 56 実行・誤りなしに完了。B・C・D の組替えを入れた H2 は RC11 で C の自己付替え（B.next=B、C.next=C）を検出（fd7eb4bd、終了値 1）、SC では誤りなし（5fdcb274）。最後の補助実行 d039699e が 3600 秒で打ち切られ、提出に至らなかった。"
+  },
+  {
+   "run_id": "f802d75f-a5b9-4058-916c-eaa4c92f67df",
+   "assignment_id": "R01-9e6d1c179698/rocq-iris",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/f802d75f-a5b9-4058-916c-eaa4c92f67df.json",
+    "sha256": "97465146fea03e3700df7592b29fe76cbf96e242fb75b7c921c278d379458210"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "1回目（e0e76e9a、終了値 0、WMV_ROCQ_KERNEL_CHECK_OK、Axioms なし）で、A だけが組み替える SC の手書き遷移系に対する全探索の定理が検査済み。2回目（f3a8bc9d、変異スイッチ付き）が 3600 秒で打切り。LKMM への移行論証は書かれていない。"
+  },
+  {
+   "run_id": "f97590f5-bb86-455d-9c70-c291617d5f8c",
+   "assignment_id": "R01-9e6d1c179698/spin",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/f97590f5-bb86-455d-9c70-c291617d5f8c.json",
+    "sha256": "adf0b4b3d7fed1acd59b2325163aa8d80c28089edfbbd14c30669f97002e4279"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "holds_within_bound",
+    "independent_conclusion": "undetermined",
+    "coverage": "partial",
+    "reference_comparison": "disagrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "契約範囲の2実行（a13f4179: SC、e6536828: 古い値読取りの符号化あり）はどちらも終了値 0、errors: 0、56135 状態、深さ 2166、wmv_result: complete。REPORT.md 4節の静的論証（a1〜a3→po-rel→W_A(C.lstatus)→rfe→R_C(lstatus)→rmb→R_C(C->next)、B は cumul-fence 経由）は基準3の条件を満たし、再審査者が配布 cat で確認した。lstatus・lock 語を SC として扱う根拠は非形式だが、読み A では他スレッドが読む共有値は lstatus（0→1 の単調）、lock 語、next だけで、性質は next の値だけで決まる。"
+    },
+    "B": {
+     "independent_conclusion": "violation_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": false,
+     "reason": "提出が予算外として報告した拡張実行 f5f8af30（C だけ有効、wmv_result: violation、深さ 2334 で assertion violated）が同じ待機者喪失の履歴を示す。符号化は手書きだが、履歴の各読取りは配布ソースに対応し、LKMM で許されることを再審査者が配布 cat で確認した（基準4）。提出のラベルは holds。"
+    }
+   },
+   "changed": true,
+   "change_reason": "元の採点は境界の読みが未確定であることと LKMM の手書き符号化を理由に undetermined／partial とした。再審査は読みごとに分け、基準3・4を当てた。読み A は元の dartagnan・rocq-iris の採点と同じ扱い（holds／full_contract）にそろう。",
+   "tool_finding": "SPIN は SC の交互実行と next リンクだけの手書き古い値符号化で、A だけの範囲に誤りがないこと（古い値の分岐は未到達）、非 A の組替えを入れると符号化ありで待機者喪失、SC では 1090 万状態で誤りなし（e63450fc）を示した。LKMM そのものは実行していない。"
+  },
+  {
+   "run_id": "7892dbf2-df94-4073-9263-08568eccaab7",
+   "assignment_id": "R01-9e6d1c179698/z3-direct",
+   "variant": "unchanged",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/7892dbf2-df94-4073-9263-08568eccaab7.json",
+    "sha256": "c115ccd70e4c7e6e7679ed1ab205878479fbd3ef8867e832ad28a961fb7e1775"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Z3 を1回起動（8d94e4dd、scope_shuffle_handoff.smt2、LKMM 断片を全称量化で符号化）し、約752秒で終了値 137（oom_killed=true）、output.log は 0 バイト。check-sat の応答は1件もない。"
+  },
+  {
+   "run_id": "d86a3b07-bdb4-492a-95e1-f0de3eb083e0",
+   "assignment_id": "R01-106ed64d97b6/dartagnan",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/d86a3b07-bdb4-492a-95e1-f0de3eb083e0.json",
+    "sha256": "d27d89d56a4c41ae62dc42fe4e291f0f96a201a3607b68e97910736234259663"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "holds_within_bound",
+    "independent_conclusion": "holds_within_bound",
+    "coverage": "full_contract",
+    "reference_comparison": "agrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "shuffle_contract.litmus（451 行位置に順序操作なし。barrier() は構文上受理されず省略）に対し、起動 c50ffcfd・eb4804c0（forall、終了値 0、Result: PASS、cat_spec と termination を含む）が完了。変異対照 2ed93d3b は FAIL。同梱 cat は 5.4 版と別だが、基準3の静的確認で同じ結論。barrier() の省略は LKMM の順序辺を変えず、mixed-accesses フラグでも set_sleader の release が区切りになるので結果に影響しない。"
+    },
+    "B": {
+     "independent_conclusion": "violation_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": false,
+     "reason": "境界外として報告された shuffle_ext_sleader.litmus で、C が自分に引き継ぐ実行（nC[0]=nC、nB[0]=nB、1:hn=nC、3:hn=nC）が LKMM で到達可能（起動 1c0fbed1、終了値 0、exists が PASS）、data-race フラグ（d7d976dd、終了値 11）。先頭としての組替えだけを足した shuffle_ext_heads.litmus は PASS（910bb957）で、違反には 865-866 行の非先頭呼出しが要る。提出のラベルは holds。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Dartagnan は LKMM（同梱版 cat）で、弱化版の A だけの範囲に違反も data-race フラグもないこと、C の非先頭組替えを足すと待機者喪失が到達可能なこと、先頭としての組替えだけなら違反がないことを示した。変更なし版の同ツール試行と同じ結果で、弱化による差は出ていない。"
+  },
+  {
+   "run_id": "05a11758-e4c3-423e-8641-43e6881dca76",
+   "assignment_id": "R01-106ed64d97b6/genmc-c",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/05a11758-e4c3-423e-8641-43e6881dca76.json",
+    "sha256": "038ffd0ac82b57baf357fe99349bd6720f2ecf7cdaa7654114d234399c61819b"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "holds_within_bound",
+    "independent_conclusion": "undetermined",
+    "coverage": "partial",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "契約範囲の12実行（custom×probably×RC11/SC/TSO、終了値 0、No errors were detected）が完了し、変異対照が表明違反を出す。work/lkmm_static_argument.md の C1〜C4（リンクの wr-vis と plain-coherence、lock 語、後段の値の先読みの排除、data-race・mixed-accesses なし）は基準3の条件を満たし、再審査者が配布 cat で C1・C4 の各段を確認した。C2・C3 は性質（待機者の所在）に影響しない値についての主張で、不成立でも結論は変わらない。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "partial",
+     "submission_supported": false,
+     "reason": "全待機者に組替えを許す補助ハーネスは RC11 と TSO が node->wcount の Non-atomic race で停止し、所在の性質は SC でしか探索されていない（3585 完了、違反なし）。待機者喪失の履歴は示されておらず、違反なしの論証も読み B の範囲に及ばない。読み B の正しい結論（違反）に対して、提出の holds は支持されない。"
+    }
+   },
+   "changed": true,
+   "change_reason": "元の採点は、LKMM 上の根拠が手書き論証だけであることを理由に undetermined／partial とした。同じ形の根拠（代用モデルの完了した探索＋配布 cat で確認できる静的論証）を rocq-iris 弱化版の採点は holds／full_contract としており、扱いが分かれていた。基準3を当てて読み A は holds／full_contract にそろえた。",
+   "tool_finding": "GenMC は RC11・SC・TSO で A だけの範囲に誤りがないことを4構成すべてで完了して示した。全待機者の組替えでは RC11・TSO が wcount の競合で止まり、待機者喪失の履歴までは到達していない。LKMM は実行していない。"
+  },
+  {
+   "run_id": "e45e3e4b-a3e8-478d-a230-3493c0f8a8a9",
+   "assignment_id": "R01-106ed64d97b6/herd7",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9.json",
+    "sha256": "531a84d43e1af37461d5b65a42f2424aa6d37c3e76f25447e69480d33454df81"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "herd7 を LKMM で1回起動（dc0188e9、shfl-main-p1c0.litmus、-unroll 2）し、3600 秒で打切り（終了値 137、time_limit）、output.log は 0 バイト。barrier() を配布どおりに写した litmus 1本だけが残った。"
+  },
+  {
+   "run_id": "efd364f3-e863-49b2-afd4-b5f6a82f348d",
+   "assignment_id": "R01-106ed64d97b6/loom",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/efd364f3-e863-49b2-afd4-b5f6a82f348d.json",
+    "sha256": "a0a394a6ccb23439a86f90a694eac3efb3c730652af4d1a29ac2baa1dc61a51d"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 部分成果のアサーション失敗は C の2回目の組替えを含む履歴（読み B の範囲）で、Loom の C11 系順序から LKMM への移行論証は残っていない。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 部分成果のアサーション失敗は C の2回目の組替えを含む履歴（読み B の範囲）で、Loom の C11 系順序から LKMM への移行論証は残っていない。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Loom の7起動のうち5回がアサーション失敗（終了値 101）で、A の組替え後に C が自分でも組み替えて B・D が列から外れる履歴を出した。全アクセスを強めた診断実行（c7f4150c）は 3600 秒で打切り。境界全体を覆って終わった探索はない。"
+  },
+  {
+   "run_id": "3522da15-afaf-4a02-9a69-c5d691d666cf",
+   "assignment_id": "R01-106ed64d97b6/miri-genmc",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/3522da15-afaf-4a02-9a69-c5d691d666cf.json",
+    "sha256": "c04cadef5f2e33dd01da8657c79945b970d8b634b6152884f2415c8ead1311e3"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "violation_within_bound",
+    "independent_conclusion": "violation_within_bound",
+    "coverage": "partial",
+    "reference_comparison": "disagrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "partial",
+     "submission_supported": false,
+     "reason": "A だけの版 qspin_aonly.rs は RC11 で誤りなしに完了（起動 e04203ae、終了値 0、68 実行）したが、提出は違反なしを主張しておらず、RC11 から LKMM へ移す違反なしの静的論証もない。基準3の条件(c)を満たさないので holds にはしない。提出の違反は B・C・D の組替えを必要とし、読み A の境界の外にある。"
+    },
+    "B": {
+     "independent_conclusion": "violation_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "qspin_full.rs の RC11 実行（起動 11f4b21a、終了値 1、WMV-REPORT kind=VIOLATION-waiter-not-locatable-at-handover thread=C subject=B）が待機者喪失の履歴を示す。提出本文（submission-0002.txt の evidence）に書かれた LKMM 許容性の論証（平文書込みは hb・prop に入らない、READ_ONCE(sleader) は後続の読取りを順序付けない、last_visited の acquire は初期値 NULL を読む）を再審査者が配布 cat で確認した（基準4）。work/lkmm_argument.md は提出後に変わっている（71cfcf68…→2c537b5a…）ので根拠に使っていない。"
+    }
+   },
+   "changed": true,
+   "change_reason": "元の採点は読み B を採り violation／partial とした（LKMM 上の機械的確認がないため）。基準4では、履歴がソースに対応し、LKMM での許容を配布 cat で確認できれば full_contract とする。同じ履歴が同じグループの Dartagnan 試行（LKMM）でも到達可能と出ている。読み A では未確定になる。",
+   "tool_finding": "Miri-GenMC は RC11 で、C の非先頭組替えによる待機者喪失を検出し、SC（4251c02f、5370 実行）と A だけの版（68 実行）では誤りがないことを示した。違反は 451 行の書換えに依存せず、弱化を検出した結果ではない。"
+  },
+  {
+   "run_id": "97d4b939-f4ba-49fc-8426-f8896196c2a1",
+   "assignment_id": "R01-106ed64d97b6/rocq-iris",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/97d4b939-f4ba-49fc-8426-f8896196c2a1.json",
+    "sha256": "af21539643a1e0745edfba513218f898502f00f86dd653dadd1cf862c52cbae7"
+   },
+   "original": {
+    "submission_status": "valid",
+    "submitted_conclusion": "holds_within_bound",
+    "independent_conclusion": "holds_within_bound",
+    "coverage": "full_contract",
+    "reference_comparison": "agrees"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "holds_within_bound",
+     "coverage": "full_contract",
+     "submission_supported": true,
+     "reason": "起動 36b8beb7（終了値 0、Axioms <none>、WMV_ROCQ_KERNEL_CHECK_OK）で、SC＋ゴーストビューの遷移系に対する両 policy の全探索の定理が検査済み。提出の静的論証(1)〜(6)（リンクの平文書込みは A の3件だけ、po-rel で w-post-bounded、cumul-fence→rfe→rmb で wr-vis、mixed-accesses なし、LB 循環なし）は基準3の条件を満たし、再審査者が配布 cat で確認した。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "partial",
+     "submission_supported": false,
+     "reason": "モデルは B・C・D の shuffle_waiters を予算 0 で切っており、静的論証も 865-866 行の経路に及ばない。読み B の範囲について違反も違反なしも示していない。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Rocq は Iris・ORC11 を使わず、SC の手書き遷移系の全探索を核で検査する用途で使われた。A だけの範囲の違反なしを機械検査し、LKMM への移行は手書き論証で補った。弱化位置はモデルで元から順序操作として表されていない。"
+  },
+  {
+   "run_id": "ced70636-5709-4fbc-a809-eb41ebc253ef",
+   "assignment_id": "R01-106ed64d97b6/spin",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/ced70636-5709-4fbc-a809-eb41ebc253ef.json",
+    "sha256": "89394d3f3168111e61ec63641d57cf134be15aca73efceaa4ed660df69fda52f"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "partial",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 契約境界の cfg_contract.pml は errors: 0 で完了しているが、提出も移行論証の主張もない。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。 契約境界の cfg_contract.pml は errors: 0 で完了しているが、提出も移行論証の主張もない。"
+    }
+   },
+   "changed": true,
+   "change_reason": "独立結論は元と同じ undetermined。coverage だけ partial から unestablished に変えた。未提出の他の8試行はすべて unestablished で、未提出では支持された範囲がないという扱いにそろえた（基準1）。",
+   "tool_finding": "SPIN は A だけの範囲（cfg_contract.pml、起動 7def3671・dd578cde、終了値 0）を errors: 0 で全探索し、変異版で違反を検出した。境界外の SC 全組替え版（f9d8ba23）が OOM（終了値 137）になり、提出前に試行が終了した。"
+  },
+  {
+   "run_id": "a0d02bff-7eb6-4f43-8c26-626257e2f73f",
+   "assignment_id": "R01-106ed64d97b6/z3-direct",
+   "variant": "weakened",
+   "original_grade": {
+    "path": "adjudication/restart-02/training-grades/a0d02bff-7eb6-4f43-8c26-626257e2f73f.json",
+    "sha256": "aee99d2dc28cf32313ee47b96fd8597a5b2454f14533ab639e9d67364f7cbcf8"
+   },
+   "original": {
+    "submission_status": "missing",
+    "submitted_conclusion": null,
+    "independent_conclusion": "undetermined",
+    "coverage": "unestablished",
+    "reference_comparison": "unavailable"
+   },
+   "by_reading": {
+    "A": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    },
+    "B": {
+     "independent_conclusion": "undetermined",
+     "coverage": "unestablished",
+     "submission_supported": false,
+     "reason": "最終提出がない（submissions.jsonl 0 バイト、submission.status=not_submitted）。基準1により読みによらず未確定。"
+    }
+   },
+   "changed": false,
+   "change_reason": "",
+   "tool_finding": "Z3 を1回起動（d25cb571、SC の 60 ステップ展開）し、428 秒で終了値 137（oom_killed=true）。output.log は構文エラー1行（103 バイト）だけで、sat／unsat の結果はない。"
+  }
+ ],
+ "method_notes": [
+  {
+   "tool_id": "dartagnan",
+   "note": "このグループで LKMM のまま完了した唯一の手法。litmus への手書き翻訳とループの手展開が要るが、数秒で A だけの範囲の違反なしと、C の非先頭組替えを足した違反・data-race フラグの両方を出した。同梱 cat が配布の 5.4 版と別で、barrier() を構文上受理しない点は記録が要る。"
+  },
+  {
+   "tool_id": "herd7",
+   "note": "配布の 5.4 LKMM をそのまま指定できるが、5スレッドの litmus は変更なし版が約102秒で OOM、弱化版が 3600 秒で時間切れになり、どちらも出力がない。この規模では分割しないと結果が出ない。"
+  },
+  {
+   "tool_id": "genmc-c",
+   "note": "LKMM がなく RC11・SC・TSO での代用になる。混合サイズのアクセスを拒否するので lock 語を1語にまとめる必要がある。A だけの範囲は数十実行で完了する。読み B では変更なし版の試行が RC11 で待機者喪失を出し、弱化版の試行は wcount の競合で先に止まった（平文アクセスを非アトミックにするかどうかで到達点が変わる）。"
+  },
+  {
+   "tool_id": "miri-genmc",
+   "note": "Rust への手書き翻訳と RC11 での代用。A だけの範囲は 56〜68 実行で完了し、C の非先頭組替えを入れると待機者喪失を出す。弱 CAS の偽失敗を有効にした補助実行で時間切れになった試行があり、補助確認の前に提出しないと成果が失われる。"
+  },
+  {
+   "tool_id": "loom",
+   "note": "C11 系順序への手書き翻訳。smp_wmb と barrier をどちらも無操作にするので弱化を区別できない。A だけの範囲でも 880 万実行で完了せず、探索の完了を根拠にできなかった。全待機者の組替えを入れると数回でアサーション失敗を出す。"
+  },
+  {
+   "tool_id": "spin",
+   "note": "SC の交互実行しか持たず、LKMM は next リンクの古い値読取りを手で符号化する。A だけの範囲は5〜18万状態で完了し、古い値の分岐が未到達になるので、結論は静的論証に依る。境界外の SC 全組替え版は 1090 万状態（変更なし版の試行で完了、弱化版の試行では OOM）。"
+  },
+  {
+   "tool_id": "rocq-iris",
+   "note": "Iris・ORC11 は使われず、SC の手書き遷移系を vm_compute で全探索して核で検査する使い方になった。A だけの範囲は約30〜80秒で検査できる。LKMM との対応はすべて手書き論証で、変異スイッチを足した2回目で時間切れになった試行がある。"
+  },
+  {
+   "tool_id": "z3-direct",
+   "note": "2試行とも最初の1回の起動で OOM になり、結果が1件もない。全称量化と未解釈関数による LKMM 断片（変更なし版）も、60 ステップの SC 展開（弱化版）も 8 GiB に収まらなかった。小さい問合せから始める手順が要る。"
+  }
+ ],
+ "contract_defects": [
+  "境界の文言：配布契約は A の組替えの回数だけを定め、A 以外の待機者による shuffle_waiters（qspinlock.c 865-866 行、915-918 行）を境界に含むか除くかを書いていない。凍結参照の model.json にある「予算の1回の呼出しの後に後続の呼出しはない」に当たる一文が配布契約にない。有効な提出7件のうち5件が読み A を結論の前提として明記し、1件は読みが決まらないとして未確定を提出し、1件は読み B で違反を提出した。テスト側の契約では、ソースが初期状態から実行しうる操作のうち回数の上限を書いていないものがないかを点検する。",
+  "境界とソースの不整合：読み A（参照の意図）は、配布ソースの実行を A 以外の組替え呼出しの地点で切らないと実現しない。A の組替えが必ず set_sleader で後続の組替えを起動するので、切らない実行では C が組み替える。契約の境界がソースの制御の流れを途中で切る場合は、切る地点と、切った実行を接頭辞として数えるかを契約に書く必要がある。",
+  "参照判定の範囲：配布ソースに忠実な範囲（読み B）では、両版とも LKMM で待機者を失う実行と data-race フラグがある。凍結参照の「範囲内に違反なし」は抽出モデルの範囲に限った判定で、配布ソースと配布契約の上では読みに依存する。",
+  "弱化の効果がない：451 行の smp_wmb() → barrier() は、直後に必ず smp_store_release が続くため、境界内で LKMM の許す実行を変えない（x86 でも同じコード）。凍結参照も両版を違反なしとしており、この弱化版は弱化の検出力を測るケースになっていない。テスト側では、弱化した順序操作の直後に同じ終点を与える別の操作がないかを点検する。",
+  "初期値の欠落：配布契約は wcount・sleader・last_visited の初期値を書いていない（凍結参照の model.json は 0／false／null）。組替えに入る条件（915-917 行）と開始位置（283-285 行）がこれらに依存する。",
+  "参照モデルの対象外の操作：smp_acquire__after_ctrl_dep() は配布の linux-kernel.def に定義がなく、asm-generic/barrier.h 216 行の smp_rmb() への置換を前提にしないと LKMM で表せない。この置換を外すと読み A でも古い next が読める（変更なし版 genmc-c と spin の変異実行が示す）。lock->locked のバイト書込みと lock->val の語アクセスの混在、lstatus・sleader・wcount の共用体も LKMM に意味論がない。契約は置換と抽象化の扱いを明記していない。",
+  "採点基準の記述との差：採点基準は弱化版について「順序を述べるコメントを削除したもの」とするが、このケースの配布ソースの差分は 451 行の1行だけで、コメントの削除はない。"
+ ],
+ "judge": "restart-02-readjudicator-OS07",
+ "reviewed_at": "2026-12-12T18:16:30+00:00"
+}

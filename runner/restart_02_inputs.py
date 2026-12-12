@@ -200,6 +200,9 @@ def validate_registration(root, *, check_scaffold):
             checked_file(root, manifest[key])
         if file_hash(root / "distribution/manifest.json") != manifest["source_distribution_sha256"]:
             raise ValueError("Distribution manifest changed after preregistration")
+        for added in manifest.get("added_distributions", []):
+            if "superseded_by_amendment" not in added and file_hash(root / added["path"]) != added["sha256"]:
+                raise ValueError("An added distribution manifest changed after its registration")
         if manifest["agent"] != agent_conditions():
             raise ValueError("The agent conditions differ from the preregistration")
     return manifest, sha

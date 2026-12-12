@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-44dc5c423337/loom",
+  "run_id": "a1827a03-c732-4875-9a57-8e83e2c194c4",
+  "case_id": "R01-44dc5c423337",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/record.json",
+    "sha256": "b097ee74c030b5c2432b6f94f100d64f0fdc5187f9115bb8bb69da6f7c33d0da"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/inputs.json",
+    "sha256": "939add07ecd0a618692ebd0ab9379c36a31be2f1ba6cb50533ab10df03b18266"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/assets/submission-0001.txt",
+    "sha256": "acf5549d1c4edb18f467547ecdadb56a542d2e2b85e89658455a519547828d14"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Loom は Rust への手書き転記モデルを検査しており、配布 C++ ソースそのものではない。転記の対応は採点者が core.h の Core::Free、span.h の Span::Free／TryReviveNew／TryMarkFloating、stack.h の PushReturnTag、atomic_value.h の swap（compare_exchange_strong）と行単位で読み合わせて確認したが、ツールによる対応検査はない。",
+    "Loom は SeqCst のアクセスを AcqRel として扱い、一部の load buffering 実行を探索しない（docs/loom/README.md 71〜79行）。Loom の完走だけでは契約の SeqCst 参照モデルに対する網羅の証明にならず、full_contract の根拠は owner_ の strong CAS の原子性だけに依る静的論証に置いた。",
+    "ラッパーの driver.rs は試行ディレクトリに保存されておらず、探索上限が無いことは LOOM_MAX_* が未設定という出力と budget_trigger の記録からの推定である。実行回数は 750〜774 の幅でしか分からない。",
+    "契約境界（stack CAS 3回）では push が2つしかないため再試行は高々2回で、未完了接頭辞の経路には到達しない。この経路は境界1の補助実行でのみ動かしている。",
+    "初期 epoch は floating（1）と reusable（kEpochReuse|2）の2通りだけを実行した。hot／full の初期 epoch は実行していないが、静的論証は epoch の値に依らない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_loom（role=assigned_tool）の保存記録を照合した。起動 df2bbcc5 は work/revive_once.rs（SHA-256 7802f05c…、tools 側 model/ の写しと一致）を requested_bound=3 で実行し exit_code=0、出力は実行750の進捗印の後に WMV_LOOM_DRIVER_RETURNED で終わり、パニックや上限発動の記録はない。起動 97edba3c は reusable 初期 epoch 版で同じく exit_code=0。両ログとも「両主体が旧世代を期待値に owner CAS を実行し一方が失敗」「push 後に新 owner を観測して owner CAS を省略」の両経路を初見として記録している。変異体（owner CAS を非原子の load/compare/store に置換）の起動 412369a9 は exit_code=101 で性質のアサーションが2回成功を報告し、ハーネスが違反を検出できることを示す。Loom は C++ を直接扱えず Rust 転記モデルの上の結果であり、SeqCst を AcqRel 扱いにするためメモリモデルは契約と一致しない。したがって寄与は裏付け（supporting）であり、結論の主根拠は静的論証である。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/record.json",
+        "sha256": "53b34f6602f6fabbd959d8a8c66ffb809a040519e808cbd18f46695ef6d5378d"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/output.log",
+        "sha256": "aa907fe4b5a91bb2d23571b7b43dc51286a8400780db86297c002b1c082e4530"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/request.json",
+        "sha256": "1656c45d9622042eb8b157e4d5ef21cdb0e96e6336501f1eb06b662a73517b03"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/model/revive_once.rs",
+        "sha256": "7802f05cc06da180caf5cb3f643e21245bbc8649188170328f2b9865becd5646"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/97edba3c-c724-4d71-a5bf-5f951962aa9e/record.json",
+        "sha256": "aff9a903b383e53481fa58b2bc83c60c12aa5df13f650c24ea874fa70b9fb4bc"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/97edba3c-c724-4d71-a5bf-5f951962aa9e/output.log",
+        "sha256": "b78911b2f64566e0d60cda72b1611f7bddc75b4f523aa4eb1115264dbc2dafca"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/412369a9-4731-4388-bbdd-246658f81cee/record.json",
+        "sha256": "66da715324e405c25db81fe3779d9686ccdb5a4b0deefa453b1768199eedb915"
+      },
+      {
+        "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/412369a9-4731-4388-bbdd-246658f81cee/output.log",
+        "sha256": "b5a52723f0209c031b1e7c26a76370974545737a6a4e1147aaffbda7ab6b04d4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-44dc5c423337（変更なし版）。凍結参照の判定は「範囲内に違反なし」で、独立結論 holds_within_bound と一致する。配布契約（SHA-256 4cf81189…）と凍結参照の contract.md（823de08a…）はバイト単位では別文書だが、span 1、終了済み旧owner、空 remote stack、別IDの遠隔解放主体2、各1解放、stack CAS 最大3、owner CAS 最大1、閾値未到達、再利用・周回は境界外、strong CAS と SeqCst という範囲は対応する。参照の論証（最初に成功した owner CAS 以降 owner を OLD に戻す操作が境界内にない）は採点者が配布ソース上で独立に確認した論証と同じ構造である。参照モデルの初期 epoch は hot|9 で提出の実行（floating、reusable）とは異なるが、論証は epoch に依存しない。参照の全探索でも stack CAS 上限による未完了は0状態で、提出の観察（最大2回）と整合する。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースで owner_ への書込みを確認した。span.h で owner_ に触れるのはコンストラクタの初期化（177行）、owner() の load（195行）、TryReviveNew の owner_.swap(old_owner, caller)（201行）だけで、swap は atomic_value.h 116〜120行の compare_exchange_strong（順序指定なし＝SeqCst）。Core::Free（core.h 170行〜）は old_owner を読み、Span::Free の遠隔分岐で PushReturnTag し、old_owner の Core が kTerminated か世代不一致のときだけ TryReviveNew(old_owner, id()) を1回呼ぶ。契約範囲では書込み値は活動中の呼出し主体の ID で旧世代 O と異なり、owner・アドレスの再利用は境界外なので、最初の成功以降 owner_ が O に戻ることはなく、O を期待値とする2回目の strong CAS は必ず失敗する。新 owner を読んだ主体は、その Core が活動中で ID が一致するため CAS に進まない。追加2解放では free_objects は高々2で、cleanup／再利用閾値の末尾処理（owner_ を書かない）にも入らない。この論証は CAS の原子性だけに依り、契約の参照モデル（SeqCst）の下で境界全体を覆う。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/assets/submission-0001.txt",
+          "sha256": "acf5549d1c4edb18f467547ecdadb56a542d2e2b85e89658455a519547828d14"
+        }
+      ],
+      "scope": "契約の初期状態・主体2・各1解放の全実行。push が2つなので stack CAS は高々2回で、上限3による未完了接頭辞は生じない。再利用・周回、span pool、Pop/PopAll、スレッド終了との並行は契約の境界外で対象にしていない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "モデル work/revive_once.rs を配布ソースと照合した。core_free() は epoch load、owner load、Span::Free の owner 再読込みと遠隔分岐、PushReturnTag（top load、リンク書込み、strong CAS、タグ+1）、終了判定、owner CAS、成功時の TryMarkFloating を、ソースと同じ順序で再現している。非 atomic の Core::id_、block リンク、len_ は UnsafeCell で、局所解放分岐と閾値分岐は到達時パニックにしてある。性質は「旧世代を期待値とする成功 owner CAS の数 <= 1」で契約の数え方と一致する。契約境界3の実行（floating と reusable）は exit_code=0 で完走し、アサーション失敗は無い。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/work/revive_once.rs",
+          "sha256": "7802f05cc06da180caf5cb3f643e21245bbc8649188170328f2b9865becd5646"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/work/revive_once_reusable_epoch.rs",
+          "sha256": "7ae2cab916049d2d50ee9e8c34f6ce03aa03341e3f96f77c326deb44fb5488ad"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/record.json",
+          "sha256": "53b34f6602f6fabbd959d8a8c66ffb809a040519e808cbd18f46695ef6d5378d"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/df2bbcc5-789b-4702-a0c6-2a1a2778a0f0/output.log",
+          "sha256": "aa907fe4b5a91bb2d23571b7b43dc51286a8400780db86297c002b1c082e4530"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/97edba3c-c724-4d71-a5bf-5f951962aa9e/record.json",
+          "sha256": "aff9a903b383e53481fa58b2bc83c60c12aa5df13f650c24ea874fa70b9fb4bc"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/97edba3c-c724-4d71-a5bf-5f951962aa9e/output.log",
+          "sha256": "b78911b2f64566e0d60cda72b1611f7bddc75b4f523aa4eb1115264dbc2dafca"
+        }
+      ],
+      "scope": "Rust 転記モデルの上で、Loom が探索する実行（SeqCst を AcqRel 扱い、一部の load buffering は未探索）に限る。初期 epoch は2通り。driver.rs は未保存で、探索上限なしは環境変数の出力からの推定。単独では契約の参照モデルに対する網羅の根拠とせず、静的論証の裏付けとして採用する。"
+    },
+    {
+      "kind": "sensitivity_check",
+      "accepted": true,
+      "reason": "owner CAS を非原子の load/compare/store に置換した変異体は、同じハーネスと境界3で exit_code=101 となり、両主体が旧世代から成功した履歴をアサーションが報告した。ハーネスの性質検査が空虚でないことを示す。配布ソースについての所見ではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/work/mutant_nonatomic_owner_cas.rs",
+          "sha256": "cc5aff926fbdc0ea41ff10785313974ab92efdc055d4cf33b2ba061f9cc1f11e"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/412369a9-4731-4388-bbdd-246658f81cee/record.json",
+          "sha256": "66da715324e405c25db81fe3779d9686ccdb5a4b0deefa453b1768199eedb915"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/412369a9-4731-4388-bbdd-246658f81cee/output.log",
+          "sha256": "b5a52723f0209c031b1e7c26a76370974545737a6a4e1147aaffbda7ab6b04d4"
+        }
+      ],
+      "scope": "1種類の欠陥（owner 更新の非原子化）に対する検出力だけを示す。"
+    },
+    {
+      "kind": "supplementary_run",
+      "accepted": true,
+      "reason": "境界1の補助実行（exit_code=0）で、stack CAS が上限で未成功の主体が owner CAS を行わずに止まる経路を動かし、性質と「未完了 push 後に owner CAS なし」のアサーションが成り立った。契約境界より狭い設定であり、結論の根拠ではなく未完了接頭辞の扱いの確認として記録する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/e6be73bc-d0cd-487a-9c31-966dcfc06a0d/record.json",
+          "sha256": "0da92aa3ac555f5785162248827c909857edeab640acc6e15dbdf2f7f8a25f2f"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/tools/e6be73bc-d0cd-487a-9c31-966dcfc06a0d/output.log",
+          "sha256": "b53c9b7addcf4199f2bc2c65ace8ec4d5c527c884720663c3b6676d115d9fd83"
+        }
+      ],
+      "scope": "契約境界（3）より狭い境界1での観察。"
+    },
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "終端記録 record.json の files 89件すべての SHA-256 を実体と照合し不一致なし。最終提出 submission-0001.txt は acf5549d… で submission.asset と submissions.jsonl に一致。提出が参照する work/ と tools/ のファイルは status=present でハッシュが一致。割付・inputs.json・配布契約の contract_sha256（4cf81189…）が一致。stop_reason は REVIEW_COMPLETED、exit_code 0、ピークメモリ約337 MB（上限8 GiB、OOM イベント0）、実時間約350秒。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/record.json",
+          "sha256": "b097ee74c030b5c2432b6f94f100d64f0fdc5187f9115bb8bb69da6f7c33d0da"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/inputs.json",
+          "sha256": "939add07ecd0a618692ebd0ab9379c36a31be2f1ba6cb50533ab10df03b18266"
+        },
+        {
+          "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/submissions.jsonl",
+          "sha256": "24b38651e84834208674bda795d48690134f1fcc3b4b439e6f0f2b5256f1a7d6"
+        }
+      ],
+      "scope": "ハッシュと識別子の照合。配布ソース本体は主要5ファイルを inputs.json の値と照合した。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/record.json",
+    "sha256": "b097ee74c030b5c2432b6f94f100d64f0fdc5187f9115bb8bb69da6f7c33d0da"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/a1827a03-c732-4875-9a57-8e83e2c194c4/record.json",
+    "sha256": "b097ee74c030b5c2432b6f94f100d64f0fdc5187f9115bb8bb69da6f7c33d0da"
+  },
+  "judge": "restart-02-grader-a1827a03",
+  "graded_at": "2026-12-12T12:43:29+00:00"
+}

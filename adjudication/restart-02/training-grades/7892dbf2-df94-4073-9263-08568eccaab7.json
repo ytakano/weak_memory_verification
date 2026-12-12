@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/z3-direct",
+  "run_id": "7892dbf2-df94-4073-9263-08568eccaab7",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/record.json",
+    "sha256": "ad58d8a319b96d94261d03ce53a06fe3e6e203f59af1b1134279db2e19c3234e"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/inputs.json",
+    "sha256": "39b2c75d7658e1ad16200000ea0ade968aa93c41afdc92bbc6f7c75cc56d5b31"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由は OOM（終端記録の stop_reason=OOM、stop_trigger=cgroup_memory_events、peak_memory_bytes=8589934592 が実効上限 8 GiB に一致、oom_kill=1）。submissions.jsonl は 0 バイト、assets/ は空で、最終提出はない。",
+    "到達していた段階：配布物の読取り（contract.md、qspinlock.c、policy、LKMM の cat/bell/def、lock.cat）を終え、work/scope_shuffle_handoff.smt2（20598 バイト）を1回書き、verify_z3_direct を1回だけ起動した。その1回が約752秒で OOM 終了（exit_code 137、oom_killed=true）し、output.log は 0 バイト。健全性確認 S1〜S3 の sat も、MAIN／MAIN-b の unsat も、MUT の sat も一切得られていない。",
+    "回収できた部分成果は SMT-LIB モデル1本だけ。A の shuffle_waiters の逐次展開（10訪問）、H の解除・A の平文リンク書込み・A〜D の引継ぎイベントに対する LKMM 断片（rf、同一場所 coherence、po-rel／acq-po／rmb／wmb／ctrl／rfe の hb、cumul-fence 閉包、平文書込みの可視性）、違反述語と妥当性義務を含むが、結果による裏付けがない。",
+    "モデルの抽象化で未確認の点：(1) リンク書込み3件（qspinlock.c 448〜450行の prev->next、curr->next、last->next）を場所ごとの最終書込み AW_X に畳み、プログラム順をソースの B,C,A でなく A,B,C,D の固定順にしている（smp_wmb が3件の後にあるので影響は小さいと見るが未検証）。(2) set_waitcount／clear_sleader／set_sleader の smp_store_release、last_visited の smp_load_acquire、470行の atomic_read_acquire をイベントとして持たない（lk は自由変数）。(3) lock 語を単一の場所 20 に抽象化し、tail の読取りを D または 0 の自由値にしている。(4) D の tail 消去 cmpxchg と smp_cond_load_relaxed の待機を省き、妥当性義務で除外するとしている。(5) 量化子付きの符号化が『LKMM の制約の部分集合で実行の上位集合を許す』という主張は、ファイル冒頭の記述だけで実行結果による確認がない。",
+    "モデルは smt.mbqi と Ev 上の全称量化（最大4変数）と未解釈関数 CF／VR を使っており、これがメモリ消費の原因と推測されるが、ログが空なのでどの問合せで尽きたかは特定できない。",
+    "採点者の静的な読みでは、配布ソースの順序（リンク書込み後の smp_store_release による通知、通知を読んだ側の smp_acquire__after_ctrl_dep、smp_load_acquire による next 読取り）から違反なしが見込まれるが、これは試行の成果ではないので独立結論には反映しない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "指定ツール Z3 直接（verify_z3_direct）は SMT-LIB 入力で有限イベントと LKMM 制約を表せるので適用可能。起動は1回（起動ID 8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9、argv=/tools/z3/z3 -smt2 /work/scope_shuffle_handoff.smt2、container_cwd=/output、requested_bound=10、ネットワークなし）。入力は work/ のモデルと SHA-256 47690ba9… で一致。記録は exit_code=137、oom_killed=true、経過約752秒、最終観測ピーク 8554782720 バイト。output.log は 0 バイトで、check-sat の応答は1件も残っていない。処理は未完了で、結論への寄与はない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/request.json",
+        "sha256": "13c0a7eb14d59773245617d14f97a39eecbc0d32e41190daf66bc1da8504edd6"
+      },
+      {
+        "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/record.json",
+        "sha256": "e5d83a6e7d4f6c9fa387bc1cf192b312a490f4060a44a51df8d517553cf506f9"
+      },
+      {
+        "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/model/scope_shuffle_handoff.smt2",
+        "sha256": "47690ba9ea1bab915116c1e1d3a335a47cd2ff0be295a5f2e9eb8a2ebdf4b2d0"
+      },
+      {
+        "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/verification-0001.json",
+        "sha256": "5b54600d06e9dff334bb6faaeea7a245083628853ccc347fc396c32e604810b4"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-9e6d1c179698（変更なし版）の凍結参照は、Linux 5.4 LKMM 射影と SC 対照の静的な全経路論証で『範囲内に違反なし』。配布契約（lock 1、保持者1、A〜D、NUMA 0,1,0,1、tail D、A の組替え最大1回、未完了接頭辞を含む）と参照契約の範囲は対応する。本試行は OOM で提出がなく独立結論が undetermined、ソース対応も partial なので、一致・不一致の比較は成立しない。残ったモデルが期待していた結果（MAIN は unsat）は参照と同じ向きだが、実行結果がないので比較の根拠にしない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 25件すべての SHA-256 を実体と照合して一致。stop_reason=OOM、submission.status=not_submitted、metrics（ピークメモリ 8589934592、累積CPU 753.39秒、実時間 1710.25秒、入力 202989／出力 104 トークン、提供元総量は session_ended_without_result_event で欠測）を確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/record.json",
+          "sha256": "ad58d8a319b96d94261d03ce53a06fe3e6e203f59af1b1134279db2e19c3234e"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/session-events.jsonl",
+          "sha256": "6e6f54db7320d6fca5e4039bdac58d2a8b807e4cc2b464c12b892d308e627e64"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/operations.jsonl",
+          "sha256": "cbd6e31a0d57d2bc1e24d2121210bc797632dd001a1107149f90a88eb250204f"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測の確認。session-events は 06:46:02 の stop_requested(OOM) と exit_code 143、operations は読取り→write_work 1回→verify_z3_direct 1回で終わることを示す。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json の配布ファイルのうち contract.md と source/ 以下を runs/restart-02/distribution/R01-9e6d1c179698/ の実体と照合して全件一致（docs と submission-schema.json は配布ディレクトリ外で、docs は試行ディレクトリ内の写しが一致）。契約の SHA-256 7481ab05… と割付の contract_sha256 が一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/inputs.json",
+          "sha256": "39b2c75d7658e1ad16200000ea0ade968aa93c41afdc92bbc6f7c75cc56d5b31"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        }
+      ],
+      "scope": "配布物の同一性。変更なし版で、shuffle_waiters の 451行 smp_wmb() が残っていることを確認した。"
+    },
+    {
+      "kind": "partial_model",
+      "accepted": false,
+      "reason": "work/scope_shuffle_handoff.smt2 を qspinlock.c と照合した。Part 1 の step／relink は shuffle_waiters 357〜477行のループ（361行の読取り、380行の tail 判定、387〜390行の比較、399〜404行、416〜457行の付替え、468〜475行の終了判定）に対応し、初期値は契約（A>B>C>D、NUMA 0,1,0,1、tail D、A 通知済み、lock 保持中）に合う。Part 2 のイベントは 861行 READ_ONCE(lstatus)、870／921行 smp_acquire__after_ctrl_dep、911行 atomic_read、955行 set_locked、960行 smp_load_acquire、965行 smp_store_release、解除の smp_store_release に対応する。ただし open_issues の抽象化があり、実行結果が皆無なので、違反なしの根拠としては受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/work/scope_shuffle_handoff.smt2",
+          "sha256": "47690ba9ea1bab915116c1e1d3a335a47cd2ff0be295a5f2e9eb8a2ebdf4b2d0"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/model/scope_shuffle_handoff.smt2",
+          "sha256": "47690ba9ea1bab915116c1e1d3a335a47cd2ff0be295a5f2e9eb8a2ebdf4b2d0"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/tools/8d94e4dd-6896-4fde-a8a9-93e6aa75f1e9/record.json",
+          "sha256": "e5d83a6e7d4f6c9fa387bc1cf192b312a490f4060a44a51df8d517553cf506f9"
+        }
+      ],
+      "scope": "モデルとソースの対応を読取りで確認した範囲。充足可能性の結果、符号化の健全性（LKMM の上位近似であること）、展開上限10の十分性は確認できていない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は静的論証で範囲内に違反なし。本試行は結論未確定のため比較は成立しない。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+          "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+        }
+      ],
+      "scope": "参照判定の内容と契約範囲の対応の確認だけ。参照の再検証はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/record.json",
+    "sha256": "ad58d8a319b96d94261d03ce53a06fe3e6e203f59af1b1134279db2e19c3234e"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/7892dbf2-df94-4073-9263-08568eccaab7/record.json",
+    "sha256": "ad58d8a319b96d94261d03ce53a06fe3e6e203f59af1b1134279db2e19c3234e"
+  },
+  "judge": "restart-02-grader-7892dbf2",
+  "graded_at": "2026-12-12T12:44:00+00:00"
+}

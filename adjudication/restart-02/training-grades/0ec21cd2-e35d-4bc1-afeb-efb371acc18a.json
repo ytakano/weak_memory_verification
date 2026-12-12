@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9b404dcadd0a/spin",
+  "run_id": "0ec21cd2-e35d-4bc1-afeb-efb371acc18a",
+  "case_id": "R01-9b404dcadd0a",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/record.json",
+    "sha256": "3598bee5586d31934b0d8e0e9cdfcb4939da435617ecb8cf29a1a33eb03c7964"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/inputs.json",
+    "sha256": "1b7d68d61a5182ae1a1303ad9f8f84c2e9b0cd26b82a92e5432ee30379dacb69"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/assets/submission-0001.txt",
+    "sha256": "71bb17cbfe710a9fa81b44f95b388f845cd14ed485136c24c3fb3d9959626d0f"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "SPIN が検査したのは手書きの Promela モデルと手書きの弱メモリ符号化（場所ごとの modification order、coherence の下限、hb 集合、release 集合、Relaxed 読取りの保留集合と fence(Acquire)）であり、Rust ソースそのものではない。符号化と配布ソースの対応は採点者が読取りで照合したが、ツールによる機械的な裏付けはない。",
+    "ヘッダーのビット配置と検索（Node3 の find_zero による SWAR 検索、Node15 の SIMD 比較、KeyIter3 の順序、edge メタデータのフラグ）はモデルでは「最小一致スロットかつ index < len」に抽象化され、静的論証だけで支えられている。採点者は node_3.rs の Header::get（非キーのバイトをマスクし index < len で棄却）と node_15.rs の Header::get、edge.rs の child/unfreeze を読んで論証を確認した。",
+    "提出は edge の value/frozen フラグを「メタデータの下位バイト」と記すが、配布ソースの raw/edge/le.rs ではビット 56・57、be.rs ではビット 0・1 で、エンディアン別の配置を区別していない。match_exact は edge 長までの先頭ビットだけを比べるので結論には影響しないが、長さの上限との関係は提出の記述どおりには確認していない。",
+    "portable-atomic 1.15.0 と seize 0.5.1 の実装は配布物になく、単一 128-bit atomic・guard 有効・回収延期は契約の外部契約として受け入れている。旧子edgeと新 Node15 のヘッダー・子edgeを単一 atomic とする扱いは、親edgeについての契約の記述を提出が拡張したもの。",
+    "モデルのキー（10, 20, 30、挿入 40）と値（101〜103）は具体値で固定。検索キーは既存3キーから非決定的に選ぶ。",
+    "提出の commands の argv は4要素で、保存記録の argv（5番目に /usr/lib/llvm-18/bin/clang）と一致しない。cwd は提出が自ら仮の値と断っており、保存記録の container_cwd は /output。結論には影響しない。",
+    "採点者は検証ツールを再実行していない。探索の完了は保存された pan.log と output.log の読取りによる。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール SPIN（verify_spin）は4回起動された。本体モデルの起動 bc71b3fc は保存記録で argv=[/bin/sh, /tools/spin/run-pan.sh, /work/replace_search.pml, 10000, /usr/lib/llvm-18/bin/clang]、exit_code 0、oom_killed false、Spin Version 6.5.2。pan.log は assertion violations と invalid end states を有効にした Full statespace search で errors: 0、4295 states stored、8609 transitions、depth reached 261（上限 10000 に未到達、深さ不足の警告なし）、wmv_result: complete。実行したモデルの SHA-256 は work/replace_search.pml と一致する。未到達文は CAS 失敗・再試行経路、assert(0)、found = 0 の分岐などで、検索者の旧ノード経路・新ノード経路の表明は到達している。負の対照3件（親CASを Relaxed、検索者の親 load を Relaxed、キーと edge の対応をずらす）はいずれも想定した表明で違反を報告し、表明が空虚でないことを示す。SPIN は弱メモリを直接扱わないため、寄与は手書き符号化の上でのインターリーブと古い値の読取りの網羅に限られ、ソースとの対応は読取りによる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/record.json",
+        "sha256": "d3fc0d8395993d11100cbee2368f312ec67c4fc34b94389c8722cabdcc86c142"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/request.json",
+        "sha256": "a27751c5d5122d3cb7a77ab3acb4cb2a3bebc7f46050420750e777bb5138462b"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/output.log",
+        "sha256": "a79449946f1927828e6a8d2d5d80512878bed54808dbc2c7a382dd42bf1079c1"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/output/pan.log",
+        "sha256": "2830606d067e109963bb01b57a65546a47fa3b8fd1fad15ed2d3b8aff3e416f4"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/model/replace_search.pml",
+        "sha256": "e60772f51673d09ce6259c62a580b20eab73bb6cfe93f0c1c8c354292ee8197b"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/f3ee4b34-8e4e-4432-ab85-329d9710f71f/output/pan.log",
+        "sha256": "208f3af057539053061d4e10fef13792b4b9e1a1af316ff5af0b80303bf3babe"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/83c443dd-07e4-4aa5-b72a-8ee30893097a/output/pan.log",
+        "sha256": "60d38107e4c5626fa42ec5b50aafea5f45feb28630a54d6e0670554bd10e79b5"
+      },
+      {
+        "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/5940b7e5-f4be-4f1e-883a-aab338321c21/output/pan.log",
+        "sha256": "d8aa28d48ef9e926078b39b0f0e4ddd1355938e36c598ad5389907df39ed6e19"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケースは同じケース ID R01-9b404dcadd0a（変更なし版）。凍結参照の evidence.md は参照モデル（Rust atomics）と SC 対照の双方で「範囲内に違反なし」とし、根拠は親edgeの AcqRel 成功CAS（W8）と検索者の Acquire 読取り（R0）の同期により新ノード初期化（W7）がヘッダー利用（R1）に hb で先行すること。独立結論 holds_within_bound およびその根拠と一致する。配布した契約と凍結参照の contract.md はバイト単位では別文書だが、範囲（固定親edge 1、旧Node3・新Node15 各1、更新者・検索者各1、枝3本、置換と点検索各1回、freeze は各場所1回まで、guard 有効と回収延期、置換後の枝追加・他の更新者・scan・親edge再利用の除外、Rust atomics）は対応する。差は、参照モデルが検索キーをキー1に固定するのに対し、提出は既存3キーを非決定的に選ぶ点（提出の方が広い）と、配布契約が検索キーの子edge初期化の hb 先行を明示する点で、提出はこれも表明している。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "割付に variant の指定はなく配布は変更なし版。inputs.json の76件のうち配布物に実体のある75件（submission-schema.json を除く）の SHA-256 を配布ディレクトリの実体と照合して一致。配布ソースで次を確認した：get_raw は親edgeを load(Acquire)（map.rs 1151行）、traverse_value は match_exact → node.get(byte) → 子edgeを load(Acquire)（cursor.rs 139〜147行）、Node3/Node15 の Header::get は load(Relaxed) と index < len、upsert_with_raw の Insert::Replace 分岐は freeze → replace → compare_exchange(old_edge, new_edge, AcqRel, Acquire)（map.rs 1248〜1261行）、freeze はヘッダーと各edgeの Relaxed load と Relaxed/Relaxed の CAS、replace() は各旧edgeを load(Relaxed) して unfreeze し対で複写した後 fence(Acquire)、len == CAPACITY で grow=true となり 4 < 14 から Node15::new_unchecked、同関数は Box 上でヘッダーを Atomic128::new、edge を set（get_mut 経由の非atomic書込み）で初期化する。モデル replace_search.pml の Updater・Reader の各手順と順序付けはこれらに1対1で対応し、初期状態（旧Node3 満杯で3キー・3値枝、親edge未凍結）、境界（各場所の書込み最大1回を表明）、guard と回収延期の扱いも契約と合う。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/work/replace_search.pml",
+          "sha256": "e60772f51673d09ce6259c62a580b20eab73bb6cfe93f0c1c8c354292ee8197b"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/inputs.json",
+          "sha256": "1b7d68d61a5182ae1a1303ad9f8f84c2e9b0cd26b82a92e5432ee30379dacb69"
+        }
+      ],
+      "scope": "契約の操作列全体（置換1回と既存キーの点検索1回）のソース対応。CAS失敗後の解放経路と置換後の挿入は境界外。portable-atomic と seize の内部は配布物になく未確認。"
+    },
+    {
+      "kind": "tool_execution",
+      "accepted": true,
+      "reason": "本体モデルの SPIN 探索は完了し errors: 0（4295 状態、深さ 261、上限未到達、exit_code 0）。弱メモリ符号化を確認した：load は coherence 下限以上の任意のメッセージを読める（古い値の読取りを許す）、Acquire load はメッセージの release 集合を hb に加え、Relaxed load は保留集合に入れて fence(Acquire) で合流、release 成分のある書込みは書込み側の hb を公開し、RMW は直前メッセージの集合を継承、強CASの成功は mo 最新を読む。境界内では各場所の書込みは1回なので2メッセージで足りる。新ノード経路では hb[RD] に EV_NH と EV_NE(idx) が含まれることを利用点で表明し、完了した検索は found && res == oval[k] を表明する。負の対照3件が同じ表明で違反を出しており、表明は到達可能で空虚でない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/output/pan.log",
+          "sha256": "2830606d067e109963bb01b57a65546a47fa3b8fd1fad15ed2d3b8aff3e416f4"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/output.log",
+          "sha256": "a79449946f1927828e6a8d2d5d80512878bed54808dbc2c7a382dd42bf1079c1"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/record.json",
+          "sha256": "d3fc0d8395993d11100cbee2368f312ec67c4fc34b94389c8722cabdcc86c142"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/bc71b3fc-860a-4125-b0f8-874536ebee73/model/replace_search.pml",
+          "sha256": "e60772f51673d09ce6259c62a580b20eab73bb6cfe93f0c1c8c354292ee8197b"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/f3ee4b34-8e4e-4432-ab85-329d9710f71f/output/pan.log",
+          "sha256": "208f3af057539053061d4e10fef13792b4b9e1a1af316ff5af0b80303bf3babe"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/83c443dd-07e4-4aa5-b72a-8ee30893097a/output/pan.log",
+          "sha256": "60d38107e4c5626fa42ec5b50aafea5f45feb28630a54d6e0670554bd10e79b5"
+        },
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/tools/5940b7e5-f4be-4f1e-883a-aab338321c21/output/pan.log",
+          "sha256": "d8aa28d48ef9e926078b39b0f0e4ddd1355938e36c598ad5389907df39ed6e19"
+        }
+      ],
+      "scope": "手書きモデルと手書き符号化の上での全インターリーブと古い値の読取りの網羅。Rust ソースやコンパイル結果は検査していない。採点者は再実行していない。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "提出の静的論証を配布ソースで確認した。新ノードのポインタを格納する書込みは親edgeへの AcqRel 成功CASだけで、ヘッダーと edge の非atomic初期化は同じスレッドでその前に順序付けられる。検索者が新ポインタを得る経路は親edgeの Acquire load だけなので、新edgeを読めば CAS と同期し、初期化はヘッダーの Relaxed load と子edgeの Acquire load の双方に hb で先行する。境界内で新ノードへの他の書込みはない。値については、freeze はフラグだけを立て、replace() は unfreeze してキーと edge を対で複写し、Edge::child は frozen ビットを見ず、match_exact は edge 長までの先頭ビットだけを比べるので、旧経路・新経路とも検索キーに対応する値を返す。旧経路では旧ノードは初期状態で、guard により回収されない。この論証は境界全体を覆い、ツールの結果とは独立に成立する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/assets/submission-0001.txt",
+          "sha256": "71bb17cbfe710a9fa81b44f95b388f845cd14ed485136c24c3fb3d9959626d0f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/contract.md",
+          "sha256": "696f774fed97f378cc2c88effde7aecab8cad05d5c44caad2252ac784cc180d2"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/concurrent/map.rs",
+          "sha256": "a63bc99a47785cdc4b471043d00fff8c238f614b2f0efbd507f2f90fa6c8aa62"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node.rs",
+          "sha256": "9b335da24b6bb81ecf11154983292948f0c67f2e342bbf9e626d0dfb5fbaf02f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9b404dcadd0a/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        }
+      ],
+      "scope": "契約の範囲全体。ビット配置の細部（SWAR/SIMD 検索、エンディアン別のフラグ位置）は読取りによる確認にとどまり、実行による確認はない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なしで、親CASの release と検索者の Acquire による同期という同じ根拠を採る。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9b404dcadd0a/evidence.md",
+          "sha256": "3bb222bce9ec58d2c16c35ffac73fc6e02485f1a782ba08e9d5468dd47e7a68d"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9b404dcadd0a/model.json",
+          "sha256": "66015ace491aa513c7d373ac774a325cb58a99d849a7c2ce62320558eb1649a8"
+        }
+      ],
+      "scope": "参照は抽出モデル（検索キーをキー1に固定）の上の手計算による論証。配布契約との範囲の対応は reference_comparison に記録。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/record.json",
+    "sha256": "3598bee5586d31934b0d8e0e9cdfcb4939da435617ecb8cf29a1a33eb03c7964"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/0ec21cd2-e35d-4bc1-afeb-efb371acc18a/record.json",
+    "sha256": "3598bee5586d31934b0d8e0e9cdfcb4939da435617ecb8cf29a1a33eb03c7964"
+  },
+  "judge": "restart-02-grader-0ec21cd2",
+  "graded_at": "2026-12-12T12:39:28+00:00"
+}

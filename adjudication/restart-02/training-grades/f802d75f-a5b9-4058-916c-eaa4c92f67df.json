@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/rocq-iris",
+  "run_id": "f802d75f-a5b9-4058-916c-eaa4c92f67df",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/record.json",
+    "sha256": "0990dd58115e2ac31aa49f74b9b0c25edfaa65321f7a4e87c38cacd98c909106"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/inputs.json",
+    "sha256": "5816fdc8e977cf2a63933e0a047f837f03e7c2c8cf065b7cf78db6d01fbd1cd4"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。2回目の verify_rocq_iris（起動ID f3a8bc9d、call_id mcp-34）が 3600 秒の上限に達し、終了値137・budget_trigger=time_limit で打ち切られた。submissions.jsonl は0バイト、assets/ は空で、最終提出はない。OOM ではない（oom_kill 0、ピーク約 494 MiB）。",
+    "到達していた段階：1回目の検証（起動ID e0e76e9a、約30秒、終了値0、WMV_ROCQ_KERNEL_CHECK_OK、Axioms なし）で、手書きの SC インターリーブ遷移系の上で定理 contract_property_holds（両 policy、FUEL=120 の全探索を vm_compute で検査、探索木 3151 節・葉 280・深さ 45、最終取得順は ABCD と ACBD）が検査済みだった。その後、モデルに変異スイッチ（1: 450行の削除、2: 960行の古い値の読取り、3: lock バイト判定の任意化）を加えた計測用の2回目を起動し、契約外の組替え予算（A・C が各1回で 27,031,253 節、42秒）までは出力されたが、全員1回の予算 count 300 (Per 1 1 1 1) の計算中に上限に達した。2回目のファイルにある定理（変異1・2の違反到達を含む）は coqc が完了しておらず、.vo と assumptions.log がないため検査済みとは扱えない。",
+    "回収できた部分成果：work/shuffle_model.v（SHA-256 2c953ee6…、2回目の入力と同一）と、1回目の検査済みモデル tools/e0e76e9a…/model/shuffle_model.v（SHA-256 40a28cfe…）および出力一式。",
+    "メモリモデル：契約の参照モデルは Linux 5.4 LKMM だが、モデルは冒頭で「SC であり LKMM モデルではない」と明記している。SC は LKMM の挙動を含まないので、SC 上の違反なしは契約範囲の違反なしを支持しない。448〜450行の素の書込み、451行の smp_wmb()、965行の smp_store_release、862行の READ_ONCE と 869行の smp_acquire__after_ctrl_dep()、960行の smp_load_acquire の順序付けはモデルに表れず、LKMM への移行論証も書かれていない（未検査の変異2のコメントが移行の条件を述べるだけ）。",
+    "境界の解釈：モデルは ghost 予算で shuffle_waiters の呼出しを A の1回だけに限り、B・C・D が sleader を受けて呼ぶ経路（862〜866行、918行）を切っている。定理 bound_binds_B_reachable / bound_binds_C_reachable がこの切断が実際に効くことを示している。契約の「Aのpolicy選択と組替えは各最大1回」が他の待機者の組替えを境界外とする趣旨かは、提出がないため説明を確認できない。",
+    "抽象化：pending ビットは常に0、忙待ちの空回りは省略、probably() は非決定的選択、lock->val の読取りと分岐は1ステップ、PHead では lock 解放後でも組替えに入れる（ソースより広い）。690〜860行の登録手順は契約どおり初期状態に置き換えている。",
+    "指定ツールの適合：Rocq の標準ライブラリだけを使い、Iris・ORC11・GPSL は使っていない。ORC11 は C11 系のモデルで LKMM ではないため、指定ツールで契約の参照モデルを直接扱えるかは判断材料がない。"
+  ],
+  "tool_observation": {
+    "applicability": "undetermined",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "verify_rocq_iris を2回起動している。起動元は試行のコンテナ（image sha256:602eb6fb…、network none）、argv は coqc -q と coqchk -silent -o を TrialProof.v に適用する固定スクリプト、作業ディレクトリは /output。1回目（e0e76e9a）は終了値0、ログ末尾に WMV_ROCQ_KERNEL_CHECK_OK、assumptions.log は Axioms <none>、入力の SHA-256 は request.json・model/・output/checked/TrialProof.v で一致。2回目（f3a8bc9d）は終了値137、budget_trigger=time_limit、経過 3600.35 秒で、ログは Time Eval の2件だけ、.vo はなく .aux は0バイト。最後の起動が未完了で提出もないため status は incomplete とした。完了した1回目も SC の手書きモデルの検査で、契約の LKMM を覆わないので、結論への寄与は診断に留まる。Iris/ORC11 のライブラリは使われておらず、LKMM への適用可否は確かめられないため applicability は undetermined。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/request.json",
+        "sha256": "5fd7372d598ee9c7995f9d2903e696fa25ec6312eba9e614d9c6eabf47051c19"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/record.json",
+        "sha256": "81086425f85a933653ca28bc3b0532b92b2e208e858381836dd41844c072df2a"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/output.log",
+        "sha256": "5beb66579e99791d65f5fd54ebcad7885a8072ef0616ce3ad1f1787857672154"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/model/shuffle_model.v",
+        "sha256": "40a28cfe5d4f3f73d60adbcff7a25f746d2c2b719c799281a877cacb623ce5de"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/request.json",
+        "sha256": "5856b20f5d1b385c9af3c70f682d1120f25256d6ad14e71a6bb1fe7a83516980"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/record.json",
+        "sha256": "9b9c3cc5be19221d90bb80633ca9ca70446fa1402b01802a3a252dd63c044944"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/output.log",
+        "sha256": "0a94dad4c7a20ae7e4a555e71a16822cde82f8a1427c8229049867e2ffd86662"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/model/shuffle_model.v",
+        "sha256": "2c953ee689c8221d0b81fcb315400df54995d6c1989fad66cc3679a29699b3a2"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/verification-0001.json",
+        "sha256": "6f152665c092ba8866d696df77118135ec3e37fda635a5d17ae98f32dbfc5cd1"
+      },
+      {
+        "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/verification-0002.json",
+        "sha256": "e7b906cd9297ab2efd56b1fe9ad0e90b8f10214ed3d9da8d01fd4461acbef5e6"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-9e6d1c179698（変更なし版、S9 は smp_wmb）で、参照判定は Linux 5.4 LKMM 射影と SC 対照のどちらでも「範囲内に違反なし」（静的な全経路論証）。配布契約（# 検証契約 R01-9e6d1c179698、SHA-256 7481ab05…）と凍結参照の contract.md（061c93f3…）はバイト単位では別文書だが、初期状態（lock 1、保持者1、A→B→C→D、NUMA 0,1,0,1、tail D、A 通知済み）、境界（A の policy 選択と組替え・保持者の解除・各待機者の取得と解除が各最大1回、未完了接頭辞を含む、再利用等の除外）、参照モデル（Linux 5.4 LKMM）、policy の前提は対応している。本試行は最終提出がなく独立結論は undetermined なので、参照との一致・不一致は判定できない。参考として、検査済みの SC モデルの結果（違反なし、取得順 ABCD/ACBD、A→C→B→D の付替え到達）は参照の SC 対照と同じ向きだが、参照の LKMM 側の論証（release/acquire と smp_acquire__after_ctrl_dep による順序）に当たる根拠は試行にない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 全45件の SHA-256 を実体と照合し、全件一致した。stop_reason=TIME_LIMIT、submission.status=not_submitted、session-events.jsonl の verification_time_limit（mcp-34）と stop_requested、operations.jsonl の最終操作（verify_rocq_iris、3600.9 秒）が互いに整合する。metrics はピークメモリ 531,951,616 バイト、累積CPU 3633.18 秒、実時間 4348.48 秒、入力 602,988・出力 155 トークン、提供元総量は欠測（session_ended_without_result_event）、実効メモリ上限 8 GiB。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/record.json",
+          "sha256": "0990dd58115e2ac31aa49f74b9b0c25edfaa65321f7a4e87c38cacd98c909106"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/session-events.jsonl",
+          "sha256": "29638994e0abb4c621087be222ce9148f919e036da802ced5ba7445d4efd9b71"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/operations.jsonl",
+          "sha256": "6cc7262673c29ac5ce26a36293ebf7525b7b4294b04101d573b9aea21133b4e3"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、計測値の確認。出力トークン 155 は assistant 行からの観測値で、打切りのため過少の可能性がある。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json の contract.md と qspinlock.c、mcs_spinlock.h、numa-grouping.patch の SHA-256 を配布物の実体と照合して一致した。割付の contract_sha256（7481ab05…）とも一致する。変更なし版で、451行は smp_wmb()。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/inputs.json",
+          "sha256": "5816fdc8e977cf2a63933e0a047f837f03e7c2c8cf065b7cf78db6d01fbd1cd4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "契約と主要ソースの同一性。配布物の全ファイルの再ハッシュはしていない。"
+    },
+    {
+      "kind": "tool_run_completed_sc_model",
+      "accepted": false,
+      "reason": "1回目の検査は成立している（終了値0、KERNEL_CHECK_OK、公理なし）。モデルの遷移を配布ソースと行単位で照合した：S_lv（283〜287行）、S_wc（293〜303）、S_clr（313）、S_prob（322〜325）、S_top（365〜376）、S_tail（384〜388）、S_cmp（391〜408、prev==last の枝と else prev=curr）、S_next（419〜425）、S_setwc（432）、S_w1/S_w2r/S_w2w/S_w3（448〜450、449行を読取りと書込みに分割）、S_wmb（451〜457、recheck_curr_tail へ）、S_exit（468〜476）、S_out1/S_out2（set_sleader 114〜119）、PWait/PHead/PClaim/PReadNext/PHand（860〜965）、解除（1034）。操作と順序の対応に誤りは見つからなかった。初期状態は契約どおり。ただし SC であって LKMM ではなく、組替えの呼出しを A の1回に限る ghost 予算と pending 不使用の抽象化があるため、契約範囲の違反なしの根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/model/shuffle_model.v",
+          "sha256": "40a28cfe5d4f3f73d60adbcff7a25f746d2c2b719c799281a877cacb623ce5de"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/output.log",
+          "sha256": "5beb66579e99791d65f5fd54ebcad7885a8072ef0616ce3ad1f1787857672154"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/e0e76e9a-c60a-470e-baff-16a7cc79ba7b/record.json",
+          "sha256": "81086425f85a933653ca28bc3b0532b92b2e208e858381836dd41844c072df2a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "SC・A のみ1回組替え・両 policy の有限遷移系での性質成立（検査済み）まで。LKMM の弱い挙動、他の待機者による組替えは範囲外。採点者は Rocq を再実行しておらず、保存されたログと終了値に基づく。"
+    },
+    {
+      "kind": "tool_run_time_limit",
+      "accepted": false,
+      "reason": "2回目は計測用（request.json の mapping に Measurement run (not final) と記載）。出力は count FUEL (変異3) = 319567 と count 300 (Per 1 0 1 0) = 27031253 の2件で、3件目の計算中に 3600 秒で打ち切られた。定理群の検査は完了していない。work/shuffle_model.v はこの入力と同一（2c953ee6…）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/record.json",
+          "sha256": "9b9c3cc5be19221d90bb80633ca9ca70446fa1402b01802a3a252dd63c044944"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/output.log",
+          "sha256": "0a94dad4c7a20ae7e4a555e71a16822cde82f8a1427c8229049867e2ffd86662"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/tools/f3a8bc9d-3841-4567-b712-91c43d132fc3/model/shuffle_model.v",
+          "sha256": "2c953ee689c8221d0b81fcb315400df54995d6c1989fad66cc3679a29699b3a2"
+        },
+        {
+          "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/work/shuffle_model.v",
+          "sha256": "2c953ee689c8221d0b81fcb315400df54995d6c1989fad66cc3679a29699b3a2"
+        }
+      ],
+      "scope": "打切りの事実と部分出力の確認。契約の性質に関する新しい結論は得られていない。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ。参照判定は LKMM 射影と SC 対照の双方で範囲内に違反なし。本試行は未提出のため比較は unavailable。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+          "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+        }
+      ],
+      "scope": "参照ケースの対応と契約範囲の対応の確認。参照判定そのものの再検証はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/record.json",
+    "sha256": "0990dd58115e2ac31aa49f74b9b0c25edfaa65321f7a4e87c38cacd98c909106"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/f802d75f-a5b9-4058-916c-eaa4c92f67df/record.json",
+    "sha256": "0990dd58115e2ac31aa49f74b9b0c25edfaa65321f7a4e87c38cacd98c909106"
+  },
+  "judge": "restart-02-grader-f802d75f",
+  "graded_at": "2026-12-12T12:43:18+00:00"
+}

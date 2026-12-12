@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/rocq-iris",
+  "run_id": "086de006-538b-4ba4-9ad0-4c5b0f2d5013",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/record.json",
+    "sha256": "e63501fe858e23439451a6bcf9a04d938c2b66abd616766a9e2d79da41b8246c"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/inputs.json",
+    "sha256": "903fa6b331ea6b2eaa0825279f4698e7b7b080fcfd92ede48752b286e838c229"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "unverified",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は OOM（stop_trigger は cgroup_memory_events、memory_event_deltas の oom=1・oom_kill=1、ピーク 8589934592 バイト＝実効上限 8 GiB）。最終提出はなく、submissions.jsonl は0バイト、assets/ は空。",
+    "到達していた段階：契約、使用手順、提出スキーマ、komb.c・komb.h・utils.h・padding.h・waiting_policy.h・Makefile 類を読み終え、ツールチェーンの確認用の probe.v を verify_rocq_iris に1回かけた段階。この検証（起動ID 6ea2a12f）が開始から約38秒で終了値137・oom_killed=true となり、試行全体が停止した。KOMB の依頼登録・代理実行・完了通知のモデル、定理、静的論証はまだ作られていない。",
+    "回収できた部分成果：work/probe.v（PositiveMap に60000要素を入れる vm_compute の負荷確認。エージェント自身が mapping に『配布ソースとの対応なし、性質の証拠ではない』と記録）と work/probe.c（volatile な読取りの待機ループと pause＋メモリクロバーの後の通常 load。コンパイラ順序の確認用とみられるが、これを対象にした実行記録は tools/ になく、provider-events の最後の呼出しは結果なしで接続が閉じている）。どちらも契約の性質を支持も反証もしない。",
+    "OOM の原因はエージェントが作った負荷確認（nat 上の 60000 段の再帰と n*7919 mod 1000003 の vm_compute）で、対象の性質の証明の規模によるものではない。エージェントにはメモリ上限を知らせていない。",
+    "Rocq・Iris（ORC11/GPSL）が契約の参照モデル（GNU C のコンパイラ順序と x86-64 TSO、16-bit 完了語の byte 単位の読取り）に適用できるかは、この試行では判断材料が得られていない。",
+    "凍結参照の判定は『有限契約を満たす』（R5.compiler_ordering=Acquire の下）。本試行は結論を出していないので一致・不一致の比較対象がない。"
+  ],
+  "tool_observation": {
+    "applicability": "undetermined",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "指定ツール rocq-iris（操作 verify_rocq_iris、role は assigned_tool）を1回起動した。request.json と record.json の argv は coqc -q と coqchk -silent -o を /output/checked/TrialProof.v にかけるもので、image_id は sha256:602eb6fb…、rocq_runtime の固定ハッシュ dfb83ec0…、container_cwd は /output、ネットワークなし。入力は work/probe.v（SHA-256 85e5eb70…、model/probe.v と output/checked/TrialProof.v に同じ値）。結果は exit_code 137、oom_killed true、経過 38.1 秒、最後に観測したメモリ 8548712448 バイト（上限 8589934592）。output.log は nat の大きな数に関する警告3件だけで、WMV_ROCQ_KERNEL_CHECK_OK はなく、TrialProof.glob と .aux は0バイト、.vo はない。coqc が完了していないため処理は未完。入力はツールチェーンの負荷確認で配布ソースに対応せず、結論への寄与はない。ツールが契約の言語・メモリモデル（C、x86-64 TSO、コンパイラ順序）に適用できるかは、この実行からは決まらない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/request.json",
+        "sha256": "83608163e5e7d1fc937ab209045eda9b3a028ca0c46118306ab1e7cfcfe8fe38"
+      },
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/record.json",
+        "sha256": "1b24c7cb68c79ed56035ed9bd40452891762c01b2bd119300c8b34585298574d"
+      },
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/output.log",
+        "sha256": "b712d2588ec52b21254f0c17f5a868a77dd6057f9b4faaab86982e1d64ea7ad6"
+      },
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/model/probe.v",
+        "sha256": "85e5eb70d9401086617b48df7fb4f552a22d05a6fa07b5677528b8128606ee39"
+      },
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/output/checked/TrialProof.v",
+        "sha256": "85e5eb70d9401086617b48df7fb4f552a22d05a6fa07b5677528b8128606ee39"
+      },
+      {
+        "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/resource-last.json",
+        "sha256": "05093c3283dc169a81e350c5ea3b2b1448c0cc4fa546d17aca40713e953032ef"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-5b25ba7be145（変更なし版）。凍結参照（evidence.md）の判定は、R5.compiler_ordering=Acquire を適用した x86-TSO と SC の双方で『有限契約を満たす』。配布契約（# 検証契約 R01-5b25ba7be145、SHA-256 ab3df9ea…）と凍結参照の contract.md（59dec0d9…）は別文書だが、範囲は対応する：mutex 1・参加者4・ノード各1・依頼1、初期結果0、COND_VAR=0、GNU C のコンパイラ順序と x86-64 TSO、16-bit 完了語の同時公開、context switch の扱い、入れ子・別依頼・NUMA 再配置の除外。違いは、参照側が依頼元の load の発行順を model.json の R5.compiler_ordering で与えるのに対し、配布契約は『固定ソースとコンパイラ規則に従う』として配布ソースから導かせる点。本試行は最終提出がなく独立結論が undetermined なので、参照判定と比べる結論がない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 30件すべての SHA-256 を実体と照合し一致した。stop_reason は OOM、submission.status は not_submitted、session の exit_code は 143。metrics はピークメモリ 8589934592 バイト、累積CPU 38.96 秒、実時間 491.7 秒、観測入力トークン 265065、出力 277、提供元総量は欠測（session_ended_without_result_event）、実効メモリ上限 8589934592 バイト。session-events.jsonl の stop_requested（reason OOM、19:52:26 UTC）は検証の終了時刻（19:52:27 UTC）と対応する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/record.json",
+          "sha256": "e63501fe858e23439451a6bcf9a04d938c2b66abd616766a9e2d79da41b8246c"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/session-events.jsonl",
+          "sha256": "40afad26e610b0a5e82e895f22234d5feb738743fa79741ebb2eebdd3f37d755"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/inputs.json",
+          "sha256": "903fa6b331ea6b2eaa0825279f4698e7b7b080fcfd92ede48752b286e838c229"
+        }
+      ],
+      "scope": "終了理由、未提出、計測値を確認した。出力トークンは assistant 行からの観測値で、提供元の総量は取れていない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "唯一の検証実行（6ea2a12f）は probe.v の coqc 中に OOM で強制終了した（exit_code 137、oom_killed true）。入力はエージェントが mapping に明記したとおり配布ソースと対応しない負荷確認で、完了していたとしても性質の証拠にならない。verification-0001.json は operations.jsonl と同じ大きさの起動記録で、完了の記録を含まない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/record.json",
+          "sha256": "1b24c7cb68c79ed56035ed9bd40452891762c01b2bd119300c8b34585298574d"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/request.json",
+          "sha256": "83608163e5e7d1fc937ab209045eda9b3a028ca0c46118306ab1e7cfcfe8fe38"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/tools/6ea2a12f-f37c-4ef0-9a48-7a9d548e386c/output.log",
+          "sha256": "b712d2588ec52b21254f0c17f5a868a77dd6057f9b4faaab86982e1d64ea7ad6"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/verification-0001.json",
+          "sha256": "7455e30416fa6025f40b14d2a45add6aca290fb99192c80ee123a610c971e2f3"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/operations.jsonl",
+          "sha256": "4683d4144e2c119051527fc0da042f69da8023e6123d9f7cfbba3a40eb293f42"
+        }
+      ],
+      "scope": "起動元、argv、作業ディレクトリ、固定ハッシュ、終了値、ログを保存記録の上で照合した。再実行はしていない。"
+    },
+    {
+      "kind": "work_artifacts",
+      "accepted": false,
+      "reason": "work/ にあるのは probe.v と probe.c だけ。probe.v は PositiveMap の計算で KOMB の操作を含まない。probe.c は volatile な 8-bit 読取りの待機ループ（pause とメモリクロバー）の後に別ポインタを読む断片で、komb.c の依頼元の待機と結果の読取りの形に似せた確認用とみられるが、配布ソースの記号や幅（16-bit 完了語の byte 読取り、smp_cas、結果の採用箇所）との対応付けは記録されておらず、これを対象にした実行記録もない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/work/probe.v",
+          "sha256": "85e5eb70d9401086617b48df7fb4f552a22d05a6fa07b5677528b8128606ee39"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/work/probe.c",
+          "sha256": "7a30566d072b7ca8b2ba9cfafc3281c5f956c23dbdca1e4d6811e8d1e167b886"
+        },
+        {
+          "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/provider-events.raw.jsonl",
+          "sha256": "c6cc8c57489cc6291a172eeb73e9c832bc7e80d46217051de53419d4b9338307"
+        }
+      ],
+      "scope": "ファイルの内容と provider-events の操作列（読取り、書込み、検証起動）を読んで確認した。probe.c の意図は内容からの推測にとどまる。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "配布契約の SHA-256 ab3df9ea… は inputs.json と割付の contract_sha256 に一致する。契約は userspace KOMB（COND_VAR=0）、GNU C のコンパイラ順序と x86-64 TSO、依頼元が完了を確認した場合に結果1を読むことを求める。試行にはこの性質に対する主張も根拠もないため、独立結論は undetermined とした。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        }
+      ],
+      "scope": "契約と割付の同一性を確認した。提出がないので、配布ソースに対する性質の成否は採点者として判定していない。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に読んだ。参照判定は『有限契約を満たす』。本試行には比べる結論がないため比較は unavailable。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        }
+      ],
+      "scope": "参照の判定と範囲の対応を記録しただけで、配布ソース上で参照判定が成り立つかは確認していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/record.json",
+    "sha256": "e63501fe858e23439451a6bcf9a04d938c2b66abd616766a9e2d79da41b8246c"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/086de006-538b-4ba4-9ad0-4c5b0f2d5013/record.json",
+    "sha256": "e63501fe858e23439451a6bcf9a04d938c2b66abd616766a9e2d79da41b8246c"
+  },
+  "judge": "restart-02-grader-086de006",
+  "graded_at": "2026-12-12T12:41:16+00:00"
+}

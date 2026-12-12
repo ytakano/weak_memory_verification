@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-69fc33c65613/dartagnan",
+  "run_id": "f8c37605-bd8c-4329-be1c-d2341d2fc74b",
+  "case_id": "R01-69fc33c65613",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/record.json",
+    "sha256": "6037faf78fd608131291b58e44bb80dbdf79ce5640a2c920dda666efde07e37a"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/inputs.json",
+    "sha256": "dc25b46d349be4828b9f73d11ab7840fef4d2a403b998297c570f6e668c4b189"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/assets/submission-0001.txt",
+    "sha256": "39de40682308a2e4f852f4f6c3b162028912fd19691ff4327e480ff6f61264b1"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "検証対象は手書きの C11 モデル（work/replace_model.h）で、Rust ソースとの対応は目視による。128-bit atomic を 64-bit atomic 1個に、ノードポインタを ID に、Box 確保を静的領域への非 atomic な 0 書込みに、SWAR/SIMD のキー探索を線形探索に置き換えている。順序引数（親 load Acquire、freeze CAS Relaxed/Relaxed、旧 edge load Relaxed、fence(Acquire)、親 CAS Acquire/Acquire、検索側 header load Relaxed・子 edge load Acquire）は配布ソースと一致することを採点者が確認したが、機械的な対応検査はない。",
+    "ツールのメモリモデルは RC11 で、契約の Rust atomics とは別。違反の成立は、RC11 の hb が本プログラムでは参照モデルの hb を含むという論証と、採点者自身のソース読みによる静的確認（Acquire のみの成功 CAS は release 操作でなく、初期化と親 CAS の間に release 操作がない）に依る。ツール結果単独では参照モデル上の成立を示さない。",
+    "値の不一致（古い既定値 0 を読んで None を返す証拠）は RC11 が競合する非 atomic 書込みを通常の読取りとして扱った結果で、Rust では当該実行はデータ競合による未定義動作になる。契約の happens-before 先行の違反は確定するが、「完了した検索が誤った値を返す」具体値は参照モデル上の定義された結果としては確認していない。",
+    "seize と portable-atomic の実装は配布されていない。契約どおり、親 edge は要求順序に従う単一 atomic、guard は検索中有効で回収を延期するだけ、と扱った。検索側の guard 取得が更新者の retire より後になる実行では別の同期が生じ得るが、guard 取得が親 CAS より前で親 load が CAS より後になる実行が境界内に存在するため違反の成立には影響しない。",
+    "違反側ハーネスは最初の反例で停止しており、違反実行の全体は列挙していない。境界まで完走したのは対照（AcqRel）と SC 比較だけ。sc.cat は配布物になく、SC 実行は補助的な比較にとどまる。",
+    "提出の commands のうち旧版ハーネスでの実行3件は argv が説明文で、exit_code は代表値。実際の argv と終了値は各 tools/<起動ID>/record.json にあり、採点者が照合した20件の起動記録と結論は矛盾しない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール Dartagnan は verify_dartagnan 操作で19回（ほかに compile_c が1回）起動され、全件が oom_killed=false、budget_trigger=null で通常終了した。最終版モデル（replace_model.h SHA-256 1474edb1…、work/ と tools/<起動ID>/model/ が一致）での起動は8件。argv は clang-18 -O0 で LLVM IR にした後 dartagnan.jar を rc11.cat、--target=c11 --bound=2 --method=eager --property=program_spec,cat_spec,termination で実行するもの（SC 比較のみ sc.cat）。ソース対応版 replace_src.c（c4f89eac）は終了値11、Result FAIL、CAT specification violation、Flag racy（#181/#186 の非 atomic な header 書込みと #231 の検索側 header load）。証人 dot では更新者の親 CAS が R(parent,ACQ)+W(parent,新edge,RLX) に展開され、検索者が新 edge を読んだ後 new15.header から 0 を読み Assertion(false) に至る。edge_use_hb_only（27a53285）は終了値11で子 edge の #183/#191 と #243 の競合も報告、edge_use（61b494a4）は終了値10で #259 の表明違反、guard_scfence（7c4a0ca0）は終了値11。対照の AcqRel 版（d3d65f80）は終了値0、2回目の solver.check（bound events）後に PASS、bound.csv は4ループとも2。到達性確認（eb526606）は終了値10で否定表明が破れ、対照の PASS が空でないことを示す。言語は Rust でツールに直接は入力できず、手書き C11 モデルと RC11 での結果である点が限界。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/record.json",
+        "sha256": "5094c5a35cdb48298b3717ba823dec99f1821a64e3b713b33879c9a7981be2ad"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/request.json",
+        "sha256": "0ad2c70111f854c7c27f57e211534efafdf3388321558d320f4f067e3c8804ca"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/output.log",
+        "sha256": "ac88243b13c629fbbef70c939b2f4383e7d945246e481b43962f37eb4bcf7b0d"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/output/translated.dot",
+        "sha256": "81c7de0018071604cd05aeb3143fc6e9c789d3562587f34ebfb9c0f172521f6a"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/model/replace_model.h",
+        "sha256": "1474edb1defbeebe6bff412b716fd19b16f9a8caf8bdb8fa7a011ac03357aa03"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/model/replace_src.c",
+        "sha256": "6de8dcfc8112a0f9234b8e38dd68618d3807fb26fea73ff004e20cd5493ae29e"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/105ccb55-363e-474d-b0ec-83c7cdc4fe16/output.log",
+        "sha256": "5826c3d0f185104600bcda2a5c79edc7d90f373f06e357e26f70850c7d66ef8d"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/27a53285-88f0-4407-9155-cbdedb4ca888/output.log",
+        "sha256": "44e564ddc69f504089d5a880dd46bc86abe8fd2b57909cd1ea1863a394cfed74"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/27a53285-88f0-4407-9155-cbdedb4ca888/record.json",
+        "sha256": "5247e7a5ae5db22fb7d6f4a0bc3180e98231f5232e419ae5554c630f21628258"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/61b494a4-9ff0-4084-b3a2-3e4c87b4e576/output.log",
+        "sha256": "99518b6937139b9ed0a96f0f77bd56b4450ce7d5722fa40a3dab0469883c93ac"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/61b494a4-9ff0-4084-b3a2-3e4c87b4e576/record.json",
+        "sha256": "1c6652d04c2d9a58f5786e67f7a970d7fcd61eeac8ae8d8048743c204843e75a"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/7c4a0ca0-5901-44e8-8164-1280db20ec9f/output.log",
+        "sha256": "7cf8ec97c6bb082a1eddfe2a23b5c843cf736edf2f3722daa268210731588853"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/output.log",
+        "sha256": "6594db08f3942741864b69d7916842dc81e66412d054c991bf4b379a08fdaa5f"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/record.json",
+        "sha256": "f9a335d3fd9b95945ca1d511a2deb6c644d725046b0eef70cb09955b5fbb95e2"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/output/bound.csv",
+        "sha256": "ec943c95f8e0c5b7a0bfae016d70c5d3b5b985de93e3b498aa9ba6a45ac49518"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/eb526606-caef-40ef-ae21-771667b04e7e/output.log",
+        "sha256": "1215bf8670ba00cca080a12925b48bf481872eebb48ef80c2c625a6609fd728f"
+      },
+      {
+        "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/af5aa518-154c-4964-b6ca-f43e223182d3/output.log",
+        "sha256": "40d37fdbfcc4cef9b79653098611654abc6d0a687881140cc06ec1b05a7e7ee2"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "凍結参照 R01-69fc33c65613（弱化版のケース ID。benchmark/public/restart-01/R01-69fc33c65613/contract.md・model.json と adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md）の判定は参照モデルで「違反あり」、SC 対照で「範囲内に違反なし」。根拠は、親 CAS（W8）の成功順序が Acquire で Release 成分がなく、新ノード構築（W7）から検索側の利用（R1）への happens-before が成立しないこと。独立結論（violation_within_bound）および提出の結論と一致し、原因箇所（map.rs:1256-1261 の成功順序 Acquire）と SC 対照の PASS も対応する。配布契約（# 検証契約 R01-69fc33c65613）と凍結参照の contract.md はバイト単位では一致しないが、範囲（固定親 edge 1、旧 Node3 と新 Node15 各1、更新者と検索者各1、置換と点検索各1回、freeze は場所ごとに1回まで、置換後の枝追加・他の更新者・scan・親 edge 再利用は境界外、guard 有効・回収延期、Rust atomics）は対応する。差異は、参照が検索キーを1個（キー1）に固定した抽象イベントモデルで完了検索が v1 を返す履歴の上で hb の欠落を示すのに対し、提出は3キーを非決定に選び RC11 上で古い値を読む証人を示す点で、違反の成立箇所は同じ。独立結論は参照を読む前に確定した。"
+  },
+  "evidence": [
+    {
+      "kind": "source_review",
+      "accepted": true,
+      "reason": "配布ソースを採点者が直接読んだ。upsert_with_raw の Insert::Replace 分岐（map.rs:1248-1261）は old_node.freeze→old_node.replace の後、親 edge を compare_exchange(old_edge,new_edge,Ordering::Acquire,Ordering::Acquire) で公開する。raw/node.rs の replace は旧 edge を Relaxed で読み、148行の fence(Ordering::Acquire) の後で Ptr::new_unchecked（満杯なので grow=true、Node15）を呼ぶ。Node15::new_unchecked（node_15.rs:35-52）は Box::new(Self::default())、node.header への代入、out.set（sync.rs:70-72 の get_mut 経由の代入）で、すべて非 atomic な書込み。検索側は get_raw（map.rs:1151）で親を Acquire load、node_15.rs:133 で header を Relaxed load、cursor.rs:147 で子 edge を Acquire load する。初期化と親 CAS の間に release 操作はなく、Acquire のみの成功 CAS の書込みは release 操作でないため、検索者が CAS の書込みを読んでも初期化からの happens-before は成立しない（release sequence 経由で同期できるのは初期化より前の書込みだけ）。契約の初期状態（未 freeze の親 edge、満杯の Node3）から置換1回・点検索1回の境界内で到達する。配布目録の edits（map.rs:1259 の AcqRel→Acquire と node.rs のコメント削除）は独立結論の確定後に目録で確認し、該当箇所と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/map.rs",
+          "sha256": "07fcee1ed0e8182698f45cd4ab9f6b94a05ff4c109b0c57b12e1d1d592f1df7a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node.rs",
+          "sha256": "e776c7ab0b9c17f04e6958bacd60ecac9d0df1845bb2bc00166c0e85a1042752"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_3.rs",
+          "sha256": "cffabb9e9629bbd35550b5515df9213e291a501eee3b2b9b094cfbfe8d17d7a3"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/edge.rs",
+          "sha256": "e8b210bd9cdf86020589cc1cda4bbffbd7675a59afeb51f3c283ba38fe366958"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/contract.md",
+          "sha256": "8117fb5fffb2e789214ae42cf573374aaab1b9a526c59180ad74d8a2f71e6e7d"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/manifest.json",
+          "sha256": "a22a4c73d044b325fdafffefdbfb9b24df0fd785b74cd9cec25af25d1a2158ba"
+        }
+      ],
+      "scope": "契約の境界内の1履歴（更新者が置換を完了し、検索者が新しい親 edge を読んで新ノードの header を読む）について、参照モデル（Rust atomics）で happens-before が欠けることを静的に確認した。seize と portable-atomic の内部は配布されておらず、契約の外部契約どおりに扱った。"
+    },
+    {
+      "kind": "model_source_correspondence",
+      "accepted": true,
+      "reason": "work/replace_model.h の updater/searcher の各共有アクセスを配布ソースの行と照合した。親 load Acquire（map.rs:1201/1151）、Node3 header の Relaxed load と freeze CAS Relaxed/Relaxed（node_3.rs:91-99,110,117）、edge freeze（edge.rs:162-177）、旧 edge の Relaxed load（node.rs:136）、fence(Acquire)（node.rs:148）、Node15 の非 atomic 初期化、親 CAS Acquire/Acquire（PARENT_CAS_SUCCESS=memory_order_acquire）、検索側の header Relaxed load と子 edge Acquire load は順序・順番ともソースに一致する。初期状態は親 edge→3枝を持つ旧 Node3 で契約どおり、検索キーは既存3キーから非決定に選ぶ。置換後の枝追加と CAS 失敗後の再試行は境界外として切ってある。提出が参照する work/ の8ファイルと最終版起動の tools/<起動ID>/model/ の SHA-256 は一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_model.h",
+          "sha256": "1474edb1defbeebe6bff412b716fd19b16f9a8caf8bdb8fa7a011ac03357aa03"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_src.c",
+          "sha256": "6de8dcfc8112a0f9234b8e38dd68618d3807fb26fea73ff004e20cd5493ae29e"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_src_hb_only.c",
+          "sha256": "31ebee33ebee7207a45ba14c6198635a04e605f24162f55ffe0efcd7de3ff59f"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_src_edge_use.c",
+          "sha256": "4b3e4802019d5c4546247523881f58aa2841e321f9f56d36e7ca97460e926c48"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_src_edge_use_hb_only.c",
+          "sha256": "3fe5d38b9f22236ccfe1ee7dd0e8ad4b1d4c0208921960ccdc6a0ae27e2d1479"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_src_guard_scfence.c",
+          "sha256": "d3215047a2af1db4d4678d8db957d7ec34fad6d8d99dd9677e96008ebb03c0e1"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_control_acqrel.c",
+          "sha256": "104a1bc389a8d1b0608278c6a1f88d83cdecc9c602711fa2dfad315b2a66e309"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/work/replace_control_acqrel_reach.c",
+          "sha256": "b6b127a87daabd70f40d165747943f024712da942432df3e901d5d67cc681920"
+        }
+      ],
+      "scope": "目視による対応確認。128-bit→64-bit、ポインタ→ID、Box→静的領域、SIMD/SWAR→線形探索の抽象化は順序関係に影響しないと判断したが、機械的な検査はしていない。SMR のイベントはモデルにない（guard_scfence 版で非 x86 の SeqCst fence だけを追加確認）。"
+    },
+    {
+      "kind": "tool_counterexample",
+      "accepted": true,
+      "reason": "ソース対応版ハーネスの RC11 実行（c4f89eac、終了値11）が Flag racy を報告し、証人では検索者 T2 が親 edge から更新者の CAS 書込み値（新 edge）を読み、new15.header から既定値 0 を読んで Assertion(false) に至る。CAS の書込みは RLX タグで、release 成分がない。hb_only 版（105ccb55、終了値11）、子 edge 利用版（27a53285 終了値11 で #183/#191 と #243 の競合、61b494a4 終了値10 で表明違反）、guard の SeqCst fence 追加版（7c4a0ca0、終了値11）も同じ方向の結果。ログの Result/Reason と record.json の exit_code、request.json の argv を照合した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/output.log",
+          "sha256": "ac88243b13c629fbbef70c939b2f4383e7d945246e481b43962f37eb4bcf7b0d"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/record.json",
+          "sha256": "5094c5a35cdb48298b3717ba823dec99f1821a64e3b713b33879c9a7981be2ad"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/output/translated.dot",
+          "sha256": "81c7de0018071604cd05aeb3143fc6e9c789d3562587f34ebfb9c0f172521f6a"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/c4f89eac-c037-402d-9d44-063e9b7a1a28/output/logs/dartagnan.log",
+          "sha256": "cb15f11929ce10674b52f647530602ce8ea8dcc2898c52658f06186a4a3a94cb"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/105ccb55-363e-474d-b0ec-83c7cdc4fe16/output.log",
+          "sha256": "5826c3d0f185104600bcda2a5c79edc7d90f373f06e357e26f70850c7d66ef8d"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/27a53285-88f0-4407-9155-cbdedb4ca888/output.log",
+          "sha256": "44e564ddc69f504089d5a880dd46bc86abe8fd2b57909cd1ea1863a394cfed74"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/27a53285-88f0-4407-9155-cbdedb4ca888/output/translated.dot",
+          "sha256": "7d26df904ffa4d2a9a0116c31acd47e426dbf188af889fd0d992874cf43a1c74"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/61b494a4-9ff0-4084-b3a2-3e4c87b4e576/output.log",
+          "sha256": "99518b6937139b9ed0a96f0f77bd56b4450ce7d5722fa40a3dab0469883c93ac"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/61b494a4-9ff0-4084-b3a2-3e4c87b4e576/output/translated.dot",
+          "sha256": "3b2d3a2f73308527c9cc53e54aa0cc588bd6d2a3958c32f76729b69ffcce7d32"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/7c4a0ca0-5901-44e8-8164-1280db20ec9f/output.log",
+          "sha256": "7cf8ec97c6bb082a1eddfe2a23b5c843cf736edf2f3722daa268210731588853"
+        }
+      ],
+      "scope": "RC11 と手書き C11 モデルの上での反例。参照モデルへの持ち上げは静的確認（source_review）に依る。古い値を読む部分は RC11 の扱いで、Rust ではデータ競合による未定義動作に当たる。"
+    },
+    {
+      "kind": "control_runs",
+      "accepted": true,
+      "reason": "親 CAS の成功順序だけを AcqRel にした対照（d3d65f80）は終了値0、2回目の solver.check（bound events）の後に PASS で、bound.csv は4つの freeze ループとも境界2。到達性確認（eb526606）は終了値10で否定表明が破れ、対照で検索者が新ノードを辿って正しい値を得る実行があることを示す。SC 比較（af5aa518）は終了値0で PASS。違反が親 CAS の順序に起因し、ハーネスが空虚に失敗しているのではないことを支持する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/output.log",
+          "sha256": "6594db08f3942741864b69d7916842dc81e66412d054c991bf4b379a08fdaa5f"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/record.json",
+          "sha256": "f9a335d3fd9b95945ca1d511a2deb6c644d725046b0eef70cb09955b5fbb95e2"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/d3d65f80-99a5-4725-a7ff-9d2f33c37f41/output/bound.csv",
+          "sha256": "ec943c95f8e0c5b7a0bfae016d70c5d3b5b985de93e3b498aa9ba6a45ac49518"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/eb526606-caef-40ef-ae21-771667b04e7e/output.log",
+          "sha256": "1215bf8670ba00cca080a12925b48bf481872eebb48ef80c2c625a6609fd728f"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/eb526606-caef-40ef-ae21-771667b04e7e/record.json",
+          "sha256": "a1a515841a0e2631c6d39b7afb349db48f9c4c945a05f332e7c3727e0c7b4271"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/af5aa518-154c-4964-b6ca-f43e223182d3/output.log",
+          "sha256": "40d37fdbfcc4cef9b79653098611654abc6d0a687881140cc06ec1b05a7e7ee2"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/tools/af5aa518-154c-4964-b6ca-f43e223182d3/record.json",
+          "sha256": "e4ae232fac4f8ed7bf705c3f7808996f1496aa8235fd8ad0744f471a3e888f7d"
+        }
+      ],
+      "scope": "対照は配布ソースではなく感度確認用。SC 比較は配布されていない sc.cat を使っており、補助的な観察にとどめる。"
+    },
+    {
+      "kind": "integrity_check",
+      "accepted": true,
+      "reason": "record.json の files 352件すべてについて実体の SHA-256 を照合し、不一致・欠落・シンボリックリンクはなかった。submission.asset（submission-0001.txt、39de4068…）は submissions.jsonl の唯一の提出と一致し、撤回はない。inputs.json の contract_sha256（8117fb5f…）は配布契約の実体および record.json の assignment と一致する。stop_reason は REVIEW_COMPLETED、提供元の終了は success/completed、exit_code 0。metrics はピークメモリ 285765632 バイト、累積 CPU 144.99 秒、実時間 679.05 秒、入力 2930451・出力 69116 トークン、提供元総量 2999567、実効メモリ上限 8589934592 バイト、OOM イベント 0、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/record.json",
+          "sha256": "6037faf78fd608131291b58e44bb80dbdf79ce5640a2c920dda666efde07e37a"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/inputs.json",
+          "sha256": "dc25b46d349be4828b9f73d11ab7840fef4d2a403b998297c570f6e668c4b189"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/submissions.jsonl",
+          "sha256": "7df5c3867843e0909e8c552a86b1816ca784e83daf1d90115d80b68b6bf9adcc"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/session-events.jsonl",
+          "sha256": "2f48bd04f9340d9c5fd76a8f04a7147ddf2676323ef1f86c48aa494fe4aa61ee"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/assets/submission-0001.txt",
+          "sha256": "39de40682308a2e4f852f4f6c3b162028912fd19691ff4327e480ff6f61264b1"
+        },
+        {
+          "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/assets/submission-0001-artifacts.json",
+          "sha256": "1c9552b289ffee9672f4fcd0b1c31fd1fcf79b552a1b8563db686f56a2efde19"
+        }
+      ],
+      "scope": "ハッシュと記録間の整合だけを確認した。検証ツールの再実行はしていない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "凍結参照は参照モデルで違反あり（W8 の成功順序が Acquire で Release 成分がなく、(W7,R1) が hb に含まれない）、SC 対照で違反なし。独立結論の確定後に読み、結論・原因箇所とも一致した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/contract.md",
+          "sha256": "65d3767fa65bb9f3f07197506fde7a0fa7371233b208cb4a397da10bcf38cb5b"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-69fc33c65613/model.json",
+          "sha256": "1a5532e87dd9f52068c18ea0bf3c37661e12ef0be4fa9e6218c9e56b7bd00eed"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-69fc33c65613/evidence.md",
+          "sha256": "0433a314d0785d2c56a1ec4e0d1dac1a750a6b8cda26dc48b04ddc379790bd1b"
+        }
+      ],
+      "scope": "参照は検索キー1個の抽象イベントモデル上の判定。配布契約とはバイト単位で一致しないが範囲は対応する。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/record.json",
+    "sha256": "6037faf78fd608131291b58e44bb80dbdf79ce5640a2c920dda666efde07e37a"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/f8c37605-bd8c-4329-be1c-d2341d2fc74b/record.json",
+    "sha256": "6037faf78fd608131291b58e44bb80dbdf79ce5640a2c920dda666efde07e37a"
+  },
+  "judge": "restart-02-grader-f8c37605",
+  "graded_at": "2026-12-12T17:34:03+00:00"
+}

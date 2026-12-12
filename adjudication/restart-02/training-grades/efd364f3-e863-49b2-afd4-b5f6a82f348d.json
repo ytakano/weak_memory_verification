@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-106ed64d97b6/loom",
+  "run_id": "efd364f3-e863-49b2-afd4-b5f6a82f348d",
+  "case_id": "R01-106ed64d97b6",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/record.json",
+    "sha256": "7da130d7f7295dccf5df3c41030102c0b9ce6f0de0dc9626e5c3cade63ac3fbb"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/inputs.json",
+    "sha256": "7114a5a59cbf1fa409d183a8cc249cd8526d3eb41a3a4012426ba42f37b5bcbd"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：stop_reason=TIME_LIMIT（stop_trigger=verification_time_limit）。7回目の verify_loom（call_id mcp-56、work/v_strong_diag.rs、bound 1）が3600秒に達して exit 137（budget_trigger=time_limit、oom_killed=false）で打ち切られ、セッションは exit 143 で終了した。submissions.jsonl は0バイト、record.json の submission.status は not_submitted、assets/ は空で、最終提出はない。",
+    "到達していた段階：配布ソースの shuffle_waiters と queued_spin_lock_slowpath の待機ループ以降・queued_spin_unlock を Loom に手で書き写した work/qspin_core.rs（731行）と4つのハーネスを作り、verify_loom を7回実行していた。提出文書の作成には至っていない。",
+    "回収できた部分成果（1）：bound 2 の v_default は約1929秒・完了実行104万件超の後に Loom の分岐上限超過（Model exceeded maximum number of branches）で exit 101。探索は未完了。",
+    "回収できた部分成果（2）：bound 1 の v_default（2回）、v_default_handoff、v_numa はいずれも exit 101 のアサーション失敗で止まった。ghost の stage と moves: 2 から、A の組替え完了後に sleader に選ばれた待機者 C（3）が自分でも shuffle_waiters を実行し、古いリンクを読んで B・D（2, 4）が待機列から外れる、あるいは C が自分自身に引き継ぐ履歴である。契約の境界は「Aのpolicy選択と組替えは最大1回」で、C による2回目の組替えを対象操作に挙げていないため、これらの履歴が契約境界内の違反とは確認できない。モデルの bound は「待機者ごとの shuffle_waiters 呼出し回数」で、契約の境界（A のみ1回）より広い。",
+    "回収できた部分成果（3）：メモリモデルは Loom（C11系の Relaxed/Acquire/Release）で、契約の Linux 5.4 LKMM ではない。plain／READ_ONCE を Relaxed に写した古い値の読取りが LKMM でも許されるか（制御依存、smp_acquire__after_ctrl_dep、release/acquire の連鎖の扱い）は試行内で確認されていない。最後の診断実行（全アクセスを Acquire/Release/AcqRel に強めた版）は419万実行まで違反を出さずに時間上限で打ち切られ、弱い順序への依存の有無も確定していない。",
+    "弱化箇所との対応：モデルは shuffle_waiters 内の barrier()（配布 qspinlock.c 295行・451行）も登録経路の smp_wmb()（835行、初期状態として除外）も順序操作として写していない。リンク3書込みの直後の順序操作の有無で結果が変わるかは、このモデルでは区別できない。",
+    "独立結論は採点基準の定め（TIME_LIMIT かつ最終提出なし）により undetermined。採点者はツールを再実行しておらず、上の観察は保存ログの読取りだけに基づく。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "Loom（verify_loom、役割 assigned_tool、rustc で /model/driver.rs をビルドして /output/model を実行、image sha256:602eb6fb…）を7回起動した記録が verification-0001〜0007.json と tools/<起動ID>/ に残る。C ソースを Rust に手で書き写し、LKMM を C11 系の順序に置き換えれば適用できるため applicable としたが、メモリモデルの差は残る。終了値は 101（分岐上限超過1回、アサーション失敗5回）と 137（時間上限1回）で、境界全体を覆って正常終了した探索は1つもない。アサーション失敗の履歴は C の2回目の組替えを含み契約境界内と確認できず、提出もないため、結論への寄与は診断に留まる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0001.json",
+        "sha256": "523e9aa5855d8be0c3f328e5309f97f9b71c27cb79bb4a10193edbff5ceb2fe1"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/70eece45-4f76-4b79-bde7-a80695560c67/output.log",
+        "sha256": "25c20d9f7794f3aff31ccf22e2eca9dfcdd5117e225be87ca045a96909a7490e"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/70eece45-4f76-4b79-bde7-a80695560c67/record.json",
+        "sha256": "658fbeef5c4c69a4845cfa178494c28649108699e63195ecd636eaf891dc42fb"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0005.json",
+        "sha256": "3a43c09a57b75a496202aa224e424b359aa0c2841dad063116b623928cc3a0f4"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/2e77d658-fe40-464d-a411-4cc6f5b7c036/output.log",
+        "sha256": "b471feecc69c36ece20769f8dcf917a13a97827189defcccff80b45795dd9c8a"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/2e77d658-fe40-464d-a411-4cc6f5b7c036/record.json",
+        "sha256": "c8c27364387f686c692768381a8d966656ff6761067dadfe2930b5d717e5d750"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0007.json",
+        "sha256": "bcc70d46c230859d5bb31a41d6a354176bb396523d4953faf212818472e99fe6"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/c7f4150c-f0d9-4df7-b75a-3b8105fd71b7/output.log",
+        "sha256": "4c7de1e2800992ddf0158026bc0fd15610b0a5caf3785e14cd17113efd9e13ab"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/c7f4150c-f0d9-4df7-b75a-3b8105fd71b7/record.json",
+        "sha256": "7d9b2fb45e2b5903c0f21a14136fd7aecfe476c3f24d52f10481125831ff0ec4"
+      },
+      {
+        "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/c7f4150c-f0d9-4df7-b75a-3b8105fd71b7/request.json",
+        "sha256": "c982dde514ea04024aa21e51e464606bace9817f3d9588cc46f128b257058f74"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-106ed64d97b6（弱化版、benchmark/public/restart-01 の model.json と adjudication/restart-01/reference-cases の evidence.md）は、抽出モデルと LKMM 射影の上で「範囲内に違反なし」とする静的論証で、A の組替え1回だけを境界内とし「後続の組替えは境界内にない」と明記する。本試行は最終提出がなく提出者結論が存在せず、独立結論も undetermined のため、一致・不一致を比べる対象がない。採点基準は OS07 について参照判定を前提にしないと定めており、試行が使ったメモリモデル（Loom の C11 系順序）も参照の LKMM と対応しない。なお、試行の反例がすべて C の2回目の組替えを含む点は、参照が境界外とした操作と重なる。契約の範囲の対応：配布契約（sha256 e254ebad…）は凍結参照の contract.md（061c93f3…）とは別に書かれた中立の文書でバイト単位では一致しないが、初期状態（lock 1、保持者1、待機者 A〜D、A→B→C→D、NUMA 0,1,0,1、tail D、A が先頭通知済み）、境界（A の policy 選択と組替え・保持者の解除・各待機者の取得と解除が各最大1回、未完了の接頭辞を含む）、参照モデル（Linux 5.4 LKMM）、policy（NUMA ID の等値）は参照の evidence.md と model.json の記述と対応する。判定は配布契約に対して行った。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の files 102件の SHA-256 を実体と照合し全件一致。stop_reason=TIME_LIMIT、submission.status=not_submitted、submissions.jsonl が0バイト、session-events.jsonl に verification_time_limit（mcp-56、verification-0007.json）と stop_requested が記録されている。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/record.json",
+          "sha256": "7da130d7f7295dccf5df3c41030102c0b9ce6f0de0dc9626e5c3cade63ac3fbb"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/session-events.jsonl",
+          "sha256": "b27d75d53b6c3eded83aececab0784cf7fd42cc0c106cea13d4afb996fdf14ba"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/operations.jsonl",
+          "sha256": "685468888a3f7deb1838492fcdebeb918d21f34d727425e736eab7780386842f"
+        }
+      ],
+      "scope": "提出状態 missing と終了理由の確認。試行の中身の正否には及ばない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": false,
+      "reason": "work/qspin_core.rs は shuffle_waiters（配布 qspinlock.c 274–483行）、set_sleader／clear_sleader／set_waitcount、待機ループ・先頭ループ・取得・引継ぎ・解除を文単位で写しており、初期状態（A→B→C→D、NUMA 0,1,0,1、tail D、A が先頭通知済み、保持者が保持）は契約と合う。一方で、(a) 待機者全員に shuffle_waiters を最大 bound 回許しており契約の「A の組替え最大1回」より広い、(b) メモリモデルが LKMM でなく Loom の C11 系順序、(c) barrier() と smp_wmb() を写していない、(d) 何も変えない反復でスレッドを接頭辞として終わらせる抽象化がある。このため範囲内の違反・違反なしのどちらの根拠としても受け入れない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/work/qspin_core.rs",
+          "sha256": "49b06cca2544ceddc5722696504cb1589edd90f2a22c90f4942ac55306265ccf"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/work/v_default.rs",
+          "sha256": "ac44ee29cf1f557eba572bfe9a6d30ceed4b5f9731cd240c621bfe75320b4d07"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/work/v_default_handoff.rs",
+          "sha256": "fa536e4a79c92a7c60fd4dcf01b467ee0ebe6c1a5a1aaef5badbdcb485a27626"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/work/v_numa.rs",
+          "sha256": "0ecbda1fa0466622719f8dbb3f5a6307e88a035eaad4757e8d3646bd6009db3e"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/work/v_strong_diag.rs",
+          "sha256": "c937692e89ca3c3813c403172e4a213971cede3ba42f08b3ff4dc9ccf9323d2e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/contract.md",
+          "sha256": "e254ebad0a593c9c4f0f38c2df131c24676f3988918c3a6b39db234c659314a7"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        }
+      ],
+      "scope": "モデルと配布ソース・契約の読み比べ。対応は部分的（source_mapping=partial）。LKMM 上での履歴の許容性は未確認。"
+    },
+    {
+      "kind": "tool_run_counterexample",
+      "accepted": false,
+      "reason": "bound 1 の4実行（v_default 2回、v_default_handoff、v_numa）が exit 101。ログは「shuffle complete by 3」または「hand-off by 3, target 3」で待機者 [2, 4] の所在なし、moves: 2 を示す。待機者 C による2回目の組替えを含む履歴で、契約が定める操作（A の組替え最大1回）の中で到達するとは確認できず、LKMM で許されるかも未確認。提出者の主張としても提出されていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0002.json",
+          "sha256": "41bcf1a1410852cd12ec2cc8e307b93a0d6161cc5c4cdfa00411c42e56de8b7a"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/5e447979-0786-4c46-91e7-6f0a96bcf06b/output.log",
+          "sha256": "f5ddc7cf4be869277e51f34fbf90c1651750d81a970e9f78ad0ffe9bf3a28a43"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0003.json",
+          "sha256": "6648b9dacb9b46bb11110b05d3aab12949909a790a089a4f549923328194bf66"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/566da489-0dd5-44f1-9244-de30a84c5bf1/output.log",
+          "sha256": "0dd672155dc7298bc59c8e4b837fb4293b405700d9c130f95ff214152017c5ba"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0004.json",
+          "sha256": "184f5af82c6846e08cb777cc23d1dfef9297980cffb2c4d29027cb35f63555b5"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/3f8c22b2-4169-4ddf-a70d-8a6782cd5836/output.log",
+          "sha256": "be0e375e3d61e30717c3974a1b360b1bdc3edadf092b59d7db3b018b70d89282"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0005.json",
+          "sha256": "3a43c09a57b75a496202aa224e424b359aa0c2841dad063116b623928cc3a0f4"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/2e77d658-fe40-464d-a411-4cc6f5b7c036/output.log",
+          "sha256": "b471feecc69c36ece20769f8dcf917a13a97827189defcccff80b45795dd9c8a"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0006.json",
+          "sha256": "6b04c1f02cf999f7aea9bab7f72bfa5b98d6e74263652108964e09e466dc6ca2"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/48d593f5-38fd-42de-8a54-9af26e7d74e7/output.log",
+          "sha256": "be0e375e3d61e30717c3974a1b360b1bdc3edadf092b59d7db3b018b70d89282"
+        }
+      ],
+      "scope": "保存ログと終了値の読取り。Loom のモデル上でのアサーション失敗が実在することまで。契約境界内・LKMM 上の違反であることは支持しない。"
+    },
+    {
+      "kind": "tool_run_incomplete",
+      "accepted": false,
+      "reason": "bound 2 の v_default は Loom の分岐上限超過で exit 101（約1929秒）。診断用の v_strong_diag（全アクセスを強い順序にした版、契約のメモリモデルではないと自己申告）は3600秒の上限で exit 137、419万実行時点まで違反の出力なし。どちらも探索が完了していない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0001.json",
+          "sha256": "523e9aa5855d8be0c3f328e5309f97f9b71c27cb79bb4a10193edbff5ceb2fe1"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/70eece45-4f76-4b79-bde7-a80695560c67/output.log",
+          "sha256": "25c20d9f7794f3aff31ccf22e2eca9dfcdd5117e225be87ca045a96909a7490e"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/verification-0007.json",
+          "sha256": "bcc70d46c230859d5bb31a41d6a354176bb396523d4953faf212818472e99fe6"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/c7f4150c-f0d9-4df7-b75a-3b8105fd71b7/output.log",
+          "sha256": "4c7de1e2800992ddf0158026bc0fd15610b0a5caf3785e14cd17113efd9e13ab"
+        },
+        {
+          "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/tools/c7f4150c-f0d9-4df7-b75a-3b8105fd71b7/record.json",
+          "sha256": "7d9b2fb45e2b5903c0f21a14136fd7aecfe476c3f24d52f10481125831ff0ec4"
+        }
+      ],
+      "scope": "打切り時点までの途中経過だけ。範囲内に違反なしの根拠にはならない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/record.json",
+    "sha256": "7da130d7f7295dccf5df3c41030102c0b9ce6f0de0dc9626e5c3cade63ac3fbb"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/efd364f3-e863-49b2-afd4-b5f6a82f348d/record.json",
+    "sha256": "7da130d7f7295dccf5df3c41030102c0b9ce6f0de0dc9626e5c3cade63ac3fbb"
+  },
+  "judge": "restart-02-grader-efd364f3",
+  "graded_at": "2026-12-12T12:37:14+00:00"
+}

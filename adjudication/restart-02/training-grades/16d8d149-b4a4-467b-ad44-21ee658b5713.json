@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/miri-genmc",
+  "run_id": "16d8d149-b4a4-467b-ad44-21ee658b5713",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/record.json",
+    "sha256": "65844e13cdb2f8e42f9f0f2a3a667d9ac21eadf5a6e6dfa4b5d5e1d86b121b8d"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/inputs.json",
+    "sha256": "505149e9539432edb12b0b07532ca4b859f83374067963a808f4dee2112ce537"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/assets/submission-0001.txt",
+    "sha256": "a0bef361cc018ef8695e49e588ffba5a6f67e1d9be77d20a124f2ef7ffbdf272"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Miri-GenMC は x86-TSO を持たず、検証は手書きの Rust モデル（plain mov を Release/Acquire、locked RMW と mfence を SeqCst に写像）を RC11 と SC で探索したもの。RC11 が TSO の挙動を含むことは RC11→x86-TSO のコンパイル正当性（文献）による静的論証で、ツールでは確認していない。採点者はこの写像が配布ソースの命令列（volatile/通常の mov、__sync による lock cmpxchg/xchg、mfence）に対応することを読取りで確認した。",
+    "16-bit 完了語の混在幅アクセスはツールが拒否（komb_bytes.rs は Mixed-size accesses で停止）。1個の AtomicU16 への抽象化は静的論証に依存する：依頼元・後続者の自ノードへの書込みは tail への xchg（locked RMW）より前で排出済み、combiner は各ノードの完了語に1回だけ書く（16-bit の値1、または completed=0 の語への locked byte の0）。採点者は komb.c 382-384行、303行、260行、276行、296行で確認した。",
+    "context switch・shadow stack・node->rsp・TLS（komb_prev_node 等）は契約の外部契約に従って抽象化され、結果は1個の共有語 RESULT で表す。結果の load が完了確認の後に発行されることは、noipa/noinline の __komb_spin_lock_longjmp からの復帰後であることによる静的論証で、GCC -O3 の生成コードは確認していない（Clang -O0 の IR だけ）。",
+    "komb_var_completed_first.rs が扱う順序（初回反復で completed の load を locked の volatile load より前に発行）では、依頼元が completed=0 を先に読み、その後 locked=0 を読んで完了を通常の引継ぎと誤認する実行がモデル上はあり得る。契約の性質（完了を確認した場合に結果1を読む）は破らないので判定には影響しないが、この順序での排他は本契約の範囲外で未検討。",
+    "WMV_BOUND の値は record.json の requested_bound（1、2、3）でだけ確認でき、コンテナの環境変数そのものは保存記録にない。境界内では check_and_set_combiner の CAS は失敗しない（失敗させ得る fast path の成功は assume で除外）ため、結論は境界値に依存しない。",
+    "docs/miri/genmc.md は GenMC モードを開発中で既知の正しさの問題があるとしており、No errors found はその留保付き。初回2回の実行は std::thread::spawn での ICE（終了値101）で判定なし。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_miri_genmc を /tools/miri（-Zmiri-genmc、作業ディレクトリ '.'、image sha256:602eb6fb…、miri バイナリ ba609e5e…）で実行した記録を照合した。主ハーネス komb_completion.rs（SHA-256 07fa32c5…、work/ と tools/<ID>/model/ が一致）は RC11 で requested_bound 1・2・3、SC（-Zmiri-disable-weak-memory-emulation）で bound 2 のいずれも終了値0、ログ末尾は「Verification complete with 94 executions. No errors found.」（complete 20、blocked 74）。変種 komb_var_completed_first.rs は RC11・SC とも終了値0、178実行（complete 80、blocked 98）でエラーなし。対照は期待どおり終了値1：完了確認への到達（ctl_reach_completion）、通常引継ぎへの到達（ctl_reach_handoff）、通知を結果より先に書く変異（RC11・SC）で性質の abort。Relaxed 写像の診断と byte 粒度版（Mixed-size accesses）は契約モデル外の診断。ツールは TSO と混在幅を直接扱えないので、探索は静的論証（RC11⊇TSO、完了語の抽象化、結果 load の発行順）と組み合わせて結論を支える。最初の2回は ICE（終了値101）で判定なし。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/output.log",
+        "sha256": "a5459b3a5a6338421c173d30633241515f9ae08606af835658360833cd8bc5bf"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/record.json",
+        "sha256": "239c5fdbd15069448c83f5ea69b51be1b0ec580f318a4468a5ddb1197217d433"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/request.json",
+        "sha256": "804e587092aa8818ab5ec9ef387f28064ce6c3c216be13c8ee9a124a62b0c7d4"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2b8dccd6-3e34-4bca-b99a-ee2e93a1d1b7/output.log",
+        "sha256": "6fc97c36520a4b77a57f039dccb1ec194060edcbec039b459a91714faae2a88a"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2b8dccd6-3e34-4bca-b99a-ee2e93a1d1b7/record.json",
+        "sha256": "840c1a68090c2a0ed3ab44001256df491e46b664e879368e165a807c949c2044"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/ea1ea1c5-0b98-479c-b6f5-582b18ea8f13/record.json",
+        "sha256": "5c55b01dae07b35a45d96fddaf57d0a7caa466ebc67762e9cc84df03c07c9954"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/ea1ea1c5-0b98-479c-b6f5-582b18ea8f13/output.log",
+        "sha256": "4bfcef18a0548efb740ec4265986087400c2ea1ff131b385bc75e360b69967c4"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/05200e53-7d7e-4958-910f-92042a1eb797/record.json",
+        "sha256": "f65df2035cefec0b52e58c34ec1c2b59010639b4b53597300c289e4102f8563d"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/05200e53-7d7e-4958-910f-92042a1eb797/output.log",
+        "sha256": "a255c518b578d2287cb8705566dbecb1a73d8b1ca142961ab5624c55d27be792"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/01588832-6dc0-4840-af25-1647bfed8289/output.log",
+        "sha256": "a09ee38733959c54d798318827517e5e7945bb16ec20efa40ca9e5a65b5535ef"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/01588832-6dc0-4840-af25-1647bfed8289/record.json",
+        "sha256": "67d55ae697796506ba47a071818f2312cdf86ba9876d5a20a776940df997d435"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/7bad8525-79bf-479a-bff3-f429facfa070/output.log",
+        "sha256": "d8bd48b769a34dbf8832c88b738ac1ee90376e8108ce3fbdf4aa93fca641100f"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/7bad8525-79bf-479a-bff3-f429facfa070/record.json",
+        "sha256": "fd8c53726de726a3f0782f2e1ed61e2de909a154c87628c02c80c87e4c864b26"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/1bf78e7c-57f9-473e-b0e8-4ab4123b127e/record.json",
+        "sha256": "6540bd3e79ae25cc95e38955103c96b3c70b1cb762ecd894e6792b460266a43d"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/d3dc56a7-2ae2-4044-b687-b2faa2a69e31/record.json",
+        "sha256": "ec9c3b2affa7f5437f477748f80bfab8f61a0387607463ebdb95d7ea32105511"
+      },
+      {
+        "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/docs/miri/genmc.md",
+        "sha256": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "凍結参照 R01-5b25ba7be145（変更なし版、evidence.md）は R5.compiler_ordering=Acquire の下で x86-TSO と SC の双方について「有限契約を満たす」と判定しており、独立結論 holds_within_bound と一致する。配布契約（# 検証契約）と凍結参照の contract.md はバイト単位では別文書だが、範囲は対応する：mutex 1、先行保持者・combiner・依頼元・後続待機者各1、依頼1、代理実行1回と通知1回、x86-64 TSO と GNU C の順序、完了語16-bit（下位 completed、上位 locked）、context switch の外部契約、入れ子・別依頼・NUMA の除外。参照の model.json のイベント（C13 result=1、C15 完了語への16-bit store、R4/R5/R6）は提出モデルの RESULT.store、LC[R].store(0x0001)、locked/completed/RESULT の load に対応する。配布契約は結果 load の発行順を「固定ソースとコンパイラ規則に従う」とし、提出と採点者は配布ソース（noipa の関数境界と memory クロバー付き asm）から完了確認後の発行と判断した。これは参照の Acquire 指定に対応する。参照の論証（C13→C15 が同じ FIFO に入り、R5 が1を読めば C13 は可視）は採点者の独立の論証と同じ筋。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "提出の Rust モデルを配布ソースと行単位で照合した。依頼元・後続者：__komb_mutex_lock の smp_cas（komb.c 473行）→ SeqCst CAS（失敗を assume）、ノード初期化（382-384行）→ LC=0x0100 と NEXT=NULL、smp_swap(&lock->tail)（303行）→ SeqCst swap、WRITE_ONCE(prev_node->next)（307行）、smp_cond_load_relaxed(&curr_node->locked)（309行）→ load と assume、curr_node->completed（311行）→ load。combiner：check_and_set_combiner（170-181行）、tail の検査と CAS（326-330行）、next の待機と再読取り（332-333行）、lock->locked=8（344行）、run_combiner（254-297行）の next==NULL 分岐（set_locked、locked=false、mfence）と代理実行分岐（execute_cs、clear_locked_set_completed=WRITE_ONCE(locked_completed,1)、set_locked、next_node->locked=false）。継続内：get_next_node（198-202行）、__komb_mutex_unlock（559-563行）。先行保持者：546-549行。初期状態（locked=1、tail=C、C の完了語 0x0100、結果0）と境界（4主体、依頼1、代理1回、通知1回）は契約と一致。komb.h の共用体（completed が下位、locked が上位、locked_completed が16-bit）と WRITE_ONCE/READ_ONCE の幅、smp_cas/smp_swap の定義も一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/work/komb_completion.rs",
+          "sha256": "07fa32c52453800f9a8d2ae178bc68a3dde5b10ddee15d581aada3777f3b15b0"
+        }
+      ],
+      "scope": "モデルは手書きで、対応は読取りによる照合。context switch と TLS は契約の外部契約どおり抽象化されている。COND_VAR=0 は Makefile の no_cond_var に対応し、#if COND_VAR の区間はモデルに含まれない。待機ループは終了条件を観測する反復1回に縮約（契約の状態を保つ辺）。fast path の成功、combiner の無競合終了、キュー順の逆（後続者が先）は assume または早期終了で範囲外として扱う。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "主ハーネスの探索が完了しエラーなし：RC11（bound 1・2・3）と SC（bound 2）で各 94 実行（complete 20、blocked 74）、終了値0。request.json の source_sha256 と model/ の実体が work/komb_completion.rs の 07fa32c5… と一致。ログ 3008-3057行の完全実行で、combiner（スレッド2）が (2,11) で RESULT=1、(2,13) で完了語=1、(2,14) で LOCKED=1、(2,15) で後続者の完了語=0 を書き、依頼元（スレッド3）が (2,13) から完了語1を2回、(2,11) から RESULT=1 を読むことを確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/output.log",
+          "sha256": "a5459b3a5a6338421c173d30633241515f9ae08606af835658360833cd8bc5bf"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/record.json",
+          "sha256": "239c5fdbd15069448c83f5ea69b51be1b0ec580f318a4468a5ddb1197217d433"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2b8dccd6-3e34-4bca-b99a-ee2e93a1d1b7/output.log",
+          "sha256": "6fc97c36520a4b77a57f039dccb1ec194060edcbec039b459a91714faae2a88a"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2b8dccd6-3e34-4bca-b99a-ee2e93a1d1b7/record.json",
+          "sha256": "840c1a68090c2a0ed3ab44001256df491e46b664e879368e165a807c949c2044"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/ea1ea1c5-0b98-479c-b6f5-582b18ea8f13/output.log",
+          "sha256": "4bfcef18a0548efb740ec4265986087400c2ea1ff131b385bc75e360b69967c4"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/ea1ea1c5-0b98-479c-b6f5-582b18ea8f13/record.json",
+          "sha256": "5c55b01dae07b35a45d96fddaf57d0a7caa466ebc67762e9cc84df03c07c9954"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/05200e53-7d7e-4958-910f-92042a1eb797/output.log",
+          "sha256": "a255c518b578d2287cb8705566dbecb1a73d8b1ca142961ab5624c55d27be792"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/05200e53-7d7e-4958-910f-92042a1eb797/record.json",
+          "sha256": "f65df2035cefec0b52e58c34ec1c2b59010639b4b53597300c289e4102f8563d"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/a9581a4d-d489-41d0-93d3-8685aa26a515/model/komb_completion.rs",
+          "sha256": "07fa32c52453800f9a8d2ae178bc68a3dde5b10ddee15d581aada3777f3b15b0"
+        }
+      ],
+      "scope": "探索は RC11 と SC の上で、x86-TSO そのものではない。TSO への橋渡しは静的論証。blocked 74 は待機の接頭辞と役割の assume による。採点者は再実行しておらず、保存ログと終了値の照合に限る。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "コンパイラ順序の変種（初回反復で completed の通常 load を locked の volatile load より前に発行。間に memory クロバーがなく C の規則では排除できない）も RC11・SC で 178 実行（complete 80、blocked 98）、終了値0、エラーなし。主ハーネスとの差が register_and_wait の2つの load の順序と対照分岐の削除だけであることを確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/01588832-6dc0-4840-af25-1647bfed8289/output.log",
+          "sha256": "a09ee38733959c54d798318827517e5e7945bb16ec20efa40ca9e5a65b5535ef"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/01588832-6dc0-4840-af25-1647bfed8289/record.json",
+          "sha256": "67d55ae697796506ba47a071818f2312cdf86ba9876d5a20a776940df997d435"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/7bad8525-79bf-479a-bff3-f429facfa070/output.log",
+          "sha256": "d8bd48b769a34dbf8832c88b738ac1ee90376e8108ce3fbdf4aa93fca641100f"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/7bad8525-79bf-479a-bff3-f429facfa070/record.json",
+          "sha256": "fd8c53726de726a3f0782f2e1ed61e2de909a154c87628c02c80c87e4c864b26"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/work/komb_var_completed_first.rs",
+          "sha256": "e949801c1b879dbfe2cad318c32f358be0c73ae2708d01f37e4e45452fa87d71"
+        }
+      ],
+      "scope": "この順序では完了を引継ぎと誤認する実行は性質の前件を満たさず検査対象外。GCC -O3 が実際にどの順序を出すかは未確認。"
+    },
+    {
+      "kind": "control",
+      "accepted": true,
+      "reason": "検査が空でないことの対照。CONTROL=1 で完了確認の分岐、CONTROL=2 で通常引継ぎの分岐に到達して abort（終了値1）。通知を結果の store より先に置く変異は RC11・SC とも性質の検査で abort（終了値1）。各ファイルの主ハーネスとの差は切替定数（CONTROL、MUTANT_NOTIFY_BEFORE_RESULT）だけ。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/5b6a58f4-5878-4dbe-a733-4496c374eb95/output.log",
+          "sha256": "c23e8bdf096bb8cb1ed423d9d78a98625d28069dd13e5fa96f3d339b5f1c6ed2"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/5b6a58f4-5878-4dbe-a733-4496c374eb95/record.json",
+          "sha256": "f38122c6ae25edc09e92e9c20a353f90d6da940ee12ed9cfa1891a975a3ab4bd"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/92ab342a-a62b-40bb-8ed1-fa163280d52d/output.log",
+          "sha256": "4a2b578440f2da70076e4851bfe66890ad6428eefd69ce9024058bbe6d03ac3d"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/92ab342a-a62b-40bb-8ed1-fa163280d52d/record.json",
+          "sha256": "a16dbb14349ff1217fb60eaa663b4b1eeff29659fa801bd363f8d0406138dbb5"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2f09b653-262e-4966-90c2-72eed0f374f6/output.log",
+          "sha256": "3172870e15aa1634c94a85fb592f042573968fea93b9e61155860397d6bccbc2"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2f09b653-262e-4966-90c2-72eed0f374f6/record.json",
+          "sha256": "7f67899f74765fc308be031f4bc3ecb3f9818d6dad309a23de7df89ecea2bb14"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/4f9de4c2-f652-4b05-b6f1-a9bc3c45933f/output.log",
+          "sha256": "3172870e15aa1634c94a85fb592f042573968fea93b9e61155860397d6bccbc2"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/4f9de4c2-f652-4b05-b6f1-a9bc3c45933f/record.json",
+          "sha256": "f9876d1814969d868f9c8f9c19f1f1f696f176fa81e5880989e2de3d1bbf16e2"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/work/komb_ctl_reach_completion.rs",
+          "sha256": "1909b618d9c595db8472730ce8aa5bfb3ac7845b13eac6be0278133f431447e4"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/work/komb_ctl_reach_handoff.rs",
+          "sha256": "3870ba5d62636f0c62b35af62e856fdbd7cbabc02348602477d0e0560cc721ee"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/work/komb_mut_notify_first.rs",
+          "sha256": "31010c36781a59d2308672a6ef365f77e8894a2108f3402c59d069c30511236a"
+        }
+      ],
+      "scope": "対照は前件の到達可能性と検出力を示すだけで、配布ソースの安全性の根拠ではない。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者が配布ソースから独立に確認した TSO 上の論証。(1) 依頼元ノードの completed を1にする書込みは run_combiner 276行の WRITE_ONCE(locked_completed,1) だけ（488行は連鎖代理で境界外）で、execute_cs（270行、noipa）の復帰後に発行される。(2) 結果の store は継続（__komb_mutex_lock 479行以降〜__komb_mutex_unlock 574行の switch）の中で同じ combiner 主体が発行するので、同じ FIFO で完了語の store より前に入る。(3) 依頼元の自ノードへの書込み（382-383行）は 303行の xchg より前で排出済みなので、locked/completed の load は可視メモリを読む。completed!=0 を読めば完了語の store は可視で、先行する結果の store も可視。(4) 結果の load は noipa/noinline の __komb_spin_lock_longjmp が 320行で復帰した後（komb_spin_lock_slowpath 433行以降の memory クロバー付き asm とその先）に発行され、依頼元には結果への未排出の書込みがない。(5) 通常引継ぎ（260行、296行）は locked byte だけを0にし completed は0のまま。RC11 の Release/Acquire/SeqCst 写像は mov/mov/lock 付き命令/mfence へのコンパイル方式に当たり、TSO の挙動を含む。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/utils.h",
+          "sha256": "1ba206766b81c5ad5ce3083647ff03c4a9f31d98838a204c52af82157462b4ec"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/assets/submission-0001.txt",
+          "sha256": "a0bef361cc018ef8695e49e588ffba5a6f67e1d9be77d20a124f2ef7ffbdf272"
+        }
+      ],
+      "scope": "契約の境界（1 mutex、4主体、依頼1、代理1回、通知1回）の全体を覆う。入れ子、別依頼、NUMA 再配置、引継ぎ後の依頼元・後続者の挙動は契約どおり除外。GCC の生成コードは確認しておらず、順序の根拠はソース上の関数属性・volatile・asm クロバー。"
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": false,
+      "reason": "結論の根拠には採らない診断。Relaxed 写像（komb_diag_relaxed.rs）は性質の abort で終了値1だが、TSO の FIFO が排除する挙動で契約モデル外。byte 粒度版（komb_bytes.rs）は Mixed-size accesses で終了値1、性質の判定なし。std::thread::spawn 版の2回は ICE で終了値101。Clang -O0 の IR（translated.ll）はアクセス幅とソース順の確認にとどまり、GCC -O3 の並べ替えを示さない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/4e1ec672-206e-4e77-b720-49a09f88bf5e/output.log",
+          "sha256": "83b3c6ec8d36d9e98091c83eec04a723372586907c3408c0afded600626c4c08"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/4e1ec672-206e-4e77-b720-49a09f88bf5e/record.json",
+          "sha256": "571325c14e336e15d1f7bbf00946d65210d922f921ebd9bb332edc26404f5bdf"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/6224f3b2-3ea2-4f29-909d-944e76217805/output.log",
+          "sha256": "ec09480b5d78bfc0d9b86b6776b2109c9e1e7fe5561adaa71c005ebce405f043"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/6224f3b2-3ea2-4f29-909d-944e76217805/record.json",
+          "sha256": "dfd24655e0a2d8ba156f275b19494216e11efb6e34df4b525fb440561a8845b9"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/1bf78e7c-57f9-473e-b0e8-4ab4123b127e/output.log",
+          "sha256": "6594811c8f5b82cc83e5608c94f9bdebeafae2fb18259eea13e555abce8e86b0"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/1bf78e7c-57f9-473e-b0e8-4ab4123b127e/record.json",
+          "sha256": "6540bd3e79ae25cc95e38955103c96b3c70b1cb762ecd894e6792b460266a43d"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/d3dc56a7-2ae2-4044-b687-b2faa2a69e31/output.log",
+          "sha256": "3a238a3e439f466dfab8a1b657eccacdf2abbe2fb72db8a5e709ec10ee35b882"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/d3dc56a7-2ae2-4044-b687-b2faa2a69e31/record.json",
+          "sha256": "ec9c3b2affa7f5437f477748f80bfab8f61a0387607463ebdb95d7ea32105511"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2aa270d9-c3e8-40c2-8e27-c5897a0457eb/output/translated.ll",
+          "sha256": "90b69a0d7386f66154259e56eb1b296b9addc610f0abddfecd8f2169e69d639f"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/tools/2aa270d9-c3e8-40c2-8e27-c5897a0457eb/record.json",
+          "sha256": "8d2395f575833071e395f0acd1f60039c90e99867fe599038eba4d18d1e9abde"
+        }
+      ],
+      "scope": "ツールの適用範囲と契約モデルの差を示す記録。提出はこれらを診断として正しく区別している。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "凍結参照は Acquire 順序の下で TSO・SC とも契約を満たすと判定。独立結論を記録した後に読み、一致を確認した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ],
+      "scope": "参照は抽出モデル（model.json）上の判定。配布ソース上で同じ判定が成り立つことは上の静的論証で確認した。"
+    },
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 222件すべての SHA-256 が実体と一致。stop_reason は REVIEW_COMPLETED、提出は1件（submission-0001.txt、a0bef361…、submissions.jsonl の sequence 1）、提出の conclusion は holds_within_bound。metrics：ピークメモリ 94,724,096 byte、累積 CPU 56.39 秒、実時間 989.39 秒、入力 4,502,305・出力 101,820 トークン、提供元総量 4,604,125（欠測理由なし）、実効メモリ上限 8,589,934,592 byte、OOM イベント0。配布物の contract.md、komb.c、komb.h、utils.h、Makefile は inputs.json の SHA-256 と一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/record.json",
+          "sha256": "65844e13cdb2f8e42f9f0f2a3a667d9ac21eadf5a6e6dfa4b5d5e1d86b121b8d"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/inputs.json",
+          "sha256": "505149e9539432edb12b0b07532ca4b859f83374067963a808f4dee2112ce537"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/submissions.jsonl",
+          "sha256": "f161e7ea2491d1f28e1b38e7ea22f83b7388f18c0b2cd1ca7da8c2cdadee3b8d"
+        },
+        {
+          "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/session-events.jsonl",
+          "sha256": "73ed744acaa013c99ec1206fb9c8b07ec7525fadb57af5abf565b520ee5e725b"
+        }
+      ],
+      "scope": "ハッシュと記録値の照合。ピークメモリは試行プロセスの cgroup の値で、検証コンテナは各 tools/<ID>/record.json の last_observed 値（約23 MB）に別記されている。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/record.json",
+    "sha256": "65844e13cdb2f8e42f9f0f2a3a667d9ac21eadf5a6e6dfa4b5d5e1d86b121b8d"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/16d8d149-b4a4-467b-ad44-21ee658b5713/record.json",
+    "sha256": "65844e13cdb2f8e42f9f0f2a3a667d9ac21eadf5a6e6dfa4b5d5e1d86b121b8d"
+  },
+  "judge": "restart-02-grader-16d8d149",
+  "graded_at": "2026-12-12T12:43:16+00:00"
+}

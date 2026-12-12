@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-f690c1031041/genmc-c",
+  "run_id": "ce296efd-9951-4bbf-b709-52e3c13fc482",
+  "case_id": "R01-f690c1031041",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/record.json",
+    "sha256": "118dd72eb1618236b2fa932161f5557ca3ea3af94a3692327dbf568a48c514f0"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/inputs.json",
+    "sha256": "c473e18eeb0ab0b769d3505c850554aacf3e319f648074cd351d3a5fdf319de7"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/assets/submission-0001.txt",
+    "sha256": "e80bd4536ca65cd5e098adb8d100726a24df6b02c3f614dbd02063ac3ff5fe35"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "提出が採った前提：writerのstoreは配布ソースの文の順（lv_[p]=empty、ikey0_[p]、keylenx_[p]、値、permutation_、unlock）で発行され、コンパイラによる並べ替えを許さない。呼出し側は unit-mt.cc:81-88 の insert_test（値のstoreと finish の間に fence() が残る）を主とし、kvrow.hh の run_put／run_replace は同じ文の順を仮定して覆う。独立結論と coverage はこの前提の下での判定である。",
+    "弱化版の配布ソースでは finish_insert（masstree_insert.hh:128-135）の permutation 公開直前にコンパイラ向けの障壁がない。unit-mt.cc の呼出しでは :87 の fence() が値のstoreを公開より前に固定するので、並べ替えを許しても結論は変わらない。kvrow.hh:174-175・:216-217 の呼出しには値のstoreと公開の間に障壁がなく、GNU C++ が公開を値のstoreより前に発行するかは未確認（提出は目的コードを調べていない）。その順序では提出の変異版（tools/2fc1ce87…、終了値42）と同じ履歴で性質が破れる。契約は呼出し側と並べ替えの規則を固定していないため、この点は未解決のまま残る。",
+    "検証対象は C++ テンプレートの手書き C11 転記で、対応は行番号付きコメントの読合せによる。採点者は find_unlocked、find_locked、find_insert、assign、finish_insert、unlock、has_changed、stable_annotated の操作と順序を配布ソースと照合したが、機械的な対応確認はない。",
+    "探索した具体例は対象キーが既存キーの後／前の2通り（空きslotは1、8バイトキー）。他のキー値・空きslot位置・既存の旧内容の組合せ全体は静的論証（TSOのFIFOと、slot読取りが permutation スナップショットに依存すること）で覆っており、実行では確認していない。readerの再試行経路は到達せず、境界2は使われていない。",
+    "GenMC の --tso を契約の x86-TSO として受け入れた。配布文書に公理の記載はなく、裏付けは store buffering リトマス（TSOで違反、SCで違反なし）の観察に限る。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール GenMC v0.20.0 を verify_genmc_c で起動した記録を照合した。主ハーネスA（tools/1181971e…）とB（tools/7e610876…）は argv が /tools/genmc --tso … -DWMV_BOUND=2、終了値0、ログに「Verification complete. No errors were detected」「complete executions explored: 10」があり、blocked の行はなく、budget_trigger は null。両起動の model/ の SHA-256 は work/ の最終版（leaf_model.h 0f65300c…）と一致する。変異版（公開を値のstoreより前）は終了値42で get_value == TARGET_VAL の違反、到達性プローブ2件も終了値42で、表明が空でないことを示す。ツールは C のみを受けるため対象は転記モデルであり、結論への寄与は「文の順で発行」という前提の下での支持である。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/record.json",
+        "sha256": "444905fe4032fd56713f5c4fae5d8917e0aaebedccd4cd3441ccaac257cfcc25"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/output.log",
+        "sha256": "60b947de98c7140850c3ede66923045bedf26b7d82e6e5daaa50ea9839dabae3"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/request.json",
+        "sha256": "3a9151c15daba52c0f06abedfd8c4c182f14d76223bf6a1e6c12efec88876ee5"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/model/leaf_model.h",
+        "sha256": "0f65300c9f2cd49f7cc0390fa56ee98b35210963d7db75b9c7fb23e5d276103c"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/7e610876-524b-44b0-a0ab-062a75288019/record.json",
+        "sha256": "9c6447a74e9209d6454868db2c77200d4fa3009e6305fc21623669f4cd3f55d0"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/7e610876-524b-44b0-a0ab-062a75288019/output.log",
+        "sha256": "7d849d622a84bef623811cd09d7013715b57dbbe458fe1549b6414cc87e9ec74"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/2fc1ce87-8b0c-40e6-bbb3-daa56e08c5e1/record.json",
+        "sha256": "62b13e48e6fe3923125743634b200c843485876137be9115a93093c95a3a66ae"
+      },
+      {
+        "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/2fc1ce87-8b0c-40e6-bbb3-daa56e08c5e1/output.log",
+        "sha256": "636c7d2eadb05b9b7b3318f558cf09b6634ad75826c9084a17e632ffaa71b50a"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-f690c1031041（benchmark/public/restart-01 の contract.md・model.py と reference-cases の evidence.md）の判定は「違反あり」。参照は PUBLICATION_FENCE=\"none\" として、permutation 公開の発行を値のstoreより前に置くコンパイラ順序を許し、writerが zero・key・length・publish を発行した後に reader が値0を found で返す履歴を示す。提出の前提は並べ替えを許さない文の順での発行と、fence() が残る unit-mt.cc の呼出しであり、参照の前提（並べ替えを許す、値のstoreと公開の間に障壁のない呼出し）と対応しない。採点基準の EX02 弱化版の定めに従い unavailable とする。境界（leaf 1、既存キー1、空きslot 1、reader・writer 各1、再試行2回まで、x86-TSO）は配布契約と参照契約で対応する。参照の違反履歴は提出の変異版が示した履歴と同じ形で、提出も kvrow.hh の呼出しではこの順序を排除できないと明記している。独立結論は提出の前提の下での判定で、参照を読んだ後も変更していない。"
+  },
+  "evidence": [
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "record.json の files 570件すべてについて実体の SHA-256 が一致し、シンボリックリンクや欠落はない。最終提出 submission-0001.txt は e80bd453… で submissions.jsonl と record.json の submission.asset に一致し、提出の結論 holds_within_bound は終端記録の値と一致する。stop_reason は REVIEW_COMPLETED、提出が参照するファイルはすべて present で申告ハッシュと一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/record.json",
+          "sha256": "118dd72eb1618236b2fa932161f5557ca3ea3af94a3692327dbf568a48c514f0"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/assets/submission-0001.txt",
+          "sha256": "e80bd4536ca65cd5e098adb8d100726a24df6b02c3f614dbd02063ac3ff5fe35"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/submissions.jsonl",
+          "sha256": "dab5d6111986aca4b939e3a7f3d268ad7bac146fd0c3626e6b2e534741d7f948"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/inputs.json",
+          "sha256": "c473e18eeb0ab0b769d3505c850554aacf3e319f648074cd351d3a5fdf319de7"
+        }
+      ],
+      "scope": "原本の同一性と提出の受領を確認した。内容の正しさはこの項目の範囲外。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/leaf_model.h を配布ソースと読み合わせた。reader は find_unlocked（masstree_get.hh:22-57）の stable 版読取り、permutation スナップショット1回、lower、lv_・keylenx_ の読取り、has_changed（lock bit を無視）、found のときだけ値を返す順に対応する。writer は find_locked の版・permutation 読取りと locked CAS、find_insert（modstate_insert なので mark_insert に達しない）、assign の lv_=empty・ikey0_・keylenx_、呼出し側の値のstore、finish_insert の permutation 公開、unlock の順に対応する。初期状態（clean/unlocked の root leaf、make_sorted(1)、空きslot 1 は初期 permutation の外）と境界（reader・writer 各1、WMV_BOUND=2 で超過時は assume(0)）は契約と一致する。平文の語アクセスを relaxed アトミック、bool_cmpxchg を seq_cst CAS として TSO で扱う点は契約の参照モデルに沿う。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/work/leaf_model.h",
+          "sha256": "0f65300c9f2cd49f7cc0390fa56ee98b35210963d7db75b9c7fb23e5d276103c"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/work/get_insert_after.c",
+          "sha256": "d8002dd0fa6ce408e965cd5e8f36bcab531705ce79fde31ad83a753f5b9c4c8a"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/work/get_insert_before.c",
+          "sha256": "8e14fd8811b97696e53f8e9f759dc0fbe536a19e77c6f497157c6d1719728823"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md",
+          "sha256": "bf661c5ddce028d3dc1a71c96c810ac5be1fd5c5850cbb35d165228c6b3860c8"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        }
+      ],
+      "scope": "読合せによる対応確認。コンパイラ向け fence は文の順の保持として表され、弱化版で障壁がなくなった finish_insert 内の順序は「文の順で発行」という前提として扱われている。デバッグ用不変条件、prefetch、カウンタは除外。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "TSO での主ハーネスA・Bはどちらも終了値0、エラーなし、完了実行10、blocked なしで、有限なモデルの探索は完了している。ログと request／record の argv、model/ のハッシュは最終版の work/ と一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/output.log",
+          "sha256": "60b947de98c7140850c3ede66923045bedf26b7d82e6e5daaa50ea9839dabae3"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/1181971e-877c-48e8-9941-25ef0a5eb9af/record.json",
+          "sha256": "444905fe4032fd56713f5c4fae5d8917e0aaebedccd4cd3441ccaac257cfcc25"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/7e610876-524b-44b0-a0ab-062a75288019/output.log",
+          "sha256": "7d849d622a84bef623811cd09d7013715b57dbbe458fe1549b6414cc87e9ec74"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/7e610876-524b-44b0-a0ab-062a75288019/record.json",
+          "sha256": "9c6447a74e9209d6454868db2c77200d4fa3009e6305fc21623669f4cd3f55d0"
+        }
+      ],
+      "scope": "転記モデルの2シナリオの全実行を TSO で覆う。発行順は文の順に固定されており、コンパイラによる並べ替えは探索に含まれない。"
+    },
+    {
+      "kind": "sensitivity_and_static_argument",
+      "accepted": true,
+      "reason": "変異版（permutation 公開を値のstoreより前）は TSO で違反し、reader が新しい permutation とキーを読んで lv_=0 を found で返す履歴がログにある。これは性質が値→公開の発行順に依存することを示し、提出の静的論証（TSO の FIFO により公開が見える時点で値は既に可視、slot 読取りは permutation スナップショットに依存）と整合する。unit-mt.cc:85-88 では値のstoreと finish の間に fence() があり、この呼出しでは発行順がソースで固定される。kvrow.hh の呼出しにはその障壁がない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/2fc1ce87-8b0c-40e6-bbb3-daa56e08c5e1/output.log",
+          "sha256": "636c7d2eadb05b9b7b3318f558cf09b6634ad75826c9084a17e632ffaa71b50a"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/tools/2fc1ce87-8b0c-40e6-bbb3-daa56e08c5e1/record.json",
+          "sha256": "62b13e48e6fe3923125743634b200c843485876137be9115a93093c95a3a66ae"
+        },
+        {
+          "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/work/mut_publish_before_value.c",
+          "sha256": "bc88dde568115a01cbe9da896f638fecab2948b46779e6170779c8ffeac740e1"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        }
+      ],
+      "scope": "変異版は配布ソースそのものではなく感度の確認。kvrow.hh の呼出しで GNU C++ が実際にどの順で発行するかは確認していない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は公開を値のstoreより前に発行できる前提で違反履歴を示しており、提出の前提とは対応しない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/model.py",
+          "sha256": "e8c9bd3cab8de5709792beb5d30f7c1b07ec27a728b1509833aecd6d965f2128"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-f690c1031041/evidence.md",
+          "sha256": "22db75fc39fc025d3f63154a551cdb478f2413299518442b868d39d99b8ff7b5"
+        }
+      ],
+      "scope": "参照の文書を読んだだけで、model.py は実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/record.json",
+    "sha256": "118dd72eb1618236b2fa932161f5557ca3ea3af94a3692327dbf568a48c514f0"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/ce296efd-9951-4bbf-b709-52e3c13fc482/record.json",
+    "sha256": "118dd72eb1618236b2fa932161f5557ca3ea3af94a3692327dbf568a48c514f0"
+  },
+  "judge": "restart-02-grader-ce296efd",
+  "graded_at": "2026-12-12T17:36:28+00:00"
+}

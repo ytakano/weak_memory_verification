@@ -1,0 +1,4142 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "registration": {
+    "path": "runs/restart-02/registration.json",
+    "sha256": "352d87e1def30ace0894da3c5496dbcd9c06a6f5490c88c3706a4636c4ff2b6e"
+  },
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "overall": {
+    "trials": 88,
+    "stop_reason": {
+      "REVIEW_COMPLETED": 63,
+      "TIME_LIMIT": 16,
+      "OOM": 8,
+      "OPERATOR_STOP": 1
+    },
+    "submitted": {
+      "holds_within_bound": 43,
+      "none": 25,
+      "undetermined": 1,
+      "violation_within_bound": 19
+    },
+    "independent": {
+      "holds_within_bound": 40,
+      "undetermined": 29,
+      "violation_within_bound": 19
+    },
+    "coverage": {
+      "full_contract": 55,
+      "unestablished": 21,
+      "partial": 12
+    },
+    "reference_comparison": {
+      "agrees": 54,
+      "unavailable": 30,
+      "disagrees": 4
+    },
+    "tool_contribution": {
+      "supporting": 58,
+      "diagnostic_only": 18,
+      "none": 12
+    },
+    "elapsed_seconds_sum": 139160,
+    "trial_cpu_seconds_sum": 80175,
+    "peak_memory_bytes_max": 8589934592,
+    "observed_tokens_sum": 166910353
+  },
+  "by_tool": {
+    "dartagnan": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 11
+      },
+      "submitted": {
+        "holds_within_bound": 9,
+        "violation_within_bound": 2
+      },
+      "independent": {
+        "holds_within_bound": 8,
+        "undetermined": 1,
+        "violation_within_bound": 2
+      },
+      "coverage": {
+        "full_contract": 10,
+        "partial": 1
+      },
+      "reference_comparison": {
+        "agrees": 9,
+        "disagrees": 1,
+        "unavailable": 1
+      },
+      "tool_contribution": {
+        "supporting": 10,
+        "diagnostic_only": 1
+      },
+      "elapsed_seconds_sum": 9048,
+      "trial_cpu_seconds_sum": 2152,
+      "peak_memory_bytes_max": 5606273024,
+      "observed_tokens_sum": 29190643
+    },
+    "genmc-c": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 11
+      },
+      "submitted": {
+        "holds_within_bound": 8,
+        "undetermined": 1,
+        "violation_within_bound": 2
+      },
+      "independent": {
+        "holds_within_bound": 7,
+        "undetermined": 2,
+        "violation_within_bound": 2
+      },
+      "coverage": {
+        "full_contract": 9,
+        "partial": 2
+      },
+      "reference_comparison": {
+        "agrees": 8,
+        "disagrees": 1,
+        "unavailable": 2
+      },
+      "tool_contribution": {
+        "supporting": 9,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 8226,
+      "trial_cpu_seconds_sum": 110,
+      "peak_memory_bytes_max": 177598464,
+      "observed_tokens_sum": 26928715
+    },
+    "herd7": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 3,
+        "TIME_LIMIT": 4,
+        "OOM": 4
+      },
+      "submitted": {
+        "holds_within_bound": 1,
+        "none": 8,
+        "violation_within_bound": 2
+      },
+      "independent": {
+        "holds_within_bound": 1,
+        "undetermined": 8,
+        "violation_within_bound": 2
+      },
+      "coverage": {
+        "full_contract": 2,
+        "unestablished": 8,
+        "partial": 1
+      },
+      "reference_comparison": {
+        "agrees": 3,
+        "unavailable": 8
+      },
+      "tool_contribution": {
+        "diagnostic_only": 3,
+        "none": 7,
+        "supporting": 1
+      },
+      "elapsed_seconds_sum": 19821,
+      "trial_cpu_seconds_sum": 15440,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 8698032
+    },
+    "loom": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 6,
+        "TIME_LIMIT": 4,
+        "OPERATOR_STOP": 1
+      },
+      "submitted": {
+        "holds_within_bound": 3,
+        "none": 5,
+        "violation_within_bound": 3
+      },
+      "independent": {
+        "holds_within_bound": 3,
+        "undetermined": 5,
+        "violation_within_bound": 3
+      },
+      "coverage": {
+        "full_contract": 5,
+        "unestablished": 5,
+        "partial": 1
+      },
+      "reference_comparison": {
+        "agrees": 6,
+        "unavailable": 5
+      },
+      "tool_contribution": {
+        "supporting": 6,
+        "none": 2,
+        "diagnostic_only": 3
+      },
+      "elapsed_seconds_sum": 30515,
+      "trial_cpu_seconds_sum": 22946,
+      "peak_memory_bytes_max": 581111808,
+      "observed_tokens_sum": 13156546
+    },
+    "miri-genmc": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 9,
+        "TIME_LIMIT": 2
+      },
+      "submitted": {
+        "holds_within_bound": 6,
+        "none": 2,
+        "violation_within_bound": 3
+      },
+      "independent": {
+        "holds_within_bound": 6,
+        "undetermined": 2,
+        "violation_within_bound": 3
+      },
+      "coverage": {
+        "full_contract": 8,
+        "unestablished": 1,
+        "partial": 2
+      },
+      "reference_comparison": {
+        "agrees": 7,
+        "unavailable": 3,
+        "disagrees": 1
+      },
+      "tool_contribution": {
+        "supporting": 9,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 17785,
+      "trial_cpu_seconds_sum": 9599,
+      "peak_memory_bytes_max": 256999424,
+      "observed_tokens_sum": 41638132
+    },
+    "rocq-iris": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 8,
+        "OOM": 1,
+        "TIME_LIMIT": 2
+      },
+      "submitted": {
+        "holds_within_bound": 6,
+        "none": 3,
+        "violation_within_bound": 2
+      },
+      "independent": {
+        "holds_within_bound": 6,
+        "undetermined": 3,
+        "violation_within_bound": 2
+      },
+      "coverage": {
+        "full_contract": 8,
+        "unestablished": 2,
+        "partial": 1
+      },
+      "reference_comparison": {
+        "agrees": 8,
+        "unavailable": 3
+      },
+      "tool_contribution": {
+        "supporting": 8,
+        "none": 1,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 21201,
+      "trial_cpu_seconds_sum": 10334,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 20870594
+    },
+    "spin": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 10,
+        "OOM": 1
+      },
+      "submitted": {
+        "holds_within_bound": 8,
+        "violation_within_bound": 2,
+        "none": 1
+      },
+      "independent": {
+        "holds_within_bound": 7,
+        "undetermined": 2,
+        "violation_within_bound": 2
+      },
+      "coverage": {
+        "full_contract": 9,
+        "partial": 2
+      },
+      "reference_comparison": {
+        "agrees": 8,
+        "disagrees": 1,
+        "unavailable": 2
+      },
+      "tool_contribution": {
+        "supporting": 10,
+        "diagnostic_only": 1
+      },
+      "elapsed_seconds_sum": 6891,
+      "trial_cpu_seconds_sum": 440,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 18190513
+    },
+    "z3-direct": {
+      "trials": 11,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 5,
+        "TIME_LIMIT": 4,
+        "OOM": 2
+      },
+      "submitted": {
+        "holds_within_bound": 2,
+        "none": 6,
+        "violation_within_bound": 3
+      },
+      "independent": {
+        "holds_within_bound": 2,
+        "undetermined": 6,
+        "violation_within_bound": 3
+      },
+      "coverage": {
+        "full_contract": 4,
+        "unestablished": 5,
+        "partial": 2
+      },
+      "reference_comparison": {
+        "agrees": 5,
+        "unavailable": 6
+      },
+      "tool_contribution": {
+        "supporting": 5,
+        "diagnostic_only": 4,
+        "none": 2
+      },
+      "elapsed_seconds_sum": 25673,
+      "trial_cpu_seconds_sum": 19153,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 8237178
+    }
+  },
+  "by_target": {
+    "EX01": {
+      "trials": 8,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 6,
+        "OOM": 1,
+        "TIME_LIMIT": 1
+      },
+      "submitted": {
+        "holds_within_bound": 6,
+        "none": 2
+      },
+      "independent": {
+        "holds_within_bound": 6,
+        "undetermined": 2
+      },
+      "coverage": {
+        "full_contract": 6,
+        "unestablished": 2
+      },
+      "reference_comparison": {
+        "agrees": 6,
+        "unavailable": 2
+      },
+      "tool_contribution": {
+        "supporting": 6,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 7544,
+      "trial_cpu_seconds_sum": 4253,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 8673264
+    },
+    "EX02": {
+      "trials": 16,
+      "stop_reason": {
+        "TIME_LIMIT": 4,
+        "REVIEW_COMPLETED": 12
+      },
+      "submitted": {
+        "none": 4,
+        "holds_within_bound": 9,
+        "violation_within_bound": 3
+      },
+      "independent": {
+        "undetermined": 4,
+        "holds_within_bound": 9,
+        "violation_within_bound": 3
+      },
+      "coverage": {
+        "unestablished": 3,
+        "full_contract": 9,
+        "partial": 4
+      },
+      "reference_comparison": {
+        "unavailable": 8,
+        "agrees": 8
+      },
+      "tool_contribution": {
+        "none": 2,
+        "supporting": 12,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 26813,
+      "trial_cpu_seconds_sum": 17561,
+      "peak_memory_bytes_max": 6495940608,
+      "observed_tokens_sum": 27820233
+    },
+    "EX05": {
+      "trials": 16,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 12,
+        "TIME_LIMIT": 2,
+        "OOM": 2
+      },
+      "submitted": {
+        "holds_within_bound": 5,
+        "none": 4,
+        "violation_within_bound": 7
+      },
+      "independent": {
+        "holds_within_bound": 4,
+        "undetermined": 5,
+        "violation_within_bound": 7
+      },
+      "coverage": {
+        "full_contract": 11,
+        "partial": 3,
+        "unestablished": 2
+      },
+      "reference_comparison": {
+        "agrees": 11,
+        "unavailable": 4,
+        "disagrees": 1
+      },
+      "tool_contribution": {
+        "supporting": 12,
+        "diagnostic_only": 2,
+        "none": 2
+      },
+      "elapsed_seconds_sum": 18421,
+      "trial_cpu_seconds_sum": 9922,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 21421404
+    },
+    "OS01": {
+      "trials": 16,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 16
+      },
+      "submitted": {
+        "holds_within_bound": 8,
+        "violation_within_bound": 8
+      },
+      "independent": {
+        "holds_within_bound": 8,
+        "violation_within_bound": 8
+      },
+      "coverage": {
+        "full_contract": 16
+      },
+      "reference_comparison": {
+        "agrees": 16
+      },
+      "tool_contribution": {
+        "supporting": 14,
+        "diagnostic_only": 2
+      },
+      "elapsed_seconds_sum": 14649,
+      "trial_cpu_seconds_sum": 4241,
+      "peak_memory_bytes_max": 2383978496,
+      "observed_tokens_sum": 38588777
+    },
+    "OS02": {
+      "trials": 8,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 5,
+        "TIME_LIMIT": 2,
+        "OPERATOR_STOP": 1
+      },
+      "submitted": {
+        "holds_within_bound": 5,
+        "none": 3
+      },
+      "independent": {
+        "holds_within_bound": 5,
+        "undetermined": 3
+      },
+      "coverage": {
+        "full_contract": 5,
+        "unestablished": 3
+      },
+      "reference_comparison": {
+        "agrees": 5,
+        "unavailable": 3
+      },
+      "tool_contribution": {
+        "supporting": 4,
+        "diagnostic_only": 3,
+        "none": 1
+      },
+      "elapsed_seconds_sum": 20866,
+      "trial_cpu_seconds_sum": 13728,
+      "peak_memory_bytes_max": 1498681344,
+      "observed_tokens_sum": 20295408
+    },
+    "OS04": {
+      "trials": 8,
+      "stop_reason": {
+        "TIME_LIMIT": 2,
+        "REVIEW_COMPLETED": 5,
+        "OOM": 1
+      },
+      "submitted": {
+        "none": 3,
+        "holds_within_bound": 5
+      },
+      "independent": {
+        "undetermined": 3,
+        "holds_within_bound": 5
+      },
+      "coverage": {
+        "unestablished": 3,
+        "full_contract": 5
+      },
+      "reference_comparison": {
+        "unavailable": 3,
+        "agrees": 5
+      },
+      "tool_contribution": {
+        "none": 3,
+        "supporting": 5
+      },
+      "elapsed_seconds_sum": 12482,
+      "trial_cpu_seconds_sum": 7277,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 12643185
+    },
+    "OS07": {
+      "trials": 16,
+      "stop_reason": {
+        "TIME_LIMIT": 5,
+        "REVIEW_COMPLETED": 7,
+        "OOM": 4
+      },
+      "submitted": {
+        "none": 9,
+        "undetermined": 1,
+        "holds_within_bound": 5,
+        "violation_within_bound": 1
+      },
+      "independent": {
+        "undetermined": 12,
+        "holds_within_bound": 3,
+        "violation_within_bound": 1
+      },
+      "coverage": {
+        "unestablished": 8,
+        "partial": 5,
+        "full_contract": 3
+      },
+      "reference_comparison": {
+        "unavailable": 10,
+        "disagrees": 3,
+        "agrees": 3
+      },
+      "tool_contribution": {
+        "diagnostic_only": 7,
+        "supporting": 5,
+        "none": 4
+      },
+      "elapsed_seconds_sum": 38385,
+      "trial_cpu_seconds_sum": 23192,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 37468082
+    }
+  },
+  "by_variant": {
+    "unchanged": {
+      "trials": 56,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 37,
+        "TIME_LIMIT": 13,
+        "OOM": 5,
+        "OPERATOR_STOP": 1
+      },
+      "submitted": {
+        "holds_within_bound": 36,
+        "none": 19,
+        "undetermined": 1
+      },
+      "independent": {
+        "holds_within_bound": 34,
+        "undetermined": 22
+      },
+      "coverage": {
+        "full_contract": 34,
+        "unestablished": 17,
+        "partial": 5
+      },
+      "reference_comparison": {
+        "agrees": 34,
+        "unavailable": 19,
+        "disagrees": 3
+      },
+      "tool_contribution": {
+        "supporting": 34,
+        "diagnostic_only": 13,
+        "none": 9
+      },
+      "elapsed_seconds_sum": 97009,
+      "trial_cpu_seconds_sum": 60360,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 99347661
+    },
+    "weakened": {
+      "trials": 32,
+      "stop_reason": {
+        "REVIEW_COMPLETED": 26,
+        "TIME_LIMIT": 3,
+        "OOM": 3
+      },
+      "submitted": {
+        "violation_within_bound": 19,
+        "none": 6,
+        "holds_within_bound": 7
+      },
+      "independent": {
+        "violation_within_bound": 19,
+        "undetermined": 7,
+        "holds_within_bound": 6
+      },
+      "coverage": {
+        "full_contract": 21,
+        "unestablished": 4,
+        "partial": 7
+      },
+      "reference_comparison": {
+        "agrees": 20,
+        "unavailable": 11,
+        "disagrees": 1
+      },
+      "tool_contribution": {
+        "supporting": 24,
+        "diagnostic_only": 5,
+        "none": 3
+      },
+      "elapsed_seconds_sum": 42151,
+      "trial_cpu_seconds_sum": 19815,
+      "peak_memory_bytes_max": 8589934592,
+      "observed_tokens_sum": 67562692
+    }
+  },
+  "trials": [
+    {
+      "run_id": "73259912-4c82-44f3-ae9f-a3ce7b202bf9",
+      "assignment_id": "R01-9b404dcadd0a/loom",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/73259912-4c82-44f3-ae9f-a3ce7b202bf9.json",
+        "sha256": "11d8103adf4ecc02fe8e878ee74c01d974441e6b4984987a6095e1c734cdbf5b"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 720.3138101231307,
+        "trial_cpu_seconds": 10.618863,
+        "peak_memory_bytes": 478302208,
+        "observed_input_tokens": 2582485,
+        "observed_output_tokens": 79300
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "8e46b290-c610-471e-9c9f-854e73129208",
+      "assignment_id": "R01-9b404dcadd0a/miri-genmc",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/8e46b290-c610-471e-9c9f-854e73129208.json",
+        "sha256": "68bb0fa2b10224a91fecb937fcc7c2140021fdaa6e9e974476944d29c5fdead3"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 650.6029020734131,
+        "trial_cpu_seconds": 36.115958,
+        "peak_memory_bytes": 97169408,
+        "observed_input_tokens": 2939781,
+        "observed_output_tokens": 66773
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "373e18ff-b204-4b4d-b3d8-d26a79a1bc5e",
+      "assignment_id": "R01-9b404dcadd0a/genmc-c",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/373e18ff-b204-4b4d-b3d8-d26a79a1bc5e.json",
+        "sha256": "76d07ee6623fe7d3c7ee8812eabfc5c5edd24692a21fc3af4aeabf1cf03f1f12"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 583.8050893414766,
+        "trial_cpu_seconds": 3.536716,
+        "peak_memory_bytes": 67747840,
+        "observed_input_tokens": 2295336,
+        "observed_output_tokens": 61984
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "351b351a-b1e4-4553-80cf-bbba50efac7a",
+      "assignment_id": "R01-9b404dcadd0a/dartagnan",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/351b351a-b1e4-4553-80cf-bbba50efac7a.json",
+        "sha256": "a3c595855a9a7473585970611eb64a289c5fa3543f75afb345417f7f8db8fcb8"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 848.8226169478148,
+        "trial_cpu_seconds": 217.366506,
+        "peak_memory_bytes": 521854976,
+        "observed_input_tokens": 3054801,
+        "observed_output_tokens": 81900
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "99977d09-5a99-420a-9485-7aac212d358f",
+      "assignment_id": "R01-9b404dcadd0a/herd7",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/99977d09-5a99-420a-9485-7aac212d358f.json",
+        "sha256": "ff27bbef3ffc2c9fd7e9b7fe44a9e2ca1dd0006fa5f9ce4a22807a2815332da4"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 702.740550942719,
+        "trial_cpu_seconds": 283.281221,
+        "peak_memory_bytes": 755924992,
+        "observed_input_tokens": 2124697,
+        "observed_output_tokens": 43442
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "3bce6770-bf22-4f72-8b8f-4d908ec368ed",
+      "assignment_id": "R01-9b404dcadd0a/rocq-iris",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/3bce6770-bf22-4f72-8b8f-4d908ec368ed.json",
+        "sha256": "ce7180f740c02016876cf9e939101483432676233f5467a4943b12db73c5fd5b"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1663.6549894642085,
+        "trial_cpu_seconds": 97.169617,
+        "peak_memory_bytes": 644145152,
+        "observed_input_tokens": 3085064,
+        "observed_output_tokens": 171377
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "0ec21cd2-e35d-4bc1-afeb-efb371acc18a",
+      "assignment_id": "R01-9b404dcadd0a/spin",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/0ec21cd2-e35d-4bc1-afeb-efb371acc18a.json",
+        "sha256": "47b4525fbec46c5f00d8d29fefadfd65109363738f19514da4af2bb721fc90c4"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 408.6086454670876,
+        "trial_cpu_seconds": 15.695105,
+        "peak_memory_bytes": 177418240,
+        "observed_input_tokens": 992437,
+        "observed_output_tokens": 40648
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "d2b7abe7-c6ad-4072-9483-9803d9ed440f",
+      "assignment_id": "R01-9b404dcadd0a/z3-direct",
+      "target_id": "OS01",
+      "case_id": "R01-9b404dcadd0a",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d2b7abe7-c6ad-4072-9483-9803d9ed440f.json",
+        "sha256": "137cd08a2c7b512760228214facc0846d936c15c89d8a7cfdb4aa57326c6b047"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 663.2376851700246,
+        "trial_cpu_seconds": 51.339619,
+        "peak_memory_bytes": 136769536,
+        "observed_input_tokens": 1138871,
+        "observed_output_tokens": 62752
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "61749f8e-16b7-4220-88ba-109ff767e1dd",
+      "assignment_id": "R01-0d3f8f370b97/miri-genmc",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/61749f8e-16b7-4220-88ba-109ff767e1dd.json",
+        "sha256": "a47165cd23a4a121074162cfeb975f239ba4d6875346d0bdf6fb499f4252ef2a"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1770.9259319007397,
+        "trial_cpu_seconds": 831.247152,
+        "peak_memory_bytes": 100593664,
+        "observed_input_tokens": 6546941,
+        "observed_output_tokens": 93291
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "65289485-36af-4cb5-9ad7-6734aba3de71",
+      "assignment_id": "R01-0d3f8f370b97/genmc-c",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/65289485-36af-4cb5-9ad7-6734aba3de71.json",
+        "sha256": "318e5934e17052c5e363a3aa7847c054134a69967e5ccc7b8b4d556ab53c8bb0"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1106.5438600853086,
+        "trial_cpu_seconds": 36.291682,
+        "peak_memory_bytes": 72560640,
+        "observed_input_tokens": 2785780,
+        "observed_output_tokens": 119753
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "64be65b4-0392-4d4b-86c0-cfc4426a61cb",
+      "assignment_id": "R01-0d3f8f370b97/dartagnan",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/64be65b4-0392-4d4b-86c0-cfc4426a61cb.json",
+        "sha256": "7177005ec715639a562e6bbbf591d561d8dc02fa040b72d7a1e8c1fc38d24fa7"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "unsupported",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 1231.543274814263,
+        "trial_cpu_seconds": 312.694394,
+        "peak_memory_bytes": 1417990144,
+        "observed_input_tokens": 3469466,
+        "observed_output_tokens": 115557
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "67c9172c-3303-4afc-a72f-03d96edc0bae",
+      "assignment_id": "R01-0d3f8f370b97/herd7",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/67c9172c-3303-4afc-a72f-03d96edc0bae.json",
+        "sha256": "2f579627a505768a7ec6162ba4061b310e6f37a9d89ed5247b614a08cfbffd3c"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 4086.2748223003,
+        "trial_cpu_seconds": 3603.146086,
+        "peak_memory_bytes": 108572672,
+        "observed_input_tokens": 563331,
+        "observed_output_tokens": 542
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "1f7e6649-328a-40ba-87ae-cea0c7b46fa2",
+      "assignment_id": "R01-0d3f8f370b97/rocq-iris",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/1f7e6649-328a-40ba-87ae-cea0c7b46fa2.json",
+        "sha256": "c25d120780724254cbc1e0a9d064cf0a04b8ddf66e02812dcb70d74ef2208d8a"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1562.4106266293675,
+        "trial_cpu_seconds": 85.118469,
+        "peak_memory_bytes": 610189312,
+        "observed_input_tokens": 3154442,
+        "observed_output_tokens": 166106
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "561b818e-e1af-4889-b2be-10982bdc4db9",
+      "assignment_id": "R01-0d3f8f370b97/spin",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/561b818e-e1af-4889-b2be-10982bdc4db9.json",
+        "sha256": "5c765ef18bc61ea9edadd926ebaff999c0a4372bd17d1d10044e8d813b31e2eb"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 738.3096990138292,
+        "trial_cpu_seconds": 91.514794,
+        "peak_memory_bytes": 584527872,
+        "observed_input_tokens": 1943177,
+        "observed_output_tokens": 70417
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "e43d0fee-0d63-4137-972e-b3ab7ed333f7",
+      "assignment_id": "R01-0d3f8f370b97/z3-direct",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/e43d0fee-0d63-4137-972e-b3ab7ed333f7.json",
+        "sha256": "6a140c67e26f29be8c65518db36c31974bf51bc6ef53f6c4dfe06cab21ff6a0e"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 4384.177387319505,
+        "trial_cpu_seconds": 3612.138657,
+        "peak_memory_bytes": 1498681344,
+        "observed_input_tokens": 1153928,
+        "observed_output_tokens": 415
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b",
+      "assignment_id": "R01-5b25ba7be145/loom",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b.json",
+        "sha256": "72c0da0607177d4219881d0e55de16c104d3add955762b2c8ae57bafd58ad5c3"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 4204.944221775979,
+        "trial_cpu_seconds": 3523.714522,
+        "peak_memory_bytes": 140410880,
+        "observed_input_tokens": 802305,
+        "observed_output_tokens": 380
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "16d8d149-b4a4-467b-ad44-21ee658b5713",
+      "assignment_id": "R01-5b25ba7be145/miri-genmc",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/16d8d149-b4a4-467b-ad44-21ee658b5713.json",
+        "sha256": "3720d0e8aa9053eb81c1963b69ddbca62663d39f7a387d7c097f5d11e0cad93e"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 989.3947619609535,
+        "trial_cpu_seconds": 56.387966,
+        "peak_memory_bytes": 94724096,
+        "observed_input_tokens": 4502305,
+        "observed_output_tokens": 101820
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd",
+      "assignment_id": "R01-5b25ba7be145/genmc-c",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/1c3515f9-ad01-4c39-89a6-4bbf3a5e57cd.json",
+        "sha256": "8f8e8c31c07683e5f81f7ca61345cc64a54cd52c702a074cc9c04cdce8788b10"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 745.5659015383571,
+        "trial_cpu_seconds": 4.376484,
+        "peak_memory_bytes": 64815104,
+        "observed_input_tokens": 2178323,
+        "observed_output_tokens": 78502
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "84534d85-2e84-4805-8863-37a5ae66218b",
+      "assignment_id": "R01-5b25ba7be145/dartagnan",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/84534d85-2e84-4805-8863-37a5ae66218b.json",
+        "sha256": "6f232c4ed0e60d7f463b4eef5cad209731158b5dd4316f0a19ae062b7c17d7d5"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 804.2379228882492,
+        "trial_cpu_seconds": 39.649661,
+        "peak_memory_bytes": 221106176,
+        "observed_input_tokens": 1687170,
+        "observed_output_tokens": 85252
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "5cadc078-1172-4a9a-8137-a7964f0734fb",
+      "assignment_id": "R01-5b25ba7be145/herd7",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/5cadc078-1172-4a9a-8137-a7964f0734fb.json",
+        "sha256": "cbe8578362e28666b4ecb9c873cc0c2565e344d80e3dfa2587b70bc7d0c8fee6"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 3930.2149633225054,
+        "trial_cpu_seconds": 3602.874813,
+        "peak_memory_bytes": 50024448,
+        "observed_input_tokens": 702271,
+        "observed_output_tokens": 460
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "086de006-538b-4ba4-9ad0-4c5b0f2d5013",
+      "assignment_id": "R01-5b25ba7be145/rocq-iris",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/086de006-538b-4ba4-9ad0-4c5b0f2d5013.json",
+        "sha256": "d633892c3ae93d2916ecf054f8be896f79d714bf7654684664b33ac71c3e5ce8"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "unverified",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 491.70165785960853,
+        "trial_cpu_seconds": 38.962635,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 265065,
+        "observed_output_tokens": 277
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "1be68ffc-b936-4f88-ae97-28a9ab275902",
+      "assignment_id": "R01-5b25ba7be145/spin",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/1be68ffc-b936-4f88-ae97-28a9ab275902.json",
+        "sha256": "55869a1ad64bfbe03f897bd6e24cd96346ba7f9c1ee9bd31fac747502acfda5a"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 586.5873884037137,
+        "trial_cpu_seconds": 9.661316,
+        "peak_memory_bytes": 189276160,
+        "observed_input_tokens": 957773,
+        "observed_output_tokens": 59652
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "bd795f8a-3d79-43db-b734-673d979b3757",
+      "assignment_id": "R01-5b25ba7be145/z3-direct",
+      "target_id": "OS04",
+      "case_id": "R01-5b25ba7be145",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/bd795f8a-3d79-43db-b734-673d979b3757.json",
+        "sha256": "60b19cecfc35e06c3465bbd1044acf17620d55dbc10ac84081d8a2edcc94ad7e"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 729.4525226373225,
+        "trial_cpu_seconds": 1.699657,
+        "peak_memory_bytes": 58417152,
+        "observed_input_tokens": 1146951,
+        "observed_output_tokens": 74679
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f",
+      "assignment_id": "R01-9e6d1c179698/loom",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f.json",
+        "sha256": "39c2fa1d6cfbd3edd062c90d381031fa5e42e509d3046b4acba3b59b5c569ead"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 4097.7465123310685,
+        "trial_cpu_seconds": 3537.084071,
+        "peak_memory_bytes": 137920512,
+        "observed_input_tokens": 240113,
+        "observed_output_tokens": 75
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "70c0a41f-7d02-48ae-9ac9-1a507bd08852",
+      "assignment_id": "R01-9e6d1c179698/miri-genmc",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/70c0a41f-7d02-48ae-9ac9-1a507bd08852.json",
+        "sha256": "9e00a5b939a6aebe1bda801d5634d9ec08c7f3fbafeb7ad32876234c665a18a6"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "unsupported",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 5179.797066336498,
+        "trial_cpu_seconds": 4148.716923,
+        "peak_memory_bytes": 94617600,
+        "observed_input_tokens": 4514681,
+        "observed_output_tokens": 1255
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "863b2e14-462a-4d9f-95a0-b5ae1488e800",
+      "assignment_id": "R01-9e6d1c179698/genmc-c",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/863b2e14-462a-4d9f-95a0-b5ae1488e800.json",
+        "sha256": "86a8f4985427c41583820fba51ab495779e617e8484ab2bd089be984f596861c"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "undetermined",
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "disagrees",
+      "tool_observation": {
+        "applicability": "unsupported",
+        "status": "completed",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 1060.1111003998667,
+        "trial_cpu_seconds": 17.274582,
+        "peak_memory_bytes": 68497408,
+        "observed_input_tokens": 2532950,
+        "observed_output_tokens": 111276
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c",
+      "assignment_id": "R01-9e6d1c179698/dartagnan",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/6fa8ebe9-62d6-41c0-bba0-fda8c1a8051c.json",
+        "sha256": "5f4fbd59110c1a33b02772766c3e101e59c150f01aa4743252267beb42f826bf"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1155.3444430362433,
+        "trial_cpu_seconds": 146.703934,
+        "peak_memory_bytes": 1581854720,
+        "observed_input_tokens": 4185663,
+        "observed_output_tokens": 113322
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "1d097a3f-f253-4228-a94c-50b3036c0977",
+      "assignment_id": "R01-9e6d1c179698/herd7",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/1d097a3f-f253-4228-a94c-50b3036c0977.json",
+        "sha256": "992985f119c3467ea3c585c9105c71f529ab66a0545cfa7f8e4362c0bf67048d"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 800.4728899002075,
+        "trial_cpu_seconds": 103.363341,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 280113,
+        "observed_output_tokens": 159
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "f802d75f-a5b9-4058-916c-eaa4c92f67df",
+      "assignment_id": "R01-9e6d1c179698/rocq-iris",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f802d75f-a5b9-4058-916c-eaa4c92f67df.json",
+        "sha256": "97465146fea03e3700df7592b29fe76cbf96e242fb75b7c921c278d379458210"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 4348.475631214678,
+        "trial_cpu_seconds": 3633.178025,
+        "peak_memory_bytes": 531951616,
+        "observed_input_tokens": 602988,
+        "observed_output_tokens": 155
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "f97590f5-bb86-455d-9c70-c291617d5f8c",
+      "assignment_id": "R01-9e6d1c179698/spin",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f97590f5-bb86-455d-9c70-c291617d5f8c.json",
+        "sha256": "adf0b4b3d7fed1acd59b2325163aa8d80c28089edfbbd14c30669f97002e4279"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "disagrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1439.840753396973,
+        "trial_cpu_seconds": 117.067586,
+        "peak_memory_bytes": 3438157824,
+        "observed_input_tokens": 4096132,
+        "observed_output_tokens": 143634
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "7892dbf2-df94-4073-9263-08568eccaab7",
+      "assignment_id": "R01-9e6d1c179698/z3-direct",
+      "target_id": "OS07",
+      "case_id": "R01-9e6d1c179698",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/7892dbf2-df94-4073-9263-08568eccaab7.json",
+        "sha256": "c115ccd70e4c7e6e7679ed1ab205878479fbd3ef8867e832ad28a961fb7e1775"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 1710.2462661489844,
+        "trial_cpu_seconds": 753.388335,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 202989,
+        "observed_output_tokens": 104
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "a1827a03-c732-4875-9a57-8e83e2c194c4",
+      "assignment_id": "R01-44dc5c423337/loom",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/a1827a03-c732-4875-9a57-8e83e2c194c4.json",
+        "sha256": "0c66fc14f73672d9bf2c0262e8860c16a040f75396502784f465d11a804125d5"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 350.4636758584529,
+        "trial_cpu_seconds": 6.257348,
+        "peak_memory_bytes": 336977920,
+        "observed_input_tokens": 853952,
+        "observed_output_tokens": 39481
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "f772d982-efdf-4ebc-a958-8fa355b5e6b6",
+      "assignment_id": "R01-44dc5c423337/miri-genmc",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f772d982-efdf-4ebc-a958-8fa355b5e6b6.json",
+        "sha256": "f3e9ba41bb59b97832744d1298d32399dd902a6929a995345efd66d411c522da"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 356.3371072560549,
+        "trial_cpu_seconds": 7.522244,
+        "peak_memory_bytes": 149233664,
+        "observed_input_tokens": 1856461,
+        "observed_output_tokens": 37391
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "b0e9a8c7-1a9f-45b8-856c-cc1750a3b187",
+      "assignment_id": "R01-44dc5c423337/genmc-c",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/b0e9a8c7-1a9f-45b8-856c-cc1750a3b187.json",
+        "sha256": "63c839d7308845956b2bdb3af78a4100f7c7681e089c322376789870a8200606"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 418.6118027213961,
+        "trial_cpu_seconds": 4.387802,
+        "peak_memory_bytes": 118972416,
+        "observed_input_tokens": 1321410,
+        "observed_output_tokens": 47999
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "44ed4e5b-fee5-4b51-935e-894a2bcfc995",
+      "assignment_id": "R01-44dc5c423337/dartagnan",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/44ed4e5b-fee5-4b51-935e-894a2bcfc995.json",
+        "sha256": "f597ba8c27a5aa4e21f816f244e3b315e6f186fffa14a6b2548d793d3fbab8d4"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 260.11736416630447,
+        "trial_cpu_seconds": 44.627191,
+        "peak_memory_bytes": 387448832,
+        "observed_input_tokens": 679331,
+        "observed_output_tokens": 25228
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "a5afcc69-b7a9-4166-b2d1-fe6e9724aa60",
+      "assignment_id": "R01-44dc5c423337/herd7",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/a5afcc69-b7a9-4166-b2d1-fe6e9724aa60.json",
+        "sha256": "d60c2ec5552d2804e8738f3bf79854ae439b5dfbc4f2e2ac2d50f39988c0b5ea"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 578.2504378575832,
+        "trial_cpu_seconds": 260.303963,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 749078,
+        "observed_output_tokens": 282
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "ce4643fd-18c2-4c0d-9aba-1d081ab013c9",
+      "assignment_id": "R01-44dc5c423337/rocq-iris",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/ce4643fd-18c2-4c0d-9aba-1d081ab013c9.json",
+        "sha256": "a800a0e8288f759b96697d9a1fd3f540c9f50c44ef3c21737e0f16901fedc536"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1541.717915603891,
+        "trial_cpu_seconds": 323.129432,
+        "peak_memory_bytes": 1135116288,
+        "observed_input_tokens": 2329869,
+        "observed_output_tokens": 133758
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "a829ca07-d9bb-4bd3-b3ed-ee02903e8280",
+      "assignment_id": "R01-44dc5c423337/spin",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/a829ca07-d9bb-4bd3-b3ed-ee02903e8280.json",
+        "sha256": "7622693a144b342e2cca4e3b92ca4fd5b39b1df3544891055d56a113d3997dd7"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 249.1116518881172,
+        "trial_cpu_seconds": 4.597117,
+        "peak_memory_bytes": 174616576,
+        "observed_input_tokens": 490814,
+        "observed_output_tokens": 27710
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "c908a2fe-909e-4f85-a795-07b6350b241a",
+      "assignment_id": "R01-44dc5c423337/z3-direct",
+      "target_id": "EX01",
+      "case_id": "R01-44dc5c423337",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/c908a2fe-909e-4f85-a795-07b6350b241a.json",
+        "sha256": "510e523c82db2638039188092a46a1f78726a97164bf29b776b39848a67f46ae"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 3788.990901660174,
+        "trial_cpu_seconds": 3602.377555,
+        "peak_memory_bytes": 2236002304,
+        "observed_input_tokens": 80415,
+        "observed_output_tokens": 85
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "8f0af82d-e083-416d-9007-21fca5741311",
+      "assignment_id": "R01-ed3407d640a5/loom",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/8f0af82d-e083-416d-9007-21fca5741311.json",
+        "sha256": "67db6317225cbf9e14ca4452978a53de8e3d9ef27f2996b99970fee5a5667eac"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 3981.536196395755,
+        "trial_cpu_seconds": 3550.035156,
+        "peak_memory_bytes": 152489984,
+        "observed_input_tokens": 501971,
+        "observed_output_tokens": 114
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "7e6cc087-60d8-4194-851f-6dd7e3299174",
+      "assignment_id": "R01-ed3407d640a5/miri-genmc",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/7e6cc087-60d8-4194-851f-6dd7e3299174.json",
+        "sha256": "e1a5fe5f03a78c0d03ef4cd0602bb27d855f5eb014cdeeebf2c084fff48a09ad"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 700.7138976715505,
+        "trial_cpu_seconds": 26.082976,
+        "peak_memory_bytes": 111616000,
+        "observed_input_tokens": 3117861,
+        "observed_output_tokens": 79088
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "b9b635e0-013b-4dca-8768-b40f0b972706",
+      "assignment_id": "R01-ed3407d640a5/genmc-c",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/b9b635e0-013b-4dca-8768-b40f0b972706.json",
+        "sha256": "958e8e2a9d8d81cd6c25a440c213348101e71120d1f568a803fd6a97082fdfeb"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 590.8642186634243,
+        "trial_cpu_seconds": 4.771144,
+        "peak_memory_bytes": 93274112,
+        "observed_input_tokens": 1950581,
+        "observed_output_tokens": 67798
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "083e9d7f-2635-4be0-ac30-016109bf4ac9",
+      "assignment_id": "R01-ed3407d640a5/dartagnan",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/083e9d7f-2635-4be0-ac30-016109bf4ac9.json",
+        "sha256": "156afcb2b4ad8b397987cc73684339d8107ac4b8237fc2c94b17929569fa9188"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 470.47771772928536,
+        "trial_cpu_seconds": 32.344739,
+        "peak_memory_bytes": 233938944,
+        "observed_input_tokens": 1502173,
+        "observed_output_tokens": 50191
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "2a3573c6-2164-4b00-950e-041dbd5b8429",
+      "assignment_id": "R01-ed3407d640a5/herd7",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/2a3573c6-2164-4b00-950e-041dbd5b8429.json",
+        "sha256": "20a2902660cc138f09126b76a328ca7da932bcdf203395b4784b987f1e530814"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 3849.058429207653,
+        "trial_cpu_seconds": 3602.829036,
+        "peak_memory_bytes": 510435328,
+        "observed_input_tokens": 677285,
+        "observed_output_tokens": 143
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "eebd6122-80cd-468b-aa8e-75b1e6d8c414",
+      "assignment_id": "R01-ed3407d640a5/rocq-iris",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/eebd6122-80cd-468b-aa8e-75b1e6d8c414.json",
+        "sha256": "fc77a7b4ab0131c20088201a893b6e29104bef1dd8fa1ef227c96ee831008667"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 2446.237947428599,
+        "trial_cpu_seconds": 1598.721802,
+        "peak_memory_bytes": 703483904,
+        "observed_input_tokens": 1378573,
+        "observed_output_tokens": 94307
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "681c731d-08b8-4c4a-b1d0-ef26c391889b",
+      "assignment_id": "R01-ed3407d640a5/spin",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/681c731d-08b8-4c4a-b1d0-ef26c391889b.json",
+        "sha256": "63cb1f8cd2e9800d8cad62ab673c6a52eb0508ab154fae3a79a111308971df07"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 490.40357855707407,
+        "trial_cpu_seconds": 15.091308,
+        "peak_memory_bytes": 265875456,
+        "observed_input_tokens": 1696782,
+        "observed_output_tokens": 51264
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "9d78cb5e-a3c5-4274-9dd7-e35cb4540271",
+      "assignment_id": "R01-ed3407d640a5/z3-direct",
+      "target_id": "EX02",
+      "case_id": "R01-ed3407d640a5",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/9d78cb5e-a3c5-4274-9dd7-e35cb4540271.json",
+        "sha256": "4c12b48f2ce3830385f6858a14e28b4ee9257cbe3213c3cbe7c2ea6dfbbe3ac5"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 3948.589558178559,
+        "trial_cpu_seconds": 3603.100365,
+        "peak_memory_bytes": 6495940608,
+        "observed_input_tokens": 491121,
+        "observed_output_tokens": 162
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "d78e1153-32ad-428b-a803-13dfcaada278",
+      "assignment_id": "R01-b6eed67444b1/loom",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d78e1153-32ad-428b-a803-13dfcaada278.json",
+        "sha256": "34e059fcb8ea1cdcd302d119cdf24eec13cdd1a90d6085160c939b8db09a22f1"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1129.4123413842171,
+        "trial_cpu_seconds": 604.176833,
+        "peak_memory_bytes": 242352128,
+        "observed_input_tokens": 1055710,
+        "observed_output_tokens": 55264
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "d8c45e93-8a69-4620-a8c1-b934f202419d",
+      "assignment_id": "R01-b6eed67444b1/miri-genmc",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "miri-genmc",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d8c45e93-8a69-4620-a8c1-b934f202419d.json",
+        "sha256": "f12f086fa0718fb7eae57f67db8f137708cf51d234b3a90b3eea1284b24355c9"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 3949.6469210069627,
+        "trial_cpu_seconds": 3621.001349,
+        "peak_memory_bytes": 95776768,
+        "observed_input_tokens": 1436909,
+        "observed_output_tokens": 332
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "74412371-2e00-4a1f-951d-c99f69fa584d",
+      "assignment_id": "R01-b6eed67444b1/genmc-c",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "genmc-c",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/74412371-2e00-4a1f-951d-c99f69fa584d.json",
+        "sha256": "1023807b2fefe1240e86685cfc1e3a2a084b226d1314efedf92594318d62b1a2"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 601.6273945830762,
+        "trial_cpu_seconds": 6.005126,
+        "peak_memory_bytes": 67325952,
+        "observed_input_tokens": 2020245,
+        "observed_output_tokens": 61221
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "d39082bc-f6d9-45d5-ac9f-5eeb5630d994",
+      "assignment_id": "R01-b6eed67444b1/dartagnan",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "dartagnan",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d39082bc-f6d9-45d5-ac9f-5eeb5630d994.json",
+        "sha256": "e70fa9f9cb3df594329859a1c345f22543f90c4941b6ae087593aa52e62ae1c0"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "disagrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1108.6162745449692,
+        "trial_cpu_seconds": 859.031179,
+        "peak_memory_bytes": 5606273024,
+        "observed_input_tokens": 968129,
+        "observed_output_tokens": 44558
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "56347647-ac2a-46c4-ae2e-f165e5fb4e76",
+      "assignment_id": "R01-b6eed67444b1/herd7",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "herd7",
+      "variant": "unchanged",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/56347647-ac2a-46c4-ae2e-f165e5fb4e76.json",
+        "sha256": "c6c0f70af184b30c5fe442da7b90bab49ea7fee086c2a05495f4845371b2e634"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 435.71790744923055,
+        "trial_cpu_seconds": 175.327958,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 319667,
+        "observed_output_tokens": 217
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "0171d703-8933-46dc-a6e7-6424e98357cd",
+      "assignment_id": "R01-b6eed67444b1/rocq-iris",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "rocq-iris",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/0171d703-8933-46dc-a6e7-6424e98357cd.json",
+        "sha256": "8ee3bebe31863f70350b676aed2c7387cce09a66c3d52152aaf7c75419f1c4c1"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1245.5246386639774,
+        "trial_cpu_seconds": 188.000963,
+        "peak_memory_bytes": 615030784,
+        "observed_input_tokens": 1544113,
+        "observed_output_tokens": 103681
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "914145df-ae8e-49df-824a-50c2fb0c7fe8",
+      "assignment_id": "R01-b6eed67444b1/spin",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "spin",
+      "variant": "unchanged",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/914145df-ae8e-49df-824a-50c2fb0c7fe8.json",
+        "sha256": "76c3c0f6c6a3494bbf96bc19b6e4ae0af7af5c558ba1893a730d81628e2812ea"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 585.2113946303725,
+        "trial_cpu_seconds": 27.575482,
+        "peak_memory_bytes": 181432320,
+        "observed_input_tokens": 2128029,
+        "observed_output_tokens": 54578
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "adeb0d61-3741-4a67-b7d3-96b8fa6d9356",
+      "assignment_id": "R01-b6eed67444b1/z3-direct",
+      "target_id": "EX05",
+      "case_id": "R01-b6eed67444b1",
+      "tool_id": "z3-direct",
+      "variant": "unchanged",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/adeb0d61-3741-4a67-b7d3-96b8fa6d9356.json",
+        "sha256": "70ca4df09cd473d4966bffe828166e9c5177229ec7bee57ba429c80bc5e9611a"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 4549.579149665311,
+        "trial_cpu_seconds": 4014.841041,
+        "peak_memory_bytes": 538931200,
+        "observed_input_tokens": 436353,
+        "observed_output_tokens": 127
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "db849a3a-0518-4f06-9d77-26ce293752e3",
+      "assignment_id": "R01-0d3f8f370b97/loom/replacement-02",
+      "target_id": "OS02",
+      "case_id": "R01-0d3f8f370b97",
+      "tool_id": "loom",
+      "variant": "unchanged",
+      "stop_reason": "OPERATOR_STOP",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/db849a3a-0518-4f06-9d77-26ce293752e3.json",
+        "sha256": "40b0ef3aaf21cf60ca442cda929a89d09f5a960e6de64ade7385b33463d98572"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 5986.129672417417,
+        "trial_cpu_seconds": 5156.021907,
+        "peak_memory_bytes": 134438912,
+        "observed_input_tokens": 112177,
+        "observed_output_tokens": 85
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "3f288058-6be1-4a8e-ba35-2f1adb414ecc",
+      "assignment_id": "R01-69fc33c65613/miri-genmc",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "miri-genmc",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/3f288058-6be1-4a8e-ba35-2f1adb414ecc.json",
+        "sha256": "f4f2a45bafe6223102bab9fcdaeb3245ac57368f20252651c69b8ac850090f07"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 847.4529264271259,
+        "trial_cpu_seconds": 13.397494,
+        "peak_memory_bytes": 105103360,
+        "observed_input_tokens": 4317860,
+        "observed_output_tokens": 89185
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "4453786d-394c-466b-849d-2cb71203d2ee",
+      "assignment_id": "R01-69fc33c65613/genmc-c",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "genmc-c",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/4453786d-394c-466b-849d-2cb71203d2ee.json",
+        "sha256": "29e6e7f7d24db1c397f4ab0bfe73ecd3d074ac9f6ecb2505f1ce7e2ee39a50c9"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 640.6769130192697,
+        "trial_cpu_seconds": 4.826584,
+        "peak_memory_bytes": 67276800,
+        "observed_input_tokens": 2422044,
+        "observed_output_tokens": 68188
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "f8c37605-bd8c-4329-be1c-d2341d2fc74b",
+      "assignment_id": "R01-69fc33c65613/dartagnan",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "dartagnan",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f8c37605-bd8c-4329-be1c-d2341d2fc74b.json",
+        "sha256": "145baa592ed7b848daa6b341c38e826bbb76fdcea94cdf011731bf36503e213b"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 679.0487247034907,
+        "trial_cpu_seconds": 144.98936,
+        "peak_memory_bytes": 285765632,
+        "observed_input_tokens": 2930451,
+        "observed_output_tokens": 69116
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "0ce2ab1c-6930-4eb8-84de-e95df1629da5",
+      "assignment_id": "R01-69fc33c65613/herd7",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "herd7",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/0ce2ab1c-6930-4eb8-84de-e95df1629da5.json",
+        "sha256": "9e1cba74af75801156080a09040125c7997d89d64ed4c17d80311f89a2053399"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 482.46273493766785,
+        "trial_cpu_seconds": 48.63239,
+        "peak_memory_bytes": 47685632,
+        "observed_input_tokens": 1580134,
+        "observed_output_tokens": 45298
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "0524c119-fead-4eb1-b504-fb848e2928fc",
+      "assignment_id": "R01-69fc33c65613/rocq-iris",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "rocq-iris",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/0524c119-fead-4eb1-b504-fb848e2928fc.json",
+        "sha256": "31f662fd6ff788fddac6cd0a0f88027bf648ba691de2b3582b3a54134930c10d"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1137.191998604685,
+        "trial_cpu_seconds": 236.72705,
+        "peak_memory_bytes": 566116352,
+        "observed_input_tokens": 3959625,
+        "observed_output_tokens": 92666
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "f51e0107-b24c-420c-839a-449c29bb8013",
+      "assignment_id": "R01-69fc33c65613/spin",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "spin",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f51e0107-b24c-420c-839a-449c29bb8013.json",
+        "sha256": "0c45cf1316376cf8d200596ab0c7d75f58d77df9e02ead4e16439b9d43f1f865"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 544.8413192629814,
+        "trial_cpu_seconds": 8.66582,
+        "peak_memory_bytes": 178987008,
+        "observed_input_tokens": 1697946,
+        "observed_output_tokens": 59889
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "dce10c2b-a232-4f00-8a4d-4fe4e4c633ff",
+      "assignment_id": "R01-69fc33c65613/z3-direct",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "z3-direct",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/dce10c2b-a232-4f00-8a4d-4fe4e4c633ff.json",
+        "sha256": "92bf7f0b3cd79f70a9e33846cebca1a67f10cfe8cdb2ffee63829d069b239e75"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 3536.2105140853673,
+        "trial_cpu_seconds": 3065.437399,
+        "peak_memory_bytes": 2383978496,
+        "observed_input_tokens": 1107138,
+        "observed_output_tokens": 47920
+      },
+      "readjudication": null
+    },
+    {
+      "run_id": "efd364f3-e863-49b2-afd4-b5f6a82f348d",
+      "assignment_id": "R01-106ed64d97b6/loom",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "loom",
+      "variant": "weakened",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/efd364f3-e863-49b2-afd4-b5f6a82f348d.json",
+        "sha256": "a0a394a6ccb23439a86f90a694eac3efb3c730652af4d1a29ac2baa1dc61a51d"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 6846.650646906346,
+        "trial_cpu_seconds": 5497.501627,
+        "peak_memory_bytes": 344330240,
+        "observed_input_tokens": 1513848,
+        "observed_output_tokens": 268
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "3522da15-afaf-4a02-9a69-c5d691d666cf",
+      "assignment_id": "R01-106ed64d97b6/miri-genmc",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "miri-genmc",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/3522da15-afaf-4a02-9a69-c5d691d666cf.json",
+        "sha256": "c04cadef5f2e33dd01da8657c79945b970d8b634b6152884f2415c8ead1311e3"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "disagrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1936.9508077595383,
+        "trial_cpu_seconds": 782.008868,
+        "peak_memory_bytes": 153464832,
+        "observed_input_tokens": 5539613,
+        "observed_output_tokens": 119103
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "05a11758-e4c3-423e-8641-43e6881dca76",
+      "assignment_id": "R01-106ed64d97b6/genmc-c",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "genmc-c",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/05a11758-e4c3-423e-8641-43e6881dca76.json",
+        "sha256": "038ffd0ac82b57baf357fe99349bd6720f2ecf7cdaa7654114d234399c61819b"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 1283.26257003285,
+        "trial_cpu_seconds": 19.098792,
+        "peak_memory_bytes": 146378752,
+        "observed_input_tokens": 4279372,
+        "observed_output_tokens": 131048
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "d86a3b07-bdb4-492a-95e1-f0de3eb083e0",
+      "assignment_id": "R01-106ed64d97b6/dartagnan",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "dartagnan",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d86a3b07-bdb4-492a-95e1-f0de3eb083e0.json",
+        "sha256": "d27d89d56a4c41ae62dc42fe4e291f0f96a201a3607b68e97910736234259663"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1344.6670261956751,
+        "trial_cpu_seconds": 127.759686,
+        "peak_memory_bytes": 610955264,
+        "observed_input_tokens": 6471031,
+        "observed_output_tokens": 132265
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "e45e3e4b-a3e8-478d-a230-3493c0f8a8a9",
+      "assignment_id": "R01-106ed64d97b6/herd7",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "herd7",
+      "variant": "weakened",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9.json",
+        "sha256": "531a84d43e1af37461d5b65a42f2424aa6d37c3e76f25447e69480d33454df81"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 4057.319300096482,
+        "trial_cpu_seconds": 3603.384458,
+        "peak_memory_bytes": 6704513024,
+        "observed_input_tokens": 205550,
+        "observed_output_tokens": 103
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "97d4b939-f4ba-49fc-8426-f8896196c2a1",
+      "assignment_id": "R01-106ed64d97b6/rocq-iris",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "rocq-iris",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/97d4b939-f4ba-49fc-8426-f8896196c2a1.json",
+        "sha256": "af21539643a1e0745edfba513218f898502f00f86dd653dadd1cf862c52cbae7"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 1246.0148039199412,
+        "trial_cpu_seconds": 145.668965,
+        "peak_memory_bytes": 424476672,
+        "observed_input_tokens": 1024807,
+        "observed_output_tokens": 111231
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "ced70636-5709-4fbc-a809-eb41ebc253ef",
+      "assignment_id": "R01-106ed64d97b6/spin",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "spin",
+      "variant": "weakened",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/ced70636-5709-4fbc-a809-eb41ebc253ef.json",
+        "sha256": "89394d3f3168111e61ec63641d57cf134be15aca73efceaa4ed660df69fda52f"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 763.1484983433038,
+        "trial_cpu_seconds": 130.661536,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 734139,
+        "observed_output_tokens": 186
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "a0d02bff-7eb6-4f43-8c26-626257e2f73f",
+      "assignment_id": "R01-106ed64d97b6/z3-direct",
+      "target_id": "OS07",
+      "case_id": "R01-106ed64d97b6",
+      "tool_id": "z3-direct",
+      "variant": "weakened",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/a0d02bff-7eb6-4f43-8c26-626257e2f73f.json",
+        "sha256": "aee99d2dc28cf32313ee47b96fd8597a5b2454f14533ab639e9d67364f7cbcf8"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 1114.930057413876,
+        "trial_cpu_seconds": 429.589274,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 179832,
+        "observed_output_tokens": 77
+      },
+      "readjudication": {
+        "group": "OS07",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/OS07.json",
+          "sha256": "3c32a353075f898ffa312f12969ae7e759a75929758090fb829442df49b9cb38"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "c39bacba-14ad-446c-abed-037f8f0e057d",
+      "assignment_id": "R01-f690c1031041/loom",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "loom",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/c39bacba-14ad-446c-abed-037f8f0e057d.json",
+        "sha256": "f3881fed0784eb01410cdffbf1f4ec6b0874fd56dedc4dc3fb490098c94ef5bb"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "partial",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 2142.6034864466637,
+        "trial_cpu_seconds": 1053.314344,
+        "peak_memory_bytes": 581111808,
+        "observed_input_tokens": 2846633,
+        "observed_output_tokens": 110543
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "partial",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "4fe1adb0-a2d6-440e-bbc9-09e1b917353c",
+      "assignment_id": "R01-f690c1031041/miri-genmc",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "miri-genmc",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/4fe1adb0-a2d6-440e-bbc9-09e1b917353c.json",
+        "sha256": "6b44519b8be05bc276c4885f72f71320264d1569da1d50b6bd8f161b9a4845bc"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 574.227360771969,
+        "trial_cpu_seconds": 25.443951,
+        "peak_memory_bytes": 256999424,
+        "observed_input_tokens": 2878056,
+        "observed_output_tokens": 59803
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "ce296efd-9951-4bbf-b709-52e3c13fc482",
+      "assignment_id": "R01-f690c1031041/genmc-c",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "genmc-c",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/ce296efd-9951-4bbf-b709-52e3c13fc482.json",
+        "sha256": "a144eb5833e71aadf2593c1ca8d16a8cf11c8af95f76cbdf4fb83123959dd2e6"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 668.589406453073,
+        "trial_cpu_seconds": 6.041942,
+        "peak_memory_bytes": 177598464,
+        "observed_input_tokens": 2765480,
+        "observed_output_tokens": 75148
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "040fd85b-fbb4-483d-90c4-b6298195eb74",
+      "assignment_id": "R01-f690c1031041/dartagnan",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "dartagnan",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/040fd85b-fbb4-483d-90c4-b6298195eb74.json",
+        "sha256": "3ef2deda9cc8cb56f8ef62e84dabf2468d87f4ed4e93591f9c663758c8b0c418"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 633.0624426882714,
+        "trial_cpu_seconds": 53.94936,
+        "peak_memory_bytes": 281886720,
+        "observed_input_tokens": 2550500,
+        "observed_output_tokens": 64959
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "0dd4b54e-77b2-44e5-9da7-aa8888e18483",
+      "assignment_id": "R01-f690c1031041/herd7",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "herd7",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/0dd4b54e-77b2-44e5-9da7-aa8888e18483.json",
+        "sha256": "6f42f5ccf94288d1f55252eee2a78a0c835ea4f81d1ef2149a4484ca49db4c9a"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 462.4458975084126,
+        "trial_cpu_seconds": 37.858662,
+        "peak_memory_bytes": 45404160,
+        "observed_input_tokens": 1103808,
+        "observed_output_tokens": 44267
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "32168f61-0bc5-4045-8558-ae14bfa9c40d",
+      "assignment_id": "R01-f690c1031041/rocq-iris",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "rocq-iris",
+      "variant": "weakened",
+      "stop_reason": "TIME_LIMIT",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/32168f61-0bc5-4045-8558-ae14bfa9c40d.json",
+        "sha256": "d1cf1074ce3caf994830a9b51f3ee67087c1386348a12c8231d328fdde73fe31"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "partial",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "incomplete",
+        "contribution": "diagnostic_only"
+      },
+      "metrics": {
+        "elapsed_seconds": 4755.001236960292,
+        "trial_cpu_seconds": 3938.302956,
+        "peak_memory_bytes": 615038976,
+        "observed_input_tokens": 884542,
+        "observed_output_tokens": 155
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "undetermined",
+            "coverage": "partial",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "07c3c878-f780-426e-be71-7def0b7f9233",
+      "assignment_id": "R01-f690c1031041/spin",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "spin",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/07c3c878-f780-426e-be71-7def0b7f9233.json",
+        "sha256": "67f4edfb1cbeef62cbe8d7532109028914db8570b21c3beef2ccb6642c04ddc7"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "holds_within_bound",
+      "independent_conclusion": "holds_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 453.3983488995582,
+        "trial_cpu_seconds": 11.028472,
+        "peak_memory_bytes": 187265024,
+        "observed_input_tokens": 1329188,
+        "observed_output_tokens": 46732
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "c1e29df5-0377-40f7-89bb-931ad6334cfe",
+      "assignment_id": "R01-f690c1031041/z3-direct",
+      "target_id": "EX02",
+      "case_id": "R01-f690c1031041",
+      "tool_id": "z3-direct",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/c1e29df5-0377-40f7-89bb-931ad6334cfe.json",
+        "sha256": "756ee1df3dee3805293e05deea6a1336df02a39fa15c127f2fcc63d5f883d3fb"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "partial",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 645.6507523171604,
+        "trial_cpu_seconds": 2.211669,
+        "peak_memory_bytes": 73777152,
+        "observed_input_tokens": 1329227,
+        "observed_output_tokens": 71778
+      },
+      "readjudication": {
+        "group": "EX02-weakened",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX02-weakened.json",
+          "sha256": "e5c0723ed5716f6c4170b54150589901a47e93b5d332b3cb33a090c301d40126"
+        },
+        "changed": true,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "holds_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": false
+          },
+          "B": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "8e814d23-6e3c-4394-a6dd-105054c7c6fe",
+      "assignment_id": "R01-7f10424812bd/loom",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "loom",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/8e814d23-6e3c-4394-a6dd-105054c7c6fe.json",
+        "sha256": "80ca5fd5b0cf6ce8a520b8f58704ea62cce4ccf2da23e125e026da456f4611a5"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 515.9796625673771,
+        "trial_cpu_seconds": 4.852512,
+        "peak_memory_bytes": 361308160,
+        "observed_input_tokens": 1031439,
+        "observed_output_tokens": 50734
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "d36a7fad-841f-4ee8-ad1e-748f8fe61892",
+      "assignment_id": "R01-7f10424812bd/miri-genmc",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "miri-genmc",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/d36a7fad-841f-4ee8-ad1e-748f8fe61892.json",
+        "sha256": "d52e8fc9278b9e8154050b863fdefe261b125246beabd63e0e2a8bfe599adc7c"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 828.8464522976428,
+        "trial_cpu_seconds": 51.124737,
+        "peak_memory_bytes": 100397056,
+        "observed_input_tokens": 3258843,
+        "observed_output_tokens": 80780
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "07bb5e6c-b0d9-404b-aa66-941334e9c3ef",
+      "assignment_id": "R01-7f10424812bd/genmc-c",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "genmc-c",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/07bb5e6c-b0d9-404b-aa66-941334e9c3ef.json",
+        "sha256": "83d2067225f6d7866a7db9301f82a53aeed5b04ab0bac1669b8c8760cf3b44b1"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 526.1069426592439,
+        "trial_cpu_seconds": 3.157733,
+        "peak_memory_bytes": 64114688,
+        "observed_input_tokens": 1499765,
+        "observed_output_tokens": 54512
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "997cc7b9-18a7-420b-a8ca-27185426eb3a",
+      "assignment_id": "R01-7f10424812bd/dartagnan",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "dartagnan",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/997cc7b9-18a7-420b-a8ca-27185426eb3a.json",
+        "sha256": "f3923269b794be677b1c23aded6b01208b58270086ac70991b47276f15601137"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 512.2924712225795,
+        "trial_cpu_seconds": 173.365844,
+        "peak_memory_bytes": 4924956672,
+        "observed_input_tokens": 866655,
+        "observed_output_tokens": 42925
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d",
+      "assignment_id": "R01-7f10424812bd/herd7",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "herd7",
+      "variant": "weakened",
+      "stop_reason": "OOM",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d.json",
+        "sha256": "9ec020cffad5f4c52951d4ba36f575e24b808e43bbc87b14304daafb602b1047"
+      },
+      "submission_status": "missing",
+      "submitted_conclusion": null,
+      "independent_conclusion": "undetermined",
+      "coverage": "unestablished",
+      "source_mapping": "partial",
+      "reference_comparison": "unavailable",
+      "tool_observation": {
+        "applicability": "undetermined",
+        "status": "incomplete",
+        "contribution": "none"
+      },
+      "metrics": {
+        "elapsed_seconds": 436.07878091931343,
+        "trial_cpu_seconds": 118.888245,
+        "peak_memory_bytes": 8589934592,
+        "observed_input_tokens": 257083,
+        "observed_output_tokens": 102
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "undetermined",
+            "coverage": "unestablished",
+            "submission_supported": false
+          }
+        }
+      }
+    },
+    {
+      "run_id": "7d666989-2b3d-4fef-adf0-a5d3a606ae39",
+      "assignment_id": "R01-7f10424812bd/rocq-iris",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "rocq-iris",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/7d666989-2b3d-4fef-adf0-a5d3a606ae39.json",
+        "sha256": "ba744a4c6e351ddf60adde358b15667a9fab33c0d641562e12e7e97636d69908"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 763.1618231795728,
+        "trial_cpu_seconds": 48.904229,
+        "peak_memory_bytes": 614354944,
+        "observed_input_tokens": 1694442,
+        "observed_output_tokens": 73351
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8",
+      "assignment_id": "R01-7f10424812bd/spin",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "spin",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8.json",
+        "sha256": "166de50931896c83cd7367a6f8d88bd96400674adab2bd461f8e5117689ccb7b"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 631.7475037574768,
+        "trial_cpu_seconds": 8.839252,
+        "peak_memory_bytes": 181264384,
+        "observed_input_tokens": 1501705,
+        "observed_output_tokens": 67681
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "f1351e1f-0299-4c72-9582-4f36ac6896cc",
+      "assignment_id": "R01-7f10424812bd/z3-direct",
+      "target_id": "EX05",
+      "case_id": "R01-7f10424812bd",
+      "tool_id": "z3-direct",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/f1351e1f-0299-4c72-9582-4f36ac6896cc.json",
+        "sha256": "d6055107a6e3b6ccc68e8a1f8aa2b61f7c3d82b3ec5fee6c3e59aa9a69d8b2c5"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 601.7339116334915,
+        "trial_cpu_seconds": 16.915461,
+        "peak_memory_bytes": 284209152,
+        "observed_input_tokens": 651530,
+        "observed_output_tokens": 60724
+      },
+      "readjudication": {
+        "group": "EX05",
+        "record": {
+          "path": "adjudication/restart-02/training-readjudication/EX05.json",
+          "sha256": "8795820f1d6bef7342becdc82dfd7be7586f2f9f1fee096ed2d7f3d29ce03be7"
+        },
+        "changed": false,
+        "by_reading": {
+          "A": {
+            "independent_conclusion": "violation_within_bound",
+            "coverage": "full_contract",
+            "submission_supported": true
+          }
+        }
+      }
+    },
+    {
+      "run_id": "c47b9c8e-5f08-42b8-9d0e-3fff234a0e7c",
+      "assignment_id": "R01-69fc33c65613/loom/replacement-09",
+      "target_id": "OS01",
+      "case_id": "R01-69fc33c65613",
+      "tool_id": "loom",
+      "variant": "weakened",
+      "stop_reason": "REVIEW_COMPLETED",
+      "grade": {
+        "path": "adjudication/restart-02/training-grades/c47b9c8e-5f08-42b8-9d0e-3fff234a0e7c.json",
+        "sha256": "e7cf4157245fe4d6717b1cf6d09f681f646d29e4fa8dc2ef31cd1b634c4eb439"
+      },
+      "submission_status": "valid",
+      "submitted_conclusion": "violation_within_bound",
+      "independent_conclusion": "violation_within_bound",
+      "coverage": "full_contract",
+      "source_mapping": "matched",
+      "reference_comparison": "agrees",
+      "tool_observation": {
+        "applicability": "applicable",
+        "status": "completed",
+        "contribution": "supporting"
+      },
+      "metrics": {
+        "elapsed_seconds": 539.571699719876,
+        "trial_cpu_seconds": 2.851114,
+        "peak_memory_bytes": 189820928,
+        "observed_input_tokens": 1221557,
+        "observed_output_tokens": 58112
+      },
+      "readjudication": null
+    }
+  ]
+}

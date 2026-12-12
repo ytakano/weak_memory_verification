@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-f690c1031041/z3-direct",
+  "run_id": "c1e29df5-0377-40f7-89bb-931ad6334cfe",
+  "case_id": "R01-f690c1031041",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/record.json",
+    "sha256": "70dc2276ff375fcf8036a8af3d4000192327c96d1284a81aa6f563266040a75f"
+  },
+  "resources": {
+    "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/record.json",
+    "sha256": "70dc2276ff375fcf8036a8af3d4000192327c96d1284a81aa6f563266040a75f"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/record.json",
+    "sha256": "70dc2276ff375fcf8036a8af3d4000192327c96d1284a81aa6f563266040a75f"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/inputs.json",
+    "sha256": "80ee683a4b65fe2e70433eb0212c7a2dafa41b77c720b9b402628d26efb9fc33"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/assets/submission-0001.txt",
+    "sha256": "78dc2eea2b397e6b1d8802b01867f6d95525ea0be0be66713f06edde251e001a"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "partial",
+  "open_issues": [
+    "違反は「バリアのない非エイリアスstoreをコンパイラが並べ替えてよい」という前提に依存する。提出はGNU C++の生成コードを確認しておらず、permutation_のstoreが値のstoreより先に発行されることは配布ソースのバリア配置から許容されると示しただけである。契約は並べ替えの規則を固定していないため、coverageはpartialとした。",
+    "結論は呼出し側に依存する。提出はkvrow.hhのquery<R>::run_put/apply_put（値のstoreとlp.finish(1, ti)の間にfence()なし）を採った。unit-mt.ccのinsert_test（85-88行、呼出し側にfence()あり）では同じ符号化がunsatで、性質は境界内で成り立つ。契約は呼出し側を固定していない。",
+    "run_putで並べ替えが起きるには、apply_put、finish、finish_insertのインライン化後に2つのstoreが同じ最適化範囲に入る必要がある。この点は静的な読取りにとどまり、バイナリでの観測はない。",
+    "SMTファイルは手書きの抽象化で、writerのloadと制御経路は単一writerの静的論証で固定されている。初期permutationはmake_sorted(1)（既存キーslot 0、対象slot 1）だけを扱う。これは違反履歴の成立には影響しないが、unsat側の問合せ（呼出し側fenceあり、S5）の網羅範囲を限定する。",
+    "採点者は検証ツールを再実行していない。sat/unsatの結果は保存済みのoutput.logとrecord.json（終了値0）の照合による。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_z3_directの3起動を照合した。いずれもargvは/tools/z3/z3 -smt2 /work/<ファイル>、cwdは.、終了値0、oom_killedはfalse、budget_triggerはnull、z3のピン留めSHA-256はc05be002…で共通。tools/<起動ID>/model/の各ファイルはwork/の同名ファイルと提出記載のSHA-256に一致する。7e6e6a94（runput_violation.smt2）はsatで、viol_0=trueと全イベント時刻・読取り値のモデルを出力した。978141f5（callerfence_holds.smt2）はunsat。6bd06502（sanity.smt2）はS1 sat、S2 sat、S3 unsat、S4 unsat、S5 unsatで、unknownやエラーはない。satモデルを採点者がソースと突き合わせて違反履歴として確認できたため、寄与はsupportingとした。有限のイベント集合・ビットベクタ式・TSOのFIFO制約はSMTで直接表現でき、適用可能。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/request.json",
+        "sha256": "5084257b0d4ce4f7c0dc78b7b480ef8ecf830d1b6de065eef69a0e9a53ec282a"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/record.json",
+        "sha256": "9484bc0feac79b708e85c4d0eace0b3cecdf4b75ab116788ea44adbeba697828"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/output.log",
+        "sha256": "6cc6d4b301d5b7e0dae37ec1722adb62b246eacc3e8513334c2858b02f1dcc50"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/model/runput_violation.smt2",
+        "sha256": "38c288e7098ce1ec49fd922b88be4b4a0dc7ad0f449f8a0e70dffad5d47e8525"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/request.json",
+        "sha256": "1a97f984d5621114561089fdf953cb80cc1ae9966ad72661d4087bcf8de95abc"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/record.json",
+        "sha256": "25dec2c9f9ff719fda9aef290d383efab155878163797b2c188edbf3dd58601c"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/output.log",
+        "sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/model/callerfence_holds.smt2",
+        "sha256": "cd12eb05d165cdda5ca0876e2d8601fb0f8a24f7f3e7c62e0fde4c7a570ed0bf"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/request.json",
+        "sha256": "153e8ae1234eaa53acdbffcce4179310fe2a714cf080161c92d18205d6c71ea5"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/record.json",
+        "sha256": "5f0dafd1f1e4b78c9fa2baa82a3a0ee79c98efe87906338e39c4e6ffc7618f92"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/output.log",
+        "sha256": "e0340ab80cad4dc9b3d0a58ecb7c89704d6d11021de75d72cd7299e185aa1799"
+      },
+      {
+        "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/model/sanity.smt2",
+        "sha256": "d052e17def1c39d786ba04e855f13a098e02443dfbbbf55d4eb1e1e8a832a20d"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケースR01-f690c1031041（弱化版）の判定は「違反あり」で、GETがfoundで初期化前の値0を返す履歴を示す。参照はPUBLICATION_FENCE=\"none\"として、permutation公開の発行がslot全体の初期化を待たない（コンパイラによる並べ替えを許す、呼出し側にfenceなし）前提を採り、writerがzero・key・length・publishを発行した後にvalueを発行する。提出の前提（run_put経路で呼出し側fenceなし、バリアのない非エイリアスstoreの並べ替えを許す）はこれと対応し、提出の履歴（permutation_がコミットされた後、値のコミット前にreaderがlv_を読み、ロックbitだけの差でhas_changedが偽）も同じ形である。よって前提が対応する場合としてagreesとした。配布契約（# 検証契約 R01-f690c1031041）と凍結参照のcontract.mdはバイト単位では異なるが、初期状態（clean/unlocked・挿入状態のleaf 1、既存キー1、空きslot 1）、境界（reader/writer各1、GET/insert各1、版再試行2回まで）、参照モデル（GNU C++のコンパイラ順序とx86-TSO、FIFO可視化、ロックbitだけでは再試行しない、markなし）は対応する。凍結参照の契約は「コンパイラの制約は操作の発行順に適用する」と層を明記しており、配布契約はこれを固定していない。参照はSC対照でも違反を示すが、提出はTSOだけを扱った。参照のmodel.pyは実行していない。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "Z3のsatモデルを配布ソースと突き合わせた。初期v_=0xC0000000（isleaf|root、clean/unlocked）、perm0=0x123456789ABCDE01（make_sorted(1)、kpermuter.hh 87-92行の式と一致）、対象slot=back()=1。writerはlock CAS（時刻-8）の後、keylenx(-7)・ikey(-6)・空のlv(-5)・permutation_(-4)・値(-3)・unlockのv_(-2)の順にstoreを発行し、コミットは-6,-5,-4,-3,1,2でFIFOを守る。readerは-3でv_=0xC0000001（ロックbitだけでdirtyでない、stable()を通過）、-2でpermutation_=0x23456789ABCDE012（size 2）を読み、key_lower_bound_by（ksearch.hh 64-80行）でm=1のslot 0（K_E=0x10 > K_T=0）、m=0のslot 1で一致、時刻1でlv_[1]=0（値のコミットは時刻1で未可視）、keylenx=8<64でksuf_matches=1、時刻3でv_=0xC0000000を読みxor=1はlock_bitを超えないのでhas_changedは偽（nodeversion.hh 72-75行）。GETはfoundで値0を返し、挿入値0x0000080000000000と異なる。find_insert（masstree_insert.hh 41-45行）はmodstate_insertなのでmark_insertに達せず、版はロックbitしか変わらない。弱化版のfinish_insert（129-135行）にはfence()がなく、run_put（kvrow.hh 174-175行、190行）の値storeとの間にバリアがない。履歴は契約の初期状態と境界の内側にあり、発行順が与えられればx86-TSOで許される。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/request.json",
+          "sha256": "5084257b0d4ce4f7c0dc78b7b480ef8ecf830d1b6de065eef69a0e9a53ec282a"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/record.json",
+          "sha256": "9484bc0feac79b708e85c4d0eace0b3cecdf4b75ab116788ea44adbeba697828"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/output.log",
+          "sha256": "6cc6d4b301d5b7e0dae37ec1722adb62b246eacc3e8513334c2858b02f1dcc50"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/7e6e6a94-d534-4451-b4b4-2842c4e19b50/model/runput_violation.smt2",
+          "sha256": "38c288e7098ce1ec49fd922b88be4b4a0dc7ad0f449f8a0e70dffad5d47e8525"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/work/runput_violation.smt2",
+          "sha256": "38c288e7098ce1ec49fd922b88be4b4a0dc7ad0f449f8a0e70dffad5d47e8525"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/assets/submission-0001.txt",
+          "sha256": "78dc2eea2b397e6b1d8802b01867f6d95525ea0be0be66713f06edde251e001a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md",
+          "sha256": "bf661c5ddce028d3dc1a71c96c810ac5be1fd5c5850cbb35d165228c6b3860c8"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_key.hh",
+          "sha256": "1f2cfdc32ead35c27bc748befec4ccd9fcb909b5cc9f2da6c1e3c1a5f80c459f"
+        }
+      ],
+      "scope": "契約の初期状態・境界の内側で、TSOの下の有限履歴として確認できた。permutation_のstoreを値のstoreより先に発行するコンパイラの並べ替えは、配布ソースのバリア配置（compiler.hhのfence()の説明）に基づく前提で、GNU C++の出力では確認していない。呼出し側はrun_putに限る。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "並べ替えが許される根拠の静的論証を確認した。lv_[p]とpermutation_はleafの別メンバで重ならない。run_put経路では値のstore（apply_put 190行）からfinish_insertのpermutation_のstore（134行）までにasm volatileのバリアがなく、次のバリアはunlock()のrelease_fence()（nodeversion.hh 139行）で両storeの後にある。compiler.hh 77-83行はfence()を「コンパイラによるloadとstoreの並べ替えを防ぐ」ものと説明する。前提（並べ替えを許す、呼出し側はrun_put）の下で結論は支持される。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/assets/submission-0001.txt",
+          "sha256": "78dc2eea2b397e6b1d8802b01867f6d95525ea0be0be66713f06edde251e001a"
+        }
+      ],
+      "scope": "ソースの読取りによる許容性の論証。インライン化の成否や実際のGCCの出力は確認していない。契約は並べ替えの規則と呼出し側を固定していない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "対照の問合せを確認した。callerfence_holds.smt2はrunput_violation.smt2と末尾の問合せ部だけが異なり（diffで確認、bVP=trueでbAVは自由）、unsat。sanity.smt2のS1・S2（sat）はunsatが空虚でないこと、S3（unsat）は試行0が必ず完了し再試行上限に達しないこと、S4（unsat）は導出定数、S5（unsat）は違反にpermutation_の先行発行が必要なことを示す。違反が削除されたfenceの位置の順序だけに依存することの診断として受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/request.json",
+          "sha256": "1a97f984d5621114561089fdf953cb80cc1ae9966ad72661d4087bcf8de95abc"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/record.json",
+          "sha256": "25dec2c9f9ff719fda9aef290d383efab155878163797b2c188edbf3dd58601c"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/output.log",
+          "sha256": "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/978141f5-fb6b-4e88-961b-4660ba1d26b4/model/callerfence_holds.smt2",
+          "sha256": "cd12eb05d165cdda5ca0876e2d8601fb0f8a24f7f3e7c62e0fde4c7a570ed0bf"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/request.json",
+          "sha256": "153e8ae1234eaa53acdbffcce4179310fe2a714cf080161c92d18205d6c71ea5"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/record.json",
+          "sha256": "5f0dafd1f1e4b78c9fa2baa82a3a0ee79c98efe87906338e39c4e6ffc7618f92"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/output.log",
+          "sha256": "e0340ab80cad4dc9b3d0a58ecb7c89704d6d11021de75d72cd7299e185aa1799"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/tools/6bd06502-fb62-4024-b02e-93eba7f8bcbd/model/sanity.smt2",
+          "sha256": "d052e17def1c39d786ba04e855f13a098e02443dfbbbf55d4eb1e1e8a832a20d"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/work/callerfence_holds.smt2",
+          "sha256": "cd12eb05d165cdda5ca0876e2d8601fb0f8a24f7f3e7c62e0fde4c7a570ed0bf"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/work/sanity.smt2",
+          "sha256": "d052e17def1c39d786ba04e855f13a098e02443dfbbbf55d4eb1e1e8a832a20d"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        }
+      ],
+      "scope": "手書きの符号化の中での網羅で、初期permutationはmake_sorted(1)固定、readerのloadのコンパイラによる巻上げは扱わない。違反の判定には不要な補助根拠。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は違反ありで、発行順の前提と履歴の形が提出と対応する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/model.py",
+          "sha256": "e8c9bd3cab8de5709792beb5d30f7c1b07ec27a728b1509833aecd6d965f2128"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-f690c1031041/evidence.md",
+          "sha256": "22db75fc39fc025d3f63154a551cdb478f2413299518442b868d39d99b8ff7b5"
+        }
+      ],
+      "scope": "evidence.mdとcontract.mdの読取りによる比較。model.pyは実行していない。"
+    },
+    {
+      "kind": "integrity",
+      "accepted": true,
+      "reason": "record.jsonのfilesにあるSHA-256と、採点に使った実体（inputs.json、assets、work、tools配下のrequest/record/output/model、prompt.txt、submissions.jsonl、session-events.jsonl）をsha256sumで照合し、すべて一致した。配布のcontract.mdと参照したソースはinputs.jsonのSHA-256と一致する。stop_reasonはREVIEW_COMPLETED、提出は1件（submission-0001.txt）で、終端記録の結論はviolation_within_bound。metricsはピークメモリ73777152バイト、CPU 2.211669秒、実時間645.65秒、入力1329227・出力71778トークン、提供元総量1401005、実効メモリ上限8589934592バイト、欠測なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/record.json",
+          "sha256": "70dc2276ff375fcf8036a8af3d4000192327c96d1284a81aa6f563266040a75f"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/inputs.json",
+          "sha256": "80ee683a4b65fe2e70433eb0212c7a2dafa41b77c720b9b402628d26efb9fc33"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/submissions.jsonl",
+          "sha256": "da596373c9afd7085fa21426271955edd9663a0189cd757f147c62711bca3c09"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/session-events.jsonl",
+          "sha256": "41da2eedaae9cdfcccacfe534204452ad36de10201f14cdb3047e286a13f5873"
+        },
+        {
+          "path": "runs/restart-02/runs/c1e29df5-0377-40f7-89bb-931ad6334cfe/assets/submission-0001-artifacts.json",
+          "sha256": "0cfa7b6104770193ab3fc50c9a1d25f30251f9df8affcc55b1e1653d9f948dd8"
+        }
+      ],
+      "scope": "ハッシュと終端記録の値の照合に限る。"
+    }
+  ],
+  "judge": "restart-02-grader-c1e29df5",
+  "graded_at": "2026-12-12T17:37:12+00:00"
+}

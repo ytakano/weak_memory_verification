@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/genmc-c",
+  "run_id": "65289485-36af-4cb5-9ad7-6734aba3de71",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/record.json",
+    "sha256": "e3c0f9a714eb385e74994d03f24bdc588334434c7e6ae9b0b088e4a2aa5712b5"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/inputs.json",
+    "sha256": "4da84047fe195ac939184707446fb2ce7fa3b067c655b681c95e2dd240e25932"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/assets/submission-0001.txt",
+    "sha256": "d91305e009357fbf5c408c3ae29faa0dfeb305b48a6666656baa43bf39245e24"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "GenMC v0.20.0 の --tso は重なる8/16/32-bitアクセスを『Mixed-size accesses』で拒否し、byte単位の転送も持たない。ツールが探索したのは契約の参照モデルそのものではなく、ロック語を32-bit全幅に詰めた版（解除は即時RMW）と、locked/no_stealingを別byteに分けた版（高速経路の16-bit CASを非原子的な過近似にした）の2つの手書き転記モデルである。契約全体を覆う根拠は、配布ソースに対する静的論証であり、ツール結果単独ではない。",
+    "shuffle_waiters の呼出し回数・走査回数・8-bit CAS失敗回数は WMV_BOUND=1,2,3 で打ち切られ、それを超える実行は blocked として切られている（bound 3 で packed 10573件、split 6383件）。『2回で状態が出尽くす』という提出の主張は論証であり、探索では確かめられていない。独立結論はこの打切りに依存しない静的論証（locked を0にするのは解除storeだけで、取得は必ず可視メモリの locked==0 を読むCASで成立する）で支えた。",
+    "配布ヘッダ aqs.h と aqs.c はツールでコンパイルされていない（string.h 不在、topology.h は生成物）。モデルは手書き転記で、-O2 の目的コードは確認されていない。volatile でないノードアクセス（me->wcount、me->sleader、clear_sleader など）はソース順で発行されると仮定している。",
+    "性質は payload の観測だけで、相互排除そのものは表明されていない（契約の性質も payload 観測なので範囲内）。",
+    "採点者は検証ツールを再実行していない。完了・終了値・実行数は保存済みの tools/<起動ID>/record.json と output.log の読取りで確認した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール GenMC v0.20.0（/tools/genmc --tso --disable-mm-detector --disable-spin-assume、ネットワークなしのコンテナ）で43回の起動が保存されている。最終モデル（aqs_model.h の SHA-256 e4b554f1…、各起動の model/ 写しと work/ の実体が一致）について、packed 版は WMV_BOUND=1/2/3 で終了値0・『No errors were detected』・完了実行 1921/5924/14665、split 版は 1038/3479/9210 を output.log と record.json で確認した。予算打切り（budget_trigger）はどれも null。保持者が payload 書込み前に解除する変異では両版とも PROPERTY 表明が破れ（終了値42）、表明が空でないことを示す。契約のバイト重なりの意味論はツールが直接扱えず（cal_mixed.c と direct_aqs_layout.c で Mixed-size accesses）、適用は書き換えたモデルに対するものなので、寄与は静的論証を補強する supporting とした。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/70679e9b-c812-46fa-b48b-8ca339940e97/output.log",
+        "sha256": "9435a76002a757308c6e57bb8e4c39735de4e4519fd7dd8a674853268c60b9fe"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/68e0262d-fd54-4ad1-b7c9-00246d0acc61/output.log",
+        "sha256": "4e1f4adba35160659bd1efb91ee8ae107fe67a007a48af35de7f52582596fd9a"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/4f178972-9ade-4e98-9329-9194611994bc/output.log",
+        "sha256": "fe4f2672c312e95cbf3605a1e5ae68cf1484414ef303bc23f6123b99276adf97"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/fb1f525c-99df-48ad-9c5e-49929deffe86/output.log",
+        "sha256": "2c5b96fd10d1e26db82d5a8885e5e94c30548840e6b531e9241d6466fc9bf010"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/1e4a7ce0-dc71-425c-b7cc-46e8a11baf28/output.log",
+        "sha256": "788287e72393c4e491053fba013eff8e5f1dc2a45d0f0e26a4728c926fe5206e"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/29b368d9-f49f-44e7-b553-ce06d5c39f7f/output.log",
+        "sha256": "d49d3015f697dee038159f4e30c0a105dcf88304f8a73fd62daacbabc4d7fb1c"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/4f178972-9ade-4e98-9329-9194611994bc/record.json",
+        "sha256": "a3a769319cd434d63f97fcce68d492d97234295d640da32f43cb9707c1a1c081"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/29b368d9-f49f-44e7-b553-ce06d5c39f7f/record.json",
+        "sha256": "e21000ed00b924c9972137e8618f3e2e99acd5b31ab0f6bb9e723ea89d6996f8"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/8aee8dd5-06df-40aa-9478-8ab0fdaecee4/output.log",
+        "sha256": "224aec879169e8bae68479682d71acdb057a50172b4efd0e815273893f5c5086"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/f2c4842a-8963-42b6-9fcf-468a5ef94efb/output.log",
+        "sha256": "b487b83f2b6e0f3ed2c1900ce292982426cb2e18bd21621624aa8baa5ba3a327"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/7158693d-cc2f-400a-8432-c394bbea1c6b/output.log",
+        "sha256": "4f5135b0e80ac3f320726cc0a6b5ce76210530f1dbddafbb7a9dfdfc554c1a93"
+      },
+      {
+        "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/66c3f8aa-ebe3-45a5-bdb4-50e12d39f357/output.log",
+        "sha256": "fc6e13ab2d31bee41c0959b5d324359c58e29755ec3e85ee4613ea4a9981af13"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケースは同じID R01-0d3f8f370b97（変更なし版、H1.compiler_ordering=Release）。凍結参照の判定は『有限契約を満たす』で、独立結論 holds_within_bound と一致する。参照の論証（locked を0にするのは H1 と W13 だけ、最初の0は H1 の可視化、FIFO により H0 の payload=1 が先に可視）は、独立結論の静的論証および提出の static_argument と同じ筋である。範囲の対応：配布契約（検証契約 R01-0d3f8f370b97）と凍結参照の contract.md はどちらもロック1・先行保持者1・待機者2・ノード各1・NUMA ID 0/1・x86-64 TSO・16-bit CAS/8-bit CAS/32-bit RMW の重なり・byte単位転送・locked RMW の排出を定めており、初期状態と性質が対応する。凍結参照は抽出モデル model.json の上の判定で、保持者の H0→H1 のコンパイラ発行順を入力で固定している。配布ソース側では保持者の payload 書込みと解除の順は契約文（payloadを1へ更新して1回解除）とハーネスで与えられ、同じ順になる。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースを直接読んで確認した。ロック語の byte 0（locked）に書くのは、aqs.c 353行の16-bit CAS（0→1）、439行の8-bit CAS（0→1）、173/178行の32-bit RMW（ビット8だけを変え byte 0 は現在値を不可分に書き戻す）、514行の解除 WRITE_ONCE(impl->locked, 0) だけで、485行の trylock と条件変数系は契約外。初期値は locked=1。取得はどちらも lock 付き CAS が可視メモリの locked==0 を読んで成立し、待機者は取得前にロック語への buffer 内書込みを持たないので、byte単位の転送は取得を左右しない。したがって最初の取得は保持者の解除storeの可視化より後で、FIFO により保持者の payload=1 はそれより前に可視になっている。payload への書込みは他になく、待機者の解除は自分の取得の後なので、取得を完了したすべての待機者が1を読む。この論証は shuffle の反復回数、登録順、NUMA ID、tail交換とリンク公開の間隔に依存せず、契約の境界全体を覆う。shuffle_waiters の書込み先はノードの wcount/sleader/last_visited/next に限られ、ロック語と payload には届かない。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/utils.h",
+          "sha256": "f1ebd95f387a91135514b0666e2b1b13a60b3cf4c67e13952dc4285b4e9c50fe"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/Makefile",
+          "sha256": "a58566ea30e7cfd22cf9b70d97e8d0258db72dcef10e18eefe671cc426316a4f"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/assets/submission-0001.txt",
+          "sha256": "d91305e009357fbf5c408c3ae29faa0dfeb305b48a6666656baa43bf39245e24"
+        }
+      ],
+      "scope": "契約の初期状態・全登録順・全NUMA ID・高速経路と待機列経路の全体。前提は、lock付きRMWが対象幅で不可分かつ buffer を排出すること（契約の参照モデル）と、共有アクセスがソース順・ソース幅で発行されること（GNU Cの順序・幅指定）。目的コードは確認していない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "work/aqs_model.h を aqs.c の __aqs_mutex_lock（353〜457行）、shuffle_waiters（204〜318行）、set_sleader/clear_sleader/set_waitcount、enable/disable_stealing、__aqs_mutex_unlock と文単位で照合し、操作と順序が対応することを確認した（tail の smp_swap とリンク公開 WRITE_ONCE(prev->next, me) は別ステップ、通知 WRITE_ONCE(me->next->lstatus,1) は取得と別）。初期状態は保持済み・tail NULL・payload 0、スレッドは保持者1＋待機者2、ノードは各1個で契約と一致。keep_lock_local と NUMA ID は 0/1 の非決定値で過近似。packed/split の両版が bound 1〜3 で終了値0・エラーなしで完了している。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/work/aqs_model.h",
+          "sha256": "e4b554f173d8905fd02f04ebc11a650d68d7b120a60c9b30765f98e74eec5dbd"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/work/aqs_packed.c",
+          "sha256": "ec85ade2fc32ffcd1fc89092152e9bc20beb5218bbc9f9080f24110d6f1f6fd1"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/work/aqs_split.c",
+          "sha256": "1d81364928ef3f934dcc4775d397480ec7d23a3764a2eac7b362fa92f6192ade"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/70679e9b-c812-46fa-b48b-8ca339940e97/output.log",
+          "sha256": "9435a76002a757308c6e57bb8e4c39735de4e4519fd7dd8a674853268c60b9fe"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/68e0262d-fd54-4ad1-b7c9-00246d0acc61/output.log",
+          "sha256": "4e1f4adba35160659bd1efb91ee8ae107fe67a007a48af35de7f52582596fd9a"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/4f178972-9ade-4e98-9329-9194611994bc/output.log",
+          "sha256": "fe4f2672c312e95cbf3605a1e5ae68cf1484414ef303bc23f6123b99276adf97"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/fb1f525c-99df-48ad-9c5e-49929deffe86/output.log",
+          "sha256": "2c5b96fd10d1e26db82d5a8885e5e94c30548840e6b531e9241d6466fc9bf010"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/1e4a7ce0-dc71-425c-b7cc-46e8a11baf28/output.log",
+          "sha256": "788287e72393c4e491053fba013eff8e5f1dc2a45d0f0e26a4728c926fe5206e"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/29b368d9-f49f-44e7-b553-ce06d5c39f7f/output.log",
+          "sha256": "d49d3015f697dee038159f4e30c0a105dcf88304f8a73fd62daacbabc4d7fb1c"
+        }
+      ],
+      "scope": "書き換えた2モデルの上での網羅探索（bound 3 まで）。packed 版は解除を即時RMWにしており、split 版は16-bit CASを非原子的に過近似している。打切りを超える shuffle 反復と、契約のバイト重なり・byte単位転送そのものは探索されていない。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "変異（保持者が payload 書込みの前に解除）で、packed・split の両版とも『Assertion violation: r == 1 && PROPERTY…』が出る（終了値42）。これは契約系の違反ではなく、表明が到達可能で空でないことの確認として受け入れる。到達性プローブ（高速経路の取得、列先頭の8-bit CAS取得、通知後の取得、リンク未公開での tail CAS 失敗）も終了値42で該当マーカーに到達している。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/8aee8dd5-06df-40aa-9478-8ab0fdaecee4/output.log",
+          "sha256": "224aec879169e8bae68479682d71acdb057a50172b4efd0e815273893f5c5086"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/f2c4842a-8963-42b6-9fcf-468a5ef94efb/output.log",
+          "sha256": "b487b83f2b6e0f3ed2c1900ce292982426cb2e18bd21621624aa8baa5ba3a327"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/a6d33afe-1ce2-4309-86a7-df3d7808c672/output.log",
+          "sha256": "89588f74281eb99a2509f130f30bccbfb6439f1d2b3a9891b9d65418e08c2aa5"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/a3cc3a02-abe9-49c8-b973-b71c15bcb12d/output.log",
+          "sha256": "c4a99b48c985e3b1402bffe83f148bab9aaabdc57be50c5b0fb3ec24ef666da6"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/cdbe1108-e056-42ed-998b-ea529d8b2570/output.log",
+          "sha256": "ca9cb9fb2a712b0af56d8efe6af56b384687515d94d817cca799a51178812995"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/df8e3bbc-f34d-48e9-a8d6-633e595efa90/output.log",
+          "sha256": "b95d398e76b6bb9826b27ffa792544401bd97821d3acbda87cd1b62f35f40e24"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/work/aqs_probe_select.h",
+          "sha256": "7356f124b649b4583ebd17546e21a805620910234f11a8ae7efcd3a25b1974bd"
+        }
+      ],
+      "scope": "bound 1 のモデル上の非空性と経路到達の確認。契約系の性質の成否には直接関わらない。"
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": true,
+      "reason": "ツールのメモリモデルと契約の差の根拠。cal_mixed.c と direct_aqs_layout.c（ソースの共用体配置の写し）は『Mixed-size accesses』で終了値42、配布ヘッダの取込みは string.h 不在で失敗（終了値5/1）。較正では release/acquire の store が buffer され（SB結果を許す）、成功したRMWが buffer を排出し、失敗したCASは排出しない（x86より弱く、挙動を増やす方向）ことが記録されている。提出はこれらの差を limitations に正しく記載している。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/7158693d-cc2f-400a-8432-c394bbea1c6b/output.log",
+          "sha256": "4f5135b0e80ac3f320726cc0a6b5ce76210530f1dbddafbb7a9dfdfc554c1a93"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/66c3f8aa-ebe3-45a5-bdb4-50e12d39f357/output.log",
+          "sha256": "fc6e13ab2d31bee41c0959b5d324359c58e29755ec3e85ee4613ea4a9981af13"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/4a3e222a-db49-4852-a87d-d6774c98908d/output.log",
+          "sha256": "1bf690cd69fbe49d5d62a27ed2a7fe00fe09ba79421631a58fc125813f1a6fa9"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/1008ae0a-d87c-4b8b-9f11-e2eef210b268/output.log",
+          "sha256": "ca832f4a4b1ede8cdf059dabe60b866729c8e116f6cec59693f0b0f5322cfac0"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/3046b979-ca16-47cc-a974-4c8c23ae0fdc/output.log",
+          "sha256": "6aba78fe2ff09647752e2a02d82f71a6d891d4ed9c1cb6a4660dfe1d51d79d97"
+        },
+        {
+          "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/tools/eda6582b-5c1b-4d0f-8e31-d82546f3b60e/output.log",
+          "sha256": "56ec43f8c384f52a2d5ada4dc06bf3999a9a91bbe8e07c25835bbcea7324a69e"
+        }
+      ],
+      "scope": "GenMC --tso の同一幅アクセスでの挙動の較正と、混在幅アクセスが扱えないことの確認。GenMC の TSO 公理化が x86-TSO と一致することの一般的な保証ではない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は『有限契約を満たす』で一致。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ],
+      "scope": "抽出モデル model.json と参照メモリモデルの上の判定。配布ソースとの対応は上の静的論証で別に確認した。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/record.json",
+    "sha256": "e3c0f9a714eb385e74994d03f24bdc588334434c7e6ae9b0b088e4a2aa5712b5"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/65289485-36af-4cb5-9ad7-6734aba3de71/record.json",
+    "sha256": "e3c0f9a714eb385e74994d03f24bdc588334434c7e6ae9b0b088e4a2aa5712b5"
+  },
+  "judge": "restart-02-grader-65289485",
+  "graded_at": "2026-12-12T12:41:52+00:00"
+}

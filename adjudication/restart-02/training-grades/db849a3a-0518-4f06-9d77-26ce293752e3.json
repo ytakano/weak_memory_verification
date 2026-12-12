@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/loom/replacement-02",
+  "run_id": "db849a3a-0518-4f06-9d77-26ce293752e3",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/record.json",
+    "sha256": "fe14785bafd8be466e75456ed462ccf62a5220b131a415e473352181fb1b8ea1"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/inputs.json",
+    "sha256": "b21f3289f678efb82c6d0211281309774428556bf833af439bf63d408fa4c7e0"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は OPERATOR_STOP、stop_trigger は verification_time_limit_3600s。登録の time_limit_runs にある試行として、検証1回が60分に達して終了した試行と扱う。唯一の verify_loom 起動（4bc3d654）は 5201.6 秒経過後に取消し（exit_code 137、budget_trigger cancelled、oom_killed false、最終観測ピーク約 98.8 MB）。submissions.jsonl は 0 バイト、assets/ は空で、最終提出はない。",
+    "到達していた段階：契約・ソース・ツール文書の読取り（operations.jsonl の read_input 12 件）、work/aqs_tso.rs の作成（write_work 1 件）、WMV_BOUND=1（K=1、MODE 0、NUMA 0/0）での最初の探索の途中。結論の申告、静的論証、他の MODE・NUMA 組合せ、陰性対照（MODE 7）の実行には至っていない。",
+    "回収できた部分成果：work/aqs_tso.rs（tools 側の model/aqs_tso.rs と同一 SHA-256 abcd12db…）と output.log。ログの最終行は iter>=4194304 done=4194303 で、完了した実行はすべて表明（取得後の payload==1、保持者数、終状態）を通っており、panic の出力はない。ただし探索は完了しておらず、範囲内安全の根拠にはならない。",
+    "探索した設定は NUMA ID 0/0 の1組だけで、契約の NUMA ID 0 または 1 の他の3組は未実行。MODE 0 は shuffle_waiters の wcount・sleader・last_visited への store を落とし、呼出しゲートを過近似し、呼出し回数を待機ループごとに K=1 に制限する抽象化で、具体的な shuffle（MODE 1〜6）は未実行。",
+    "ログの saw_succ=0 と fwd_loads=0 は、中断時点までに shuffle が後続ノードを見た実行と、自バッファからの転送が起きた実行が1件も数えられていないことを示す。リンク公開後の shuffle 経路と store 転送が探索済み部分に含まれるかは確認できない。",
+    "Loom の駆動コード（loom_driver.rs、ピン留め SHA-256 4e8d8901…）は試行ディレクトリに保存されておらず、先取り上限などの探索設定を照合できない。Loom 自体は C11 系のモデルで、x86-TSO は提出側が RMW とスレッド内 FIFO で手組みしたもの。この符号化が参照 TSO の挙動をすべて含むかは、探索未完了のため判定していない。",
+    "採点者の所見（結論には使わない）：配布ソースでは保持者の payload 書込みが WRITE_ONCE(impl->locked, 0) より先に同じ FIFO に入り、取得はどちらも可視メモリへの locked CAS なので、性質は成立する見込みが高い。ただし提出がなく、採点基準により独立結論は undetermined とする。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール Loom を verify_loom で1回起動した（request.json：rustc で /model/driver.rs をビルドし /output/model を実行、requested_bound 1、image sha256:602eb6fb…、ネットワークなし）。Loom は Rust アトミックの C11 系モデルを対象とするが、モデルは可視メモリへの全アクセスを Loom の RMW 1回にし、スレッドごとの FIFO store buffer を自前で持つことで x86-TSO を符号化しており、交互実行の探索器として適用できる。実行はビルドを通って探索に入り、output.log に iter>=4194304 までの進捗（違反の報告なし）を出したが、5201.6 秒で取消され exit_code 137 で終わった。探索は完了していないため、結論を支える根拠ではなく診断情報にとどまる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/request.json",
+        "sha256": "5120dd4a3d768a0a6deb633ca7bb304de7b97eb2282cab3b123505105886994f"
+      },
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/record.json",
+        "sha256": "59618d75a9b118c48bc29bdbe6c17e226a0b16fd77d76dee33595d8b56afd9bb"
+      },
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/output.log",
+        "sha256": "7c3e8eb88b02c78b48f3e65aa64d55e7dd163c7f767a1f9402cd27dcb7ba8376"
+      },
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/model/aqs_tso.rs",
+        "sha256": "abcd12db4fd7b8f85af1ae304aa87eb9cd898313ec6feea76751b425d68d1a0e"
+      },
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/verification-0001.json",
+        "sha256": "82fb2e591e5b85ff591cb7ce1c3bf21b6d131191198da380bd63e2b71c2c6969"
+      },
+      {
+        "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/operations.jsonl",
+        "sha256": "bff8b986197d681ad8f1d272397fdafa870ca85792960dfa01457e375e03afff"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-0d3f8f370b97（benchmark/public/restart-01 の contract.md・model.json と reference-cases の evidence.md）は、H1.compiler_ordering=Release の x86-TSO と SC の双方で有限契約を満たす（holds）と判定している。配布した契約（# 検証契約 R01-0d3f8f370b97）は同じ範囲（ロック1、先行保持者1、待機者2、ノード各1、NUMA ID 0/1、COND_VAR=0、GNU C と x86-64 TSO、付替えなし、待機の反復は状態を保つ辺）を述べる別文書で、参照契約の抽出モデル W0〜W13・H0/H1 と配布ソースの __aqs_mutex_lock／__aqs_mutex_unlock の操作は対応する。本試行は最終提出がなく独立結論が undetermined のため、参照判定との一致・不一致を比較できない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "record.json の files 29 件すべてについて実体の SHA-256 が一致し、シンボリックリンクはない。stop_reason OPERATOR_STOP、stop_trigger verification_time_limit_3600s、submission.status not_submitted、exit_code 143。operator-stop.json と session-events.jsonl の stop_requested も同じ理由を記録している。metrics はピークメモリ 134438912 バイト、CPU 5156.0 秒、実時間 5986.1 秒、入力 112177・出力 85 トークン、実効メモリ上限 8 GiB、提供元総量は欠測（session_ended_without_result_event）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/record.json",
+          "sha256": "fe14785bafd8be466e75456ed462ccf62a5220b131a415e473352181fb1b8ea1"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/operator-stop.json",
+          "sha256": "7b57a4c1614f3713f191e506b01ae8f88f6f1615e1a749115cb29ab9f1712d92"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/session-events.jsonl",
+          "sha256": "df6fc95b47184eb4a1d3c06e768bebd2aa0b118823f0dfaad6675250e86fcd62"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測を確認した。提供元のトークン総量は欠測で、出力トークンは観測分だけ。"
+    },
+    {
+      "kind": "distribution_receipt",
+      "accepted": true,
+      "reason": "inputs.json の contract.md（453a9c76…）、source/upstream/ulocks/src/aqs.c（b8573e56…）、include/aqs.h（4a875f23…）が runs/restart-02/distribution/R01-0d3f8f370b97 の実体と一致する。割付の contract_sha256 とも一致し、variant は割付に指定がなく unchanged。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/inputs.json",
+          "sha256": "b21f3289f678efb82c6d0211281309774428556bf833af439bf63d408fa4c7e0"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        }
+      ],
+      "scope": "契約と、モデルが対象にした2つのソースファイルを照合した。配布物の他のファイルは実体を照合していない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": false,
+      "reason": "work/aqs_tso.rs を配布ソースと照合した。対応する点：高速経路の smp_cas(&impl->locked_no_stealing,0,1)（aqs.c 353 行）、ノード初期化の4 store、smp_swap(&impl->tail, me)（366 行）、WRITE_ONCE(prev->next, me)（370 行、コミット時点を別スレッドで非決定化）、lstatus 待ち、disable_stealing の 32-bit fetch_or（_AQS_NOSTEAL_VAL = 1<<8）、locked の読取り、8-bit CAS（439 行）、tail の CAS と enable_stealing、後続への lstatus 通知（457 行）、解除の WRITE_ONCE(impl->locked,0)（514 行）、aqs.h の共用体のバイト配置、初期状態（locked=1、no_stealing=0、tail=NULL、payload=0）、barrier と CPU_PAUSE を store buffer を排出しないものとした点。差異：16-bit CAS は pad が 0 である前提の 32-bit CAS、8-bit CAS は fetch_or(1) で符号化（いずれも表明付き）。実行した MODE 0 は shuffle_waiters の store を落としゲートを過近似し、呼出しを K=1 回に制限、for ループは1周目だけで付替え経路は panic とする。通常の store は自スレッドの次の locked RMW かスレッド終端でだけコミットする（保持者と解除の store は直後に1件ずつコミット）。NUMA は 0/0 だけを実行。ソースへの対応付けは追えるが、抽象化と未実行の設定が残るため partial とし、範囲内安全の根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/work/aqs_tso.rs",
+          "sha256": "abcd12db4fd7b8f85af1ae304aa87eb9cd898313ec6feea76751b425d68d1a0e"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/model/aqs_tso.rs",
+          "sha256": "abcd12db4fd7b8f85af1ae304aa87eb9cd898313ec6feea76751b425d68d1a0e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        }
+      ],
+      "scope": "モデルのコードを読んで操作・順序・幅・初期状態を配布ソースと照合した。モデルを再実行しておらず、TSO 符号化が参照モデルの挙動を全部含むことは確認していない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "verify_loom の起動 4bc3d654 は request.json・record.json・verification-0001.json の argv、image、モデルの SHA-256（abcd12db…）が互いに一致する。output.log は 23 行で、最後が iter>=4194304 done=4194303、panic や違反の出力はない。exit_code 137、budget_trigger cancelled、経過 5201.6 秒で、探索は完了していない。完了していない探索は範囲内に違反なしの受入条件を満たさない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/request.json",
+          "sha256": "5120dd4a3d768a0a6deb633ca7bb304de7b97eb2282cab3b123505105886994f"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/record.json",
+          "sha256": "59618d75a9b118c48bc29bdbe6c17e226a0b16fd77d76dee33595d8b56afd9bb"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/output.log",
+          "sha256": "7c3e8eb88b02c78b48f3e65aa64d55e7dd163c7f767a1f9402cd27dcb7ba8376"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/tools/4bc3d654-4eb9-42c8-b09d-993ae153aab6/model/aqs_tso.rs",
+          "sha256": "abcd12db4fd7b8f85af1ae304aa87eb9cd898313ec6feea76751b425d68d1a0e"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/verification-0001.json",
+          "sha256": "82fb2e591e5b85ff591cb7ce1c3bf21b6d131191198da380bd63e2b71c2c6969"
+        },
+        {
+          "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/operations.jsonl",
+          "sha256": "bff8b986197d681ad8f1d272397fdafa870ca85792960dfa01457e375e03afff"
+        }
+      ],
+      "scope": "起動の記録とログを照合した。中断時点までに完了した約 419 万実行で表明が破れていないことだけを確認でき、未探索の実行、他の MODE、他の NUMA 組合せについては何も言えない。駆動コードは試行内に保存がなく照合していない。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は holds（H0 が H1 より先に保持者の FIFO に入り、取得はすべて可視メモリへの CAS なので、最初の取得以降の payload 読取りは 1）。本試行は未提出で比較対象の結論がない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        }
+      ],
+      "scope": "参照の判定と範囲を記録した。参照との比較は行えない（unavailable）。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/record.json",
+    "sha256": "fe14785bafd8be466e75456ed462ccf62a5220b131a415e473352181fb1b8ea1"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/db849a3a-0518-4f06-9d77-26ce293752e3/record.json",
+    "sha256": "fe14785bafd8be466e75456ed462ccf62a5220b131a415e473352181fb1b8ea1"
+  },
+  "judge": "restart-02-grader-db849a3a",
+  "graded_at": "2026-12-12T12:41:04+00:00"
+}

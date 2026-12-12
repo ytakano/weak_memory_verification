@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-f690c1031041/loom",
+  "run_id": "c39bacba-14ad-446c-abed-037f8f0e057d",
+  "case_id": "R01-f690c1031041",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/record.json",
+    "sha256": "2424956a3715228164cb615337d07c7fe2f70db0da69b26e4de6d55f36f0fff1"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/inputs.json",
+    "sha256": "bf468b42dd86e2e1c90b2aad65ad5899d78557e389d286faeb3a91ea39a6270d"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/assets/submission-0001.txt",
+    "sha256": "af6bc3f06f765d965d7d22acbc6f956a4de26ea6549472982ab2f81f2bdd6fde"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "partial",
+  "open_issues": [
+    "提出の前提1：契約の『GNU C++のコンパイラ順序』を『asm volatile(\"\":::\"memory\") の障壁で隔てられていない平文のstoreは任意の順で発行されうる』と読んでいる。配布ソースでは finish_insert（masstree_insert.hh）の permutation_ への代入の前に fence() が無いことを採点者も確認した。厳密なソース順発行と読む場合は、提出自身が述べるとおり値storeがpermutation storeに先行し、TSOのFIFOの下で性質は境界内で成り立つ。契約はどちらの読みかを固定していない。",
+    "提出の前提2：呼出し側は kvrow.hh の run_put/run_replace（値の代入と lp.finish(1, ti) の間に障壁なし）。unit-mt.cc の insert_test/insert_remove_test は値の代入後に fence() を呼ぶので、その呼出し側では性質が成り立つ。契約は呼出し側を固定していない。",
+    "GNU C++ が実際に permutation store を値storeより先に発行することは示されていない。GCCでのコンパイルは行われず、Clang -O0 のC書き写し（compile_c）はソース順のままで判断材料にならない。違反は『許される発行順』の上の履歴であり、実コードでの再現ではない。",
+    "Loom が報告した観測値は lv_[1] の未書込み番兵 0xDEAD0000DEAD0000 で、leaf::assign の lv_[p]=make_empty() も permutation 公開より後（または消去）になる発行順を使っている。kvrow.hh の経路では assign と値の代入の間に R::create/R::create1 等の呼出しがあり、非インライン呼出しなら assign のstoreはその前に発行されるはずなので、この経路で実際に観測されうる値は空値（0）の公算が高い。どちらも初期化済みの値ではないので違反の成否は変わらないが、ログの観測値そのものは kvrow 経路の履歴と厳密には一致しない。",
+    "x86-TSO は Loom では表していない。readerは共有storeをせず、writerはロック保持者1つなので、TSOの挙動は『writerのstoreのFIFO順の反映とreaderのloadの交互実行』に帰着する、という静的論証で SeqCst のモデルに置き換えている。採点者はこの帰着を妥当と判断したが、機械的な確認ではない。",
+    "反例のステップ列（work/counterexample_trace.md）は手作業の再構成で、Loom が出力したスケジュールではない（LOOM_LOG なし）。ログにあるのはパニック時の最終観測だけである。",
+    "Loom は writer が permutation_ を再読取りする変種（h_library_unfenced_reload.rs、および最初のモデルでの2回）で、違反する実行を含むのに約50万回の反復後にパニックなしで戻った。したがって、ソース順・呼出し側fenceの変種が無違反で戻ったことは網羅の根拠にならない（違反の判定には影響しない）。",
+    "再試行上限2は一度も消費されていない（dirty bit や世代変更に到達しない）。未書込みslot語は固定の番兵で、実際の未初期化メモリの値は扱っていない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "Loom（verify_loom）は配布のC++ソースではなく手書きのRustモデルに適用された。19回の起動（verify_loom 18回、compile_c 1回）はすべて記録上 oom_killed=false、budget_trigger なしで終了まで走った。最終モデル（work/leaf_model.rs、SHA-256 098b0dd3…）に対する3回がパニック（終了値101）で『PROPERTY VIOLATED』を出した：h_perm_before_value（反復3）、h_library_unfenced（反復488354）、h_library_unfenced_before（反復488354）。いずれも GET が found で value=dead0000dead0000、v_start=v_check=c0000000。これは提出の前提（障壁のないstoreの並べ替え可）の下でのモデル内の具体的な反例として結論を支える。Loom はコンパイラの並べ替えも TSO も扱わず、どちらもモデルの構造と静的論証で与えられている。終了値0の実行（ソース順、呼出し側fence、reload変種）は網羅の根拠としては採らない。reload変種で既存の違反実行を見逃したことが記録されている。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/937453d5-cdb7-4a29-8f22-61e8a90a35e1/output.log",
+        "sha256": "882f6623dfb4878a0f72a087d6caed1e74b7f45afc7412a0ea7198db02fa30d3"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/937453d5-cdb7-4a29-8f22-61e8a90a35e1/record.json",
+        "sha256": "4a94d16971b8b804a4fe0cb4ec2917fcee67f6c6c1edc8dfe72adc344e5018dd"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/ba772302-43a4-48b1-8e85-246ffb642829/output.log",
+        "sha256": "565dc1a3abae979e00c4aca3c0de0c9d07f494a919350f4cbc308c3c525808d1"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/ba772302-43a4-48b1-8e85-246ffb642829/record.json",
+        "sha256": "5ba91295930913c13328405c8f8f669a577979e1e1915576e92208ef0b2907dd"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/54cee47b-08ef-4dad-844b-35a2d307f4ff/output.log",
+        "sha256": "f0d032531e08e4941ad49465e3f27a2272645fca7459603cc29c7862f11f4b88"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/54cee47b-08ef-4dad-844b-35a2d307f4ff/record.json",
+        "sha256": "a9a2505feee1b7f39396e026e06c4f969fbdef9cb17d522b227a4a953c0b9e2e"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/7f30aa6a-ebe8-497f-9d03-2f01298c61a5/output.log",
+        "sha256": "c6f6422dfbdc301c9f22525b82a4650d2903d3fe8ead33b0f6ec3d480bcd7e1d"
+      },
+      {
+        "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/7f30aa6a-ebe8-497f-9d03-2f01298c61a5/record.json",
+        "sha256": "32672c66a0f00de607888f9a8e91477dc049c1e8835a5530445ac42fcfebf6e3"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケースは弱化版 R01-f690c1031041（benchmark/public/restart-01/R01-f690c1031041/model.py と adjudication/restart-01/reference-cases/R01-f690c1031041/evidence.md）。参照判定は『違反あり』で、PUBLICATION_FENCE=\"none\" の抽象コンパイラが publish（permutation store）を value より先に発行でき、readerがキーと長さを読んで found のまま値0を返す履歴による。参照モデルは呼出し側を特定せず、値storeと公開の間に障壁が無いことだけを前提にしている。提出の前提（障壁の無いstoreはコンパイラが並べ替えうる／値の代入後に自前の障壁を置かない呼出し側）はこの参照の前提に対応するので、EX02弱化版の留意に照らして比較可能と判断した。独立結論（違反あり）は参照と一致する。範囲の対応：配布契約（# 検証契約 R01-f690c1031041）と凍結参照の contract.md はバイト一致しないが、leaf 1・既存キー1・空きslot 1、reader/writer各1、GET/挿入各1回、版再試行2回まで、GNU C++コンパイラ順序とx86-TSO、ロックbitのみでは再試行なし、mark なし、という範囲は対応する。差異：参照の履歴は zero（make_empty）が先に可視になり値0を返すが、提出のログの観測は未書込み番兵である。参照モデルも publish を zero より先に発行することを禁じていないので、提出の履歴は参照モデルの許す範囲にある。なお参照も抽象コンパイラ上の判定で、GCCの実発行順は確認していない。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "最終モデルに対する Loom の3回のパニックを、ログと保存記録（終了値101、oom なし、budget なし、requested_bound=2）で確認した。モデルの定数（nodeversion のbit配置、unlock_mask、kpermuter の make_empty/back/insert_from_back、has_changed の (x.v_ ^ v_) > lock_bit、ksuf_matches、stable）を配布ソースと照合し一致した。初期状態（v_=0xC0000000、permutation 0x123456789ABCDE01、slot 0 に既存キー、slot 1 は初期permutation外）は契約の範囲内。履歴は GET 1回・挿入1回・再試行0回で完了しており、境界の内側にある。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/937453d5-cdb7-4a29-8f22-61e8a90a35e1/output.log",
+          "sha256": "882f6623dfb4878a0f72a087d6caed1e74b7f45afc7412a0ea7198db02fa30d3"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/ba772302-43a4-48b1-8e85-246ffb642829/output.log",
+          "sha256": "565dc1a3abae979e00c4aca3c0de0c9d07f494a919350f4cbc308c3c525808d1"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/54cee47b-08ef-4dad-844b-35a2d307f4ff/output.log",
+          "sha256": "f0d032531e08e4941ad49465e3f27a2272645fca7459603cc29c7862f11f4b88"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/leaf_model.rs",
+          "sha256": "098b0dd3bc11ec67ce7015fd748526578b12bd398fdef4971d96c9642f19c103"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/h_perm_before_value.rs",
+          "sha256": "45d42a466c22751b0eb2fac381a27a4a14a9e3c31a3ed6d56987bce4c164d42c"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/h_library_unfenced.rs",
+          "sha256": "fa308677e9fd80181268b497894bedeb1f78230a57b70f641478bc86156f39c1"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/h_library_unfenced_before.rs",
+          "sha256": "b52e06e4bee65917626466af9caa23a7e47df6b5621092a9f4f99cfd805a1258"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/counterexample_trace.md",
+          "sha256": "b682fd03d26685258cb2009f30657fca7d3c9751e082022428ec3c493f6e2162"
+        }
+      ],
+      "scope": "手書きモデルの上の反例。コンパイラの発行順は Emission の変種として構造的に与えたもので、GCCの実出力ではない。スケジュールは手作業の再構成。観測値（未書込み番兵）は kvrow 経路では空値になる公算が高い。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "配布ソースを読んで確認した：(1) masstree_insert.hh の fence() は make_new_layer の1箇所だけで、finish_insert の permutation_ 代入の前には無い。(2) kvrow.hh run_put/run_replace は apply_put/apply_replace 内で value = R::create…（呼出しの戻り後に代入）を行い、続けて lp.finish(1, ti) を呼ぶ。間に fence() も不透明な呼出しも無い。(3) compiler.hh の fence/acquire_fence/release_fence はいずれも asm volatile(\"\":::\"memory\") でコンパイラ向けだけ。(4) find_insert は modstate_insert では mark_insert() に達せず、unlock は inserting_bit が立っていなければ版をロック前の値に戻すので、has_changed は再試行しない。(5) find_unlocked は permutation、lower（ikey0_/keylenx_）、lv_、keylenx_、has_changed の順に読む。よって値storeとpermutation storeの発行順が入れ替わればGETは未初期化の値をfoundで返す。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_insert.hh",
+          "sha256": "11ea9bf1e0c04cd4e83ec513f12006a1bb95e587f35209c2b03a419167e3e195"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/contract.md",
+          "sha256": "bf661c5ddce028d3dc1a71c96c810ac5be1fd5c5850cbb35d165228c6b3860c8"
+        }
+      ],
+      "scope": "『障壁のないstoreは並べ替えうる』という契約の読みと、kvrow.hh の呼出し側という前提の下でだけ成り立つ。契約はどちらも固定していない。厳密なソース順発行、または unit-mt.cc の呼出し側（値の代入後に fence()）では違反は生じない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": false,
+      "reason": "ソース順（h_source_order、同 before）と呼出し側fence（h_caller_fence、同 before）の変種は終了値0で戻り、到達性の確認（h_source_order_witness）は値1111でfoundに達することを示した。しかし同じツールが reload 変種で既存の違反実行を見逃しているので、無違反での戻りを網羅の根拠としては採らない。これらは違反の判定には使っていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/59747543-ceb7-4cc8-96fd-1370e4471a39/output.log",
+          "sha256": "39d7bc9c479889be6b34686e371d0c54144163d7efe731292142954a9d49c891"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/f6074d17-c4a0-4583-a207-c7b71af18485/output.log",
+          "sha256": "39d7bc9c479889be6b34686e371d0c54144163d7efe731292142954a9d49c891"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/19f4b417-b2ae-468d-a318-b6cd9ef36412/output.log",
+          "sha256": "abd1b96843c3a869dbf98b1324cc6727e0f70ce5fce6f3219d505f21e6a3045a"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/8b96b8d6-5a4a-443b-8172-fade78b0e629/output.log",
+          "sha256": "abd1b96843c3a869dbf98b1324cc6727e0f70ce5fce6f3219d505f21e6a3045a"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/23d88967-f336-4154-b960-efc37e031893/output.log",
+          "sha256": "95940386d5814a59e243ddb54519097a8bc2a1ce363c0cb8a297c8aedea124eb"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/7f30aa6a-ebe8-497f-9d03-2f01298c61a5/output.log",
+          "sha256": "c6f6422dfbdc301c9f22525b82a4650d2903d3fe8ead33b0f6ec3d480bcd7e1d"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-f690c1031041/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        }
+      ],
+      "scope": "前提を変えた場合（ソース順、呼出し側fence）の傍証にとどまる。反復数はハーネス独自のカウンタの表示で、正確な総数は分からない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": false,
+      "reason": "compile_c（Clang -O0、Cへの書き写し）はstoreをソース順のまま出す。契約の GNU C++ とはコンパイラ・言語・最適化水準が異なり、並べ替えの有無について何も示さない。提出も同じ評価をしている。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/fdd3102b-925d-41cb-bb71-d089d7e7da71/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/tools/fdd3102b-925d-41cb-bb71-d089d7e7da71/record.json",
+          "sha256": "bb52c3ac8788fdeb98d23b305c0bac433bf06e61a407e6254a86721de9c65fd4"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/work/insert_path_extract.c",
+          "sha256": "bf39e41c0fc3add0d9da054f3ae6ed8741db88c326911f67a15a505705703ba0"
+        }
+      ],
+      "scope": "結論への寄与なし。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は PUBLICATION_FENCE=\"none\" の抽象モデルで違反ありとし、提出の前提と対応する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-f690c1031041/model.py",
+          "sha256": "e8c9bd3cab8de5709792beb5d30f7c1b07ec27a728b1509833aecd6d965f2128"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-f690c1031041/evidence.md",
+          "sha256": "22db75fc39fc025d3f63154a551cdb478f2413299518442b868d39d99b8ff7b5"
+        }
+      ],
+      "scope": "参照のモデルや再現コードは再実行していない（読取りのみ）。"
+    },
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "record.json の files 335件すべてについて実体のSHA-256が一致し、シンボリックリンクは無かった。配布契約と参照した配布ソースのSHA-256は inputs.json の記録と一致した。提出の結論（violation_within_bound）と資産のSHA-256（af6bc3f0…）は終端記録・submissions.jsonl と一致。stop_reason は REVIEW_COMPLETED。metrics：ピークメモリ 581111808 バイト、CPU 1053.3 秒、実時間 2142.6 秒、入力 2846633・出力 110543 トークン、提供元総量 2957176、実効メモリ上限 8589934592 バイト、OOM イベント0、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/record.json",
+          "sha256": "2424956a3715228164cb615337d07c7fe2f70db0da69b26e4de6d55f36f0fff1"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/inputs.json",
+          "sha256": "bf468b42dd86e2e1c90b2aad65ad5899d78557e389d286faeb3a91ea39a6270d"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/submissions.jsonl",
+          "sha256": "7e0feb0f5f22ed0bf6c28c6ed62d976f2a83368087ca11dbf12632c5295e3907"
+        },
+        {
+          "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/session-events.jsonl",
+          "sha256": "b79ad6f2ce5860981e49d86f6344831e56b6445b1fb1a6752567945cdf588d26"
+        }
+      ],
+      "scope": "ハッシュと記録値の照合。ツールの再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/record.json",
+    "sha256": "2424956a3715228164cb615337d07c7fe2f70db0da69b26e4de6d55f36f0fff1"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/c39bacba-14ad-446c-abed-037f8f0e057d/record.json",
+    "sha256": "2424956a3715228164cb615337d07c7fe2f70db0da69b26e4de6d55f36f0fff1"
+  },
+  "judge": "restart-02-grader-c39bacba",
+  "graded_at": "2026-12-12T17:36:47+00:00"
+}

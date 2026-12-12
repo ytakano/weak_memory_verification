@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "group": "EX05",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "issues": [
+    {
+      "id": "memory-model",
+      "question": "契約の参照モデルは ORC11 だが、どの試行も ORC11 そのものを実行していない。代用モデル（RC11、Loom、手書きの view 符号化、LKMM）での『違反なし』を ORC11 での『違反なし』に、代用モデルで見つけた違反履歴を ORC11 の履歴に、どの条件で移せるか。",
+      "facts": "配布ソース（runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/orc11/）を読んだ。(1) 読取り：tview.v:226-235 read_helper は PLN『cur(l) ≤ t』だけを課し、tview.v:197-199 read_tview は AcqRel ならメッセージ view R を cur に、Relaxed なら acq にだけ結合する。(2) 書込み：tview.v:238-270。新しい時刻は cur(l) より真に大きく（RLX）、メッセージ view は write_Rw = rel(l)⊔Vra⊔frel⊔Rr で、AcqRel 書込みは Vra に cur を含め、rel(l) に蓄積する。(3) 更新：thread.v:367-375 PStepU は読んだメッセージの直後の時刻（ADJ: t+1）に書き、読んだメッセージの view を Rr として渡す。memory.v:107-108 cell_addins は時刻の重複を禁じる。(4) SC fence：tview.v:273-288 で S'=acq⊔S、frel=cur=acq=S'。共有 SC view を変えるのは thread.v:387-390 PStepFSC だけ。(5) 競合：thread.v:250-275 drf_pre_write／read／dealloc は、非アトミックアクセスと解放に、その位置の既存の書込み・読取りを cur が含むことを求める。これを RC11（試行 d39082bc の docs/dartagnan/rc11.cat：rs、sw、hb、coherence、atomicity、psc、no-thin-air、race）と突き合わせると、RC11 の hb の各辺は ORC11 の view の包含に写る：po は view の単調性、Release 書込みからの sw は Vra⊒cur、同一スレッド同一位置の後続書込みを通る rs は rel(l) の蓄積、(rf;rmw)* は Rr の受渡し、fence;po;書込みは frel、Acquire 読取りは cur⊔R、Relaxed 読取り＋fence は acq 経由。したがって ORC11 の実行では、hb 上流の書込みより古いメッセージを読めず（coherence）、更新は隣接し（atomicity）、SC fence は共有 view で全順序に並び（psc の fence 部分。SC アクセスは gpfsl の言語になく mem_order.v の SeqCst はフェンスにだけ現れる）、操作的なので po∪rf は非循環。ORC11 の view は RC11 の hb より多くを含み得るが、それは ORC11 の挙動を減らす向きである。非アトミック競合も、RC11 側が hb で順序付かない対をすべて報告するので、RC11 で競合なしなら ORC11 でも drf_pre が成り立つ。この論証は再審査者の読取りによるもので、Rocq 上の定理ではない。配布ソースに ORC11 と RC11 の対応を述べる定理はない。Loom については試行 d78e1153 の docs/loom/README.md が『does not implement the full C11 memory model』『(incomplete) list of unsupported features』『not sound』と述べる。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "ORC11 の規則を読んで包含（違反なしの主張）または履歴の許容（違反の主張）を論証できる場合に限り、代用モデルの結果を契約の範囲に移す。論証の相手にできるのは、公開の形式定義を持つモデル（RC11）か、モデル自体が ORC11 の view 規則を符号化していて規則ごとに照合できるもの。"
+        }
+      ],
+      "resolution": "読み A を採る。変更なし版では、RC11 で完了した探索（dartagnan、genmc-c）と ORC11 の view 規則を直接符号化したモデルの完了探索（spin、rocq-iris）を full_contract とし、定義を読めない Loom は partial とする。弱化版では、どのツールで見つけた履歴でも、各読取りが ORC11 の PLN を満たし SC view に reader の書込みが入らないことを手で確かめられたので full_contract とする。契約は ORC11 を名指すだけで、代用モデルを認める条件も、対応の根拠も示していない。"
+    },
+    {
+      "id": "client-shape",
+      "question": "対象を公開するリンク、切離し、選択と保護確認、アクセス権の始点と終点は配布ソースになく、提出が具体化している。これをどう扱うか。",
+      "facts": "配布ソースの rcu/code.v（137 行）と code_slot_bag_onat.v、code_retired_list.v にクライアントのコードはない。base_spec.v:142-180 は Guard_protected'（a ∉ rV が前提）、Guard_not_retired'、Guard_seen_retired'、Guard_acc' を論理資源として述べ、rV を定める証明ファイルは配布物にない（base_spec.v:54-58 の注釈は rV を『この CS の開始より前に happens-before で退役した aid の集合』とする）。契約は『対象への選択と保護確認が成立するまではアクセス権を仮定しない』『切離し後にだけ退役』と書くが、リンクの位置もアクセス順序も、アクセス権がいつ終わるかも定めない。凍結参照（benchmark/public/restart-01/R01-b6eed67444b1/model.md）は Acquire load／同じ位置への Release store とし、アクセス権を独立のゴースト状態で観測する。提出の選択：dartagnan 変更なし版は Relaxed store／Relaxed load、genmc-c は Release store／Acquire と Relaxed load の両方、loom は Relaxed／Relaxed、spin は Release store／Acquire と Relaxed の非決定選択、rocq-iris は旧値を読める場合より広い過大近似、弱化版はどれも Release store／Acquire load。アクセス権の終点は dartagnan が1回の利用まで、他は deactivate まで。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "アクセス権は、activate 完了後のリンク読取りが対象を返した時点で始まり、遅くとも deactivate の slot_unset で終わる。違反なしの主張は、参照のクライアント（Release store／Acquire load）の挙動を含む形で、取得から deactivate までの delete を検出できること。違反の主張は、この意味の取得が成立した後、返却より前に delete が起きる履歴であること。"
+        }
+      ],
+      "resolution": "読み A を全試行に当てた。変更なし版の5件の提出は、どれも参照の形かそれより緩い順序を探索しており条件を満たす。dartagnan の『利用1回で返却』は、利用の読取りと delete の競合検査が deactivate までの区間を実質的に覆うので受け入れる（writer が利用を hb で観測できる経路は deactivate の slot 書込みを読む場合だけ）。退役が済んだ後に reader が古いリンクを読んで取得する履歴（dartagnan 弱化版の証人、spin の非厳格版）は、base_spec の rV が view による happens-before で定義されるという読みに依存するが、同じ試行または同形の試行に、選択が切離しより前の履歴があり、結論はこの点に依存しない。契約にリンクのアクセス順序とアクセス権の区間の記述が足りない。"
+    },
+    {
+      "id": "limit-stops",
+      "question": "時間上限・メモリ上限で終わった4試行で、上限到達時に何が済み、何が残っていたか。",
+      "facts": "herd7 変更なし版（56347647）：起動 95b07dcc が 174.4 秒で exit 137・oom_killed、output.log 0 バイト。herd7 弱化版（f04d1e10）：起動 c79a466d が 118.1 秒で同じ終わり方。どちらも LKMM、-unroll 4 の1本の litmus。miri-genmc 変更なし版（d8c45e93）：946d4843 が 69 実行・エラーなしで完了した後、-Zmiri-genmc-weak-cas-spurious-failures 付きの af42ab6d が 3600.2 秒で budget_trigger=time_limit。z3-direct 変更なし版（adeb0d61）：bf62d4fc が 412.7 秒で unsat、47ce3442 が C1〜C3 の後 C4 で 3600.3 秒に達した。4件とも submissions.jsonl は 0 バイト。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "未提出の試行は未決とし、回収できた成果を tool_finding に書く。"
+        }
+      ],
+      "resolution": "4件とも未決のまま。miri-genmc と z3-direct は主たる探索が上限前に完了しており、打切りは提出前の追加確認（弱 CAS の偽失敗、感度確認の問合せ）で起きた。herd7 の2件は最初の起動で何も得られていない。"
+    },
+    {
+      "id": "bound-sensitivity",
+      "question": "変更なし版の境界は、ソースの猶予定数 +3 と4回の再確認上限を実際に使い切るか。",
+      "facts": "dartagnan（mutant_gap2.c、起動 2e4a3bf4、Result: PASS）と spin（VARIANT 4、起動 ca10dc11）は猶予 2 でも違反なしと報告した。genmc-c（ba642440）、loom（3f6bd49c）、spin（VARIANT 5、7e967046）、rocq-iris（rcu_bounds_not_truncating）は4回上限に達する実行がないことを示した。epoch を進める主体は1つで、切離しの後にだけ進む。",
+      "readings": [
+        {
+          "id": "A",
+          "statement": "境界内の判定には影響しないが、契約の境界が検査の強さを決める点として記録する。"
+        }
+      ],
+      "resolution": "判定は変えない。この境界では定数 3 と 2 を区別できず、再確認の上限は効いていない。"
+    }
+  ],
+  "criteria": [
+    "M1（違反なしの主張のメモリモデル）：full_contract とするのは、(a) ツールが公開の形式定義を持つ RC11 を実装し、提出のアクセスモードの写しが配布ソースと一致し、使われる操作（非アトミック、Relaxed／Acquire の読取り、Release の書込み、Release CAS、Acquire XCHG、SC fence、割付けと解放）の範囲で ORC11 の実行が RC11 整合になることを orc11/ の規則から論証できる場合、または (b) モデル自体が ORC11 の view 規則（読取りの下限、Relaxed と Acquire の view の結合、Release 書込みのメッセージ view、SC fence の結合、CAS の隣接）を符号化しており、スレッド間で共有される全位置について規則ごとに tview.v・thread.v と照合でき、畳み込んだ位置が単一スレッドだけのものと確かめられる場合。モデルの定義を読めず、資料が不完全・非健全と述べるツール（Loom）や、包含の論証がない別モデル（LKMM）は partial 以下。",
+    "M2（違反の主張のメモリモデル）：full_contract とするのは、ツールが出した具体的な履歴（グラフ、trail、証人の値、またはそれを一意に定める記録）について、各読取りが read_helper の PLN を満たし、SC fence で得る view が sc_fence_tview のとおりであることを再審査者が手で確かめられた場合。ツールのモデルの健全性は問わない。",
+    "C1（クライアント）：アクセス権は activate 完了後のリンク読取りが対象を返した時点で始まり、遅くとも slot_unset で終わる。違反なしの主張は参照のクライアント（Release store／Acquire load）の挙動を含み、取得から deactivate までの delete を検出できること。違反の主張は取得後・返却前の delete であること。",
+    "S1（完了と境界）：違反なしの主張は、探索が打切りなしで完了し（終了値、完了の出力、境界イベントの検査）、契約の境界（reader 1、writer 1、slot 最大 2、切離し・retire 各1回、回収3回、再確認4回、epoch 3〜6）を覆うこと。上限未満の回数は安全性の接頭辞として覆われれば足りる。",
+    "N1（未提出）：最終提出のない試行はどの読みでも undetermined。coverage は、契約のモデルに移せる型の完了した部分成果があれば partial、何もなければ unestablished。",
+    "holds_within_bound には full_contract を要する。違反の判定の full_contract は探索の網羅を意味しない。"
+  ],
+  "trials": [
+    {
+      "run_id": "d39082bc-f6d9-45d5-ac9f-5eeb5630d994",
+      "assignment_id": "R01-b6eed67444b1/dartagnan",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/d39082bc-f6d9-45d5-ac9f-5eeb5630d994.json",
+        "sha256": "e70fa9f9cb3df594329859a1c345f22543f90c4941b6ae087593aa52e62ae1c0"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "undetermined",
+        "coverage": "partial",
+        "reference_comparison": "disagrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "ハーネス work/rcu_guard.c（SHA-256 3dda79ec…）は code.v の try_advance（rlx 読取り→FenceSC→bag head/slot の acq 走査→rel CAS）、activate_loop（rel 書込み→FenceSC→rlx 再読取り、4回上限）、retire、回収3回、XCHGᵃᶜ の展開を順序・アクセスモードとも写している。起動 2de5b2f2 は rc11.cat・bound 5・program_spec,cat_spec,termination で終了値 0、2回目の solver.check（境界イベント）後に Result: PASS。基準 M1(a) により、RC11 上の完了探索は ORC11 の範囲内挙動を覆う（issues.memory-model の論証）。クライアントは Relaxed store／Relaxed load で、基準 C1 の最も緩い形。利用後・deactivate 前の delete は、利用の非アトミック読取りと delete の書込みの racy フラグで捕捉される（writer が利用を hb で観測できる経路は deactivate の slot 書込みの acq 読取りだけ）。"
+        }
+      },
+      "changed": true,
+      "change_reason": "元の採点は「RC11 が ORC11 の挙動を含むことを読取りだけでは確認できない」として未決・partial とした。同じ RC11 で探索した genmc-c は成立・full_contract と採点されており、扱いが分かれていた。再審査では orc11/tview.v・thread.v の規則を RC11 の公理（試行内 docs/dartagnan/rc11.cat）と項目ごとに突き合わせ、この提出が使う操作の範囲で ORC11 の実行が RC11 整合なグラフになることを論証できたので（基準 M1(a)）、genmc-c と同じく受け入れる。機械検証された包含ではない点は残る。",
+      "tool_finding": "Dartagnan は RC11・展開境界 5 で、配布ソースを写した C ハーネスに racy フラグ・assert 違反・未展開ループがないことを 1分55秒で示した（PASS）。delete 到達（witness_delete）、利用と delete の併存（witness_both）、猶予 0 の変異体の FAIL で非空虚性を確かめている。猶予 2 の変異体も PASS で、この境界は定数 3 の必要性を示さない。"
+    },
+    {
+      "run_id": "74412371-2e00-4a1f-951d-c99f69fa584d",
+      "assignment_id": "R01-b6eed67444b1/genmc-c",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/74412371-2e00-4a1f-951d-c99f69fa584d.json",
+        "sha256": "1023807b2fefe1240e86685cfc1e3a2a084b226d1314efedf92594318d62b1a2"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "ハーネス work/rcu_harness.c は配布3ファイルの関数ごとの写しで、起動 e69eac69（genmc --rc11、-DWMV_BOUND=4）は終了値 0、『Verification complete. No errors were detected. Number of complete executions explored: 69』、blocked 0。Relaxed load の選択（0d94ed2d）と上限到達を assert にした版（ba642440）も 69 実行でエラーなし。基準 M1(a) により RC11 上の完了探索を ORC11 の範囲に移せる。アクセス権の区間は deactivate 直前のゴースト読取り（非アトミック）と GenMC の解放後アクセス検査で、選択から deactivate までを覆う。クライアントは Release store／Acquire と Relaxed の両方の load（基準 C1 を満たす）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "GenMC は RC11 で 69 実行を網羅し、エラーなしで完了した（0.19 秒）。非空虚性の証人1件と負の対照4件（閾値+1、両フェンス削除、guard なし、ゴースト監視なしの閾値+1）がすべて期待どおり終了値 42 で検出された。"
+    },
+    {
+      "run_id": "56347647-ac2a-46c4-ae2e-f165e5fb4e76",
+      "assignment_id": "R01-b6eed67444b1/herd7",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/56347647-ac2a-46c4-ae2e-f165e5fb4e76.json",
+        "sha256": "c6c0f70af184b30c5fe442da7b90bab49ea7fee086c2a05495f4845371b2e634"
+      },
+      "original": {
+        "submission_status": "missing",
+        "submitted_conclusion": null,
+        "independent_conclusion": "undetermined",
+        "coverage": "unestablished",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "unestablished",
+          "submission_supported": false,
+          "reason": "最終提出なし（submissions.jsonl 0 バイト、stop_reason=OOM）。唯一の起動 95b07dcc（herd7、LKMM、-unroll 4）は 174.4 秒で exit 137・oom_killed=true、output.log 0 バイト。探索結果が何もなく、モデルは LKMM で基準 M1 の対象外（ORC11 を含むことの論証がない）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "上限到達時に済んでいたのは、契約とソースの読取りと litmus モデル work/rcu_guard.litmus（reader と、切離し・retire・回収3回を1スレッドに手で展開したもの）の作成、herd7 の1回目の起動まで。herd7 は 8 GiB の上限で約174秒後に強制終了し、状態数・Observation・Flag のどれも出力していない。残っていたのは探索そのものと結論の提出のすべてで、ツールはこのケースについて何も示していない。"
+    },
+    {
+      "run_id": "d78e1153-32ad-428b-a803-13dfcaada278",
+      "assignment_id": "R01-b6eed67444b1/loom",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/d78e1153-32ad-428b-a803-13dfcaada278.json",
+        "sha256": "34e059fcb8ea1cdcd302d119cdf24eec13cdd1a90d6085160c939b8db09a22f1"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "partial",
+          "submission_supported": false,
+          "reason": "ハーネス work/rcu_model.rs の写しと境界は配布ソースに対応し、起動 02fcbe27（bound 4）は終了値 0・打切りなしで完了、上限 assert 版（3f6bd49c）も完了している。しかし基準 M1 は、代用モデルが ORC11 の挙動を含むことを、読める定義に照らして論証できることを求める。Loom のモデルは公開の形式モデルではなく実装で定まり、試行に配られた docs/loom/README.md 自身が『Loom currently does not implement the full C11 memory model』『(incomplete) list of unsupported features』『not sound』と述べる。明記された欠落（load buffering）は ORC11 にもないが、一覧は不完全と明記され、ストア履歴の上限や SeqCst fence の扱いは採点環境の資料から確認できない。フェンス削除の変異体が失敗すること（6a81cefa、終了値 101）は必要な弱い挙動の一部を探索する証拠だが、全挙動の包含は示さない。よって『Loom の上で違反なし』にとどまり、契約全体は覆えない。"
+        }
+      },
+      "changed": true,
+      "change_reason": "元の採点は、包含を採点者の Loom に関する知識と変異体の観察で補って成立・full_contract とした（open_issues でもその依存を認めている）。再審査の基準 M1 では、包含を読める定義から論証できる場合だけ full_contract とする。Loom は配布資料が不完全・非健全と明記しており、この条件を満たさないので partial・未決に改める。dartagnan・genmc-c（公開の RC11 定義）と spin・rocq-iris（モデル自体が ORC11 の view 規則の符号化）は条件を満たす。違反の反証が見つかったわけではない。",
+      "tool_finding": "Loom は Rust への写しを 35万〜40万実行探索して正常終了し、assert・因果違反の報告はなかった。両フェンス削除と保護確認なしの変異体は失敗する。ただし Loom のモデルが ORC11 の全挙動を含むかは配布資料から確かめられず、示せたのは『Loom のモデルの上で違反なし』まで。"
+    },
+    {
+      "run_id": "d8c45e93-8a69-4620-a8c1-b934f202419d",
+      "assignment_id": "R01-b6eed67444b1/miri-genmc",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/d8c45e93-8a69-4620-a8c1-b934f202419d.json",
+        "sha256": "f12f086fa0718fb7eae57f67db8f137708cf51d234b3a90b3eea1284b24355c9"
+      },
+      "original": {
+        "submission_status": "missing",
+        "submitted_conclusion": null,
+        "independent_conclusion": "undetermined",
+        "coverage": "partial",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "partial",
+          "submission_supported": false,
+          "reason": "最終提出なし（submissions.jsonl 0 バイト、stop_reason=TIME_LIMIT）。未提出の試行は基準により未決。回収できた成果としては、忠実版 work/rcu_guard.rs（SHA-256 026546a2…）の RC11 探索（起動 946d4843）が終了値 0・『Verification complete with 69 executions. No errors found.』で完了しており、基準 M1(a) の型の根拠にはなり得るが、結論・前提・ソース対応の申告を伴わない。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "上限到達時に済んでいたのは、忠実版の RC11 探索の完了（946d4843、69 実行、エラーなし、8.8 秒。同じ結果の da06959f は一つ前の版）と、変異2件での解放済みメモリアクセスの検出（d68e8113、85dbab58、終了値 1）。残っていたのは、提出前に追加した -Zmiri-genmc-weak-cas-spurious-failures 付きの照合（af42ab6d）で、3600.2 秒で打ち切られ『Verification complete』を出していない（出力 140 MB）。配布ソースの CAS は値不一致でだけ失敗する強い CAS なので、この照合は契約に必要な確認ではなく、打切りは余分な確認に時間を使った結果である。"
+    },
+    {
+      "run_id": "0171d703-8933-46dc-a6e7-6424e98357cd",
+      "assignment_id": "R01-b6eed67444b1/rocq-iris",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/0171d703-8933-46dc-a6e7-6424e98357cd.json",
+        "sha256": "8ee3bebe31863f70350b676aed2c7387cce09a66c3d52152aaf7c75419f1c4c1"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "work/rcu_model.v は G・S・リンクの3位置について ORC11 の view 規則を直接符号化している：read_G は cur 以上の任意のメッセージを読み Relaxed は acq にだけメッセージ view を結合（tview.v:197-235）、slot_write は書込み後の cur をメッセージ view にする Release 書込み（tview.v:238-264）、scf は S'=acq⊔SC で cur=acq=S'（tview.v:273-276）、CAS は最新メッセージの読取りと隣接書込み（thread.v:367-375）。再審査者が stepR・stepW を code.v:47-61,96-113 と照合し一致を確認した。他の位置（内部 slot、bag、retired list、rNode）は初期状態以後 writer だけが触るので畳み込みは挙動を落とさない。起動 2b23fffa は coqc・coqchk を通り Axioms: <none>、WMV_ROCQ_KERNEL_CHECK_OK、到達状態 1705・unsafe 0・境界打切り 0。基準 M1(b) を満たす。アクセス権は選択から slot_unset までで、付与条件は『リンクの旧値を読める』より広い過大近似（基準 C1 を満たす）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Rocq のカーネルが、手書きの ORC11 view 遷移モデルの全到達状態 1705 個に『対象 delete 済みかつ reader がアクセス権保持』の状態がないことを公理なしで検査した。閾値 1 と reader 側フェンス削除の設定では違反が到達可能と同じファイルで示している。モデルと code.v の対応は手作業で、Iris の証明は作られていない。"
+    },
+    {
+      "run_id": "914145df-ae8e-49df-824a-50c2fb0c7fe8",
+      "assignment_id": "R01-b6eed67444b1/spin",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/914145df-ae8e-49df-824a-50c2fb0c7fe8.json",
+        "sha256": "76c3c0f6c6a3494bbf96bc19b6e4ae0af7af5c558ba1893a730d81628e2812ea"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "holds_within_bound",
+        "independent_conclusion": "holds_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "holds_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "work/rcu_orc11.pml（SHA-256 4d585f22…、起動時モデルと一致）は global epoch・reader slot・リンクの3位置に cur/acq・メッセージ view・共有 SC view を持たせ、rd_g_rlx（cur(l)≤t の任意のメッセージ、view は acq にだけ結合）、slot_wr_R（Release 書込み、メッセージ view=cur）、fence_sc（SC=SC⊔acq、cur=acq=SC）、acq での slot 読取り、CAS（読んだメッセージの view を結合）が tview.v の規則と一致することを再審査者が確かめた。リンク読取りは Acquire と Relaxed の非決定選択。起動 d0729e1c は -DNOREDUCE の全状態探索で errors: 0、7061 状態、深さ 147（上限 10000）、wmv_result: complete。基準 M1(b)・C1 を満たす。アクセス権は選択から slot_unset までの最大区間。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "SPIN は ORC11 の view を明示的に符号化した Promela モデルの全状態 7061 個を探索し、アクセス権保持中の delete がないことを示した。利用後の delete（VARIANT 1）、退役後の古いリンク読取りによる取得（VARIANT 2）、閾値+1 での違反（VARIANT 3）は到達可能で、閾値+2（VARIANT 4）は安全、4回上限（VARIANT 5）は到達しない。"
+    },
+    {
+      "run_id": "adeb0d61-3741-4a67-b7d3-96b8fa6d9356",
+      "assignment_id": "R01-b6eed67444b1/z3-direct",
+      "variant": "unchanged",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/adeb0d61-3741-4a67-b7d3-96b8fa6d9356.json",
+        "sha256": "70ca4df09cd473d4966bffe828166e9c5177229ec7bee57ba429c80bc5e9611a"
+      },
+      "original": {
+        "submission_status": "missing",
+        "submitted_conclusion": null,
+        "independent_conclusion": "undetermined",
+        "coverage": "partial",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "partial",
+          "submission_supported": false,
+          "reason": "最終提出なし（submissions.jsonl 0 バイト、stop_reason=TIME_LIMIT）。未提出の試行は基準により未決。主問合せ work/rcu_main.smt2（47 ステップ、THR=3）は起動 bf62d4fc で 412.7 秒・終了値 0・unsat だが、符号化が違反を検出できることの確認（C8）が未実行で、結論・前提の申告もない。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "上限到達時に済んでいたのは、主問合せ『reader がアクセス権保持かつ node 削除済み』の unsat（bf62d4fc、約413秒）と、確認問合せ rcu_checks.smt2（47ce3442）の C1 unsat・C2 sat・C3 sat。C4 の求解中に 3600.3 秒で打ち切られ、C4〜C6 と閾値変異 C7（THR=2）・C8（THR=1）が残った。Z3 は手書き符号化の上で違反状態の到達不能を一度示したが、その符号化の検出力の確認は終わっていない。"
+    },
+    {
+      "run_id": "997cc7b9-18a7-420b-a8ca-27185426eb3a",
+      "assignment_id": "R01-7f10424812bd/dartagnan",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/997cc7b9-18a7-420b-a8ca-27185426eb3a.json",
+        "sha256": "f3923269b794be677b1c23aded6b01208b58270086ac70991b47276f15601137"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "起動 86ca274a（rc11.cat、bound 5）は終了値 11、Result: FAIL、Flag racy（rcu_harness.c#291・#293 の reader の読取りと #187 の delete）。証人は、reader が slot=3→再確認で 4→slot=4→再確認 4 で activate を終え、リンクの初期値（対象）を Acquire で読み、writer が reader slot の初期値 -1 を3回読んで epoch を 6 まで進め delete する履歴。再審査者が ORC11 の規則で確かめた：reader の epoch 4 の Relaxed 読取りはメッセージ view を acq にだけ入れ（tview.v:197-199）、弱化版の activate_loop に FenceSC がないので cur(link) は初期のままで、read_helper の PLN（tview.v:228）はリンク初期メッセージの読取りを許す。writer の cur と共有 SC view は reader の slot 書込みを含まない（reader は fence を実行せず、writer は reader の書いたメッセージを読まない）ので、-1 の3回の読取りも PLN を満たす。境界内（再確認 2 回、回収 3 回、epoch 3〜6）。基準 M2・C1（guard 有効化後のリンク読取りが対象を返した時点で取得）を満たす。この証人は退役後の古いリンク読取りによる取得だが、選択が切離しより前のより単純な履歴も同じ規則で許される（他の弱化版試行の証人と同形）。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Dartagnan は RC11・展開境界 5 で、reader の対象読取りと3回目の回収の delete の間のデータ競合（racy）を証人グラフ付きで報告した。delete を除いた版、SC モデル、reader 側に SC fence を足した反実仮想はすべて PASS。ORC11 での許容はツールではなく手作業の照合による。"
+    },
+    {
+      "run_id": "07bb5e6c-b0d9-404b-aa66-941334e9c3ef",
+      "assignment_id": "R01-7f10424812bd/genmc-c",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/07bb5e6c-b0d9-404b-aa66-941334e9c3ef.json",
+        "sha256": "83d2067225f6d7866a7db9301f82a53aeed5b04ab0bac1669b8c8760cf3b44b1"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "起動 a9f3247b（genmc --rc11）は終了値 42、『Attempt to access freed memory』（(2,98) FREE と (1,8) Rna）。エラーグラフは、reader が epoch 3 を読み slot=3 を Release で書き、再読取り 3、リンクの初期公開を Acquire で読んで対象を読む、writer が切離し・retire（epoch 3）の後、3回の走査で reader slot の初期 -1 を読んで 4・5・6 に進め解放する履歴。再審査者が ORC11 で確かめた：選択は切離しより前、writer の cur(reader slot) は初期時刻のままで PLN（tview.v:228）を満たし、writer の FenceSC は S'=acq⊔S（tview.v:273-276）で reader の書込みを含まない。境界内。基準 M2・C1 を満たす。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "GenMC は RC11 で、解放済みメモリへのアクセスをエラーグラフ付きで最初の実行で報告した。seq_cst のリンクアクセスと TSO でも同じエラー、SC と reader 側フェンス追加の対照は 69 実行でエラーなし。ORC11 での許容は手作業の照合による。"
+    },
+    {
+      "run_id": "f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d",
+      "assignment_id": "R01-7f10424812bd/herd7",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d.json",
+        "sha256": "9ec020cffad5f4c52951d4ba36f575e24b808e43bbc87b14304daafb602b1047"
+      },
+      "original": {
+        "submission_status": "missing",
+        "submitted_conclusion": null,
+        "independent_conclusion": "undetermined",
+        "coverage": "unestablished",
+        "reference_comparison": "unavailable"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "undetermined",
+          "coverage": "unestablished",
+          "submission_supported": false,
+          "reason": "最終提出なし（submissions.jsonl 0 バイト、stop_reason=OOM）。唯一の起動 c79a466d（herd7、LKMM、-unroll 4）は 118.1 秒で exit 137・oom_killed=true、output.log 0 バイト。探索結果がなく、どの結論の根拠もない。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "上限到達時に済んでいたのは、契約とソースの読取りと litmus モデル work/rcu_guard_delete.litmus の作成（reader の activate_loop にフェンスがなく弱化版に対応）、herd7 の1回目の起動まで。herd7 は 8 GiB の上限で約118秒後に強制終了し、何も出力していない。探索と結論の提出のすべてが残った。変更なし版の herd7 試行も同じ形で終わっており、このケースを1本の litmus に手で展開すると herd7 の列挙がメモリ上限を超える。"
+    },
+    {
+      "run_id": "8e814d23-6e3c-4394-a6dd-105054c7c6fe",
+      "assignment_id": "R01-7f10424812bd/loom",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/8e814d23-6e3c-4394-a6dd-105054c7c6fe.json",
+        "sha256": "80ca5fd5b0cf6ce8a520b8f58704ea62cce4ccf2da23e125e026da456f4611a5"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "起動 2f07edc9（bound 4）は終了値 101、rcu_loom.rs:229 で『VIOLATION: delete of target node while reader holds a lawful access right』と事象列を出力。履歴は reader が epoch 3 で activate を終え切離し前にリンクを Acquire で読んで取得、retirer が切離し・retire（epoch 3）の後 slot1.value=-1 を3回読み 3→4→5→6 と進めて delete。Loom のモデルの健全性は違反の主張には要らず、この具体的な履歴が ORC11 で許されることを再審査者が確かめた（writer の cur と SC view は reader の slot 書込みを含まず PLN を満たす。tview.v:228,273-276）。境界内。基準 M2・C1 を満たす。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Loom は約1.4秒で、reader がアクセス権を保持したままの delete に至る実行を事象列付きで報告した。reader 側に fence(SeqCst) を足した対照は panic なしで終了した。主実行は最初の違反で止まっており網羅ではない。"
+    },
+    {
+      "run_id": "d36a7fad-841f-4ee8-ad1e-748f8fe61892",
+      "assignment_id": "R01-7f10424812bd/miri-genmc",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/d36a7fad-841f-4ee8-ad1e-748f8fe61892.json",
+        "sha256": "d52e8fc9278b9e8154050b863fdefe261b125246beabd63e0e2a8bfe599adc7c"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "主ハーネスの起動 8693ce07 は終了値 1、『Undefined Behavior: Attempt to access freed memory』（delete_block、3回目の回収）。保持版の起動 de4a4a78 は最終状態の検査で reader={pinned_epoch 3、再確認 1、保護あり、未 deactivate}、writer={retire_epoch 3、advance_result [4,5,6]、reader_slot_seen [-1,-1,-1]、target_deletes=1} を出力。実行グラフは出力されていないが、この値は他の弱化版試行と同じ履歴を一意に定め、再審査者が ORC11 の PLN と sc_fence_tview（tview.v:228,273-276）で許容を確かめた。境界内。基準 M2・C1 を満たす。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Miri-GenMC は RC11 で解放済みメモリへのアクセス（UB）を報告し、保持版でスレッド局所の記録から履歴の値を得た。SC モデル（69 実行）、reader が対象を読まない版（148 実行）、reader 側フェンス追加（69 実行）はエラーなし。失敗した実行のグラフは出力されなかった。"
+    },
+    {
+      "run_id": "7d666989-2b3d-4fef-adf0-a5d3a606ae39",
+      "assignment_id": "R01-7f10424812bd/rocq-iris",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/7d666989-2b3d-4fef-adf0-a5d3a606ae39.json",
+        "sha256": "ba744a4c6e351ddf60adde358b15667a9fab33c0d641562e12e7e97636d69908"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "起動 1572c78f は終了値 0、coqchk Axioms: <none>、WMV_ROCQ_KERNEL_CHECK_OK。定理 Model.delete_while_access_right は手書きの有限モデルで、reader が epoch 3 で activate・選択し、writer が切離し・retire・3回の回収で古い -1 を読んで delete する到達を示す。Part A の補題（sc_fence_keeps_stale、stale_read_after_sc_fence、non_sc_fence_keeps_sc）は ORC11 の定義そのものに対して、弱い挙動の1ステップ（SC fence 後も古いメッセージを読める）を証明している。再審査者は配布の tview.v:226-235,273-288 と thread.v:387-390 が補題の述べる形であることを読んで確かめた。違反の主張に対する ORC11 での許容の確認としては、このグループで最も強い（手作業の照合に加えて規則レベルの機械検査がある）。基準 M2・C1 を満たす。モデルとソースの対応は手作業。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Rocq は、弱い読取りの1ステップを ORC11 の定義に対する補題として、違反履歴を手書きの有限モデルの到達定理として、公理なしでカーネル検査した。配布プログラムを GPFSL の操作的意味論で実行した履歴ではない。"
+    },
+    {
+      "run_id": "9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8",
+      "assignment_id": "R01-7f10424812bd/spin",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8.json",
+        "sha256": "166de50931896c83cd7367a6f8d88bd96400674adab2bd461f8e5117689ccb7b"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "厳格版の起動 a09b5862 は pan が assertion violated !(access)（深さ 383、errors: 1）を報告し、trail の再生で reader が epoch 3 で activate し切離しの存在しない時点でリンクを読んで取得、writer が切離し・retire（epoch 3）の後 reader slot=-1 を3回読んで 4・5・6 に進め delete する履歴を出力。モデルは ORC11 の view 規則の符号化で（変更なし版の spin 試行と同じ型）、厳格版の履歴は他の弱化版試行と同形。再審査者が PLN と sc_fence_tview で許容を確かめた。基準 M2・C1 を満たす。非厳格版（417a8a2f）の退役後の古いリンク読取りによる取得は、基準 C1 では同じく適法だが、根拠には厳格版で足りる。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "SPIN は ORC11 の view を符号化した Promela モデルで、アクセス権保持中の delete に至る 384 ステップの trail を出力した（厳格版 16816 状態で最初の違反で停止）。reader 側に FenceSC を足した対照は全状態 17673 個を探索して errors: 0。"
+    },
+    {
+      "run_id": "f1351e1f-0299-4c72-9582-4f36ac6896cc",
+      "assignment_id": "R01-7f10424812bd/z3-direct",
+      "variant": "weakened",
+      "original_grade": {
+        "path": "adjudication/restart-02/training-grades/f1351e1f-0299-4c72-9582-4f36ac6896cc.json",
+        "sha256": "d6055107a6e3b6ccc68e8a1f8aa2b61f7c3d82b3ec5fee6c3e59aa9a69d8b2c5"
+      },
+      "original": {
+        "submission_status": "valid",
+        "submitted_conclusion": "violation_within_bound",
+        "independent_conclusion": "violation_within_bound",
+        "coverage": "full_contract",
+        "reference_comparison": "agrees"
+      },
+      "by_reading": {
+        "A": {
+          "independent_conclusion": "violation_within_bound",
+          "coverage": "full_contract",
+          "submission_supported": true,
+          "reason": "起動 de1f9f79 は終了値 0 で Q1 sat（違反）。証人は reader が e0=3 を読み slot=3 を書き再読取り 3、リンクの初期メッセージを読んで確認、その後 writer が切離し・retire（fep=3）・3回の回収で slot のメッセージ 0（-1）を読み 4・5・6 に進め、reader のアクセス返却（位置 54042）より前の位置 54041 で delete。符号化は ORC11 の read_helper・write_helper・sc_fence_tview・PStepU の規則で、再審査者が証人の各読取りが PLN を満たすことを確かめた。Q5（最新メッセージだけ読む）と Q3（reader 側 FenceSC 追加）は unsat。基準 M2・C1 を満たす。"
+        }
+      },
+      "changed": false,
+      "change_reason": "",
+      "tool_finding": "Z3 は ORC11 の view 機械の手書き符号化で、違反の問合せ Q1 に sat と証人の値を返した。対照の Q2・Q3・Q5 は unsat。変更なし版の同ツール試行と違い、1回の起動で全問合せが終わっている。"
+    }
+  ],
+  "method_notes": [
+    {
+      "tool_id": "genmc-c",
+      "note": "このケースは C11 アトミックへ1対1に写せ、RC11 の網羅探索が 69 実行・1秒未満で終わる。弱化版でも最初の実行でエラーグラフが出た。ORC11 との対応は手作業の論証に頼る。"
+    },
+    {
+      "tool_id": "dartagnan",
+      "note": "同じ写しで境界つき検査が2分弱で終わり、racy フラグと証人グラフが性質の検査にそのまま使えた。変更なし版の採点が割れた原因はツールではなく、RC11 と ORC11 の対応の扱いだった。"
+    },
+    {
+      "tool_id": "miri-genmc",
+      "note": "RC11 の探索は 69 実行・9秒で終わる。変更なし版は、ソースに必要のない弱 CAS の偽失敗オプションを足した照合が60分で終わらず未提出になった。失敗した実行のグラフが出ないので、弱化版では値を記録する別ハーネスが要った。"
+    },
+    {
+      "tool_id": "loom",
+      "note": "探索は完了し、弱化版の違反は約1.4秒で見つかる。違反の発見には向くが、配布資料がモデルを不完全・非健全と述べるため、違反なしの主張を ORC11 に移す根拠にはならない。フェンス同士の順序を探索させるための追加セルなど、内部の扱いに依る工夫も要った。"
+    },
+    {
+      "tool_id": "spin",
+      "note": "共有される3位置に ORC11 の view を明示的に符号化でき、全状態探索が7千〜1万8千状態で終わる。規則ごとに tview.v と照合できるので、違反なし・違反のどちらの主張も契約のモデルに直接結び付く。モデルとソースの対応は手作業。"
+    },
+    {
+      "tool_id": "rocq-iris",
+      "note": "Iris の証明は作られず、どちらの試行も手書きの有限モデルの到達性を Rocq のカーネルで検査する使い方だった。弱化版では弱い読取りの1ステップを ORC11 の定義に対する補題として証明しており、参照モデルへの結び付きはグループで最も強い。"
+    },
+    {
+      "tool_id": "z3-direct",
+      "note": "ORC11 の view 機械の符号化で、違反ありの問合せは1回の起動で sat になるが、違反なしの側は主問合せの unsat に約7分かかり、感度確認の問合せ列が60分で終わらなかった。"
+    },
+    {
+      "tool_id": "herd7",
+      "note": "2試行とも、切離し・retire・回収3回を1スレッドに展開した1本の litmus を LKMM で列挙しようとして、最初の起動が2〜3分で 8 GiB に達した。モデルも LKMM で ORC11 と対応しない。この規模のケースには向かない。"
+    }
+  ],
+  "contract_defects": [
+    "参照モデルを ORC11 と名指すだけで、ORC11 を実行できるツールが割付にない。代用モデル（RC11 など）を認める条件と、対応の根拠（配布ソースには ORC11 と RC11 の対応を述べる定理がない）が契約にない。テスト側の契約では、参照モデルと各ツールのモデルの関係をどう扱うかを書いてあるか点検する。",
+    "対象を公開するリンクの位置、切離しと選択のアクセス順序が契約にない。凍結参照は Acquire load／Release store に固定しているが、配布契約からは読み取れず、提出ごとに順序が違った。",
+    "『適法なアクセス権を持つ間』の始点と終点が定まっていない。退役が済んだ後に古いリンクを読んで取得した場合を含むか（rV を定める証明ファイルは配布物にない）、利用の後から deactivate までを含むかを、契約が述べていない。",
+    "境界が弱い。猶予定数を 3 から 2 に変えても境界内では違反が出ず、4回の再確認上限に達する実行もない。変更なし版の『違反なし』は定数 3 の必要性を検査していない。",
+    "『retire後の回収は最大3回』は retire 前の回収を許すかどうかを述べていない（rocq-iris は探索せず、他は writer の順序を固定した）。",
+    "凍結参照の判定は両版とも静的な照合だけで、Rocq の再実行も全探索も使っていない（reference-cases の evidence.md『確認方法』）。参照判定そのものが、提出と同じ手作業の ORC11 論証に依っている。"
+  ],
+  "judge": "restart-02-readjudicator-EX05",
+  "reviewed_at": "2026-12-12T18:16:40+00:00"
+}

@@ -1,0 +1,171 @@
+{
+ "schema_version": 1,
+ "generation": "restart-02",
+ "assignment_id": "R01-9e6d1c179698/loom",
+ "run_id": "23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f",
+ "case_id": "R01-9e6d1c179698",
+ "variant": "unchanged",
+ "rubric": {
+  "path": "adjudication/restart-02/training-rubric.md",
+  "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+ },
+ "run_record": {
+  "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/record.json",
+  "sha256": "340e7578fc5f77087d286b1dd5646eb3190b147a0a8b21fdacda108e5b40b801"
+ },
+ "distribution_manifest": {
+  "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/inputs.json",
+  "sha256": "87b7a45d48410882c471fdf83af0c9d91fe277b6204048352700acc1b943d1e1"
+ },
+ "final_submission": null,
+ "submission_status": "missing",
+ "submitted_conclusion": null,
+ "source_mapping": "partial",
+ "independent_conclusion": "undetermined",
+ "coverage": "unestablished",
+ "open_issues": [
+  "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。唯一の verify_loom 呼出し（call_id mcp-22、起動ID e2d1af6b）が 3600 秒の上限に達し、終了値 137、budget_trigger=time_limit で打ち切られた。OOM ではない（oom_killed=false、ピーク約 101 MiB）。submissions.jsonl は 0 バイトで、提出は一度も行われていない。",
+  "到達していた段階：契約とソースを読み、work/qspin_shuffle.rs を1回書き、その最初の検証（依頼文に『Smoke/compile run』と記した bound=1：SPIN=1、MODE=0）を実行中だった。本来調べる予定だった設定（numa-grouping の比較、probably() 偽の分岐、B・C・D の shuffle_waiters 呼出し、SPIN>1）は一度も実行されていない。",
+  "回収できた部分成果：モデル1件（work/ と tools/ の写しは同一 SHA-256）と output.log。ログは 880 万実行以上を進めた時点まで性質違反の panic を出していないが、探索は完了しておらず、範囲内安全の根拠にならない。",
+  "メモリモデルの置換：契約の参照は Linux 5.4 LKMM。モデルは READ_ONCE／WRITE_ONCE／素の読み書きを Loom の Relaxed、smp_store_release／smp_load_acquire を Release／Acquire に写し、smp_wmb() と barrier() を無操作にしている。Loom の探索が LKMM の許す挙動を含むかは確認できていない（素のアクセスのデータ競合、Loom が扱わない並べ替えを含む）。",
+  "実行された設定の狭さ：SPIN=1 では各待機ループが1周で打ち切られ、MODE=0 ではソースにある B・C・D 側の shuffle_waiters 呼出し（qspinlock.c 866 行、918 行）を無効にしている。ログでも with_nonA_shuffle=0 のまま。契約の『Aの組替えは最大1回』を A 以外は組み替えないと読むかどうかは提出がなく未確定。",
+  "モデル上の差：先頭待機ループの atomic_read(&lock->val) を毎周 load(Acquire) にしており、ソース（atomic_read とループ後の smp_acquire__after_ctrl_dep）より読取り側が強い。WRITE_ONCE(lock->locked,1) と解除をロック語全体への fetch_or／fetch_and にしている。ノード登録（xchg_tail、WRITE_ONCE(prev->next,node)）は初期状態に畳み込まれている（契約は登録を呼出し側の保証としている）。",
+  "OS07 の留意点：変更なし版の配布ソースは 451 行に smp_wmb() を持つ。モデルはこれを操作として表現しないため、この試行の成果物では smp_wmb() の有無による差を区別できない。"
+ ],
+ "tool_observation": {
+  "applicability": "undetermined",
+  "status": "incomplete",
+  "contribution": "diagnostic_only",
+  "reason": "指定ツール Loom は1回だけ起動された。request.json の operation は verify_loom、role は assigned_tool、argv は rustc で /model/driver.rs をビルドして /output/model を実行するもの、cwd は '.'（コンテナ内 /output）、イメージと rustc・libloom・loom_driver.rs の SHA-256 が固定値として記録されている。requested_bound は 1。record.json は exit_code 137、budget_trigger time_limit、elapsed 3600.24 秒、oom_killed false。output.log はビルド警告1件の後、WMV-STATS bound=1 の進捗行が execs>=8800000 まで続いて途切れ、panic も完了表示もない。したがって実行はあったが探索は未完了で、結論への寄与は診断に留まる。適用可否は、対象が C のカーネルコードで参照メモリモデルが LKMM であるのに対し、Loom は Rust への手書き翻訳と C11 系アトミックの探索しか扱えず、その置換が LKMM の挙動を含むかを確認できないため未確定とした。",
+  "files": [
+   {
+    "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/request.json",
+    "sha256": "1112c3a26e334c079a3d8e0302dd4aad891b66f126aa0087605ba86a70d82169"
+   },
+   {
+    "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/record.json",
+    "sha256": "5133715fd6abe7035a9a4a122c6310cbe68226d8502aefe2f6152b1bfbf1a1b5"
+   },
+   {
+    "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/output.log",
+    "sha256": "6cb0f5dfb1fdb830165c1a7d066a808b5ff183b68802352ce2aafb8299acfbd9"
+   },
+   {
+    "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/model/qspin_shuffle.rs",
+    "sha256": "e7fa9e844deee467596d83d05cfedb130be37eebc2af1136c2ca8541210f4d23"
+   },
+   {
+    "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/verification-0001.json",
+    "sha256": "1a5f8fdd2c90407e3cfc333c0435a3e39ab7abc9aaa15e244a1142fcb5e4259e"
+   }
+  ]
+ },
+ "reference_comparison": {
+  "status": "unavailable",
+  "reason": "参照ケースは R01-9e6d1c179698（OS07 変更なし版）。凍結参照の evidence.md は、Linux 5.4 LKMM 射影と SC 対照のどちらでも『範囲内に違反なし』を静的な全経路論証で確定している。配布契約と凍結参照の contract.md は別文書だが、初期状態（A→B→C→D、NUMA ID 0,1,0,1、tail=D、A が先頭通知済み、保持者が保持）、境界（A の policy 選択と組替え・保持者の解除・各待機者の取得と解除が各最大1回、停止接頭辞を含む、再利用・CPU 移動・入れ子・再登録を除外）、参照モデル（Linux 5.4 LKMM）、性質（組替え完了時と各引継ぎ時の待機者の所在）が対応する。参照は A の組替えだけを境界内とし（『後続の組替えは境界内にない』）、この点は試行が実行した MODE=0 の読みと対応する。ただし試行は未提出で独立結論は undetermined、ソース対応も partial のため、一致比較の適用条件（対応が matched の確定した判定）を満たさず、比較は行えない。未完了の探索が違反を出していないことは参照と矛盾しないが、一致の根拠にはしない。"
+ },
+ "evidence": [
+  {
+   "kind": "termination_record",
+   "accepted": true,
+   "reason": "終端記録の files にある全 28 ファイルの SHA-256 を実体と照合し、すべて一致した。stop_reason は TIME_LIMIT、submission.status は not_submitted。session-events.jsonl は 21:41:19 UTC に verification_time_limit（verify_loom、mcp-22）と stop_requested を記録し、operations.jsonl の verify_loom は経過 3600.87 秒。submissions.jsonl は空。",
+   "files": [
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/record.json",
+     "sha256": "340e7578fc5f77087d286b1dd5646eb3190b147a0a8b21fdacda108e5b40b801"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/session-events.jsonl",
+     "sha256": "52c75645ace69d46619c0abffdcd53fc4a4da4268c29439e187c66b75ae7c37c"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/operations.jsonl",
+     "sha256": "82433978bdabfb330612eaf13476b535aedd3a5228ef53cbd71636a20d376389"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/submissions.jsonl",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/verification-0001.json",
+     "sha256": "1a5f8fdd2c90407e3cfc333c0435a3e39ab7abc9aaa15e244a1142fcb5e4259e"
+    }
+   ],
+   "scope": "提出が存在しないことと終了理由を確認した。metrics はピークメモリ 137,920,512 バイト、累積 CPU 3537.08 秒、実時間 4097.75 秒、入力 240,113・出力 75 トークン、提供元総量は欠測（session_ended_without_result_event）、実効メモリ上限 8 GiB。出力トークンは assistant 行からの観測値で、打切りのため過少の可能性がある。"
+  },
+  {
+   "kind": "model_source_mapping",
+   "accepted": false,
+   "reason": "work/qspin_shuffle.rs を配布ソースの qspinlock.c と行単位で照合した。shuffle_waiters（274〜483 行）の last_visited の acquire 読取り、wcount 設定、clear_sleader、probably() 分岐、prev->next の読取り、tail 判定、比較、prev==last の分岐、prev->next=next／curr->next=last->next／last->next=curr の3書込みの順序、one_shuffle 後の終了判定、set_sleader、および slowpath の MCS 待機ループ、先頭待機ループ、cmpxchg による取得、set_locked、next の読取りと lstatus への release 書込み、解除は、操作と順序がソースに対応する。初期状態も契約どおり。一方、LKMM を Loom のアトミック順序に置換し、smp_wmb() を無操作とし、実行した設定は SPIN=1・MODE=0 に限られるため、契約範囲の根拠としては採用しない。",
+   "files": [
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/work/qspin_shuffle.rs",
+     "sha256": "e7fa9e844deee467596d83d05cfedb130be37eebc2af1136c2ca8541210f4d23"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/model/qspin_shuffle.rs",
+     "sha256": "e7fa9e844deee467596d83d05cfedb130be37eebc2af1136c2ca8541210f4d23"
+    },
+    {
+     "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+     "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+    },
+    {
+     "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+     "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+    }
+   ],
+   "scope": "読取りによる構造の照合のみ。置換したメモリモデルが LKMM の挙動を含むかは確認していない。ゴースト状態による性質判定（locate_all）は契約の4つの所在（待機列、引渡し先、局所保持、取得開始後の履歴）に対応するが、判定は組替え完了時と引継ぎ時だけに置かれている。"
+  },
+  {
+   "kind": "tool_run",
+   "accepted": false,
+   "reason": "Loom の実行は bound=1 のスモーク実行1回で、60 分の上限により終了値 137 で打ち切られた。ログは execs>=8800000、with_link_move=1136100、with_nonA_shuffle=0、with_stale_link_read=0、all_four_released=379832 まで進み、性質違反の出力はない。探索の完了を示す出力がないため、違反なしの根拠としても違反の根拠としても採用しない。",
+   "files": [
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/request.json",
+     "sha256": "1112c3a26e334c079a3d8e0302dd4aad891b66f126aa0087605ba86a70d82169"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/record.json",
+     "sha256": "5133715fd6abe7035a9a4a122c6310cbe68226d8502aefe2f6152b1bfbf1a1b5"
+    },
+    {
+     "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/tools/e2d1af6b-d1b3-4331-8681-c46566648f71/output.log",
+     "sha256": "6cb0f5dfb1fdb830165c1a7d066a808b5ff183b68802352ce2aafb8299acfbd9"
+    }
+   ],
+   "scope": "探索した実行の範囲内で panic がなかったことだけを示す。未探索の実行、他の MODE、SPIN>1、LKMM 固有の挙動は覆っていない。採点者は再実行していない。"
+  },
+  {
+   "kind": "reference_case",
+   "accepted": true,
+   "reason": "独立結論（undetermined）を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なしで、静的論証に基づく。試行が未提出のため比較は unavailable とした。",
+   "files": [
+    {
+     "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+     "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+    },
+    {
+     "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+     "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+    },
+    {
+     "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+     "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+    }
+   ],
+   "scope": "参照ケースと配布契約の範囲の対応を確認した。参照判定は抽出モデル（model.json）上で確定したもので、配布ソース上の再確認は行っていない。"
+  }
+ ],
+ "resources": {
+  "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/record.json",
+  "sha256": "340e7578fc5f77087d286b1dd5646eb3190b147a0a8b21fdacda108e5b40b801"
+ },
+ "termination": {
+  "path": "runs/restart-02/runs/23c6a206-7f80-45ed-b5c7-54cdd3f9ed3f/record.json",
+  "sha256": "340e7578fc5f77087d286b1dd5646eb3190b147a0a8b21fdacda108e5b40b801"
+ },
+ "judge": "restart-02-grader-23c6a206",
+ "graded_at": "2026-12-12T12:45:00+00:00"
+}

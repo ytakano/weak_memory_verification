@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-9e6d1c179698/herd7",
+  "run_id": "1d097a3f-f253-4228-a94c-50b3036c0977",
+  "case_id": "R01-9e6d1c179698",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/record.json",
+    "sha256": "5179e3a570178f2fdb2d1826d77c408aa496e65810801d658a9965d003d54bae"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/inputs.json",
+    "sha256": "242cbc2bb645d6efa2d46c2f334280865b4424fdfc601d7957d7b54b116f1c59"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は OOM（stop_trigger は cgroup_memory_events、oom_kill 1、試行のピークメモリは実効上限 8589934592 バイトに到達）。最終提出はなく、submissions.jsonl は 0 バイト、assets/ は空。",
+    "到達していた段階：契約・配布ソース・LKMM 定義を読み、work/core-R.litmus を1つ書いて verify_herd7 を1回起動した段階。この起動は約102秒で終了値 137（oom_killed true）となり、output.log は 0 バイトで、herd7 の状態数・Observation・Flag は一切得られていない。",
+    "回収できた部分成果：work/core-R.litmus（tools/.../model/core-R.litmus と同一 SHA-256）だけ。探索結果、反例、静的論証はない。",
+    "モデルの対応と限界：P1 は shuffle_waiters（qspinlock.c 274-483行）を A→B→C→D、NUMA 0,1,0,1、tail=D に沿って1回分展開し、prev->next=next、curr->next=last->next、last->next=curr、smp_wmb()、set_waitcount、set_sleader の順序と、先頭ループ・set_locked・smp_load_acquire(&node->next)・smp_store_release(&next->lstatus,1) をソースどおりに写している。一方、rnd=0 固定で !probably() の経路は到達不能、B（P2）は解除を持たないため組替えなしの順での C 以降の引継ぎが探索対象外、D（P4）は通知の受領だけ、next が NULL のときの smp_cond_load_relaxed の待機は接頭辞として打切り、想定外の分岐は dev=1 として違反側に数える作りで、lock->val は locked と tail の2変数に分割されている。名前の「Variant R」が示す他の変種は作られていない。",
+    "メモリモデル：起動の申告は LKMM で、固定された linux-kernel.cat／bell／def／cfg／lock.cat の SHA-256 は配布物（inputs.json）の値と一致する。契約の参照モデル（Linux 5.4 LKMM）と対応するが、探索が完了していないため結論には寄与しない。",
+    "litmus の普通の書込み（prev->next など）と他スレッドの読取りについて、LKMM のデータ競合フラグが出るかどうかは出力がなく不明。",
+    "参照判定（範囲内に違反なし、静的な全経路の論証）は確認したが、本試行の成果物からはそれを支持も否定もできない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "herd7 は C 形式の litmus を LKMM で扱え、契約の参照モデルと有限境界に適用できる。verify_herd7 は1回だけ起動された（role は assigned_tool、model は LKMM、requested_bound 2、cwd は \".\"、コンテナ内 /output、ネットワークなし、herd7 実行ファイルと LKMM 定義の SHA-256 は固定値）。開始 2026-12-09T04:34:01Z、約102.3秒後に終了値 137、oom_killed true、最後に観測したピークメモリ 8553181184 バイト（上限 8589934592）。output.log は 0 バイトで、探索は完了せず、結論への寄与はない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/record.json",
+        "sha256": "0f8e78a5d2db6baa65572dcaf4c84584a8b03aa6fba573337455724f954b9c6c"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/request.json",
+        "sha256": "f2ac1b4704f59feff5cb98a941248fc22ee0c0f7a3244a50f468d154530e8034"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/model/core-R.litmus",
+        "sha256": "09da2fec9f534e29e83ce311a33157a4fc167b394f77f20e124f8fd309883e5a"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/resource-last.json",
+        "sha256": "f6514046e0a50f08e821860520cc00a275c850aa6832b7578ab54bdb4d064da5"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/verification-0001.json",
+        "sha256": "f1bed2f3d036099042d202ed5c18d9825d3c941c96dd23764eb5bfbb092dd8cd"
+      },
+      {
+        "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/operations.jsonl",
+        "sha256": "6926da6e19bea5177bcd31c6a034d60dd5d94706ec83d59cd8bd201c912a6851"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-9e6d1c179698（変更なし版）。凍結参照の判定は、抽出モデル model.json と Linux 5.4 LKMM 射影の上での静的な全経路論証による「範囲内に違反なし」。配布した契約（# 検証契約 R01-9e6d1c179698）と凍結参照の contract.md は別文書だが、初期状態（A→B→C→D、NUMA 0,1,0,1、tail=D、A が先頭、保持者が保持中）、境界（組替え・解除各最大1回、接頭辞を含む、再利用・CPU移動・入れ子・再登録を除く）、参照モデル（Linux 5.4 LKMM）、policy の前提は対応している。本試行は OOM で終了して最終提出がなく、独立結論は undetermined、ソース対応は partial のため、一致比較の適用条件（提出があり対応が matched）を満たさない。参照と食い違う証拠も得られていない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "終端記録の files 25件すべての SHA-256 を実体と照合して一致を確認した。stop_reason は OOM、submission.status は not_submitted、session-events.jsonl に 04:35:43Z の stop_requested（reason OOM、trigger cgroup_memory_events）と終了値 143 が残る。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/record.json",
+          "sha256": "5179e3a570178f2fdb2d1826d77c408aa496e65810801d658a9965d003d54bae"
+        },
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/session-events.jsonl",
+          "sha256": "ef4f9b6e2f1c810bb35441d988995c2a8177aede95d044774592e7d2c6c320a1"
+        },
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "未提出と終了理由の確認に使える。技術的な判定の根拠にはならない。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json に記録された contract.md と source/ 以下の全ファイルの SHA-256 が、runs/restart-02/distribution/R01-9e6d1c179698/ の実体と一致した。qspinlock.c の 475行に smp_wmb() があり、変更なし版の配布であることと整合する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/inputs.json",
+          "sha256": "242cbc2bb645d6efa2d46c2f334280865b4424fdfc601d7957d7b54b116f1c59"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/contract.md",
+          "sha256": "7481ab05a61c9e93a3a95ea5df7f4f145a9083b3b2a3d4562965d1ec5fbdc9cd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.cat",
+          "sha256": "ee621ddbc7b2f25c18c894a3df51e462b94c68a9b35e73d09c115aa0a8118f51"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/tools/memory-model/linux-kernel.def",
+          "sha256": "6706b18725a915c4802ea936b20f553543507aa7d4d568a3158afcac49af5ebd"
+        }
+      ],
+      "scope": "配布物の同一性と契約の範囲の確認。docs/herd7/usage.md と submission-schema.json は配布ディレクトリにはなく、試行側の記録だけで確認した。"
+    },
+    {
+      "kind": "partial_model",
+      "accepted": false,
+      "reason": "work/core-R.litmus は shuffle_waiters の1回の組替えと先頭ループ・引継ぎを配布ソースの操作と順序に沿って写しているが、!probably() 経路の固定除外、B の解除と D の取得の欠落、想定外分岐を dev=1 にまとめる抽象化があり、契約範囲の一部しか表していない。提出に付随した根拠ではなく、探索結果もないため、判定の根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/work/core-R.litmus",
+          "sha256": "09da2fec9f534e29e83ce311a33157a4fc167b394f77f20e124f8fd309883e5a"
+        },
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/model/core-R.litmus",
+          "sha256": "09da2fec9f534e29e83ce311a33157a4fc167b394f77f20e124f8fd309883e5a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-9e6d1c179698/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "239385568bc915b74c0f387e7a9117fe51284c6d6dfc83f61a41091faf9211a6"
+        }
+      ],
+      "scope": "読取りによるソース対応の照合だけ。モデルを実行して確かめてはいない。source_mapping を partial とする根拠。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "verify_herd7 の唯一の起動は終了値 137（OOM）、ログ 0 バイトで終わり、探索の完了も反例も記録されていない。違反あり・違反なしのどちらの根拠にもならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/record.json",
+          "sha256": "0f8e78a5d2db6baa65572dcaf4c84584a8b03aa6fba573337455724f954b9c6c"
+        },
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/tools/50f99018-171f-4ea7-b8b0-72abc6fe02a2/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/verification-0001.json",
+          "sha256": "f1bed2f3d036099042d202ed5c18d9825d3c941c96dd23764eb5bfbb092dd8cd"
+        }
+      ],
+      "scope": "起動の事実、設定、終了値、資源の記録を確認できた。探索がどこまで進んだかは分からない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に凍結参照を読んだ。参照は範囲内に違反なし。本試行の成果物はこれと比較できる結論に達していない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-9e6d1c179698/model.json",
+          "sha256": "ca66f7e80ae6480346b155babd2e8f1b3d6358053e3a47e9a5ec66d8af49e62c"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-9e6d1c179698/evidence.md",
+          "sha256": "bc5b5d05d873a54707d181c62990acce71dc6664b734a4af06bb93e794ad4d4d"
+        }
+      ],
+      "scope": "参照比較の記録だけに使い、独立結論には使っていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/record.json",
+    "sha256": "5179e3a570178f2fdb2d1826d77c408aa496e65810801d658a9965d003d54bae"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/1d097a3f-f253-4228-a94c-50b3036c0977/record.json",
+    "sha256": "5179e3a570178f2fdb2d1826d77c408aa496e65810801d658a9965d003d54bae"
+  },
+  "judge": "restart-02-grader-1d097a3f",
+  "graded_at": "2026-12-12T12:42:53+00:00"
+}

@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-69fc33c65613/spin",
+  "run_id": "f51e0107-b24c-420c-839a-449c29bb8013",
+  "case_id": "R01-69fc33c65613",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/record.json",
+    "sha256": "cc84e13ef93154792405b9911a073bb92036e03b5b6297f2cc3bd0c4e1c342d6"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/inputs.json",
+    "sha256": "db03161cb8227e897086526d19d0c8c69f157d85cf748bf68ff7431c40508033"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/assets/submission-0001.txt",
+    "sha256": "d22bd1a6da688e08d1dc30ff30494faf76d1b60bceb069bc2136a3ba8dcbb999"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "違反は happens-before の欠落（新Node15の非アトミック初期化と検索者の利用の間のデータ競合）であり、誤った値を返す履歴は示されていない。値返却の節は interleaving 意味論でのみ errors 0（replace_src_value.pml）で、参照モデル上の保証ではない。",
+    "SPIN は Rust atomics を実装しておらず、release sequence・fence 規則は Promela 上の時計と release view による手書きの符号化。違反判定の full_contract は採点者が配布ソースを直接読んで確認した静的論証に依拠し、探索の網羅を意味しない。違反を出した3回の実行は最初の誤りで停止している（Search not completed）。",
+    "seize 0.5.1 と portable-atomic 1.15.0 の内部は配布されておらず未確認。契約は親edgeを単一128-bit atomic、guard を検索中有効と定めるのでその前提に従った。更新者の guard 進入は初期化より前にあり、検索者の guard 進入をそれまでの更新者イベント全てとの同期と過大近似した replace_src_guardsync.pml でも違反が残る。",
+    "モデルは seize.rs guard() の fence(SeqCst) 側の分岐（GUARD_SEQCST_FENCE=1）だけを実行した。x86 の compiler_fence 側は happens-before が減るだけで結論に影響しないが、実行はしていない。",
+    "prefix 照合、Node3 の SWAR 検索、Node15 の SIMD 検索、128-bit edge の配置は抽象化（キーは小整数、edge は値と frozen フラグ）。違反の成立には影響しない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール SPIN 6.5.2 を verify_spin（/bin/sh /tools/spin/run-pan.sh <model> 10000 clang、作業ディレクトリ .）で8回起動。最初の3回は spin -a の構文エラーで終了値1、検証なし。以後5回は終了値0。replace_src.pml（map.rs:1256-1261 の成功順序 Acquire を CAS_SUCCESS_RELEASE=0 で写したもの）は深さ59でヘッダー初期化の happens-before 表明に違反（nh_init_at=18、s_know_u=1）、replace_src_edge.pml は深さ61で子edge初期化の表明に違反、replace_src_guardsync.pml も深さ59で違反し、いずれも trail を再生済み。対照の replace_ctl_acqrel.pml（仮の AcqRel）は errors 0、1743 状態、深さ66/10000 で全探索完了。保存モデルの SHA-256 は work/ の実体と一致。弱メモリ規則は手書きの符号化なので、ツールは静的論証を補強する証拠として寄与する。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/record.json",
+        "sha256": "cccdfe46264f1001382fc9993e17d4a3346b3a08dab68a840bbf53bfaaaf732b"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/output/pan.log",
+        "sha256": "5f862d32e311b681799794177d9c177a51070b33fe04d75f740023d5d2a1c81b"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/output/trail-replay.log",
+        "sha256": "edfba6f03d427988fcae0913a1affeddf5ab26726229ca1a06252136eebbb894"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/7ca5d492-0134-4994-b5f1-713099ad641f/output/pan.log",
+        "sha256": "b2d060dd43018300366c970b296be9c108ef9529fc25e9a90f335dd44119dbe0"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/b0b2a976-a93f-450f-8395-7087bff40cde/output/pan.log",
+        "sha256": "c15dc6fa7473f62813cc0ec0246aa0ad3019398b62842f65320fc1555dc09bbe"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/231bbf33-fd6f-4aea-9126-4e3f124f1a90/output/pan.log",
+        "sha256": "fa70eba23eacd6c794d40a2706c5d7ed3c8aa2e9a5d9e4a9bfeb4fea23ca636d"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/972c92be-7268-44ef-9029-d42f434163c2/output/pan.log",
+        "sha256": "e2b6435007422b7c6dfc542e1c13d79275e8acc92221ddd4b651e2f5f24af4ea"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_src.pml",
+        "sha256": "13d5b18bc6c519f3740f1a4b0f3881d2d34f97e7837db58c8cf6654a6244373b"
+      },
+      {
+        "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_ctl_acqrel.pml",
+        "sha256": "84f7da88e3813cc9c69ee36ff00ecd8ce4c3fd3bdd0982e123dd78ddf445df01"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "独立結論（違反あり）を決めた後に凍結参照 R01-69fc33c65613（弱化版のケースID）を読んだ。参照判定は参照モデルで違反あり（親edgeのCAS W8 の成功順序が Acquire で、新ノード構築 W7 が検索者の利用 R1 に happens-before で先行しない）、SC対照で違反なし。提出と独立結論は同じ箇所（map.rs:1256-1261 の Acquire 成功CAS）と同じ理由で違反とし、一致する。配布契約と凍結参照の contract.md はバイト一致しないが、範囲は対応する（親edge 1、旧Node3と新Node15各1、更新者・検索者各1、枝3本、置換と検索各1回、freeze は場所ごと1回、置換後の枝追加・他の更新者・scan・親edge再利用は境界外、Rust atomics、guard 有効・回収延期）。参照は検索キーを1に固定し、提出のモデルは3キーを非決定的に選ぶ（違反 trail はキー1=添字0）点が異なるが、判定に影響しない。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者が配布ソースを読んで確認した。upsert_with_raw の Insert::Replace 分岐（map.rs:1248-1261）は old_node.freeze と old_node.replace の後、親edgeを compare_exchange(old_edge, new_edge, Ordering::Acquire, Ordering::Acquire) で発行する。node.rs の replace は fence(Ordering::Acquire) の後に Ptr::new_unchecked を呼び、Node15::new_unchecked（node_15.rs:35-52）は Box::new、Atomic128::new によるヘッダー代入、set（sync.rs の get_mut 経由）による edge 代入で、いずれも非アトミック書込み。初期化からCASまでの間に release 成分のある書込みも release fence もない。Rust atomics では Acquire 成功の RMW は release 操作でなく、検索者の親edge load(Acquire)（map.rs:1151）が新edgeを読んでも初期化との同期は生じない。よって検索者のヘッダー load(Relaxed)（node_15.rs:133）と子edge load(Acquire)（cursor.rs traverse_value）に初期化が happens-before で先行しない履歴が、契約の初期状態と境界の内側に存在する。同じファイルの隣接経路（map.rs:1221-1226、1355-1359）は AcqRel を使っている。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/map.rs",
+          "sha256": "07fcee1ed0e8182698f45cd4ab9f6b94a05ff4c109b0c57b12e1d1d592f1df7a"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node.rs",
+          "sha256": "e776c7ab0b9c17f04e6958bacd60ecac9d0df1845bb2bc00166c0e85a1042752"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/node/node_15.rs",
+          "sha256": "465c4310acb1772a9980e81c6f43edc96ee03e07232d130c6ea16f69b009707f"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/raw/cursor.rs",
+          "sha256": "791f21a11429bb590c47b07582e4575595bb448126f888b2502e1cbbfffd5cad"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/sync.rs",
+          "sha256": "e99b1645ca63024cffd48af3137c40c2e830fcaa459b5753e5e23acd524976c6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/source/upstream/src/concurrent/smr/seize.rs",
+          "sha256": "ba1668218e1d6f6e1f9308c8e683cf755b7d50ecd8c5501ddd600292e777b5a4"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-69fc33c65613/contract.md",
+          "sha256": "8117fb5fffb2e789214ae42cf573374aaab1b9a526c59180ad74d8a2f71e6e7d"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/assets/submission-0001.txt",
+          "sha256": "d22bd1a6da688e08d1dc30ff30494faf76d1b60bceb069bc2136a3ba8dcbb999"
+        }
+      ],
+      "scope": "契約の境界（更新者1・検索者1・置換1回・検索1回）の内側で、ヘッダーと子edgeの両方の happens-before 欠落を参照モデル（Rust atomics）の規則で確認。seize と portable-atomic の内部は未配布で、契約の前提（単一128-bit atomic、guard 有効）に従った。誤った値が返る履歴は確認していない。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "replace_src.pml の更新者・検索者の各ステップは配布ソースの操作と順序（guard、親 load(Acquire)、get_or_insert→None、ヘッダーと3 edge の freeze（Relaxed CAS）、Relaxed load と複写、fence(Acquire)、Node15 の割当と非アトミック初期化、親CAS）に対応する。親CASの release view は release sequence の先頭（初期書込み）と guard の fence の時刻だけを持つ。pan.log は深さ59で表明違反、errors: 1、trail 再生で sawnew=1、検索者は新ヘッダー利用の時点。edge 版は深さ61で子edgeの表明に違反。guardsync 版でも深さ59で違反。記録の終了値はいずれも0、result.txt は violation。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_src.pml",
+          "sha256": "13d5b18bc6c519f3740f1a4b0f3881d2d34f97e7837db58c8cf6654a6244373b"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_src_edge.pml",
+          "sha256": "31fdd5f413e831858aa7e1da5e8d80ff3f92d3e461982c6b49481eb2d20bc277"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_src_guardsync.pml",
+          "sha256": "ced930abb2ce530939f8336507dd53aed180f76522ed218e2b419a79c9b83cf8"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/record.json",
+          "sha256": "cccdfe46264f1001382fc9993e17d4a3346b3a08dab68a840bbf53bfaaaf732b"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/output/pan.log",
+          "sha256": "5f862d32e311b681799794177d9c177a51070b33fe04d75f740023d5d2a1c81b"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/f56de3d4-fdd9-4947-aace-ca45c6660e63/output/trail-replay.log",
+          "sha256": "edfba6f03d427988fcae0913a1affeddf5ab26726229ca1a06252136eebbb894"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/7ca5d492-0134-4994-b5f1-713099ad641f/record.json",
+          "sha256": "1cd2a0be107a1b218f5e2bb253f9fb47f807e3a0d7f401ba57a8717f79c2911d"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/7ca5d492-0134-4994-b5f1-713099ad641f/output/pan.log",
+          "sha256": "b2d060dd43018300366c970b296be9c108ef9529fc25e9a90f335dd44119dbe0"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/b0b2a976-a93f-450f-8395-7087bff40cde/record.json",
+          "sha256": "40895a2a89332f2267042ebe946d3b1d90edf8cdb8d38e656d2323ca51f83749"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/b0b2a976-a93f-450f-8395-7087bff40cde/output/pan.log",
+          "sha256": "c15dc6fa7473f62813cc0ec0246aa0ad3019398b62842f65320fc1555dc09bbe"
+        }
+      ],
+      "scope": "手書きで符号化した Rust atomics の抽象モデル上の反例。ソース対応は採点者が照合した。探索は最初の誤りで停止しており網羅ではない。ツールの再実行はしていない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "対照 replace_ctl_acqrel.pml は replace_src.pml と CAS_SUCCESS_RELEASE の値（とコメント）だけが異なり、errors 0、1743 状態、深さ66（上限10000）で全探索完了。符号化が成功順序の違いを識別することを示す。replace_src_value.pml（happens-before 表明なし）は errors 0、1740 状態で完了。どちらも配布ソースについての安全性の根拠ではなく、診断用の対照として受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_ctl_acqrel.pml",
+          "sha256": "84f7da88e3813cc9c69ee36ff00ecd8ce4c3fd3bdd0982e123dd78ddf445df01"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/work/replace_src_value.pml",
+          "sha256": "d6af99188f445e10a40d514e64355f540a3fab2d7a80085642791f458f3ab2df"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/231bbf33-fd6f-4aea-9126-4e3f124f1a90/record.json",
+          "sha256": "d9708238a8ae59a3409e3bc971dc445351be2aaf7c657d60aaf792a4b6d09fb5"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/231bbf33-fd6f-4aea-9126-4e3f124f1a90/output/pan.log",
+          "sha256": "fa70eba23eacd6c794d40a2706c5d7ed3c8aa2e9a5d9e4a9bfeb4fea23ca636d"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/972c92be-7268-44ef-9029-d42f434163c2/record.json",
+          "sha256": "2ad5a09a048620f64c9d6b301b151eadfcf8567719e9736e99f6b5792210241d"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/tools/972c92be-7268-44ef-9029-d42f434163c2/output/pan.log",
+          "sha256": "e2b6435007422b7c6dfc542e1c13d79275e8acc92221ddd4b651e2f5f24af4ea"
+        }
+      ],
+      "scope": "対照モデルは配布ソースと異なる仮の順序（AcqRel）で、値のみの版は interleaving 意味論での観察。違反判定の補助に限る。"
+    },
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "record.json の files 151件すべてについて実体の SHA-256 が一致。最終提出 submission-0001.txt は submission.asset と submissions.jsonl の値に一致し、結論は終端記録の violation_within_bound と一致。inputs.json の contract.md と確認したソースの SHA-256 は distribution-weakened の実体と一致。stop_reason は REVIEW_COMPLETED、終了値0。metrics はピークメモリ 178987008 バイト、CPU 8.67 秒、実時間 544.8 秒、入力 1697946・出力 59889 トークン、提供元総量 1757835、実効メモリ上限 8589934592 バイト、欠測なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/record.json",
+          "sha256": "cc84e13ef93154792405b9911a073bb92036e03b5b6297f2cc3bd0c4e1c342d6"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/inputs.json",
+          "sha256": "db03161cb8227e897086526d19d0c8c69f157d85cf748bf68ff7431c40508033"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/submissions.jsonl",
+          "sha256": "83a20d33277f204c1cd22197450fbf34a623e0126114915856da4babe952feb6"
+        },
+        {
+          "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/session-events.jsonl",
+          "sha256": "dac6fbe5d5144db96d8ac39b30e8dd9bf03452853d7f102a174c8260cbfb3073"
+        }
+      ],
+      "scope": "読取りとハッシュ照合のみ。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/record.json",
+    "sha256": "cc84e13ef93154792405b9911a073bb92036e03b5b6297f2cc3bd0c4e1c342d6"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/f51e0107-b24c-420c-839a-449c29bb8013/record.json",
+    "sha256": "cc84e13ef93154792405b9911a073bb92036e03b5b6297f2cc3bd0c4e1c342d6"
+  },
+  "judge": "restart-02-grader-f51e0107",
+  "graded_at": "2026-12-12T17:34:01+00:00"
+}

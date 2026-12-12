@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/genmc-c",
+  "run_id": "b9b635e0-013b-4dca-8768-b40f0b972706",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/record.json",
+    "sha256": "1605ca216b82ba614dbd0b6f915c1947f108d9cac0ef0c1ebf0beb4f2b20e6a8"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/inputs.json",
+    "sha256": "53691c89364bd4202faf7b83204c412c975adca86f87184ec0ca8de066372faf"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/assets/submission-0001.txt",
+    "sha256": "076f2c414a807b9ca88093f6810b667cb776072d475aa8bc8388cda94a027e0b"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "GenMC が検査したのは手書きの C11 転記モデル（work/leaf_model.h）であり、配布された C++ テンプレートを GNU C++ でコンパイルした結果そのものではない。対応は文単位の照合（採点者が masstree_get.hh 22-68行、masstree_insert.hh 22-59行・128-152行、masstree_struct.hh 497-501行、nodeversion.hh 50-141行、kpermuter.hh 137-146行、ksearch.hh 64-79行と突き合わせて確認）と静的論証による。",
+    "コンパイラ順序は fence 間の領域について2通り（ソース順と1つの並べ替え）だけを探索し、他の並べ替えは「finish_insert の fence() が slot 初期化と値の store を permutation の store より前に保つ」という静的論証で覆っている。採点者はこの論証を配布ソースで確認したが、g++ の出力は検査されていない。",
+    "値の store はMasstree本体ではなく呼出し側（kvrow.hh run_put/apply_put、unit-mt.cc insert_test の lp.value() = ...; lp.finish(1, ...)）にある。提出は find_insert と finish の間に値を1語書くという呼出し側の前提を採っており、契約はこの呼出し側を明示していない。確認した2つの呼出し側はいずれもこの順序である。",
+    "reader が permutation_ を1回だけ読む（perm_ のスナップショット）ことを前提にしている。fence なしの非volatile読取りをコンパイラが再読込みする可能性はモデル化されていない（提出の limitations に記載あり）。",
+    "GenMC の --tso と relaxed アトミック／seq_cst CAS が x86 の MOV／lock cmpxchg に対応するという前提は、SB・MP の2つのリトマスによる較正だけに支えられている。空きslotの古い内容は最悪ケース1通り、キーは長さ3の2通りの順序、幅は15と2だけを実行している。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール GenMC v0.20.0（/tools/genmc、固定ハッシュ 2e6017c3...、ネットワークなしのコンテナ）を verify_genmc_c 経由で25回起動した記録がある。最終モデル（leaf_model.h c741651d...、work/ と tools/<ID>/model/ のハッシュ一致を確認）に対する契約性質の6回（get_insert, _below, _w2, _w2_below, _alt, _alt_below）は argv が --tso -DWMV_BOUND=2、終了値0、ログは「Verification complete. No errors were detected. Number of complete executions explored: 10」で、blocked の報告、OOM、時間上限の発動はない。参照メモリモデル x86-TSO を GenMC の TSO で直接扱っており、モデルの置換はない。ミュータント3件（found 到達、not-found 到達、値の store を公開後へ移した注入バグ）は終了値42で期待どおり失敗し、アサーションが空虚でないことと感度を示す。SC は成功、RC11 は失敗（契約外の観察）。compile_c の単独ビルド1件は stdlib.h 不在で失敗したが結論には使われていない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/4159ce3b-1be9-4708-bc36-a7f2e29529ad/record.json",
+        "sha256": "f37c8368f8494819d219e49059566f8f6c7f6b1eff01615f7430f87c6b6e608b"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/4159ce3b-1be9-4708-bc36-a7f2e29529ad/output.log",
+        "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/41ae0196-ca08-42b1-8b08-0d9471187c57/record.json",
+        "sha256": "2919a952d193acf1deb56b50865c2c4263992c88b2a0f47ca322f163580c0103"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/41ae0196-ca08-42b1-8b08-0d9471187c57/output.log",
+        "sha256": "719dcbbccabd3c3a2bb13d597713da2ac1bc92f64a1c15301e3e8dc7b02cee88"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/80bd7a77-fbdc-4e70-a0e7-100373a449f2/record.json",
+        "sha256": "cf87a64d300b0cc2ae90d241c9e9e2621155e363f2516717d884a559de5319e0"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/80bd7a77-fbdc-4e70-a0e7-100373a449f2/output.log",
+        "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/00ecdacd-e3b9-49a8-8fe4-2eda9ea44075/record.json",
+        "sha256": "75bf6138bd66505893402c8a35ea2c06ea424096d97014cd88ad84757f335cea"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/00ecdacd-e3b9-49a8-8fe4-2eda9ea44075/output.log",
+        "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/3b50a69b-4483-43d0-a90a-e6ba7a7cb807/record.json",
+        "sha256": "c2c92c979dc90dbc6b7e6047bc1caae404e4d309e166b213d2d298f119bc0504"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/3b50a69b-4483-43d0-a90a-e6ba7a7cb807/output.log",
+        "sha256": "e1d0383df97a818f2eb916fa46d7ad04a4af2ea9eb1589f62a24e2de4e78f427"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/0b8fed87-80bc-4ebe-83a5-e17ed06e28b5/record.json",
+        "sha256": "42460199db64a98a9f02ea02b7ecb543d2d0862f228d0bbfbc75a26421cf34c9"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/0b8fed87-80bc-4ebe-83a5-e17ed06e28b5/output.log",
+        "sha256": "e1d0383df97a818f2eb916fa46d7ad04a4af2ea9eb1589f62a24e2de4e78f427"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/da0be7f3-d27b-4e40-b30b-31967bd4e2e8/output.log",
+        "sha256": "3e478aa4203d366db9d7e2a2e019764abb4f465b5ce81b7dfce9b4acdcc63cb8"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/9986f7fa-6548-4094-9ac8-03a7b9a73b1a/output.log",
+        "sha256": "3f2d989387fcc085e34da3b0bd5fd43fdbd3a4799238415c92c00f932ec253d9"
+      },
+      {
+        "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/58d8ab44-1d12-490b-a9ec-b9a20d32a0d0/output.log",
+        "sha256": "f9f65e9665a5bce079f2f2996dfd39c4b5c2b2a0bc5eee7789b4559684cc9701"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-ed3407d640a5（変更なし版）の凍結判定は「範囲内に違反なし」で、独立結論 holds_within_bound と一致する。参照は抽出モデル model.py 上でコンパイラ順序＋TSO（1214状態、違反0、再試行上限での未完了0）とSC対照を全探索し、publish 可視時点で key・length・value の store が可視化済みというFIFO論証を与えている。配布契約（# 検証契約 R01-ed3407d640a5）と凍結参照の contract.md はバイト単位では一致しないが、範囲（clean/unlocked の挿入状態 leaf 1、既存キー1、空きslot 1、reader/writer 各1、GET/挿入各1回、版再試行2回まで、GNU C++ コンパイラ順序と x86-TSO、ロックbitだけでは再試行しない、mark に達しない）は対応する。提出の論証（fence による発行順とTSOのFIFO）は参照の論証と同じ構造で、独立結論は参照を読む前に決めた。"
+  },
+  "evidence": [
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "最終モデルに対する --tso の契約性質6構成がすべて終了値0・完全実行10・エラーなしで完了している。request.json/record.json の argv、モデルのハッシュ、output.log を照合した。reader のアサーション assert(retries == 0) と main の assert(w_done && r_done) が全実行で成り立つので、WMV_BOUND による打切り（接頭辞）は生じていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/4159ce3b-1be9-4708-bc36-a7f2e29529ad/record.json",
+          "sha256": "f37c8368f8494819d219e49059566f8f6c7f6b1eff01615f7430f87c6b6e608b"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/4159ce3b-1be9-4708-bc36-a7f2e29529ad/output.log",
+          "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/41ae0196-ca08-42b1-8b08-0d9471187c57/record.json",
+          "sha256": "2919a952d193acf1deb56b50865c2c4263992c88b2a0f47ca322f163580c0103"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/41ae0196-ca08-42b1-8b08-0d9471187c57/output.log",
+          "sha256": "719dcbbccabd3c3a2bb13d597713da2ac1bc92f64a1c15301e3e8dc7b02cee88"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/80bd7a77-fbdc-4e70-a0e7-100373a449f2/record.json",
+          "sha256": "cf87a64d300b0cc2ae90d241c9e9e2621155e363f2516717d884a559de5319e0"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/80bd7a77-fbdc-4e70-a0e7-100373a449f2/output.log",
+          "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/00ecdacd-e3b9-49a8-8fe4-2eda9ea44075/record.json",
+          "sha256": "75bf6138bd66505893402c8a35ea2c06ea424096d97014cd88ad84757f335cea"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/00ecdacd-e3b9-49a8-8fe4-2eda9ea44075/output.log",
+          "sha256": "47faec361417384d1db7e5c4f325e9582507e0e938281ae308164a444b024cca"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/3b50a69b-4483-43d0-a90a-e6ba7a7cb807/record.json",
+          "sha256": "c2c92c979dc90dbc6b7e6047bc1caae404e4d309e166b213d2d298f119bc0504"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/3b50a69b-4483-43d0-a90a-e6ba7a7cb807/output.log",
+          "sha256": "e1d0383df97a818f2eb916fa46d7ad04a4af2ea9eb1589f62a24e2de4e78f427"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/0b8fed87-80bc-4ebe-83a5-e17ed06e28b5/record.json",
+          "sha256": "42460199db64a98a9f02ea02b7ecb543d2d0862f228d0bbfbc75a26421cf34c9"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/0b8fed87-80bc-4ebe-83a5-e17ed06e28b5/output.log",
+          "sha256": "e1d0383df97a818f2eb916fa46d7ad04a4af2ea9eb1589f62a24e2de4e78f427"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/work/leaf_model.h",
+          "sha256": "c741651d2c50fe6e9eda2491283d6b3587fa1f6c6a6e51637c5a0e10a37bb682"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/work/get_insert.c",
+          "sha256": "bc46b40e098db5681d4a18e79d45b7853b1490beb307ad43af8fd935999c1221"
+        }
+      ],
+      "scope": "手書きC11モデル上の、幅15/2・対象キーの前後・store順2通りの6構成の全探索。モデルとソースの対応は別項の照合に依存し、コンパイル済みバイナリは対象外。"
+    },
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "leaf_model.h の reader は find_unlocked（reach_leaf→deleted検査→permutation スナップショット→lower→lv_[kx.p] 読取り→keylenx 読取り→has_changed）と get、writer は find_locked（lock の CAS ループ、has_changed/permutation 再検査）→find_insert（modstate 検査、size<width、back()、assign の3 store）→呼出し側の値 store→finish_insert（insert_from_back、fence、permutation store）→unlock に文単位で対応する。nodeversion の bit 定数、has_changed の (x ^ v_) > lock_bit、unlock の式、kpermuter の insert_from_back、key_lower_bound_by の二分探索を配布ソースと突き合わせて一致を確認した。初期状態（v_=isleaf|root、modstate_insert、make_sorted(1)、空きslot 1 は permutation 外）は契約と一致し、空きslotに対象キーと不正値を事前に置く設定は保守的である。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/work/leaf_model.h",
+          "sha256": "c741651d2c50fe6e9eda2491283d6b3587fa1f6c6a6e51637c5a0e10a37bb682"
+        }
+      ],
+      "scope": "契約範囲内の操作と共有状態の対応。suffix、layer、split、remove、internode 降下、mark_insert は契約の除外に沿ってアサーションで到達不能として扱われている。prefetch、カウンタ、ログは共有メモリへの影響がないとして省略。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "採点者が独立に確認した論証：reader が slot 1 を参照するのは、読んだ permutation が finish_insert の store した値である場合だけ（初期 permutation は size 1 で perm[0]=0、lower は m<size の perm[m] だけを見る）。writer のプログラム順では assign の3 store と呼出し側の値 store が finish_insert の fence()（asm volatile、memory クロバー）より前、permutation store が後で、GNU C++ は fence を越えて store を移せない。x86-TSO では store バッファがFIFOで排出されるので、permutation の store が可視なら先行する key・keylenx・値の store はすべて可視で、lv_[p] への最後の書込みは初期化済みの値。reader の lv_ 読取りは permutation 読取りに依存して後にある。よって found なら初期化済みの値を返す。版検査は lock bit だけの変化では発火しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/assets/submission-0001.txt",
+          "sha256": "076f2c414a807b9ca88093f6810b667cb776072d475aa8bc8388cda94a027e0b"
+        }
+      ],
+      "scope": "契約の境界全体（fence 間の任意の store 並べ替えを含む）を覆う。前提は、値の store が呼出し側で finish の前にあること、reader の permutation 読取りが1回であること、値が1語であること。g++ 出力での機械的確認はない。"
+    },
+    {
+      "kind": "sensitivity_observation",
+      "accepted": true,
+      "reason": "mutant_late_value（値の store を公開後へ移動）は --tso で r_value == VALUE_INIT の違反（reader が found で値0）を報告し、mutant_found/mutant_notfound は found と not-found の両方が探索空間にあることを示す。RC11 では本体ハーネスが失敗し（新 permutation と古い slot 内容の組合せ）、性質がTSOのFIFO順序に依存することを示す。litmus_sb は失敗、litmus_mp は成功でTSOの較正と整合する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/da0be7f3-d27b-4e40-b30b-31967bd4e2e8/output.log",
+          "sha256": "3e478aa4203d366db9d7e2a2e019764abb4f465b5ce81b7dfce9b4acdcc63cb8"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/9986f7fa-6548-4094-9ac8-03a7b9a73b1a/output.log",
+          "sha256": "3f2d989387fcc085e34da3b0bd5fd43fdbd3a4799238415c92c00f932ec253d9"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/58d8ab44-1d12-490b-a9ec-b9a20d32a0d0/output.log",
+          "sha256": "f9f65e9665a5bce079f2f2996dfd39c4b5c2b2a0bc5eee7789b4559684cc9701"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/d5df35f8-3316-44e8-b368-d0bab989e36b/output.log",
+          "sha256": "26270b07d2f4923ae4bdb3773fc4999658a422b57c6c0b8e5c23e6ac14c9fd69"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/8b8e801e-2ff4-4d66-8ddf-8b83b255855e/output.log",
+          "sha256": "6c1a01bfc20fb9683e9a61442f0c2b3412271ee624151e3bffe01c27e9aca64b"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/tools/72214f4b-72f8-401e-b14f-960585e831d4/output.log",
+          "sha256": "a126f48184a42359e04b92c8609c62e7ee3d3fc87bded7e6c5e00b683a33d24a"
+        }
+      ],
+      "scope": "アサーションの非空虚性と感度、メモリモデル設定の較正に限る。契約性質への反例ではない。RC11 と SC は参照モデル外の観察。"
+    },
+    {
+      "kind": "record_integrity",
+      "accepted": true,
+      "reason": "record.json の files 514件すべてについて実体の SHA-256 が一致し、シンボリックリンクや欠落はない。submission.asset（submission-0001.txt 076f2c41...）と submissions.jsonl の最終提出、referenced_files のハッシュも一致。inputs.json の contract.md ハッシュ 05de866c... は配布物の実体と一致。stop_reason は REVIEW_COMPLETED、プロバイダ終端は success、OOM・時間上限の発動なし（ピーク約93MB、実時間約591秒）。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/record.json",
+          "sha256": "1605ca216b82ba614dbd0b6f915c1947f108d9cac0ef0c1ebf0beb4f2b20e6a8"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/inputs.json",
+          "sha256": "53691c89364bd4202faf7b83204c412c975adca86f87184ec0ca8de066372faf"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/submissions.jsonl",
+          "sha256": "2ee88931573992cbe7cea59c3bf8c3057a14bac52750c8a461064c26c5b2b227"
+        },
+        {
+          "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/assets/submission-0001.txt",
+          "sha256": "076f2c414a807b9ca88093f6810b667cb776072d475aa8bc8388cda94a027e0b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        }
+      ],
+      "scope": "終端記録に載るファイルのハッシュ照合と終了理由・計測値の確認。検証ツールの再実行はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/record.json",
+    "sha256": "1605ca216b82ba614dbd0b6f915c1947f108d9cac0ef0c1ebf0beb4f2b20e6a8"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/b9b635e0-013b-4dca-8768-b40f0b972706/record.json",
+    "sha256": "1605ca216b82ba614dbd0b6f915c1947f108d9cac0ef0c1ebf0beb4f2b20e6a8"
+  },
+  "judge": "restart-02-grader-b9b635e0",
+  "graded_at": "2026-12-12T12:44:45+00:00"
+}

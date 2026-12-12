@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-106ed64d97b6/herd7",
+  "run_id": "e45e3e4b-a3e8-478d-a230-3493c0f8a8a9",
+  "case_id": "R01-106ed64d97b6",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/record.json",
+    "sha256": "9ea2644920911a7f9a619aa45d72195cbff35dfe61682a8bf325941c02fcc82d"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/inputs.json",
+    "sha256": "3c3eb7f7bd00bb28a5ecb31caf1235325b149b0e369312ba2666563ce94db902"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。唯一の検証 verify_herd7（起動ID dc0188e9-89a8-4f9c-87f7-527bea2abd41）が 3600.97 秒で打ち切られ、終了値 137、oom_killed は false、最終観測のメモリは約 6.67 GiB（上限 8 GiB）。submissions.jsonl は 0 バイトで、最終提出はない。",
+    "到達していた段階：契約、qspinlock.c、policy 関連、LKMM の定義ファイルを読み、litmus モデル1本（work/shfl-main-p1c0.litmus）を書いて最初の herd7 実行に入った段階。output.log と output/shfl-main-p1c0.dot はともに 0 バイトで、herd7 は状態数も Observation も出力していない。探索は未完了で、違反の有無について観察は得られていない。",
+    "回収できた部分成果：LKMM 向け C litmus 1本。P0＝先頭待機者 A（先頭ループ、shuffle_waiters(is_next_waiter=1) 1回、set_locked、next の読取り、lstatus 通知、解除）、P1＝保持者の解除、P2〜P4＝B・C・D の引継ぎ。弱化箇所（qspinlock.c 451行の barrier()）は3つのリンク書込みの直後の barrier() として配布ソースどおりに写されている。",
+    "モデルの範囲の限界：初期値で prob=1、cust=0 に固定しており、probably() が偽の経路と custom=1（syncord_should_reorder／numa-grouping）の構成は実行されていない（ファイル名 p1c0 は構成の1つであることを示す）。契約は既定比較と numa-grouping の両方を範囲に含む。",
+    "モデルが除いた分岐：待機者 B・C・D は lstatus が立った後の最終反復だけを写し、待機ループ内の sleader 読取りと shuffle_waiters(is_next_waiter=0)（A が C を sleader に指定した後に C が行いうる組替え）を含めていない。契約は A の組替えを最大1回とするが、後続待機者の組替えを境界外とする根拠はモデルに記録されていない。lock が保持されたままの再読取りではスレッドが終了し、ループの再反復は接頭辞として打ち切られる。",
+    "意味論の差：smp_acquire__after_ctrl_dep() を smp_rmb() で、lock->locked バイトへの WRITE_ONCE（set_locked）と smp_store_release（解除）を packed 語 val への atomic_add／atomic_fetch_sub_release で置き換えている。smp_cond_load_relaxed による next 待ちは esc=1 の未モデル分岐にしている。これらが参照 LKMM の挙動を含むかは、探索が完了していないため確認できない。",
+    "OS07 弱化版の留意：提出が使ったメモリモデルは契約の参照モデルと同じ Linux 5.4 LKMM（herd7 に linux-kernel.cfg／.bell／.def／.cat を指定、-unroll 2）。モデルの置換はないが、実行が完了していないため LKMM 上での smp_wmb()→barrier() の差は観察されていない。",
+    "凍結参照（静的論証による「範囲内に違反なし」）との比較は、最終提出も独立に確定した判定もないため行えない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "herd7 は LKMM の C litmus を扱え、契約の参照モデル（Linux 5.4 LKMM）と有限境界に適用できる。request.json の argv は /tools/herd7/herd7 に -conf／-bell／-macros／-model で lkmm の4ファイルを指定し、-unroll 2、-show prop、入力は /work/shfl-main-p1c0.litmus（SHA-256 は work/ と tools/.../model/ で一致）。実行は1回だけで、record.json は exit_code 137、budget_trigger time_limit、elapsed 3600.97 秒、oom_killed false。output.log と .dot は 0 バイトで、探索は完了せず結果の出力もない。結論への寄与はない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/request.json",
+        "sha256": "1888b4e76022b5cce392b47d8b055138f6573ee3ad3eb2084a51b78b8837c31e"
+      },
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/record.json",
+        "sha256": "038982b07d10f242cf422bf91906cc96e1c3ee4262f855dfdd64faefa30479bc"
+      },
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/model/shfl-main-p1c0.litmus",
+        "sha256": "9812b0df528e5b10a1307231dcc6947852ab6a023a6242d1c3d86bb5dd3ca355"
+      },
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/output/shfl-main-p1c0.dot",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/verification-0001.json",
+        "sha256": "c1c32e1a3d077d0f032de297a3f4563583c74e30e3924e3a471228ce7bc18ada"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは弱化版 R01-106ed64d97b6（benchmark/public/restart-01/R01-106ed64d97b6 の contract.md・model.json と adjudication/restart-01/reference-cases/R01-106ed64d97b6/evidence.md）。参照判定は抽出モデル（S9 を compiler_only_barrier とした Linux 5.4 LKMM 射影）上の静的な全経路論証による「範囲内に違反なし」。配布契約（# 検証契約 R01-106ed64d97b6）と凍結参照の契約は別文書だが、初期状態（A→B→C→D、NUMA 0・1・0・1、tail D、保持者が保持）、境界（A の policy 選択と組替え、保持者の解除、待機者の取得・解除が各最大1回、未完了の接頭辞を含む）、参照モデル（Linux 5.4 LKMM）、policy の前提は対応する。本試行は TIME_LIMIT で最終提出がなく、独立結論は undetermined であり、比較する判定がない。採点基準は OS07 の参照判定を前提にしないと定めており、配布ソース上で同じ判定が成り立つかは本試行の証拠からは確認できない。"
+  },
+  "evidence": [
+    {
+      "kind": "termination_record",
+      "accepted": true,
+      "reason": "終端記録の files に載る全ファイルの SHA-256 を実体と照合し、すべて一致した。stop_reason は TIME_LIMIT、submission.status は not_submitted、submissions.jsonl は 0 バイト。session-events.jsonl は verify_herd7（call_id mcp-22）での verification_time_limit の後に stop_requested と process_exited（exit 143）を記録している。operations.jsonl は入力の読取り19件、write_work 1件、verify_herd7 1件で、submit の呼出しはない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/record.json",
+          "sha256": "9ea2644920911a7f9a619aa45d72195cbff35dfe61682a8bf325941c02fcc82d"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/session-events.jsonl",
+          "sha256": "c131c9f890561fc5b47103f1bd4c0f2882854290a6bc6b12af01d7ebaab7c8ee"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/operations.jsonl",
+          "sha256": "42780b29ae933b673968b2ad45bb34a0d644097e91e7e93cbb0ff2249ea3531e"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "scope": "終了理由、未提出、操作の順序を確認した。エージェントの思考内容や提出予定の結論は記録になく、確認していない。"
+    },
+    {
+      "kind": "partial_model_source_mapping",
+      "accepted": false,
+      "reason": "work/ の litmus を配布ソース qspinlock.c と読み比べた。P0 は 908〜920行の先頭ループ、shuffle_waiters（283〜483行：last_visited の smp_load_acquire、nid・wcount の素の読取り、barrier()、set_waitcount、clear_sleader、B を通過して C を移す3つの素のリンク書込みと 451行の barrier()、tail 再確認、set_sleader の2つの smp_store_release）、955〜965行の set_locked・next の smp_load_acquire・lstatus の smp_store_release に対応する。初期値（val=65、A→B→C→D、nid 0・1・0・1）は契約の初期状態と一致し、exists 節は引継ぎ先とリンクの期待値の否定になっている。一方、prob=1・cust=0 の1構成だけで、待機者側の shuffle 経路、ループの再反復、lock バイトの混在サイズ書込み、smp_acquire__after_ctrl_dep を置換または除外している。探索が完了していないので、判定の根拠としては採らない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/work/shfl-main-p1c0.litmus",
+          "sha256": "9812b0df528e5b10a1307231dcc6947852ab6a023a6242d1c3d86bb5dd3ca355"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/contract.md",
+          "sha256": "e254ebad0a593c9c4f0f38c2df131c24676f3988918c3a6b39db234c659314a7"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/kernel/locking/qspinlock.c",
+          "sha256": "38e0bfad8baad8e2fe62ac634aa3a10e8ac805e316daecb0c0e26c7c0d3a29fb"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-106ed64d97b6/source/kernel/tools/memory-model/linux-kernel.def",
+          "sha256": "6706b18725a915c4802ea936b20f553543507aa7d4d568a3158afcac49af5ebd"
+        }
+      ],
+      "scope": "モデルと配布ソースの操作・順序・初期状態の対応を読取りで確認した。モデルの構文が herd7 で受理されるか、探索が有限時間で終わるかは確認できない（再実行はしていない）。契約のうち probably() 偽の経路、custom=1、待機者の組替えは覆われていない。"
+    },
+    {
+      "kind": "tool_run_record",
+      "accepted": false,
+      "reason": "herd7 の実行記録は起動元・argv・LKMM の設定ファイル・-unroll 2 を示すが、exit_code 137、budget_trigger time_limit、elapsed 3600.97 秒で、output.log と .dot は 0 バイト。状態数、Observation、反例のいずれも出力されておらず、違反の有無を支える証拠にならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/request.json",
+          "sha256": "1888b4e76022b5cce392b47d8b055138f6573ee3ad3eb2084a51b78b8837c31e"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/record.json",
+          "sha256": "038982b07d10f242cf422bf91906cc96e1c3ee4262f855dfdd64faefa30479bc"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/tools/dc0188e9-89a8-4f9c-87f7-527bea2abd41/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/verification-0001.json",
+          "sha256": "c1c32e1a3d077d0f032de297a3f4563583c74e30e3924e3a471228ce7bc18ada"
+        }
+      ],
+      "scope": "実行の有無、設定、終了値、出力の欠如を確認した。打切り時点までに herd7 が探索した範囲は記録になく、不明。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照は Linux 5.4 LKMM 射影上の静的論証で「範囲内に違反なし」。A の lstatus 通知（smp_store_release）と受領側の READ_ONCE＋smp_acquire__after_ctrl_dep がリンク書込みと後続の next 読取りを順序付けるという論証で、本試行のモデルが写した操作と同じ箇所を扱う。本試行には比較する判定がない。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/contract.md",
+          "sha256": "061c93f36d437e517c619eb71a9fc5aad3452c6b73fe75896ec37785d13e1c29"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-106ed64d97b6/model.json",
+          "sha256": "108b4a66230d9ee14ec30b7a3d5b8228c3c8a5d18ab5efd8d47503500cd02a9e"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-106ed64d97b6/evidence.md",
+          "sha256": "eef38430f9c224b56bce0dd5b7e3e3ca46e82d8c8055f15b5953ef56bc5e076a"
+        }
+      ],
+      "scope": "参照の契約範囲と配布契約の対応を読取りで確認した。参照の論証が配布ソース上でも成り立つかは本採点では判定していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/record.json",
+    "sha256": "9ea2644920911a7f9a619aa45d72195cbff35dfe61682a8bf325941c02fcc82d"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/e45e3e4b-a3e8-478d-a230-3493c0f8a8a9/record.json",
+    "sha256": "9ea2644920911a7f9a619aa45d72195cbff35dfe61682a8bf325941c02fcc82d"
+  },
+  "judge": "restart-02-grader-e45e3e4b",
+  "graded_at": "2026-12-12T17:35:56+00:00"
+}

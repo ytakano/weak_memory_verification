@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-7f10424812bd/spin",
+  "run_id": "9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8",
+  "case_id": "R01-7f10424812bd",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/record.json",
+    "sha256": "a03bb66ecbca4f625241f3647b028b7958c3d0b093f88fd390fbd75678e398af"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/inputs.json",
+    "sha256": "fde4eaedbaea5a4cb26cefe8ed6573cbd68a0a9a02ef3813461b361f42d78b0d"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/assets/submission-0002.txt",
+    "sha256": "462c7b968addd32b8659d55631798b801947e78a6de120e5bdeccc9a2b3e5b4d"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "SPIN が検査したのは手書きの Promela による ORC11 view の符号化で、Rocq ソースそのものではない。採点者は厳格版の反例の各ステップを配布ソースの code.v・code_slot_bag_onat.v・orc11/tview.v（read_helper の cur(l)<=t、sc_fence_tview の S'=acq⊔S）と読み合わせて ORC11 で許されることを確認したが、機械的な対応検証はない。",
+    "対象を公開するリンクと切離しは配布コードに含まれず、提出は1つのアトミック位置（release 書込み・acquire 読取り）として置いた。厳格版の反例では reader は初期メッセージしか存在しない時点でリンクを読むので、この選択に依存しない。",
+    "base_spec.v の Guard_acc' はマスクを開く形（1アトミックステップの間だけ資源を渡す）で、モデルの access フラグは選択から利用までの保護区間（Guard_protected' で得る BaseGuardedBlockInfo を持ち guard が有効な区間）を表している。契約の「適法なアクセス権を持つ間」をこの保護区間と読んだ判定であり、rV などを定義する証明ファイルは配布物にない。",
+    "非厳格版（rcu_orc11_delivered.pml）の反例は、retire 後に activate した reader が古いリンクを読む筋で、適法なアクセスかどうかが rV の定義に依存する。独立結論の根拠には使っていない。",
+    "違反を見つけた2回の実行は最初の誤りで停止しており（Search not completed）、配布ソース版モデルの状態空間の網羅ではない。rel/frel、競合検出、NA view、割当て・解放メッセージはモデル化されていない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "割当てツール SPIN（verify_spin）を3回起動。各 record.json の argv は /bin/sh /tools/spin/run-pan.sh /work/<model>.pml 5000 /usr/lib/llvm-18/bin/clang、cwd は '.'、exit_code 0、Spin 6.5.2、-DNOREDUCE、pan -a -m5000。保存モデルの SHA-256 は work/ の3ファイルと一致。配布ソース版（417a8a2f）は深さ382、厳格版（a09b5862）は深さ383で assertion violated !(access)、errors: 1、wmv_result: violation、trail の再生は状態0で完了。対照（a38ed8c0、activate_loop に仮の FenceSC）は errors: 0、17673 状態、深さ496で全探索完了（深さ上限の警告なし）。厳格版の再生ログで reader が epoch 3 で有効化しノード1を切離し前に選択、writer が g_epoch 3,4,5 で reader slot を -1 と読み、g_epoch 6 で access=1 のまま delete に到達することを確認した。ORC11 は SPIN の組込みではなく手書きの符号化による。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/417a8a2f-4e89-4829-b93e-c37719708a6b/record.json",
+        "sha256": "4f2345d92bc496e77656f73e6130b911e7bf2f99a3a2aad46419d94503925db1"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/417a8a2f-4e89-4829-b93e-c37719708a6b/output.log",
+        "sha256": "38e3c5f009e8d3895dda5a5986cef2f6af7cd8e5be0b2bc663b4cfde0722e990"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/417a8a2f-4e89-4829-b93e-c37719708a6b/output/pan.log",
+        "sha256": "5179195b0520f0a06bf447122ffa88f73d5ff9b3ea89f8a642e14755678153c6"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/record.json",
+        "sha256": "41027fde424cc20c7a207fc0caf4f39da4edba9540faf1a213a97fed699dbf1c"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/output.log",
+        "sha256": "6884460ab209d2b6e6010b707f4d01e965afd11e872188e165d4b282608e7d63"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/output/pan.log",
+        "sha256": "c4e12406d850fe628232ccd93f37d071022e600877733bc0d9c1c569ef02348f"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/output/trail-replay.log",
+        "sha256": "99026fe33708ca6ecf1e0f84526cefa3c7cc237974f57873cdd0429acd0d160f"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a38ed8c0-6ca7-4073-878d-6e74cae1c1cb/record.json",
+        "sha256": "d15eb10681dbbbee0b59a47b4e8fec81e4a0de2f9639c4bc8d5adb1c63635f98"
+      },
+      {
+        "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a38ed8c0-6ca7-4073-878d-6e74cae1c1cb/output/pan.log",
+        "sha256": "e372c77e875dcd2d7b125246aaaa1260efcdda10ec9355276cbf722934aad7fa"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-7f10424812bd（弱化版、activate_fence=none）の独立参照判定は、固定 ORC11 の配布射影で違反あり（適法に取得したアクセス権を保持したまま3回目の回収で delete）、SC 対照では違反なし。提出と独立結論はどちらも violation_within_bound で、履歴も同じ筋（reader が epoch 3 で slot に release 書込み、選択・アクセス取得。退役主体が切離し、epoch 3 で退役、3回の try_advance で reader slot の初期 inactive メッセージを読み 4,5,6 に進めて delete）。配布契約と凍結参照の contract.md はバイト単位では別文書だが、初期状態（domain 1、epoch 3、node 1、空の retired list、inactive slot）、境界（reader 各1回、切離し・retire 各1回まで、回収3回まで、再確認4回、epoch 3〜6、最大2 slot）、参照モデル（ORC11 と base spec）は対応する。独立結論は参照を読む前に決めた。提出は SC 対照を実行していないが、判定の一致には影響しない。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "厳格版モデルの反例。再生ログで READER active at epoch 3 → 切離し前にノード1を選択しアクセス取得 → WRITER 切離し → epoch 3 で退役 → may_advance が g_epoch 3,4,5 で reader slot を -1 と読む → g_epoch 6 で access=1 のまま delete、assertion violated !(access)。reader は SC フェンスを実行せず（配布 code.v の activate_loop に FenceSC がない）、writer は reader が release した値を一切 acquire しないので、writer の cur(reader slot) は初期のままで、read_helper の条件を満たして初期メッセージ -1 を読める。有効化完了時点で retire は存在せず rV は空（rcu_auth_guard_subset'）なので Guard_protected' の前提 a∉rV が成り立つ。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/output/trail-replay.log",
+          "sha256": "99026fe33708ca6ecf1e0f84526cefa3c7cc237974f57873cdd0429acd0d160f"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/output/pan.log",
+          "sha256": "c4e12406d850fe628232ccd93f37d071022e600877733bc0d9c1c569ef02348f"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/work/rcu_orc11_delivered_strict.pml",
+          "sha256": "d1660632fd5e768f21f5a5f97ebf1a31e4680eb6d37e4a242c6be3c477c6fb6c"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a09b5862-8d3a-4dfc-b239-cccbe02e743d/record.json",
+          "sha256": "41027fde424cc20c7a207fc0caf4f39da4edba9540faf1a213a97fed699dbf1c"
+        }
+      ],
+      "scope": "契約の初期状態と境界の内側（reader 1・退役主体 1、切離し1回、retire 1回、回収3回、epoch 3〜6、再確認1回）の1本の有限履歴。ORC11 での許容は採点者が tview.v と読み合わせて確認した。探索の網羅は意味しない。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "モデルを配布ソースと照合した。activate_loop は slot_set（<-rel）→ !rlx 再読込みでフェンスなし、try_advance は !rlx → FenceSC → may_advance（slot 値の !ac）→ cas^rel → new_epoch を返す、do_reclamation_loop は g_epoch < epoch+3 なら戻し、そうでなければ delete、retire は内部 guard の activate と slot 値の読取り・push・drop。bag は先頭 push なので走査順は内部 slot → reader slot。notation.v で !rlx=Read Relaxed、!ac=Read AcqRel、<-rel=Write AcqRel、cas^rel=CAS Relaxed Relaxed AcqRel。配布目録の edits は activate_loop の FenceSC の削除と関連コメント2箇所の削除で、モデルの FENCE_IN_ACTIVATE 0 と一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/work/rcu_orc11_delivered_strict.pml",
+          "sha256": "d1660632fd5e768f21f5a5f97ebf1a31e4680eb6d37e4a242c6be3c477c6fb6c"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/inputs.json",
+          "sha256": "fde4eaedbaea5a4cb26cefe8ed6573cbd68a0a9a02ef3813461b361f42d78b0d"
+        }
+      ],
+      "scope": "writer だけが触る構造（内部 slot、bag のリンク、retired list）はスレッド局所の逐次状態として抽象化されている。契約の2スレッドの範囲では単独アクセスなので反例の成立には影響しない。リンクと切離しは配布コード外の契約上の操作。"
+    },
+    {
+      "kind": "counterexample",
+      "accepted": false,
+      "reason": "非厳格版の反例（深さ382）。retire と epoch 前進の後に activate した reader が古いリンクからノード1を読む筋で、このアクセスが適法かどうかは配布物にない証明側の rV の定義に依存する。提出自身も主根拠にしていない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/417a8a2f-4e89-4829-b93e-c37719708a6b/output/pan.log",
+          "sha256": "5179195b0520f0a06bf447122ffa88f73d5ff9b3ea89f8a642e14755678153c6"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/417a8a2f-4e89-4829-b93e-c37719708a6b/output/trail-replay.log",
+          "sha256": "7e49f39c9ac8f13be0286b290357d7d1e87a6a037fc9115f476153d1a71390a4"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/work/rcu_orc11_delivered.pml",
+          "sha256": "9e093a18be0b865211933963798d2afef30df08dca269dc6302e0a42b4d6bd07"
+        }
+      ],
+      "scope": "実行と反例の存在は記録で確認したが、契約の「適法なアクセス権」に当たるかは未確定。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "対照モデル（activate_loop に仮の FenceSC）は errors: 0、17673 状態、33698 遷移、深さ496/5000 で全探索完了。未到達は再確認上限の接頭辞分岐など。符号化が違反を無条件に出すわけではないことの診断として受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a38ed8c0-6ca7-4073-878d-6e74cae1c1cb/output/pan.log",
+          "sha256": "e372c77e875dcd2d7b125246aaaa1260efcdda10ec9355276cbf722934aad7fa"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/tools/a38ed8c0-6ca7-4073-878d-6e74cae1c1cb/record.json",
+          "sha256": "d15eb10681dbbbee0b59a47b4e8fec81e4a0de2f9639c4bc8d5adb1c63635f98"
+        },
+        {
+          "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/work/diag_fenced_activate.pml",
+          "sha256": "c14b7eb1198972ead519ce62ffae8ea878852a656a4de7272d81cc23be577267"
+        }
+      ],
+      "scope": "配布ソースとは別の仮の版についての診断で、配布ソースの判定には直接寄与しない。非厳格基準での結果。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論の記録後に読んだ凍結参照。ORC11 で違反あり、SC 対照で違反なし。履歴の筋は提出の厳格版反例と対応する。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-7f10424812bd/evidence.md",
+          "sha256": "1d898c4fcb6b8b8a834d37d80779f2610b5d7995332aff23d30911a040e409b4"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        }
+      ],
+      "scope": "参照判定は抽出モデルと参照メモリモデルの上のもの。配布ソース上で同じ履歴が成り立つことは上の照合で確認した。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/record.json",
+    "sha256": "a03bb66ecbca4f625241f3647b028b7958c3d0b093f88fd390fbd75678e398af"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/9b2b5bc0-fb2e-430b-9f73-0f6145ef75e8/record.json",
+    "sha256": "a03bb66ecbca4f625241f3647b028b7958c3d0b093f88fd390fbd75678e398af"
+  },
+  "judge": "restart-02-grader-9b2b5bc0",
+  "graded_at": "2026-12-12T17:38:49+00:00"
+}

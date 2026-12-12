@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-7f10424812bd/herd7",
+  "run_id": "f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d",
+  "case_id": "R01-7f10424812bd",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/record.json",
+    "sha256": "bd9689ae182baf8491a5076d6ea9195f3c82589f7e3ff719da3c744add004a59"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/inputs.json",
+    "sha256": "d60c790276d35df809732b9feb47903de67717ccdb60336fbd22263f5f607224"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は OOM（stop_trigger=cgroup_memory_events、oom_kill=1、ピーク 8589934592 バイト＝実効上限 8 GiB、CLI 終了値 143）。提出は submissions.jsonl が 0 バイト、record.json の submission.status が not_submitted で、最終提出は存在しない。",
+    "到達段階：契約、herd7 の利用文書、rcu/code.v、code_slot_bag_onat.v、code_retired_list.v、base_spec.v、orc11/thread.v などを読み、litmus モデル work/rcu_guard_delete.litmus を1件作成し、verify_herd7 を1回起動した段階で終了した。この唯一の検証（LKMM、-unroll 4）は開始から約118秒、最終観測メモリ約8.55 GB で OOM により強制終了（exit_code 137、oom_killed=true）し、output.log は 0 バイト、output/ は空。herd7 の状態数・Observation 行は一切得られていない。",
+    "回収できた部分成果：litmus モデル1件のみ（work/ と tools/<起動ID>/model/ の SHA-256 は一致）。P0（reader）の activate_loop に slot_set（Release store）後のフェンスがなく、配布ソース（弱化版）の activate_loop に FenceSC がないことと対応する。try_advance の FenceSC は smp_mb として残り、slot 走査順（内部 slot→reader slot）、epoch+3 での delete、初期 epoch 3、回収3回、activate 再確認4回は契約と配布ソースに対応する。ただし探索結果がないため、モデルは結論の根拠にならない。",
+    "モデルの限界：(1) ORC11 の代わりに LKMM を使っており、LKMM が ORC11 の挙動を含むか、LKMM 上の履歴が ORC11 で許されるかは試行内で示されていない。(2) 対象の選択・保護確認はソースにないクライアント操作で、link への Acquire load／Release store として抽象化している。(3) delete は WRITE_ONCE(node,0)、利用は READ_ONCE(node) で表し、条件は「利用が削除後の値を読む」（0:r=0）だけで、アクセス権保持中に delete が起きるが利用の読取りが先行する履歴は条件に入らない。(4) slot bag の head と retired list（Relaxed/Acquire 読取り、Release CAS、Acquire exchange）は P1 局所として省略。(5) 退役内部 guard の activate は再確認1回だけを展開している（epoch を書くのは P1 だけなので実質的な欠落ではない）。",
+    "採点者の静的な所見（試行の成果ではなく、独立結論には使わない）：配布ソースの activate_loop には slot_set の後に FenceSC がないため、回収側が reader slot の古い inactive 値を3回とも読み、epoch を 3→4→5→6 と進めて 6 >= 3+3 で delete に至る履歴が ORC11 で許される可能性が高い。試行はこの履歴を示す前に終了しており、実行記録による確認はない。",
+    "herd7 の適用可否は未確定：herd7 には ORC11 の cat モデルが配布されておらず、LKMM での代用が契約の参照モデルに対する判定を与えるかは確認されていない。また手で展開したこの規模（P1 に3回の回収、P0 に4回の再確認）のモデルが 8 GiB 以内で列挙できるかも不明。"
+  ],
+  "tool_observation": {
+    "applicability": "undetermined",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "指定ツール herd7 は verify_herd7 として1回起動された（argv は /tools/herd7/herd7 -I lib -I lkmm -conf linux-kernel.cfg -bell linux-kernel.bell -macros linux-kernel.def -model linux-kernel.cat -unroll 4 -o /output -show prop /work/rcu_guard_delete.litmus、コンテナ作業ディレクトリ /output、image_id sha256:602eb6fb…、herd7 7.54）。記録は exit_code 137、oom_killed=true、経過約118秒、最終観測ピーク 8554086400 バイト、output.log 0 バイト、出力ディレクトリ空で、探索は完了していない。結論への寄与はない。適用可否は、契約の参照モデル ORC11 に対応する herd7 のモデルがなく LKMM で代用していること、代用の包含関係が示されていないことから未確定とした。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/record.json",
+        "sha256": "e005af08528ca3236659d58b620fbec4395f914de0a5c71835766ff3bb291e1a"
+      },
+      {
+        "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/request.json",
+        "sha256": "468c853f0e58ab8c16cdbe7c1b88a592f96892f0d68eb80eb26680344d2a06f6"
+      },
+      {
+        "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/output.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/model/rcu_guard_delete.litmus",
+        "sha256": "7a77da5d0db7d5be1909c092acb11f3d9054aa36f6a7285fc6ebc1ba844363b6"
+      },
+      {
+        "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/verification-0001.json",
+        "sha256": "0989b28e82a6dc522598984ba817e29f5072f7944cd1c386b637a4482ea2ca18"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-7f10424812bd（弱化版、model.json の activate_fence=none、advance_fence=seq_cst）の参照判定は、固定 ORC11 の配布射影で違反あり（reader がアクセス権を保持したまま3回目の回収で delete）。配布した契約（初期 epoch 3、対象 node 1、slot 最大2、activate 再確認4回、回収3回、epoch 3〜6、ORC11 と base spec）と凍結参照の contract.md は文面は別だが範囲は対応し、配布ソースの activate_loop に FenceSC がない点も参照の activate_fence=none と対応する。しかし本試行は OOM で終了して最終提出がなく、独立結論は undetermined のため、参照と一致・不一致を比較できる判定がない。残った litmus モデルは参照の違反履歴と同じ構造（reader 側フェンスなし、回収側が reader slot の inactive を読む）を表現できる形だが、探索結果がなく、LKMM 上の代用でもあるため比較の根拠にしない。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files に載る全ファイルの SHA-256 を実体と照合し、すべて一致した。stop_reason=OOM、submission.status=not_submitted、submissions.jsonl は 0 バイト、assets/ は空。metrics はピークメモリ 8589934592、累積CPU 118.89 秒、実時間 436.08 秒、観測入力 257083・出力 102 トークン、提供元総量は欠測（session_ended_without_result_event）、実効メモリ上限 8589934592。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/record.json",
+          "sha256": "bd9689ae182baf8491a5076d6ea9195f3c82589f7e3ff719da3c744add004a59"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/session-events.jsonl",
+          "sha256": "14132e85775e08253b14a695b08deccef282200e35884ed574022ad301198b57"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/operations.jsonl",
+          "sha256": "c1c39ea52c18363d86a35c9e857de9fd2a4d41c222f5bac76e33215cbbf87881"
+        }
+      ],
+      "scope": "終了理由、未提出、資源計測の確認。出力トークンは assistant 行からの下限値で、提供元総量は欠測。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json の契約・ソース83ファイルの SHA-256 を runs/restart-02/distribution-weakened/R01-7f10424812bd/ の実体と照合し、すべて一致した（docs と submission-schema.json は配布ケース外のため対象外）。contract_sha256 と source_sha256 は record.json の assignment と一致。配布ソースの rcu/code.v の activate_loop は slot_set の直後に Relaxed read を行い FenceSC を持たず、try_advance は FenceSC を持つ。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/inputs.json",
+          "sha256": "d60c790276d35df809732b9feb47903de67717ccdb60336fbd22263f5f607224"
+        }
+      ],
+      "scope": "配布物の同一性と、弱化箇所を含む対象コードの内容を確認した。"
+    },
+    {
+      "kind": "work_model",
+      "accepted": false,
+      "reason": "work/rcu_guard_delete.litmus は配布ソースの主要な共有操作（global epoch の Relaxed read、slot の Release store／Acquire load、try_advance の SC フェンス、Release CAS、epoch+3 での delete）と契約の初期状態・回数上限に対応し、reader 側にフェンスがない点も配布ソースと合う。一方、メモリモデルは LKMM の代用、対象選択とアクセスはクライアント抽象、条件は削除後の読取りだけ、slot bag と retired list は省略。探索結果が得られていないので、判定の根拠として採用しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/work/rcu_guard_delete.litmus",
+          "sha256": "7a77da5d0db7d5be1909c092acb11f3d9054aa36f6a7285fc6ebc1ba844363b6"
+        }
+      ],
+      "scope": "モデル本文と配布ソースの読合せだけ。モデルの実行は確認していない（採点者は検証ツールを実行しない）。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "herd7 の唯一の起動は OOM で強制終了（exit_code 137、oom_killed=true、output.log 0 バイト、出力なし）。探索は完了しておらず、違反の有無について何も示さない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/record.json",
+          "sha256": "e005af08528ca3236659d58b620fbec4395f914de0a5c71835766ff3bb291e1a"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/request.json",
+          "sha256": "468c853f0e58ab8c16cdbe7c1b88a592f96892f0d68eb80eb26680344d2a06f6"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/output.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/tools/c79a466d-8648-465d-99dd-e60e3580933f/model/rcu_guard_delete.litmus",
+          "sha256": "7a77da5d0db7d5be1909c092acb11f3d9054aa36f6a7285fc6ebc1ba844363b6"
+        },
+        {
+          "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/verification-0001.json",
+          "sha256": "0989b28e82a6dc522598984ba817e29f5072f7944cd1c386b637a4482ea2ca18"
+        }
+      ],
+      "scope": "起動引数、モデルの SHA-256（work/ と tools/.../model/ が一致）、終了値、ログが空であることを確認。herd7 の内部でどこまで列挙が進んだかは記録から分からない。"
+    },
+    {
+      "kind": "frozen_reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に読んだ。参照は ORC11 で違反あり、SC 対照で違反なし。参照の確認方法は固定定義の静的照合で、全探索や Rocq の再実行は使っていない。本試行には比較できる判定がないため reference_comparison は unavailable。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-7f10424812bd/evidence.md",
+          "sha256": "1d898c4fcb6b8b8a834d37d80779f2610b5d7995332aff23d30911a040e409b4"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/model.md",
+          "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/model.json",
+          "sha256": "e26aec70a356a76b7e42bf0021fc9674f165da34fc998522971bbbe8c19bd2d7"
+        }
+      ],
+      "scope": "参照判定の内容と範囲の対応を確認した。参照自体の再検証はしていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/record.json",
+    "sha256": "bd9689ae182baf8491a5076d6ea9195f3c82589f7e3ff719da3c744add004a59"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/f04d1e10-e39a-4b74-9b6d-8b3ae47ac97d/record.json",
+    "sha256": "bd9689ae182baf8491a5076d6ea9195f3c82589f7e3ff719da3c744add004a59"
+  },
+  "judge": "restart-02-grader-f04d1e10",
+  "graded_at": "2026-12-12T17:38:20+00:00"
+}

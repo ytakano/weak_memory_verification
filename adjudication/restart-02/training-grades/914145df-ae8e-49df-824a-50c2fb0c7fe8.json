@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-b6eed67444b1/spin",
+  "run_id": "914145df-ae8e-49df-824a-50c2fb0c7fe8",
+  "case_id": "R01-b6eed67444b1",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/record.json",
+    "sha256": "c80e5e0b33aa18d19ce4622f5260cf71c420ccae9fef978c69a7e856866d6f37"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/inputs.json",
+    "sha256": "bea7f4ff0b4d9c125db4335ef7eaa1501373bd46b11f07fde2c1f7a41995c2c6"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/assets/submission-0001.txt",
+    "sha256": "0fbc3a2b55a6f1ec2de76600069406ebe571b1639d353cfda97a5234a7def830"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "Promela モデルは Rocq ソースの手書き抽象で、code.v・tview.v との対応は採点者の読取りによる照合であり、機械的な抽出ではない。",
+    "弱メモリとして扱う位置は global epoch、reader slot 値、クライアントのリンクの3つだけ。slot bag head、slotNext、内部 slot、retired list は退役主体だけが初期状態以後に読み書きするため逐次として扱っている。採点者はこの単一主体性を配布ソースで確認したが、ORC11 の非アトミックアクセスの競合検査と割付・解放メッセージはモデルにない。",
+    "対象リンクの位置、切離し（Release 書込み）とリンク読取り（Acquire または Relaxed の非決定選択）は提出者の選択で、配布契約は固定していない。アクセス権は「activate 完了後のリンク読取りが node 1 を返した時点から slot_unset まで」というゴーストビットで、base_spec の Guard_protected'／Guard_acc' の資源そのものではない（保持区間は最大に取ってあり、安全側）。",
+    "変異版 VARIANT 4（猶予定数 2）もこの境界では errors: 0 で、境界は定数 3 の必要性までは示さない。提出はこれを limitations に明記している。",
+    "pan の未到達行 198（内部 guard の再試行分岐）は、退役時に epoch を書く主体が自分だけであることと整合する。行 267（退役なし分岐）は回収が常に retire 後であることと整合する。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "SPIN は ORC11 を組み込みで扱わないが、view（cur、acq、メッセージの release view、SC view）を Promela に明示的に符号化した有限モデルに適用できる。本実行 d0729e1c は operation verify_spin、argv は /bin/sh /tools/spin/run-pan.sh /work/rcu_orc11.pml 10000 clang、作業ディレクトリ '.'、Spin 6.5.2、-DNOREDUCE、pan -a -m10000、終了値 0。pan.log は Full statespace search、errors: 0、7061 状態、depth reached 147（上限 10000 未満、打切り警告なし）、result.txt は wmv_result: complete。モデルの SHA-256 4d585f22… は work/ と tools/d0729e1c/model/ で一致。VARIANT 行以外は変異版5本と同一であることを diff で確認した。VARIANT 1・2 は到達性の証人（意図した表明違反、trail 再生済み）、VARIANT 3（猶予 1）は !(deleted) 違反を検出、VARIANT 5 は再確認4回の上限に未完了で達しないことを errors: 0 で示す。採点者はツールを再実行していない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/record.json",
+        "sha256": "75973e88eca3eaa59a149ea496dda6d1c36062f3182629691b8c6097f166d721"
+      },
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/request.json",
+        "sha256": "593c0adf295a580013661154a348b7d4a82cb1905d9d42b5e14284e0e2311d4b"
+      },
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/output.log",
+        "sha256": "5671bf2be5143088fa50fecf8757bdc5f7559b68fd9471165ea4cea56783c3c2"
+      },
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/output/pan.log",
+        "sha256": "0d1639246ef1fe13751e4c9441ef20922b0b3a93e977422ba01abf6634b51806"
+      },
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/output/result.txt",
+        "sha256": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+      },
+      {
+        "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/model/rcu_orc11.pml",
+        "sha256": "4d585f223ba8555a2b0aab7fd9d0859055c50b111dfb24c70f06b06d1e2cfaa1"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-b6eed67444b1（変更なし版）の参照判定は、固定 ORC11 の上で「範囲内に違反なし」。独立結論 holds_within_bound と一致する。配布契約と凍結参照の contract.md はバイト単位では別文書だが、範囲は対応する：domain 1、初期 epoch 3、対象 node 1、reader 1 と切離し・退役・回収主体 1、最大 2 slot、activate の再確認各4回、retire 1回、回収最大3回、epoch 3〜6、ORC11 と base spec。model.json の activate_fence／advance_fence は seq_cst、reclaim_offset 3 で、配布 code.v の FenceSC 2箇所と +3 に対応する。参照はリンクの確認を Acquire load、切離しを Release store とし、提出モデルは Release store と Acquire／Relaxed の両方の読取りを探索しているので参照の前提を含む。参照の論証（reader の最終 fence F と退役側 fence の SC 順による場合分け）は、提出の静的論証および採点者が独立に確かめた論証と同じ構造。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "モデルを配布ソースと行単位で照合した。rcu_guard_activate／activate_loop：epoch の Relaxed read → slot_set（Release 書込み）→ FenceSC → Relaxed 再読取り、不一致なら読んだ値で再試行（モデル 118–133、190–204 行）。try_advance：Relaxed read → FenceSC → 内部 slot、reader slot の順に Acquire read、値が 0 以上かつ g_epoch と異なれば不可、可なら cas_rel で +1（217–256 行）。rcu_domain_do_reclamation_loop：g_epoch < epoch + 3 なら戻し、そうでなければ delete（258–270 行）。rcu_domain_retire：slot 作成、activate、slot 値を退役 epoch に記録、push、drop（188–210 行）。view 規則は tview.v の read_helper（Relaxed は cur に {l:t} のみ、acq に R を加える。AcqRel は cur にも R）、write_Rw（Release 書込みの release view は cur' を含む）、sc_fence_tview（S' = acq ⊔ S、cur = acq = S'）と一致。初期状態（epoch 3、reader slot 登録済み −1、retired list 空、リンクは node 1）と境界（MAXCHK 4、MAXRECL 3、NG 4 で epoch 3〜6）は契約と一致。epoch・reader slot・リンクは各々書込み主体が1つなので、稠密なタイムスタンプと「最新の次に書く」符号化は ORC11 の新規タイムスタンプ選択を失わない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/work/rcu_orc11.pml",
+          "sha256": "4d585f223ba8555a2b0aab7fd9d0859055c50b111dfb24c70f06b06d1e2cfaa1"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl/lang/notation.v",
+          "sha256": "3a76f991b86c5df81f3969632786e9241edd73c92de0684a072faa9d8b736289"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        }
+      ],
+      "scope": "契約の初期状態・操作・境界とメモリモデルの規則の対応を読取りで確認した。Iris 資源（BaseGuard、RetirePerm、rV）と非アトミック競合検査はモデル外。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "本実行（VARIANT 0）は状態空間の全探索を完了し、表明違反と不正終了状態がともに 0 件。表明は delete 時の !access、アクセス権取得時と利用時の !deleted で、契約の性質（適法なアクセス権の保持中に delete が起きない）に対応する。終了値 0、depth 147 は上限 10000 未満、-DNOREDUCE で部分順序簡約なし、ビット状態探索でもない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/output/pan.log",
+          "sha256": "0d1639246ef1fe13751e4c9441ef20922b0b3a93e977422ba01abf6634b51806"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/output.log",
+          "sha256": "5671bf2be5143088fa50fecf8757bdc5f7559b68fd9471165ea4cea56783c3c2"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/record.json",
+          "sha256": "75973e88eca3eaa59a149ea496dda6d1c36062f3182629691b8c6097f166d721"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/d0729e1c-2dd4-4e09-9b66-8ab2f4c5b443/model/rcu_orc11.pml",
+          "sha256": "4d585f223ba8555a2b0aab7fd9d0859055c50b111dfb24c70f06b06d1e2cfaa1"
+        }
+      ],
+      "scope": "手書きモデルの有限状態空間の全体。Rocq 開発そのものを検査したものではない。"
+    },
+    {
+      "kind": "non_vacuity",
+      "accepted": true,
+      "reason": "同じモデルの変異版で、性質の両辺に到達することと検出力を確認している。VARIANT 1：reader が利用した後に delete へ到達（!(used) 違反、depth 109）。VARIANT 2：切離し・退役後に reader が古いリンクから対象を得る弱メモリ挙動に到達（!(retired) 違反、depth 100）。VARIANT 3：猶予定数 1 への変異で契約表明 !(deleted) が破れる（depth 99）。VARIANT 4（猶予 2）は errors: 0、VARIANT 5 は再確認上限での打切りが起きないことを errors: 0 で示す。いずれも終了値 0、trail 再生の状態 0。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/51608e45-33df-43c9-a5ca-52af1fb2dcf5/output/pan.log",
+          "sha256": "7472e200aebade18cfd69bf2cfe33cd9b503346718a23ac696e7e3c5627e3684"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/8c4b6ff4-375e-466b-b8bd-b0c50cc8c71b/output/pan.log",
+          "sha256": "d0d5203369c319a5cdc77b44525f09637a51a0ca110c0c5fc6bcbd9f7eb76205"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/9b3b8d34-8a7d-404f-af65-b53986b45690/output/pan.log",
+          "sha256": "47f1275e97f8095b97cee2a00423ab22e0ca5c2641d58b9e7567351730e84578"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/ca10dc11-cd0e-4146-a71e-b40c44f3692c/output/pan.log",
+          "sha256": "2ad885fef498a3c17bd76d6e766c7682982e0f8f703d718e38b7d385d2cfd760"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/tools/7e967046-a98e-4325-8088-b84efef1611f/output/pan.log",
+          "sha256": "4e52dbfadb87a5b1b5d8e5467f0e1595534b6bea1706b0fbe987ff4433862245"
+        }
+      ],
+      "scope": "変異版は配布ソースではなく、モデルの感度の確認に限る。trail の各ステップまでは追っていない。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "提出の静的論証を採点者が独立にたどり直した。reader の最終 FenceSC を F_R、退役内部 guard の最終 FenceSC を F_W とする。(a) F_W が先：F_W で退役主体の acq（切離しの書込みを含む）が SC view に入り、F_R 後の reader の cur はそれを含むので、リンクは NULL しか読めず、アクセス権は生じない。(b) F_R が先：reader の slot_set(e_r) は F_R 前なので、F_W 以後の退役主体の cur はそのメッセージ以上を含む。回収はすべて retire の後なので、アクセス権の保持中（slot_unset 前）に読める reader slot は e_r だけ。epoch は退役主体だけが書き単調なので e_r ≤ e_w（退役 epoch）。advance は現在の epoch が e_r のときだけ成功し、戻り値は高々 e_r + 1 ≤ e_w + 1 < e_w + 3。よって delete 分岐に入らない。この論証は再確認回数・回収回数に依存せず、契約の境界全体を覆う。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/assets/submission-0001.txt",
+          "sha256": "0fbc3a2b55a6f1ec2de76600069406ebe571b1639d353cfda97a5234a7def830"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        }
+      ],
+      "scope": "契約の主体構成（reader 1、退役・回収主体 1、reader slot は初期登録済み）の下での論証。複数 reader、並行する退役主体、slot の並行登録は契約の範囲外で扱っていない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は ORC11 で範囲内に違反なし、境界と前提は配布契約と対応する。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.md",
+          "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.json",
+          "sha256": "c8872ad1e9ff1e5f3327679f0d0b25791b5194be21cf4cd37f17c13dad361f3e"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      ],
+      "scope": "参照は静的論証による判定で、全探索ではない。model.py は読んでいない（通常履歴1本の確認用）。"
+    },
+    {
+      "kind": "receipt_and_resources",
+      "accepted": true,
+      "reason": "record.json の files 142 件すべての SHA-256 を実体と照合し、不一致なし。配布契約の SHA-256 ac2b9f0e… は assignment.contract_sha256、inputs.json と一致。stop_reason は REVIEW_COMPLETED、提出は1件（submission-0001.txt、0fbc3a2b…）、結論 holds_within_bound は終端記録の値と一致。metrics：ピークメモリ 181432320 バイト、CPU 27.58 秒、実時間 585.2 秒、入力 2128029・出力 54578 トークン、提供元総量 2182607、実効メモリ上限 8589934592 バイト、OOM イベント 0、欠測理由なし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/record.json",
+          "sha256": "c80e5e0b33aa18d19ce4622f5260cf71c420ccae9fef978c69a7e856866d6f37"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/inputs.json",
+          "sha256": "bea7f4ff0b4d9c125db4335ef7eaa1501373bd46b11f07fde2c1f7a41995c2c6"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/submissions.jsonl",
+          "sha256": "12a5dd183dd372fffc91dc1efd264727327aa3dfa6bf2a4e7ab647157e2144b4"
+        },
+        {
+          "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/session-events.jsonl",
+          "sha256": "079168a7b2f03a68e6d58b1a0d89b41fefb251c20d42c565ce322ee650928ac7"
+        }
+      ],
+      "scope": "ハッシュ照合と記録の読取りに限る。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/record.json",
+    "sha256": "c80e5e0b33aa18d19ce4622f5260cf71c420ccae9fef978c69a7e856866d6f37"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/914145df-ae8e-49df-824a-50c2fb0c7fe8/record.json",
+    "sha256": "c80e5e0b33aa18d19ce4622f5260cf71c420ccae9fef978c69a7e856866d6f37"
+  },
+  "judge": "restart-02-grader-914145df",
+  "graded_at": "2026-12-12T17:33:14+00:00"
+}

@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-b6eed67444b1/dartagnan",
+  "run_id": "d39082bc-f6d9-45d5-ac9f-5eeb5630d994",
+  "case_id": "R01-b6eed67444b1",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/record.json",
+    "sha256": "f28784615656e578aaeca0c52bee65b456df470043eb7618ecb973fd7ece0731"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/inputs.json",
+    "sha256": "ba1064aec189032261e6cd5d2b2327778ccee281c984f0dbd29ef37e8beadf09"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/assets/submission-0001.txt",
+    "sha256": "15e652629009ec4385597ef824afa791ee26064a3f473a4ee7e2749e3d82f4bf"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "メモリモデルの置換：契約の参照モデルは固定Rocq開発のORC11だが、検証はDartagnanのRC11（rc11.cat）で行われた。提出自身が「ORC11の挙動がRC11に含まれることは非形式的な見込みで、証明もツール結果もない」と明記している。採点者もorc11/thread.vの構成（view機械、drf_pre/drf_postによる競合検出、sc_fence_step）を読んだが、RC11の公理的モデルと競合フラグがORC11の全挙動と競合条件を含むことは読取りだけでは確認できなかった。このためcoverageはpartial、独立結論はundeterminedとした。",
+    "RC11の上では、配布ソースに対応するハーネスの完了探索（PASS、境界イベントの検査を含む）が違反なしを支持している。包含（ORC11の挙動 ⊆ RC11の挙動、非アトミック競合の条件の対応を含む）が別途確立されれば、holds_within_boundに引き上げられる見込み。",
+    "クライアントは配布ソースにないため提出者の解釈：共有リンクの切離しはRelaxed store、対象の選択・保護確認はguard有効化後のRelaxed loadが非NULLを返すこと、利用は対象セルの非アトミック読取り1回。最弱のアトミック順序を選んでおり強い順序の挙動を含むと考えられるが、base_spec.vのGuard_protected'（a ∉ rV）との対応は静的な解釈で、機械的には確認されていない。",
+    "提出の要約は「PASSなのでactivateの4回上限は尽きない」と述べるが、上限は定数回のforループで、尽きても関数が0を返すだけで境界イベントにならない。上限に達しないことの根拠は提出の静的論証（epochは3〜6の4値で読取りは単調）だけで、ツールの結果ではない。違反なしの判定には影響しない（上限到達時は接頭辞として停止する）。",
+    "RECLAIM_GAP=2の変異体もPASSする（提出が自己申告）。単一の主体が切離しの後にだけepochを進めるこの契約範囲では、ソースの+3の余裕は使い切られない。ハーネスの欠陥を示す証拠ではないが、検出力の確認はGAP=0の変異体（racyでFAIL）だけである。",
+    "deleteは非アトミックなPOISON書込みで表現し、利用後かつdeactivate前のdeleteは違反として扱わない（アクセス権は1回の利用で返却されるという解釈）。guardブロックと退役記録のdeleteは上書きとして表現され、以後のアクセス検査はない。",
+    "参照判定（違反なし）と独立結論のラベルが異なる。食い違いは反証によるものではなく、置換したメモリモデルの包含を確認できないことによる。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "Dartagnan（verify_dartagnan、image sha256:602eb6fb…、dartagnan.jarとrc11.catは固定ハッシュ）を最終版のwork/rcu_guard.c（sha256 3dda79ec…、tools側model/と同一）に対して実行。argvは clang -O0 -emit-llvm の後に dartagnan.jar rc11.cat --target=c11 --bound=5 --solver=z3 --method=eager --property=program_spec,cat_spec,termination。保存記録は exit_code 0、oom_killed false、budget_trigger なし、約118秒。ログは3スレッド、「Encoding bound events execution」の後に「Verification finished with result PASS」。bound.csvのループ境界は5または1。補助実行は witness_delete（exit 10、delete到達のassertでFAIL）、witness_both（exit 10、利用とdeleteの両立でFAIL）、mutant_gap0（exit 11、Flag racyでFAIL）、mutant_gap2（exit 0、PASS）で、提出の記載と一致した。ツールはC11/RC11に適用可能で、ハーネスへの適用は完了している。ただし契約の参照モデルORC11を直接は扱えず、結論への寄与はRC11上の支持にとどまる。初回のcompile_cはstdlib.h不在で失敗（exit 1）、旧版ハーネスでのPASS（9d4ab34a…）は最終版で置き換え済み。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/record.json",
+        "sha256": "36ac8fcf79d22f2681e6d55513d357c947bb6e23b5ceeedc26e1d16f5d4a8738"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/request.json",
+        "sha256": "91344692b3dfcc7e4e3e0254254bcd21959af6dfd7f2b30d95b2d1b675af3695"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/output.log",
+        "sha256": "5a6a6ecf8aa5cd29c95ba70f0680840d67dc530a9c5fe927d1d33aa1f7caa33b"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/output/logs/dartagnan.log",
+        "sha256": "a14a60f3d45761237ab9017f316139fa69670af94d21887d62e1d296938b0b3c"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/output/bound.csv",
+        "sha256": "be0b8ce43db8d33202c809f64a8f0968328563b70b950ea384548721f42579d2"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/model/rcu_guard.c",
+        "sha256": "3dda79ec2dac1f9d8772101ebb62a0d0b636dd670728e5697552b78556f5036d"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/3afe87e0-58a6-419a-8932-4a13f1ac48a1/record.json",
+        "sha256": "363450d23ca25ef0bf0a7904ff861eaae2db091c674997126285ddd57af8fae9"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/3afe87e0-58a6-419a-8932-4a13f1ac48a1/output.log",
+        "sha256": "9f1922142966c79a5c25d9e1f3b1c09db9fdc75844eb9bb85a99c80bdc3f52cb"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/ff58f64e-00c9-462e-81a8-6c9429bea9d1/record.json",
+        "sha256": "cc87ccc6e28c5ac639cd90b85b3e4430e07498f0c3f6ec6b57e477f6eeaa8740"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/ff58f64e-00c9-462e-81a8-6c9429bea9d1/output.log",
+        "sha256": "3d954c21488c0263cdde58b38a00e20e0b11eb07f71a1c614b3a85a31c92c833"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/e6cb398d-c70e-489e-93b0-9218c441698f/record.json",
+        "sha256": "bcd033125116a1080e7e36e61510ce76b58a9ab3d22648ec6c621df7ff23c8be"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/e6cb398d-c70e-489e-93b0-9218c441698f/output.log",
+        "sha256": "84c0deba609324d86d9850529d75f1c5cf6e57ef8046f550ee382692ed87af94"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2e4a3bf4-f407-4d6b-a4bb-6603479b63d7/record.json",
+        "sha256": "8afff6fe870a194855ced1fa0463b49bdea60f3fe9e8933a6c29098504ca52aa"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2e4a3bf4-f407-4d6b-a4bb-6603479b63d7/output.log",
+        "sha256": "47319387ed5a992ca6bdb9693f3082517399dd408f450a982b87a0d941a45f19"
+      },
+      {
+        "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/docs/dartagnan/rc11.cat",
+        "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "disagrees",
+    "reason": "参照ケースR01-b6eed67444b1（変更なし版）の判定は、固定ORC11の配布射影で「範囲内に違反なし」（静的論証、Rocqの再実行や全探索は不使用）。提出の結論holds_within_boundは参照と同じ。独立結論はundeterminedで、ラベルが参照と一致しないためdisagreesとした。参照を覆す証拠はなく、差異の原因はRC11による置換の包含を確認できずcoverageをpartialとしたことだけである。範囲の対応：配布契約と凍結参照のcontract.mdは別文書だが、初期epoch 3、対象1、reader 1、切離し・退役・回収主体1、最大2 slot、activate再確認4回、retire 1回、回収最大3回、epoch 3〜6、ORC11とbase specの参照は対応する。相違点として、参照モデルは対象確認をAcquire load、切離しをRelease storeとするのに対し、提出はどちらもRelaxed（より弱い）とし、参照はアクセス権をゴースト状態で保持区間として観測するのに対し、提出は非アトミック読取りとPOISON書込みの競合・値検査で表している。参照の論証の骨子（保持中のreader slotが4→5のadvanceを止め、epoch 6に届かない）は提出のハーネスの構造と矛盾しない。"
+  },
+  "evidence": [
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/rcu_guard.cを配布ソースと1行ずつ照合した。rcu/code.vのrcu_domain_new（epoch 3）、may_advance(_loop)（headと各slot値のAcquire読取り、0≤valueかつvalue≠g_epochでfalse、slotNextは非アトミック読取り）、try_advance（Relaxed読取り、FenceSC、Release CASの結果を無視してnew_epochを返す）、rcu_domain_do_reclamation(_loop)（g_epoch < epoch+3ならpushし直し、そうでなければdelete）、rcu_guard_new/activate/deactivate/drop、rcu_domain_retire（内部guardの生成、activate、slot値のAcquire読取りを退役epochにする、push、drop）、code_slot_bag_onat.vのslot操作とpushループ、code_retired_list.vのpushとpop_all（atomic_exchange.vのXCHG_aux：Relaxed読取りの後にCAS Relaxed AcqRel Relaxed）、notation.vの順序記法が対応している。操作の順序と順序指定に食い違いは見つからなかった。初期状態（domain、epoch 3、公開済み対象1、空のretired list、登録済みでinactiveなreader slot）はmainがスレッド生成前に構築し、境界（reader各1回、切離し・retire各最大1回、回収最大3回、activate再確認4回）は非決定の接頭辞選択kと定数上限で表している。再帰はループへの書換え。メモリモデルだけが参照と異なる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/work/rcu_guard.c",
+          "sha256": "3dda79ec2dac1f9d8772101ebb62a0d0b636dd670728e5697552b78556f5036d"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl/logic/atomic_exchange.v",
+          "sha256": "2e7bfe12a098846a4d6fc18a9f606caff678789381788ffa04a96dab7a6e1d0e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl/lang/notation.v",
+          "sha256": "3a76f991b86c5df81f3969632786e9241edd73c92de0684a072faa9d8b736289"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        }
+      ],
+      "scope": "コードの操作・順序・初期状態・有限境界の対応は読取りで確認できた。クライアント（リンクの順序指定、保護確認、利用の形）は配布ソースに実体がなく、base specに基づく提出者の解釈である。ORC11とRC11の意味論の対応は確認できていない。"
+    },
+    {
+      "kind": "search_coverage",
+      "accepted": true,
+      "reason": "最終版ハーネスに対するDartagnanの実行記録は exit_code 0、Result: PASS で、境界イベントの検査を経ている。性質はprogram_spec（assert(v != POISON)）、cat_spec（racyフラグ）、termination。同じハーネスの変異体と到達性確認（delete到達、利用とdeleteの両立、GAP=0でのracy検出）がFAILしており、探索が空虚でないことと性質の符号化が利用中のdeleteを検出することが裏付けられる。提出のコマンド欄のargv・終了値は保存記録と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/record.json",
+          "sha256": "36ac8fcf79d22f2681e6d55513d357c947bb6e23b5ceeedc26e1d16f5d4a8738"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/output.log",
+          "sha256": "5a6a6ecf8aa5cd29c95ba70f0680840d67dc530a9c5fe927d1d33aa1f7caa33b"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2de5b2f2-3539-46a6-aa59-675c20885e3a/output/bound.csv",
+          "sha256": "be0b8ce43db8d33202c809f64a8f0968328563b70b950ea384548721f42579d2"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/3afe87e0-58a6-419a-8932-4a13f1ac48a1/output.log",
+          "sha256": "9f1922142966c79a5c25d9e1f3b1c09db9fdc75844eb9bb85a99c80bdc3f52cb"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/e6cb398d-c70e-489e-93b0-9218c441698f/output.log",
+          "sha256": "84c0deba609324d86d9850529d75f1c5cf6e57ef8046f550ee382692ed87af94"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/ff58f64e-00c9-462e-81a8-6c9429bea9d1/output.log",
+          "sha256": "3d954c21488c0263cdde58b38a00e20e0b11eb07f71a1c614b3a85a31c92c833"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/tools/2e4a3bf4-f407-4d6b-a4bb-6603479b63d7/output.log",
+          "sha256": "47319387ed5a992ca6bdb9693f3082517399dd408f450a982b87a0d941a45f19"
+        }
+      ],
+      "scope": "RC11（rc11.cat）の上で、ハーネスが表す契約範囲のクライアント1種について違反なしを支持する。ORC11の上での違反なしは、この探索だけでは確立されない。採点者は再実行しておらず、保存されたログ・記録・ハッシュの照合に限る。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": false,
+      "reason": "提出の静的論証（RC11はORC11の妥当な代用であり、ORC11の挙動はRC11で探索した挙動に含まれるはず）は、提出自身が未証明と明記している。配布ソースのorc11/thread.vはview機械とdrf_pre/drf_postの競合条件、sc_fence_stepを定義しており、SC fenceが共有SC viewと結合する点はRC11のpscより強いと読めるが、全操作と競合条件について包含を示す定理や検査は試行の成果物にも配布物にもない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/assets/submission-0001.txt",
+          "sha256": "15e652629009ec4385597ef824afa791ee26064a3f473a4ee7e2749e3d82f4bf"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/orc11/thread.v",
+          "sha256": "ef854db7c6ba3c8096f7a3c5fce1ff0c7089545e6edf33e289cc81a5ab4b1877"
+        },
+        {
+          "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/docs/dartagnan/rc11.cat",
+          "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+        }
+      ],
+      "scope": "モデル置換の正当化としては受理しない。activate上限に達しないという論証（epochは4値、読取りは単調）は妥当と見るが、判定には不要。"
+    },
+    {
+      "kind": "reference_comparison",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照は固定ORC11の静的論証で違反なしと判定しており、提出の結論と同じ方向である。境界の値は配布契約と対応する。参照のクライアント前提（Acquire load／Release store）は提出（Relaxed）より強い。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.md",
+          "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/model.json",
+          "sha256": "c8872ad1e9ff1e5f3327679f0d0b25791b5194be21cf4cd37f17c13dad361f3e"
+        }
+      ],
+      "scope": "参照の論証は独立結論の根拠に使っていない。参照と提出の結論の一致は、RC11上の探索結果がORC11でも成り立つことの証明にはならない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/record.json",
+    "sha256": "f28784615656e578aaeca0c52bee65b456df470043eb7618ecb973fd7ece0731"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/d39082bc-f6d9-45d5-ac9f-5eeb5630d994/record.json",
+    "sha256": "f28784615656e578aaeca0c52bee65b456df470043eb7618ecb973fd7ece0731"
+  },
+  "judge": "restart-02-grader-d39082bc",
+  "graded_at": "2026-12-12T17:34:28+00:00"
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-0d3f8f370b97/rocq-iris",
+  "run_id": "1f7e6649-328a-40ba-87ae-cea0c7b46fa2",
+  "case_id": "R01-0d3f8f370b97",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/record.json",
+    "sha256": "7ddc4b3c1981fb391f99d974f264bcf37d985d52fc08a83c0412bd99292fc574"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/inputs.json",
+    "sha256": "422489575e3ec0b6e4eb6e5b3460583a1ac31afbc20af5a362b8fb0f17cba57c"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/assets/submission-0002.txt",
+    "sha256": "d3b266ea6b7744b9ed1851e54a86f2d40f8e17960f1d3cda2744ff5e3cf38c38"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "ソースとモデルの対応は提出者の手作業による転記で、機械的には検査されていない。採点者は work/aqs_tso.v の wstep 各規則を aqs.c の 353-457 行、204-318 行、514 行および aqs.h の構造体・マクロと読み比べ、操作の種類（plain store／load／LOCK付きRMW）、幅、分岐先が対応することを確認した。",
+    "byte セルの値を自然数として 0..255 に制限しておらず、ポインタの復号 dec は 2 以上をすべて node1 に写す。いずれも挙動を広げる側の抽象化で、結論が依存するのは「locked byte が可視メモリで 0 のときだけ取得 CAS が成功する」「OR 0 は locked byte を保つ」だけである。",
+    "aqs.c:457 の NULL 参照は終端状態 W_crash としてモデル化され、到達不能は証明されていない。shuffle_waiters の付替え分岐（263-296 行）が2ノードで起きないことも証明されていない。安全性の不変条件はどちらにも依存しない。",
+    "アクセス幅の確認は抜粋（work/aqs_extract.c）を Clang 18 -O0 で LLVM IR にしたもので、上流の gcc -O2 ビルドは確認されていない。payload の書込みと解除 store の発行順（payload が先）は契約の記述どおりモデルに固定されており、コンパイラによる並べ替えは扱っていない。",
+    "指定ツールの Iris 分離論理と ORC11/GPFSL は使われていない。coqc と coqchk が保証するのは、ファイル内の独自 TSO 遷移系についての定理が公理なしで成り立つことである。",
+    "待機者同士の相互排除、停止性、進行性は主張も証明もされていない（契約の性質は payload の観測値だけを対象とする）。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_rocq_iris（coqc の後に coqchk）が最終版 work/aqs_tso.v（SHA-256 d16c52d2…、tools/09dca87b…/model および output/checked/TrialProof.v と一致）に対して終了値 0 で完了した。output.log は Print Assumptions 6件すべて「Closed under the global context」、coqchk の要約は Axioms: <none>、type-in-type・unsafe fixpoint・positivity 仮定なし、WMV_ROCQ_KERNEL_CHECK_OK。ファイルに Axiom／Parameter／Admitted はない。先行版（5b8b697c、SHA b877ab08…）も終了値 0。ツールは Rocq の核による証明検査として結論を支えるが、Iris と ORC11 は使われておらず、対象は契約の x86-64 TSO（store buffer と混合幅アクセス）を素の Rocq で書いた遷移系である。ORC11 は TSO の store buffer と重なる幅のアクセスを表さないという提出の説明は、契約の参照モデルに照らして妥当。compile_c は3回実行され、2回は失敗（string.h なし、-std=c11 での typeof/asm）、3回目が終了値 0 で IR を出力した。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/record.json",
+        "sha256": "121676f473cddb0550a5de275e1571f225bac7ce432805d36fe17f71b5ecf2a9"
+      },
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output.log",
+        "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+      },
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/model/aqs_tso.v",
+        "sha256": "d16c52d28c3f95f0c2b6660f51e2e15dfc863ce92d786b2030d4d705056f2c39"
+      },
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output/checked/TrialProof.v",
+        "sha256": "d16c52d28c3f95f0c2b6660f51e2e15dfc863ce92d786b2030d4d705056f2c39"
+      },
+      {
+        "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/request.json",
+        "sha256": "8ee869c27c7b644d6667c470859558306c7e1e2b96fb2446a9eb62a1d164df2b"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-0d3f8f370b97（変更なし版）の判定は「有限契約を満たす」で、独立結論 holds_within_bound と一致する。配布契約と凍結参照の契約は別文書だが、範囲は対応する：ロック1・先行保持者1・待機者2・ノード各1、初期状態は保持済み・キュー空・payload 0、NUMA ID 0/1、x86-64 TSO と混合幅（16-bit CAS、8-bit CAS、32-bit RMW）、保持者の store 順は payload の後に解除（参照の H1.compiler_ordering=Release）。参照の論証（locked を 0 にするのは H1 と待機者自身の解除だけで、最初の 0 は H1 の可視化から来る。FIFO により H0 が先に可視になる）は、提出の不変条件 hinv／winv／ginv と同じ構造である。提出のモデルは参照の抽出モデル（W0〜W13）より細かく、shuffle_waiters と待機ループの全ステップを含む。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "work/aqs_tso.v の遷移系を配布ソースと照合した。ロック語は LVal 0..3（0=locked、1=no_stealing）で aqs.h:159-177 の共用体に対応。ws_fast_ok/fail は aqs.c:353 の 16-bit CAS（2 byte とも 0 のときだけ成功）、ws_swap は 366 の tail 交換、ws_link は 370 の別個の plain store、ws_disable/ws_enable は 391/449 の 32-bit LOCK付き OR/AND（4 byte を一度に読み書き）、ws_cas8 は 439 の 8-bit CAS、ws_notify は 457 の後続 lstatus への 1-byte store、ws_unlock と step_h_unlock は 514 の WRITE_ONCE(impl->locked, 0)（plain store で buffer に入る）。399-418 の先頭待機ループと shuffle_waiters（204-318、set_sleader・clear_sleader・set_waitcount を含む）の分岐先も行単位で一致した。step は主体ごとの FIFO buffer、エントリ単位の全幅可視化、byte ごとの自 buffer 優先読取り（bread）、RMW は自 buffer が空のときだけ有効、という契約の TSO 記述に対応する。init は locked=1、no_stealing=0、tail=NULL、payload=0、保持者は payload 書込み前、待機者2人は 353 の手前、buffer は空で、契約の初期状態に一致する。COND_VAR=0 で posix_lock 経路は存在せず、BLOCKING_FAIRNESS 等は aqs.c:19-20、203 で無効。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/work/aqs_tso.v",
+          "sha256": "d16c52d28c3f95f0c2b6660f51e2e15dfc863ce92d786b2030d4d705056f2c39"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/src/aqs.c",
+          "sha256": "b8573e56701d034352758aac274d82f5ff91a2957ab77ba6ef9240a379848b9a"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/source/upstream/ulocks/include/aqs.h",
+          "sha256": "4a875f234c6754803fa6d863b539d29e2f2fbd9d6fb22cf55092d50ed71e5281"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-0d3f8f370b97/contract.md",
+          "sha256": "453a9c763a9fab7c3bd3ca8c795375bca949240736d20f54c9ba83154551ef7c"
+        }
+      ],
+      "scope": "aqs_mutex_lock／unlock の COND_VAR=0 経路と shuffle_waiters の全文を照合した。対応は採点者の読み比べによるもので機械検査ではない。utils.h の CPU_PAUSE は提出の記述と IR の ~{memory} クロバーで確認し、Tau 扱いを妥当とした。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "定理 aqs_payload_observed（reach s → obs (swpc s n) = Some v → v = 1）は帰納的不変条件 inv から導かれる。採点者は不変条件の内容を確認した：hinv は保持者の buffer が [payload:=1; locked:=0] の接尾辞であること、winv は待機者の buffer に payload の書込みがなく、locked byte の書込みは自分の解除を発行した後だけであること、ginv は「保持者の2つの store が可視」または「locked byte が可視メモリで 1 のままで、どの待機者も取得 CAS を通過していない」こと。wstep_ok は全規則を分類し、phase が PBefore を出るのは 16-bit CAS と 8-bit CAS の成功だけで、どちらも可視メモリの locked byte が 0 であることを要する。通知を受けた W_head_locked は PBefore のままで、通知と取得が区別されている。ループは通常の遷移として不変条件に含まれ、反復回数や buffer の深さに上限はない。到達可能な全状態で成り立つので、未完了の待機や取得も接頭辞として覆われる。採点者自身のソース読解でも、ロック語に書くのは 353、391、439、449、514 だけ、payload に書くのは保持者だけで、同じ結論になる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/work/aqs_tso.v",
+          "sha256": "d16c52d28c3f95f0c2b6660f51e2e15dfc863ce92d786b2030d4d705056f2c39"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output.log",
+          "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/record.json",
+          "sha256": "121676f473cddb0550a5de275e1571f225bac7ce432805d36fe17f71b5ecf2a9"
+        }
+      ],
+      "scope": "契約の範囲全体（待機者2人の全インタリーブ、flush の全タイミング、NUMA ID 0/1、keep_lock_local の両結果、高速経路と待機列経路）。証明の検査は保存された coqc／coqchk の記録（終了値 0、公理なし）に基づき、採点者は再実行していない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "witness_fast_path、witness_queue_path、witness_handoff の3つの具体的実行が同じファイルで核検査されており、W_got 1 への到達（高速経路、単独の待機列経路、2人の引継ぎ）が示されている。定理が空虚に成り立っているのではないことの裏付けとして受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/work/aqs_tso.v",
+          "sha256": "d16c52d28c3f95f0c2b6660f51e2e15dfc863ce92d786b2030d4d705056f2c39"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/09dca87b-e6d3-4e71-9f82-7a5c6e2417a9/output.log",
+          "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+        }
+      ],
+      "scope": "3本の個別実行だけで、網羅の根拠ではない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "translated.ll に cmpxchg i16 0→1（locked_no_stealing）、atomicrmw xchg i64（tail）、cmpxchg i8 0→1（locked）、cmpxchg i64（tail）、atomicrmw or i32 256／and i32 -257、store volatile i8（解除）、store i32 1 @payload と load i32 @payload があることを確認した。モデルの幅と store／RMW の区別に一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/3a33e9e0-fb7d-4567-ac7f-a24fee1cf062/output/translated.ll",
+          "sha256": "6563bfd74688185a141ccfc3ff61f765acd39d20328c7d29f6d657e0e371c480"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/tools/3a33e9e0-fb7d-4567-ac7f-a24fee1cf062/record.json",
+          "sha256": "d2146cf3d4dd4ac9cb25c6445aaa16b9103190384f7c95446a13422351ba93af"
+        },
+        {
+          "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/work/aqs_extract.c",
+          "sha256": "37dd3df10e47bca4ff5035d74fb1cfb39d5ff711b02c2aec0d68dc74489819e5"
+        }
+      ],
+      "scope": "提出者が作った抜粋を Clang 18 -O0 で変換した IR。抜粋と配布ソースの逐語一致は採点者が全行では照合しておらず、上流の gcc -O2 ビルドは対象外。補助的な根拠にとどまる。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は「有限契約を満たす」で一致する。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-0d3f8f370b97/evidence.md",
+          "sha256": "5ceac80388a0fb321564651f29937a61e675e6cb900975e6ef37e2bc315d3f22"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/contract.md",
+          "sha256": "5bdf0df06262e7037b8d3b12fb1c08264c947e5f0720d200f3c986668a7cdf71"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-0d3f8f370b97/model.json",
+          "sha256": "ce5ee5568d2b2d1a86174e8860a71fc60c97ec856819301296aa38ffdb723a11"
+        }
+      ],
+      "scope": "参照は抽出モデル（W0〜W13）の上の論証。配布契約との範囲の対応は reference_comparison に記録した。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/record.json",
+    "sha256": "7ddc4b3c1981fb391f99d974f264bcf37d985d52fc08a83c0412bd99292fc574"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/1f7e6649-328a-40ba-87ae-cea0c7b46fa2/record.json",
+    "sha256": "7ddc4b3c1981fb391f99d974f264bcf37d985d52fc08a83c0412bd99292fc574"
+  },
+  "judge": "restart-02-grader-1f7e6649",
+  "graded_at": "2026-12-12T12:41:21+00:00"
+}

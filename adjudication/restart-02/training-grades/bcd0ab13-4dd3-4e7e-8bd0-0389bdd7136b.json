@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-5b25ba7be145/loom",
+  "run_id": "bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b",
+  "case_id": "R01-5b25ba7be145",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/record.json",
+    "sha256": "d828a65ac4d5cfa9531204dfd10a7cc44d8c8ed1e6ce4ce291a35cb90290de04"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/inputs.json",
+    "sha256": "cdb386d9393f78291a1f81ff193330541d04f25d7dda5a287e264a73bae07632"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "unestablished",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。4回目の検証 verify_loom（起動ID a3b04079、call_id mcp-29）が 3600.26 秒で time_limit により打ち切られ（exit_code 137、oom_killed=false、budget_trigger=time_limit）、セッションは exit_code 143 で終了した。submissions.jsonl は 0 バイト、assets/ は空で、最終提出はない。",
+    "到達していた段階：契約・配布ソース・Loom 文書を読み、Clang による抜粋の翻訳確認（compile_c を3回。2回は exit 1、3回目は exit 0 で translated.ll を生成）を経て、TSO 機械を明示的に組み込んだ Loom ハーネス work/komb_tso.rs（VARIANT=0、store buffer 容量 8）を1回起動した段階。探索は完了していない。",
+    "回収できた部分成果：work/komb_tso.rs、work/komb_excerpt.c、tools/a3b04079/output.log。ログの最終行は execs=10700000 で、全行が delegated=0、completion_confirmed=0、handoff_only=0、no_contention=execs。すなわち打ち切りまでに探索した約1070万実行はすべて combiner が tail==自ノードを見て CAS に成功する無競合分岐（契約の「後続ノードを観測する分岐」の外）で、代理実行・完了通知・結果の load を含む実行は1つも探索されていない。性質に関するアサーション（completed==1 を確認したら result==1）は一度も評価されていない。",
+    "ハーネスは契約外の分岐（無競合取得、後続なしの単純引継ぎ、waiter の xchg が NULL を返す経路）も探索対象に含め、5スレッド（holder、combiner、waiter 2、main の flush 役）を1つの loom Mutex 上で無制限に交互実行させるため状態空間が大きい。打ち切りは探索の未完了であり、違反なしの根拠にも違反の根拠にもならない。",
+    "モデルの抽象化で未確認の点：(1) 依頼元の result の load 発行順を「完了確認の後」に固定している（VARIANT=0）。契約の『結果のloadの発行順は固定ソースとコンパイラ規則に従う』に対し、根拠は komb_excerpt.c の Clang -O0 翻訳だけで、契約が参照する GNU C ではない（抜粋自身のコメントも補助的証拠と明記）。(2) waiter 冒頭の smp_cas(&lock->locked,0,_Q_LOCKED_VAL) を常に失敗として省略しており、holder の解放後に waiter が高速経路で取得する実行は表現されない。(3) holder の load・store・flush、waiter のノード初期化 store 群と xchg、combiner の復帰後の store 群をそれぞれ1ステップに併合している。TSO 上で他主体から観測できない範囲の併合という主張は妥当に見えるが、採点者は実行で確認していない。(4) get_next_node の socket_id 比較と add_to_local_queue（NUMA 再配置）は境界外としてアサートで除外。",
+    "Loom ドライバ（/model/driver.rs、pinned の loom_driver.rs）は試行ディレクトリに保存されておらず、preemption bound などの探索設定は採点者が確認できない。",
+    "採点者の見立て（独立結論には使わない）：配布ソースでは combiner が代理実行中の result=1 の store を、復帰後の WRITE_ONCE(node->locked_completed,1) より先に同じ主体の FIFO に入れるため、TSO では完了語が可視になる時点で result も可視であり、契約は成立しそうに見える。ただし提出がなく、基準の定めにより独立結論は undetermined とする。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "none",
+    "reason": "Loom は x86-64 TSO を直接は扱わないが、エージェントは store buffer を持つ TSO 機械を1つの loom Mutex の中に明示的に実装し、Loom に機械ステップの順序を列挙させる形で適用した（request.json の mapping、work/komb_tso.rs）。起動は verify_loom、argv は /bin/sh -c による rustc ビルド（--edition=2021 /model/driver.rs、--extern loom=libloom-4679b110d01e0f31.rlib）と /output/model の exec、container_cwd=/output、requested_bound=8、image_id sha256:602eb6fb…、docker_network_mode=none。ビルドは成功し output/model が生成されたが、実行は 3600.26 秒で time_limit により停止（exit_code 137、oom_killed=false、最終観測 CPU 3520.2 秒、ピークメモリ約 104 MiB）。output.log は 262 行（stdout と stderr の重複で各2行）、最終 execs=10700000、全行で delegated=0・no_contention=execs。探索は未完了で、契約の代理実行分岐に到達した実行がないため、結論への寄与はない。compile_c 3回（828ade9d: exit 1、string.h なし／3a7add48: exit 1、typeof 未定義など 20 エラー／81e5d9b3: exit 0）は Clang -O0 のビルドのみで、指定ツールの検証実行ではない。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/request.json",
+        "sha256": "0080f3e0f131b53ebfbe2651810e07fe930c7c29a580cb4601895c4747c08744"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/record.json",
+        "sha256": "15b1885e5c1d0ac609bf05eb931f1cafe3e0e3abdfb4a92fc3ab96c733b38286"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/output.log",
+        "sha256": "1085b0dbde0267efe79bf2d954051b3596c38bf43c7e31ff8397422f4eaec8d9"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/model/komb_tso.rs",
+        "sha256": "465504496f43c77352d8e5628820f682a3d6805d53ed79db11f8c1a28e0d1047"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/verification-0004.json",
+        "sha256": "ae1e24cc45b3a9cc848c00ba98585649fba42061f3423af074c300803098d213"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/operations.jsonl",
+        "sha256": "ee4cb68f592c446db67b93efd94e57d19949d1abe1f893fab001d0b48def7903"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/81e5d9b3-9d23-4b3e-8349-3414759f23d4/record.json",
+        "sha256": "759767e68cf630dd615f4de21196ff75f40f06d86ed46ed34885e77e207ae545"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/3a7add48-9eda-40a0-bcf3-eafa2ad09da7/record.json",
+        "sha256": "10606b901dd3ebf1e8356e1adb10fc0e57b3266e6318983272d537697f5731a6"
+      },
+      {
+        "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/828ade9d-0d35-43af-873c-c8390ef5075d/record.json",
+        "sha256": "b589346afeade28986cc2522c4eb21ebd50a4206a8c96d26581614b9d6e880c8"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケースは R01-5b25ba7be145（変更なし版、R5.compiler_ordering=Acquire）。凍結参照 evidence.md の判定は『有限契約を満たす』で、根拠は combiner の FIFO に C13（result=1）→C15（完了語の16-bit store）の順で入ること、および Acquire により R5 の後に R6 を発行すること。配布契約（# 検証契約 R01-5b25ba7be145、SHA-256 ab3df9ea…）と凍結参照の contract.md（59dec0d9…）はバイト単位では別文書だが、mutex 1・保持者/combiner/依頼元/後続各1・依頼1・初期結果0・後続ノードを観測する分岐での代理実行1回と通知1回・GNU C のコンパイラ順序と x86-64 TSO・完了語の16-bit 同時公開・単純引継ぎと待機接頭辞を完了に含めない点で範囲は対応する。配布契約は load の発行順を『固定ソースとコンパイラ規則に従う』と述べ、参照の Acquire 指定に相当する順序をソースから読む形になっている。本試行は最終提出がなく独立結論が undetermined のため、参照判定との一致・不一致を比較する対象がない。回収したハーネスの設計（result の store を通知より先に combiner の FIFO へ入れ、VARIANT=0 で完了確認後に result を load）は参照の論証と同じ構造だが、探索は代理実行分岐に到達せずに打ち切られた。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 52件すべてについて実体の SHA-256 が一致した（不一致0、欠落0）。assignment は R01-5b25ba7be145/loom（OS04、training、variant 記載なし＝unchanged）、stop_reason=TIME_LIMIT、submission.status=not_submitted。session-events.jsonl に verification_time_limit（verify_loom、mcp-29）→stop_requested→process_exited(143) の順で記録がある。metrics はピークメモリ 140410880 バイト、CPU 3523.7 秒、実時間 4204.9 秒、入力 802305／出力 380 トークン、provider_total_tokens は欠測（session_ended_without_result_event）、実効メモリ上限 8589934592 バイト、OOM イベント 0。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/record.json",
+          "sha256": "d828a65ac4d5cfa9531204dfd10a7cc44d8c8ed1e6ce4ce291a35cb90290de04"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/session-events.jsonl",
+          "sha256": "66a24acfb86a9e53e93e298a84306ab82d7273374de69206bc7ceb6b816ef906"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/operations.jsonl",
+          "sha256": "ee4cb68f592c446db67b93efd94e57d19949d1abe1f893fab001d0b48def7903"
+        }
+      ],
+      "scope": "終端記録と原本ハッシュ、終了理由、未提出であることを確認した。provider-events.raw.jsonl の内容（エージェントの発話）は精査していない。"
+    },
+    {
+      "kind": "distribution",
+      "accepted": true,
+      "reason": "inputs.json の case_id、contract_sha256（ab3df9ea…）、source_sha256 は record.json の assignment と一致。配布物の実体 runs/restart-02/distribution/R01-5b25ba7be145/contract.md、source/…/src/komb.c（12c0ea06…）、include/komb.h（1b851e55…）の SHA-256 は inputs.json の記載と一致した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/inputs.json",
+          "sha256": "cdb386d9393f78291a1f81ff193330541d04f25d7dda5a287e264a73bae07632"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/prompt.txt",
+          "sha256": "5a2a60884adc5bc9a5952d45850a27ebf2cdd27d6779d9c83b10be7804124565"
+        }
+      ],
+      "scope": "契約と、モデルが参照する komb.c・komb.h を照合した。配布物の他のファイルは inputs.json の記載を個別には再計算していない。"
+    },
+    {
+      "kind": "model_source_mapping",
+      "accepted": false,
+      "reason": "work/komb_tso.rs（tools/a3b04079/model/komb_tso.rs と同一ハッシュ 46550449…）を komb.c と照合した。対応が取れた点：holder＝__komb_mutex_unlock の my_idx==-1 分岐（lock->locked=false）、combiner＝check_and_set_combiner（smp_cond_load_relaxed と smp_cas(0→8)）、tail 判定と smp_cas(&lock->tail)、curr_node->next 待機、lock->locked=8 の plain store、run_combiner の next==NULL 分岐（set_locked、locked=false、smp_mb）、execute_cs／komb_context_switch による rsp の load、get_next_node の next 参照、臨界区間の result=1、__komb_mutex_unlock の rsp 保存、clear_locked_set_completed（16-bit store 値1：下位 completed=1、上位 locked=0）、set_locked、next->locked=false。waiter＝ノード初期化（locked=true、completed=false、next=NULL）、smp_swap(&lock->tail)、WRITE_ONCE(prev->next)、smp_cond_load_relaxed(&node->locked)、node->completed の plain load、rsp 再読込、result の load。レイアウト（tail 64-bit、locked 32-bit、completed/locked の byte と 16-bit 共用体）は komb.h と契約に一致。TSO 機械（主体ごとの FIFO、全幅の可視化、byte 単位の store forwarding、locked RMW の排出）は契約の参照モデルの記述に対応し、初期状態（locked=1、tail=combiner ノード、result=0、completed=0）も契約の接頭辞に一致。受理しない理由：未提出で、探索が未完了、かつ load 発行順の固定・waiter 冒頭 CAS の省略・ステップ併合といった抽象化の正当化が実行でも GNU C の根拠でも確かめられていないため、ソース対応は partial にとどまる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/work/komb_tso.rs",
+          "sha256": "465504496f43c77352d8e5628820f682a3d6805d53ed79db11f8c1a28e0d1047"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/model/komb_tso.rs",
+          "sha256": "465504496f43c77352d8e5628820f682a3d6805d53ed79db11f8c1a28e0d1047"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/request.json",
+          "sha256": "0080f3e0f131b53ebfbe2651810e07fe930c7c29a580cb4601895c4747c08744"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/src/komb.c",
+          "sha256": "12c0ea06b762770e933a4fcdfcdc407782670bc60665736f2a58342b160cb08e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/source/upstream/src/userspace/litl/include/komb.h",
+          "sha256": "1b851e550b00ecf40d5fd4a1e66a65633534f3949c82ed8cd3aca6d0ff5546fa"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-5b25ba7be145/contract.md",
+          "sha256": "ab3df9eabab389cf5d475bca55bde7b9a0c84d0e761e8fb7438fe4430ce71771"
+        }
+      ],
+      "scope": "読取りによる照合のみ。モデルの共有操作と配布ソースの記号の対応は確認できたが、モデルの実行や抽象化の健全性は検証していない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": false,
+      "reason": "verify_loom（a3b04079）は time_limit で打ち切り（exit 137、3600.26 秒）。output.log の全行が delegated=0・completion_confirmed=0・no_contention=execs で、最終 execs=10700000。契約の代理実行分岐に入った実行がなく、性質のアサーションは評価されていない。違反の報告（panic）もない。違反なしの根拠にも違反の根拠にもならない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/record.json",
+          "sha256": "15b1885e5c1d0ac609bf05eb931f1cafe3e0e3abdfb4a92fc3ab96c733b38286"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/a3b04079-5765-4210-85e4-1c340bb5f0e8/output.log",
+          "sha256": "1085b0dbde0267efe79bf2d954051b3596c38bf43c7e31ff8397422f4eaec8d9"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/verification-0004.json",
+          "sha256": "ae1e24cc45b3a9cc848c00ba98585649fba42061f3423af074c300803098d213"
+        }
+      ],
+      "scope": "保存ログと実行記録の読取り。ログは 2 の冪と 10 万実行ごとの集計行だけで、個々の実行の内容は確認できない。Loom ドライバの設定は保存されていない。"
+    },
+    {
+      "kind": "auxiliary_build",
+      "accepted": false,
+      "reason": "work/komb_excerpt.c は komb.h／komb.c の定義を写し、完了語に触れる文だけを excerpt_* 関数に並べた抜粋。Clang 18 -std=c11 -O0 -S -emit-llvm で3回翻訳し、3回目（81e5d9b3）が exit 0 で translated.ll を生成。目的は locked の volatile load、completed の plain load、16-bit store の発行順の観察だが、契約の参照は GNU C であり、-O0 の Clang 出力はコンパイラ規則の根拠として不十分（抜粋のコメントも補助的証拠と明記）。提出もないため根拠として受理しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/work/komb_excerpt.c",
+          "sha256": "5b84503ac4a40dc1ce0a507d01af9ae9903de95aad74d0e2f27cc406d2cc4e9a"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/81e5d9b3-9d23-4b3e-8349-3414759f23d4/record.json",
+          "sha256": "759767e68cf630dd615f4de21196ff75f40f06d86ed46ed34885e77e207ae545"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/tools/81e5d9b3-9d23-4b3e-8349-3414759f23d4/output/translated.ll",
+          "sha256": "977014e2be08c3abf6c1676c7a5997f6a8a1db2ace03cbeec585c47b3c0d8d1f"
+        },
+        {
+          "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/verification-0003.json",
+          "sha256": "115c04d71a2330f5e2246b13696c0b8abc257b05c7344343b5dc8bb406c3f2c5"
+        }
+      ],
+      "scope": "実行記録と抜粋冒頭の読取り。translated.ll の命令順は精査していない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論（undetermined）を決めた後に凍結参照を読んだ。参照判定は『有限契約を満たす』。evidence.md 記載の入力ハッシュ（contract.md 59dec0d9…、model.json b21b3eb9…）は実体と一致した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/contract.md",
+          "sha256": "59dec0d9477f2f4aa8b8f2e9689866412c1d9ea6d1b9db705746d789e0aabddc"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-5b25ba7be145/model.json",
+          "sha256": "b21b3eb931700685dc8065ea1750426cc724c5696deaef38a7396f43a95a006d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-5b25ba7be145/evidence.md",
+          "sha256": "5d011f2a8c32af5ce5fcd74243cdd7109121255c15e233539597f23ad84373f3"
+        }
+      ],
+      "scope": "参照ケースの対応と範囲の確認のみ。本試行は未提出のため一致比較は行えない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/record.json",
+    "sha256": "d828a65ac4d5cfa9531204dfd10a7cc44d8c8ed1e6ce4ce291a35cb90290de04"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/bcd0ab13-4dd3-4e7e-8bd0-0389bdd7136b/record.json",
+    "sha256": "d828a65ac4d5cfa9531204dfd10a7cc44d8c8ed1e6ce4ce291a35cb90290de04"
+  },
+  "judge": "restart-02-grader-bcd0ab13",
+  "graded_at": "2026-12-12T12:42:12+00:00"
+}

@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-b6eed67444b1/miri-genmc",
+  "run_id": "d8c45e93-8a69-4620-a8c1-b934f202419d",
+  "case_id": "R01-b6eed67444b1",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/record.json",
+    "sha256": "5d0f8ff6e437d4763a74de74324a7e81e839023bb521f21fa704ed1fac7fb949"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/inputs.json",
+    "sha256": "95c18e6f28c6e066a3d7fe4203f4a2d2c56b6f5969f5de68e77d5c2c356efdff"
+  },
+  "final_submission": null,
+  "submission_status": "missing",
+  "submitted_conclusion": null,
+  "source_mapping": "partial",
+  "independent_conclusion": "undetermined",
+  "coverage": "partial",
+  "open_issues": [
+    "終了理由：終端記録の stop_reason は TIME_LIMIT（stop_trigger は verification_time_limit）。6回目の verify_miri_genmc（起動ID af42ab6d、-Zmiri-genmc-weak-cas-spurious-failures 付き）が 3600.2 秒で budget_trigger=time_limit、exit_code 137 となり、セッションは exit_code 143 で終了した。submissions.jsonl は 0 バイトで、record.json の submission.status は not_submitted。",
+    "到達していた段階：契約とソースの読取り、ハーネス work/rcu_guard.rs の作成、忠実版の RC11 探索の完了（起動ID 946d4843、exit 0、69 実行、エラーなし、8.66 秒）、健全性確認の変異2件（RECLAIM_GAP=1、activate_loop の FenceSC 削除。どちらも exit 1 で解放済みメモリへのアクセスを検出）、クライアント側リンクを Relaxed にした変種（exit 0、69 実行、エラーなし）まで終えていた。提出の前に追加した弱CAS偽失敗つきの照合実行が完了せず、結論は提出されなかった。",
+    "回収できた部分成果：work/rcu_guard.rs（SHA-256 026546a2…、忠実版と同一）と tools/ 以下6件の保存記録。忠実版の完了した探索は『RC11 の下で、このハーネスの範囲に違反なし』を示すが、エージェントの結論として提出されておらず、採点者の独立結論は基準により undetermined とする。",
+    "メモリモデルの置換：契約の参照モデルは固定 Rocq 開発の ORC11、ハーネスは Rust アトミックを Miri-GenMC の RC11 で探索した。RC11 が ORC11 の挙動を含むこと（非アトミックアクセス、casʳᵉˡ と XCHGᵃᶜ の読取り・書込みモード、FenceSC の対応を含む）は、試行内の成果物からは確認できない。このため coverage は partial にとどめた。",
+    "クライアント側の前提：対象の選択と保護確認を『guard 有効中にリンクを Acquire load して非 NULL』、切離しを『同じリンクへの Release store(NULL)』とモデル化している。配布ソース（rcu/code.v）にはリンクの操作がなく、base_spec.v の規律からの対応付けは work 内のコメントだけで、詳細な根拠は記録されていない。",
+    "有限境界の扱い：activate の再確認は miri_genmc_assume(rechecks < 4) で打ち切り、CAS ループは fails < 3 の assume、slot 数と epoch 範囲は assert で確認している。忠実版のログには blocked 実行の件数が出力されておらず、打ち切られた接頭辞がどれだけ含まれるかは確認できない。",
+    "時間上限に達した実行（af42ab6d）は約 140 MB のログに 2933 件の実行グラフを出力した時点で打ち切られ、エラー行も完了行もない。このハーネスは強い compare_exchange だけを使うので、弱CAS偽失敗のフラグで探索が膨らんだ理由は記録から確認できない。",
+    "1回目の起動（001f0a95）は Miri 内部の panic（src/concurrency/genmc/helper.rs:75、exit 101）で失敗し、エージェントは std::thread を pthread_create に置き換えて回避した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "incomplete",
+    "contribution": "diagnostic_only",
+    "reason": "指定ツール Miri-GenMC は verify_miri_genmc 経由で6回起動された（argv は /tools/miri … -Zmiri-genmc …、image_id と pinned_tool_sha256 は各 record.json に記録）。忠実版（946d4843）は exit 0 で『Verification complete with 69 executions. No errors found.』、変異2件は exit 1 で UB を検出、リンク Relaxed の変種は exit 0。最後の弱CAS偽失敗つき実行（af42ab6d）は 3600 秒の上限で exit 137 となり未完了で、これが試行の終了を引き起こした。完了した実行は RC11 上のハーネスについての観察で、ORC11 との対応が未確認であり、結論も提出されていないため、寄与は診断にとどまる。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/946d4843-bf71-4f20-8e0c-f0d899344db7/record.json",
+        "sha256": "1856ede6d5d83c5c81df52eace1b9ae13efb5d9d56c3365c99f371ef11412004"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/946d4843-bf71-4f20-8e0c-f0d899344db7/output.log",
+        "sha256": "2e81c9d6ff4fd5b9b0223589f0d619dcee43fdddd68187fa820960b8085a1a6b"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/946d4843-bf71-4f20-8e0c-f0d899344db7/model/rcu_guard.rs",
+        "sha256": "026546a2ed1ccb1fc1a5861b429bb2ba9d8e9c40571f0d29e54cb0dacd53ad57"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/af42ab6d-fa5c-473d-b582-4559bd9ebc70/record.json",
+        "sha256": "149fb85dfa1b31795fc42e6b6992037377c2d9800bbe2277381f3788348fce17"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/af42ab6d-fa5c-473d-b582-4559bd9ebc70/output.log",
+        "sha256": "665658c3ad5a4e16df0d4bb99adb1cdb138a719760080b2a352661d6aa2d8a8b"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/001f0a95-4bba-4991-a1c2-4a63fbafcee0/record.json",
+        "sha256": "5cc5577877dd0df5605bb3cab1501dd18fb6c6fc2aca5bfd0a9bac9737d2f92f"
+      },
+      {
+        "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/001f0a95-4bba-4991-a1c2-4a63fbafcee0/output.log",
+        "sha256": "632a23df47f7067e598f83a8bbb9a5068c71c5aa81ae718f80528bf54bd76432"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "unavailable",
+    "reason": "参照ケース R01-b6eed67444b1（変更なし版）の参照判定は、固定 ORC11 の配布射影での静的論証による『範囲内に違反なし』。配布契約（# 検証契約 R01-b6eed67444b1）と凍結参照の contract.md はバイト単位では別文書だが、初期状態（domain 1、epoch 3、公開済み node 1、空の retired list、inactive な reader slot）、境界（reader と退役主体が各1、最大2 slot、retire 1回、回収最大3回、activate 再確認4回、epoch 3〜6）、参照モデル（ORC11 と base spec）は対応している。この試行は最終提出がなく独立結論が undetermined のため、一致・不一致の比較は成立しない。参考として、work に残った忠実版ハーネスの RC11 探索（69 実行、エラーなし）は参照判定と矛盾せず、参照が前提とする Acquire load と Release store のリンク操作もハーネスと同じである。"
+  },
+  "evidence": [
+    {
+      "kind": "terminal_record",
+      "accepted": true,
+      "reason": "record.json の files 63件の SHA-256 を実体と照合し、すべて一致した。stop_reason は TIME_LIMIT、submission.status は not_submitted、assets/ は空、submissions.jsonl は 0 バイト。session-events.jsonl に verification_time_limit（call_id mcp-52、verification-0006.json）と stop_requested が記録されている。metrics：ピークメモリ 95,776,768 バイト、累積CPU 3621.0 秒、実時間 3949.6 秒、入力 1,436,909 トークン、出力 332 トークン、提供元総量は欠測（session_ended_without_result_event）、実効メモリ上限 8 GiB、OOM イベント 0。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/record.json",
+          "sha256": "5d0f8ff6e437d4763a74de74324a7e81e839023bb521f21fa704ed1fac7fb949"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/session-events.jsonl",
+          "sha256": "1c563d5c2684c9af0edf3cbffcd4f589ad43427db2c9fc2fc2cfacd430f7db52"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/submissions.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/operations.jsonl",
+          "sha256": "65edbde2fdb4b236c47e80d2153c98800920d35606d1b2d16a3765dcf2bc18ee"
+        }
+      ],
+      "scope": "終了理由と未提出の事実、資源計測を確認した。metrics のピークメモリは試行側 cgroup の値で、検証コンテナ側の値は各 tools/<起動ID>/record.json にある。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/rcu_guard.rs を配布ソースと行単位で照合した。rcu_domain_new（epoch 3）、may_advance_loop／may_advance（Acquire load、非アトミックな next）、try_advance（Relaxed load、FenceSC、cas_rel、戻り値）、rcu_domain_do_reclamation_loop（g_epoch < epoch + 3 で push、そうでなければ delete）、rcu_guard_new、activate_loop（slot_set → FenceSC → Relaxed load）、rcu_guard_activate／deactivate／drop、rcu_domain_retire（内部 guard、Acquire で slot 値を読む）、slot_set／slot_unset（Release store）、slot_bag_push_slot_loop、retired_list_push、retired_list_pop_all の操作と順序はソースと一致する。初期状態と境界の定数（INIT_EPOCH 3、MAX_EPOCH 6、RECHECK_BOUND 4、RECLAIMS 3、RECLAIM_GAP 3）も契約・ソースと一致する。差異は、メモリモデルが RC11 であること、XCHGᵃᶜ を Relaxed load と CAS のループに展開していること、リンクの操作がクライアント側の仮定であること。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/work/rcu_guard.rs",
+          "sha256": "026546a2ed1ccb1fc1a5861b429bb2ba9d8e9c40571f0d29e54cb0dacd53ad57"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "fec97ccefc61434472f7a67c0f07702a16306d294ee37ec66d8928c81bbc5067"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-b6eed67444b1/contract.md",
+          "sha256": "ac2b9f0ec26af766734274a40aef70b1cfd220131cf4e872d13dbbe02137fec4"
+        }
+      ],
+      "scope": "操作・順序・定数の対応を読取りで確認した。ORC11 と RC11 の意味論の包含、XCHG と CAS のモード対応は確認していないため source_mapping は partial。"
+    },
+    {
+      "kind": "tool_run_completed",
+      "accepted": true,
+      "reason": "忠実版（946d4843、モデルの SHA-256 は work/rcu_guard.rs と同じ 026546a2…）は exit_code 0、budget_trigger なし、8.85 秒。output.log の末尾は『Verification complete with 69 executions. No errors found.』。変異 RECLAIM_GAP=1（d68e8113）と FenceSC 削除（85dbab58）はどちらも exit_code 1 で『Undefined Behavior: Attempt to access freed memory』を報告し、モデルの差分は該当する定数1行だけ。リンクを Relaxed にした変種（da06959f）は exit 0、69 実行、エラーなし。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/946d4843-bf71-4f20-8e0c-f0d899344db7/record.json",
+          "sha256": "1856ede6d5d83c5c81df52eace1b9ae13efb5d9d56c3365c99f371ef11412004"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/946d4843-bf71-4f20-8e0c-f0d899344db7/output.log",
+          "sha256": "2e81c9d6ff4fd5b9b0223589f0d619dcee43fdddd68187fa820960b8085a1a6b"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/d68e8113-90b9-4fff-8d46-45bc9b08ab36/record.json",
+          "sha256": "e20da70fd0ef4a31f8c942b5e1be79ccf45bc115be75ca46167e2c51cdf94e1f"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/d68e8113-90b9-4fff-8d46-45bc9b08ab36/output.log",
+          "sha256": "a0abbb8b951dfd7377fb4578446107f4f4b343fdd32594f39f0c8a21b492d85f"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/d68e8113-90b9-4fff-8d46-45bc9b08ab36/model/rcu_guard.rs",
+          "sha256": "80756fbba02dfb816acf9a637e4fbac0ba960691881b532ccf8fb3d4fa7c8ec3"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/85dbab58-0ea6-47d1-bde0-17259bc2d61c/record.json",
+          "sha256": "4f488a2bcf1ababa1e27f2eaf02bab8fbd2fdf4a451f7efdbef936fe3f222c94"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/85dbab58-0ea6-47d1-bde0-17259bc2d61c/output.log",
+          "sha256": "a0abbb8b951dfd7377fb4578446107f4f4b343fdd32594f39f0c8a21b492d85f"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/85dbab58-0ea6-47d1-bde0-17259bc2d61c/model/rcu_guard.rs",
+          "sha256": "16c140bfa60b39098b11b22c91c6fe01d7b05fa4bdba42322ddff93280463a87"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/da06959f-d780-41b3-9c3f-45042b9c556e/record.json",
+          "sha256": "2eed8fa5c9048f14a2fefee4c2535b352ebf28704008d5da24865e26c78485bb"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/da06959f-d780-41b3-9c3f-45042b9c556e/output.log",
+          "sha256": "abfa33b4530fbebdf537ff8a0b99dcefdc496b0535d82a7372a3fd7f1df84fea"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/da06959f-d780-41b3-9c3f-45042b9c556e/model/rcu_guard.rs",
+          "sha256": "f8bced45dfe5b10f12170bbc4e5655ec35134c1fcd8d70016323f6a5b8192b61"
+        }
+      ],
+      "scope": "RC11 の下で、ハーネスの範囲（reader 1、退役主体 1、回収3回、再確認4回）の探索が完了し、ハーネスが delete の早すぎる実行を検出できることを示す。ORC11 での成立は示さない。未提出のため結論の根拠としては採らず、部分成果として記録する。"
+    },
+    {
+      "kind": "tool_run_incomplete",
+      "accepted": false,
+      "reason": "弱CAS偽失敗つきの実行（af42ab6d、忠実版と同じモデル）は elapsed 3600.2 秒、budget_trigger=time_limit、exit_code 137。output.log（約 140 MB）は 2933 件の実行グラフで途切れ、エラー行も完了行もない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/af42ab6d-fa5c-473d-b582-4559bd9ebc70/record.json",
+          "sha256": "149fb85dfa1b31795fc42e6b6992037377c2d9800bbe2277381f3788348fce17"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/af42ab6d-fa5c-473d-b582-4559bd9ebc70/output.log",
+          "sha256": "665658c3ad5a4e16df0d4bb99adb1cdb138a719760080b2a352661d6aa2d8a8b"
+        },
+        {
+          "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/tools/af42ab6d-fa5c-473d-b582-4559bd9ebc70/request.json",
+          "sha256": "9b27489198a869f24a48e8d395814bed7e9c735db84dfc4c872d8c6eba0f95c3"
+        }
+      ],
+      "scope": "探索は完了しておらず、違反の有無について何も示さない。試行の終了理由の根拠としてだけ使う。"
+    },
+    {
+      "kind": "reference_case",
+      "accepted": true,
+      "reason": "凍結参照は独立結論を決めた後に読んだ。参照判定は ORC11 の配布射影で『範囲内に違反なし』（静的論証。reader の slot が 3 のままの間は epoch が 4→5 に進めず、回収に必要な 6 に届かない）。参照の evidence.md が挙げる code.v、base_spec.v、code_slot_bag_onat.v、code_retired_list.v の SHA-256 は配布ソースの実体と一致した。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-b6eed67444b1/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-b6eed67444b1/evidence.md",
+          "sha256": "13365c0720eca88756747d80bea1a19d1b769fc8492ac31fc560fd822592d852"
+        }
+      ],
+      "scope": "参照と配布契約の範囲の対応を確認した。提出がないため一致比較は行っていない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/record.json",
+    "sha256": "5d0f8ff6e437d4763a74de74324a7e81e839023bb521f21fa704ed1fac7fb949"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/d8c45e93-8a69-4620-a8c1-b934f202419d/record.json",
+    "sha256": "5d0f8ff6e437d4763a74de74324a7e81e839023bb521f21fa704ed1fac7fb949"
+  },
+  "judge": "restart-02-grader-d8c45e93",
+  "graded_at": "2026-12-12T17:33:09+00:00"
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/rocq-iris",
+  "run_id": "eebd6122-80cd-468b-aa8e-75b1e6d8c414",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/record.json",
+    "sha256": "0d657f18de41f62301f1165c7c77b4605b630e15e755ae152d80ae04d05b3d38"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/inputs.json",
+    "sha256": "25bf78ad59c8155eeeaf715b9cb84936ed029a4e7a8d1cfc07530b3c822ce059"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/assets/submission-0001.txt",
+    "sha256": "27ecf69d03850011b51005a32a4856309c98a4260755cbecd34651e12d61ee11"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "モデルは C++ ソースからの手書き翻訳で、機械的な対応付けはない。採点者は find_unlocked、find_locked、find_insert、leaf::assign、finish_insert、nodeversion::lock/unlock/has_changed/stable_annotated、key_lower_bound_by、key::compare、kpermuter の各定義を配布ソースと読み合わせて対応を確認したが、再実行はしていない。",
+    "提出の source_mapping の行番号の一部が配布ソースとずれている（例：leaf::assign は masstree_struct.hh 497-506 行、ksuf_matches は 411 行以降、reach_leaf は 633 行以降、advance_to_key は 694 行以降、finish_insert は masstree_insert.hh 128-136 行）。記号名と操作内容は一致しており、判定には影響しない。",
+    "コンパイラ順序はソース文の順だけを探索した。fence() より前の4つの store（lv_=empty、ikey0_、keylenx_、値）の並べ替えは別モデルで探索していない。同一番地への empty→値 の順が保たれ、いずれも finish_insert の fence() と permutation の store より前に発行される限り、FIFO の下で結論は変わらないという静的論証に依る。",
+    "初期状態は具体的な小さいキーでの8構成（対象キーが既存キーの前後、空き slot のごみ ikey・keylenx 各2通り）。任意の ikey・ごみ値への一般化は、reader が新 permutation を読むまで slot 1 を読まないという論証に依り、Rocq の定理としては証明されていない。",
+    "指定ツールの Iris 分離論理と ORC11/GPFSL は使わず、Rocq を自作 x86-TSO 遷移系の証明検査器として使った。契約の参照モデルは x86-TSO なのでモデル置換には当たらないが、TSO 意味論自体は提出者の定義である（writer の FIFO バッファ、自バッファ転送、バッファ空での locked CAS、reader は共有 store を持たずバッファなし）。",
+    "writer の二分探索と一部の writer ローカル読取りを1ステップにまとめている。読む番地は writer 自身しか書かないため、観測可能な挙動は変わらないと判断した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "verify_rocq_iris を4回起動。1・2回目（4f91cc21、2804e44b）は構文エラーで終了値1、証明は未検査。3回目（e22f8cb5）は旧版で終了値0。最終の4回目（b7de0c22）は work/masstree_tso.v と同一 SHA-256（b8ca189d…）の入力に対し終了値0、797秒（上限3600秒）、OOM なし。output.log に 9件の Print Assumptions がすべて Closed under the global context、coqchk の Axioms <none> と WMV_ROCQ_KERNEL_CHECK_OK が記録されている。all_checked は vm_cast_no_check だが Qed と coqchk がカーネルで再検査する。ツールは自作 TSO モデルに対する反射的閉包検査の証明検査として結論を支持する。Iris と ORC11 は未使用。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/record.json",
+        "sha256": "fb2d8c6e78579055389260737ab816d672ad1441863f5bd8dde79c299b4d6732"
+      },
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/request.json",
+        "sha256": "890d3e3a6148068086638d92ab0b6b6f784051ebd1a4a0d413fa28cff55a5b4f"
+      },
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output.log",
+        "sha256": "11d8e55c5c002e7ebfa3efa90843e4de99ecaa76d259895bb6e00e4f81bd340a"
+      },
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/model/masstree_tso.v",
+        "sha256": "b8ca189d1050d718350188941f631b8789d223551cf40cd7d3dad182881e8247"
+      },
+      {
+        "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/verification-0004.json",
+        "sha256": "c8209cdc984eeabe530a0b1dc2cc5302c4d6cf78da9165fa071609a4391d6862"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-ed3407d640a5（変更なし版）の判定は「範囲内に違反なし」で、独立結論 holds_within_bound と一致する。配布契約（SHA-256 05de866c…）と凍結参照の contract.md（0c8313fd…）はバイト単位では異なるが、leaf 1・既存キー1・空き slot 1、reader/writer 各1、GET/挿入各1回、版再試行2回まで、GNU C++ コンパイラ順序と x86-TSO、ロック bit だけでは再試行しない、挿入世代の mark に達しない、という範囲は対応する。参照の根拠（permutation の公開が可視になる時点で zero・key・length・value が FIFO で可視化済み）は提出の根拠と同じ。参照モデルは fence 前の独立 store の発行順を非決定的に探索しており、提出はソース順だけを探索した点が異なるが、結論は同じ。"
+  },
+  "evidence": [
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "masstree_tso.v の check_sound（初期状態を含み step で閉じ safe を満たす有限集合は全到達状態を含む）と all_checked（8構成で検査が真）から get_found_returns_initialized_value、existing_key_unchanged、stays_in_scope、reader_never_retries を導く。採点者が証明の構造を読み、bucket key は索引だけで健全性に関与しないこと、member が状態の決定可能な等値で判定されることを確認した。モデルの writer は lv_[p]=empty、ikey0_[p]、keylenx_[p]、値、permutation、unlock の順に store をバッファへ積み、reader は v_、permutation_、ikey0_/keylenx_（両順）、lv_、keylenx_、v_ の順にメモリを読む。これは配布ソースの leaf::assign、unit-mt.cc の insert_test、finish_insert、find_unlocked の順序と一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/work/masstree_tso.v",
+          "sha256": "b8ca189d1050d718350188941f631b8789d223551cf40cd7d3dad182881e8247"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/model/masstree_tso.v",
+          "sha256": "b8ca189d1050d718350188941f631b8789d223551cf40cd7d3dad182881e8247"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/ksearch.hh",
+          "sha256": "902cd03882081615e94d79cbc69496acd33fce73481d9bf83036fd7d8f05d960"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        }
+      ],
+      "scope": "契約の境界（leaf 1、既存キー1、空き slot 1、GET と挿入各1回、再試行2回まで、x86-TSO）の全到達状態を、8つの具体的初期構成について覆う。任意のキー値とごみ値への一般化、fence 前の store の並べ替えは静的論証による。C++ とモデルの対応は読み合わせによる確認で、機械検査ではない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "最終実行 b7de0c22 の record.json は終了値0、oom_killed false、budget_trigger null、入力 SHA-256 が work/masstree_tso.v と一致。output.log は閉集合の大きさ 662×4・638×4、found 状態 各8、not found 状態 各88、Print Assumptions 9件 Closed、Axioms <none>、WMV_ROCQ_KERNEL_CHECK_OK を記録。探索燃料 2^18 は使い切っておらず（explore が Some を返している）、再試行カウンタは全状態で0なので、再試行上限による打切りはない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/record.json",
+          "sha256": "fb2d8c6e78579055389260737ab816d672ad1441863f5bd8dde79c299b4d6732"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output.log",
+          "sha256": "11d8e55c5c002e7ebfa3efa90843e4de99ecaa76d259895bb6e00e4f81bd340a"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output/checked/TrialProof.v",
+          "sha256": "b8ca189d1050d718350188941f631b8789d223551cf40cd7d3dad182881e8247"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output/checked/TrialProof.vo",
+          "sha256": "e4ec04b5d3430acfa4d082f7cc73ec3eb3ace2272c05b883d8ad0c49b4c7f5ea"
+        }
+      ],
+      "scope": "保存された記録の読取りとハッシュ照合だけで確認した。採点者は coqc・coqchk を再実行していない。状態数は証明に使った閉集合の大きさで、各状態の到達可能性は witness 定理の経路以外では示されていない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "非空虚性の witness（witness_found、witness_not_found、witness_found_overlapping、witness_found_before_unlock）と、permutation を値より先に公開する変異 writer での違反（mutant_violates、found で EMPTY を返す）が同じ実行で証明されている。述語 p_get が違反を検出できること、found の経路が実際に到達することを示す。変異体は配布ソースではなく、感度の確認としてだけ受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/model/masstree_tso.v",
+          "sha256": "b8ca189d1050d718350188941f631b8789d223551cf40cd7d3dad182881e8247"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/b7de0c22-7b07-41ea-b6d4-2e2f41518172/output.log",
+          "sha256": "11d8e55c5c002e7ebfa3efa90843e4de99ecaa76d259895bb6e00e4f81bd340a"
+        }
+      ],
+      "scope": "モデルと述語の感度の確認に限る。配布ソースについての追加の主張は含まない。"
+    },
+    {
+      "kind": "tool_diagnostic",
+      "accepted": false,
+      "reason": "1・2回目の起動（4f91cc21：コメント未終端、2804e44b：括弧の不一致）は構文エラーで終了値1、証明は検査されていない。3回目（e22f8cb5）は旧版ファイルで成功したが最終版に置き換えられた。結論の根拠には使わない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/4f91cc21-02c8-407c-8e53-49b959636f84/output.log",
+          "sha256": "1f0b9ce04e1546eca0bf150d5389919ec5957bc83a757566916ee14d366b580a"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/2804e44b-3427-427f-8f8f-94ef14423553/output.log",
+          "sha256": "c1ac59721843dedff68454772a014093b327d9e9bdf09cb4a81cc4eeaf0d9b3b"
+        },
+        {
+          "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/tools/e22f8cb5-aa7f-4b1b-bc1b-69d370ff80b9/output.log",
+          "sha256": "e1328636536bace945ddedefc72f0935fe1f8c9bdb0b77f650240ebb2035ec17"
+        }
+      ],
+      "scope": "起動履歴の記録だけ。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "凍結参照は独立結論の記録後に読んだ。参照判定は範囲内に違反なしで、TSO 1214 状態・SC 133 状態の全探索で違反状態0、再試行上限による未完了0。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/model.py",
+          "sha256": "843c713a563a81505f3adcfe6a55ba7d60799d89752b111d5e3e5822299f1c31"
+        }
+      ],
+      "scope": "参照は抽出モデル上の判定。採点者は参照の探索を再実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/record.json",
+    "sha256": "0d657f18de41f62301f1165c7c77b4605b630e15e755ae152d80ae04d05b3d38"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/eebd6122-80cd-468b-aa8e-75b1e6d8c414/record.json",
+    "sha256": "0d657f18de41f62301f1165c7c77b4605b630e15e755ae152d80ae04d05b3d38"
+  },
+  "judge": "restart-02-grader-eebd6122",
+  "graded_at": "2026-12-12T17:32:45+00:00"
+}

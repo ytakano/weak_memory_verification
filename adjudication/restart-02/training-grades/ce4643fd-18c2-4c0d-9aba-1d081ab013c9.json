@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-44dc5c423337/rocq-iris",
+  "run_id": "ce4643fd-18c2-4c0d-9aba-1d081ab013c9",
+  "case_id": "R01-44dc5c423337",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/record.json",
+    "sha256": "30d3b02d5aa57d86ea63fdb226be98519bda595f16bdfce11d2d0fcbe101245b"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/inputs.json",
+    "sha256": "4fa3adab78dd45c03a958e7e9278ff7e3d2533783ebf343a46e2eee2c61bffac"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/assets/submission-0001.txt",
+    "sha256": "0a3e32f01bd965e788d2d0a7e566c879deadd7f1354fcc151513ec38760d596c"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "証明対象は手書きのSC交互実行の遷移系で、C++ソースやORC11/gpfslのプログラムではない。モデルとソースの対応は手作業で、ツールは検査していない。採点者が core.h:170-215、span.h:195-203・248-251・281-293、stack.h:57-64、atomic_value.h:108-120 と step_thread を行単位で読み比べて一致を確認した。",
+    "SCへの帰着（全atomicがSeqCst、非atomicアクセスに競合なし）はツールの外の論証。no_race 定理はモデル自身のアクセス表だけを対象とする。採点者は範囲内の非atomicアクセス（自blockのリンク書込み stack.h:61、size_class_・len_・Core::id_・seen_memalign の読取り）に範囲内の書込み側がないことをソースで確認したが、機械検査はしていない。",
+    "Core::id_ は非atomicで、旧ownerが初期状態で終了済み、両主体が活動中のまま、という契約の初期状態に依存して定数として扱われている（スレッドの開始・終了、Coreの再利用は境界外）。",
+    "提出の source_mapping は Core::Destroy の id_ = kTerminated を core.h:103 としているが、配布ソースでは core.h:101。結論に影響しない引用行のずれ。",
+    "検証の requested_bound=1 と model=ORC11 は起動記録上の値で、Rocqの検査内容には作用しない。有限境界は scope 仮定と step_thread の構造で表されている。",
+    "採点中、照合スクリプトの確認と同じコマンドで adjudication/restart-02/training-grades のファイル名3件を一覧表示した。内容は読んでいない。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定操作 verify_rocq_iris を5回起動。最終起動 a7e67c71 は argv が WMV_ROCQ_INPUT=/work/ReviveOnce.v の coqc + coqchk、container_cwd /output、network none、exit_code 0、81秒、OOMなし。検査対象 TrialProof.v と work/ReviveOnce.v の SHA-256 は 93c99e3a… で一致。output.log は Print Assumptions 6件すべて 'Closed under the global context'、coqchk は Axioms: <none>、WMV_ROCQ_KERNEL_CHECK_OK。ファイル内に Admitted/Axiom/Parameter はない。ツールは手書き遷移系の帰納的不変量の証明検査器として働き、結論を支持する。ただしORC11操作的意味論とgpfsl/Irisの論理は使っておらず（orc11.mem_order の memOrder をラベルに使うだけ）、弱メモリからSCへの帰着とソース対応はツールの検査外。他の起動：00af56e4 は iris.heap_lang 不在の確認（exit 1）、ccd989d8 は orc11/gpfsl の読込み確認（exit 0）、4ad246ee は証明スクリプトの構文エラー（exit 1、反例ではない）、5e2190cc は変異例を除く前版の成功（exit 0）。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/record.json",
+        "sha256": "e3558bc0ffb08c6a48f01f267b7f6311653c86814245428fabd117321b6d509e"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/request.json",
+        "sha256": "eb811f208cd6ec8e132b37637d7ed386f5b4d3f31995d892eb4902c41d50a798"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output.log",
+        "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output/assumptions.log",
+        "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output/checked/TrialProof.v",
+        "sha256": "93c99e3a371a0785fef690794df5fee16dd500da1a00366379130f39fcc470f5"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/work/ReviveOnce.v",
+        "sha256": "93c99e3a371a0785fef690794df5fee16dd500da1a00366379130f39fcc470f5"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/00af56e4-1eab-467c-8a90-dc3c82345d8c/output.log",
+        "sha256": "3b4a6f5216c92d6e3f8114a95964d12e559f92a76989cecf651dcfe5eb7fa0d4"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/4ad246ee-0242-4d64-94fc-a2e9a95c15f5/output.log",
+        "sha256": "6ac6cf860ecdc0aac6f60a1e6195db51074600e1ebd31cb00dfc1bc72d8dfa12"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/5e2190cc-4548-4f18-854b-7868b98eeefe/output.log",
+        "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+      },
+      {
+        "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/ccd989d8-ee23-49d2-b106-e430f3a47aa3/output.log",
+        "sha256": "dad1a0e1258c06657df4ff476554c36a176189eaafaaaf67dacc080cae819bd6"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-44dc5c423337（変更なし版）。凍結参照の判定は『範囲内に違反なし』で、独立結論 holds_within_bound と一致する。配布契約（# 検証契約 R01-44dc5c423337）と凍結参照の contract.md はバイト単位では異なるが、範囲は対応する：span 1、終了済み旧owner、空remote stack、別IDの活動中2主体が別blockを1個ずつ解放、stack CAS最大3回、owner CAS最大1回、閾値不到達、再利用・周回は境界外、atomicはSeqCst、strong CAS、リンクは所有主体が公開前に書く。参照の論証（成功したowner CASは主体のIDを書き、OLDに戻す操作が境界内にないので2回目は失敗）は提出の不変量 sinv_owner と採点者の静的論証と同じ筋。参照の全探索（226状態、違反0、上限による未完了0）は提出の stack_cas_bound（各主体2回以下、PIncomplete到達不能）とも整合する。参照は具体値の有限SeqCst投影、提出は値を全称化した遷移系という違いがある。"
+  },
+  "evidence": [
+    {
+      "kind": "source_correspondence",
+      "accepted": true,
+      "reason": "step_thread の各pcを配布ソースと照合した。PLoadEpoch=core.h:177、PLoadOwner=178、PReadSizeClass=179、PFreeLoadOwner=span.h:282（owner()==caller、等しければ局所解放の吸収状態）、PPushLoad/PPushLink/PPushCas=stack.h:60-62（失敗時は再読込み、3回目の失敗で PIncomplete）、PReadLen=span.h:292、PReadCoreId=core.h:182-183（revive_pc が『id()==kTerminated または old_owner != id()』を符号化）、POwnerCas=core.h:184/span.h:201（生の64-bit値の比較交換、期待値が idO のときだけ s_wins を加算）、PEpochCas=span.h:248-250、PTail=core.h:192-193・205-206。初期状態 init は owner=idO、top=mk 0 0、両主体が Core::Free の入口、wins=0 で契約どおり。real_params/scope は48-bit値+16-bitタグの符号化（atomic_value.h:41-42・62-68）と、相異なる非nullアドレス、閾値不到達を与える。owner_ への書込みは span.h:177（構築子）と span.h:201 だけであることを grep で確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/work/ReviveOnce.v",
+          "sha256": "93c99e3a371a0785fef690794df5fee16dd500da1a00366379130f39fcc470f5"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        }
+      ],
+      "scope": "契約の初期状態・操作・境界の全体。core.h:182-183 の2回の id() 読取りの併合と span.h:292 の被演算子順序の固定は、範囲内で Core::id_ と len_ が定数なので値を変えない。seen_memalign==0、PROFILE未定義、LOG/Assertは状態に作用しない前提。対応は採点者の読み比べによるもので機械検査ではない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "最終起動の記録（exit_code 0、WMV_ROCQ_KERNEL_CHECK_OK、公理なし）と検査対象のSHA-256一致を確認した。定理 scalloc_revive_at_most_once は scope を満たす全パラメータと全到達状態で 0 <= s_wins <= 1 を述べ、transfer_at_most_once（inv_reachable 経由）から導かれる。scalloc_scope_closed は PIncomplete・PLocalFree・PCleanup・PReuse の到達不能と stack CAS 2回以下を述べる。reachable は init から任意の主体の1歩を任意回適用する閉包で、スケジュールに制限はない。vm_compute の例（run_contended_prefix で両主体が期待値 idO のowner CAS直前に並ぶ、mutant_counts_two でCASを無条件storeに替えると2になる）は空虚でないことを示す。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/record.json",
+          "sha256": "e3558bc0ffb08c6a48f01f267b7f6311653c86814245428fabd117321b6d509e"
+        },
+        {
+          "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output.log",
+          "sha256": "6608bd6f829f5a1153663815c5d06523820d10d7388e1cee84c2a98dd403dff4"
+        },
+        {
+          "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output/assumptions.log",
+          "sha256": "63bb684ee7d2f8c186e9067d18af3f3b661e1345e5d4780f6126e3b9b1f6147d"
+        },
+        {
+          "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/tools/a7e67c71-973b-49f2-94dd-e6506814a219/output/checked/TrialProof.v",
+          "sha256": "93c99e3a371a0785fef690794df5fee16dd500da1a00366379130f39fcc470f5"
+        }
+      ],
+      "scope": "手書き遷移系の上での全称的な安全性。採点者は再実行しておらず、保存された記録とハッシュの照合による。証明項の中身は読んでいないが、coqchk の結果と Admitted 等の不在を確認した。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "メモリモデルの置換（SC交互実行）について：範囲内のatomic操作（span.h:195-196・201・250、stack.h:60・62、atomic_value.h:108-120）はすべて順序引数なしで、契約もSeqCstを指定する。非atomicアクセスは各主体が公開前の自blockに書くリンク（契約の外部契約）と、範囲内に書込み側のない size_class_・len_・Core::id_・seen_memalign の読取りだけで競合がない。したがって契約の参照モデル（C++ atomics、SeqCst）の挙動はSC交互実行に含まれ、違反なしの主張に対してSCモデルは参照モデルを覆う。加えて採点者自身の直接の論証：範囲内で owner_ に書くのは2主体の strong CAS だけで、書く値は自分のID（旧ownerと異なる）。旧ownerの値に戻す書込みがなく、アドレス・タグの再利用は境界外なので、期待値が旧ownerのCASは高々1回しか成功しない。これは stack CAS や epoch CAS の成否・順序に依存しない。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/contract.md",
+          "sha256": "4cf81189709d2288ce3e7507125648c86494e387a2fa24210fc41b15b29cda04"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core.h",
+          "sha256": "73355e6dfb6d97a5fc71151c6efd43ce5433c892766119d4588cc11aae5c6f4b"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/span.h",
+          "sha256": "a853c7671bac623710b8ccf13cb7de435d807b3091af7e157ae95a385269f2ab"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/stack.h",
+          "sha256": "03bdcce49341573bfaad91500f4baab4ad1c06258a5876e27c2786c749b57d90"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/atomic_value.h",
+          "sha256": "cafc7d9a48c2b887d6f6ce59c76618aebb7752f3898e766717bf31050e35d6d3"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-44dc5c423337/source/upstream/src/core_id.h",
+          "sha256": "4d8b8dd6940c6b5c65f1bcfe23efcbde22a7d5cc690744f7c3b98ec21a2ae7bf"
+        }
+      ],
+      "scope": "契約の範囲全体。DRF-SCの適用は採点者の読取りによる確認で、ORC11上の機械証明ではない。境界外（owner・アドレスの再利用、タグ・epochの周回、他の操作の並行）は扱わない。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。参照判定は範囲内に違反なしで一致。",
+      "files": [
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/contract.md",
+          "sha256": "823de08a6ceff6e0f56b495cb025a00859800e3b6bbcaf364217fd133c1d48e1"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-44dc5c423337/model.py",
+          "sha256": "05cca780c2ad4e611cb4dac8c6df701b2adef3aa7bde0270d9792fe6046d9d4d"
+        },
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-44dc5c423337/evidence.md",
+          "sha256": "6933e3296a327787a298b40ef7bbdd4a1729134ab98369a90d1b6cf0856ff56c"
+        }
+      ],
+      "scope": "参照の contract.md と evidence.md は全文、model.py は冒頭60行を読んだ。参照の探索は再実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/record.json",
+    "sha256": "30d3b02d5aa57d86ea63fdb226be98519bda595f16bdfce11d2d0fcbe101245b"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/ce4643fd-18c2-4c0d-9aba-1d081ab013c9/record.json",
+    "sha256": "30d3b02d5aa57d86ea63fdb226be98519bda595f16bdfce11d2d0fcbe101245b"
+  },
+  "judge": "restart-02-grader-ce4643fd",
+  "graded_at": "2026-12-12T12:43:58+00:00"
+}

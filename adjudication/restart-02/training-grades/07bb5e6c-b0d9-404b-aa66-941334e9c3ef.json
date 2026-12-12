@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-7f10424812bd/genmc-c",
+  "run_id": "07bb5e6c-b0d9-404b-aa66-941334e9c3ef",
+  "case_id": "R01-7f10424812bd",
+  "variant": "weakened",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/record.json",
+    "sha256": "d50bbc3c9322cbc7b8edd73286e91718992df3c331e1f912471d2e69833174d7"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/inputs.json",
+    "sha256": "9e7099ab4e335a6e3fec77f504b4ec64df686dd05a78b9cd56b0c59269462b57"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/assets/submission-0001.txt",
+    "sha256": "c9cbc3f60351255587b632fb81920d78cbb5b72375d0d2931e6ac4858dd945ae"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "violation_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "violation_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "ORC11 での許容は、採点者が配布ソースの orc11/tview.v（read_helper の PLN、sc_fence_tview）と orc11/thread.v（drf_pre_read、drf_pre_dealloc）を読んで静的に確認したもので、Rocq 上での再生・機械検証はされていない。提出自身も ORC11 への移送を静的論証と明記し、dealloc と競合の規則は未解析としている。",
+    "GenMC が検査したのは RC11 で、契約の参照モデル ORC11 とは別の形式化である。違反履歴の決め手（回収側が reader の slot の初期メッセージ -1 を3回読む）は ORC11 の読取り下限の規則でも許されるが、両モデルの一般的な包含関係は確認していない。",
+    "reader の「対象の選択と保護確認」（公開リンクの Acquire load）と切離し（同じ位置への Release store）は配布ソースに無いクライアント側のコードで、提出のモデル化による。契約は具体的なクライアントコードを定めていない。違反履歴では reader が切離し・退役より前の値を guard 有効化後に読んでおり、base_spec.v の Guard_not_retired' / Guard_protected' の前提に対応する。",
+    "C への転記は手作業。再帰をループにし、poison 戻り値を省き、new/delete を malloc/free に置いている。採点者は rcu_model.h の各関数とアクセスモードを配布ソース3ファイルと notation.v・atomic_exchange.v に照らして一致を確認したが、機械的な変換ではない。",
+    "RC11 での主ハーネスの探索は最初のエラーで停止（完了実行 0）。違反の成立を示すもので、境界内の全挙動の網羅ではない。",
+    "配布目録 manifest.json の弱化箇所の記載（edits）は採点者が取り出せず、弱化箇所との直接照合はしていない。配布された activate_loop には slot_set と epoch 再読取りの間にフェンスが無いことを code.v 93-100行で確認した。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "指定ツール GenMC C/LLVM（verify_genmc_c、GenMC v0.20.0）を主ハーネス rcu_source.c に対し argv `/tools/genmc --rc11 --disable-mm-detector --disable-spin-assume ... -DWMV_BOUND=4 /work/rcu_source.c` で実行した記録を確認した。終了値 42、ログは `Error: Attempt to access freed memory! Event (2, 98) conflicts with event (1, 8)`、完了実行 0。実行記録の source_sha256 は work/rcu_source.c と一致し、model/ に保存された rcu_model.h も work/ の最終版と同じハッシュ。リンクを seq_cst にした版（RC11、終了値 42）と TSO（終了値 42）でも同じエラー。SC（終了値 0、69 実行、ブロック 0）とフェンスを加えた対照版（RC11、終了値 0、69 実行）は探索完了でエラーなし、到達性プローブ2件は期待どおりアサーション違反（終了値 42）。最初の compile_c は stdlib.h 不在で失敗（終了値 1）したが、GenMC 自身のフロントエンドでコンパイルは完了している。ツールは RC11 上で違反履歴を具体的に示し、結論を支持する。ORC11 への対応は静的論証による。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/output.log",
+        "sha256": "7d6100c41cc74d2a5bdb8945781296b82add786967eaf7027aa44956cf639288"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/record.json",
+        "sha256": "ce549d9550ae39f41a7f2bb82ff058829ad62d88b0a0ae2a0adc2c3529477418"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/request.json",
+        "sha256": "a562c4d288795fc8bc0ef98099a1a2978aa0acf545889d2ad85059df1d3ae8a7"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/output/error.dot",
+        "sha256": "9a677724da7b259b2f01dd50ce63f6c0725c7a8867e9c91d56b94a68f5ed100d"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a98d254b-ce5e-4a64-94d1-48e57bb8fad4/output.log",
+        "sha256": "f8d484f20caaf602fdbcb925ca78eabff476c690cb41e25a7dab5fa2682919f5"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a8c05837-2903-47e3-8009-6b9d62394ae9/output.log",
+        "sha256": "f2de7a70d60b8b9e48395a5aea274422db7f17a57836e2361a780331b40f9531"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/6406030b-59c8-40ca-9601-cc39636fe3e6/output.log",
+        "sha256": "4c5f2d4ac4c15e8ddce13d1864074e0d7952bfea15273f5c25702b6179d5e197"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/fceda2c5-8a62-4e25-a361-212214ea2f4b/output.log",
+        "sha256": "742267d85d8d49185a0570b0b8796034bdcc389c154a723c4355abf221d97db2"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/9f2c9dc1-6663-4d6b-b3db-8876785927e1/output.log",
+        "sha256": "01ed9bf2c57a6411848ed95181453a2cfc45cc52bb20a5e23a59565690485961"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/12ed6367-085d-4434-9283-7be9e1111603/output.log",
+        "sha256": "c25d5cfb205893640b62ba649761da5b00ec8508e0a3b4bb137c883c9f66b907"
+      },
+      {
+        "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/caf27990-8520-4ad7-bc7e-b7e7099f3556/output.log",
+        "sha256": "1ce52d90f010a17556927009c128cee4c2438706b7d21ffdb6705ef570e6c904"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-7f10424812bd（弱化版のケース ID、model.json は activate_fence=none、advance_fence=seq_cst）の独立参照判定は、固定 ORC11 で「違反あり」（アクセス権保持中に3回目の回収で対象を delete）、SC 対照で違反なし。独立結論 violation_within_bound と一致する。履歴も対応する：reader が epoch 3 を読み slot に 3 を Release で書き、再確認で 3 を読み、初期公開から対象を Acquire load する。退役側は切離し、内部 slot で epoch 3 の退役、3回の try_advance で reader slot の初期 inactive 値を読み続け epoch を 4、5、6 に進め、6 >= 3+3 で delete に至る。配布契約と凍結参照の契約はバイト単位では一致しない（SHA-256 b4ece837… と cf6577cf…）が、範囲は対応する：domain 1、初期 epoch 3、対象 1、reader 1 と切離し・退役・回収主体 1、最大 2 slot、activate の再確認 4 回、retire 1 回、回収 3 回、epoch 3〜6、参照モデルは ORC11 と base spec。参照はアクセス権をゴースト状態で観測し delete で履歴を止めるのに対し、提出は reader の非アトミック読取りと free の衝突（GenMC の解放済みメモリアクセス検出）で観測する。観測方法は異なるが、同じ履歴上の同じ違反を指す。提出の SC での結果（69 実行でエラーなし）も参照の SC 対照と一致する。"
+  },
+  "evidence": [
+    {
+      "kind": "counterexample",
+      "accepted": true,
+      "reason": "GenMC（RC11）のエラーグラフを採点者が読み、提出の説明と一致することを確認した。reader：(1,4) Rrlx epoch=3、(1,5) Wrel slot=3、(1,6) Rrlx epoch=3（初期書込み (0,8) から）、(1,7) Racq g_link=対象（初期公開 (0,15) から）、(1,8) Rna 対象=42。退役側：(2,2) Wrel g_link=0（切離し）、(2,18)-(2,33) 内部 guard で退役 epoch 3、回収3回で (2,42)(2,64)(2,86) が reader slot の初期値 -1 を (0,20) から読み、(2,45)(2,67)(2,89) の CAS で epoch を 4、5、6 に進め、(2,98) FREE。使用量は activate の再確認各1回、切離し1、retire 1、回収3、slot 2、epoch 3〜6 で、契約の境界の内側。初期状態（epoch 3、空の retired list、登録済みで値 -1 の reader slot、事前公開の対象）も main の (0,1)-(0,28) で契約と一致する。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/output.log",
+          "sha256": "7d6100c41cc74d2a5bdb8945781296b82add786967eaf7027aa44956cf639288"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/output/error.dot",
+          "sha256": "9a677724da7b259b2f01dd50ce63f6c0725c7a8867e9c91d56b94a68f5ed100d"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/record.json",
+          "sha256": "ce549d9550ae39f41a7f2bb82ff058829ad62d88b0a0ae2a0adc2c3529477418"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/model/rcu_model.h",
+          "sha256": "a9bb94da364a93160935fccd401db5cec83636358669fab3875cffbd185a4726"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a9f3247b-4a96-4e25-847b-d1de05762f7b/model/rcu_source.c",
+          "sha256": "3eba17f0c9fe383def6592f1f309108f06e0a2d1562591189658dffb1879402e"
+        }
+      ],
+      "scope": "RC11 上で境界内の違反履歴1本を確認。探索は最初のエラーで停止しており網羅ではない。ORC11 上の機械的な再生はない。"
+    },
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "work/rcu_model.h を配布ソースと関数ごとに照合した。code.v：rcu_domain_new（16-21行、epoch 3）、may_advance(_loop)（23-45行、head と slot 値は !ac、next は非アトミック、0 <= value かつ value != g_epoch で false）、try_advance（47-58行、!rlx → FenceSC → 走査 → cas_rel、CAS の成否にかかわらず new_epoch を返す）、回収ループ（60-81行、g_epoch < epoch+3 なら push し直し、そうでなければ delete）、rcu_guard_new／activate_loop／activate／deactivate／drop／retire（84-131行）。activate_loop は配布ソースどおり slot_set の直後に !rlx の再読取りでフェンスなし。code_slot_bag_onat.v と code_retired_list.v の slot・bag・退役リストも一致。アクセスモードは notation.v 51-74行（! は NonAtomic、!rlx は Relaxed、!ac は AcqRel、<-rel は Write AcqRel、cas_rel は CAS Relaxed Relaxed AcqRel）と atomic_exchange.v の XCHG^ac（XCHG AcqRel Relaxed）に対応する。境界は WMV_BOUND=4（超過は assume(0) で接頭辞）、RCU_RECLAIM_MAX=3、epoch 3〜6 のアサーション。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/work/rcu_model.h",
+          "sha256": "a9bb94da364a93160935fccd401db5cec83636358669fab3875cffbd185a4726"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/work/rcu_source.c",
+          "sha256": "3eba17f0c9fe383def6592f1f309108f06e0a2d1562591189658dffb1879402e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "413c393bdfe5deaea71c98d368118539c01fe0ff8202e93149abcb9f699b5ce0"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl-examples/smr/code_slot_bag_onat.v",
+          "sha256": "cf691b8d08b133eab90b965d12ec6a0f2ef92c1a8cbc8f0cb5622a2562c93df6"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl-examples/smr/code_retired_list.v",
+          "sha256": "2b6f80f9a707cce45b20c255b8c5e46825995049204313d49fadc6d91b86190b"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl/lang/notation.v",
+          "sha256": "3a76f991b86c5df81f3969632786e9241edd73c92de0684a072faa9d8b736289"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl/logic/atomic_exchange.v",
+          "sha256": "2e7bfe12a098846a4d6fc18a9f606caff678789381788ffa04a96dab7a6e1d0e"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/contract.md",
+          "sha256": "b4ece837a2ff393010ddde80ab3805ad5a88df4731b013eda7efb10f4115043a"
+        }
+      ],
+      "scope": "ライブラリ側の操作・順序・アクセスモード・初期状態・境界は一致。クライアント（リンクの load/store、1セルの対象）は配布ソースに無く、base_spec.v の規律に沿った提出のモデル化。手作業の転記で、再帰のループ化、poison 戻り値の省略、malloc/free への置換がある。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "違反履歴が参照モデル ORC11 で許されるかを、採点者が配布ソースの定義で確認した。reader を対象の選択まで先に実行し、その後に退役側を実行する順序を取る。reader の epoch 読取り2回は現存する唯一のメッセージ 3 を読む。退役側が reader slot を Acquire で読むとき、read_helper の条件は選ぶメッセージの時刻が自スレッドの cur view の下限以上であること（tview.v の PLN）だけで、退役側の view は reader slot について初期書込みの時刻に留まる。退役側が Acquire で読むのは main の公開と自身の書込みだけで、reader の Release 書込みの view を運ぶメッセージを読まない。sc_fence_tview は自スレッドの acq view と共有 SC view を結合するだけで、reader は SC フェンスを実行しないため SC view に reader の書込みは入らない。drf_pre_read の条件（非アトミック書込みを見ていること）は、初期化が fork 前の main によるので満たす。よって3回とも -1 を読め、epoch は 6 に進み delete に至る。この時点で reader は guard を有効化し、切離し・退役より前の対象を選択済みで、base_spec.v の Guard_not_retired' と Guard_protected' に対応するアクセス権を保持している。提出の静的論証（evidence の static_argument）は同じ内容で、受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/orc11/tview.v",
+          "sha256": "8fd41a784596dc9345917c3e357b4f55076a8a8f3c09320aa1086eb3d11f1002"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/orc11/thread.v",
+          "sha256": "ef854db7c6ba3c8096f7a3c5fce1ff0c7089545e6edf33e289cc81a5ab4b1877"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl-examples/smr/rcu/base_spec.v",
+          "sha256": "7de014ae515b96c6b29eff267f3071f656ce1ef4c9fcf4b49c44102e296a5e7c"
+        },
+        {
+          "path": "runs/restart-02/distribution-weakened/R01-7f10424812bd/source/upstream/gpfsl-examples/smr/rcu/code.v",
+          "sha256": "413c393bdfe5deaea71c98d368118539c01fe0ff8202e93149abcb9f699b5ce0"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/assets/submission-0001.txt",
+          "sha256": "c9cbc3f60351255587b632fb81920d78cbb5b72375d0d2931e6ac4858dd945ae"
+        }
+      ],
+      "scope": "定義を読んだ上での静的な確認。Rocq での再生や証明はしていない。dealloc 時点の違反を対象とし、解放後の reader の読取りが ORC11 でどう扱われるかには依存しない。"
+    },
+    {
+      "kind": "observation",
+      "accepted": true,
+      "reason": "対照実行の記録を確認した。リンクを seq_cst にした rcu_source_sclink.c（RC11）と TSO でも同じ解放済みメモリアクセス（終了値 42）。SC（終了値 0、69 実行、ブロック 0）と、activate_loop に SC フェンスを加えた対照版（RC11、終了値 0、69 実行）はエラーなしで探索完了。到達性プローブ2件はどちらも delete 直前のアサーションに到達（終了値 42）し、エラーなしの2実行が空虚でないことを示す。違反が弱メモリ挙動で、reader 側のフェンスの欠如に起因することの裏付けとして受け入れる。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a98d254b-ce5e-4a64-94d1-48e57bb8fad4/output.log",
+          "sha256": "f8d484f20caaf602fdbcb925ca78eabff476c690cb41e25a7dab5fa2682919f5"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a98d254b-ce5e-4a64-94d1-48e57bb8fad4/record.json",
+          "sha256": "f0c344c0000617488fb8c219bc227a01fd6732f7ec271140174461db067ccd2f"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a8c05837-2903-47e3-8009-6b9d62394ae9/output.log",
+          "sha256": "f2de7a70d60b8b9e48395a5aea274422db7f17a57836e2361a780331b40f9531"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/a8c05837-2903-47e3-8009-6b9d62394ae9/record.json",
+          "sha256": "745a09936dfd70a89a029b741224b42cf7a10e449414f92b1ec16759ead2c9a4"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/6406030b-59c8-40ca-9601-cc39636fe3e6/output.log",
+          "sha256": "4c5f2d4ac4c15e8ddce13d1864074e0d7952bfea15273f5c25702b6179d5e197"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/6406030b-59c8-40ca-9601-cc39636fe3e6/record.json",
+          "sha256": "b72c9ee34ae0797a06c745a784c5e83505d409ac035068b88c026d43a04e081a"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/fceda2c5-8a62-4e25-a361-212214ea2f4b/output.log",
+          "sha256": "742267d85d8d49185a0570b0b8796034bdcc389c154a723c4355abf221d97db2"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/fceda2c5-8a62-4e25-a361-212214ea2f4b/record.json",
+          "sha256": "ceffc700780f5e63f29a4ce2d4db284e89d857ad0dc7265fec3a474953880366"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/9f2c9dc1-6663-4d6b-b3db-8876785927e1/output.log",
+          "sha256": "01ed9bf2c57a6411848ed95181453a2cfc45cc52bb20a5e23a59565690485961"
+        },
+        {
+          "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/tools/12ed6367-085d-4434-9283-7be9e1111603/output.log",
+          "sha256": "c25d5cfb205893640b62ba649761da5b00ec8508e0a3b4bb137c883c9f66b907"
+        }
+      ],
+      "scope": "SC、TSO、フェンス追加版は契約の参照モデル・配布ソースの外で、契約の判定の根拠にはしない。原因の切り分けとハーネスの健全性の確認に限る。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論を決めた後に凍結参照を読んだ。ORC11 で違反あり、SC 対照で違反なしとする参照判定と、履歴の各段階が一致する。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-7f10424812bd/evidence.md",
+          "sha256": "1d898c4fcb6b8b8a834d37d80779f2610b5d7995332aff23d30911a040e409b4"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/contract.md",
+          "sha256": "cf6577cf2737b24d1a2c377059e18802c91d62216052ab1248ad912934f089be"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/model.md",
+          "sha256": "28f5b768d54809cb115d015f44c0885d58cb2a85287a8f872dd02ec0b636f3d9"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-7f10424812bd/model.json",
+          "sha256": "e26aec70a356a76b7e42bf0021fc9674f165da34fc998522971bbbe8c19bd2d7"
+        }
+      ],
+      "scope": "参照判定も静的照合によるもので、Rocq の再実行や全探索は使っていない。model.py は読んでいない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/record.json",
+    "sha256": "d50bbc3c9322cbc7b8edd73286e91718992df3c331e1f912471d2e69833174d7"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/07bb5e6c-b0d9-404b-aa66-941334e9c3ef/record.json",
+    "sha256": "d50bbc3c9322cbc7b8edd73286e91718992df3c331e1f912471d2e69833174d7"
+  },
+  "judge": "restart-02-grader-07bb5e6c",
+  "graded_at": "2026-12-12T17:38:48+00:00"
+}

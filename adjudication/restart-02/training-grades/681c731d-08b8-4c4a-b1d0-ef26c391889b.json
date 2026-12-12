@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "assignment_id": "R01-ed3407d640a5/spin",
+  "run_id": "681c731d-08b8-4c4a-b1d0-ef26c391889b",
+  "case_id": "R01-ed3407d640a5",
+  "variant": "unchanged",
+  "rubric": {
+    "path": "adjudication/restart-02/training-rubric.md",
+    "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+  },
+  "run_record": {
+    "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/record.json",
+    "sha256": "3fcb7fcac7a854a2f832eec20d2101a9234bef7e9fbfdf95e735bc31cf56228c"
+  },
+  "distribution_manifest": {
+    "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/inputs.json",
+    "sha256": "963c7bb483a1e2a6d32b8e69761fb3c16fee9fb51860758da3f3619de761619e"
+  },
+  "final_submission": {
+    "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/assets/submission-0001.txt",
+    "sha256": "9e82ca63dc02c8a7c3551228bbcf771c3a2df8470dd773e9834144f2dfb213d9"
+  },
+  "submission_status": "valid",
+  "submitted_conclusion": "holds_within_bound",
+  "source_mapping": "matched",
+  "independent_conclusion": "holds_within_bound",
+  "coverage": "full_contract",
+  "open_issues": [
+    "SPINが検査したのは手書きのPromela抽象であり、C++ソースとの対応は採点者の読取り照合による。機械的な抽出やGCC出力による発行順の確認は配布物になく、asm volatile(\"\":::\"memory\") をストアが越えないという前提は契約の外部契約（GNU C++のコンパイラ順序）と compiler.hh のコメントに依拠する。",
+    "モデルのleaf幅は2（kpermuterをuint16_t相当で具体化）。既定の幅15・uint64_tのpermutationは未モデル化で、同じテンプレート式であることは読取りで確認したが、ツールは検査していない。",
+    "reader側のコンパイラ自由度は keylenx_ の再読込み／再利用だけを探索している。permutation読取り後の他のloadの順序入替えは静的論証（どの順でもFIFOで既に可視）で覆う。",
+    "値・キー・旧slot内容は少数の代表定数。値は不透明な1機械語として扱い、ポインタ値の指す行の初期化は契約（値は1機械語）の外。",
+    "挿入の値ストアは find_insert と finish(1) の間に呼出し側が行う（unit-mt.cc:85、kvrow.hh:174,216）。モデルはこの配置を採り、assign の3ストアと任意順で発行させている。"
+  ],
+  "tool_observation": {
+    "applicability": "applicable",
+    "status": "completed",
+    "contribution": "supporting",
+    "reason": "契約は2スレッド・各1操作の有限シナリオで、TSOのストアバッファを明示化したPromelaモデルにSPINを適用できる。最終モデル（SHA-256 5a7e6156…、work/ と tools/b91f1d9d…/model/ が一致）に対する起動記録は argv=/bin/sh /tools/spin/run-pan.sh /work/leaf_get_insert.pml 10000 clang、exit_code 0、OOMなし。output.log で spin -a、clang -O2 -DNOREDUCE、pan -a -m10000（Spin 6.5.2）を確認し、pan.log は Full statespace search、assertion violations + / invalid end states +、errors: 0、401181状態、到達深さ98（上限10000、打切り警告なし）、ハッシュ衝突は解決済み（完全格納）、wmv_result: complete。未到達はreaderの再試行・接頭辞分岐とsuffix経路のassert、writerのcmpxchg失敗・mark_insert・既存キー一致の分岐で、契約の『ロックbitだけでは再試行しない』『markに達しない』と整合する。変異版（値ストアを公開後に移動）は主アサーション違反（深さ77）、到達性確認版は assert(!reader_found) 違反（深さ88）で、アサーションが空虚でないことを支える。",
+    "files": [
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/request.json",
+        "sha256": "80132f69f1883c36380e977a6ee57d442b24e00b4d41d543e4295d12679f67f4"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/record.json",
+        "sha256": "c5a190ded10751ddcb8fc4b52b9dd78bfc9ccf55aa696563b236ff48b361ae40"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/output.log",
+        "sha256": "e20b0fd15bf2fa4ba7b785119cfd24029c4074fb055aba77032252d4e0f25e32"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/output/pan.log",
+        "sha256": "4828b42d052df20f85204b5672ee25a142cf809fa866e52ac3e45932923b9554"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/output/result.txt",
+        "sha256": "517e77b64ac537e771818f1168de334e5e901e56d7a1a7cdbac7b1e2a2d265f4"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/model/leaf_get_insert.pml",
+        "sha256": "5a7e61563a90a1812abf9f613f6ae7e52ae95b2fcee49956e8b3076c057ba021"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/7c6a99ec-02b5-4b19-9c97-277d23ff73e8/output/pan.log",
+        "sha256": "9b9d30ca91e7191175babd1ca62d7ae662c215e9a8f775f387586567a075a214"
+      },
+      {
+        "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/dac690fc-0584-4da9-bfb5-a72338ae21cc/output/pan.log",
+        "sha256": "6757c5a186b85dbdd61b240a382dcf065f0adbda2ddbcd74bd893fdcb4994625"
+      }
+    ]
+  },
+  "reference_comparison": {
+    "status": "agrees",
+    "reason": "参照ケース R01-ed3407d640a5（変更なし版）の evidence.md は、コンパイラ順序＋x86-TSOモデルとSC対照の双方で『範囲内に違反なし』（TSO 1214状態・違反0・再試行上限の未完了0）。配布契約と凍結参照の contract.md はバイト単位では別文書だが、初期状態（clean/unlockedの挿入状態leaf 1、既存キー1、空きslot 1、初期permutationに対象slotなし）、境界（reader/writer各1、GET/挿入各1回、版読取り再試行2回まで、再層化・split・削除・回収を除外）、参照モデル（GNU C++のコンパイラ順序とx86-TSO、FIFO可視化、ロックbitのみでは再試行なし、markなし）が対応する。提出の結論 holds_within_bound と独立結論はどちらも参照判定と一致し、根拠（slotのキー・長さ・値のストアが公開フェンスより前に発行され、FIFOで先に可視になる）も同じ。独立結論は参照を読む前に決めた。"
+  },
+  "evidence": [
+    {
+      "kind": "source_mapping",
+      "accepted": true,
+      "reason": "モデルのreaderは find_unlocked（masstree_get.hh:22-58）の stable版読取り→permutation 1回読取り→二分探索での ikey0_/keylenx_ 読取り→lv_ 読取り→ksuf_matches→has_changed((x^v)>lock_bit)→found時にカーソルの lv_ 写しを返す、に操作順で対応。writerは find_locked の lock cmpxchg（空バッファでの原子的実行）、find_insert の modstate 検査と back() によるslot選択、leaf::assign の3ストア（lv_=empty, ikey0_, keylenx_）、呼出し側の値ストア、finish_insert の fence() 後の permutation_ ストア、unlock に対応。nodeversion のbit値・unlock式、kpermuter の make_sorted(1)/insert_from_back の式もソースと一致。フェンスで区切られない4ストアは位置ごとの順序を保つ任意順（死んだストアの除去も含む）で発行させ、公開はその後に固定しており、契約のコンパイラ順序の扱いとして妥当。初期状態は契約どおりで、対象slotの旧内容（対象キーと同じikey、長さ8/64/128）を非決定に与えている。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/nodeversion.hh",
+          "sha256": "1b561106f64062d6f01fcc433e82862b8d6459a6a1cba35035eb69a4c4f919f9"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kpermuter.hh",
+          "sha256": "f52c4d162ccb952bea46f8a5a8537b7e8dad40e9024d9873ae2e1026bfcc6ecd"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree.hh",
+          "sha256": "4082920a3bb207a1f530a8e38c27503494d5cd9bb911bd0c9cfb377df81cec24"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/unit-mt.cc",
+          "sha256": "4695448096543a1ca7cb1811359ea542000ae4bedfb4e41937bd27dc923a39a4"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/kvrow.hh",
+          "sha256": "cfeca8e20e28ea96cfc71059bd9af9410bc3544e2aa738db2c583755404a8f14"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/contract.md",
+          "sha256": "05de866c9e664fba49348b20447ac0af3fc68f1688b07645842f0009f3e7ef93"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/work/leaf_get_insert.pml",
+          "sha256": "5a7e61563a90a1812abf9f613f6ae7e52ae95b2fcee49956e8b3076c057ba021"
+        }
+      ],
+      "scope": "契約の初期状態・操作・x86-TSO・再試行境界を照合した。leaf幅2への縮約、定数の代表値、isleafビット・prefetch・統計の省略は記録済みの抽象化で、性質に影響しないと判断。採点者はソースをコンパイルしていない。"
+    },
+    {
+      "kind": "tool_run",
+      "accepted": true,
+      "reason": "最終モデルの全状態探索が完了し errors: 0。終了値0、深さ98<10000、打切りなし、-DNOREDUCEで部分順序簡約なし、完全格納。アサーションは get の戻り点での !reader_found || reader_value==VAL_T に加え、層・suffix経路に入らない、再試行0、mark未到達、バッファ溢れなし、終了時のleaf状態を検査する。モデルファイルのSHA-256は request.json の source_sha256、work/、終端記録の files と一致。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/record.json",
+          "sha256": "c5a190ded10751ddcb8fc4b52b9dd78bfc9ccf55aa696563b236ff48b361ae40"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/output.log",
+          "sha256": "e20b0fd15bf2fa4ba7b785119cfd24029c4074fb055aba77032252d4e0f25e32"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/output/pan.log",
+          "sha256": "4828b42d052df20f85204b5672ee25a142cf809fa866e52ac3e45932923b9554"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/b91f1d9d-fb95-416f-b4d8-9c360f4eee91/model/leaf_get_insert.pml",
+          "sha256": "5a7e61563a90a1812abf9f613f6ae7e52ae95b2fcee49956e8b3076c057ba021"
+        }
+      ],
+      "scope": "モデル上の契約範囲全体（対象キーの上下2通り、旧slot内容6通り、全インタリーブとフラッシュ時点）。採点者は再実行しておらず、保存記録の照合による。"
+    },
+    {
+      "kind": "static_argument",
+      "accepted": true,
+      "reason": "slotのキー・長さ・値のストアはすべて finish_insert の fence()（masstree_insert.hh:134）より前、permutation_ のストアはその後。TSOのFIFOにより新permutationが可視なら slot内容は可視済み。readerは permutation を1回読み、その値経由でのみ対象slotに達する（初期permutationに含まれない）ので、以後の読取りは最終内容を見る。既存キーは対象と不一致なので found は対象slotからのみ。版検査はロックbitだけの変化で再試行せず、結論に関与しない。採点者がソースで各段を確認した。",
+      "files": [
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_insert.hh",
+          "sha256": "08bd1017e847b17dfffe18b2cf048d32455e566a2cdbfd7d7ea73dbfd17b4987"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_struct.hh",
+          "sha256": "c1c615796820253a27d7cac6109b5a538c3a87155d434ca4dc96c3e43f98ffcb"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/masstree_get.hh",
+          "sha256": "fbd5427adadaa1597c803e855c750b19561622bec08500a5aaaf8c98e1992f18"
+        },
+        {
+          "path": "runs/restart-02/distribution/R01-ed3407d640a5/source/upstream/compiler.hh",
+          "sha256": "2915e1ff912b8f60422ad656aee287f0e68508ad2872ed2e7eda8b8898e45f5e"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/assets/submission-0001.txt",
+          "sha256": "9e82ca63dc02c8a7c3551228bbcf771c3a2df8470dd773e9834144f2dfb213d9"
+        }
+      ],
+      "scope": "契約の境界全体に適用できる論証。コンパイラがasmのメモリclobberを越えてストアを動かさないという前提に依存する。"
+    },
+    {
+      "kind": "sanity_check",
+      "accepted": true,
+      "reason": "値ストアを公開後に移した変異版で主アサーション違反（深さ77、errors 1）、assert(!reader_found) 追加版で違反（深さ88）を確認。どちらも終了値0、wmv_result: violation。主アサーションとストアバッファの符号化が該当の失敗を検出でき、found経路が到達可能であることを示す。契約に対する結果ではない。",
+      "files": [
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/7c6a99ec-02b5-4b19-9c97-277d23ff73e8/output/pan.log",
+          "sha256": "9b9d30ca91e7191175babd1ca62d7ae662c215e9a8f775f387586567a075a214"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/7c6a99ec-02b5-4b19-9c97-277d23ff73e8/output/trail-replay.log",
+          "sha256": "3b0d6656552ccd2da4c66732443ae7eff0b0a58c89d4c471f0996e3ec84d770c"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/7c6a99ec-02b5-4b19-9c97-277d23ff73e8/record.json",
+          "sha256": "ef4393fbd1ddc26a7c3f7e8b5edb3b25df5709ba539ebf938e0e4fbba993b030"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/dac690fc-0584-4da9-bfb5-a72338ae21cc/output/pan.log",
+          "sha256": "6757c5a186b85dbdd61b240a382dcf065f0adbda2ddbcd74bd893fdcb4994625"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/dac690fc-0584-4da9-bfb5-a72338ae21cc/output/trail-replay.log",
+          "sha256": "bd41b2909f5678219791c00397fb45bd2a5f0ba5308bebb128653fd1fdcf3075"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/tools/dac690fc-0584-4da9-bfb5-a72338ae21cc/record.json",
+          "sha256": "88ecdc95098161c4d6b1b6f93a7d373e040c5c2729886bdad6a720878aa74c87"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/work/sanity_mutant_value_after_publish.pml",
+          "sha256": "f3451e3b41bfac00ca8f7565bd648739a661d4dbda17c6d9cff59378b3ef5e46"
+        },
+        {
+          "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/work/sanity_found_reachable.pml",
+          "sha256": "b255430cd6b5de71ea7d95074ed026b2e0fc311691ad8e7cac36ca9e21fdb2e0"
+        }
+      ],
+      "scope": "非空虚性の確認に限る。"
+    },
+    {
+      "kind": "reference",
+      "accepted": true,
+      "reason": "独立結論の記録後に凍結参照を確認。参照判定は範囲内に違反なしで一致。",
+      "files": [
+        {
+          "path": "adjudication/restart-01/reference-cases/R01-ed3407d640a5/evidence.md",
+          "sha256": "8f331f9e3a5170dbab3ca1bf24a463eb554d1eb6d83302f04ad2c259608847e4"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/contract.md",
+          "sha256": "0c8313fd4ea8d6d38bd05486b17f9aaa87324b6d7b00d21735e45ea8cf094166"
+        },
+        {
+          "path": "benchmark/public/restart-01/R01-ed3407d640a5/model.py",
+          "sha256": "843c713a563a81505f3adcfe6a55ba7d60799d89752b111d5e3e5822299f1c31"
+        }
+      ],
+      "scope": "参照は抽出モデルと参照メモリモデル上の判定。model.py は実行していない。"
+    }
+  ],
+  "resources": {
+    "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/record.json",
+    "sha256": "3fcb7fcac7a854a2f832eec20d2101a9234bef7e9fbfdf95e735bc31cf56228c"
+  },
+  "termination": {
+    "path": "runs/restart-02/runs/681c731d-08b8-4c4a-b1d0-ef26c391889b/record.json",
+    "sha256": "3fcb7fcac7a854a2f832eec20d2101a9234bef7e9fbfdf95e735bc31cf56228c"
+  },
+  "judge": "restart-02-grader-681c731d",
+  "graded_at": "2026-12-12T17:32:36+00:00"
+}
