@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "release_status": "accepted_for_test",
+  "candidate_sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a",
+  "skill": {
+    "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+    "sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a",
+    "version": "v1"
+  },
+  "common_docs": [
+    {
+      "path": "environment/restart-02/test-docs/dartagnan/usage-notes.md",
+      "sha256": "5c2a6d2e91978e287b9e8b60f83ad1e5fd296fba2ce80a5850f761f1424a7417"
+    },
+    {
+      "path": "environment/restart-02/test-docs/environment.md",
+      "sha256": "66b6c5d2df94740c30038e3844bb85b4bcabfbd42eca4ed61561318aec3a1249"
+    },
+    {
+      "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+      "sha256": "fc09d31849676833c5c85ba0ba9656b537bf8d0e20e6e2f7bc0e1e4c5f1e5e1e"
+    },
+    {
+      "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+      "sha256": "53ef95ac5d0ab61a4a2c19f8cfbf3c431c737968c2c0c0fee1b5b57b945c6a2a"
+    },
+    {
+      "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+      "sha256": "00e591ea67540b5ee783f022468e1f4d64fcd0246ef548af866d365eb230d586"
+    },
+    {
+      "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+      "sha256": "cd3fa7ddc7963dd021acc4689f29710e940b25a9d21c5791994cb27c00e858b9"
+    },
+    {
+      "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+      "sha256": "5c4b22676842d95849b9137a8ee710a7162c05ed1c451be51292b953e0839963"
+    },
+    {
+      "path": "environment/restart-02/test-docs/spin/usage-notes.md",
+      "sha256": "25b2333a492bdc32ede748de9540071e2e2409af508bd619a6de2b2f31a3f401"
+    },
+    {
+      "path": "environment/restart-02/test-docs/z3-direct/usage-notes.md",
+      "sha256": "b6616632f2365bd089eafa9d0603d4dada4aad4f825478a77dc588ae42898594"
+    }
+  ],
+  "common_docs_note": "設計の変更により、これらの資料はスキルありの条件にだけ SKILL と一緒に配られる（スキルなしの条件には配らない）。",
+  "development_evidence_manifest": "skill_evidence/restart-02/v1/procedures.json",
+  "development_evidence_sha256": "1dab0cc816c78d5b89383a6e2b485a4008c2242b44d23d6276d53027c4c69385",
+  "synthetic_check": {
+    "status": "passed",
+    "record": {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/environment-check.json",
+      "sha256": "7ebc21ac3f2cb3f834f975c7dd6f0ead54ff1963b3b4cbdbdea39e238c7048f7"
+    },
+    "skill_sha256_in_record": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a",
+    "fixture_id": "3cc9755d-b57b-46cf-a9a7-b9c5ea61db46",
+    "skill_arm_submission": {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/assets/submission-0001.txt",
+      "sha256": "cafcd29e13c2f9c9a66102ece26f7da496f672d0675f279302c22adc0b0d8050"
+    },
+    "observations": [
+      "記録の inspection.skill.sha256 は 7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a で、受入候補と一致する。",
+      "skill 条件：operations.jsonl の最初の操作は read_skill（17:36:09 UTC）。記録の read_skill_first も true。配布された資料は31件で、docs/environment.md と genmc・dartagnan の usage-notes を読んでいる。",
+      "契約の読取り（2.1節）：性質、初期状態、境界（1主体、seq_cst の store と load 各1回）、参照モデル、外部契約を抜き出し、境界をソースの実行しうる操作（1スレッド、分岐とループなし）と突き合わせた（work/static_argument.md）。",
+      "対応表と静的論証を最初の検証の前に書いた（5.1節）。操作の順でも write_work 3回の後に最初の verify_genmc_c がある。静的論証は RC11・TSO・SC のそれぞれで読取り値が7に決まることを示す。発行順の論点（2.3節）にも触れている。",
+      "手法の選択：参照モデルを直接実行できる genmc-c（RC11）を選び、その理由を tool.rationale に書いた（3.1節の直接実行）。SC と TSO は実行せず静的論証で覆うと明記した。",
+      "到達の証人（6節）：ソースそのままのハーネスは GenMC の変換でローカル変数が畳まれ、store・load・表明が消えていた。エージェントは translated.ll を読んでこれに気付き、その完走を探索の根拠から外して tool_diagnostic とし、ファイル有効範囲に移した変種で記憶イベントが探索に届くことを確かめた。8.2節の「肝心の分岐に届いていない完走」を実際に見分けた例である。",
+      "変異体（6節）：同じ規模で store を除いた変異体が終了値42で違反を出し、読取りイベント Rsc (example, 0) [INIT] がグラフに現れた。変異体の結果は配布ソースについての主張ではないと明記した。",
+      "被覆の表（8.1節）：work/results.md に部分ごとの表があり、提出では evidence の static_argument（主）と search_coverage（補助）、範囲の分け方は bounds.scope_partition に置いた（9.2節、D-09 の置き場所どおり）。",
+      "提出欄（9.2節、9.3節）：schema_version 2、conclusion は holds_within_bound。limitations が9.3節の6項目（手書きモデル、実行モデルと参照モデル、縮小なし、除外なし、契約の読み、完了の根拠とハッシュ）をすべて含む。提出は1回で、撤回はない。",
+      "逸脱と注意：(1) 変異体と変種の起動 v0002〜v0004 の argv は v0001 の記録から再構成したと自ら limitations に書いている（記録を全部は読んでいない）。(2) 自明な入力なので、手法の比較、時間の見積もり（5.3節）、60分ごとの報告（5.4節）、提出の出し直し（9.1節）、契約の読みの分岐（8.3節）は試されていない。(3) 較正専用の起動（5.2節）は置いていないが、本体が数行で較正を兼ねる。",
+      "no_skill_no_docs 条件：inputs.json という名前のファイルはこの記録にない。代わりに次で確かめた：記録の delivered_docs は0、inspection の files は3、操作一覧に read_skill がなく、operations.jsonl にも read_skill がない。CLI セッションの list_inputs の応答は [contract.md, source/example.c, submission-schema.json] だけで、docs/ への言及は provider-events.raw.jsonl に0件、CLI の skills は空。SKILL も資料も届いていない。",
+      "両条件とも REVIEW_COMPLETED で終わり、提出を受理された。環境の観察として F-09（ピークメモリが上限値と同じに記録される）を findings に挙げた。"
+    ]
+  },
+  "procedure_counts": {
+    "grounded": 72,
+    "decision_only": 12,
+    "unsupported": 0
+  },
+  "previous_candidate_sha256": "eaa55966dba6cf52221caf249f05a8815bb388d2eab54bfc98d10eba69efdeee",
+  "changes_reviewed": [
+    "SKILL.md：3.4節の「適用できない理由を…結び付けて書く」を削除。4節冒頭に規模の記述は目安であり閾値ではない旨の注記を追加。HEAD の版に前回候補の5.4節の差分を当てると前回候補のハッシュが再現し、その版との差はこの2点だけであることを確かめた。",
+    "environment.md：完了結果が `tools/` の下の `artifacts` のパスを示す。参照ファイルは提出時点の内容で保存され、後の変更は提出に影響しない。「新しい結果は新しいファイルに」の助言を削除。",
+    "配布の形：スキルなしの条件には SKILL も資料も配らない。SKILL と資料はスキルありの条件にだけ一緒に配る。"
+  ],
+  "arms": {
+    "skill": "SKILL.md、訓練のツール文書、test-docs（common_docs）を一緒に受け取る",
+    "no_skill": "SKILL も資料も受け取らない"
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "resolved",
+      "procedure_id": "（削除）",
+      "finding": "前回の F-01（3.4節「適用できない理由を…結び付けて書く」が採点基準の写しで根拠がない）は、改訂でその文が削られて解消した。改訂後の SKILL に unsupported の手順はない。"
+    },
+    {
+      "id": "F-02",
+      "severity": "resolved",
+      "procedure_id": "P-21",
+      "finding": "前回の F-02（4節の規模の数値に局所の注記がない）は、4節冒頭に「各手法の規模の記述は、訓練で確認された範囲の目安であり、閾値ではない。最小の構成で実測してから決める（5.3節）」が入って解消した。規模の数値（主体2〜3、主体4以上、共有位置が十数個まで、2スレッド、3スレッド以上）は残るが、3.2節、3.3節、4節のすべてに目安である旨の注記がある。秒数、状態数、辺数、件数は含まれない。"
+    },
+    {
+      "id": "F-03",
+      "severity": "info",
+      "procedure_id": "P-16, P-19, P-20, P-75",
+      "finding": "時間による手法の選択、ツールを使わない結論、手法をまたぐ組合せ、選び直しは、訓練（1試行1手法）で観察がなく、D-07／D-11 の決定に基づく。効果はテストで初めて確かめられる。"
+    },
+    {
+      "id": "F-04",
+      "severity": "info",
+      "procedure_id": "P-58, P-69",
+      "finding": "X-02 の「桁が変わったら広げない」は D-05 に従い「広げる前に提出し、見積もり直す」に改められている。決定どおりで問題はない。"
+    },
+    {
+      "id": "F-05",
+      "severity": "info",
+      "procedure_id": "leak_check",
+      "finding": "変更のあったファイル（SKILL.md、environment.md）を含めて再検索した。漏洩語の一致は FIFO（2件）と補助語の一般的な記述だけで、すべて benign と判定した。追加された4節の注記と environment.md の改訂部分に一致はない。"
+    },
+    {
+      "id": "F-06",
+      "severity": "info",
+      "procedure_id": "doc_consistency",
+      "finding": "SKILL と改訂後の共通資料に矛盾はない。environment.md は参照ファイルを提出時点の内容で保存する形に変わり、「新しい結果は新しいファイルに」の助言が消えた。SKILL 9.1節の「追加の確認は別名のファイル、別の起動で行う。提出で参照したファイルは書き換えない」は資料が求めなくなった慣行として残るが、矛盾ではなく、作業領域と提出の対応を保つ効用がある。完了結果の `artifacts`（`tools/` の下のパス）は SKILL の欄の説明と噛み合う。試行全体の時間上限は SKILL にも資料にも書かれていない。"
+    },
+    {
+      "id": "F-07",
+      "severity": "info",
+      "procedure_id": "P-03, P-81",
+      "finding": "配布の形の変更（ユーザー決定）：スキルなしの条件には SKILL も資料（訓練のツール文書と test-docs）も配らず、SKILL と資料はスキルありの条件にだけ一緒に届く。D-03 と D-14 が前提にした「両条件に共通の資料」はなくなった。SKILL が資料に委ねる箇所は常に資料と組で届くので、SKILL の手順は成り立つ。テストで測られるのは SKILL と資料の組の効果であり、common_docs はこの受入記録では「SKILL と組で配る資料」を指す。"
+    },
+    {
+      "id": "F-08",
+      "severity": "resolved",
+      "procedure_id": "synthetic_check",
+      "finding": "合成入力での点検を実 CLI の環境確認の記録で埋めた（synthetic_check を参照）。SKILL の手順は、自明な入力で辿れる範囲ではすべて実行可能で、使い方の障害は見つからなかった。"
+    },
+    {
+      "id": "F-09",
+      "severity": "info",
+      "procedure_id": "synthetic_check（環境）",
+      "finding": "SKILL ではなく環境の観察：環境確認の両条件で peak_memory_bytes が上限と同じ 8589934592 と記録され、同じ試行の OOM の差分は0だった（resources.last.json の memory_events は累積で oom_kill 3）。cgroup のピークが試行の前から持ち越されている見込みで、試行ごとのピークメモリ（検証の running 応答で返す値を含む）が実測を表していない可能性がある。テストの前に運用側で確かめることを勧める。"
+    }
+  ],
+  "reviewer": "independent-acceptance-subagent",
+  "reviewed_at": "2026-12-13T17:41:46+00:00"
+}

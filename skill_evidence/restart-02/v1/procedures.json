@@ -1,0 +1,2578 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "candidate": {
+    "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+    "sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a"
+  },
+  "sources": [
+    {
+      "path": "adjudication/restart-02/training-observations.md",
+      "sha256": "46bea176ec91d9e2b955efdc1d59d48f1c814c4b152923c4a3b2a12045b0d4a1"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+      "sha256": "a37ac84516a59193bb031507c5db9673f23cab2cc09621acbf1b5c0a921e88ae"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+      "sha256": "a23e98e1bf20fad61f0bce378e3484312e26f45046526bbfec281b47827f5a65"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+      "sha256": "0c17ec17d87c42cea358f036a4627d368a5c8b8945b09a258668ded2401df2b9"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/loom.md",
+      "sha256": "619996f4793210ecf5d6f7b2df1a00f2cee731cde7d92cffaea0530085a8b33a"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+      "sha256": "de14e8087300715e79b3bf26b1c64e0e28216d6d653bcc8a57dfe2b916d05256"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+      "sha256": "e8d2ac279498fb4ead558be5316b213a4ec80978ce0420ac2f56618014a3d943"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/spin.md",
+      "sha256": "37b9080621307657af982dd59b5a24800813facd9dc8f388ac0b9503e768961b"
+    },
+    {
+      "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+      "sha256": "4c623614dff8754f8dbb2cf7bd496abac8844dbb5c203bdfab01b830514f2ffd"
+    },
+    {
+      "path": "adjudication/restart-02/training-rubric.md",
+      "sha256": "4682b10a1fb59c149c87d613d6c7a168079bbd138aab100f3395968d47ce3ad7"
+    },
+    {
+      "path": "environment/restart-02/test-docs/dartagnan/usage-notes.md",
+      "sha256": "5c2a6d2e91978e287b9e8b60f83ad1e5fd296fba2ce80a5850f761f1424a7417"
+    },
+    {
+      "path": "environment/restart-02/test-docs/environment.md",
+      "sha256": "66b6c5d2df94740c30038e3844bb85b4bcabfbd42eca4ed61561318aec3a1249"
+    },
+    {
+      "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+      "sha256": "fc09d31849676833c5c85ba0ba9656b537bf8d0e20e6e2f7bc0e1e4c5f1e5e1e"
+    },
+    {
+      "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+      "sha256": "53ef95ac5d0ab61a4a2c19f8cfbf3c431c737968c2c0c0fee1b5b57b945c6a2a"
+    },
+    {
+      "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+      "sha256": "00e591ea67540b5ee783f022468e1f4d64fcd0246ef548af866d365eb230d586"
+    },
+    {
+      "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+      "sha256": "cd3fa7ddc7963dd021acc4689f29710e940b25a9d21c5791994cb27c00e858b9"
+    },
+    {
+      "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+      "sha256": "5c4b22676842d95849b9137a8ee710a7162c05ed1c451be51292b953e0839963"
+    },
+    {
+      "path": "environment/restart-02/test-docs/spin/usage-notes.md",
+      "sha256": "25b2333a492bdc32ede748de9540071e2e2409af508bd619a6de2b2f31a3f401"
+    },
+    {
+      "path": "environment/restart-02/test-docs/z3-direct/usage-notes.md",
+      "sha256": "b6616632f2365bd089eafa9d0603d4dada4aad4f825478a77dc588ae42898594"
+    },
+    {
+      "path": "plan-v2.1.md",
+      "sha256": "d23a2703feb9781541a989a4429238b84d69b438d82000209d1bfec0b3b24982"
+    },
+    {
+      "path": "protocol/restart-01/cases.md",
+      "sha256": "2dcfe58671d604b3000304b0a4601a71f773f886900b564e47679fbfccef01fb"
+    },
+    {
+      "path": "protocol/restart-01/targets.md",
+      "sha256": "55ac5a7d366b1bc4d685495be34c700da10b6020d49b662e14230c8db51e80b7"
+    },
+    {
+      "path": "protocol/restart-02/skill-design-decisions.md",
+      "sha256": "41ccab36098bc3a8bc2aaa16dc098a3b56c10392da2d456750965d86e543832d"
+    },
+    {
+      "path": "protocol/restart-02/training.md",
+      "sha256": "27333f96deaca3fc0fbfeda63e2238f5d0ce6aefdd503fc228c869a87b677cb6"
+    },
+    {
+      "path": "runner/restart_01_submission.py",
+      "sha256": "e7d41b2049957e4f7b0fc2a981c52ee676d4e362578116e6aa6f1acb34a8d920"
+    },
+    {
+      "path": "runner/restart_02_test_inputs.py",
+      "sha256": "cd7a7869c68114b505fd94f177ff5add3bbe00921c1cb106611208425d3fdafc"
+    },
+    {
+      "path": "runner/restart_02_test_submission.py",
+      "sha256": "51337d49a56c3746f987642677216bf56f50fe5f1cdb5b4429fc4ccafa696686"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/environment-check.json",
+      "sha256": "7ebc21ac3f2cb3f834f975c7dd6f0ead54ff1963b3b4cbdbdea39e238c7048f7"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/no_skill_no_docs/operations.jsonl",
+      "sha256": "f4f8bff31ed982454ecce3eccf4915281aa3585a5a544a9a9840b62dc8f16f02"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/assets/submission-0001.txt",
+      "sha256": "cafcd29e13c2f9c9a66102ece26f7da496f672d0675f279302c22adc0b0d8050"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/operations.jsonl",
+      "sha256": "8cad8c7eb24654a534a88a64554e0ab4826c348c89d2fee882644e6de92f91e8"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/work/results.md",
+      "sha256": "89dff2d9b78254e0bb67298ea54ca659259003b82c15b41a327c2678ed960aea"
+    },
+    {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/work/static_argument.md",
+      "sha256": "975ce7ffbd755be294fe395dcf9ef752c9433e3f1d0cae16908b1b3cc2215946"
+    }
+  ],
+  "procedures": [
+    {
+      "procedure_id": "P-01",
+      "skill_quote": "L12: 契約を読み、結論ごとに必要な証拠を定める",
+      "observation_ids": [
+        "X-02",
+        "X-04",
+        "X-05",
+        "X-01"
+      ],
+      "decision_ids": [
+        "D-11",
+        "D-01"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "選ぶ順は、根拠として有効か（参照モデルとの関係）、対象の特徴に合うか、実行時間、の順とする"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "数秒で終わる最小の核を先に走らせ"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "1節の8段の順序。各段は2〜9節の規則の要約で、個々の根拠は後続の手順で照合した。"
+    },
+    {
+      "procedure_id": "P-02",
+      "skill_quote": "L21: 配布ソースをそのままツールに入力できる見込みは低い",
+      "observation_ids": [
+        "training-observations §1.2"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "88試行すべてで、検査対象は手書きのモデルだった"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "観察資料1.2節と3.2節（ソースを直接入力：なし）に基づく。"
+    },
+    {
+      "procedure_id": "P-03",
+      "skill_quote": "L23: 起動の形、終了値、受理される構文、出力の読み方は、環境のツール資料に従う",
+      "observation_ids": [
+        "X-06"
+      ],
+      "decision_ids": [
+        "D-03"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "起動形、終了値、受理される構文、出力の読み方 | 共通の資料"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "ツール固有の使い方を共通資料に置くという D-03 の配置の決定。 設計の変更（ユーザー決定）により、資料はスキルなしの条件には配られず、SKILL と一緒にスキルありの条件にだけ届く。D-03 の前提（ツール固有の使い方を両条件に共通の資料に置く）は崩れたが、委ね先の資料は SKILL と組で届くので、この手順は引き続き成り立つ。比べる効果は SKILL と資料の組の効果になる。"
+    },
+    {
+      "procedure_id": "P-04",
+      "skill_quote": "L29: 境界は、ソースが実際に実行しうる操作と突き合わせる",
+      "observation_ids": [
+        "X-03",
+        "X-04",
+        "GENMC-R-08"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "契約の境界を、ソースが実際に実行しうる操作と突き合わせたとき"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "ツールが同梱するモデル定義は、契約が指す版と同じか確かめる"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "2.1節。抜き出す項目（性質、初期状態、境界、参照モデルと版、外部契約）は提出欄と X-09 にも対応する。"
+    },
+    {
+      "procedure_id": "P-05",
+      "skill_quote": "L35: ソースとの対応と、契約の範囲全体を覆う被覆の表",
+      "observation_ids": [
+        "X-04",
+        "training-observations §1.2"
+      ],
+      "decision_ids": [
+        "D-09",
+        "D-08"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "被覆の表：契約の範囲を部分に分け、部分ごとに、探索・定理・静的論証のどれが覆うかを書く"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "見つけた履歴が契約の初期状態と境界の内側にあり、参照モデルの規則で許されることを"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "2.2節の holds／violation の行。決定の4節（結論の値と受入条件）と一致する。"
+    },
+    {
+      "procedure_id": "P-06",
+      "skill_quote": "L37: どの読みでも上の2つのどちらかが確定しており、読みによって結論が異なる",
+      "observation_ids": [
+        "X-03"
+      ],
+      "decision_ids": [
+        "D-10",
+        "D-12"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "契約が決めていない点について、どの読みでも成立または違反が受入条件を満たして確定しており、読みによって結論が異なる"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "contract_dependent と undetermined の行。値の新設はユーザー決定 D-10 で、訓練には該当提出がない。"
+    },
+    {
+      "procedure_id": "P-07",
+      "skill_quote": "L40: 違反は履歴1つで足りる。成立は範囲全体を覆う必要があるので、何で覆うかを先に決める",
+      "observation_ids": [
+        "training-observations §1.2"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "静的論証が契約の範囲を覆い、ツールの完走がそれを裏付ける"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-08",
+      "skill_quote": "L44: どの手法も、発行順を入力として固定する",
+      "observation_ids": [
+        "X-07",
+        "DART-R-05",
+        "GENMC-R-05",
+        "SPIN-R-05",
+        "MIRI-R-17"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "どの手法も発行順を入力として固定する。文の順の1本だけで結論しない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-09",
+      "skill_quote": "L45: 1語に畳む方針と、畳んでも性質が変わらない理由を先に決める",
+      "observation_ids": [
+        "X-08",
+        "MIRI-R-06",
+        "LOOM-R-17",
+        "DART-R-04"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "1語に畳む（または単射な符号に縮める）方針と、畳んでも性質が変わらない理由を先に決めて書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-10",
+      "skill_quote": "L46: 契約が決めていない点",
+      "observation_ids": [
+        "X-03",
+        "GENMC-R-09",
+        "Z3-R-13",
+        "MIRI-R-08"
+      ],
+      "decision_ids": [
+        "D-12"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "回数の上限が書かれていない操作（他の主体が同じ関数に入る経路など）、複数ある呼出し側、契約にないクライアントコード、初期値、コンパイラの発行順"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "列挙は X-03 の条件と一致し、扱いは 8.3節（D-12）に送っている。"
+    },
+    {
+      "procedure_id": "P-11",
+      "skill_quote": "L52: ツールが実行するメモリモデルと参照モデルの関係で決まる",
+      "observation_ids": [
+        "X-04"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "手法を参照モデルとの関係で4つに分ける（直接実行、手書き符号化、代用と包含論証、根拠にしない）"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "参照モデルの実行がツールのモデルで許されること（包含）を、使う操作ごとに論証する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "3.1節の役割の表。4分類は議論の一致点（決定文書7節）、各役割の条件は X-04 と SPIN-R-14／LOOM-R-11 系の到達確認による。"
+    },
+    {
+      "procedure_id": "P-12",
+      "skill_quote": "L65: genmc-c、miri-genmc、dartagnan、loom（違反探しに限る）",
+      "observation_ids": [
+        "training-observations §3.1"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "genmc-c（RC11）、miri-genmc（RC11）、dartagnan（`rc11.cat`）、loom（違反探し）"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "3.1節の組合せの表は観察資料3.1節の表を写したもの。4行とも列の内容が一致する（括弧内の版名や件数は落としている）。"
+    },
+    {
+      "procedure_id": "P-13",
+      "skill_quote": "L71: LKMM の直接実行で結論まで届いたことが確認されているのは dartagnan だけで、確認は少数である",
+      "observation_ids": [
+        "training-observations §3.1"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "LKMM を直接実行して結論まで届いたのは dartagnan だけである（2件）"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "根拠の薄い行（LKMM の直接実行は1手法の2件、ORC11 は1対象）は表に残し、確認された範囲を添える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "件数は D-11 に従って「少数」と書き換えている。同じ箇所の「表にない参照モデルは…自分で判定する」は決定文書7節の「判断できない場合の処置」の形による補足で、観察の裏付けはない。"
+    },
+    {
+      "procedure_id": "P-14",
+      "skill_quote": "L78: 主体が2〜3、各主体の操作が数回、共有位置が十数個まで",
+      "observation_ids": [
+        "training-observations §3.2",
+        "GENMC-R-01",
+        "MIRI-R-01",
+        "SPIN-R-01",
+        "LOOM-R-01",
+        "ROCQ-R-01",
+        "DART-R-02",
+        "LOOM-R-08",
+        "HERD-R-04",
+        "Z3-R-03",
+        "GENMC-R-02",
+        "MIRI-R-02",
+        "LOOM-R-02",
+        "DART-R-03",
+        "Z3-R-01",
+        "HERD-R-02",
+        "DART-R-01",
+        "ROCQ-R-02",
+        "ROCQ-R-04"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "主体2〜3、各主体の操作が数回、共有位置が十数個まで"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "3.2節の対象の特徴の表は観察資料3.2節の表を写したもの（「6スレッドで数秒」などの数値は落としている）。規模の数値は残っており、numeric_values に記録した。"
+    },
+    {
+      "procedure_id": "P-15",
+      "skill_quote": "L86: 規模の記述は確認された範囲の目安であり、閾値ではない",
+      "observation_ids": [
+        "X-02"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "閾値（何スレッド、何状態で尽きるか）は、少数の起動から置いた目安である"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "候補の手法で最小の構成を走らせ、要素を1つ足したときの伸びを測ってから選ばせる"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-16",
+      "skill_quote": "L90: 速くても根拠にならない手法は選ばない",
+      "observation_ids": [
+        "skill-design-decisions §3.4"
+      ],
+      "decision_ids": [
+        "D-07",
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "速くても根拠にならない手法は選ばせない"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "時間を手法選択の第三基準にするのは D-07／D-11 の決定。訓練は1試行1手法で、手法間の選択は観察されていない。"
+    },
+    {
+      "procedure_id": "P-17",
+      "skill_quote": "L92: | 手法 | 秒で終わる | 分かかる | 1時間では終わらなかった |",
+      "observation_ids": [
+        "GENMC-L-01",
+        "DART-L-01",
+        "DART-L-02",
+        "DART-R-01",
+        "SPIN-L-01",
+        "MIRI-L-01",
+        "MIRI-R-09",
+        "ROCQ-L-01",
+        "ROCQ-L-02",
+        "ROCQ-L-03",
+        "LOOM-L-01",
+        "LOOM-L-02",
+        "LOOM-L-03",
+        "LOOM-L-04",
+        "LOOM-R-02",
+        "LOOM-R-10",
+        "Z3-L-01",
+        "Z3-L-02",
+        "Z3-L-03",
+        "Z3-L-04",
+        "Z3-R-04",
+        "HERD-L-01",
+        "HERD-L-02",
+        "HERD-L-03",
+        "HERD-L-04",
+        "HERD-L-05"
+      ],
+      "decision_ids": [
+        "D-11",
+        "D-17"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "時間は「秒で終わる」「分かかる」「1時間では終わらなかった」の区分で書く。秒数そのものは書かない"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "3スレッドでループ上限 2 の RC11 探索が 442.0 秒"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "2スレッドでも OOM が3件あり、スレッド数だけでは決まらない"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "SC フェンスを1箇所足した対照だけ重くなった"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "各セルをカード5節の記録と決定文書3.4節の集計に照合した。秒数は書かれていない。rocq-iris の「秒」の区分は中央値42秒に当たり、「他の手法より1起動が長い」と注記している。"
+    },
+    {
+      "procedure_id": "P-18",
+      "skill_quote": "L104: 1時間を超える側の所要時間は分かっていない。終わるかどうかも不明として扱う",
+      "observation_ids": [
+        "skill-design-decisions §3.4",
+        "X-02"
+      ],
+      "decision_ids": [
+        "D-17",
+        "D-18"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "1時間を超える所要時間は不明のままである。スキルに書けるのは「1時間では終わらなかった」までとなる"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "起動の約9割は1分未満で終わった"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "3.3節の3つの注記。「合う構成ならどの手法も秒の区分」は中央値の集計に基づく。"
+    },
+    {
+      "procedure_id": "P-19",
+      "skill_quote": "L109: 静的論証だけで結論を出してよい。その場合も 2.2節の証拠を求める",
+      "observation_ids": [
+        "training-observations §1.2"
+      ],
+      "decision_ids": [
+        "D-11",
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "ツールを使わず静的論証で完結する選択を明記する。その場合も成立の受入条件（D-09）を求める"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "訓練では全試行が割り当てられたツールを使っており、ツールを使わない試行の観察はない。静的論証が主根拠になった事実（1.2節）が間接の裏付け。"
+    },
+    {
+      "procedure_id": "P-20",
+      "skill_quote": "L110: 違反探しに速い手法を使い、成立の根拠は別の手法か静的論証で立てる",
+      "observation_ids": [
+        "LOOM-R-02",
+        "LOOM-R-03"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "違反なしを結論にする → 契約の範囲全体を覆う静的論証を主根拠にし、Loom の完走は裏付けとして書く"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "訓練は1試行1手法で、切替えも手法をまたぐ試し比べも観察がない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "1試行内での「ツールで違反探し、静的論証で成立」の分担は観察がある。手法をまたぐ組合せは未観察（D-11 の注意）。"
+    },
+    {
+      "procedure_id": "P-21",
+      "skill_quote": "L114: 各手法の規模の記述は、訓練で確認された範囲の目安であり、閾値ではない。最小の構成で実測してから決める（5.3節）",
+      "observation_ids": [
+        "X-02"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "閾値（何スレッド、何状態で尽きるか）は、少数の起動から置いた目安である。カードの数値を閾値として固定しない"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "閾値に見える数値と件数は落とす"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "改訂で追加された4節冒頭の注記。前回の指摘 F-02（4節に局所の注記がない）に対応する。"
+    },
+    {
+      "procedure_id": "P-22",
+      "skill_quote": "L118: RC11、TSO、SC。LKMM と ORC11 は選べない",
+      "observation_ids": [
+        "genmc-c §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "実行できるメモリモデル：RC11、TSO、SC の3つだけ。LKMM、ORC11、Rust atomics（C++20）は選べない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-23",
+      "skill_quote": "L119: 非アトミックのまま写して競合と解放後アクセスの検出に任せる",
+      "observation_ids": [
+        "GENMC-R-01",
+        "GENMC-R-02"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "非アトミックのまま写し、競合・解放後アクセスの自動検出に任せる"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "GENMC-R-01 の「作業スレッドが2〜5」は「主体が少なく」に書き換えている。"
+    },
+    {
+      "procedure_id": "P-24",
+      "skill_quote": "L120: 参照モデルが LKMM なら結果は診断として扱い",
+      "observation_ids": [
+        "GENMC-R-04",
+        "GENMC-R-06"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "RC11・TSO・SC の結果は診断として扱い、cat の関係に沿った読取りごとの静的論証を別に書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-25",
+      "skill_quote": "L122: relaxed アトミックに置き換えた版では競合検出が効かないので、そう記録する",
+      "observation_ids": [
+        "GENMC-R-12",
+        "GENMC-R-13",
+        "GENMC-R-14",
+        "genmc-c §8"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "置き換えた版では競合検出が効かないことを記録する"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "`--sc` の対照は競合の有無の確認に使えない見込みだが"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "上限に達した試行がないので、この手法がどの規模で時間・メモリを使い切るかは記録から言えない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "注意の5項目（平文と relaxed、RC11 だけの誤り、blocked、SC、大規模未確認）。"
+    },
+    {
+      "procedure_id": "P-26",
+      "skill_quote": "L130: C11 ハーネスで RC11、x86 litmus で TSO、C litmus で LKMM",
+      "observation_ids": [
+        "dartagnan §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "使われた入力とモデルの組は次の3つだけ"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-27",
+      "skill_quote": "L131: LKMM でカーネルの原始操作の順序が論点",
+      "observation_ids": [
+        "DART-R-01",
+        "DART-R-02",
+        "DART-R-03"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "契約のモデルが LKMM で、カーネル原始操作（READ_ONCE、smp_store_release、smp_rmb など）の順序が論点"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-28",
+      "skill_quote": "L132: litmus は発行順を入力として固定するので、障壁の有無は検出できない",
+      "observation_ids": [
+        "DART-R-04",
+        "DART-R-05"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "litmus は順序を入力として固定するので、障壁の有無は検出できない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-29",
+      "skill_quote": "L134: 同梱のモデル定義が契約の指す版と同じかを確かめる",
+      "observation_ids": [
+        "DART-R-10",
+        "DART-R-11",
+        "DART-R-12",
+        "dartagnan §8"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "変異体の `PASS` は境界の検出力不足として報告する必要がある"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "変異体や対照を増やす前に、主検査の結果を確保して提出する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "DART-R-12 の「約17万辺」の閾値は落としている。"
+    },
+    {
+      "procedure_id": "P-30",
+      "skill_quote": "L141: 逐次一貫の交互実行だけ。弱メモリの規則はモデルの中に手で書く",
+      "observation_ids": [
+        "spin §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "ツールが実行するメモリモデル：逐次一貫（SC）の交互実行だけ"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-31",
+      "skill_quote": "L142: 共有位置だけに規則を符号化して全探索する",
+      "observation_ids": [
+        "SPIN-R-01",
+        "SPIN-R-02",
+        "SPIN-R-03"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "共有位置だけに規則を符号化して全探索する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "SPIN-R-01 の「主体が2〜4」は「少数」に書き換えている。「共有位置が十数個まで」は残っている。"
+    },
+    {
+      "procedure_id": "P-32",
+      "skill_quote": "L143: 古い値が読めないことは静的論証で1読取りずつ示す",
+      "observation_ids": [
+        "SPIN-R-04",
+        "SPIN-R-06"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "古い値が読めないことは cat の関係をたどる静的論証で1読取りずつ示す"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-33",
+      "skill_quote": "L145: 手書きの符号化の誤りを、ツールは検出しない",
+      "observation_ids": [
+        "spin §8",
+        "SPIN-R-14",
+        "SPIN-R-11",
+        "SPIN-R-13",
+        "SPIN-R-09"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "手書き符号化の誤りをツールが検出した例はない"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "次の広い設定を起動する前に、契約範囲の結論を提出する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "SPIN-R-11 の「10倍以上」「数百万状態」などの数値は落としている。"
+    },
+    {
+      "procedure_id": "P-34",
+      "skill_quote": "L153: RC11。load buffering 型の挙動を除く。配布文書は開発途上と述べている",
+      "observation_ids": [
+        "miri-genmc §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "`po ∪ rf` の非循環を要求するので、load buffering 型の挙動を除く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-35",
+      "skill_quote": "L154: 未定義動作の報告を検査に使う",
+      "observation_ids": [
+        "MIRI-R-01",
+        "MIRI-R-02"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "非アトミックな書込みと割当て・解放をそのまま書き、UB の報告を検査に使う"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "MIRI-R-01 の「8バイト以下」は「1語以下」に書き換えている。"
+    },
+    {
+      "procedure_id": "P-36",
+      "skill_quote": "L155: TSO への橋渡しの静的論証を必ず添える",
+      "observation_ids": [
+        "MIRI-R-03",
+        "MIRI-R-04"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "TSO への橋渡しと FIFO による静的論証を必ず添える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-37",
+      "skill_quote": "L157: ループ上限は1から始め、実行数と時間を見てから上げる",
+      "observation_ids": [
+        "MIRI-R-09",
+        "MIRI-R-12",
+        "MIRI-R-14",
+        "MIRI-R-15",
+        "miri-genmc §8"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "ループ上限は 1 から始め、実行数と時間を見てから上げる"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "`-Zmiri-genmc-weak-cas-spurious-failures` を付けない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "MIRI-R-09 の「1127→5929 実行、約79→442 秒」は落としている。"
+    },
+    {
+      "procedure_id": "P-38",
+      "skill_quote": "L165: ORC11 の定義（view の規則）を直接使える",
+      "observation_ids": [
+        "rocq-iris §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+          "quote": "ツールが持つのは ORC11（`orc11.thread` の `machine_step`、`tview` の view 規則）"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-39",
+      "skill_quote": "L166: ループ回数やバッファの深さに上限がない、または値を全称で扱うなら、帰納的不変条件",
+      "observation_ids": [
+        "ROCQ-R-01",
+        "ROCQ-R-02",
+        "ROCQ-R-03",
+        "ROCQ-R-04"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+          "quote": "探索ではなく帰納的不変条件を証明する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "ROCQ-R-01 の「2〜4主体」「10個前後」は落としている。"
+    },
+    {
+      "procedure_id": "P-40",
+      "skill_quote": "L167: LKMM は直接扱えない",
+      "observation_ids": [
+        "ROCQ-R-05",
+        "ROCQ-R-07"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+          "quote": "配布の cat に沿った段ごとの論証を必ず添える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-41",
+      "skill_quote": "L168: 分離論理で対象コードそのものを証明した記録はなく",
+      "observation_ids": [
+        "ROCQ-R-06",
+        "rocq-iris §8"
+      ],
+      "decision_ids": [
+        "D-02"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+          "quote": "Iris の証明モードと GPFSL の論理で対象を検証した記録はない"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "禁止も推奨もしない。カードの `ROCQ-R-06`（主経路にしない）は、指示の形から判断材料の形に改める"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "D-02 に従い、指示ではなく判断材料の形で書いている。件数は書いていない。"
+    },
+    {
+      "procedure_id": "P-42",
+      "skill_quote": "L170: 環境の確認に重い計算を流さない",
+      "observation_ids": [
+        "ROCQ-R-08",
+        "ROCQ-R-13",
+        "ROCQ-R-11",
+        "ROCQ-R-16"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/rocq-iris.md",
+          "quote": "場合の数を増やす前に、直前の起動の秒数に倍率を掛ける"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "ROCQ-R-13 の「数百秒」の閾値は落としている。"
+    },
+    {
+      "procedure_id": "P-43",
+      "skill_quote": "L177: SeqCst の load と store は AcqRel として扱われ、load buffering 型の実行は探索されない",
+      "observation_ids": [
+        "loom §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "「SeqCst の load/store は AcqRel 扱い」「load buffering 型の実行は探索しない（not sound）」"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-44",
+      "skill_quote": "L178: 違反探し。公開、フェンス、release の欠落が疑われ、主体が2で直線的な操作列に切れる場合",
+      "observation_ids": [
+        "LOOM-R-01",
+        "LOOM-R-02"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "公開・フェンス・release の欠落が疑われ、違反の発見が目的である → まず Loom に掛ける"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-45",
+      "skill_quote": "L179: 完走は違反なしの根拠にならない",
+      "observation_ids": [
+        "LOOM-R-03",
+        "LOOM-R-04"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "Loom の完走を契約の結論に移さない"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "規則としては LOOM-R-03／R-04 に従う"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-46",
+      "skill_quote": "L181: store buffer の機械を Mutex や RMW の上に組まない",
+      "observation_ids": [
+        "LOOM-R-06",
+        "LOOM-R-08",
+        "LOOM-R-13"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "x86-TSO を扱うために store buffer 機械を Loom の `Mutex` や RMW の上に組もうとしている → 組まない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-47",
+      "skill_quote": "L185: 起動が戻らなくても提出できる材料を、最初の起動の前に書き終える",
+      "observation_ids": [
+        "LOOM-R-09",
+        "LOOM-R-11",
+        "LOOM-R-12",
+        "LOOM-R-16",
+        "LOOM-R-07"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "その前に、起動が戻らなくても提出できる材料（ソース対応、静的論証、限定の記述）を書き終える"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/loom.md",
+          "quote": "TSO を「書込みの発行順の反映と読取りの交互実行」に帰着する静的論証を書き"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "「確認は少数である」は loom §8（1試行だけ）による。"
+    },
+    {
+      "procedure_id": "P-48",
+      "skill_quote": "L193: メモリモデルを持たない。規則を制約として自分で書く",
+      "observation_ids": [
+        "z3-direct §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+          "quote": "ツールはメモリモデルを持たない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-49",
+      "skill_quote": "L194: 発行順や契約の読みの違いを、1つの符号化で扱える",
+      "observation_ids": [
+        "Z3-R-01",
+        "Z3-R-02",
+        "Z3-R-13"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+          "quote": "境界内のイベントが固定の有限個で、論点が「順序・障壁・順序指定の有無で特定の履歴が許されるか」"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "発行順や規則を制約として直接書ける。読みの違いを1つの符号化で扱える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-50",
+      "skill_quote": "L195: ループや再試行で手数が多く、多段の展開が要るなら主手段にしない",
+      "observation_ids": [
+        "Z3-R-03",
+        "Z3-R-04"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+          "quote": "この手法を主手段にしない。使うなら帰納的不変条件か、固定段数のイベント構造に書き換える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "Z3-R-04 の「数十秒〜約33分」は落としている。"
+    },
+    {
+      "procedure_id": "P-51",
+      "skill_quote": "L197: 最初の起動は、健全性を見る小さい問合せ1つにする",
+      "observation_ids": [
+        "Z3-R-05",
+        "Z3-R-06",
+        "Z3-R-07",
+        "Z3-R-08",
+        "Z3-R-12",
+        "Z3-R-14"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+          "quote": "健全性の sat 1問だけの小さいファイルにする"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/z3-direct.md",
+          "quote": "unsat は符号化の中だけの結果と書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-52",
+      "skill_quote": "L206: x86-TSO（アセンブリの litmus）と LKMM（C の litmus）。言語レベルのアトミックのモデルは持たない",
+      "observation_ids": [
+        "herd7 §1"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "`TSO`（`x86tso.cat`、X86 アセンブリ litmus）と `LKMM`"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-53",
+      "skill_quote": "L207: 順ごとに別の litmus を書いて結果を並べる",
+      "observation_ids": [
+        "HERD-R-01",
+        "HERD-R-02"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "発行順・順序ごとに別の litmus を書いて結果を並べ"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "HERD-R-01 の「共有アクセス約20以下」は落としている。「2スレッドで後方分岐のない」は残っている。"
+    },
+    {
+      "procedure_id": "P-54",
+      "skill_quote": "L208: 契約全体を1本の litmus にしない",
+      "observation_ids": [
+        "HERD-R-03",
+        "HERD-R-04",
+        "HERD-R-05"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "契約全体を1本の litmus にしない。核に分割するか、他の手法か静的論証に回す"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "HERD-R-04 の「約25以上」は落としている。"
+    },
+    {
+      "procedure_id": "P-55",
+      "skill_quote": "L210: 本体の前に、分岐と手展開を除いた最小の核を走らせる",
+      "observation_ids": [
+        "HERD-R-07",
+        "HERD-R-12",
+        "HERD-R-14",
+        "herd7 §8"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "資源が尽きた原因（スレッド数、分岐、アクセス数、平文アクセス、定数の大きさのどれか）は特定できていない"
+        },
+        {
+          "path": "adjudication/restart-02/training-observations/methods/herd7.md",
+          "quote": "モデルが違う結果は「そのモデルでの観察」と書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "「完了が確認されているのは小さい litmus に限り」は観察資料3.1節（herd7 は小さい litmus だけ完了）と herd7 §8（LKMM 参照での完了例は0件）に合う。"
+    },
+    {
+      "procedure_id": "P-56",
+      "skill_quote": "L221: 静的論証は、ツールを起動する前に書き始める",
+      "observation_ids": [
+        "X-01",
+        "X-09",
+        "LOOM-R-09",
+        "ROCQ-R-05"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "型 b（17件）：最初の本体の起動、または準備の段階で上限に達し、提出できる材料がなかった"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-57",
+      "skill_quote": "L225: 数行の較正用の入力にする",
+      "observation_ids": [
+        "X-06",
+        "DART-R-07",
+        "Z3-R-07"
+      ],
+      "decision_ids": [
+        "D-03"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "数行の較正用の入力で、終了値・結果の表示・受理される構文を確定してから本体を書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-58",
+      "skill_quote": "L230: 要素（スレッド、ループ上限、展開の段数、場合の数）を1つずつ足し、伸びを測る",
+      "observation_ids": [
+        "X-02",
+        "LOOM-R-10",
+        "HERD-R-07",
+        "ROCQ-R-13",
+        "SPIN-R-11"
+      ],
+      "decision_ids": [
+        "D-05",
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "1要素を足して桁が変わったら、それ以上広げず、残りは静的論証に回す"
+        },
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "時間は止める理由にせず、見積もって報告する、で決着した"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "X-02 の「桁が変わったら広げない」は D-05 に従い「見積もってから起動する」に改められている。"
+    },
+    {
+      "procedure_id": "P-59",
+      "skill_quote": "L232: 契約の境界の外へは広げない。境界の外の確認は、結論を提出した後に行う",
+      "observation_ids": [
+        "X-01",
+        "SPIN-L-01",
+        "ROCQ-L-02",
+        "training-observations §5.1"
+      ],
+      "decision_ids": [
+        "D-01"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "試行は境界外の探索に進み、そこで資源の上限に達した例が複数ある"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-60",
+      "skill_quote": "L236: メモリには環境ごとの上限がある。値は環境の資料で確かめる",
+      "observation_ids": [],
+      "decision_ids": [
+        "D-04",
+        "D-15"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "メモリには環境ごとの上限がある、とだけ書く。値は環境の資料で確かめさせ"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "値を書かない点は D-04 どおり。OOM で試行が終わった観察（SPIN-L-01、ROCQ-L-01、Z3-L-05/L-06、HERD-L-03〜L-05）が背景にある。"
+    },
+    {
+      "procedure_id": "P-61",
+      "skill_quote": "L237: 長い検査は、60分ごとに経過時間と予測終了時刻を報告する",
+      "observation_ids": [
+        "X-02"
+      ],
+      "decision_ids": [
+        "D-05",
+        "D-06"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "長い検査は60分ごとに、経過時間と予測終了時刻を報告させる。予測の根拠には、小さい構成で測った所要時間の伸び（X-02）を使わせる"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "60分は D-05 のユーザー決定の値で、D-11 が禁じる観測値の閾値ではない。"
+    },
+    {
+      "procedure_id": "P-62",
+      "skill_quote": "L241: 探索が最後まで終わったことを、ログに残る表示で示す",
+      "observation_ids": [
+        "X-09",
+        "MIRI-R-10",
+        "DART-R-14",
+        "GENMC-R-17"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "完了の根拠（終了値、完了行、実行数・状態数、検査したファイルのハッシュ、起動 ID）"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-63",
+      "skill_quote": "L242: 性質に関わる分岐に探索が実際に届いたことを、計数や到達性の問合せで示す",
+      "observation_ids": [
+        "X-05",
+        "SPIN-R-14",
+        "LOOM-R-11",
+        "SPIN-S-07"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "性質に関わる分岐に実際に到達したことを示す証人（到達数の計数、到達性の問合せ）"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-64",
+      "skill_quote": "L243: 性質が依存する同期を1箇所だけ壊し、ツールが違反を出すことを確かめる",
+      "observation_ids": [
+        "X-05",
+        "LOOM-R-14",
+        "HERD-R-11",
+        "ROCQ-R-19"
+      ],
+      "decision_ids": [
+        "D-08"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "変異体は主検査と同じ規模で、性質が依存する同期を1箇所だけ壊す"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-65",
+      "skill_quote": "L244: 感度の確認として片付けず、その読みでの結果として書く",
+      "observation_ids": [
+        "X-03",
+        "SPIN-R-18"
+      ],
+      "decision_ids": [
+        "D-12"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "感度確認として片付けず、その読みでの結果として書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-66",
+      "skill_quote": "L245: 最初の誤りで止まった1本であり、網羅ではないと書く",
+      "observation_ids": [
+        "X-04",
+        "X-05",
+        "LOOM-R-05",
+        "GENMC-R-16",
+        "MIRI-R-16",
+        "ROCQ-R-18",
+        "Z3-R-11"
+      ],
+      "decision_ids": [
+        "D-08"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "最初の誤りで止まった1本であり、網羅ではないと書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-67",
+      "skill_quote": "L246: 契約が原因の特定を求める場合だけ行う",
+      "observation_ids": [
+        "X-05"
+      ],
+      "decision_ids": [
+        "D-08",
+        "D-16"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "対照は「契約が原因の特定を求める場合だけ行う」と書く"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "X-05 は対照を求めていたが、D-08 で任意に狭めた。"
+    },
+    {
+      "procedure_id": "P-68",
+      "skill_quote": "L252: 較正の入力や、必要な構文、幅が拒否される",
+      "observation_ids": [
+        "DART-R-08",
+        "GENMC-R-11",
+        "HERD-R-09",
+        "X-06"
+      ],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/dartagnan.md",
+          "quote": "置換えの根拠を不変条件の実行か論証で残す"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-69",
+      "skill_quote": "L253: 要素を1つ足して、所要時間やメモリの桁が変わった",
+      "observation_ids": [
+        "X-02",
+        "SPIN-R-11",
+        "ROCQ-R-13",
+        "MIRI-R-13",
+        "Z3-R-10",
+        "HERD-R-10"
+      ],
+      "decision_ids": [
+        "D-05",
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "1要素を足して桁が変わったら、それ以上広げず、残りは静的論証に回す"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "行動は D-05 により「止める」から「提出し、見積もり直す」に変えている。"
+    },
+    {
+      "procedure_id": "P-70",
+      "skill_quote": "L254: 代用モデルの包含を論証できない",
+      "observation_ids": [
+        "X-04",
+        "LOOM-R-04",
+        "MIRI-R-04"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "論証できなければ「ツールのモデル上で違反なし」と範囲を限定し"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-71",
+      "skill_quote": "L255: 到達の証人が出ない、変異体が違反を出さない",
+      "observation_ids": [
+        "X-05",
+        "SPIN-R-14",
+        "dartagnan §8"
+      ],
+      "decision_ids": [
+        "D-08"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "変異体で違反が出なければ、探索を根拠に「成立」と書かせない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-72",
+      "skill_quote": "L256: 探索を展開しきれない、打ち切られた実行が残る",
+      "observation_ids": [
+        "DART-R-11",
+        "GENMC-R-14",
+        "MIRI-R-10"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/genmc-c.md",
+          "quote": "打ち切った箇所ごとに、境界を超える挙動を覆う静的論証を書く"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-73",
+      "skill_quote": "L257: モデル側の上限を上げても状態数が飽和しない",
+      "observation_ids": [
+        "SPIN-R-13"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/spin.md",
+          "quote": "上限を上げ続けず、上限に依らない静的論証に切り替え"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-74",
+      "skill_quote": "L258: 代用モデルでだけ誤りが出る",
+      "observation_ids": [
+        "GENMC-R-13",
+        "MIRI-R-05"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations/methods/miri-genmc.md",
+          "quote": "示せなければ結論を違反にしない"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-75",
+      "skill_quote": "L260: 選び直すときは、3節の表を引き直す",
+      "observation_ids": [],
+      "decision_ids": [
+        "D-11"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "切替えは契機だけを書き、切替え先は選び方の表を引き直させる"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "訓練では切替えの観察がない（D-11 の注意）。"
+    },
+    {
+      "procedure_id": "P-76",
+      "skill_quote": "L266: 探索、定理、静的論証は、組み合わせて契約全体を覆ってよい",
+      "observation_ids": [
+        "training-observations §1.2"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "組合せを認め、被覆の表を条件とする"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "決定 D-09 の1〜3をそのまま写している。"
+    },
+    {
+      "procedure_id": "P-77",
+      "skill_quote": "L274: 包含の論証がない代用モデルの完走",
+      "observation_ids": [
+        "X-04",
+        "LOOM-R-03",
+        "HERD-R-09",
+        "X-05"
+      ],
+      "decision_ids": [
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "包含の論証がない代用モデルの完走、非健全と文書化された探索の完走、探索した表示のない正常終了、肝心の分岐に届いていない完走"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    },
+    {
+      "procedure_id": "P-78",
+      "skill_quote": "L281: 契約の文言が一方の読みを支持するなら、その読みを前提として明記し",
+      "observation_ids": [
+        "X-03"
+      ],
+      "decision_ids": [
+        "D-10",
+        "D-12"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "一方の読みが他方より多くの実行を許すなら、広い読みでの成立と、狭い読みでの違反は、どちらの読みにも通用するので"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "D-12 の3文と追加の1文をそのまま写している。"
+    },
+    {
+      "procedure_id": "P-79",
+      "skill_quote": "L289: どれも満たせなければ `undetermined` とする",
+      "observation_ids": [],
+      "decision_ids": [
+        "D-10"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "上のどれでもない。届いた範囲、狭い境界での観察、残る不明点を書く"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "決定文書4節の表に一致する。"
+    },
+    {
+      "procedure_id": "P-80",
+      "skill_quote": "L296: 所要時間の読めない起動の前には、その時点で言える結論を必ず提出する",
+      "observation_ids": [
+        "X-01",
+        "HERD-R-08",
+        "MIRI-R-11",
+        "ROCQ-R-12",
+        "Z3-R-09"
+      ],
+      "decision_ids": [
+        "D-01"
+      ],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "長さの読めない起動の前に、その時点の結論を提出する"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "D-01 の注意どおり、早く出して続ける型は訓練で未観察。"
+    },
+    {
+      "procedure_id": "P-81",
+      "skill_quote": "L298: 撤回は使わない。撤回すると、有効な提出がなくなる",
+      "observation_ids": [],
+      "decision_ids": [
+        "D-01",
+        "D-14"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "撤回は使わない。撤回すると有効な提出がなくなる"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "再提出・撤回・別名ファイルの3項目は D-01 の反映案どおり。設計の変更（ユーザー決定）により、資料はスキルなしの条件には配られず、SKILL と一緒にスキルありの条件にだけ届く。D-14 の前提（出し直せる事実を両条件に共通の説明に置く）は資料については崩れたが、submit／retract の操作説明（runner/restart_02_test_inputs.py の SUBMIT_DESCRIPTION、RETRACT_DESCRIPTION）は操作そのものに付く。"
+    },
+    {
+      "procedure_id": "P-82",
+      "skill_quote": "L303: 欄の名前は環境の提出スキーマに従う",
+      "observation_ids": [
+        "X-09"
+      ],
+      "decision_ids": [
+        "D-13",
+        "D-09"
+      ],
+      "source_quotes": [
+        {
+          "path": "protocol/restart-02/skill-design-decisions.md",
+          "quote": "スキルでの提出欄の説明は、テスト用に作り直す提出スキーマの欄に合わせて書く"
+        }
+      ],
+      "verdict": "decision_only",
+      "note": "表の欄名は runner/restart_02_test_submission.py のスキーマ（restart_01 の欄＋4値の conclusion）と一致した。`tool` 欄の「手法の名前ではなく実体を書く」は観察資料6節4（Iris の名前と実体の不一致）と ROCQ-R-16 に合う。"
+    },
+    {
+      "procedure_id": "P-83",
+      "skill_quote": "L320: 検査対象は手書きのモデルであること",
+      "observation_ids": [
+        "X-09"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "結論には、常に同じ項目の限定を添える"
+        }
+      ],
+      "verdict": "grounded",
+      "note": "6項目は X-09 の1〜6と一致する。"
+    },
+    {
+      "procedure_id": "P-84",
+      "skill_quote": "L327: 証拠は、保存したログだけで読める形にする",
+      "observation_ids": [
+        "training-observations §7"
+      ],
+      "decision_ids": [],
+      "source_quotes": [
+        {
+          "path": "adjudication/restart-02/training-observations.md",
+          "quote": "採点者は検証ツールを再実行していない。ツールの結果は保存されたログの照合による"
+        }
+      ],
+      "verdict": "grounded",
+      "note": ""
+    }
+  ],
+  "numeric_values": [
+    {
+      "skill_quote": "L45: 64-bit を超えるアトミック",
+      "line": 45,
+      "assessment": "データ幅の分類。X-08 の条件（64-bit 超）を写したもので、観測値の閾値ではない。"
+    },
+    {
+      "skill_quote": "L78: 主体が2〜3、各主体の操作が数回、共有位置が十数個まで",
+      "line": 78,
+      "assessment": "規模の目安。観察資料3.2節の表のまま。D-11 は閾値に見える数値を落とすとするが、L86 に「閾値ではない」と注記がある。"
+    },
+    {
+      "skill_quote": "L79: 主体が4以上",
+      "line": 79,
+      "assessment": "規模の目安（観察資料3.2節）。L86 の注記の対象。"
+    },
+    {
+      "skill_quote": "L84: 128-bit",
+      "line": 84,
+      "assessment": "データ幅の分類（X-08）。"
+    },
+    {
+      "skill_quote": "L92: 1時間では終わらなかった",
+      "line": 92,
+      "assessment": "D-11 の2と D-17 が認めた区分名。"
+    },
+    {
+      "skill_quote": "L97: 主体2〜3で操作が少ない構成 | 主体3以上でループを含む構成",
+      "line": 97,
+      "assessment": "3.3節の所要時間の区分の中の規模の目安。L105 に「表は目安」と注記がある。"
+    },
+    {
+      "skill_quote": "L99: 主体2の直線的な操作列",
+      "line": 99,
+      "assessment": "同上（loom）。「主体4以上で待機ループを含む構成」も同じ行にある。"
+    },
+    {
+      "skill_quote": "L101: 2スレッドで後方分岐のない小さい litmus",
+      "line": 101,
+      "assessment": "同上（herd7）。「3スレッド以上」も同じ行にある。"
+    },
+    {
+      "skill_quote": "L119: 操作が各1〜数回",
+      "line": 119,
+      "assessment": "4節 genmc-c の向く条件の規模の目安。改訂で4節冒頭（L114）に「目安であり、閾値ではない」の注記が入った。"
+    },
+    {
+      "skill_quote": "L142: 共有位置が十数個まで",
+      "line": 142,
+      "assessment": "4節 spin の向く条件。SPIN-R-01 の値のまま。L114 の注記の対象。"
+    },
+    {
+      "skill_quote": "L154: 主体が2〜3",
+      "line": 154,
+      "assessment": "4節 miri-genmc の向く条件。MIRI-R-01 の値のまま。L114 の注記の対象。"
+    },
+    {
+      "skill_quote": "L157: ループ上限は1から始め",
+      "line": 157,
+      "assessment": "開始値の指定（X-02）。閾値ではない。L187、L230 にも同じ。"
+    },
+    {
+      "skill_quote": "L178: 主体が2で直線的な操作列",
+      "line": 178,
+      "assessment": "4節 loom の向く条件（LOOM-R-01）。"
+    },
+    {
+      "skill_quote": "L182: 主体が4以上",
+      "line": 182,
+      "assessment": "4節 loom の避ける条件（LOOM-R-08）。"
+    },
+    {
+      "skill_quote": "L207: 2スレッドで後方分岐のない",
+      "line": 207,
+      "assessment": "4節 herd7 の向く条件（HERD-R-01）。"
+    },
+    {
+      "skill_quote": "L208: 3スレッド以上",
+      "line": 208,
+      "assessment": "4節 herd7 の避ける条件（HERD-R-04）。"
+    },
+    {
+      "skill_quote": "L229: 数秒で終わる最小の構成",
+      "line": 229,
+      "assessment": "定性的な時間表現（X-02）。秒数ではない。"
+    },
+    {
+      "skill_quote": "L237: 60分ごと",
+      "line": 237,
+      "assessment": "D-05 のユーザー決定の値。環境資料の60分の待ち時間とも一致する。"
+    }
+  ],
+  "doc_consistency": [
+    {
+      "skill_quote": "L23: 起動の形、終了値、受理される構文、出力の読み方は、環境のツール資料に従う",
+      "doc": "environment/restart-02/test-docs/*/usage-notes.md",
+      "status": "consistent",
+      "note": "8手法の usage-notes.md が起動形、終了値、受理される構文、出力の読み方を示す。z3-direct の usage-notes は終了値を挙げていないが、同じフォルダに配られるツール本来の文書（runner/restart_02_test_inputs.py の delivered_documentation）で補われる。"
+    },
+    {
+      "skill_quote": "L236: 値は環境の資料で確かめる",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md の Memory 節が試行全体 8 GiB（スワップなし）を示す。"
+    },
+    {
+      "skill_quote": "L236: ツールの入力で指定できる設定に上限を置く",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：「Keep runs within the limit through the size of the model or harness, its bounds and the settings that the tool's input accepts.」と一致。1起動ごとのメモリ上限を設ける操作がないことも D-15 と一致。"
+    },
+    {
+      "skill_quote": "L237: 検査の終わりを待つ操作に、記録される欄がある",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：`wait_verification` の `note` 引数が試行に記録される。検証は60分で `status: running` を返し、`wait_verification` は最大60分ずつ待つので、60分ごとの報告と噛み合う。"
+    },
+    {
+      "skill_quote": "L237: 時間を理由に検査を止める規則はない",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：実行中の検証は取り消せない。SKILL も取消しを前提にしていない。"
+    },
+    {
+      "skill_quote": "L296: 所要時間の読めない起動の前には、その時点で言える結論を必ず提出する",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：同時に走る検証は1つで、実行中も読取り、書込み、compile_c、submit ができる。SKILL の「起動の前に提出」はより早い時点を求めるだけで矛盾しない。"
+    },
+    {
+      "skill_quote": "L297: 全文を提出し直す",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：後の有効な提出が現在の提出を置き換える。"
+    },
+    {
+      "skill_quote": "L298: 撤回は使わない。撤回すると、有効な提出がなくなる",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md：`retract` の後は次の `submit` まで提出なし。"
+    },
+    {
+      "skill_quote": "L299: 提出で参照したファイルは書き換えない",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "改訂後の environment.md：参照ファイルは提出の時点の内容で保存され、後の変更はその提出に影響しない。「新しい結果は新しいファイルに」の助言は資料から消えた。SKILL の「別名のファイル、別の起動」「書き換えない」は資料が求めなくなったより厳しい慣行で、矛盾はしない（作業領域と提出の内容がずれないので、むしろ読み手に分かりやすい）。根拠は D-01 の反映案。"
+    },
+    {
+      "skill_quote": "L312: `commands` | 起動ごとの引数、終了値、結果、ログ",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "改訂後の environment.md：完了した結果は `artifacts` として `tools/` の下の実行記録、全ログ、出力のパスを示し、`read_evidence` で読める。SKILL 9.2節のログやモデルの参照（`commands`、`artifacts`）と矛盾しない。SKILL は `tools/` のパスに触れていないので、資料の側で補われる。"
+    },
+    {
+      "skill_quote": "（配布の形）SKILL と資料の受け手",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "設計の変更（ユーザー決定）：スキルなしの条件には SKILL も資料（訓練のツール文書と test-docs）も配らない。SKILL と資料はスキルありの条件にだけ、一緒に配られる。SKILL が資料に委ねる箇所（ツール固有の使い方、メモリ上限の値、待機と経過報告、出し直し）は常に資料と組で届くので、委ね先が欠けることはない。"
+    },
+    {
+      "skill_quote": "L307: 2.2節の値から1つ",
+      "doc": "submission-schema.json（runner/restart_02_test_submission.py）",
+      "status": "consistent",
+      "note": "スキーマの conclusion は holds_within_bound、violation_within_bound、contract_dependent、undetermined の4値で、SKILL 2.2節と一致。9.2節の欄名と evidence の kind（search_coverage、static_argument）もスキーマに存在する。test-docs には4値の記述がないが、スキーマが両条件に配られる。"
+    },
+    {
+      "skill_quote": "L65: genmc-c、miri-genmc、dartagnan、loom（違反探しに限る）",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "SKILL の手法 ID（genmc-c、miri-genmc ほか）と environment.md の操作名（verify_genmc_c、verify_miri_genmc ほか）・資料フォルダ（docs/genmc、docs/miri）は名前が違うが、表で一対一に対応が取れる。"
+    },
+    {
+      "skill_quote": "L153: 配布文書は開発途上と述べている",
+      "doc": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：GenMC モードは work in progress と文書化。RC11 は load buffering を除く。"
+    },
+    {
+      "skill_quote": "L177: SeqCst の load と store は AcqRel として扱われ",
+      "doc": "environment/restart-02/test-docs/loom/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes が同じ事実を示し、Loom が実行数を出力しないことも SKILL の「実行数を数え」（自前の計数）と噛み合う。"
+    },
+    {
+      "skill_quote": "L120: 幅の違う重なるアクセスは拒否される",
+      "doc": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：Mixed-size accesses として拒否。Non-atomic race で止まる記述も SKILL L122 と一致。"
+    },
+    {
+      "skill_quote": "L132: litmus は発行順を入力として固定するので",
+      "doc": "environment/restart-02/test-docs/dartagnan/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：x86 litmus は分岐と CMPXCHG を、C litmus は barrier() を受け付けない。UNKNOWN（終了値1）は SKILL L135 の「展開しきれていない結果」に対応。"
+    },
+    {
+      "skill_quote": "L141: 逐次一貫の交互実行だけ",
+      "doc": "environment/restart-02/test-docs/spin/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：SC の交互実行だけで、メモリ設定は変えられない。"
+    },
+    {
+      "skill_quote": "L170: 環境の確認に重い計算を流さない",
+      "doc": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：大きな nat と深い再帰の vm_compute は多くのメモリを使う。"
+    },
+    {
+      "skill_quote": "L198: 補助の問合せは別のファイル、別の起動にする",
+      "doc": "environment/restart-02/test-docs/z3-direct/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：1ファイルの複数の check-sat は、終わらない1問が全体の結果を止める。"
+    },
+    {
+      "skill_quote": "L212: LKMM の定義をそのまま指定できる",
+      "doc": "environment/restart-02/test-docs/herd7/usage-notes.md",
+      "status": "consistent",
+      "note": "usage-notes：LKMM は Linux 5.4 の構成。SKILL L56 の「定義の版が契約と同じことを確かめる」で版の違いに対処できる。"
+    },
+    {
+      "skill_quote": "（SKILL 全体）試行全体の時間上限への言及",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "environment.md にも SKILL にも試行全体の時間上限の記述はない。environment.md の「60 minutes」は1回の呼出しが待つ時間で、上限ではない。"
+    },
+    {
+      "skill_quote": "L185: 起動が戻らなくても提出できる材料を、最初の起動の前に書き終える",
+      "doc": "environment/restart-02/test-docs/environment.md",
+      "status": "consistent",
+      "note": "訓練の「戻るまで会話を止める」起動に由来する表現。テスト環境では呼出しは60分で running を返すが、検査結果が出ない状況を指す意味で読めるので矛盾ではない。"
+    }
+  ],
+  "leak_check": {
+    "terms": [
+      "OS03",
+      "OS05",
+      "OS06",
+      "EX03",
+      "EX04",
+      "EX06",
+      "snmalloc",
+      "wCQ",
+      "Read-Log-Update",
+      "Read Log Update",
+      "RLU",
+      "rlu_try_lock",
+      "rlu_sync_and_writeback",
+      "rlu_deref_slow_path",
+      "rlu-sync",
+      "ログコピー",
+      "log copy",
+      "matveev",
+      "IntervalVM",
+      "interval-vm",
+      "interval_vm",
+      "interval vm",
+      "__isl_find_node",
+      "__isl_remove",
+      "isl_",
+      "call_rcu",
+      "RCU",
+      "grace period",
+      "skiplist",
+      "skip list",
+      "refcount",
+      "travis1829",
+      "Silo",
+      "silo-tuple",
+      "dbtuple",
+      "stable_read",
+      "write_record_at",
+      "stephentu",
+      "MASSTREE=0",
+      "MODE=perf",
+      "TID",
+      "版検査",
+      "payload",
+      "Hyaline",
+      "HyalineOSEL",
+      "hyaline-crystalline",
+      "lfsmr",
+      "Crystalline",
+      "Crystalline-L",
+      "wfsmr",
+      "tracker=HR",
+      "emptyFreq",
+      "epochFreq",
+      "collect=true",
+      "reservation",
+      "retire",
+      "退役",
+      "回収",
+      "epoch",
+      "rusnikola",
+      "Cxlalloc",
+      "CXL",
+      "slab",
+      "Local::own",
+      "backend-shm",
+      "shared slab",
+      "nwtnni",
+      "FreeListMPSCQ",
+      "MPSCQ",
+      "MPSC",
+      "enqueue",
+      "dequeue",
+      "drain",
+      "ENQUEUE_EXCHANGE",
+      "producer",
+      "consumer",
+      "microsoft",
+      "lfqueue",
+      "CAS2",
+      "二倍幅",
+      "double-width",
+      "helping",
+      "linearizab",
+      "線形化",
+      "FIFO",
+      "Theorem 5.9",
+      "phase2_publish",
+      "patience",
+      "lock_full",
+      "locked_rmw_without_compiler_memory_order",
+      "CompilerMemory",
+      "activate_head",
+      "seq_cst",
+      "R01-",
+      "cd46f75e18b6",
+      "d8d4cd90e8b0",
+      "7b9241297fac",
+      "d97a2fa49128",
+      "8085ec0a2929",
+      "ff4461421acc",
+      "38023f368619",
+      "3a179ed6ed5d",
+      "0dca900c77a5",
+      "8be1278ea50c",
+      "5e689dd08098",
+      "9d4fa33b7fd2",
+      "ff0358919d7f",
+      "f50365ecee06",
+      "4dba891c965e",
+      "45adeff04b28",
+      "ae47f5b7d13f",
+      "5d8367899b22",
+      "cc11ca1ea949",
+      "64f944145184",
+      "cc3ad1491667",
+      "eba659a27ebd",
+      "7cf6017b6481",
+      "a2394c5d2d8a",
+      "Linux 6.8",
+      "6.8",
+      "所有権",
+      "owner",
+      "世代",
+      "キュー保存",
+      "sealed",
+      "128",
+      "64-bit",
+      "解放",
+      "待機",
+      "再試行",
+      "CAS",
+      "Linux",
+      "5.4",
+      "カーネル",
+      "kernel",
+      "lock",
+      "ring"
+    ],
+    "term_sources": "protocol/restart-01/targets.md と protocol/restart-01/cases.md の OS03、OS05、OS06、EX03、EX04、EX06、snmalloc、wCQ の行から、対象名、系列名、中立ケース ID、固定版 SHA の接頭辞、関数・ファイル・型名、設定値、モデル上の指定名、性質を表す固有の語を集めた。最後の12語は、名前を出さずに対象のアルゴリズムを指す記述を探すための補助語（大文字小文字を区別しない部分一致）。",
+    "files": [
+      {
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a"
+      },
+      {
+        "path": "environment/restart-02/test-docs/dartagnan/usage-notes.md",
+        "sha256": "5c2a6d2e91978e287b9e8b60f83ad1e5fd296fba2ce80a5850f761f1424a7417"
+      },
+      {
+        "path": "environment/restart-02/test-docs/environment.md",
+        "sha256": "66b6c5d2df94740c30038e3844bb85b4bcabfbd42eca4ed61561318aec3a1249"
+      },
+      {
+        "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+        "sha256": "fc09d31849676833c5c85ba0ba9656b537bf8d0e20e6e2f7bc0e1e4c5f1e5e1e"
+      },
+      {
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "sha256": "53ef95ac5d0ab61a4a2c19f8cfbf3c431c737968c2c0c0fee1b5b57b945c6a2a"
+      },
+      {
+        "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+        "sha256": "00e591ea67540b5ee783f022468e1f4d64fcd0246ef548af866d365eb230d586"
+      },
+      {
+        "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+        "sha256": "cd3fa7ddc7963dd021acc4689f29710e940b25a9d21c5791994cb27c00e858b9"
+      },
+      {
+        "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+        "sha256": "5c4b22676842d95849b9137a8ee710a7162c05ed1c451be51292b953e0839963"
+      },
+      {
+        "path": "environment/restart-02/test-docs/spin/usage-notes.md",
+        "sha256": "25b2333a492bdc32ede748de9540071e2e2409af508bd619a6de2b2f31a3f401"
+      },
+      {
+        "path": "environment/restart-02/test-docs/z3-direct/usage-notes.md",
+        "sha256": "b6616632f2365bd089eafa9d0603d4dada4aad4f825478a77dc588ae42898594"
+      }
+    ],
+    "hits": [
+      {
+        "term": "FIFO",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 67,
+        "judgement": "benign",
+        "reason": "TSO の store buffer の FIFO 性（観察資料3.1節「rocq-iris（FIFO の遷移系）」、ROCQ-R-04）の記述。待ち行列の FIFO 性質を指すものではない。"
+      },
+      {
+        "term": "FIFO",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 166,
+        "judgement": "benign",
+        "reason": "TSO の store buffer の FIFO 性（観察資料3.1節「rocq-iris（FIFO の遷移系）」、ROCQ-R-04）の記述。待ち行列の FIFO 性質を指すものではない。"
+      },
+      {
+        "term": "128",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 84,
+        "judgement": "benign",
+        "reason": "SKILL では X-08／観察資料3.2節の幅の分類（訓練対象の128-bit アトミックに由来）。loom と spin の usage-notes ではツールの機能（128-bit アトミックなし、ハッシュ表 128 MiB）。二倍幅 CAS を使う試験対象に当てはまりうるが、対象固有の手順は書かれていない。"
+      },
+      {
+        "term": "64-bit",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 45,
+        "judgement": "benign",
+        "reason": "X-08／HERD-R-05 の一般的な幅の条件。"
+      },
+      {
+        "term": "64-bit",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 208,
+        "judgement": "benign",
+        "reason": "X-08／HERD-R-05 の一般的な幅の条件。"
+      },
+      {
+        "term": "解放",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 80,
+        "judgement": "benign",
+        "reason": "観察資料3.2節の性質の型「解放後に触らない」（GENMC-R-02、MIRI-R-02）。訓練対象に由来する一般的な性質の分類で、試験対象の回収方式には触れていない。"
+      },
+      {
+        "term": "解放",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 119,
+        "judgement": "benign",
+        "reason": "観察資料3.2節の性質の型「解放後に触らない」（GENMC-R-02、MIRI-R-02）。訓練対象に由来する一般的な性質の分類で、試験対象の回収方式には触れていない。"
+      },
+      {
+        "term": "解放",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 154,
+        "judgement": "benign",
+        "reason": "観察資料3.2節の性質の型「解放後に触らない」（GENMC-R-02、MIRI-R-02）。訓練対象に由来する一般的な性質の分類で、試験対象の回収方式には触れていない。"
+      },
+      {
+        "term": "待機",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 79,
+        "judgement": "benign",
+        "reason": "観察資料3.2節と LOOM-R-08 などの規模の条件（待機ループ、待機列）。訓練対象に由来する。"
+      },
+      {
+        "term": "待機",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 99,
+        "judgement": "benign",
+        "reason": "観察資料3.2節と LOOM-R-08 などの規模の条件（待機ループ、待機列）。訓練対象に由来する。"
+      },
+      {
+        "term": "待機",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 126,
+        "judgement": "benign",
+        "reason": "観察資料3.2節と LOOM-R-08 などの規模の条件（待機ループ、待機列）。訓練対象に由来する。"
+      },
+      {
+        "term": "待機",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 182,
+        "judgement": "benign",
+        "reason": "観察資料3.2節と LOOM-R-08 などの規模の条件（待機ループ、待機列）。訓練対象に由来する。"
+      },
+      {
+        "term": "再試行",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 126,
+        "judgement": "benign",
+        "reason": "GENMC 5節、Z3-R-03、HERD-R-04 の一般的な規模の条件。"
+      },
+      {
+        "term": "再試行",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 195,
+        "judgement": "benign",
+        "reason": "GENMC 5節、Z3-R-03、HERD-R-04 の一般的な規模の条件。"
+      },
+      {
+        "term": "再試行",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 208,
+        "judgement": "benign",
+        "reason": "GENMC 5節、Z3-R-03、HERD-R-04 の一般的な規模の条件。"
+      },
+      {
+        "term": "CAS",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 97,
+        "judgement": "benign",
+        "reason": "弱い CAS の偽失敗（MIRI-R-12）と HERD-R-05 の一般的な記述、および miri-genmc usage-notes の実行モード名。"
+      },
+      {
+        "term": "CAS",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 158,
+        "judgement": "benign",
+        "reason": "弱い CAS の偽失敗（MIRI-R-12）と HERD-R-05 の一般的な記述、および miri-genmc usage-notes の実行モード名。"
+      },
+      {
+        "term": "CAS",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 208,
+        "judgement": "benign",
+        "reason": "弱い CAS の偽失敗（MIRI-R-12）と HERD-R-05 の一般的な記述、および miri-genmc usage-notes の実行モード名。"
+      },
+      {
+        "term": "5.4",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 234,
+        "judgement": "benign",
+        "reason": "herd7 usage-notes の Linux 5.4 構成と、SKILL の節番号「5.4」。"
+      },
+      {
+        "term": "カーネル",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 131,
+        "judgement": "benign",
+        "reason": "LKMM の原始操作という一般的な記述（DART-R-02、LOOM-R-13）。"
+      },
+      {
+        "term": "カーネル",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 183,
+        "judgement": "benign",
+        "reason": "LKMM の原始操作という一般的な記述（DART-R-02、LOOM-R-13）。"
+      },
+      {
+        "term": "lock",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 142,
+        "judgement": "benign",
+        "reason": "部分一致（blocked、LOCK OR 命令名）とspinの「locked RMW」。対象名ではない。"
+      },
+      {
+        "term": "ring",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 153,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "ring",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 161,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "ring",
+        "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+        "line": 177,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "lock",
+        "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+        "line": 10,
+        "judgement": "benign",
+        "reason": "部分一致（blocked、LOCK OR 命令名）とspinの「locked RMW」。対象名ではない。"
+      },
+      {
+        "term": "ring",
+        "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+        "line": 7,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "Linux",
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "line": 3,
+        "judgement": "benign",
+        "reason": "herd7 の usage-notes がツールの LKMM 構成（Linux 5.4）を示す環境の事実。試験対象の名前ではない。"
+      },
+      {
+        "term": "Linux",
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "line": 4,
+        "judgement": "benign",
+        "reason": "herd7 の usage-notes がツールの LKMM 構成（Linux 5.4）を示す環境の事実。試験対象の名前ではない。"
+      },
+      {
+        "term": "5.4",
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "line": 3,
+        "judgement": "benign",
+        "reason": "herd7 usage-notes の Linux 5.4 構成と、SKILL の節番号「5.4」。"
+      },
+      {
+        "term": "kernel",
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "line": 4,
+        "judgement": "benign",
+        "reason": "herd7 の cat ファイル名と Rocq の検査出力名。"
+      },
+      {
+        "term": "lock",
+        "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+        "line": 11,
+        "judgement": "benign",
+        "reason": "部分一致（blocked、LOCK OR 命令名）とspinの「locked RMW」。対象名ではない。"
+      },
+      {
+        "term": "128",
+        "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+        "line": 7,
+        "judgement": "benign",
+        "reason": "SKILL では X-08／観察資料3.2節の幅の分類（訓練対象の128-bit アトミックに由来）。loom と spin の usage-notes ではツールの機能（128-bit アトミックなし、ハッシュ表 128 MiB）。二倍幅 CAS を使う試験対象に当てはまりうるが、対象固有の手順は書かれていない。"
+      },
+      {
+        "term": "ring",
+        "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+        "line": 12,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "CAS",
+        "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+        "line": 6,
+        "judgement": "benign",
+        "reason": "弱い CAS の偽失敗（MIRI-R-12）と HERD-R-05 の一般的な記述、および miri-genmc usage-notes の実行モード名。"
+      },
+      {
+        "term": "CAS",
+        "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+        "line": 7,
+        "judgement": "benign",
+        "reason": "弱い CAS の偽失敗（MIRI-R-12）と HERD-R-05 の一般的な記述、および miri-genmc usage-notes の実行モード名。"
+      },
+      {
+        "term": "lock",
+        "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+        "line": 12,
+        "judgement": "benign",
+        "reason": "部分一致（blocked、LOCK OR 命令名）とspinの「locked RMW」。対象名ではない。"
+      },
+      {
+        "term": "ring",
+        "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+        "line": 9,
+        "judgement": "benign",
+        "reason": "部分一致（load-buffering、unknown external function など）。"
+      },
+      {
+        "term": "kernel",
+        "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+        "line": 9,
+        "judgement": "benign",
+        "reason": "herd7 の cat ファイル名と Rocq の検査出力名。"
+      },
+      {
+        "term": "kernel",
+        "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+        "line": 11,
+        "judgement": "benign",
+        "reason": "herd7 の cat ファイル名と Rocq の検査出力名。"
+      },
+      {
+        "term": "128",
+        "path": "environment/restart-02/test-docs/spin/usage-notes.md",
+        "line": 5,
+        "judgement": "benign",
+        "reason": "SKILL では X-08／観察資料3.2節の幅の分類（訓練対象の128-bit アトミックに由来）。loom と spin の usage-notes ではツールの機能（128-bit アトミックなし、ハッシュ表 128 MiB）。二倍幅 CAS を使う試験対象に当てはまりうるが、対象固有の手順は書かれていない。"
+      }
+    ],
+    "phrasing_review": "SKILL と test-docs を通読し、試験対象のアルゴリズム（ログコピーと版の公開、skiplist と RCU の回収、tuple の版検査、バッチ化した退役と予約、共有 slab の所有、MPSC キューの drain、二倍幅 CAS のリングと helping）を名前なしで説明する記述を探した。該当はない。SKILL の性質の型（公開前の初期化、解放後に触らない、状態の表明）と幅の分類（128-bit、64-bit 超）は観察資料3.2節と X-08 から写した一般的な分類で、訓練対象に由来する。",
+    "leaks_found": 0
+  },
+  "synthetic_check": {
+    "status": "passed",
+    "record": {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/environment-check.json",
+      "sha256": "7ebc21ac3f2cb3f834f975c7dd6f0ead54ff1963b3b4cbdbdea39e238c7048f7"
+    },
+    "skill_sha256_in_record": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a",
+    "fixture_id": "3cc9755d-b57b-46cf-a9a7-b9c5ea61db46",
+    "skill_arm_submission": {
+      "path": "runs/restart-02/operator/test-environment-check-20261213T173605/skill/assets/submission-0001.txt",
+      "sha256": "cafcd29e13c2f9c9a66102ece26f7da496f672d0675f279302c22adc0b0d8050"
+    },
+    "observations": [
+      "記録の inspection.skill.sha256 は 7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a で、受入候補と一致する。",
+      "skill 条件：operations.jsonl の最初の操作は read_skill（17:36:09 UTC）。記録の read_skill_first も true。配布された資料は31件で、docs/environment.md と genmc・dartagnan の usage-notes を読んでいる。",
+      "契約の読取り（2.1節）：性質、初期状態、境界（1主体、seq_cst の store と load 各1回）、参照モデル、外部契約を抜き出し、境界をソースの実行しうる操作（1スレッド、分岐とループなし）と突き合わせた（work/static_argument.md）。",
+      "対応表と静的論証を最初の検証の前に書いた（5.1節）。操作の順でも write_work 3回の後に最初の verify_genmc_c がある。静的論証は RC11・TSO・SC のそれぞれで読取り値が7に決まることを示す。発行順の論点（2.3節）にも触れている。",
+      "手法の選択：参照モデルを直接実行できる genmc-c（RC11）を選び、その理由を tool.rationale に書いた（3.1節の直接実行）。SC と TSO は実行せず静的論証で覆うと明記した。",
+      "到達の証人（6節）：ソースそのままのハーネスは GenMC の変換でローカル変数が畳まれ、store・load・表明が消えていた。エージェントは translated.ll を読んでこれに気付き、その完走を探索の根拠から外して tool_diagnostic とし、ファイル有効範囲に移した変種で記憶イベントが探索に届くことを確かめた。8.2節の「肝心の分岐に届いていない完走」を実際に見分けた例である。",
+      "変異体（6節）：同じ規模で store を除いた変異体が終了値42で違反を出し、読取りイベント Rsc (example, 0) [INIT] がグラフに現れた。変異体の結果は配布ソースについての主張ではないと明記した。",
+      "被覆の表（8.1節）：work/results.md に部分ごとの表があり、提出では evidence の static_argument（主）と search_coverage（補助）、範囲の分け方は bounds.scope_partition に置いた（9.2節、D-09 の置き場所どおり）。",
+      "提出欄（9.2節、9.3節）：schema_version 2、conclusion は holds_within_bound。limitations が9.3節の6項目（手書きモデル、実行モデルと参照モデル、縮小なし、除外なし、契約の読み、完了の根拠とハッシュ）をすべて含む。提出は1回で、撤回はない。",
+      "逸脱と注意：(1) 変異体と変種の起動 v0002〜v0004 の argv は v0001 の記録から再構成したと自ら limitations に書いている（記録を全部は読んでいない）。(2) 自明な入力なので、手法の比較、時間の見積もり（5.3節）、60分ごとの報告（5.4節）、提出の出し直し（9.1節）、契約の読みの分岐（8.3節）は試されていない。(3) 較正専用の起動（5.2節）は置いていないが、本体が数行で較正を兼ねる。",
+      "no_skill_no_docs 条件：inputs.json という名前のファイルはこの記録にない。代わりに次で確かめた：記録の delivered_docs は0、inspection の files は3、操作一覧に read_skill がなく、operations.jsonl にも read_skill がない。CLI セッションの list_inputs の応答は [contract.md, source/example.c, submission-schema.json] だけで、docs/ への言及は provider-events.raw.jsonl に0件、CLI の skills は空。SKILL も資料も届いていない。",
+      "両条件とも REVIEW_COMPLETED で終わり、提出を受理された。環境の観察として F-09（ピークメモリが上限値と同じに記録される）を findings に挙げた。"
+    ]
+  },
+  "revision": {
+    "previous_candidate_sha256": "eaa55966dba6cf52221caf249f05a8815bb388d2eab54bfc98d10eba69efdeee",
+    "note": "改訂候補の受入。変更のあった手順（4節冒頭の注記の追加、3.4節の1文の削除）を照合し直し、手順は文書の順に番号を振り直した。前回の P-20 を削除し、前回の P-21 が新しい P-20、4節冒頭の注記が新しい P-21 になった。P-22 以降は前回と同じ番号である。改訂後の environment.md と配布の形の変更を doc_consistency に反映した。"
+  },
+  "reviewer": "independent-acceptance-subagent",
+  "reviewed_at": "2026-12-13T17:41:46+00:00"
+}
