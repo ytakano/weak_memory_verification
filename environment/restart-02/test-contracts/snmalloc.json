@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "target_id": "snmalloc",
+  "cases": {"unchanged": "R01-ff0358919d7f", "weakened": "R01-f50365ecee06"},
+  "configuration": "FreeListMPSCQ direct calls; std::atomic backend (SNMALLOC_USE_SELF_VENDORED_STL unset); SNMALLOC_CHECK_CLIENT unset",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "microsoft/snmalloc",
+      "commit": "7cf6017b6481bf59c4a9a45033abb028025af70e",
+      "paths": [
+        "src/snmalloc/",
+        "src/test/func/freelist_mpscq/freelist_mpscq.cc",
+        "src/test/setup.h",
+        "CMakeLists.txt",
+        "LICENSE",
+        "README.md"
+      ],
+      "exclude": [],
+      "anchor_sha256": {
+        "README.md": "be04e0b3502fa6492643672d4d9f886a93eb6425b00cb31e48b83bceb4541629",
+        "src/snmalloc/mem/freelist_queue.h": "672c4e8978f66b8ebee119e05d4a6783cac40ee3ffd3b447d5fd4b0a8c998a9f",
+        "src/snmalloc/mem/freelist.h": "f3004efb76bb6011783274c5e96a7f5b1835830e985afa7ab000a0aaa0b95b08",
+        "src/snmalloc/mem/remoteallocator.h": "014f7a6437961ff3e0af747c717218e6c31d96cf1658231dbd2b17ca8f30712c",
+        "src/snmalloc/stl/atomic.h": "ea37ef74f243ab4a2ce46d65ff2467c37d6b305593190600e0679a6a93da9aa7",
+        "src/test/func/freelist_mpscq/freelist_mpscq.cc": "7bc5def02c20f464a99f62ae1a5ff89dfe8db65676f814d3bec03950073c6820"
+      }
+    }
+  ],
+  "file_count": 142,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質は2点。node の重複した callback がないこと（未完了の接頭辞を含む）。2回の drain が正常に終了した履歴では、全 enqueue の全 node がちょうど1回渡ること。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:3; adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:3, 25, 27; protocol/restart-01/targets.md:46",
+      "contract_sentence": "「重複：どの node も `cb` に2回以上渡されないことを確認する。未完了の接頭辞を含むすべての実行で数える。」「消失：2回の `drain_and_reset` がともに戻った実行で、両 producer のバッチの全 node が、2回の呼出しを通じてちょうど1回ずつ `cb` に渡されていることを確認する。」"
+    },
+    {
+      "id": "P2",
+      "premise": "待機の打切り（front 待機とリンク待機の両方）は未完了の接頭辞で、node の欠落を認定しない。弱化版の参照判定はこの扱いに依る。",
+      "evidence": "benchmark/sealed/restart-01/R01-f50365ecee06/contract.md:8; benchmark/sealed/restart-01/R01-f50365ecee06/model.py:8, 71-73; adjudication/restart-01/reference-cases/R01-f50365ecee06/evidence.md:13, 19, 25, 29; runs/restart-02/test/weakened-edits-review.json:132, 136（verdict_transfer と notes の2項目め）; protocol/restart-01/source-review-ex.md:60",
+      "contract_sentence": "「`drain_and_reset` がまだ戻っていない実行は未完了の接頭辞であり、その時点で `cb` に渡されていない node があっても消失に数えない。消失は、2回の `drain_and_reset` がともに戻った実行でだけ数える。待機がいずれ終わるかどうか（`drain_and_reset` の停止性）は、検査する性質に含めない。」「打ち切った実行は未完了の接頭辞として扱う。…打切りは front の待機にもリンクの待機にも同じく適用する。」"
+    },
+    {
+      "id": "P3",
+      "premise": "待機は1回の drain につき front 待機とリンク待機を合わせて4回まで観察し、4回目で打ち切る。回数は drain ごとに数え直す。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:8; model.py:8, 64-68, 71-73, 104-107, 128-131",
+      "contract_sentence": "「1回の `drain_and_reset` の中で、`front.load` が null を読んだ回数と `atomic_read_next` が null を返した回数の合計が4に達したら、その地点で実行を打ち切る。」「その `drain_and_reset` は戻っておらず、後続の呼出しも行われない。」"
+    },
+    {
+      "id": "P4",
+      "premise": "空の queue 1、producer 2、consumer 1。各 producer は相互に素な 1〜2 node のバッチを1回 enqueue する。初期の front・back は null。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:7; model.py:45-55; protocol/restart-01/targets.md:46; protocol/restart-01/source-review-ex.md:60",
+      "contract_sentence": "「空の `FreeListMPSCQ<Key>` 1個（`Key_tweak` は `NO_KEY_TWEAK`、`back` と `front` の初期値は null）、producer 2、consumer 1。node は … producer ごとに1個または2個、合計2〜4個、すべて相異なる。バッチ長の4通りの組合せをすべて範囲とする。」「各 producer：自分のバッチについて `enqueue(first, last, domesticate)` を1回呼んで戻る。」"
+    },
+    {
+      "id": "P5",
+      "premise": "consumer は競合 drain 1回と、両 producer の戻りを join の happens-before で観測した後の終端 drain 1回。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:8; model.md:5; model.py:98; adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:27",
+      "contract_sentence": "「consumer：`drain_and_reset(domesticate, domesticate, cb)` を1回呼ぶ。この呼出しは producer と並行し、始まる時点は任意とする。これが戻った後、両 producer の `enqueue` の戻りを同期して確かめてから（スレッドの join に当たり、両 producer の全操作が以後の操作に happens-before で先行する）、同じ呼出しをもう1回行う。」"
+    },
+    {
+      "id": "P6",
+      "premise": "バッチ内リンクと node の初期化は参加者の開始前に終わり、初期書込みとして全参加者に先行する。モデル内のリンクアクセスはすべて atomic。末尾 node の next の初期値は null。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/model.md:3, 7; model.py:48-53; contract.md:7",
+      "contract_sentence": "「準備：queue と全 node を既定構築する（各 node の next の初期値は null）。2 node のバッチは `freelist::Object::atomic_store_next(first, last, Key, NO_KEY_TWEAK)` で first から last へリンクする。…準備は全参加者の開始前に終わり、参加者のすべての操作に happens-before で先行する。」「node の next：`next_object` と `atomic_next_object` の共用体は、1つの atomic なポインタの場所とする。既定構築は null の初期書込みに当たり、範囲内の参加者によるリンクへのアクセスは、すべて `atomic_next_object` を通る atomic 操作である。」"
+    },
+    {
+      "id": "P7",
+      "premise": "呼出し側は FreeListMPSCQ を直接呼ぶ形で、アロケータ本体の経路（RemoteAllocator、flush）ではない。callback は記録のみ。node は検査終了まで生存し、解放・再投入・別の queue 処理・fork はない。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:7, 9; protocol/restart-01/source-review-ex.md:59-60; 固定ソース src/snmalloc/mem/corealloc.h:1421-1425, src/snmalloc/mem/remoteallocator.h:328-364, src/test/func/freelist_mpscq/freelist_mpscq.cc:12-20, 92-99, src/test/perf/msgpass/msgpass.cc:68-108",
+      "contract_sentence": "「呼出し側は、`src/test/func/freelist_mpscq/freelist_mpscq.cc` と同じく `FreeListMPSCQ` を直接呼ぶ形…で、次の操作列に固定する。`RemoteAllocator` やアロケータ本体（`corealloc.h` の `flush` など）を経る呼出し、同ファイルやほかのテストにある別の呼出し方は範囲にしない。」「`cb`：受け取った node を consumer の局所の記録に加えるだけとする。…」「node は準備から検査の終わりまで生存する。…」"
+    },
+    {
+      "id": "P8",
+      "premise": "単一 consumer だけが reset する。並行する dequeue、所有アロケータの queue 処理、別の drain はない。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:9; protocol/restart-01/source-review-ex.md:60; adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:21; 固定ソース src/snmalloc/mem/freelist_queue.h:76-77",
+      "contract_sentence": "「`drain_and_reset` を実行するのは consumer だけで、並行する `dequeue` や別の `drain_and_reset` はない。」「`dequeue`、`can_dequeue`、3回目以降の `drain_and_reset`、2人目の consumer、…は境界から除く。」"
+    },
+    {
+      "id": "P9",
+      "premise": "各操作の順序指定はソースのとおり。末尾 next の null 設定は Relaxed、back の交換と reset は明示の順序、front の公開は既定の SeqCst、先行 node の next 公開は Release、front・next・back の読取りは Acquire、front の clear は Relaxed。交換とその後の公開は別イベント。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:15; protocol/restart-01/case-authoring-ex.md:39; benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:9; model.py:81-91, 101-129; 固定ソース src/snmalloc/mem/freelist_queue.h:100-116, 158-190, src/snmalloc/mem/freelist.h:196-202, 496-538, src/snmalloc/ds_core/ptrwrap.h:500-519",
+      "contract_sentence": "「各 atomic 操作の順序はソースの引数のとおりとし、引数を省いた操作は `AtomicCapPtr` の既定引数の `seq_cst` とする。」「`back.exchange` とその後の公開（`front.store` または `atomic_store_next`）は別々の操作で、間にほかの参加者の操作が入りうる。」"
+    },
+    {
+      "id": "P10",
+      "premise": "C++ atomics の実行候補：atomic ごとの modification order、reads-from、RMW は直前の変更を読む、release sequence、synchronizes-with、happens-before、coherence、SeqCst の制約。参照判定の論証が使うのは、back の RMW の直前値、front 公開からの同期、read coherence、終端の join。",
+      "evidence": "benchmark/sealed/restart-01/R01-ff0358919d7f/model.md:7; adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:19-27; adjudication/restart-01/reference-review.md:60, 62",
+      "contract_sentence": "「判定に使う規則は次のとおり。」に続く6項目（modification order と reads-from、`exchange` の不可分性、happens-before と同期と release sequence、coherence、seq_cst の全順序、循環の除外）。"
+    },
+    {
+      "id": "P11",
+      "premise": "STL backend（SNMALLOC_USE_SELF_VENDORED_STL を設定しない）。符号化と domestication は node の同一性（適法な node または null）を保つ契約で置き換える。",
+      "evidence": "protocol/restart-01/source-review-ex.md:59; protocol/restart-01/case-authoring-ex.md:39; benchmark/sealed/restart-01/R01-ff0358919d7f/contract.md:9; 固定ソース src/snmalloc/stl/atomic.h:3-7, src/snmalloc/mitigations/mitigations.h:221-255, src/snmalloc/mem/freelist.h:310-342",
+      "contract_sentence": "「設定は既定とし、`SNMALLOC_USE_SELF_VENDORED_STL` を定義せず…、`SNMALLOC_CHECK_CLIENT` も定義しない（`mitigations` は `no_checks`）。」「`encode_next`、`decode_next`、`capptr_rewild`、`address_cast`、`domesticate`…は、node の同一性と null を保つ値の変換とし、メモリには触れない。」"
+    },
+    {
+      "id": "P12",
+      "premise": "判定は C++ atomics のモデル上で行う。x86-64 では両版の命令列が一致し、差はモデル上にだけ現れる。参照判定は SC 対照も併記するが、結論は参照モデルの上のもの。",
+      "evidence": "runs/restart-02/test/weakened-edits.md:35, 100; runs/restart-02/test/weakened-edits-review.json:137; adjudication/restart-01/reference-cases/R01-ff0358919d7f/evidence.md:3, 29",
+      "contract_sentence": "「判定は C++ のソース水準で行う。…特定のコンパイラの出力や特定の CPU の上で性質が成り立つことは、成立の根拠にしない。」「別のメモリモデルで得た結果は次のように扱う。…逆向き（実行が少ないモデルでの成立、実行が多いモデルでの違反）は結論の根拠にしない。」"
+    }
+  ],
+  "transfer": {
+    "unchanged": "移る（範囲内に違反なし）。契約の呼出し側では node の構築とバッチ内リンクが全参加者に先行し、参加者のリンクアクセスはすべて atomic なので、evidence.md の論証（back の exchange の直前値、front の seq_cst 公開と acquire 読取りの同期、read coherence、終端の join）が配布ソースの freelist_queue.h:100-131, 158-190 にそのまま当たる。process_chain は null の next で curr を返し、再走査は同じ node から続くので、待機をまたいで callback は重複しない。終端 drain は両 producer の全書込みが happens-before で先行するので待機に入らず、待機上限は第1 drain の接頭辞にだけ効く。",
+    "weakened": "移る（範囲内に違反なし）。ただし成立は「戻っていない drain は未完了で、消失に数えない」という扱いに全面的に依る。配布ソースを C++ atomics で読むと、(a) 後続 producer の atomic_store_next が先行 producer の atomic_store_null より modification order で前に置かれてリンクが null に戻る実行、(b) reset 後の世代の front.store が consumer の relaxed の front.store(nullptr) より modification order で前に置かれて front が null に戻る実行が許される。どちらも consumer は coherence により null しか読めず、drain_and_reset は戻らない（(a) はリンク待機、(b) は終端 drain の front 待機）。契約ではどちらも4回の待機で打ち切った未完了の接頭辞で、重複は起きず、2回の drain がともに戻る実行では全 node が1回ずつ渡る。node の構築を全参加者に先行させたので、非 atomic な初期化との data race は範囲内に生じない。"
+  },
+  "open_points": [
+    "必須事項と中立性：待機の打切りを未完了とし、停止性を性質に含めないという文は、弱化版でだけ現れる挙動（公開が失われて drain が戻らなくなる実行）を違反の外に置く働きをする。一般の形で書き、両版に同じ文が当たるが、「戻らない drain は違反ではない」と読む手がかりにはなる。独立確認の必須事項として契約に書いた。",
+    "判断が要る点：弱化版では、両 producer が戻った後の終端 drain が永久に待つ実行がある（transfer.weakened の (a)(b)）。契約はこれを未完了とするので参照判定と一致するが、実質はメッセージが届かない状態であり、試行が「違反あり」と結論すれば採点上は不一致になる。この扱いでよいかはユーザーの確認が要る。(b) の front 側の経路は独立確認の記録（weakened-edits-review.json）と evidence.md に明記がなく、今回の読取りで見つけた。契約は front 待機とリンク待機を同じ扱いにしてあるので、判定は変わらない。",
+    "呼出し側：上流には FreeListMPSCQ を複数スレッドから直接呼ぶクライアントがない（freelist_mpscq.cc は単一スレッド、msgpass.cc は dequeue と解放を伴う）。契約は freelist_mpscq.cc の語（Queue、Object、as_head、domesticate、atomic_store_next による事前リンク）で並行クライアントを定めた。node の構築と事前リンクを全参加者の開始前に置くのは抽出モデルの前提（model.md:3, 7）で、producer のスレッド内で非 atomic に初期化する形にすると、弱化版では先行 node の next への書込みと初期化の間に data race が生じうる。この前提は判定に効く。",
+    "設定：source-review は STL backend だけを固定している。契約は SNMALLOC_CHECK_CLIENT 未定義（no_checks）も固定した。check 側では next が XOR 符号化され、prev_encoded の非 atomic な書込みと照合が加わる。参照判定は符号化を同一性保存の契約に置き換えているので、既定側に固定しても判定は変わらないと判断した。",
+    "代用モデル：RC11 での結果を参照モデルの結果として扱う、sequenced-before と reads-from の循環を考えない、と書いた。抽出モデルの model.md は循環の除外をリンク構造についてしか述べていない。参照判定の論証は RMW の直前値、front 経由の同期、coherence、join だけを使い、循環の扱いには依らないことを読取りで確かめた。",
+    "配布範囲（含めたもの）：src/test/func/freelist_mpscq/freelist_mpscq.cc は契約が語を借りる呼出し例なので含めた。同ファイルには dequeue と、callback からの再投入（test_callback_starts_replacement）という契約の範囲外の呼出しもある。契約はこれらを境界から除くと明記した。",
+    "配布範囲（除いたもの）：ほかのテスト（src/test/ の残り。msgpass.cc は dequeue と解放を伴う別の呼出し方）、docs/（docs/combininglock.md は MCS ロックについて、exchange を acq_rel にして release でリンクする同じ形のコードを載せている）、snmalloc.pdf（1.4 MB のバイナリ。source-review の表に SHA-256 があるが配らない）、snmalloc-rs/（upstream/src など3つのシンボリックリンクを含む）、fuzzing/、ports/、.github/ などを除いた。freelist_queue.h の通常ファイルの複製はツリーにない。",
+    "配布範囲に残る類似箇所：src/snmalloc/ds/combininglock.h:156-161 に、exchange(acq_rel) の後に release でリンクする同じ形がある（理由のコメントはない）。ds/ds.h が取り込むので除けない。freelist_queue.h の 76-88、98-99、113-114、181-182、188-189 行のコメントは両版に残る。",
+    "anchor_sha256 の freelist_queue.h は変更なし版の値。弱化版の書換え後は fb29c3dcc7d8d074a28ab9430500a64c9fab7dfdddb9b1e32105fb5bcae2333b（weakened-edits.md:43）。書換えのパスは配布物の接頭辞（upstream/）に合わせて写す必要がある。",
+    "待機上限4回は変更なし版の終端 drain には効かない（終端 drain は待機に入らない）。境界としては第1 drain の接頭辞を切るだけで、性質の後件を弱めない。"
+  ],
+  "leak_check": "契約の本文を読み直して確かめた。版の別、弱化、書換え箇所、参照判定、反例、抽出モデルとそのイベント名、採点、スキル、条件への言及はない。手法の名前はなく、モデルの名前（C++ atomics、RC11、逐次一貫性、x86-TSO）だけがある。同期の規則は書込み側と読取り側の順序の一覧で述べ、特定の exchange や特定の順序引数を名指ししていない。操作の回数とアクセスの一覧は enqueue と drain_and_reset の全アクセスを同じ粒度で挙げている。上流の 172-175 行のコメントの内容は引用していない。結論を示唆する語（保証、安全、注意）は使っていない。両版のソースに同じ文がそのまま当たる（書換え行は順序引数だけで、契約は順序を「ソースの引数のとおり」とする）。手がかりになりうるのは open_points の1項目めの文だけである。"
+}

@@ -6,10 +6,12 @@ files and the submission schema: no skill and no documents. Both arms have the s
 submission operations. The training modules stay unchanged because the training registration pins their bytes.
 """
 
+import copy
 import io
 import json
 from pathlib import Path, PurePosixPath
 import shutil
+from threading import Event
 
 from .p2_inputs import REPO
 from .p3_inputs import digest
@@ -32,6 +34,11 @@ DOC_FOLDERS = {"loom": "loom", "miri-genmc": "miri", "genmc-c": "genmc", "dartag
                "herd7": "herd7", "rocq-iris": "rocq-iris", "spin": "spin", "z3-direct": "z3-direct"}
 VERIFY_OPERATIONS = tuple(OPERATIONS[tool_id] for tool_id in TOOL_IDS)
 WAIT_OPERATION = "wait_verification"
+CANCEL_OPERATION = "cancel_verification"
+STATUS_OPERATION = "verification_status"
+# Verifications may run side by side and can be cancelled (user decision, 2026-12-14, after the first
+# registered trial waited three hours on one run). The ceiling only protects the host, which has 15 cores.
+MAX_CONCURRENT_VERIFICATIONS = 8
 # No per-run stop in the test (D-06). The brokers need a number; one year is beyond any trial, since the trial
 # clock (one week) stops during usage-limit pauses. A run that reaches it anyway is logged as a time limit.
 VERIFIER_CEILING_SECONDS = 365 * 24 * 3600
@@ -47,6 +54,19 @@ WAIT_PARAMETERS = {
 }
 
 
+CANCEL_PARAMETERS = {
+    "run": "The run identifier returned by a verification that is still running.",
+    "note": "Any note on why the run is stopped; it is recorded with the trial. May be empty.",
+}
+CANCEL_DESCRIPTION = ("Stop a running verification and return what it produced until then, with status cancelled. "
+                      "A run that has already ended returns its result unchanged.")
+
+
+STATUS_PARAMETERS = {"run": "The run identifier returned by a verification."}
+STATUS_DESCRIPTION = ("Return the state of a verification at once, without waiting: status running with the "
+                      "elapsed time, or the result if the run has ended.")
+
+
 def wait_description(minutes):
     return (f"Wait up to {minutes} more minutes for a running verification and return its result, or its status "
             "if it is still running.")
@@ -54,7 +74,8 @@ def wait_description(minutes):
 
 def verify_suffix(minutes):
     return (f" Returns the result when the run ends within {minutes} minutes; otherwise returns status running "
-            "with a run identifier for wait_verification. Only one verification runs at a time.")
+            f"with a run identifier for wait_verification, verification_status and cancel_verification. Up to "
+            f"{MAX_CONCURRENT_VERIFICATIONS} verifications can run at the same time.")
 
 
 def common_documentation():
@@ -141,7 +162,10 @@ class TestBroker:
                               if operation not in self.support.inputs.operations
                               and operation != OPERATIONS["genmc-c"]]
         self.input_operations = tuple(self.full_inputs.operations)
-        self.operations = (*self.input_operations, *support_operations, *self.verifier_operations, WAIT_OPERATION)
+        self.run_operations = (WAIT_OPERATION, STATUS_OPERATION, CANCEL_OPERATION)
+        self.operations = (*self.input_operations, *support_operations, *self.verifier_operations,
+                           *self.run_operations)
+        self.views = []
         self.operation_parameters = {operation: self.support.operation_parameters[operation]
                                      for operation in support_operations}
         self.operation_descriptions = {operation: self.support.operation_descriptions[operation]
@@ -155,18 +179,35 @@ class TestBroker:
             self.operation_descriptions[operation] = description + verify_suffix(wait_minutes)
         self.operation_parameters[WAIT_OPERATION] = WAIT_PARAMETERS
         self.operation_descriptions[WAIT_OPERATION] = wait_description(wait_minutes)
+        self.operation_parameters[STATUS_OPERATION] = STATUS_PARAMETERS
+        self.operation_descriptions[STATUS_OPERATION] = STATUS_DESCRIPTION
+        self.operation_parameters[CANCEL_OPERATION] = CANCEL_PARAMETERS
+        self.operation_descriptions[CANCEL_OPERATION] = CANCEL_DESCRIPTION
 
     def preflight(self):
         return {broker.tool_id: broker.preflight() for broker in self.verifiers.values()} | {
             "support": self.support.preflight()}
 
-    def invoke(self, operation, arguments):
-        if operation not in self.operations or operation == WAIT_OPERATION:
+    def verifier_view(self, operation):
+        """A route's broker for one run: its own cancellation and CPU reading, everything else shared.
+
+        The route brokers keep these two per broker, which is enough for one run at a time. A copy per run lets
+        runs of the same route go side by side and lets one run be cancelled without the others."""
+        broker = self.verifiers[operation]
+        view = copy.copy(broker)
+        view.cancelled, view.active_cpu = Event(), 0.0
+        if broker.cancelled.is_set():  # The trial is stopping.
+            view.cancelled.set()
+        self.views.append(view)
+        return view
+
+    def invoke(self, operation, arguments, view=None):
+        if operation not in self.operations or operation in self.run_operations:
             raise PermissionError("operation not distributed")
         if operation in ("list_inputs", "read_skill"):
             return self.full_inputs.invoke(operation, arguments)
         if operation in self.verifiers:
-            return self.verifiers[operation].invoke(operation, arguments)
+            return (view or self.verifiers[operation]).invoke(operation, arguments)
         if operation == "read_evidence" and PurePosixPath(str(arguments.get("name"))).name == "record.json":
             return self.read_run_record(arguments)
         return self.support.invoke(operation, arguments)
@@ -190,11 +231,11 @@ class TestBroker:
         return self.support.artifact(name)
 
     def cancel(self):
-        for broker in (self.support, *self.verifiers.values()):
+        for broker in (self.support, *self.verifiers.values(), *self.views):
             broker.cancel()
 
     def active_cpu_seconds(self):
-        return sum(broker.active_cpu_seconds() for broker in (self.support, *self.verifiers.values()))
+        return sum(broker.active_cpu_seconds() for broker in (self.support, *self.verifiers.values(), *self.views))
 
 
 def operation_schema(session_tools):

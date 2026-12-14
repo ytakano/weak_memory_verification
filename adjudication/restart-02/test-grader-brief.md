@@ -9,10 +9,12 @@
   - `record.json`（終端記録。`assignment`、`stop_reason`、`submission`、`metrics`、`files`）
   - `inputs.json`（配布物の受領記録）、`prompt.txt`（エージェントへの指示）
   - `assets/`（最終提出と、提出が参照したファイルの提出時の写し `submission-NNNN-files/`）、`work/`（エージェントが作ったモデルやハーネスの最終状態）
-  - `tools/<起動ID>/`（検証の保存記録）、`verification-*.json`
+  - `tools/<起動ID>/`（検証の保存記録）、`verification-*.json`（番号は終わった順。起動 ID は中の `run`）
+  - 検証の終わり方（最後まで動いた、エージェントが取り消した、試行の終了で止まった）は、`session-events.jsonl` の `verification_finished` の `status` で見分ける（採点基準の「取り消した検証と同時実行」）
   - `session-events.jsonl`、`operations.jsonl`、`submissions.jsonl`
-- 配布物：`runs/restart-02/test/distribution/<ケースID>/`（`contract.md` と `source/`）、および同じ階層の `manifest.json`
+- 配布物：`runs/restart-02/test/distribution/<ケースID>/` または `runs/restart-02/test/distribution-weakened/<ケースID>/`（`contract.md` と `source/`。どちらにあるかは試行の `record.json` の `assignment.distribution`）、および同じ階層の `manifest.json`
 - 凍結参照（独立結論を決めた後に読む）：`benchmark/public/restart-01/<ケースID>/`、`adjudication/restart-01/reference-cases/<ケースID>/`
+- 契約の点検の記録（独立結論を決めた後に読む）：`runs/restart-02/test/contract-inspection/<対象ID>.json`（対象 ID は `record.json` の `assignment.target_id`）。配布契約と配布ソースの上で参照判定が成り立つかの所見と、凍結参照にない経路や違反の候補を含む。凍結参照と同じく独立結論の根拠にはせず、差異の確認に使う。点検の所見と食い違う場合は `open_issues` に書く。
 
 ## 読んではいけないもの
 

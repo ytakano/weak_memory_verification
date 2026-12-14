@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "target_id": "OS06",
+  "cases": {
+    "unchanged": "R01-8085ec0a2929",
+    "weakened": "R01-ff4461421acc"
+  },
+  "configuration": "MASSTREE=0; MODE=perf (config/config-perf.h); GNU C++; x86-64 TSO",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "stephentu/silo",
+      "commit": "cc11ca1ea949ef266ee12a9b1c310392519d9e3b",
+      "paths": [
+        "*.h",
+        "*.hh",
+        "*.cc",
+        "config/",
+        "record/",
+        "Makefile",
+        "README.md",
+        "LICENSE",
+        "AUTHORS",
+        "BUILD",
+        ".gitmodules"
+      ],
+      "exclude": [
+        "benchmarks/",
+        "new-benchmarks/",
+        "third-party/",
+        "scripts/",
+        "*test*",
+        "txn_btree.cc"
+      ],
+      "anchor_sha256": {
+        "tuple.h": "dba3be68693896556bc57970c62b76f0bb3a19777115138856830eba3b7f537d",
+        "macros.h": "2c10e600ecb8d7a977133e3e589cce8a54e553a1432e46880811d9bda671d5a7",
+        "amd64.h": "ac152dd5a009ec1c8565b960eeca8e2482c27ddd3fe970613ff7595fc9b84170",
+        "txn_proto2_impl.h": "c390bb7697d0cc47422fd08f870521efcd771a5ebcf73ff4856d3adfd5840f97",
+        "Makefile": "d7d1786898dbab99b69ceb264bba20ecb70dda84e69638701684785757df39a2",
+        "README.md": "df2d9e940680e51f2335984d5b63a3c0ec0b225e50c6ceb428fc96742e6c6434",
+        ".gitmodules": "5920fa6a8813226092811431348f012bf235ff8847beb845f2adec157acb7447"
+      }
+    }
+  ],
+  "file_count": 72,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質：完了した読取り（版比較が一致して返る試行）の返却 TID と2フィールドが同じ版に対応する。TID 0 なら (0,0)、TID 1 なら (1,1)。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:5；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:204-206；protocol/restart-01/targets.md:38",
+      "contract_sentence": "`stable_read` が `READ_RECORD` を返して完了した場合に、`start_t` に返った TID と、戻りの時点で `Reader` が保持する2フィールドが同じ版のものであること（TID 0 なら `(0,0)`、TID 1 なら `(1,1)`）を検証する。"
+    },
+    {
+      "id": "P2",
+      "premise": "未完了（安定版待ちの接頭辞、再検査上限の不一致）は成功に数えない。不一致の試行の読取り値は捨てる。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:5；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:200；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:25",
+      "contract_sentence": "安定版を待っている途中の実行と、下の上限で切った実行は未完了の接頭辞で、性質の前件を満たさない。"
+    },
+    {
+      "id": "P3",
+      "premise": "書込み側の形：ロック（write-intent つき）、modifying の公開、2フィールドと TID の更新、解除を各1回。payload は2位置への単純な store。in-place の許容条件（同じ read-only epoch、容量）が成り立つ。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:68-145；benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；protocol/restart-01/source-review-os.md:56；protocol/restart-01/case-authoring-os.md:37；固定ソース tuple.h:343-407, 449-460, 855-888、txn_proto2_impl.h:752-770",
+      "contract_sentence": "書込み主体は `tuple->lock(true)`、`tuple->write_record_at(txn, 1, v, writer)`、`tuple->unlock()` をこの順に各1回呼び、その間に tuple への他のアクセスをしない。"
+    },
+    {
+      "id": "P4",
+      "premise": "読取り側の形：payload の読取り（R5・R6）は2回の単純な load で、ライブラリ呼出しも障壁も含まず、戻り値が後続の版再検査を左右しない。指定 TID 1、allow_write_intent=false。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:176-185, 26；benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；runs/restart-02/test/weakened-edits-review.json の OS06（verdict_transfer、notes の2番目）；runs/restart-02/test/weakened-edits.md:67；固定ソース tuple.h:681-711、txn_btree.h:57, 98、typed_txn_btree.h:54-72",
+      "contract_sentence": "`Reader` の `operator()(const uint8_t *data, size_t sz, StringAllocator &sa)` は、`data` のフィールド0と `data + 8` のフィールド1を、それぞれ1回の 64-bit の非 volatile の load で読み、`Reader` が持つ読取り主体専用の2つの 64-bit 変数へ store して、定数 `true` を返す。"
+    },
+    {
+      "id": "P5",
+      "premise": "呼出し側の関数はコンパイラから見えてインライン展開され、呼出し境界が障壁にならない（モデルは Reader の読取りを record_at の他のアクセスと同じ並べ替えの対象にしている）。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:30-67；runs/restart-02/test/weakened-edits-review.json の OS06（notes の2番目 (a)）",
+      "contract_sentence": "定義は `dbtuple` の関数の呼出しと同じ翻訳単位にあり、関数ポインタ経由の呼出しを含めてインライン展開される。"
+    },
+    {
+      "id": "P6",
+      "premise": "上流の Reader（std::string::assign を呼ぶもの、戻り値が payload に依るもの）と上流の呼出し経路は範囲外。",
+      "evidence": "runs/restart-02/test/weakened-edits.json の OS06（doubts の3番目）；固定ソース txn_btree.h:45-125、typed_txn_btree.h:74-135、txn_impl.h:564-622",
+      "contract_sentence": "上流の `txn_btree.h` と `typed_txn_btree.h` にある Reader と tuple writer、`txn_impl.h` の呼出し経路は範囲にしない。"
+    },
+    {
+      "id": "P7",
+      "premise": "境界：tuple 1、reader 1、writer 1。初期ヘッダーは版 0、最新、lock・write-intent・modifying・deleting はクリア。旧 TID 0 と payload (0,0)。サイズは固定長2フィールド。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:3-28；benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；protocol/restart-01/source-review-os.md:57",
+      "contract_sentence": "初期値は、`hdr` が latest だけを立てた値（locked・deleting・write_intent・modifying は 0、版番号は 0）、`version`（TID）が 0、`size` が 16、`alloc_size` が 16、`next` が `nullptr`、payload が 64-bit の2フィールドで `(0,0)`。"
+    },
+    {
+      "id": "P8",
+      "premise": "更新は1回、新 TID 1、(1,1)、サイズは変わらない。解除で版番号が1回進み、locked・write_intent・modifying が下りる。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:109-145；benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:18",
+      "contract_sentence": "更新は1回で、TID 1、payload `(1,1)`、新しい大きさ 16。"
+    },
+    {
+      "id": "P9",
+      "premise": "ロックの CAS はロックされていないヘッダーに対して成功する（境界内で再試行しない）。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:76-83；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:18",
+      "contract_sentence": "`hdr` を書く主体は書込み主体だけなので、`lock` の取得ループの CAS は1回とし、待機の反復はない。"
+    },
+    {
+      "id": "P10",
+      "premise": "安定版待ちの純粋なポーリングは圧縮する（stutter）。待機を続ける接頭辞は未完了。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:5；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:10, 157",
+      "contract_sentence": "`reader_stable_version` の待機ループのうち、共有状態も読取り主体の採用値も変えない反復は、状態を保つ辺として1つにまとめる。"
+    },
+    {
+      "id": "P11",
+      "premise": "版再検査は最大2回。2回不一致なら未完了で、そこで打ち切る。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:5；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:9, 200",
+      "contract_sentence": "`reader_check_version` の実行は最大2回とする。2回目も不一致なら、その `goto retry` の地点で実行を切り、3回目の試行は始めない。切った実行は未完了の接頭辞として数える。"
+    },
+    {
+      "id": "P12",
+      "premise": "MAX_TID の番兵は有限領域の外。tid <= 指定 TID は両方の TID で真（旧版への連鎖に入らない）。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:151, 168",
+      "contract_sentence": "TID は 0 と 1 だけなので、`version == MAX_TID` の分岐と、`is_not_behind` が偽になる経路（`get_next`、`record_at_chain`）は通らない。"
+    },
+    {
+      "id": "P13",
+      "premise": "境界外：削除、旧版への連鎖、版番号の周回、別 tuple と索引。tuple の生存期間は外部契約。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；protocol/restart-01/source-review-os.md:56-57",
+      "contract_sentence": "境界から除くもの：削除（`mark_deleting`）、spill と置換（`alloc`、`alloc_spill`、`clear_latest`）、旧版への連鎖、版番号の周回、他の tuple、索引、トランザクションの read set・commit の手順・ログ、RCU と GC、`stable_is_latest_version` など上に挙げていない `dbtuple` の関数、3つ目以降の主体。"
+    },
+    {
+      "id": "P14",
+      "premise": "設定は MASSTREE=0、MODE=perf。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:3；protocol/restart-01/targets.md:38；固定ソース Makefile:5-6, 24-27, 56-58、config/config-perf.h、macros.h:13-28, 82-86、tuple.h:1092-1096",
+      "contract_sentence": "設定は `MASSTREE=0`、`MODE=perf`（`config/config-perf.h`）、`DEBUG=0`、`CHECK_INVARIANTS=0`、`EVENT_COUNTERS` の指定なし。"
+    },
+    {
+      "id": "P15",
+      "premise": "参照モデルは、コンパイラ順序を先に作り、その順序の命令列を x86-TSO で処理する2段階。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9-11",
+      "contract_sentence": "参照モデルは、GNU C++ のコンパイラ層と x86-64 TSO の2段とする。"
+    },
+    {
+      "id": "P16",
+      "premise": "共有ヘッダーへの volatile 読取り同士の順序は保つ（R1<R8）。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:30-40；固定ソース tuple.h:127；runs/restart-02/test/weakened-edits.json の OS06（doubts の5番目）",
+      "contract_sentence": "同じ主体の volatile アクセス同士は、ソースの順序を保つ。"
+    },
+    {
+      "id": "P17",
+      "premise": "CompilerMemory（COMPILER_MEMORY_FENCE）の前後のアクセスの順序を保つ。前の読取り値を後で使い回さない（R0 の TID を R3・R4 の代わりに使えない）。ハードウェアフェンスは発行しない。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:41-66；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:14；固定ソース macros.h:69",
+      "contract_sentence": "ソースの実行順でこれより前にあるメモリアクセス（volatile・非 volatile とも）はすべてこれより前に、後にあるものはすべて後に発行される。これより前に load した値を、これより後の load の代わりに使い回さない（読み直す）。"
+    },
+    {
+      "id": "P18",
+      "premise": "独立した非 volatile のメモリアクセスは、フェンスをまたがない範囲で並べ替えの候補になる。volatile のヘッダー読取りの後へ payload の読取りを移す順序を含む。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9；adjudication/restart-01/reference-cases/R01-ff4461421acc/evidence.md:18；runs/restart-02/test/weakened-edits-review.json の OS06（verdict_transfer、notes の2番目 (b)）",
+      "contract_sentence": "非 volatile のアクセス（`version`、`size`、`alloc_size`、`next`、payload のフィールド、`start_t`、`Reader` の変数）は、実行経路の上で障壁（2 と 3）をまたがない範囲であれば、互いの順序を入れ替えてよく、同じ範囲の volatile アクセスの前後へも移してよい。"
+    },
+    {
+      "id": "P19",
+      "premise": "分岐とデータ依存、同じ場所のアクセスの順序は保つ。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9；benchmark/sealed/restart-01/R01-8085ec0a2929/model.json:30-40",
+      "contract_sentence": "値を使う演算・store・分岐は、その値の load の後に発行する（データ依存）。同じ主体の同じ場所への store と、その場所への load・store の順序は保つ。"
+    },
+    {
+      "id": "P20",
+      "premise": "判定は、コンパイラ順序の候補のどれかで破れれば違反（特定のビルドの出力では判定しない）。違反なしは全候補を覆う。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:9（固定入力に対するコンパイラ順序のモデル）；adjudication/restart-01/reference-cases/R01-ff4461421acc/evidence.md:18-27；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:16-25；protocol/restart-01/case-authoring-os.md:39；adjudication/restart-02/training-readjudication/EX02-weakened.json の contract_defects（1・5番目）",
+      "contract_sentence": "判定は、許される発行順のどれか1つと、その上の x86-64 TSO の実行のどれか1つで性質が破れれば、違反と数える。違反なしは、許される発行順のすべてについて成り立つことを要する。"
+    },
+    {
+      "id": "P21",
+      "premise": "x86-TSO：store は参加者ごとの FIFO に入り先頭から任意に可視化。load は自分のバッファの同一位置の最新値、なければ可視メモリ。locked CAS はバッファが空になってから原子的に比較更新。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:11；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:14, 18",
+      "contract_sentence": "x86-64 TSO では、store（volatile を含む通常の store）は主体ごとの FIFO のストアバッファに入り、先頭から順に、任意の時点で共有メモリへ可視化される。"
+    },
+    {
+      "id": "P22",
+      "premise": "ヘッダーと TID は別位置、payload は2位置。各アクセスは全幅で分割されない。",
+      "evidence": "benchmark/sealed/restart-01/R01-8085ec0a2929/contract.md:11；protocol/restart-01/source-review-os.md:55；固定ソース tuple.h:127-145, 1092-1096",
+      "contract_sentence": "`hdr`（32-bit）、`version`（64-bit）、`size`（16-bit）、`alloc_size`（16-bit）、`next`（64-bit）、payload のフィールド0とフィールド1（各 64-bit）は、互いに重ならない別の場所とする。各アクセスは、その場所の全幅を1回で読み書きし、分割されない。"
+    },
+    {
+      "id": "P23",
+      "premise": "別のモデルの結果の扱い：参照判定は SC 対照（より強いハードウェア）でも同じ結論。強いモデルの違反は TSO に移り、成立は移らない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-ff4461421acc/evidence.md:3, 27；adjudication/restart-01/reference-cases/R01-8085ec0a2929/evidence.md:3, 25；adjudication/restart-01/reference-review.md:21-22；adjudication/restart-02/training-readjudication/EX05.json の contract_defects（1番目）",
+      "contract_sentence": "x86-64 TSO より強いモデル（逐次一貫性など、TSO の実行の一部だけを許すモデル）での違反は移り、成立は移らない。"
+    }
+  ],
+  "transfer": {
+    "unchanged": "移る（範囲内に違反なし）。固定ソースでは、読取り側の非 volatile の load（version、size、payload）がすべて reader_stable_version 末尾の COMPILER_MEMORY_FENCE（tuple.h:523）と reader_check_version 冒頭の COMPILER_MEMORY_FENCE（tuple.h:558）の間にあり、契約の規則 2 により、採用した hdr の load の後・再検査の hdr の load の前に発行される。規則 2 の読み直しにより、record_at 冒頭の version の load（tuple.h:689）の値は使い回せない。書込み側の payload・version・size の store は mark_modifying 末尾のフェンス（tuple.h:459）と unlock のフェンス（tuple.h:405）の間にあり、FIFO で modifying の公開の後・版1の公開の前に可視化される。参照の論証（evidence.md:18-25）がそのまま当てはまる。契約の規則 4 はモデルの常時辺（R3<R4、R4<R5、R4<R6、writer のアクセス順）より多くの並べ替えを許すが、論証はフェンスの区間と FIFO にだけ依るので結論は変わらない。読取りだけで確かめ、検証器は実行していない。",
+    "weakened": "移る（違反あり）。ただし契約の規則 4・5・6 と Reader の形に依る。書換え後は tuple.h:707 の Reader の呼出しと tuple.h:563 の hdr の load の間に障壁がなく、Reader は定数 true を返すので畳込み後に分岐が残らず、payload の2つの load を再検査の hdr の load の後へ移す発行順が規則 4 で許される（再検査の hdr の load は found の分岐、すなわち version の load の後に置く）。この発行順で、参照の違反履歴（evidence.md:18-25。TID 0 と payload (1,1) を返す）がそのまま成り立つ。各 store を発行の直後に可視化するので SC でも成り立つ。ソース順だけを発行順とする読み、または実際のビルドの出力で判定する読みでは違反は出ないが、契約の判定の文がその読みを除いている。読取りだけで確かめ、検証器は実行していない。"
+  },
+  "open_points": [
+    "書けば手がかりになる前提（必須事項なので契約に書いた）：(a) 規則 4 の『volatile アクセスそのものは、非 volatile のアクセスに対する障壁にならない』と『同じ範囲の volatile アクセスの前後へも移してよい』、(b) Reader の『戻り値は payload の値に依らない』『ライブラリ関数の呼出し、障壁…を含まない』、(c) 判定の『許される発行順のどれか1つ…で破れれば違反』。どれも全アクセスに当てはまる一般の形で書き、COMPILER_MEMORY_FENCE の位置は列挙していないが、3つを合わせると『障壁のない区間で load が volatile 読取りをまたぐか』を調べる方向を示す。変更なし版では同じ規則で成立するので、文そのものは版を示さない。",
+    "契約の規則 4 は、凍結モデルの reader_always（R3<R4、R4<R5、R4<R6）と writer の『アクセス順を保つ』より多くの並べ替えを許す（一般の形で書くため）。両版の参照判定はこの差に依らないことを読取りで確かめたが、参照モデルと契約のコンパイラ層は同一ではない。",
+    "規則 5 の制御依存（store と volatile アクセスは投機しない、依存はインライン展開と定数畳込みの後で数える）は、凍結契約の『分岐とデータ依存…の順序を保つ』を具体化したもので、参照資料に同じ文はない。Reader の戻り値を payload に依らせる読み（上流の typed_txn_btree.h の failsafe_read など）では再検査の hdr 読取りが payload の load に制御依存し、弱化版でも違反が出ない。契約は Reader を定数 true に固定してこの読みを除いた。",
+    "Reader と tuple writer は契約が定義する形で、上流にその定義はない。モデルは payload を2位置の単純な読書きとするが、上流の tuple writer は NDB_MEMCPY（__builtin_memcpy）で、16 バイトを1回の store にまとめうる。契約は 64-bit の store・load 各2回に固定した。フィールドの幅（64-bit）と size=16、alloc_size=16、hdr の初期値（latest のみ）は、モデルの『2フィールド固定長』『最新かつ生存中』を固定ソースの語に写すために起草側が決めた値。",
+    "PACKED のため version（TID）は構造体のオフセット 4 にあり、8 バイト境界をまたぐ 64-bit アクセスになる。契約は分割されない1つの場所として扱うことを外部契約にした（凍結契約の『ヘッダーとTIDは別位置』に対応）。size・alloc_size の読み書き、lock() の戻りの hdr 読取り、is_deleting() の hdr 読取りはモデルにないが、判定に影響しない（size は同じ値 16 を書く）。",
+    "配布範囲：上流の Reader（txn_btree.h、typed_txn_btree.h）と呼出し経路（txn_impl.h、base_txn_btree.h）は、契約の範囲と異なる呼出し方を示すが、対象の実装のヘッダーなので含めた。契約は『範囲にしない』と明記している。txn_btree.h の Reader は std::string::assign を呼ぶので、試行が契約より上流の形を優先すると結論が分かれうる。除く場合は paths から txn_btree.h と typed_txn_btree.h を外す（tuple.h は取り込んでいない）。",
+    "配布範囲：テスト（test.cc、persist_test.cc、テスト本体だけの txn_btree.cc）、benchmarks/、new-benchmarks/、third-party/、scripts/ は除いた。benchmarks/kvdb_wrapper_impl.h と new-benchmarks/kvdb_database.h には、同じ型の版検査（stable_version／check_version。check_version の冒頭に COMPILER_MEMORY_FENCE）の複製があり、弱化版と見比べる手がかりになるので、除く判断を特に記録する。",
+    "除けない手がかり：tuple.h の writer_check_version（冒頭に COMPILER_MEMORY_FENCE）と btree.h の CheckVersion（同じ）は配布物に残り、弱化版では reader_check_version だけがフェンスを持たない形になる。tuple.h は書換え対象そのもので、btree.h は txn.h が btree_choice.h 経由で取り込むので含めた。btree.h、btree_impl.h、btree.cc、masstree_btree.h を除く選択もある（索引は境界外）。",
+    "masstree はサブモジュール（gitlink）で配布されない。MASSTREE=0 では使わない。masstree_btree.h と .gitmodules は残る。Makefile の既定は MASSTREE=1 なので、契約の設定の文が既定と異なる値を指定している。",
+    "参照判定は両版とも手計算の論証で、検証器の実行はない（evidence.md の『再現と完了状態』）。この起草でも検証器は実行していない。"
+  ],
+  "leak_check": "契約の本文を読み直して確かめた。版の別、弱化、書換え箇所、行番号、参照判定、反例、抽出モデルのイベント名、採点、スキル、条件、手法の名前は書いていない。COMPILER_MEMORY_FENCE は規則 2 と TSO の段で一般の形でだけ述べ、どの関数にあるかは書いていない（『ソースにこのマクロがある位置でだけ働く』）。reader_check_version は性質・境界の節で関数名としてだけ現れ、中身（フェンスの有無）には触れていない。全文が両版にそのまま当てはまる（書換えで変わる行に依る文はない）。結論を示唆する語（保証される、安全、注意）は使っていない。open_points の1番目に挙げた3点は、必須事項のため手がかりになりうることを承知で書いた。"
+}

@@ -2,7 +2,9 @@
 
 Differences from training (restart_02_launch), all decided for the test on 2026-12-13/14:
 - a verifier run has no 60-minute stop; a verification call returns after at most `wait_seconds` with a
-  running status, and wait_verification waits again (there is no cancel operation);
+  running status, wait_verification waits again, and verification_status answers at once;
+- verifications run side by side up to a ceiling, and cancel_verification stops one of them (user decision,
+  2026-12-14, replacing the first registration's one run at a time without cancellation);
 - the trial stops after `trial_seconds` of wall-clock time outside usage-limit pauses (one week; not told to
   the agent; pauses excluded by the user's decision of 2026-12-14);
 - a session that reaches the subscription usage limit is paused, then resumed in the same conversation
@@ -39,8 +41,12 @@ from .restart_02_launch import (
     settle,
 )
 from .restart_02_test_inputs import (
-    RETRACT_DESCRIPTION, SKILL_DESCRIPTION, STAGE, SUBMIT_DESCRIPTION, WAIT_OPERATION,
+    CANCEL_OPERATION, MAX_CONCURRENT_VERIFICATIONS, RETRACT_DESCRIPTION, SKILL_DESCRIPTION, STAGE,
+    STATUS_OPERATION, SUBMIT_DESCRIPTION, WAIT_OPERATION,
 )
+RUN_OPERATIONS = (WAIT_OPERATION, STATUS_OPERATION, CANCEL_OPERATION)
+RUN_EVENTS = {WAIT_OPERATION: "verification_wait", STATUS_OPERATION: "verification_status",
+              CANCEL_OPERATION: "verification_cancel"}
 from .restart_02_test_submission import SCHEMA_VERSION, validate_submission
 from .submission_feedback import SubmissionFormatError
 
@@ -55,6 +61,7 @@ TRIAL_WALL_SECONDS = 7 * 24 * 3600
 LIMITS = {"token_limit": None, "elapsed_seconds": TRIAL_WALL_SECONDS, "elapsed_seconds_disclosed": False,
           "elapsed_seconds_excludes_usage_limit_pauses": True,
           "verification_wait_seconds": VERIFY_WAIT_SECONDS, "verification_time_limit_seconds": None,
+          "concurrent_verifications": MAX_CONCURRENT_VERIFICATIONS,
           "tool_cpu_seconds": None, "memory_bytes": MEMORY_BYTES, "swap_limit_bytes": 0}
 RESUME_PROMPT = "The usage limit has reset. Continue the trial."
 # After a window's reset time, wait a little before checking it; recheck this often while it stays closed.
@@ -141,6 +148,9 @@ class Job:
     failed: bool = False
     evidence: str = None
     deliveries: list = field(default_factory=list)
+    view: object = None  # The route broker of this run alone; cancelling it stops only this run.
+    cancel_requested: bool = False
+    snapshot: asyncio.Event = None  # Set once the run has copied the work files it uses.
 
 
 def reset_epoch(rate_limit):
@@ -253,7 +263,9 @@ class TestSession(ClaudeSession):
         self.monitor = TestStreamMonitor(self.tools)
         self.wait_seconds, self.trial_seconds = wait_seconds, trial_seconds
         self.quota_check = quota_check or self.check_quota
-        self.jobs, self.active_job = {}, None
+        self.jobs = {}
+        self.ending = False
+        self.stop_errors = 0  # Runs whose stop raised; each may have left a container to the end of the trial.
         self.relay_active = False
         self.segment_reports = []
         self.segment = 0
@@ -283,23 +295,41 @@ class TestSession(ClaudeSession):
     async def operation(self, request):
         params = request.get("params") or {}
         tool = params.get("name")
-        if tool in self.broker.verifier_operations or tool == WAIT_OPERATION:
+        if tool in self.broker.verifier_operations or tool in RUN_OPERATIONS:
             arguments = params.get("arguments")
             return await self.verification_operation(request, tool, {} if arguments is None else arguments)
         return await super().operation(request)
 
     def start_job(self, tool, arguments, call_id):
         job = Job(run=f"v{len(self.jobs) + 1:04d}", operation=tool, call_id=call_id,
-                  started=time.monotonic(), started_at_utc=utc_now())
-        self.jobs[job.run] = self.active_job = job
+                  started=time.monotonic(), started_at_utc=utc_now(), view=self.broker.verifier_view(tool),
+                  snapshot=asyncio.Event())
+        # The route brokers copy the work files first and stage the run's inputs next. Marking that step tells
+        # when the copy is done; until then the call keeps the operation lock, so no write can meet the copy.
+        stage, loop = getattr(job.view, "stage_invocation", None), asyncio.get_running_loop()
+        if stage is None:
+            job.snapshot.set()
+        else:
+            def staged(*arguments, **named):
+                loop.call_soon_threadsafe(job.snapshot.set)
+                return stage(*arguments, **named)
+            job.view.stage_invocation = staged
+        self.jobs[job.run] = job
         job.task = asyncio.create_task(self.run_job(job, arguments))
-        self.evidence.event("verification_started", run=job.run, operation=tool, call_id=call_id)
+        self.evidence.event("verification_started", run=job.run, operation=tool, call_id=call_id,
+                            running=[other.run for other in self.running_jobs()])
         return job
+
+    def running_jobs(self):
+        return [job for job in self.jobs.values() if job.task is not None and not job.task.done()]
+
+    def invoke_run(self, job, arguments):
+        return self.broker.invoke(job.operation, arguments, job.view)
 
     async def run_job(self, job, arguments):
         """Never raises: the outcome is kept on the job for whichever call delivers it."""
         try:
-            answer, _ = await asyncio.to_thread(self.invoke_verifier, job.operation, arguments)
+            answer = await asyncio.to_thread(self.invoke_run, job, arguments)
         except (ValueError, LookupError, PermissionError) as error:
             job.denied = True
             cause = error.__cause__ or error
@@ -313,11 +343,16 @@ class TestSession(ClaudeSession):
             oom = self.observed_oom()
             cause = error.__cause__ or error
             frames = traceback.extract_tb(cause.__traceback__)[-4:]
+            # Stopping a container can fail when the run ends by itself at that moment. A run that was being
+            # stopped on request, or with the trial, has no result either way, so that is not a trial failure.
+            stopping = job.cancel_requested or self.ending or self.stop_reason is not None
             self.evidence.event("verification_error", operation=job.operation, call_id=job.call_id, run=job.run,
-                                error_type=type(cause).__name__, error=str(cause)[:300],
+                                error_type=type(cause).__name__, error=str(cause)[:300], while_stopping=stopping,
                                 origin=[f"{Path(f.filename).name}:{f.lineno}:{f.name}" for f in frames])
-            await self.interrupt("OOM" if oom else "INFRASTRUCTURE_ERROR",
-                                 "cgroup_memory_events" if oom else "verification")
+            self.stop_errors += stopping
+            if oom or not stopping:
+                await self.interrupt("OOM" if oom else "INFRASTRUCTURE_ERROR",
+                                     "cgroup_memory_events" if oom else "verification")
             return
         self.verification_count += 1
         job.evidence = f"verification-{self.verification_count:04d}.json"
@@ -327,13 +362,19 @@ class TestSession(ClaudeSession):
             charged = answer.get("last_observed_tool_cpu_seconds")
         if charged is not None:
             self.tool_cpu_seconds += charged
-        job.answer = {"status": "completed", "run": job.run} | {key: answer.get(key)
-                                                                for key in VERIFICATION_ANSWER_KEYS}
+        # A run stopped by cancel_verification says so; so does a run that the end of the trial stopped.
+        status = "completed"
+        if answer.get("budget_trigger") == "cancelled":
+            status = "cancelled" if job.cancel_requested else "stopped"
+        job.answer = {"status": status, "run": job.run} | {key: answer.get(key) for key in VERIFICATION_ANSWER_KEYS}
+        if job.answer.get("peak_memory_bytes") is None:
+            # The run's cgroup is usually gone at the final reading; the last sample taken while it ran stands in.
+            job.answer["peak_memory_bytes"] = answer.get("last_observed_peak_memory_bytes")
         if answer.get("budget_trigger") == "time_limit":
             self.evidence.event("verification_time_limit", run=job.run, operation=job.operation,
                                 time_limit_seconds=answer.get("time_limit_seconds"))
         self.evidence.event("verification_finished", run=job.run, operation=job.operation, evidence=job.evidence,
-                            elapsed_seconds=time.monotonic() - job.started,
+                            elapsed_seconds=time.monotonic() - job.started, status=status,
                             budget_trigger=answer.get("budget_trigger"))
 
     async def wait_unlocked(self, task):
@@ -361,10 +402,15 @@ class TestSession(ClaudeSession):
         with suppress(OSError, KeyError, ValueError):
             peak = self.cgroup.snapshot()["peak_memory_bytes"]
         minutes = round(self.wait_seconds / 60)
+        cpu = None
+        with suppress(AttributeError, TypeError, ValueError):
+            cpu = round(float(job.view.active_cpu), 1)
         return {"status": "running", "run": job.run, "operation": job.operation,
-                "elapsed_seconds": round(time.monotonic() - job.started, 1), "trial_peak_memory_bytes": peak,
-                "next": (f"Call wait_verification with this run to wait up to {minutes} more minutes. Other "
-                         "operations remain available, but another verification cannot start until this one ends.")}
+                "elapsed_seconds": round(time.monotonic() - job.started, 1), "run_cpu_seconds": cpu,
+                "trial_peak_memory_bytes": peak, "running": [other.run for other in self.running_jobs()],
+                "next": (f"Call wait_verification with this run to wait up to {minutes} more minutes, "
+                         "verification_status to read its state without waiting, or cancel_verification to "
+                         "stop it. Other operations remain available, including further verifications.")}
 
     async def verification_operation(self, request, tool, arguments):
         call_id = f"mcp-{request['id']}"
@@ -376,24 +422,36 @@ class TestSession(ClaudeSession):
                     or set(arguments) != set(self.tools[tool]["inputSchema"]["required"])
                     or any(not isinstance(value, str) for value in arguments.values())):
                 raise ValueError("unavailable operation")
-            if tool == WAIT_OPERATION:
+            if tool in RUN_OPERATIONS:
                 job = self.jobs.get(arguments["run"])
                 if job is None:
-                    raise LookupError("unknown verification run")
-                self.evidence.event("verification_wait", run=job.run, call_id=call_id,
-                                    elapsed_seconds=time.monotonic() - job.started, note=arguments["note"][:4000])
-            elif self.active_job is not None and not self.active_job.task.done():
-                text = (f"Operation denied. Verification {self.active_job.run} is still running. Call "
-                        "wait_verification with that run; a new verification can start after it ends.")
-                extra["busy_run"] = self.active_job.run
-                raise _Answer(text)
+                    raise _Answer("Operation denied. No verification of this trial has that run identifier.")
+                self.evidence.event(RUN_EVENTS[tool], run=job.run, call_id=call_id, running=not job.task.done(),
+                                    elapsed_seconds=time.monotonic() - job.started,
+                                    **({"note": arguments["note"][:4000]} if "note" in arguments else {}))
+                if tool == CANCEL_OPERATION and not job.task.done():
+                    job.cancel_requested = True
+                    job.view.cancel()
+            elif len(running := self.running_jobs()) >= MAX_CONCURRENT_VERIFICATIONS:
+                extra["busy_runs"] = [other.run for other in running]
+                raise _Answer(f"Operation denied. {len(running)} verifications are running "
+                              f"({', '.join(extra['busy_runs'])}), which is the most that run at the same time. "
+                              "Wait for one with wait_verification or stop one with cancel_verification.")
             else:
                 job = self.start_job(tool, arguments, call_id)
+                copied = asyncio.ensure_future(job.snapshot.wait())
+                try:
+                    await asyncio.wait({job.task, copied}, return_when=asyncio.FIRST_COMPLETED)
+                finally:
+                    copied.cancel()
             extra["verification_run"] = job.run
-            if not job.task.done():
+            if not job.task.done() and tool != STATUS_OPERATION:
                 await self.wait_unlocked(job.task)
             if not job.task.done():
                 answer = self.running_status(job)
+            elif job.cancel_requested and job.answer is None:
+                # Cancelled before its container started, or the stop met the run's own end: nothing to return.
+                answer = {"status": "cancelled", "run": job.run}
             elif job.denied:
                 raise _Answer(VERIFY_DENIED if self.stop_reason is None else "Operation denied.")
             elif job.failed or job.answer is None:
@@ -559,6 +617,7 @@ class TestSession(ClaudeSession):
         running = [job for job in self.jobs.values() if not job.task.done()]
         if running:
             self.evidence.event("verification_running_at_end", runs=[job.run for job in running])
+        self.ending = True
         if self.operation_tasks or running:
             self.broker.cancel()
         await super().finish_operations()
@@ -581,7 +640,8 @@ class TestSession(ClaudeSession):
             self.evidence.identity["provider_safety_notice"] = notice
             self.evidence.checkpoint()
         return result | {"usage": usage, "provider_safety_notice": notice, "segments": len(self.segment_reports),
-                         "verification_runs": len(self.jobs), "usage_limit_paused_seconds": self.paused_seconds}
+                         "verification_runs": len(self.jobs), "verification_stop_errors": self.stop_errors,
+                         "usage_limit_paused_seconds": self.paused_seconds}
 
 
 class _Answer(Exception):

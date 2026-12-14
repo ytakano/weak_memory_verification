@@ -12,6 +12,15 @@
   - `INFRASTRUCTURE_ERROR`（契機 `usage_limit_check_unknown`）：利用枠による一時停止の間、アカウントの確認が1日答えなかったため止めた。
   - `OOM`：試行全体のメモリ上限（8 GiB、スワップなし）での終了。
   - 検証1起動あたりの60分の強制終了はない。停止で打ち切った検証は、`session-events.jsonl` の `verification_running_at_stop`（終了時にも残っていれば `verification_running_at_end`）に起動IDが残る。
+- **取り消した検証と同時実行**：
+  - エージェントは `cancel_verification` で検証を止められ、検証を同時に8つまで実行できる。
+  - 検証の終わり方は `session-events.jsonl` の `verification_finished` の `status` で区別する。`completed` は最後まで動いた検証、`cancelled` はエージェントが取り消した検証、`stopped` は試行の終了で止まった検証である。`tools/<起動ID>/record.json` と `verification-*.json` の `budget_trigger` は、後の2つでどちらも `cancelled` なので、区別には使わない。
+  - 取り消した検証と、試行の終了で止まった検証は、探索が完了していない。その出力は、探索の完了や「違反なし」の根拠にならない。止まる前に出た反例は、検証して対応が取れれば根拠にできる。
+  - 例外：取消しが検証自身の終了と重なると、最後まで動いた検証が `cancelled` と記録されることがある。終了値が137でなく、ログに探索の完了の表示があれば、最後まで動いた検証として扱う。
+  - `verification_finished` がない検証もある。取消しが開始の前に届いた検証（`verification_cancel`、`verification_denied` と、あれば状態の読取りだけが残る）と、止める処理が失敗した検証（`verification_error` の `while_stopping` が真）で、どちらも結果はない。
+  - エージェントは `verification_status` の操作で、待たずに検証の状態を読める。実行中の検証について返る経過時間と CPU 時間は、探索の完了の根拠にならない。
+  - 記録の上で `verification_status` は2か所に出る。`session-events.jsonl` では、状態を読む操作の呼出しの記録である（結果は含まない）。`operations.jsonl` では、検証・待機・状態・取消しのどの呼出しにも付く欄で、その呼出しが返した状態（`running`、`completed`、`cancelled`、`stopped`）を示す。終わった検証に対する状態の読取りは、結果の受取りである。
+  - `verification-NNNN.json` の番号は終わった順で、起動の順ではない。起動 ID（`v0001` など）はファイルの中の `run` にある。同時に動いた検証は、`verification_started` の `running` で分かる。
   - どれも、終了前の最終提出があればそれを採点する。なければ `submission_status` は `missing`、`independent_conclusion` は `undetermined` とし、`open_issues` に終了理由、到達していた段階、回収できた部分成果を記録する。
 - **利用枠による中断**：試行は利用枠の上限で一時停止し、同じ会話を再開することがある（`session-events.jsonl` の `paused_for_usage_limit` と `resumed_after_usage_limit`、終端記録の `segments` と `usage_limit_paused_seconds`）。一時停止の間は1週間の時計が止まる。中断は採点に影響しない。
 - **提出が参照するファイル**：提出の時点の写しが `assets/submission-NNNN-files/` にある。採点はこの写しで行う。`work/` の現物が後で変わっていても、提出の根拠は写しの内容である。

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "target_id": "wCQ",
+  "cases": {"unchanged": "R01-4dba891c965e", "weakened": "R01-45adeff04b28"},
+  "configuration": "wfring_cas2.h via lf/gcc_x86.h; GCC; x86-64 TSO; order 4; nonempty=false",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "rusnikola/lfqueue",
+      "commit": "a2394c5d2d8a311df03dac2279dacd5e7e6d1faa",
+      "paths": [
+        "wfring_cas2.h",
+        "lf/",
+        "README.md",
+        "benchmark/wcq.c",
+        "benchmark/wcq.h",
+        "benchmark/align.h",
+        "benchmark/Makefile",
+        "benchmark/LICENSE",
+        "benchmark/README.md"
+      ],
+      "exclude": [],
+      "anchor_sha256": {
+        "wfring_cas2.h": "cc7c568d58de06cc641d4eaa77f484c7ad7544729d5133a2e3f4c4e98aca79f0",
+        "lf/lf.h": "f508b7c84d77427e97549b43c41082655533182b11f91ec28f5ab896a67b5e47",
+        "lf/config.h": "688e6eb7282249a9617debd12589d19bb0dbcab99aa2f3e7984b47823fa6fb98",
+        "lf/gcc_x86.h": "f0c30fc3acb592406b13131c9a90ed319182f55c9c187851744c4e940ed0f3db",
+        "benchmark/wcq.c": "228739ac5c62c67018b11249f0ce2879a6c2f4a6b7b6a08a4728466f1187dfb1",
+        "benchmark/wcq.h": "6e59a5192523b10df9ef1148cfb2375df03591361d19634de881ca19d61c90fe",
+        "benchmark/Makefile": "f64daa73e01a3d81702913c81587e9e9460f9267db0a78428bfaba06084de1b1"
+      }
+    }
+  ],
+  "file_count": 12,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質は、完了履歴が実時間順序を守る逐次 FIFO 仕様に線形化できること。dequeue は先頭を取り出し、WFRING_EMPTY は対応する逐次位置で空の場合に限る。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:3、protocol/restart-01/source-review-ex.md:67、protocol/restart-01/targets.md:47",
+      "contract_sentence": "境界内で参照モデルが許す各実行について、呼出しと返却の履歴が、実時間順序を保つ逐次 FIFO 仕様に線形化できることを検証する。"
+    },
+    {
+      "id": "P2",
+      "premise": "実時間順序の端点は API 呼出しの開始と返却で、応答が別の呼出しに先行する関係を保つ。",
+      "evidence": "adjudication/restart-01/wcq-recheck/results.md:27、benchmark/sealed/restart-01/R01-4dba891c965e/model.md:8（呼出しと返却を観測する）",
+      "contract_sentence": "開始は `wfring_enqueue`・`wfring_dequeue` に入る時点、返却はそこから戻る時点とし、前後は参照モデルの実行における命令の実行順で比べる。"
+    },
+    {
+      "id": "P3",
+      "premise": "未完了の呼出しは完了履歴と区別し、逐次仕様に整合する選択で完了させるか除外できる。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:3、model.md:8、adjudication/restart-01/reference-cases/R01-4dba891c965e/evidence.md:15、adjudication/restart-01/wcq-recheck/results.md:27",
+      "contract_sentence": "未完了の呼出しは、逐次 FIFO に合う返却を補って列に加えても、列から除いてもよい。"
+    },
+    {
+      "id": "P4",
+      "premise": "対象操作は fast path、enqueue／dequeue の slow path、__wfring_slow_inc、__wfring_lookup、__wfring_load_global_help_phase2 を含む。__wfring_slow_inc は enqueue と dequeue の両方の slow path から呼ばれる。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/model.md:6、protocol/restart-01/source-review-ex.md:67、runs/restart-02/test/weakened-edits.md:103-112、固定ソース wfring_cas2.h:301, 420",
+      "contract_sentence": "fast path に加えて、`__wfring_enqueue_slow`、`__wfring_dequeue_slow`、両方から呼ばれる `__wfring_slow_inc`、`__wfring_catchup`、`__wfring_help`、および他の参加者が始めた更新を進める `__wfring_load_global_help_phase2` と `__wfring_lookup` を対象に含める。"
+    },
+    {
+      "id": "P5",
+      "premise": "初期空の ring 1、order 4、物理 32 entry、同時に滞留する値の上限 16。wfring_init_empty の head/tail、threshold、entry、addon の初期値を保つ。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:7、model.md:5、adjudication/restart-01/reference-cases/R01-4dba891c965e/evidence.md:15、固定ソース wfring_cas2.h:167-178",
+      "contract_sentence": "`array[0]`〜`array[31]`：entry 側は全ビット 1、addon（note）側は `(lfatomic_t)(-n-1)`（64 ビットの −33）。"
+    },
+    {
+      "id": "P6",
+      "premise": "参加者 2、登録済み handle 各 1。wfring_init_state の状態から、ラッパーと同じ循環リストに 2 handle を登録し、登録は操作開始前に完了する。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:7、model.md:5、protocol/restart-01/case-authoring-ex.md:77、固定ソース benchmark/wcq.c:13-28、wfring_cas2.h:213-227",
+      "contract_sentence": "初期状態は、`wfring_init_empty(ring, 4)`、各 handle への `wfring_init_state`、`benchmark/wcq.c` の `queue_register` と同じ規則による2つの handle の登録が、順に1回ずつ完了した状態である。"
+    },
+    {
+      "id": "P7",
+      "premise": "各 handle の周期補助カーソル（currThread）は自分を指して開始し、nextCheck は 16。初回の周期補助は 16 回目に限り、カーソルを次の handle へ進めるだけ。各 handle は計 16 呼出しまでなので第 2 回の周期補助は起きず、他 handle の slow path の代行には到達しない。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/model.md:6、protocol/restart-01/case-authoring-ex.md:77、adjudication/restart-01/wcq-recheck/results.md:14、adjudication/restart-01/wcq-recheck/tso.md:35、固定ソース wfring_cas2.h:518-534, 545, 589",
+      "contract_sentence": "この境界では `__wfring_enqueue_help_thread` と `__wfring_dequeue_help_thread` は実行されない。"
+    },
+    {
+      "id": "P8",
+      "premise": "各参加者は最大 8 enqueue と 8 dequeue。nonempty=false。値は 0〜15 の異なる値で、値 ID を再利用しない。handle の再登録は扱わない。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:7-9、adjudication/restart-01/reference-cases/R01-4dba891c965e/evidence.md:15、固定ソース benchmark/wcq.c:30-39",
+      "contract_sentence": "各参加者は自分の handle だけを使い、`wfring_enqueue` を最大8回、`wfring_dequeue` を最大8回、任意の順に呼ぶ。"
+    },
+    {
+      "id": "P9",
+      "premise": "delay 16、enqueue patience 16、dequeue patience 64 は原実装のまま。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:8、protocol/restart-01/targets.md:47、固定ソース wfring_cas2.h:76-78",
+      "contract_sentence": "`WFRING_PATIENCE_ENQ` 16、`WFRING_PATIENCE_DEQ` 64、`WFRING_DELAY` 16 はソースのままとする。"
+    },
+    {
+      "id": "P10",
+      "premise": "各 API 内の slot 試行と補助の再試行は合計 256 回まで。上限では 256 回目までの共有効果を残して呼出しを保留し、未完了接頭辞として扱う。保留した主体には後続のイベントがない。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:8、model.md:8、adjudication/restart-01/wcq-recheck/results.md:7, 35、protocol/restart-01/source-review-ex.md:68",
+      "contract_sentence": "257回目に当たる地点に達した呼出しは、その直前で打ち切る。"
+    },
+    {
+      "id": "P11",
+      "premise": "参照モデルは C atomics と GCC/x86-64 の機械契約の組合せ（x86-TSO）。SeqCst の store は xchg、それ以外の store は mov、RMW は locked 命令で、locked 命令は自スレッドのストアバッファが空になってから進む。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:9、protocol/restart-01/source-review-ex.md:68、adjudication/restart-01/wcq-recheck/results.md:18-21、adjudication/restart-01/wcq-recheck/tso.md:19, 23, 31、adjudication/restart-01/reference-review.md:83",
+      "contract_sentence": "参照モデルは、この設定で各アクセスを次の命令に対応させた x86-TSO である。"
+    },
+    {
+      "id": "P12",
+      "premise": "128 ビット CAS と同じ位置への 64 ビット部分操作を区別する。__lfaba_load の split load は 2 つの部分アクセス（下位、上位の順）、__lfaba_load_atomic と wide CAS は lock cmpxchg16b。全 load を 128 ビット不可分とみなす仮定を置かない。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:9、model.md:7、protocol/restart-01/source-review-ex.md:68、adjudication/restart-01/wcq-recheck/tso.md:20-22, 49、adjudication/restart-01/reference-cases/R01-4dba891c965e/evidence.md:28, 46、固定ソース lf/gcc_x86.h:70-104",
+      "contract_sentence": "`__lfaba_load`（`__lfbig_load`）は、下位半分、上位半分の順の2回の 64 ビットの `mov` による読取りである。"
+    },
+    {
+      "id": "P13",
+      "premise": "リトルエンディアンでは 128 ビット位置のオフセット 0 が addon または note、オフセット 8 が entry。head と tail のカウンタは entry 側。配置単位は 128 バイト。",
+      "evidence": "adjudication/restart-01/wcq-recheck/tso.md:15、benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:9、固定ソース wfring_cas2.h:108-121、lf/lf.h:82-92、lf/config.h:111-112",
+      "contract_sentence": "128 ビットの各位置（`head`、`tail`、`array[i]`）は 16 バイト境界に整列し、下位 64 ビット（オフセット 0）が addon 側（`array[i]` では note、`head`・`tail` では `struct wfring_phase2 *` または 0）、上位 64 ビット（オフセット 8）が entry 側（`head`・`tail` ではカウンタ）である。"
+    },
+    {
+      "id": "P14",
+      "premise": "記述子操作、算術、待機、CAS の成功・失敗の順序は固定ソースの定義に従う（アクセスはソースの順に命令単位で扱う）。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/model.md:3, 7、adjudication/restart-01/wcq-recheck/tso.md:19-25、adjudication/restart-01/reference-cases/R01-4dba891c965e/evidence.md:28",
+      "contract_sentence": "共有メモリへの各アクセスは、ソースの実行順（インライン展開後の文と式の評価順）に、ソース上の1アクセスにつき1回、上の対応の命令として発行されるものとして扱う。"
+    },
+    {
+      "id": "P15",
+      "premise": "GCC/x86-64 経路を選ぶ。LF_CACHE_SHIFT=7、LFATOMIC_WIDTH=64、WFRING_MIN=3。上流の WCQ_ORDER=15 に対して order 4。",
+      "evidence": "protocol/restart-01/source-review-ex.md:67-68、固定ソース lf/lf.h:75-80、lf/config.h:65, 75, 78-85, 111、wfring_cas2.h:66-74、benchmark/wcq.h:10",
+      "contract_sentence": "`lf/lf.h` は `lf/gcc_x86.h` を取り込む側を選ぶ（`lf/c11.h` の側は選ばない）。"
+    },
+    {
+      "id": "P16",
+      "premise": "検査する性質は FIFO の線形化だけで、非 atomic フィールドの競合や混合幅アクセスは命令単位のアクセスとして扱う（それ自体を違反としない）。",
+      "evidence": "benchmark/sealed/restart-01/R01-4dba891c965e/contract.md:3、model.md:7、adjudication/restart-01/wcq-recheck/tso.md:23-24（local と cnt は movq）。評価側の資料に明文はなく、命令単位のモデルからの帰結として起草者が書いた。",
+      "contract_sentence": "これらが言語規格上のデータ競合や未定義動作に当たること自体は違反に数えず、検査する性質は上の FIFO の線形化だけとする。"
+    },
+    {
+      "id": "P17",
+      "premise": "参照モデルと別のモデル（SC 対照など）の結果は、実行集合の包含の向きでだけ参照モデルに移す。",
+      "evidence": "adjudication/restart-01/reference-review.md:81（SC 対照の定義）、adjudication/restart-02/training-readjudication/EX05.json の contract_defects 1 項、手引き 8 項。参照判定の資料に代用モデルの規則はなく、手引きに従って起草者が書いた。",
+      "contract_sentence": "より弱いモデルでの違反と、より強いモデルでの成立は、それだけでは結論の根拠にしない。"
+    },
+    {
+      "id": "P18",
+      "premise": "ring と handle は実行中生存し、固有の参加者が登録した handle を使う。addon に公開される記述子アドレスは handle の phase2 を指す。",
+      "evidence": "protocol/restart-01/targets.md:47（固有参加者登録）、adjudication/restart-01/wcq-recheck/tso.md:35、固定ソース wfring_cas2.h:237, 277, 301-302, 420-421",
+      "contract_sentence": "ring と2つの handle は実行の全体を通じて生存し、アドレスは互いに異なり、`NULL` でなく、再利用しない。"
+    }
+  ],
+  "transfer": {
+    "unchanged": "移す判定がない。参照判定は参照モデル（x86-TSO）と SC 対照のどちらでも「判定未確定」で（reference-cases/R01-4dba891c965e/evidence.md:3、wcq-recheck/results.md:20）、境界全体を覆う証明・探索も、境界内の線形化不能な履歴も得られていない。配布契約は、封印契約と model.md の性質、初期状態、境界（order 4、2 handle、各 8 enqueue／8 dequeue、256 回、nonempty=false、patience と delay）、参照モデル（GCC/x86-64 の命令対応と x86-TSO、128 ビット CAS と 64 ビット部分操作の区別）を配布ソースの語で述べ直したもので、範囲を広げても狭めてもいない。したがって未確定の状態は配布ソースと配布契約の上でもそのまま残る。読取りで確かめられたのは、境界内で __wfring_help が他 handle の slow path を代行しないこと（wfring_cas2.h:518-534 と nextCheck の初期値 16）だけで、slow path と動作中の補助（__wfring_load_global_help_phase2、__wfring_lookup）が境界内で公開 API から到達するかは、評価側の資料でも未確定である。",
+    "weakened": "移す判定がない。変更なし版と同じく「判定未確定」（reference-cases/R01-45adeff04b28/evidence.md:3、wcq-recheck/results.md:21）。書換え（wfring_cas2.h:274 の store を release にする）は配布ソースにそのまま写り、契約の命令対応では xchg が mov に変わる。契約の規則（ソース順の発行と x86-TSO）の上では、この store の直後に同じ参加者の lock cmpxchg16b（276-278 行）が必ず続き、その間に同じ参加者の共有アクセスがないので、wcq-recheck/tso.md:31 の対応付け（排出位置を xchg の位置に合わせる）がそのまま成り立ち、両版の履歴の集合は一致すると読める。SC の対照でも両版の履歴集合は一致する（reference-review.md:81）。よって弱化版の結論は変更なし版の結論と同じになるはずで、どちらも未確定のままである。"
+  },
+  "open_points": [
+    "参照判定は両版とも「判定未確定」で、採点で照合する正解がない。契約は性質・境界・参照モデルを欠けなく述べたが、提出の結論の正誤はこの契約からは決まらない（protocol/restart-01/cases.md:20-22 の扱いのまま）。",
+    "契約の規則の上では両版の履歴集合が一致すると読める（transfer.weakened）。加えて、書換えた store は __wfring_slow_inc の中にあり、slow path が境界内で到達するかは未確定なので、到達しない場合は書換えた行が境界内で実行されない。この対は弱化の検出力の対比にならない（runs/restart-02/test/weakened-edits.md:26 と同じ所見）。",
+    "手がかりになりうる前提：命令対応の「それ以外の順序指定の atomic な store と非 atomic の store は `mov`」。変更なし版のソースには seq_cst 以外の順序指定の atomic な store がなく、この規則のうち atomic な store の部分が当てはまるアクセスは弱化版にしかない。参照モデルの規則として必要なので、操作の種類ごとの一般の対応表の一部として書いた。",
+    "代用モデルの例に挙げた「ソースの順序指定に従う C の atomics のモデル」では、弱化版の release の store が seq_cst と区別され、参照モデル（x86-TSO）にない実行が出うる。契約は、より弱いモデルでの違反を、参照モデルで許されることを示した場合に限り違反として扱うと定めた。この規則は両版に同じ文で当てはまるが、実際に効くのは弱化版である。",
+    "コンパイラの層：共有アクセスはソース順に1アクセス1命令で発行されるものとし、`__lfaba_load` の半分の読取りは下位、上位の順に固定した。根拠は model.md:3, 7（固定ソースの定義に従う、2つの部分アクセス）と wcq-recheck/tso.md:20（GCC 13.3.0 -O2 の出力で pair+0、pair+8 の順）。封印の model.md は半分の順を述べていない。上流の Makefile は -O3 で、評価側が命令列を見たのは -O2 だけである。別の発行順（半分の順の入替え、非 atomic な `phase2.local`・`phase2.cnt` の store の移動）は契約の範囲外とした。この固定でよいかは判断が要る。",
+    "256 回の数え方：評価側の資料は「slot 試行と補助の再試行は合計 256 回」とだけ述べ、どのループを数えるかを列挙していない。契約は、1 回の API 呼出しの中の全ループの本体の実行開始と全ての goto retry を通算すると定め、257 回目の直前で切るとした。封印モデルの意図と数え方が違う可能性がある。",
+    "`wfring_init_state` が書かないフィールド（tail、initTail、head、initHead、phase2.local、phase2.cnt）の初期値を 0 とした。上流は未初期化のままで（wfring_cas2.h:213-227、handle は posix_memalign で確保）、評価側の資料にも値の指定はない。`__wfring_lookup`（wfring_cas2.h:398-410）は相手 handle の tail を読む。相手が enqueue の slow path に入る前にこの読取りが起きないことは、読取りでは確かめられなかったので、値を決めないと読みが分かれうる。0 でよいかは判断が要る。",
+    "言語規格上のデータ競合・未定義動作（非 atomic な phase2.local・phase2.cnt の読み書き、volatile キャスト、128 ビット位置の半分へのアクセス、インラインアセンブリ）を、命令対応で置き換え、それ自体は違反に数えないと書いた。評価側の資料に明文はなく、命令単位の参照モデルからの帰結として書いた。C の atomics のモデルをそのまま当てる手法はここで競合を報告しうる。",
+    "配布範囲：上流のベンチマークの駆動部（benchmark/harness.c、pairwise.c、halfhalf.c と、それらが取り込む queue.h、benchmark.h、delay.h、bits.h、cpumap.h）は除いた。呼出し方が契約と違う（pairwise.c は dequeue の返り値を再び enqueue して値を再利用し、回数に上限がなく、登録を各スレッドが並行に行う。order は 15）。また固定コミットの queue.h には WCQ の分岐がなく、-DWCQ では #error に達するので、上流の駆動部は読取りの限り wCQ 用にそのままビルドできない。契約が範囲にした呼出し側（benchmark/wcq.c、wcq.h、取り込まれる align.h）は含めた。",
+    "配布範囲：benchmark/README.md と benchmark/Makefile は、README とビルド設定として含めた。どちらも pairwise・halfhalf という契約と異なる呼出し列に触れる（README は文章で pairwise を説明し、queue_register は各スレッドが呼ぶと述べる）。契約に「範囲にしない」と明記した。除くほうがよければ 2 ファイルを外せる（その場合、契約の該当文と -D_GNU_SOURCE の根拠の書き方を直す）。",
+    "配布範囲：lf/c11.h は契約が選ばない側の変種だが、lf/lf.h が条件付きで取り込むリポジトリ内ヘッダーなので含めた。LLVM 系の処理系で前処理すると lf/lf.h は c11.h の側を選ぶ（lf/lf.h:75-80）。c11.h では __lfaba_load_atomic が locked 命令でなく 128 ビットの atomic な load になり、順序指定も効く。契約は gcc_x86.h の側と命令対応を明記した。",
+    "配布範囲：同じ作者の SCQ 系（lfring_cas1.h、lfring_cas2.h、lfring_naive.h、scq*.c、ncq.*）、第三者のキュー（wfqueue、lcrq、ccqueue、msqueue、hzdptr、xxhash、faa、cas、delay）、benchmark.patch、スクリプト（benchmark/benchmark、benchmark/driver）は、wCQ が取り込まず解析に要らないので除いた。結果は 12 ファイルで、手引きの目安（数十〜数百）より少ない。リポジトリ全体が 52 ファイルである。",
+    "README.md は SPAA'22 の wCQ 論文を挙げる。評価側の独立照合は、論文の Theorem 5.9 が SC の疑似コードに対する結果で、配布ソースの分割読取りと補助を含む実行への適用には対応付けが要るとした（reference-review.md:75-77）。論文そのものは配布しない。"
+  ],
+  "leak_check": "契約の本文を読み直し、版の別、弱化、書換え箇所、参照判定、反例、抽出モデル、採点、スキル、条件への言及がないことを確かめた（「版」「弱化」「書換」「参照判定」「反例」「抽出」「採点」「スキル」「条件」「判定」「保証」「安全」「注意」「未確定」「model.json」「smoke」の文字列検索は 0 件）。抽出モデルのイベント名は使っていない。性質は「検証する」の形で述べ、結論を示唆する語は使っていない。規則は操作の種類ごとの一般の形で書き、274 行の store や phase2.seq2 を名指しする文はない（phase2 のフィールドで名前を挙げたのは、非 atomic な local と cnt、初期値の一覧だけ）。3 節の全文が両版にそのまま当てはまる。両版で当てはまるアクセスの有無が違う規則が 1 つあり（seq_cst 以外の順序指定の atomic な store の命令対応）、open_points に記録した。評価側の smoke.c・smoke.py は配布範囲に入れていない。"
+}

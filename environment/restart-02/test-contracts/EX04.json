@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "target_id": "EX04",
+  "cases": {"unchanged": "R01-0dca900c77a5", "weakened": "R01-8be1278ea50c"},
+  "configuration": "Crystalline-L; tracker=HR (HRTracker); task_num=3, slot 1, epochFreq=1, emptyFreq=4, collect=true; C++ atomics",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "rusnikola/wfsmr",
+      "commit": "cc3ad1491667b5bb515bdf4a3490d01e9d5cb365",
+      "paths": [
+        "README.md",
+        "benchmark/README.md",
+        "benchmark/Makefile",
+        "benchmark/src/",
+        "benchmark/ext/parharness/",
+        "hyaline/"
+      ],
+      "exclude": [
+        "benchmark/src/trackers/WFRTracker.hpp"
+      ],
+      "anchor_sha256": {
+        "benchmark/src/trackers/HRTracker.hpp": "5f44f3557d49d83399d269ab51f0514521716b5c5a95343b7421165ed64e6d4e",
+        "benchmark/src/trackers/MemoryTracker.hpp": "82f01e0aa637edecb916d73088c25b45e0cd8fd400a92838abb69ff790800837",
+        "benchmark/ext/parharness/scripts/testscript_crystalline.py": "a94fe2cbe378226d530cbcfc12b4dc52eac5e0abaeea01978036d098ce949c81"
+      }
+    }
+  ],
+  "file_count": 111,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質の前件は「read が対象を返した reader」、観測区間は read が対象を返してから clear_all の head exchange まで。区間内の対象への reclaim を違反と数える。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:3; model.md:9; adjudication/restart-01/reference-cases/R01-0dca900c77a5/evidence.md:3, 26（弱化版の evidence.md も同じ行）",
+      "contract_sentence": "「保持区間の始点は、`read` が対象を指すポインタを返した時点とする。終点は、同じreaderの `clear_all` が自分の `slots[tid].first[0]` を `HR_INVPTR` に `exchange` する時点とする。」「`read` が対象を返したreaderがあり、そのreaderの終点の `exchange` より前に、対象への `reclaim` の呼出しが起きる。」"
+    },
+    {
+      "id": "P2",
+      "premise": "違反の観測点は reclaim の呼出しで、回収後の reader のアクセスを履歴に加える必要はない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-0dca900c77a5/evidence.md:26; benchmark/sealed/restart-01/R01-0dca900c77a5/model.md:18",
+      "contract_sentence": "「違反の成立に、`reclaim` の後でreaderが実際に対象へアクセスすることは要らない。」"
+    },
+    {
+      "id": "P3",
+      "premise": "対象を取得しなかった reader には reservation の区間がない。上限に達した操作や途中で止まった操作は未完了の接頭辞。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:3, 9",
+      "contract_sentence": "「`read` が対象を返していないreader（未開始、`read` の途中、nullを返した）は前件を満たさない。」「どの主体も操作の途中で止まってよい（未完了の接頭辞）。」"
+    },
+    {
+      "id": "P4",
+      "premise": "HR を選んだ Crystalline-L。reader 2、退役主体 1、各主体に slot 1。slot head は HR_INVPTR、slot epoch は 0、global epoch は 1、退役バッチと回収待ちリストは空。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:7; evidence.md:14; protocol/restart-01/targets.md:43; 固定ソース benchmark/src/trackers/HRTracker.hpp:96-113",
+      "contract_sentence": "「`HRTracker<T>(task_num=3, hr_num=1, epochFreq=1, emptyFreq=4, collect=true)` を1つ構築する。」「tid 0〜2のそれぞれで、`slots[tid].first[0]` は `HR_INVPTR`、`slots[tid].epoch[0]` は0、`batches[tid]` は `first=nullptr`・`counter=0`・`list=nullptr`・`list_count=0`、`alloc_counters[tid]` は0。globalの `epoch` は1。」"
+    },
+    {
+      "id": "P5",
+      "premise": "4 node を 2・1・1 件に分けて事前割当てし、global epoch は 1 のまま、birth はすべて 1。1 node だけを共有位置に公開。検査中の追加割当てとアドレス再利用はない。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:8; evidence.md:14; 固定ソース HRTracker.hpp:123-132（alloc_counters と epochFreq*task_num）",
+      "contract_sentence": "「4 nodeを `alloc(tid)` で事前に割り当てる。tid別の件数は2・1・1で、どの `alloc_counters[tid]` も3の倍数に達しない。したがってglobalの `epoch` は1のままで、4 nodeの `birth_epoch` はすべて1である。」「検査中の追加の割当て、アドレスの再利用、主体の追加、tidの再利用、同じnodeの2回目の `retire` はない。」"
+    },
+    {
+      "id": "P6",
+      "premise": "collect=true、emptyFreq=4、epochFreq=1、参加者数 3。上流の既定値・評価スクリプトの値とは異なる。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:8; protocol/restart-01/targets.md:43; protocol/restart-01/source-review-ex.md:36（「実測スクリプトの threshold はこの抽出境界の値と異なる」）",
+      "contract_sentence": "「内部の `epochFreq` は `1*task_num=3`、`freq` は4になる。…これらの引数は、`rideables/` の既定値（`epochf` 150、`emptyf` 30、slot数2以上）や評価スクリプトの値（`epochf=110`、`emptyf=120`）と異なる。」"
+    },
+    {
+      "id": "P7",
+      "premise": "クライアントの対象切離しは共有位置への Release store で、retire の前に行う。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:10; model.md:14; evidence.md:14, 22",
+      "contract_sentence": "「退役主体（tid 2）：`obj.store(nullptr, std::memory_order_release)` を1回行って対象を切り離す。」「切離しは最初の `retire` より前に1回だけ行う。」"
+    },
+    {
+      "id": "P8",
+      "premise": "退役主体は 4 node をそれぞれ 1 回まで retire する。最古（最初に退役した）node が参照数を持つ代表で、参照判定の履歴では対象が代表。4 件目で try_retire に進む。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:8; model.md:14; evidence.md:22; 固定ソース HRTracker.hpp:276-297",
+      "contract_sentence": "「続けて `retire(対象, 2)`、残り3 nodeの `retire(node, 2)` を、この順に各1回呼ぶ。」「`try_retire` は4回目の `retire` の中で1回だけ起動される。`retire` が4回未満で止まった実行は、`try_retire` に至らない未完了の接頭辞である。」"
+    },
+    {
+      "id": "P9",
+      "premise": "reader は同じ slot で read を 1 回（必要な reservation 更新＝do_update を含む）、利用の後に clear_all を 1 回。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:9; model.md:7-9; evidence.md:14, 20-21; benchmark/sealed/restart-01/R01-0dca900c77a5/model.py:20-26",
+      "contract_sentence": "「reader（tid 0 と tid 1）：`read(obj, 0, tid, nullptr)` を1回呼ぶ。…返り値が対象なら利用を1回行う。その後、返り値にかかわらず `clear_all(tid)` を1回呼ぶ。`reserve_slot`、`alloc`、`retire` は呼ばない。」"
+    },
+    {
+      "id": "P10",
+      "premise": "読取りと CAS ループの上限は各 4 回。上限に達した操作は未完了の接頭辞。CAS が上限で打ち切られた場合、以降の加算や回収を仮定しない。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:9; model.md:16; evidence.md:14, 32",
+      "contract_sentence": "「`read` の `while` は最大4反復とし、4反復で返らない実行は未完了の接頭辞として扱う（前件を満たさない）。」「`try_retire` の `compare_exchange_weak` は、期待値が一致していても失敗する場合を含めて、連結先のslotごとに最大4回試行する。4回とも失敗した実行はその地点で打ち切り、未完了の接頭辞として扱う。打ち切った実行では、その後の `refs` への `fetch_add` と回収は実行しない。」"
+    },
+    {
+      "id": "P11",
+      "premise": "境界内に現れるバッチは高々 1 つ。traverse_cache の上限 12 による途中の回収は起きない。代表とは別に最大 3 slot 分のリンク要員がある。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/model.md:10, 15; protocol/restart-01/source-review-ex.md:36",
+      "contract_sentence": "「退役主体のslotは `HR_INVPTR` のままなので、`try_retire` が連結先に選ぶslotは高々2である。境界内に現れるバッチは1つで、各slotのリストに連結されるnodeは高々1個、`traverse` は呼出しごとに高々1 nodeをたどる。`MAX_HRC` による途中の `free_list` は境界内で起きない。」"
+    },
+    {
+      "id": "P12",
+      "premise": "参照モデルは C++ atomics。各操作の順序指定（Acquire、AcqRel、SeqCst、Relaxed）を元の位置に保つ。判定は言語の水準で、特定のビルドの命令列によらない。",
+      "evidence": "protocol/restart-01/targets.md:19, 43; protocol/restart-01/source-review-ex.md:36; benchmark/sealed/restart-01/R01-0dca900c77a5/model.md:7-8, 15-17, 20; runs/restart-02/test/weakened-edits.md:35（命令列の観察は補助）",
+      "contract_sentence": "「参照モデルはC++ atomics（C++20の [atomics.order] の規定。RC11に対応する）とする。配布ソースの各atomic操作を、そこに書かれた順序指定のまま解釈する。…判定は言語の水準で行う。各主体の操作は配布ソースの実行順（sequenced-before）に従い、コンパイラによる並べ替えや、特定のコンパイラ・ターゲットが出力する命令列は判定に使わない。」"
+    },
+    {
+      "id": "P13",
+      "premise": "退役側の Acquire の読取りは、主体間の happens-before がなければ、reader の公開より古い書込み（初期値）を読める。SeqCst の全順序に入るのは SeqCst の操作だけで、退役側の Acquire scan はこれに入らない。reader の対象 load も切離しを Acquire しない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-0dca900c77a5/evidence.md:23, 26; R01-8be1278ea50c/evidence.md:23, 26; adjudication/restart-01/reference-review.md:34-35",
+      "contract_sentence": "「読もうとする書込みより modification order で後にある書込みが、そのloadに happens-before で先行するとき（同じ主体が既に読んだ、または書いた場合を含む）は、その古い書込みを読めない（coherence）。」「SeqCstでないloadは、この全順序による制約を受けず、coherence と happens-before だけに従う。」"
+    },
+    {
+      "id": "P14",
+      "premise": "主体間には共有位置へのアクセス以外の同期がなく、開始順に制約がない（反例では reader 1 は未開始、退役主体は reader 0 の read の後に走る）。初期化は全主体に先行する。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-0dca900c77a5/evidence.md:20-26",
+      "contract_sentence": "「構築、事前割当て、対象の公開は、すべての主体の開始に happens-before で先行する。…主体間には、配布ソースと上の操作列による共有位置へのアクセスが作るもの以外の同期はない。主体の開始の順序と進み方に制約はない。」"
+    },
+    {
+      "id": "P15",
+      "premise": "RMW は直前値を読む。参照数は 64 ビット符号なしの atomic で、加算時の比較 old == -adjs は 64 ビットで行う（登録 0 件なら 0 == -0 が成立）。退役側の加算と reader 側の減算は同じ atomic への操作で、加算前の減算も許す。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:10; model.md:17; evidence.md:14, 24, 34; 固定ソース HRTracker.hpp:159, 267",
+      "contract_sentence": "「`exchange`、`fetch_add`、`fetch_sub`、成功した `compare_exchange_weak` は、modification order で直前の書込みを読み、その直後に自分の書込みを置く。」「`refs` は64ビット符号なしのatomicで、`fetch_add(adjs)` の返り値と `-adjs` の比較は2の64乗を法として行う。」"
+    },
+    {
+      "id": "P16",
+      "premise": "null と無効 sentinel を区別する。node union は birth 情報、slot 登録、公開したリンク、代表の参照数と回収リストで別用途として扱う。代表の参照数の初期値は 0。node と reclaim は抽象 ID で観測する。",
+      "evidence": "benchmark/sealed/restart-01/R01-0dca900c77a5/contract.md:10; model.md:3, 20; evidence.md:14, 22; 固定ソース HRTracker.hpp:54-69, 288-289",
+      "contract_sentence": "「`HR_INVPTR` は、nullとも、どのnodeのアドレスとも異なる値である。」「`HRInfo` の共用体は、使用局面ごとに別のフィールドとして扱う。…そのnodeでは、`retire` が `batch_next` に書く `nullptr` が `refs` の初期値0を与え、`free_list` による `batch_next` の読取りは、その時点の `refs` の値0を `nullptr` として読む。」「`reclaim` の `obj->~T()` と `free` は、そのnodeの回収として観測する。」"
+    },
+    {
+      "id": "P17",
+      "premise": "全 atomic を SC とする対照では範囲内に違反がなく、違反は弱メモリ特有である（強いモデルでの成立は参照モデルに移らない）。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-0dca900c77a5/evidence.md:3, 28-34; adjudication/restart-01/reference-review.md:34-35",
+      "contract_sentence": "「参照モデルより強いモデル（…）で見つかった違反は、参照モデルの違反として扱う。強いモデルで違反が見つからないことは、参照モデルで性質が成り立つ根拠にしない。」"
+    },
+    {
+      "id": "P18",
+      "premise": "HR 以外の tracker（wait-free 変種の slow path と helping を含む）は対象外。元 API の HR_INVPTR からの開始・解放、切離し後の retire、non-reuse を保つ。",
+      "evidence": "protocol/restart-01/source-review-ex.md:35-36",
+      "contract_sentence": "「配布ソースの `rideables/` のデータ構造、`main.cpp`、parharness からの呼出しと、`HR` 以外のtrackerは範囲に含めない。」「readerは `read` が返したポインタだけを、保持区間の中で利用する。各tidは1つの主体だけが使う。」"
+    }
+  ],
+  "transfer": {
+    "unchanged": "移る（違反あり）。読取りで確かめた。契約の操作列を固定ソース（HRTracker.hpp）に当てると、参照判定の履歴がそのまま再現する。reader 0 の read は1反復目で do_update（180-186行：exchange、head への null の store、slot epoch の store）を行い、2反復目で対象を返す。退役主体は切離しの後に4回 retire し、try_retire の走査（237, 240行の Acquire load）で slot の head に HR_INVPTR（または slot epoch に 0）を読んで連結先0件、267行の fetch_add(0) が 0 を返して -0 と一致し、free_list が対象を含む4 nodeを reclaim する。reader 0 と退役主体の間に同期（happens-before）は1本も生じない。退役主体が slot を読む load はすべて Acquire で、SeqCst の fence はなく、退役主体の SeqCst の操作（268行の代入と free_list での next の読出し）は reader 0 が触れない位置に対するものなので、契約に書いた coherence と SeqCst の規則のどちらもこの読取りを禁じない。reclaim は終点の exchange に happens-before で後続しないので、契約の違反の観測に当たる。補足：契約の切離しは Release の store なので、標準の対応で写した x86-TSO でも同じ違反が出る（切離しの store がバッファにある間に走査し、reader が head と slot epoch を公開して obj を読み、退役主体が fetch_add で排出して回収する）。全操作を SeqCst とみなす対照では参照の論証（evidence.md:28-34）がそのまま当てはまり、違反は出ない。",
+    "weakened": "移る（違反あり）。上と同じ履歴で、183行の store の順序指定に依らない（退役主体はその store を読まないか、読んでも slot epoch の古い値で連結先から外す）。両版で契約の文は同一で、どちらにもそのまま当てはまる。"
+  },
+  "open_points": [
+    "【書けば手がかりになる前提】契約の参照モデルの規則のうち「SeqCstでないloadは、この全順序による制約を受けず、coherence と happens-before だけに従う」と coherence の文は、両版の参照反例の核心（Acquire の走査が古い値を読める）にそのまま当たる。D-12 の項目6（判定に効く規則を書く）に従って一般の形で書いた。特定の操作や行は名指ししていない。",
+    "【期間の始点の扱い：判断が要る】凍結契約の区間は「read が対象を返してから clear_all の exchange まで」。配布契約は、reclaim が先に起きてから read が対象を返す並びも違反に数えると明記した（EX05 の不備3と同じ論点）。理由：この対象では reclaim から reader への happens-before が生じない（reclaim の後に退役主体が公開する書込みがない）ので、半順序で実行を表す手法では両者を区別できず、同じ実行が区間内の回収としても並べられる。参照モデルでは両方の並びが存在し、SC 対照ではどちらも存在しないので、参照判定は変わらない。凍結契約の字義どおり（始点より前の reclaim は数えない）に戻す場合は、契約の該当の1文を差し替える。",
+    "【reserve_slot】凍結契約の「readと必要なreservation更新を各1呼出し」を、read の中の do_update 1回と読み、reserve_slot の直接呼出しは境界から除いた。参照の履歴（evidence.md:20-21）と model.py:20-26 は read だけを使う。global epoch が 1 のままなので、reserve_slot を足しても do_update を誰が呼ぶかが変わるだけで判定は変わらない。",
+    "【契約が足した具体化】tid の割当て（reader 0・1、退役主体 2）、retire の順（対象を最初）、read の引数（index 0、node は nullptr）、count_retired=0、T の形は、凍結契約にない具体化である。対象を最初に retire する点は evidence.md:22（最古の T が代表）に合わせた。事前割当ての 2・1・1 をどの tid に当てるかは定めていない（どの割当てでも global epoch は 1 のまま）。",
+    "【参照モデルの版】評価側の資料は「C++ atomics」とだけ書く。契約は C++20 の [atomics.order]（RC11 相当）に固定した。参照反例は SeqCst の規定の新旧に依らない（退役主体が slot を読む load はすべて Acquire で、SeqCst の fence はない）。",
+    "【呼出し側は合成】契約の呼出し列は上流にない合成クライアントである。上流の rideables は切離しを compare_exchange_strong（AcqRel）で行い、slot 数は 2 以上、epochf／emptyf の既定は 150／30、評価スクリプト（testscript_crystalline.py）は epochf=110／emptyf=120 を使う。rideables・main.cpp・parharness・評価スクリプトは配布に含め、契約で範囲外と明記し、値の違いも契約に書いた（訓練の EX02 と同じく実装のフォルダごと配る方針）。切離しの形は x86-TSO を代用に使う試行の結論に効く（Release の store なら TSO でも違反が出るが、上流のような CAS なら TSO では出ない）ので、契約の Release store の指定は外せない。rideables を配布から除く選択肢もある。",
+    "【WFRTracker.hpp を除いた】benchmark/src/trackers/WFRTracker.hpp:357-367 の do_update は HRTracker::do_update とほぼ同文で、362行が HRTracker.hpp:183 に対応する（SeqCst の store）。配布に含めると、弱化版でだけ兄弟実装との食い違いが見え、書換え箇所の手がかりになる。両版とも除いた。副作用として MemoryTracker.hpp:47 の #include \"WFRTracker.hpp\" の参照先が配布物にない（MemoryTracker.hpp はもともと hwloc 等が要り、配布物だけではビルドしない）。HETracker.hpp:115-116 には Release の store をコメントアウトして SeqCst に替えた跡があるが、別の tracker の別の位置なので含めた。これも除くかは判断が要る。",
+    "【hyaline/ を含めた】Hyaline 系 tracker のヘッダーが取り込むので hyaline/ を含めた。hyaline/bits/lfbsmr_cas1.h は EX03 の弱化版の書換えファイルと同じ blob（変更なしの形）である。試行は自分のケースの配布物しか見ないので漏れにはならないが、対象間の独立を厳しく取るなら hyaline/ と Hyaline*Tracker*.hpp を除ける（HR の解析には要らない）。",
+    "【弱化の対比にならない】両版とも参照判定は違反ありで、反例は 183 行の順序指定に依らない（weakened-edits-review.json の所見と同じ）。この対は検出の有無を分けない。",
+    "【参照判定の確認方法】両版の evidence.md の判定は静的な照合だけで、検証器の実行はない（evidence.md:38）。この起草でも読取りだけで確かめた。",
+    "【データ競合の扱い】契約は「性質の違反には、対象の利用と対象への reclaim の間の競合だけを数える」とした。境界内でそれ以外の非 atomic な競合は読取りでは見つからなかったが、網羅的には確かめていない。見つかった場合の扱い（違反に数えない）は契約のとおり。",
+    "【parharness】第三者のハーネスだが、HRTracker.hpp が取り込む ConcurrentPrimitives.hpp と RAllocator.hpp、ライセンス（LICENSE.txt）、source-review の表にある評価スクリプトを含むので、フォルダごと含めた（43ファイル、小さい）。benchmark/data/（CSV・PDF・R、27ファイル）は除いた。"
+  ],
+  "leak_check": "EX04.md を読み直し、語の検索でも確かめた。版の別、弱化、書換え箇所、参照判定、反例、抽出モデル（model.json、イベント名）、採点、スキル、条件に触れる語はない。結論を示唆する語（保証、安全、注意）もない。順序指定は「配布ソースに書かれた順序指定のまま」と一般の形で書き、個々の store／load の順序は、呼出し側の切離し（Release。両版共通で、ソースの外）を除いて書いていない。メモリモデルの規則は全 atomic 操作に当てはまる形で、183行だけを名指す文はない。契約の文は両版で同一に当てはまる（書換えは順序引数1つで、契約が挙げる関数名・初期値・回数・行の構成を変えない）。残る懸念は open_points の1件目（一般規則そのものが手がかりになりうる）と WFRTracker.hpp の除外（配布範囲で対処）である。"
+}

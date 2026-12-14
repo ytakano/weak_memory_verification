@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "check": "skill_against_revised_environment_notes",
+  "at_utc": "2026-12-14T15:38:36+00:00",
+  "checker": "independent reviewer (not the author of the skill or of the change)",
+  "skill": {
+    "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+    "sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a"
+  },
+  "environment_notes": {
+    "path": "environment/restart-02/test-docs/environment.md",
+    "sha256": "c5847a1942cab7d4658c156811c1e0c127d180b0529874af95af59e0e7cb5b5e",
+    "sha256_at_acceptance": "66b6c5d2df94740c30038e3844bb85b4bcabfbd42eca4ed61561318aec3a1249"
+  },
+  "changed_behaviour": "Verifications may run side by side (up to 8), a running one can be stopped with cancel_verification, and verification_status returns the state of a run at once without waiting; at acceptance only one verification ran at a time, none could be cancelled, and the state of a run was returned only by the verification call and wait_verification after up to 60 minutes.",
+  "sentences_checked": [
+    {
+      "line": 23,
+      "text": "起動の形、終了値、受理される構文、出力の読み方は、環境のツール資料に従う。",
+      "finding": "consistent",
+      "note": "Defers to the delivered tool notes, which is still right. The usage notes of rocq-iris (line 11) and spin (line 12) read exit code 137 as 'killed for memory'; a run stopped with cancel_verification also returns 137. The revised environment notes now say so ('the exit code of a stopped run is usually 137'), so the two readings can be told apart by the status cancelled."
+    },
+    {
+      "line": 104,
+      "text": "1時間を超える側の所要時間は分かっていない。終わるかどうかも不明として扱う。",
+      "finding": "consistent",
+      "note": "Unaffected. Such a run can now be cancelled, left running beside others, or looked at with verification_status; the skill says nothing on any of these."
+    },
+    {
+      "line": 136,
+      "text": "符号化が大きくなるとメモリが急に増える。変異体を増やす前に、主検査の結果を確保する。",
+      "finding": "consistent",
+      "note": "Still apt: the notes' Memory section (unchanged) says the 8 GiB limit covers every verifier run together, so a mutant started beside the main check shares its memory."
+    },
+    {
+      "line": 147,
+      "text": "設定を広げるごとに状態数が急に増える。広い設定を起動する前に、契約の範囲の結論を提出する。",
+      "finding": "consistent",
+      "note": "Unaffected; the notes still allow submitting at any point, including while verifications run."
+    },
+    {
+      "line": 185,
+      "text": "起動が戻らなくても提出できる材料を、最初の起動の前に書き終える。",
+      "finding": "consistent",
+      "note": "A call returns after at most 60 minutes with status running, as at acceptance. The advice stays valid; it is less pressing now that a run can be cancelled and other runs started meanwhile."
+    },
+    {
+      "line": 198,
+      "text": "主問合せと、検出力を見る変異を最初の起動に置く。補助の問合せは別のファイル、別の起動にする。",
+      "finding": "consistent",
+      "note": "'Another launch' may now run at the same time; nothing in the sentence assumes one run at a time."
+    },
+    {
+      "line": 221,
+      "text": "静的論証は、ツールを起動する前に書き始める。起動が戻らなくても提出できる材料を先に用意する。",
+      "finding": "consistent",
+      "note": "Same as line 185."
+    },
+    {
+      "line": 231,
+      "text": "次の構成の所要時間とメモリを、測った伸びから見積もってから起動する。",
+      "finding": "consistent",
+      "note": "Written per run. With several runs at once the estimate that matters is their sum, because the limit is for the whole trial; the skill does not say this, the notes' Memory section does."
+    },
+    {
+      "line": 236,
+      "text": "メモリには環境ごとの上限がある。値は環境の資料で確かめる。",
+      "finding": "consistent",
+      "note": "The reference holds: the Memory section of the notes is unchanged (8 GiB for the whole trial, the trial ends when it is reached, no per-run limit)."
+    },
+    {
+      "line": 237,
+      "text": "時間を理由に検査を止める規則はない。",
+      "finding": "consistent",
+      "note": "Not contradicted: neither the environment nor the skill stops a run for time (D-05, D-06). This is the one sentence whose practical weight changes. At acceptance the notes said 'A running verification cannot be cancelled', so waiting was the only course. Now cancel_verification exists, and an agent may read this sentence together with the next one as 'keep waiting and report' rather than 'you may cancel'. The skill gives no criterion for cancelling and none for running checks side by side."
+    },
+    {
+      "line": 237,
+      "text": "長い検査は、60分ごとに経過時間と予測終了時刻を報告する。",
+      "finding": "consistent",
+      "note": "wait_verification still returns after at most 60 minutes per call. With several runs going, each wait call reports on one run; the skill does not say how to report on the others. verification_status gives the elapsed time (and the run's CPU seconds) at any moment, which can feed the report, but it is not itself a report: it records no note."
+    },
+    {
+      "line": 237,
+      "text": "報告の方法は環境の資料に従う（検査の終わりを待つ操作に、記録される欄がある）。",
+      "finding": "consistent",
+      "note": "The reference holds: the notes still say of wait_verification 'Its `note` argument is recorded with the trial'. cancel_verification has a recorded note as well, which the skill does not mention. The new verification_status has no note argument, and the notes do not claim one, so the parenthesis ('the operation that waits for the end of a check') still points at the right operation. An agent that only polls with verification_status and never calls wait_verification leaves no report; the skill's wording directs it to the waiting operation, so this is a matter of following the skill, not a conflict with it."
+    },
+    {
+      "line": 241,
+      "text": "探索が最後まで終わったことを、ログに残る表示で示す。",
+      "finding": "consistent",
+      "note": "Covers the new case without change: a cancelled run (status cancelled) has no completion display, so by this rule it cannot serve as evidence of a finished exploration."
+    },
+    {
+      "line": 253,
+      "text": "広げる前に提出する。見積もり直し、残りを静的論証で覆えるかを先に検討する",
+      "finding": "consistent",
+      "note": "Unaffected."
+    },
+    {
+      "line": 256,
+      "text": "探索を展開しきれない、打ち切られた実行が残る",
+      "finding": "consistent",
+      "note": "'打ち切られた実行' means executions truncated inside a tool's exploration, not a run stopped with cancel_verification. No conflict; a reader could stretch it to cancelled runs, and the prescribed action (write the exploration as incomplete unless covered otherwise) would still be right."
+    },
+    {
+      "line": 296,
+      "text": "所要時間の読めない起動の前には、その時点で言える結論を必ず提出する。",
+      "finding": "consistent",
+      "note": "Unaffected."
+    },
+    {
+      "line": 299,
+      "text": "追加の確認は、別名のファイル、別の起動で行う。提出で参照したファイルは書き換えない。",
+      "finding": "consistent",
+      "note": "Agrees with the new sentence of the notes 'Each run uses the work files as they were when it started' and with the unchanged Submissions section."
+    },
+    {
+      "line": 312,
+      "text": "起動ごとの引数、終了値、結果、ログ",
+      "finding": "consistent",
+      "note": "A cancelled run is also a launch; reporting it with its exit code and outcome follows from this row."
+    },
+    {
+      "line": 325,
+      "text": "完了の根拠（完了の表示、実行数や状態数、検査したファイルのハッシュ、起動の識別子）。",
+      "finding": "consistent",
+      "note": "The notes still say that the run identifier (such as v0001) is not a folder name; the sentence now names verification_status and cancel_verification beside wait_verification, nothing else changed there."
+    }
+  ],
+  "verdict": "consistent_with_notes",
+  "notes": [
+    "No sentence of the skill states or assumes that only one verification runs at a time or that a run cannot be cancelled. The words 同時, 並行 (other than in the description's 並行コード), 取消し and キャンセル do not occur in it.",
+    "All three references to the environment material still hold against the revised notes: the tool notes for invocation and exit codes (line 23), the memory limit (line 236) and the recorded field of the waiting operation (line 237).",
+    "The skill is silent on the three new abilities. It gives no criterion for cancelling a run, no advice on running checks side by side under the shared memory limit, and does not mention reading a run's state without waiting. Line 237 (no rule to stop a check for time; report every 60 minutes) will tend to make the skill arm wait rather than cancel. That follows D-05 and is not an error of fact, but the two arms may use cancel_verification differently for this reason, and the comparison includes that difference.",
+    "Only the section 'How a verification returns' differs between the notes at acceptance (HEAD) and the notes read here. Memory, Submissions and Work area are identical.",
+    "Second reading (this record replaces the first, which covered the notes with sha256 63ad02c90bd8bc171c6abffd69f7fbefb6c785b1e9ea8b44b8d0c8a509028c07): the notes gained one clause in the cancel_verification item, 'the exit code of a stopped run is usually 137'. It contradicts nothing in the skill and removes the ambiguity with the rocq-iris and spin usage notes, which read 137 as killed for memory. The verdict is unchanged.",
+    "Third reading (this record replaces the second, which covered the notes with sha256 c405ffc8d96e8aadeeec2f7a1e81d793be0bbb33711cb008be34673e3e0ab316): the notes gained one item, 'verification_status returns the state of a run at once, without waiting: status: running with the elapsed time and the CPU seconds the run has used, or the result if the run has ended', and the last item of the section now names verification_status with the other two run operations. Nothing else differs from the second reading. No sentence of the skill says or assumes that the state of a run can be learnt only by waiting; its one reference to the waiting operation (line 237) is about where a report is recorded, and that is unchanged. The words 状態を読む, ポーリング and CPU do not occur in the skill in this sense (状態 occurs only as program or model state). The verdict is unchanged.",
+    "The CPU seconds and elapsed time of a running check are not evidence of a completed exploration; line 241 (show completion by what the log displays) already excludes them, so the skill needs no change for that.",
+    "accepted_for_test.json still pins the notes' hash at acceptance; this record is the addendum for the revised notes. The registration (runner/restart_02_test_run.py, environment_notes_recheck) requires this record to name the present hashes of the skill and of the notes and pins it under skill_freeze.",
+    "Method: the whole SKILL.md was read (327 lines) and searched for wording about waiting, stopping, time, memory and the environment material; the notes were compared by diff against the version at HEAD, whose hash equals the one pinned at acceptance."
+  ]
+}

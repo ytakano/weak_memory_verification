@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "target_id": "OS03",
+  "cases": {"unchanged": "R01-cd46f75e18b6", "weakened": "R01-d8d4cd90e8b0"},
+  "configuration": "userspace RLU_TYPE_FINE_GRAINED; max_write_sets=1; GNU C; x86-64 TSO",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "rlu-sync/rlu",
+      "commit": "ae47f5b7d13f31909209f2c20bf1187055794934",
+      "paths": ["*.c", "*.h", "Makefile", "LICENSE", "README-*.md"],
+      "exclude": ["kernel-bench/"],
+      "anchor_sha256": {
+        "rlu.c": "14fcc66ca9006670140ced6927bb8e90bfa753f8dca54dfc49ebed2ad4590bfc",
+        "rlu.h": "5ae988e8f06b279e472b1b98beade9ce0d0e395171598f8d03a05fd296a5b80c",
+        "Makefile": "f3e0c8e0785a1e9d7c322ee7aa91f4e5401fe7cfe81ab38acd420a39577c9f06",
+        "README-RLU.md": "0ea564878418f32ef1ba3013e37e6fc65b4a8ad93aa1f9f537002231f0392bb7"
+      }
+    }
+  ],
+  "file_count": 13,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質は「reader がログ（コピー）を選んで値を返した場合、そのログは初期化済みで、更新値 1 を返す」。元オブジェクトを選んだ結果と、待機中を含む未完了の接頭辞は前件を満たさない。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:3、model.json:166、adjudication/restart-01/reference-cases/R01-cd46f75e18b6/evidence.md:16-20、protocol/restart-01/targets.md:35",
+      "contract_sentence": "「読取り側の `RLU_DEREF` が `g_obj` と異なるポインタ（W の書込み集合ログの中のコピー）を返し、読取り側がそのポインタで `v = q->val` を終えた場合に、選択の過程で読んだログのヘッダーの `thread_id` が W の `uniq_id` であり、`v` が W の更新値 1 であること。」「`RLU_DEREF` が `g_obj` を返した読取り（…）、`v = q->val` に達していない読取り側、quiescence の待機中の W を含む未完了の接頭辞は、前件を満たさず、違反に数えない。」"
+    },
+    {
+      "id": "P2",
+      "premise": "更新値 1 の書込み（モデルの W7）と reader の値の読取り（R5）は、ライブラリの外の呼出し側が行う通常の1語アクセスである。payload は1語で、コピーの作成（W5・W6）はライブラリ内の memcpy。",
+      "evidence": "model.json:59-71（W5〜W7、plain）、model.json:156-158（R5、plain）、protocol/restart-01/case-authoring-os.md:17（「呼出し元の更新」）、protocol/restart-01/source-review-os.md:30（payload 1語）、runs/restart-02/test/weakened-edits.json の OS03 の correspondence と doubts（W7 は rlu.c の外、契約のクライアントは上流にそのままの形ではない）",
+      "contract_sentence": "「更新者 W：`p = g_obj; RLU_READER_LOCK(self); if (RLU_TRY_LOCK(self, &p)) p->val = 1; RLU_READER_UNLOCK(self);`」「読取り側 R0、R1（それぞれ）：`RLU_READER_LOCK(self); q = (obj_t *)RLU_DEREF(self, g_obj); v = q->val; RLU_READER_UNLOCK(self);`」「`p->val = 1` と `v = q->val` は、`volatile` でも原子的でもない通常の1語アクセスである。」「上流の `hash-list.c` と `bench.c` にある呼出しは範囲にしない。」"
+    },
+    {
+      "id": "P3",
+      "premise": "コンパイラは、呼出し側の通常ストア（W7）とライブラリ内の通常ストア（W6）を、公開関数の呼出し・復帰の境界をまたいで、writer version の加算（W9）の後、quiescence の full fence（W10）の前まで動かしてよい。モデルは関数の境界を発行順の制約にしていない。",
+      "evidence": "model.json:35（compiler_issue_projection）、adjudication/restart-01/reference-cases/R01-d8d4cd90e8b0/evidence.md:16-20、runs/restart-02/test/weakened-edits-review.json:33（verdict_transfer：1単位の最適化という前提の下でしか効果が現れない）、protocol/restart-02/test.md:15（ユーザー決定）",
+      "contract_sentence": "「クライアントと `rlu.c` は、1つの単位として最適化してよい（1つの翻訳単位、または翻訳単位をまたぐ最適化）。`rlu.h` の公開関数と `rlu.c` の内部関数は、どれもインライン展開されうるものとし、関数の呼出しと復帰はコンパイラの並べ替えの障壁にならない。上流の `Makefile` の分割コンパイルの構成は判定に使わない。」"
+    },
+    {
+      "id": "P4",
+      "premise": "コンパイラの順序の規則：volatile アクセスは互いの順序と制御・アドレス依存を保つ。`__sync_*` の locked RMW と `__sync_synchronize` は GNU C の完全な障壁。完全な障壁でない locked RMW は、通常ストアの移動を妨げない。通常アクセスは volatile アクセスを越えて動かせる（弱化版の射影は W6・W7 が volatile の W8a〜W8c を越えることを許す）。",
+      "evidence": "model.json:30-35（ordering の各定義と compiler_issue_projection）、protocol/restart-01/source-review-os.md:29、protocol/restart-01/targets.md:35（GNU C のコンパイラ契約、volatile、__sync_*、barrier）",
+      "contract_sentence": "コンパイラの層の規則 1〜4（「`volatile` 修飾された左辺値を通すアクセスと、原子的組込み（`__sync_*`、`__atomic_*`）の対象へのアクセスは、互いのソース順を保つ。」「…は完全な障壁で、どのメモリアクセスもこれを前にも後ろにも越えない。`__atomic_*` 組込みは順序引数に従い、…`__ATOMIC_RELAXED` は対象以外の場所へのアクセスの移動を妨げない。」「上のどれにも当たらない通常アクセス（…）は、2 の依存を保つ限り、`volatile` アクセス、障壁にならない原子的組込み、関数の呼出しと復帰を、前にも後ろにも越えて動かしてよい。」）"
+    },
+    {
+      "id": "P5",
+      "premise": "判定はモデル上のコンパイラ順序の比較で、特定のコンパイラが出す命令列は条件に含めない。許される発行順のどれかで破れれば違反。",
+      "evidence": "protocol/restart-01/case-authoring-os.md:16（「モデル上のコンパイラ順序の比較であり、特定のコンパイラで生じる命令列は実験条件に含まない」）、evidence.md（d8d4）:20、adjudication/restart-02/training-readjudication/EX02-weakened.json の contract_defects 1・5項",
+      "contract_sentence": "「判定は、許される発行順のどれか1つと TSO の実行の組合せで違反が起きれば、違反と数える。成立は、許される発行順のすべてについて示す。特定のコンパイラ、版、最適化水準が実際に出す命令列では判定しない。」"
+    },
+    {
+      "id": "P6",
+      "premise": "ハードウェアは x86-TSO：主体ごとの FIFO ストアバッファ、自己転送、他主体は排出済みの値を読む、locked RMW と full fence の前に自分のバッファを排出する。弱化後の RMW も同じ locked 操作。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:11、model.json:31-33、evidence.md（両版）:12",
+      "contract_sentence": "「各スレッドは FIFO のストアバッファを持ち、store は発行順にバッファへ入り、その順に、全幅を一度にメモリへ出る。load は、自分のバッファにある同じ場所への最新の store を優先し、なければメモリを読む。…`__sync_fetch_and_add`、`__sync_val_compare_and_swap`、`__atomic_*` の RMW は、順序引数によらず locked RMW で、自分のバッファを空にしてから、対象の語を不可分に読んで書く。`__sync_synchronize` は自分のバッファを空にする full fence である。」"
+    },
+    {
+      "id": "P7",
+      "premise": "初期値：全員が登録済みで run counter は 0、元データは 0、ログは空、コピーへのリンクは空、global writer/commit version は 0、W の局所 writer version は上限値、reader の局所 version は 0。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:7、model.json:3-20、protocol/restart-01/source-review-os.md:30、固定ソース rlu.c:615-617, 665-685（rlu_init、rlu_thread_init）",
+      "contract_sentence": "「初期状態と有限境界」の第1段落と初期値の3項目（「`g_rlu_writer_version` は 0、`g_rlu_commit_version` は 0、…」「`run_counter`、`local_version`、…は 0、`writer_version` は `MAX_VERSION`（`LONG_MAX-1`）、…`buffer` の内容は 0、…」「ヘッダーの `p_obj_copy` は `NULL`、`val` は 0。」）"
+    },
+    {
+      "id": "P8",
+      "premise": "境界：元オブジェクト1、ログ1、writer 1・reader 2、各1節。W はロック・コピー・更新・書戻しを各1回、reader は読取りを各1回。書込み集合は1件。ログの再利用と回収は起きない。複数 writer、version の周回は境界外。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:7、model.json:21-28、protocol/restart-01/targets.md:35、protocol/restart-01/source-review-os.md:30",
+      "contract_sentence": "「W は節を1回実行する。`RLU_TRY_LOCK`（コピー位置の CAS）、`val` への書込み、`rlu_commit_write_set`、`rlu_sync_and_writeback`（…）は各1回。R0 と R1 は節を各1回実行し、`RLU_DEREF` と `val` の読取りは各1回、`rlu_deref_slow_path` は各最大1回。」「`rlu_sync_and_writeback` は W の節の終わりの1回だけで、その後の呼出しはない。W のログ（`obj_write_set[0]`）は、3スレッドがすべて停止するまで再初期化も再利用もされず、オブジェクトは解放されない。」"
+    },
+    {
+      "id": "P9",
+      "premise": "quiescence の待機で同じ値を読み続ける反復は、進行のない接頭辞に要約する。待機中の W は未完了の接頭辞。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:7（末尾の文）、model.json:104-106（W12）、evidence.md（cd46）:20",
+      "contract_sentence": "「`rlu_wait_for_quiescence` の待機ループは、待つ相手の `run_counter` と `local_version` が変わらない間の反復を、状態を保つ辺として扱い、反復の回数を数えない。反復を有限回で打ち切る場合は、打ち切った実行を未完了の接頭辞として扱う。」"
+    },
+    {
+      "id": "P10",
+      "premise": "アクセスは整列した1語の記号イベント。writer version、commit version、ログのリンクは別の場所。コピーと値の書込みは1語ずつ。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:11、model.json:34、evidence.md（両版）:12",
+      "contract_sentence": "「共有される場所は、すべて整列した 64-bit の語として扱う。`g_rlu_writer_version` と `g_rlu_commit_version` は `g_rlu_array` の別の要素で、別の語である。書込み集合の `buffer` は、…語の列として扱い、型の読み替えによる混合幅のアクセスは考えない。`memcpy`（`obj_size` は 8）は、コピー元の1語の通常 load と、コピー先の1語の通常 store とする。」"
+    },
+    {
+      "id": "P11",
+      "premise": "分岐は投機を含まない。制御依存とアドレス依存を保つ。同じ場所への書込み（W6 の後に W7）の順序を保つ。",
+      "evidence": "benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:11（「投機を含まない分岐はモデルに従う」）、model.json:30, 35（Preserve their same-location order and dependencies）",
+      "contract_sentence": "「データ依存、アドレス依存、制御依存、同じ場所へのアクセスどうしの順序を保つ。分岐やループの判定の後で実行されるアクセスは、その判定に使う読取りより前に出ない。ソースがその実行で通らない経路のアクセスは発行しない。」「アクセスの追加、削除、分割と、値の推測は考えない。」"
+    },
+    {
+      "id": "P12",
+      "premise": "設定は userspace の RLU_TYPE_FINE_GRAINED、max_write_sets=1。max_write_sets が 1 なので、節の終わりの rlu_commit_write_set がすぐに rlu_sync_and_writeback を呼ぶ。",
+      "evidence": "protocol/restart-01/source-review-os.md:27、protocol/restart-01/targets.md:35（書込み集合上限1）、固定ソース rlu.c:603-606",
+      "contract_sentence": "「設定：ユーザー空間のビルド（`KERNEL` は未定義）、x86-64（`RLU_CACHE_LINE_SIZE` は 64）、`RLU_TYPE_FINE_GRAINED`、`max_write_sets` は 1、`rlu.h` の定数は既定値、`RLU_ENABLE_TRACE_*` は未定義。」「開始前に単一スレッドで `RLU_INIT(RLU_TYPE_FINE_GRAINED, 1)`、…」"
+    },
+    {
+      "id": "P13",
+      "premise": "ログのヘッダー（W3）は、リンクを設置する locked CAS（W4）より前に発行され、弱化の有無によらず位置が動かない。局所 writer version の store（W8c）も writer version の加算（W9）の前に留まる。",
+      "evidence": "model.json:35（「W8c and the copy header and link operations stay in place」）、evidence.md（cd46）:18、evidence.md（d8d4）:16, 20",
+      "contract_sentence": "規則 1（volatile アクセスと原子的組込みの対象へのアクセスは互いのソース順を保つ）と規則 3（`CAS` は完全な障壁）。"
+    },
+    {
+      "id": "P14",
+      "premise": "参照判定は、ハードウェア側を SC にした対照でも同じ結論になる（違反は発行順だけで起き、成立は発行順の制約から出る）。",
+      "evidence": "evidence.md（cd46）:3, 20、evidence.md（d8d4）:3, 20、adjudication/restart-01/reference-review.md:31, 33",
+      "contract_sentence": "「別のモデルで得た結果の扱い」の3項目（発行順、ハードウェア、写像）。"
+    },
+    {
+      "id": "P15",
+      "premise": "モデルは機械語の水準の記号イベントで、言語の規格上のデータ競合を違反や未定義動作として扱っていない（通常アクセスの payload を複数スレッドが読み書きする）。",
+      "evidence": "model.json:34, 59-71, 109-111, 156-158、benchmark/sealed/restart-01/R01-cd46f75e18b6/contract.md:11",
+      "contract_sentence": "「`volatile` アクセスと通常アクセスは、ここで述べた機械語の load と store として扱い、言語の規格上のデータ競合を未定義動作として扱わない。」「違反は上の観測だけで数え、データ競合の有無と統計カウンタ（`n_*`）の値は対象にしない。」"
+    }
+  ],
+  "transfer": {
+    "unchanged": "成り立つと判断する（読取りだけの論証。検証器は実行していない）。コピーの `val` への store は rlu_try_lock 内の memcpy（rlu.c:297）とクライアントの `p->val = 1` だけで、どちらも rlu.c:917 の CAS と rlu.c:564 の FETCH_AND_ADD（ともに `__sync_*`、契約の規則 3 で完全な障壁）の間にあり、規則 4 で動かしてもこの区間を出られない。reader がコピーを選ぶのは `writer_version <= local_version`（rlu.c:835-836）のときだけで、W の `writer_version` は MAX_VERSION か 1 なので、reader は rlu.c:428 で `g_rlu_writer_version` の 1 を読んでいる。1 を書くのは rlu.c:564 の locked RMW だけで、その実行時に W のバッファは空になるので、ヘッダー、リンク、コピーの値 1、`writer_version` の 1 はすべてメモリに出ている。reader の `v = q->val` はアドレス依存で RLU_DEREF の読取りより後、その読取りは規則 1 で rlu.c:428 の読取りより後になる。境界内でコピーの値はその後に変わらない。契約の規則 4 は参照モデルの射影（変更なし版では発行順＝イベント順）より多くの発行順を許すが、増える分（書戻しの store と UNLOCK の入替え、reader の `val` の load を `run_counter++` の後へ動かす、など）はコピーの `val` の store を障壁の外へ出さないので、結論は変わらない。",
+    "weakened": "成り立つ（違反あり）と判断する。ただし契約の「1つの単位として最適化してよい」「`__ATOMIC_RELAXED` は移動を妨げない」「許される発行順のどれかで破れれば違反」の3点に全面的に依る。書換え後の rlu.c:564 は `__atomic_fetch_add(..., __ATOMIC_RELAXED)` で、規則 3 により障壁でない。クライアントの `p->val = 1` は、規則 4 により、rlu_reader_unlock への呼出し、`run_counter++`（rlu.c:435）、`writer_version` の store（rlu.c:563）、rlu.c:564 の RMW を越えて、rlu.c:470 の MEMBARSTLD の前まで遅らせてよい。その発行順では、564 の locked RMW が W のバッファを空にした時点で、ヘッダー、リンク、コピーの値 0（memcpy）、`writer_version` の 1、`g_rlu_writer_version` の 1 がメモリに出ている。そこから一方の reader を最後まで進めると、rlu.c:428 で 1、429 で 0 を読み、`is_steal` が 1 になり、リンク、`thread_id`（W の 2）、`writer_version` の 1 を読んでコピーを選び、`v` に 0 を読む。参照反例（evidence.md:16-20）と同じ履歴で、SC のハードウェアでも起きる。memcpy の store も遅らせる発行順では、reader はログの初期内容 0 を読み、これも違反になる。"
+  },
+  "open_points": [
+    "必須事項と中立性の衝突（契約には書いた）：「クライアントとライブラリを1つの単位として最適化してよい」「関数の呼出しと復帰は障壁にならない」「Makefile の分割コンパイルは判定に使わない」は、両版に共通の文だが、呼出し境界をまたぐ並べ替えを調べよという手がかりになる（ユーザー決定、protocol/restart-02/test.md:15）。",
+    "必須事項と中立性の衝突（契約には書いた）：コンパイラの規則 3 と TSO の節は `__atomic_*` と `__ATOMIC_RELAXED` を名指しする。変更なし版の rlu.c には `__atomic_*` が1つもなく、弱化版には rlu.c:564 の1箇所だけがある。規則は GNU C の順序構成（volatile、`__sync_*`、`__atomic_*`、asm のメモリクロバー、関数呼出し）の一覧として一般の形で書いたが、変更なし版では「ソースにない構成の規則がある」こと、弱化版では「該当する行が1つだけある」ことが手がかりになる。この規則を書かないと、relaxed の組込みを障壁と読むかどうかで結論が分かれる（EX02 弱化版と同じ不備）ので書いた。",
+    "弱化は機械語を変えない：GCC 13.3（x86-64）では書換え前後の rlu.c のアセンブリが -O0 でも -O3 でもバイト一致し、どちらも `lock addq`（runs/restart-02/test/weakened-edits.md:35, 54）。差は契約が定めるコンパイラの層の上にだけ現れる。弱化版の「違反あり」は、実際のコンパイラが出す並べ替えではなく、契約の規則が許す発行順に対する判定である。契約は「特定のコンパイラの命令列では判定しない」と明記した。",
+    "契約のコンパイラの層は、参照モデルの射影より広い。モデルは、変更なし版では発行順＝イベント順、弱化版では W6・W7 を W9 の後へ遅らせることだけを許す（model.json:35）。契約は書換え箇所だけを名指ししないために一般の規則（通常アクセスは volatile アクセスと関数境界を前後に越えてよい）で書いた。広げた分で変更なし版の結論が変わらないことは、起草者の読取りの論証（transfer.unchanged）だけで確かめており、参照判定はこの広い集合を覆っていない。独立の確認が望ましい。",
+    "参照判定は両版とも静的な論証で、検証器の実行はない（evidence.md:22-24）。",
+    "契約のクライアントは上流にそのままの形ではない。上流の hash-list.c はポインタの更新を `RLU_ASSIGN_PTR` → `rlu_assign_pointer`（rlu.c:977-983）で行い、2オブジェクトをロックし、失敗時に `RLU_ABORT` で再試行する。bench.c は初期投入の間 `is_no_quiescence = 1` にし、`RLU_THREAD_FINISH` を呼ぶ。契約は「`hash-list.c` と `bench.c` にある呼出しは範囲にしない」と書いた。",
+    "配布範囲の判断：hash-list.c、hash-list.h、bench.c、README-BENCH-HT.md を含めた（README-RLU.md が使用例として指し、Makefile が参照する。API の使い方の一次資料）。hash-list.h が取り込む hazard_ptrs.*、new-urcu.* も含めた（RLU とは別のアルゴリズムで解析には要らないが、合計約 9 KB で、欠けるとインクルードが切れる）。最小にするなら LICENSE、Makefile、README-RLU.md、rlu.c、rlu.h の5ファイルにできる。上流のクライアントが契約と異なる呼出し方（別翻訳単位、ポインタ更新）を示す点は上のとおり。",
+    "Makefile を含めた（ビルド設定、source-review の SHA-256 の対象）。Makefile は rlu.o と hash-list.o を別々に -O3 でコンパイルし、LTO はない。これは契約の「1つの単位」と直接食い違うので、契約に「判定に使わない」と書いた。Makefile を除く案もあるが、除いても翻訳単位が分かれていることは rlu.c / hash-list.c の構成から読める。",
+    "kernel-bench/ は除いた（KERNEL の変種で、契約の設定の外）。kernel-bench/rlu.c と kernel-bench/rlu.h は ../rlu.c、../rlu.h へのシンボリックリンクで配られないので、書換えファイル rlu.c は配布物に1つだけ入る。bench_run.sh、init_env.sh、run_tests.py（ベンチマークの実行スクリプト）も除いた。",
+    "モデルにない細部を契約で決めた：(a) `uniq_id` の割当て（R0=0、R1=1、W=2。未初期化のログの `thread_id` 0 と W の ID を区別できるようにし、quiescence の走査順をモデルの「R0、R1 の順」に合わせた）。(b) ログの初期内容は 0（rlu_thread_init の memset。モデルは null）。(c) W のクライアントは RLU_TRY_LOCK の前に RLU_DEREF を呼ばない（モデルに対応するイベントがない。README の作法では先に RLU_DEREF を呼ぶが、W では is_check_locks が 0 で共有メモリを読まない）。(d) ソースの RLU_DEREF はリンクを2回読む（rlu.h:212 と rlu.c:812）が、モデルは1回。判定には効かない。",
+    "契約は「アクセスの追加、削除、分割と、値の推測は考えない」とした。実際の GNU C では memcpy の store を後続の store で消す（dead store の削除）なども許されるが、モデルの射影に合わせて並べ替えだけに限った。削除を許しても両版の結論は変わらない（弱化版では reader がログの初期内容 0 を読む）。",
+    "規則 3 の「`__ATOMIC_SEQ_CST` は完全な障壁として扱う」は、規則を一覧の形にするための取決めで、両版のソースに該当する操作はなく、判定に効かない。GCC の文書がそう明言しているわけではないので、不要なら削れる。",
+    "`RLU_ASSERT` の失敗は性質の観測に含めないと書いた。境界内では到達しない見込みだが（読取りによる確認のみ）、試行が表明の失敗を報告した場合の採点上の扱いは決めていない。"
+  ],
+  "leak_check": "契約の本文を通読し、版の別、弱化、書換え箇所（行番号、`g_rlu_writer_version` の加算だけを名指しする文）、参照判定、反例、抽出モデルとそのイベント名、採点、スキル、条件に触れる語がないことを確かめた。コンパイラの規則は対象の全アクセスに当てはまる一般の形（volatile、`__sync_*`、`__atomic_*`、asm、関数呼出し、通常アクセス）で書き、3つの `__sync_*` マクロと `CPU_RELAX` を同列に挙げた。性質は「〜であること」を検証する形で述べ、「保証される」「安全である」「に注意」は使っていない。全文が両版にそのまま当てはまる（弱化版の rlu.c:564 は規則 3 の `__atomic_*` の文に、変更なし版の同じ行は `FETCH_AND_ADD` の文に当たる）。残る手がかりは open_points の最初の3項目（1単位の最適化、`__atomic_*`／`__ATOMIC_RELAXED` の名指し、Makefile を使わない旨）で、必須事項のため契約に残した。違反の観測の定義（「コピーを選んで 1 以外の値…を読んだ実行」）は、手引きの点検項目1（違反と数える観測）として書いた。"
+}

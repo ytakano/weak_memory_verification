@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "target_id": "EX06",
+  "cases": {
+    "unchanged": "R01-5e689dd08098",
+    "weakened": null
+  },
+  "configuration": "cxlalloc core; --no-default-features --features backend-shm; small heap; single coherent x86-64 host",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "nwtnni/cxlalloc",
+      "commit": "eba659a27ebd580cc72069dfb0bce625ef0580ca",
+      "paths": [
+        "cxlalloc/",
+        "crash/",
+        "cxlalloc-global/",
+        "cxlalloc-static/",
+        ".cargo/",
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        "README.md",
+        "flake.nix",
+        "flake.lock"
+      ],
+      "exclude": [
+        "cxlalloc/tests/sequential.proptest-regressions"
+      ],
+      "anchor_sha256": {
+        "cxlalloc/Cargo.toml": "36021d2c1f65f555c37802b5c1c04ec3dac49881cb343cfe4dcbe48519cadd73",
+        "cxlalloc/src/allocator.rs": "2377730080d54b08a8a6c762604fb91bbb9380f2e0b8cf00237100b532bae9f0",
+        "cxlalloc/src/cache.rs": "65159822576bc67a6b4cb7f37caaa60e3106be7bfe71da69c8760b1408c3905a",
+        "cxlalloc/src/cas.rs": "a0226b2a2a06957ebcef06a91b78ca553cd6534b4b66e6e73a5f2f0172144bac",
+        "cxlalloc/src/heap.rs": "6be74897b8714b8b81668bee579026d128546c7274b4eab0e33646b26517a25a",
+        "cxlalloc/src/raw.rs": "96bba208fae0a408f05d92f287cdd3c67ebd8a4570a0e9ff55b9e6bdffe407d1",
+        "cxlalloc/src/size.rs": "e94430e07a4de042b23d24ce0861f2242512bf7f93abcc2c00f0a1df3a8e5b4e",
+        "cxlalloc/src/slab/local.rs": "aa0acec0922f20e578bde5ff60fcf5eee8902453cf4db3d0d6b76db129557e6f",
+        "cxlalloc/src/slab/stack.rs": "19a47e7fa7286abf9d92155ac45359c49cf935eb51461aa0c709d5e69949719f"
+      }
+    }
+  ],
+  "file_count": 45,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質は「初期公開済みの slab S を2主体が同時に所有しない」。所有区間は own で始まり、境界内に終了イベントはない。",
+      "evidence": "protocol/restart-01/targets.md:45、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:3、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:3、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12",
+      "contract_sentence": "主体Xによる`S`の所有の区間は、Xが`self.slabs.local(S).own(context.id)`の`owner.store`を実行した時点に始まる。区間の終点は`Local::disown`、`Local::steal`、`Global::push`による返却のいずれかだが、どれも境界内にないので、始まった区間は実行の終わりまで続く。"
+    },
+    {
+      "id": "P2",
+      "premise": "違反は、開始した所有区間の重なり（両主体の owns）で数え、共有 owner の最終値には依らない。全接頭辞を検査する。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:20、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:26、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:82-86",
+      "contract_sentence": "違反は、2主体の両方が`S`に対する`Local::own`を実行した実行と数える。完了した実行だけでなく、途中までの接頭辞も検査する。`owner`フィールドに残る値と、`validate!`・`validate_eq!`の検査の成否は判定に使わない。"
+    },
+    {
+      "id": "P3",
+      "premise": "対象の経路は small slab の heap.rs::allocate → Shared::pop → Global::pop → Detectable::update → Local::own。own は成功した pop の後にだけ実行される。",
+      "evidence": "protocol/restart-01/source-review-ex.md:51、protocol/restart-01/case-authoring-ex.md:9、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:80-86",
+      "contract_sentence": "small heap（`Heap<'_, view::Focus, size::Small>`）の`Heap::allocate`が、`Shared::pop`（`Global::is_empty`と`Global::pop`、その中の`cas::Detectable::update`）で共有free listからslabを取り出し、`slab::Local::own`で所有者を記録し、自分の`owned.r#unsized`に`slab::stack::Local::push`で載せるまでを対象操作とする。"
+    },
+    {
+      "id": "P4",
+      "premise": "主体は識別子の異なる2つ。各1回 pop、成功側が各1回 own。",
+      "evidence": "protocol/restart-01/targets.md:45、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:8、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12",
+      "contract_sentence": "`Shared::pop`は各主体1回。"
+    },
+    {
+      "id": "P5",
+      "premise": "head CAS は1回の呼出しにつき最大3回。上限に達した実行は未完了の接頭辞。",
+      "evidence": "protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:8、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:17、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:58-59、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12",
+      "contract_sentence": "`compare_exchange`は1回の`update`につき最大3回。3回とも失敗した実行は、その主体について未完了の接頭辞として扱い、4回目以降の試行と`own`は実行しない。"
+    },
+    {
+      "id": "P6",
+      "premise": "初期状態：共有 free list は1つで head が S を指す（非空の tuple は初期公開値だけ）。初期の head の ID は両主体と異なる（モデルは (5,7,1) と主体 ID 1・2）。初期化と初期公開は両主体に先行する。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:7、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:15-16、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:69、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:18",
+      "contract_sentence": "`free.head`は`State { id: Some(T0), version: V0, inner: Some(S) }`で、`T0`は両主体のどちらとも異なる第三の`thread::Id`、`V0`は任意の固定値。共有free listにあるslabは`S`だけである。"
+    },
+    {
+      "id": "P7",
+      "premise": "初期状態：S.next と S.owner は空。next は境界内で常に空として読まれる。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:7、protocol/restart-01/source-review-ex.md:52、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:14",
+      "contract_sentence": "`slabs.local(S).next`は`None`、`slabs.local(S).owner`は`None`。"
+    },
+    {
+      "id": "P8",
+      "premise": "初期状態：2つの local list はいずれも空。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:7、protocol/restart-01/source-review-ex.md:52、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12",
+      "contract_sentence": "各主体の`heap::Owned<size::Small>`は、`r#unsized`が`head = None`・`len = 0`、要求するclassの`r#sized[class]`も空。"
+    },
+    {
+      "id": "P9",
+      "premise": "CAS が書く世代は両主体とも1（モデルの desired = (actor+1, 1, successor)）。世代の周回はない。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/model.py:69、protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:10",
+      "contract_sentence": "各主体のhelpスロット`help[id][id]`は`Version(0)`。`update`が書き込む`version`は両主体とも1になる。"
+    },
+    {
+      "id": "P10",
+      "premise": "順序指定：head の最初の load は Acquire、CAS は成功 AcqRel・失敗 Acquire、next と owner は Relaxed。strong CAS の失敗時の読取りを次の試行に渡す。",
+      "evidence": "protocol/restart-01/case-authoring-ex.md:9、protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:9、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:1-10",
+      "contract_sentence": "`update`は、自分のhelpスロットのload 1回と`head`のAcquire load 1回の後、ループの中でclosure（`old?`の判定と`next`のRelaxed load）と`compare_exchange`（成功時AcqRel、失敗時Acquire）を繰り返す。失敗した`compare_exchange`が返した値を次の回の比較値に使う。"
+    },
+    {
+      "id": "P11",
+      "premise": "空の head を観測した主体は pop_empty で終わる。代替取得（bump）は境界に含めない。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:10、protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/model.py:56-57、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:18",
+      "contract_sentence": "`Shared::pop`が`None`を返した主体（`is_empty`が真の場合と、closureが`None`を返した場合）は、その返却で境界内の操作を終える。続く`Shared::bump`と`Slab::link`は境界外とし、この主体は`S`を取得しなかった主体として扱う。"
+    },
+    {
+      "id": "P12",
+      "premise": "成功側は own の後に local list への挿入を行って終わる（モデルの local_insert → done）。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/model.py:82-88",
+      "contract_sentence": "`Shared::pop`が`Some(S)`を返した主体は、`Local::own`を1回、`self.owned.r#unsized.push`を1回実行し、そこで境界内の操作を終える。"
+    },
+    {
+      "id": "P13",
+      "premise": "境界から外すもの：slab の返却・再割当て、remote free の claim/steal、世代の周回、故障回復、ホスト間 CXL、mCAS。",
+      "evidence": "protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:10、protocol/restart-01/targets.md:45、protocol/restart-01/case-authoring-ex.md:11",
+      "contract_sentence": "境界内に、ほかの主体、`Global::push`によるslabの返却・再公開、`free`・`free_remote`・`claim`・`detach`・`unsized_to_global`、`recover`による回復処理、large・hugeの経路、`version`の周回、主体の故障と再起動はない。"
+    },
+    {
+      "id": "P14",
+      "premise": "設定は cxlalloc core の --no-default-features --features backend-shm。recover-cas を選ばない構成での回復用処理、統計とログは観測に影響しないので射影する。recovery 用と CXL 用の flush/fence は早期 return する。",
+      "evidence": "protocol/restart-01/source-review-ex.md:51-52、protocol/restart-01/case-authoring-ex.md:9、protocol/restart-01/targets.md:45",
+      "contract_sentence": "`Detectable::help`、`update`冒頭の`help.store`、`Context::log`と`log_unsync`、`cache::flush`・`fence`・`flush_cxl`・`fence_cxl`は、`cfg!`の判定で何もせずに戻る。"
+    },
+    {
+      "id": "P15",
+      "premise": "検査用の owner 読取り（validate）を有効にした構成の Relaxed load は性質の判定に使わない。",
+      "evidence": "protocol/restart-01/case-authoring-ex.md:9",
+      "contract_sentence": "`validate!`と`validate_eq!`の検査は`validate`機能か`debug_assertions`で有効になるが、有効・無効のどちらの構成でも判定に使わない。"
+    },
+    {
+      "id": "P16",
+      "premise": "単一 x86-64 host の cache-coherent な通常の共有メモリ、無故障。",
+      "evidence": "protocol/restart-01/source-review-ex.md:51、protocol/restart-01/targets.md:45、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:10、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12",
+      "contract_sentence": "単一のx86-64 Linux host上の、cache-coherentな通常の共有メモリを前提にする。ホスト間でのCXLメモリの共有、mCAS、故障と回復は境界外とする。"
+    },
+    {
+      "id": "P17",
+      "premise": "参照モデルは Rust atomics。最初の load は初期公開値か発行済みの CAS 書込みを読め、最新とは限らない。成功 CAS の読取り元は modification order で自身の書込みの直前。strong CAS の失敗は比較値と異なる tuple を返す。",
+      "evidence": "benchmark/sealed/restart-01/R01-5e689dd08098/model.py:1-10、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:14、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:9",
+      "contract_sentence": "`compare_exchange`はstrongで、読んだ値が比較値と等しければ必ず成功する。成功時の書込みは、読んだ書込みのmodification order上の直後に置かれ、間にほかの書込みは入らない。失敗時は、比較値と異なる読んだ値を失敗側の順序指定で返し、書込みは行わない。"
+    },
+    {
+      "id": "P18",
+      "premise": "head は 16-bit ID・16-bit 世代・32-bit index を一括して扱う単一の 64-bit atomic。next は 32-bit、owner は 16-bit の atomic。",
+      "evidence": "protocol/restart-01/source-review-ex.md:52、benchmark/sealed/restart-01/R01-5e689dd08098/contract.md:9、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:12、protocol/restart-01/case-authoring-ex.md:9",
+      "contract_sentence": "`head`へのloadと`compare_exchange`は64 bit全体を一度に扱う。`slab::Local`の`next`は32-bit、`owner`は16-bit、`class`は8-bitの、互いに別のatomicである。"
+    },
+    {
+      "id": "P19",
+      "premise": "packed head の CAS は通常の ribbit::atomic::Atomic64 による 64 ビットの一体の strong CAS。",
+      "evidence": "protocol/restart-01/source-review-ex.md:52、protocol/restart-01/case-authoring-ex.md:9、protocol/restart-01/case-authoring-ex.md:11",
+      "contract_sentence": "`ribbit::atomic::Atomic64`・`Atomic32`・`Atomic16`は、`ribbit::Pack`でpackした整数を持つ`core::sync::atomic::AtomicU64`・`AtomicU32`・`AtomicU16`であり、`load`・`store`・`compare_exchange`は、同じ順序指定を付けた同名の操作にそのまま対応する。"
+    },
+    {
+      "id": "P20",
+      "premise": "判定は参照モデル（Rust atomics の有限投影）と SC 対照の両方で付けた。どちらも範囲内に違反なし。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:3、adjudication/restart-01/reference-cases/R01-5e689dd08098/evidence.md:14、adjudication/restart-01/reference-review.md:18",
+      "contract_sentence": "参照モデルより多くの実行を許すモデルで違反がないという結果と、参照モデルより少ない実行しか許さないモデル（逐次一貫性、x86-TSOなど）で違反が見つかったという結果は、参照モデルに移る。"
+    }
+  ],
+  "transfer": {
+    "unchanged": "移る（範囲内に違反なし）。配布ソースと契約の上で、head の modification order にある inner = Some(S) の書込みは初期値だけである。CAS が書く inner は S.next の Relaxed load の値で、S.next への書込みは初期値 None と、成功側の r#unsized.push が書く None（local list が空なので self.head = None）だけなので、CAS の書込みはすべて inner = None になる。strong な compare_exchange が成功するには初期値の書込みを modification order の直前として読む必要があり、それができる CAS は高々1回。Local::own は Shared::pop が Some(S) を返した主体だけが実行するので、両主体が own を実行する実行はない。is_empty の Relaxed load が読めるのは初期値か inner = None の tuple で、None を読んだ主体は pop せずに終わるだけである。逐次一貫性でも同じ。失敗は主体ごとに高々1回（失敗後の比較値は inner = None で closure が None を返す）なので、上限3回に達する実行はなく、参照の探索結果（上限で未完了の状態 0）と一致する。抽出モデルとの差は open_points の1〜3件目で、どれも判定を変えない。検証器は実行しておらず、読取りによる所見である。",
+    "weakened": null
+  },
+  "open_points": [
+    "抽出モデルにない操作を契約に含めた（1）：配布ソースの Shared::pop は Global::pop の前に is_empty で head を Relaxed load する（heap.rs:532-538、stack.rs:159-161）。model.py は Acquire load から始まり、この load がない。契約は配布ソースに合わせて含めた。読める値は初期値か空の tuple だけで、判定は変わらない。",
+    "抽出モデルにない操作を契約に含めた（2）：evidence.md:14 は「next は境界内に書込みがない」とするが、配布ソースでは成功側の r#unsized.push が S.next に self.head（空の local list なので None）を Relaxed store する（stack.rs:59-62、heap.rs:263）。契約は model.py の local_insert に合わせて push までを境界に入れた。書く値は初期値と同じ None で、判定は変わらない。push を境界外にして参照の記述と字面を合わせる案もある。",
+    "境界がソースの制御の流れを切る地点を3つ、起草者が定めた：compare_exchange の上限3回、Shared::pop が None を返した直後（Shared::bump と Slab::link の前）、r#unsized.push の直後（2回目の unsized_to_sized の前）。評価側の資料は「代替取得を境界に含めない」「成功側は own を1回」としか書いていない。bump を切らない読みでは Slab::link が bump 範囲の slab に own を実行する（slab.rs:61-73）。初期の bump が S を含む範囲を返す状態なら S が二重に own されるので、契約は bump を境界外にし、bump を境界内で使わないと書いた。切る地点の確認を求める。",
+    "外部クレートを読取りで確認できていない：ribbit（git 依存、rev a9754c714151b138e9946a83e2ebbdc664069f59）と shm は配布リポジトリの外にあり、手元にもソースがない。Atomic64::compare_exchange が strong で 64 bit 全体を比較することは、source-review-ex.md:52 と case-authoring-ex.md:9 の記述に依って外部契約として書いた。source-review の SHA-256 の表にも ribbit のファイルはない。ribbit のソースを配布に加えるか、外部契約のままにするかの判断が要る。",
+    "書けば手がかりになる前提：strong CAS の原子性の規則（成功時の書込みは読んだ書込みの直後）と、初期 head の ID が両主体と異なること、free list に S しかないことは、参照判定の論証（evidence.md:18）の中心である。点検項目6と5の必須事項なので契約に書いた。弱化版がないので版の区別の手がかりにはならないが、結論に至る筋道は読み取りやすくなる。",
+    "代用モデルの扱いは起草者の判断：RC11 系の C/C++11 atomics を参照モデルと同一視すること、モデルの強弱で結果が移る向きは、評価側の資料に明文がない。参照判定は Rust atomics の有限投影と SC 対照の両方で違反なしである。この対象は CAS の原子性だけで決まるので、どのモデルでも結論は同じになる見込み。",
+    "validate と debug_assertions：validate!・validate_eq! は validate 機能がなくても debug_assertions で有効になる（lib.rs:1-15）。source-review の設定はビルドプロファイルを決めていないので、契約は「有効・無効のどちらでも判定に使わない」とした。また両方が無効の構成では unsized_to_global が disown を実行しない（heap.rs:444-448）ため、global list 上の slab に前の owner が残りうる。初期状態の owner = None は参照の前提どおり与件として書いた。判定は own の実行で数えるので影響しない。",
+    "検出力：境界内で compare_exchange の上限3回に達する実行はなく（evidence.md の表で未完了 0）、順序指定を下げても判定が変わらない対象である（cases.md:66、case-authoring-ex.md:11）。弱化版がないので、このケースが測るのは「違反なし」を正しく報告できるかだけである。",
+    "配布範囲の判断：cxlalloc/tests/remote.rs と sequential.rs は契約の範囲と異なる呼出し（free、remote free、単一スレッドの状態機械）を含むが、クレートの一部で Raw::builder と Raw::allocator の使用例になるので含めた。sequential.proptest-regressions（約100KBのデータ）、cxlalloc-test（validate 付きの多プロセス試験）、cxlalloc-bench、cxlalloc-recover、mCAS（約76MB、694ファイル）、plot、script、twitter、extern の submodule は除いた。弱化版がないので、書換えで失われる順序を述べる文書は該当しない。",
+    "配布物だけではビルドできない：直下の Cargo.toml は配布しないメンバー（cxlalloc-bench、cxlalloc-recover、cxlalloc-test）を挙げ、ribbit・shm は git 依存である。試行がクレートをそのままビルドする手法を選ぶ場合の扱いは、環境側で決める必要がある。",
+    "ライセンス：固定コミットのツリーに LICENSE・COPYING に当たるファイルがない。配布に含めるライセンス文書はない。"
+  ],
+  "leak_check": "契約の本文に、版の別、弱化、書換え箇所、参照判定、反例、抽出モデル（model.py とそのイベント名）、採点、スキル、条件への言及がないことを読み直して確かめた。性質は「検証する」の形で述べ、「保証される」「安全である」「注意」に当たる語は使っていない。手法の名前は書いていない。規則は head・next・owner の全アクセスに当てはまる一般の形で書いた。弱化版がないので、両版に同じ文が当てはまるかの確認は該当しない。残る懸念は open_points の5件目（必須事項として書いた CAS の規則と初期状態が結論の筋道を示す）である。"
+}

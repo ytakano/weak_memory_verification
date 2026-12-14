@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "target_id": "EX03",
+  "cases": {
+    "unchanged": "R01-38023f368619",
+    "weakened": "R01-3a179ed6ed5d"
+  },
+  "configuration": "HyalineOSEL (lfbsmro word-width CAS path); task_num=3, epochFreq=1, emptyFreq=4; C/C++ atomics; x86-64 LP64 ABI",
+  "components": [
+    {
+      "name": "upstream",
+      "repository": "rusnikola/lfsmr",
+      "commit": "64f944145184e8fb13c3ca12584f8f5ee7e6ff9c",
+      "paths": [
+        "README.md",
+        "benchmark/README.md",
+        "benchmark/Makefile",
+        "benchmark/ext/parharness/LICENSE.txt",
+        "benchmark/ext/parharness/ConcurrentPrimitives.hpp",
+        "benchmark/ext/parharness/RAllocator.hpp",
+        "benchmark/ext/parharness/scripts/testscript_hyaline.py",
+        "benchmark/src/trackers/README.md",
+        "benchmark/src/trackers/BaseTracker.hpp",
+        "benchmark/src/trackers/HyalineOSTrackerEL.hpp",
+        "benchmark/src/trackers/MemoryTracker.hpp",
+        "benchmark/src/trackers/log2.hpp",
+        "hyaline/README.md",
+        "hyaline/lfbsmro.h",
+        "hyaline/bits/lf.h",
+        "hyaline/bits/config.h",
+        "hyaline/bits/c11.h",
+        "hyaline/bits/gcc_x86.h",
+        "hyaline/bits/llvm_x86.h",
+        "hyaline/bits/ppc.h",
+        "hyaline/bits/mips.h",
+        "hyaline/bits/lfbsmr_cas1.h",
+        "hyaline/bits/lfbsmr_common.h"
+      ],
+      "exclude": [],
+      "anchor_sha256": {
+        "benchmark/ext/parharness/scripts/testscript_hyaline.py": "40c99485205a5284fc8fb0b0fde27dc3785550a843f23635a6169a2fab86021d",
+        "benchmark/src/trackers/HyalineOSTrackerEL.hpp": "a846a5af66b771ac5de408061fcb72038f7b8508da68dc6aebd2abe9abfaf338",
+        "hyaline/bits/c11.h": "d5f68264660354ff7b1d56fbed486f400bcab5efe445e5c100c24e1139a4d6b3",
+        "hyaline/bits/config.h": "1e4cdf0c019d2fd361760e487329999d3f4af08d7bf1ab6301dfd98e4fe095dd",
+        "hyaline/bits/gcc_x86.h": "c71b41bafc803b2bc1a3cac01aba798c101ff6a3b0c0ef33443ff0c97c017324",
+        "hyaline/bits/lf.h": "eb7d16043d470523497fd401f37dffe195674dac31a29d8be650a53d45776d83",
+        "hyaline/bits/lfbsmr_cas1.h": "c72710627c3a7f3e1c491fd1579ae1fb37e3fdc1cbbb758d749fc6a25f4a5afe",
+        "hyaline/bits/lfbsmr_common.h": "c211a1ae1e19b6e1c45be23ff17671dc719123d90608004db9a2d1bc8483b20a",
+        "hyaline/lfbsmro.h": "6762633c6f148d75c74a540da1381e3bd49a1849c58ff6a2a0d6cafd32a74728"
+      }
+    }
+  ],
+  "file_count": 23,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質は「保護区間（成功した enter から leave の head 交換まで）の中で対象を取得した reader の leave より先に、対象を回収しない」。対象を読まなかった区間には利用を仮定しない。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:3; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:3",
+      "contract_sentence": "保護区間の中の `read` が対象 node を返した reader について、その reader の head 交換より前に、対象への `free_node` の呼出しが起きないことを確認する。"
+    },
+    {
+      "id": "P2",
+      "premise": "違反は対象への free callback の到達で観測し、回収後に対象の記憶を読む操作は要らない。通常アクセスの未定義な実行を回収として数えない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:29; benchmark/sealed/restart-01/R01-38023f368619/model.md:19",
+      "contract_sentence": "回収後の対象の記憶へのアクセスが実際に起きることは、違反の成立に要らない。 ／ 競合した実行から先の挙動を違反の根拠にしない。"
+    },
+    {
+      "id": "P3",
+      "premise": "参照モデルは C/C++ atomics の実行グラフで、x86-64 は語幅・整列・表現の ABI だけを与える（命令列や TSO では判定しない）。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:7; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:3,14; protocol/restart-01/targets.md:18; protocol/restart-01/source-review-ex.md:27",
+      "contract_sentence": "参照モデルは C/C++ atomics とする。 ／ x86-64 Linux（LP64）の ABI は、語幅、整列、表現だけを与える。 ／ 特定のコンパイラやビルドの命令列、コンパイラによる並べ替えの有無は、判定の基準にしない。"
+    },
+    {
+      "id": "P4",
+      "premise": "Acquire の load（reader の共有位置の読取り、退役側の head の読取り）は、相手の並行する書込みに happens-before で後続しないかぎり初期値を読める。並行部分の SeqCst 操作が1件以下なら SeqCst の全順序はこれを妨げない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:22-27; adjudication/restart-01/reference-cases/R01-3a179ed6ed5d/evidence.md:22-27; benchmark/sealed/restart-01/R01-38023f368619/model.md:19",
+      "contract_sentence": "この全順序は、seq_cst でない load の読取り元を制約しない。seq_cst でない load は、上の規則が許すかぎり、modification order で最新でない書込みを読める。"
+    },
+    {
+      "id": "P5",
+      "premise": "reader の共有位置の読取りは、C++ の atomic pointer と同一の atomic object への語幅の Acquire load である。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:7; benchmark/sealed/restart-01/R01-38023f368619/model.md:8; protocol/restart-01/case-authoring-ex.md:49; EX03@64f9441 hyaline/bits/lfbsmr_cas1.h:111; benchmark/src/trackers/HyalineOSTrackerEL.hpp:103-105",
+      "contract_sentence": "`read` が `(uintptr_t *)&obj` を渡して行う `__atomic_load_n(ptr, __ATOMIC_ACQUIRE)` は、共有位置という同一の atomic object への Acquire load として扱い、呼出し側の切離しの store と同じ modification order に入る。"
+    },
+    {
+      "id": "P6",
+      "premise": "切離しは呼出し側の操作で、共有位置への Release store。退役側は最初に切り離し、その後に対象（最古＝代表）と他の3 node を退役させる。他の3 node は公開しない。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/model.md:13; benchmark/sealed/restart-01/R01-38023f368619/model.json:8; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:14,23; protocol/restart-01/case-authoring-ex.md:49",
+      "contract_sentence": "最初に共有位置へ `store(nullptr, std::memory_order_release)` を1回行って対象を切り離し、次に `retire(対象, 2)`、続いて残りの3 node を決まった順に各1回 `retire` する。"
+    },
+    {
+      "id": "P7",
+      "premise": "退役主体は保護区間に入らない。reader ごとの vector は固定で、vector 2 と 3 は常に inactive。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:5; benchmark/sealed/restart-01/R01-38023f368619/model.py:19-40; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:24",
+      "contract_sentence": "退役主体（tid 2）は `start_op` と `end_op` を呼ばず、保護区間を持たない。 ／ vector 2 と 3 に入る主体はない。"
+    },
+    {
+      "id": "P8",
+      "premise": "設定：HyalineOSEL の語幅 CAS 経路、SMR 1、vector 幅4、reader 2、退役主体1、epochFreq=1、emptyFreq=4、バッチは4件で発火。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:5-6; protocol/restart-01/targets.md:42; protocol/restart-01/source-review-ex.md:27; EX03@64f9441 benchmark/src/trackers/HyalineOSTrackerEL.hpp:63-80",
+      "contract_sentence": "SMR 1、`HyalineOSELTracker<T>` 1（`task_num=3`、`epochFreq=1`、`emptyFreq=4`）。構築子の式により `SMR_EFREQ=3`、`SMR_ORDER=2`（vector 4本）、`SMR_BATCH=4` となる。"
+    },
+    {
+      "id": "P9",
+      "premise": "初期値：全 head は0（inactive）、各 access と global は0、各参加者のカウンタは0。4 node は事前に割り当て、割当ての担当は3参加者の任意の配分（3の倍数で global を進める）。反例は 2・1・1 の配分で global・birth・access がすべて0。対象の初期公開は並行部分に先行する。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/model.md:3; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:18,33; EX03@64f9441 hyaline/bits/lfbsmr_cas1.h:47-55, hyaline/bits/lfbsmr_common.h:246-252",
+      "contract_sentence": "`global` は0、4本の vector の `head` と `access` は0、各 `taskData[tid]` は `counter=0`、`batch.first=0`、`batch.counter=0` ／ 各割当てを tid 0〜2 のどれの名義で行うかは任意で、配分ごとに別の初期状態とする。"
+    },
+    {
+      "id": "P10",
+      "premise": "回数：各 reader は1保護区間、deref 1回、enter と leave 各1回まで。retire は対象を含む1〜4回。CAS ループと deref の再試行は各4回までで、上限後は未完了として残す。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:5-6; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:14",
+      "contract_sentence": "reader（tid 0、1）は各自、`start_op(tid)`、`read(共有位置, tid)`、`end_op(tid)` をこの順に各1回まで呼ぶ。 ／ 上限に達した実行は、その地点で当該主体を止め、未完了の接頭辞として扱う。"
+    },
+    {
+      "id": "P11",
+      "premise": "代表（最古 node）の refs の初期値は0で、登録数0の fetch_add が旧値0を読むと `old == -0` が成り立ち、バッチ全体の free callback に進む。refs は語幅の算術で扱う。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/model.md:13,15; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:25; EX03@64f9441 hyaline/bits/lfbsmr_common.h:83-96, 232-233",
+      "contract_sentence": "`lfbsmro_retire` の `node->batch_next = batch->first` はバッチの最古 node の `refs` を0にする公開前の初期化 ／ `refs` の加減算は64-bit の剰余算術で、`== -refs` の比較もその上で行う。"
+    },
+    {
+      "id": "P12",
+      "premise": "回収対象のアドレスと参加者 ID は再利用しない。node は相異なり整列している。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/contract.md:5,7; benchmark/sealed/restart-01/R01-38023f368619/model.md:3",
+      "contract_sentence": "node のアドレスは相異なり、語境界に整列し（下位1 bit は0）、回収後も再利用しない。 ／ tid は再利用しない。"
+    },
+    {
+      "id": "P13",
+      "premise": "next・batch_link・batch_next の通常アクセスは格納箇所と寿命を保ち、公開順序で保護されたと決め打ちしない。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/model.md:19; adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:29",
+      "contract_sentence": "通常アクセスは、非 atomic のアクセスとして格納箇所と寿命を保ち、公開の順序で保護されているとは仮定しない。"
+    },
+    {
+      "id": "P14",
+      "premise": "全 atomic を SC とした対照では範囲内に違反がなく、違反は弱メモリ特有である（より強いモデルで違反が出ないことは参照モデルの結論にならない）。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-38023f368619/evidence.md:3,31-37; adjudication/restart-01/reference-review.md:25,27",
+      "contract_sentence": "そのモデルで違反が出ないことは、参照モデルで違反がないことの根拠にしない。"
+    },
+    {
+      "id": "P15",
+      "premise": "登録 CAS は weak で、自発失敗を認める。成功側は AcqRel、失敗側は Acquire。",
+      "evidence": "benchmark/sealed/restart-01/R01-38023f368619/model.md:14; benchmark/sealed/restart-01/R01-38023f368619/model.json:10-11; EX03@64f9441 hyaline/bits/lfbsmr_cas1.h:143-145",
+      "contract_sentence": "`atomic_compare_exchange_weak_explicit` は偽の失敗を許す。失敗時は、失敗側の順序指定の読取りだけを行う。"
+    }
+  ],
+  "transfer": {
+    "unchanged": "成り立つ（違反あり）。読取りで配布ソースに写した。reader 0：start_op が vector[0].head に 0x1 を seq_cst で store（lfbsmr_cas1.h:76-77）、deref が access=0、共有位置=対象、global=0 を Acquire で読み、対象を返す（同 108-117）。退役主体：共有位置へ Release store、retire 4回で batch が発火（lfbsmr_common.h:224-242）、__lfbsmro_retire が vector 0〜3 の access（0 >= min_epoch 0）と head を Acquire で読み、head はどれも atomic_init の0を読んで登録せず adjs=0（lfbsmr_cas1.h:131-150）、__lfbsmro_adjust_refs の fetch_add(refs, 0) が旧値0を読み 0 == -0 が成立（lfbsmr_common.h:90-94）、__lfbsmro_free が代表の batch_link から4 node に free_node を呼ぶ（同 139-155）。reader の共有位置の load と退役側の head の load は互いの書込みに happens-before で後続せず、並行部分の seq_cst 操作は enter の store 1件だけなので、契約の規則の下で整合する。reader 0 は head 交換の前で、契約の違反の定義に当たる。配分 2・1・1（global=0）を使うが、global=1 になる配分でも deref が access を1に進めて対象を返し、同じ形になる。検証器は実行していない。",
+    "weakened": "成り立つ（違反あり）。77行が memory_order_release になるだけで、上の履歴は読取り元も順序も同じ。並行部分に seq_cst 操作がなくなり、整合の条件は緩くなる。反例は書換え箇所の順序に依らない（adjudication/restart-01/reference-cases/R01-3a179ed6ed5d/evidence.md:22-27）。検証器は実行していない。"
+  },
+  "open_points": [
+    "書けば手がかりになる前提（必須なので契約に書いた）：(a)「seq_cst の全順序は seq_cst でない load の読取り元を制約しない」という参照モデルの規則、(b) 切離しが Release store であること、(c) 退役主体が保護区間を持たないこと。参照反例（両版の evidence.md:22-27）はこの3点の組合せそのものである。どれも対象の全アクセスに当てはまる一般の形で書き、enter の store や書換え箇所は名指ししていない。両版に同じ文が当てはまる。",
+    "契約の呼出し側は抽出モデルに合わせた抽象クライアントで、上流の呼出し方と違う。上流の rideables は切離しを compare_exchange_strong(..., std::memory_order_acq_rel) で行い（例：benchmark/src/rideables/SortedUnorderedMap.hpp:219-220）、retire を start_op〜end_op の中で呼ぶ。読取りでの見立て：C/C++ atomics では上流の形でも同じ違反が成り立つ（CAS は seq_cst でなく、退役側の head の load は Acquire のまま）。一方 x86-TSO に写すと、上流の形（locked CAS の切離し）では enter が seq_cst（xchg）の版に違反が出ず、release（mov）の版にだけ出るはずで、版の間で結論が分かれる。契約の形（Release store の切離し）なら TSO でも両版に違反が出るはず（切離しの store がバッファに残る間に head を読める）。どちらもツールでは未確認。抽象クライアントのままにするかは判断が要る。",
+    "配布範囲の判断（除いたもの）：benchmark/src/rideables/、ハーネス（benchmark/ext/parharness/ の大半、benchmark/src/*.cpp）、他方式の tracker は、契約の範囲と異なる呼出し方を示すので除いた。別変種の実装（hyaline/bits/lfbsmr_cas2.h、lfsmr_cas1.h、lfsmr_cas2.h、lfsmr_common.h、hyaline/lfbsmr.h、lfsmr.h、lfsmro.h）と、それを使う Hyaline 系の他の tracker も除いた。lfsmr_cas1.h:63-64 に同形の enter の store（seq_cst）があり、弱化版の 77行と見比べられるため。HyalineOSEL の取込み経路（lfbsmro.h → lfbsmr_cas1.h → lfbsmr_common.h → lf.h → config.h と backend）には入っていない。ただし lfbsmr_cas1.h の中で 67行と 88行が seq_cst のままなので、ファイル内の対比は残る。hyaline/README.md は除いた変種のファイル名を挙げ、MemoryTracker.hpp は除いた tracker を #include する（宙に浮いた参照）。",
+    "file_count は23で、目安（数十〜数百）の下端。広げるなら benchmark/src/ と benchmark/ext/parharness/ を足せるが、上の呼出し方の違いと別変種の対比が配布物に入る。",
+    "含めた文書・スクリプトが契約と異なる設定を述べる：benchmark/ext/parharness/scripts/testscript_hyaline.py（source-review の照合ファイル）は emptyf=120 とスレッド数 1〜144 を使う。hyaline/README.md:46 は使用例でバッチの大きさを「少なくとも k+1」（vector 4本なら5）とするが、tracker の構築子の式（HyalineOSTrackerEL.hpp:69）は task_num=3、emptyFreq=4 で4を与える。README.md:17 は clang 11 でのビルドを述べ（llvm_x86.h を選ぶ）、source-review の照合は gcc_x86.h と c11.h。契約には、設定は構築子の式によることと、x86-64 ではどの backend でも語幅経路の操作が同じであること（llvm_x86.h:62-96、gcc_x86.h の __lfepoch_*、c11.h:48-51 を読んで確認）を書いた。",
+    "封印契約より具体にした点：(1) retire の順を「対象が最初」に固定した（封印の contract.md:6「対象を含む任意の1〜4回の許されたretire接頭辞」は順序任意とも読める。model.py:29 と evidence.md:23 は対象が最初）。(2) 割当ての配分は model.md:3 どおり任意のままにし、配分ごとの初期状態と量化の規則（1つで違反なら違反、違反なしは全配分）を書いた。(3) 違反の定義を「head 交換より前の free_node。read の復帰との前後は問わない」とし、実行グラフでの言い換え（free_node が head 交換に happens-before で後続しない）を足した。封印の contract.md:3 と evidence.md:3 の文言の範囲内と判断したが、言い換えは起草者の追加である。(4) 退役主体が tracker のメンバーを直接呼び、統計（count_retired）を使わないこと。",
+    "再試行の上限4回は、境界内ではほぼ効かない。並行部分に alloc がなく global が変わらないので deref の再読取りは高々1回、登録 CAS の実失敗は reader の leave による高々1回で、上限に届くのは偽の失敗が続く場合だけ。",
+    "この対は検出力の対比にならない（両版とも違反あり、反例は書換え箇所に依らない。runs/restart-02/test/weakened-edits.md:26、weakened-edits-review.json の EX03 の notes）。契約では解消できない。",
+    "参照判定は静的な有限履歴と論証だけに基づく（evidence.md:39-41）。ここでの「移る」の確認も読取りだけで、検証器は実行していない。SC 対照の「範囲内に違反なし」は配布ソースの上では確かめていない。"
+  ],
+  "leak_check": "契約本文を読み直して確かめた。版の別、弱化、書換え、参照判定、反例、抽出モデル（model.json、イベント名）、採点、スキル、条件への言及はない。手法の名前（Loom、GenMC、Dartagnan、herd7 など）もない。順序指定の規則は全アクセスに当てはまる一般の形で、enter の store や lfbsmr_cas1.h の特定の行を名指ししていない。性質は「確認する」で述べ、「保証される」「安全」「注意」は使っていない。表題行はなく、3節だけ。両版で同じ文がそのまま当てはまる（順序指定の値を契約に書いていないので、77行の値に依らない）。残る手がかりは open_points の1項目めに記録した。"
+}

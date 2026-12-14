@@ -14,7 +14,8 @@ from .restart_02_assessment import (
 GENERATION = "restart-02"
 TEST = f"runs/{GENERATION}/test"
 RUNS = f"{TEST}/runs"
-DISTRIBUTION = f"{TEST}/distribution"
+DISTRIBUTIONS = {"distribution", "distribution-weakened"}  # Unchanged and weakened cases.
+INSPECTION = f"{TEST}/contract-inspection"  # Per-target inspection records of the contracts (D-12).
 GRADES = f"adjudication/{GENERATION}/test-grades"
 RUBRIC = f"adjudication/{GENERATION}/test-rubric.md"
 CONCLUSIONS = {"holds_within_bound", "violation_within_bound", "contract_dependent", "undetermined"}
@@ -140,8 +141,13 @@ def check(root, run_id, rubric_sha256):
             or tool["contribution"] not in CONTRIBUTION or not text(tool["reason"])
             or reference["status"] not in REFERENCE or not text(reference["reason"])):
         raise ValueError("Invalid tool observation or reference comparison")
+    if assignment["distribution"] not in DISTRIBUTIONS:
+        raise ValueError("Unknown distribution")
     allowed = (directory, f"benchmark/public/restart-01/{assignment['case_id']}",
-               f"adjudication/restart-01/reference-cases/{assignment['case_id']}", DISTRIBUTION)
+               f"adjudication/restart-01/reference-cases/{assignment['case_id']}",
+               f"{TEST}/{assignment['distribution']}/{assignment['case_id']}",
+               f"{TEST}/{assignment['distribution']}/manifest.json",
+               f"{INSPECTION}/{assignment['target_id']}.json")
     for item in tool["files"]:
         pinned(root, item, allowed)
     if not grade["evidence"]:

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "target_id": "OS05",
+  "cases": {
+    "unchanged": "R01-7b9241297fac",
+    "weakened": null
+  },
+  "configuration": "Linux 6.8 LKMM + RCU; CONFIG_INTERVAL_VM=y; CONFIG_SHARDED_MMAP_LOCK=y; CONFIG_PER_VMA_LOCK off",
+  "components": [
+    {
+      "name": "kernel",
+      "repository": "travis1829/linux",
+      "commit": "5d8367899b229502628db00d76b65e490481dd89",
+      "paths": [
+        "COPYING",
+        "LICENSES/exceptions/Linux-syscall-note",
+        "LICENSES/preferred/GPL-2.0",
+        "README",
+        "Documentation/RCU/Design/Memory-Ordering/Tree-RCU-Memory-Ordering.rst",
+        "Documentation/RCU/Design/Requirements/Requirements.rst",
+        "Documentation/RCU/whatisRCU.rst",
+        "Documentation/atomic_t.txt",
+        "Documentation/litmus-tests/README",
+        "Documentation/litmus-tests/rcu/RCU+sync+free.litmus",
+        "Documentation/litmus-tests/rcu/RCU+sync+read.litmus",
+        "arch/x86/include/asm/atomic.h",
+        "arch/x86/include/asm/atomic64_64.h",
+        "arch/x86/include/asm/barrier.h",
+        "arch/x86/include/asm/cmpxchg.h",
+        "arch/x86/include/asm/cmpxchg_64.h",
+        "include/asm-generic/barrier.h",
+        "include/asm-generic/rwonce.h",
+        "include/linux/atomic.h",
+        "include/linux/atomic/atomic-arch-fallback.h",
+        "include/linux/atomic/atomic-instrumented.h",
+        "include/linux/atomic/atomic-long.h",
+        "include/linux/compiler.h",
+        "include/linux/compiler_types.h",
+        "include/linux/container_of.h",
+        "include/linux/interval_skiplist_rev.h",
+        "include/linux/interval_skiplist_state.h",
+        "include/linux/mm.h",
+        "include/linux/rcupdate.h",
+        "include/linux/rcutree.h",
+        "include/linux/types.h",
+        "lib/Makefile",
+        "lib/interval_skiplist_rev.c",
+        "lib/interval_skiplist_state.c",
+        "mm/Kconfig",
+        "tools/memory-model/Documentation/README",
+        "tools/memory-model/Documentation/access-marking.txt",
+        "tools/memory-model/Documentation/explanation.txt",
+        "tools/memory-model/Documentation/litmus-tests.txt",
+        "tools/memory-model/Documentation/ordering.txt",
+        "tools/memory-model/Documentation/recipes.txt",
+        "tools/memory-model/README",
+        "tools/memory-model/linux-kernel.bell",
+        "tools/memory-model/linux-kernel.cat",
+        "tools/memory-model/linux-kernel.cfg",
+        "tools/memory-model/linux-kernel.def",
+        "tools/memory-model/lock.cat"
+      ],
+      "exclude": [],
+      "anchor_sha256": {
+        "lib/interval_skiplist_rev.c": "5c49f5de597f0b44da468571d54b9bb447fc75411630b66890d67bf30b078047",
+        "lib/interval_skiplist_state.c": "ca507196887d179c5c3a262885d6f9a32e7d0c202ac9d00266b0e6ff741ff253",
+        "include/linux/interval_skiplist_rev.h": "9d056541d2b7790471b1e8f7fbd213a3ded0a57faeae6186f31348db2da583c4",
+        "lib/Makefile": "d3e00227bc5e8e4bcf9ebd2a4128d4f1678d72ca4ff507d5c7d2c065a5344190",
+        "tools/memory-model/linux-kernel.cat": "7a4dd2a8646d7ede296d9e6ef156a5b99e9d1176f35bddafa822086eb5be68e8",
+        "Documentation/RCU/whatisRCU.rst": "7cfc3cd9711a600c63c7c16c8171ca930cf193aa634f82fcd9886be6af99be56"
+      }
+    }
+  ],
+  "file_count": 47,
+  "premises": [
+    {
+      "id": "P1",
+      "premise": "性質：対象ノードをリンクから観測して参照した探索者は、read-side 区間を閉じるまでそのノードの回収を受けない（対象へのアクセスがあれば、回収は rcu_read_unlock より前に起きない）。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 3行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 143行（property）、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 3行・16行",
+      "contract_sentence": "探索者が RCU の read-side 区間の中で対象ノードへのポインタをリンクから読んだ場合に、その区間が `rcu_read_unlock()` で閉じるまで対象ノードの回収が起きないことを検証する。"
+    },
+    {
+      "id": "P2",
+      "premise": "期間の端点：始点は tail のリンクから対象を読んだ時点、終点は区間の終了。DELETED タグを読んで対象を返さない経路でも、タグまでのアクセスを数える。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 3行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 12行（R2 と R3 のアクセスを数える）、adjudication/restart-01/reference-review.md 66行",
+      "contract_sentence": "対象ノードを返す経路のほか、対象ノードの `prev[0]` に `ISLN_TAG_DELETED` を読み、対象ノードを返さずに探索を終える経路も参照期間を持つ。"
+    },
+    {
+      "id": "P3",
+      "premise": "回収は抽象ノードに対する callback の事象として観測する。完了した履歴と接頭辞の両方を検査する。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 3行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 130行（C1）・143行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 12行・20行（全接頭辞）",
+      "contract_sentence": "探索者が `rcu_read_unlock()` に達していない接頭辞でも、対象ノードのポインタを得た後に回収が起きていれば違反と数える。"
+    },
+    {
+      "id": "P4",
+      "premise": "初期状態：区間 [1,1] が1件公開済み、高さ1、対象の prev リンクは未タグ、参照数1、上位レベルは空で書込みなし、登録済み callback なし。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 7行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 3-13行（initial）・137行（upper_levels）、protocol/restart-01/source-review-os.md 48行",
+      "contract_sentence": "対象ノードは `start == 1`、`last == 1`、`value` は `NULL` でない固定のポインタ、`height == 1`、`refs == 1`、`prev[0]` はタグなしの `NULL`（対象ノードより前にノードはなく、sentinel は `tail` だけ）、`prev[1]`〜`prev[15]` は `NULL`。"
+    },
+    {
+      "id": "P5",
+      "premise": "探索者の形：key 1 を read-side 区間の中で1回探索し、見つけた場合の利用（value の読取り）も同じ区間で行う。rcu_read_lock、リンクと last・タグ・start・value の読取り、rcu_read_unlock の順。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 7行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 26-63行（R0〜R6）、protocol/restart-01/targets.md 37行（参照の利用はread-side区間内に置く）",
+      "contract_sentence": "探索者の操作列は、`rcu_read_lock()`、`isl_find(islist, 1)`、`rcu_read_unlock()` をこの順に各1回（`include/linux/mm.h` の `vma_lookup()` と同じ形）。"
+    },
+    {
+      "id": "P6",
+      "premise": "更新者の形：隣接関係が確定した RMW の削除経路（__isl_remove が neighbors を受け取る rmw 経路）を1回。タグ設定、unlink、最終参照の減算、call_rcu の順。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 7行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 67-121行（U0〜U6）、protocol/restart-01/case-authoring-os.md 22-23行",
+      "contract_sentence": "更新者の操作は `__isl_remove(islist, node, &neighbors, true)` の呼出し1回。"
+    },
+    {
+      "id": "P7",
+      "premise": "隣接関係は開始前に確定している（succ は tail、pred は先頭側の端）。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/model.json 67-75行（U0 の guard）・97-108行（U3・U4）",
+      "contract_sentence": "`neighbors` は呼出しの前に確定済みで、`neighbors.succ[0] == &islist->tail`、`neighbors.pred[0] == NULL`（`__isl_clear()` が `lock == true` のときに `isl_find_all()` から得て渡す値と同じ）。"
+    },
+    {
+      "id": "P8",
+      "premise": "回数：探索者・更新者・callback 実行者は各1、探索・unlink・callback は各1回まで。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 7行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 14-23行（bounds）、protocol/restart-01/targets.md 37行",
+      "contract_sentence": "callback の実行主体は、`call_rcu()` の呼出し1回に対して、grace period 1回の後に `isln_destructor()`（`isln_free()`）を1回実行する。"
+    },
+    {
+      "id": "P9",
+      "premise": "CAS の競合はない：2つの CAS の場所を書き換える参加者は更新者だけで、タグ設定時の元のタグは未タグ、unlink は1回だけ。待機・失敗の分岐は現れない。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/model.json 140行（cas_failure）・77-81行（U1 の guard）、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 18行",
+      "contract_sentence": "対象ノードの `prev[0]` と `tail.prev[0]` に書き込む主体は更新者だけで、`ISLN_TAG_LOCKED` と `ISLN_TAG_INVALID` は現れない。"
+    },
+    {
+      "id": "P10",
+      "premise": "最終参照の減算の戻り値が1のときだけ callback を登録する。回収はこの callback だけ。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/model.json 111-121行（U5・U6）、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 18行",
+      "contract_sentence": "`isln_decrement_refs(node, 1, true)` の `atomic_fetch_sub_release()` は1回で、その戻り値が1のとき `call_rcu()` を1回呼ぶ。"
+    },
+    {
+      "id": "P11",
+      "premise": "参照メモリモデルは固定 Linux 6.8 ツリーの LKMM。リンクは Acquire 読取り、CAS は成功時 full、参照数の減算は Release。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 11行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 2行・30-46行・83-115行、protocol/restart-01/targets.md 13行・37行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 27行（CAT の SHA-256 7a4dd2a8…）",
+      "contract_sentence": "参照メモリモデルは、固定ツリーの `tools/memory-model/` にある Linux 6.8 の LKMM（`linux-kernel.cat`、`linux-kernel.bell`、`linux-kernel.def`）。"
+    },
+    {
+      "id": "P12",
+      "premise": "callback の登録、grace period の完了、callback を別々の事象とし、callback 実行者は独立の参加者とする。grace period は登録より後のもので、その完了の後にだけ回収が起きる。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 11行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 123-135行（C0・C1）・141行（rcu）、protocol/restart-01/source-review-os.md 47行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 18行",
+      "contract_sentence": "`call_rcu(head, func)` は、別の主体が「登録の観測、grace period 1回の待機（`synchronize_rcu()` と同じ）、`func(head)` の実行」をこの順に行うことに置換する。"
+    },
+    {
+      "id": "P13",
+      "premise": "登録より前の unlink は対応する grace period に先行する。",
+      "evidence": "protocol/restart-01/case-authoring-os.md 30行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 18行・20行、固定ソース Documentation/RCU/Design/Memory-Ordering/Tree-RCU-Memory-Ordering.rst 269-275行",
+      "contract_sentence": "`call_rcu()` の呼出しより前に更新者が行ったアクセスは、対応する grace period の開始に先行する。"
+    },
+    {
+      "id": "P14",
+      "premise": "grace period に先行して始まった区間は、grace period がその終了を待つ（Grace-Period Guarantee）。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 20行・26行（Requirements.rst 64–117行、SHA-256 d37529df…。取得した内容と一致）",
+      "contract_sentence": "grace period は、その開始の時点で開いている read-side 区間がすべて `rcu_read_unlock()` に達するまで完了しない。"
+    },
+    {
+      "id": "P15",
+      "premise": "grace period が完了しても終わっていない区間には、grace period より前の unlink からその区間の開始へ順序が及ぶ（Memory-Barrier Guarantees）。そのため区間内の Acquire 読取りは unlink 前の値を取得できない。",
+      "evidence": "adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 20行・26行（Requirements.rst 480–512行）・27行（linux-kernel.cat 110–161行）",
+      "contract_sentence": "grace period の完了より後まで続く read-side 区間は、grace period の開始より後に始まっている。"
+    },
+    {
+      "id": "P16",
+      "premise": "初期リンクの読取りを探索全体の原子操作にまとめず、リンク先を基にした区間境界・タグ・値の各アクセスを別に扱う。ソースの分岐とアドレス依存を保つ。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 11行、benchmark/sealed/restart-01/R01-7b9241297fac/model.json 139行（skip_target）",
+      "contract_sentence": "`__isl_find_node()` はレベル15からレベル0まで `tail.prev[level]` を1回ずつ読み、レベル0で対象ノードのポインタを得た場合だけ対象ノードのフィールドを読む。"
+    },
+    {
+      "id": "P17",
+      "premise": "対象を再公開・再利用しない。区間の分割・併合、アドレスの再利用は境界外。",
+      "evidence": "benchmark/sealed/restart-01/R01-7b9241297fac/contract.md 7行、adjudication/restart-01/reference-cases/R01-7b9241297fac/evidence.md 12行、protocol/restart-01/source-review-os.md 48行",
+      "contract_sentence": "回収したノードのアドレスは再利用しない。"
+    },
+    {
+      "id": "P18",
+      "premise": "設定：CONFIG_INTERVAL_VM=y、CONFIG_SHARDED_MMAP_LOCK=y、CONFIG_PER_VMA_LOCK 無効。",
+      "evidence": "protocol/restart-01/source-review-os.md 45行",
+      "contract_sentence": "設定は `CONFIG_INTERVAL_VM=y`、`CONFIG_SHARDED_MMAP_LOCK=y`、`CONFIG_PER_VMA_LOCK` は無効、SMP。"
+    }
+  ],
+  "transfer": {
+    "unchanged": "成り立つと判断した（読取りだけで確認。検証器は実行していない）。配布ソースでは、探索者が対象ノードに触れるのは `__isl_find_node()` がレベル0で `tail.prev[0]` から対象ノードのポインタを読んだ場合に限られ、その読取りは read-side 区間の中にある。更新者は `isln_set_tag()` の成功 CAS、`tail.prev[0]` への成功 CAS（unlink）、`atomic_fetch_sub_release()`（1→0）、`call_rcu()` の順に進み、契約の境界では待機・CAS の失敗分岐に入らない（`ISLN_TAG_LOCKED` が現れず、書込み主体が更新者だけのため）。契約の `call_rcu()` の置換（release→acquire の引継ぎ、grace period、回収）の下で、対象ノードを読んだ区間から回収が観測できる実行は、`fr`（旧リンクの読取り→unlink）、`po-rel`、`rfe`、`Sync-rcu`、`rcu-rscsi` を通る `rb` の反射になり、LKMM の `rcu` の公理で排除される。区間内の plain 読取りと回収の間にも `rcu-fence` が成り立ち、data race は報告されない。これは参照判定（範囲内に違反なし）の論証（Grace-Period Guarantee と Memory-Barrier Guarantees の2通りの場合分け）と同じ構造で、抽出モデルの R1・U4・U5・U6・C0・C1 は配布ソースの `__isl_find_node()` 1041行、`__isl_remove()` 1493行、`isln_decrement_refs()` 100行・107行、`isln_destructor()` 82-86行に対応する。抽出モデルの head sentinel は配布ソースでは `NULL` だが、対象を返さずに探索を終える点は同じで、判定に影響しない。",
+    "weakened": null
+  },
+  "open_points": [
+    "【定義のない操作の置換】固定ツリーの `linux-kernel.def` には `call_rcu()`、`atomic_long_*`、`try_cmpxchg`、`atomic_long_cond_read_acquire()`（`smp_cond_load_acquire()`、内部の `smp_acquire__after_ctrl_dep()`）の定義がない。契約に置換を書いた（D-12 項目9）。`call_rcu()` の置換は上流の `tools/memory-model/Documentation/litmus-tests.txt`（814-871行、1018-1023行）と同じ形で、参照の「U6 より後の grace period の完了が C0」と整合する。この置換と RCU の契約は性質の成立に直接効く前提で、書けば手がかりになるが、参照判定の前提そのものなので契約に書いた。OS05 には弱化版がないので、版を見分ける手がかりにはならない。",
+    "【性質の判定の形】参照は「対象へのアクセスがあれば C1 は R6 より前に起きない」を全順序の履歴で述べる。契約は、全順序のないモデル向けに「参照期間内の任意の地点から回収が観測できる」「回収と区間内のアクセスの data race」という判定の形を加えた。参照と同じ範囲を表す意図だが、参照にはない文なので独立確認が要る。",
+    "【探索者の呼出し箇所】契約は探索者を `rcu_read_lock(); isl_find(); rcu_read_unlock();` に固定し、同じ形の上流の呼出し `vma_lookup()`（`include/linux/mm.h` 3619-3628行）を名指しして、そのファイルを配布に含めた（約4千行のヘッダーで、対象に関係する箇所は少ない）。`mm/memory.c` の `fine_lock_mm_and_vma()`（6061行、区間内で `islt_init_as_singular()` によりノードをロックしてから区間を閉じる）と `lock_vma_under_rcu()`（6098行、`CONFIG_PER_VMA_LOCK`、選択設定では無効）は契約の範囲と異なる呼出し方なので、`mm/memory.c` と `mm/mmap.c` は配布から除いた。`include/linux/mm.h` を含めるかどうかは判断が要る。",
+    "【更新者の呼出し箇所】契約は参照と同じく `__isl_remove(islist, node, &neighbors, true)` の直接呼出しを範囲にした。配布ソースでこの経路に達するのは `__isl_clear()`（`lock == true`、1521-1527行）で、`isl_find_all()` の走査は初期状態に含めた。読んだ範囲（`mm/mmap.c`、`mm/memory.c`、`include/linux/mm.h`、`lib/interval_skiplist_state.c`）には `isl_clear()` や `rmw == true` の `__isl_remove()` の呼出しがなく、`mm/` の削除は transaction（`islt_commit()`、非 RMW の `isln_set_prev_release()` と `ISLN_TAG_INVALID`）を使う。固定ソースは blob なし・深さ1の取得で、ツリー全体の検索はしていない。契約の範囲が論文の主経路でない可能性は、参照（targets.md 37行）から引き継いだ点として残る。",
+    "【上流のテスト】`lib/test_interval_skiplist_rev.c` は read-side 区間の外で `isl_find()` を呼ぶ単一スレッドのテスト（22-87行など）と `lock == false` の `__isl_clear()` を含み、契約の範囲と異なる呼出し方を示すので配布から除いた。",
+    "【状態ラッパー】`lib/interval_skiplist_state.c` と `include/linux/interval_skiplist_state.h` は source-review の表にあるので含めた。`__isl_remove(…, NULL, false)`（106行）と `__isl_clear(…, false, …)`（120行）という境界外（`rmw == false`）の呼出しを含む。契約は `rmw == false` と `neighbors == NULL` を境界から除くと明記した。",
+    "【抽出モデルとの語の違い】抽出モデルと封印契約は前側に head sentinel を置くが、配布ソースには `tail` しかなく、先頭側の端は `NULL`。契約は配布ソースに合わせた。また、ヘッダーのコメント（`interval_skiplist_rev.h` 63行「ISLN_TAG_DELETED … Only appears in level 1 or higher links」）は、`__isl_remove()` の `rmw` 経路がレベル0の `prev[0]` に `ISLN_TAG_DELETED` を付けるコード（1475行）と食い違う。契約はコードに合わせて書いた。",
+    "【設定】source-review の表にある `kaist-cp/interval-vm` の `README.md` と `scripts/install-linux-ivm.sh` は別リポジトリで、指定された固定ソースにないので配布に含めていない。設定は契約に書いた。`CONFIG_CONCURRENT_MMAP_STATS` の定義は読んだ Kconfig（`mm/Kconfig`、`lib/Kconfig`、`lib/Kconfig.debug`）に見つからず、作者の設定での値は未確認。契約は「囲まれた計時と計数は対象の操作に数えない」と書いた。RCU の種類（`CONFIG_TREE_RCU`、`CONFIG_PREEMPT_RCU`）は外部契約に含め、契約では指定していない。",
+    "【上流の RCU の litmus と文書】`Documentation/litmus-tests/rcu/RCU+sync+free.litmus`・`RCU+sync+read.litmus` と LKMM の説明文書（`explanation.txt`、`litmus-tests.txt` ほか）を含めた。LKMM の定義の一部で、契約の `call_rcu()` の置換の根拠になるが、unlink→grace period→解放のモデル化の雛形にもなる。含める判断でよいか確認が要る。RCU の実装（`kernel/rcu/`）は外部契約として除いた。",
+    "【参照判定の性格】参照判定は静的な全経路の論証だけで、検証器の実行はない（evidence.md 29行）。弱化版がないので、この対象は検出力を測らず、変更なし版の「範囲内に違反なし」だけを比べる。",
+    "【SHA-256】source-review の表にある固定 Linux ツリーの6ファイルは、取得した内容の SHA-256 がすべて一致した。evidence.md が記録する `Requirements.rst` の SHA-256（d37529df…）も一致した（表にないので `anchor_sha256` には入れていない）。"
+  ],
+  "leak_check": "契約本文を読み直し、次を確かめた。(1) 版の別、書換え、参照判定、反例、抽出モデルのイベント名（R0〜R6、U0〜U6、C0・C1）、採点、スキル、実験条件、手法の名前に触れていない（該当語を機械的に検索して0件）。(2) 性質は「〜ことを検証する」の形で述べ、「保証」「安全」「注意」などの結論を示唆する語を使っていない（検索して0件）。(3) 規則は対象の全アクセスに当てはまる一般の形で書き、特定の1箇所だけを名指しする順序規則はない。(4) 見出しは指定の3節だけで、表題行はない。(5) 弱化版がないので「両版に同じ文が当てはまる」は自明に満たす。残る懸念は open_points の1件目（RCU の契約と `call_rcu()` の置換を明記したこと）と9件目（上流の litmus を配布に含めたこと）。"
+}

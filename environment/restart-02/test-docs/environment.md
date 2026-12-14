@@ -28,12 +28,19 @@ verifier.
   so far. The run continues.
 - `wait_verification` waits up to another 60 minutes for that run and returns its result, or its status again.
   Its `note` argument is recorded with the trial.
-- Only one verification runs at a time. While one runs, the other operations remain available: reading,
-  writing work files, `compile_c` and submitting.
-- A running verification cannot be cancelled.
+- `verification_status` returns the state of a run at once, without waiting: `status: running` with the
+  elapsed time and the CPU seconds the run has used, or the result if the run has ended.
+- `cancel_verification` stops a running verification. It returns `status: cancelled` with what the run
+  produced until then; the exit code of a stopped run is usually 137. Its `note` argument is recorded with
+  the trial. For a run that has already ended it returns the result unchanged.
+- Up to 8 verifications can run at the same time, of the same tool or of different tools. Each run uses the
+  work files as they were when it started. While runs are going, the other operations remain available:
+  reading, writing work files, `compile_c` and submitting.
+- Runs that are still going when the trial ends are stopped; their results are not part of the trial.
 - A completed result includes the exit code, the end of the log, the elapsed seconds, the run's peak memory
   and `artifacts`: the paths of the run record, the full log and the outputs, under `tools/`. Read them with
-  `read_evidence`. The run identifier of `wait_verification` (such as `v0001`) is not a folder name.
+  `read_evidence`. The run identifier of `wait_verification`, `verification_status` and
+  `cancel_verification` (such as `v0001`) is not a folder name.
 
 ## Memory
 

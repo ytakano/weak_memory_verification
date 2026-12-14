@@ -30,13 +30,13 @@ UNDETERMINED = dict(SUBMISSION, conclusion="undetermined")
 
 class TestSessionTest(unittest.IsolatedAsyncioTestCase):
     async def run_scenario(self, scenario, *, durations=None, wait_seconds=60.0, trial_seconds=600.0,
-                           quota_check=None, rehearsed_pauses=0):
+                           quota_check=None, rehearsed_pauses=0, **broker):
         self.temporary = TemporaryDirectory(prefix="wmv-restart-02-test-session-", dir="/tmp")
         self.addCleanup(self.temporary.cleanup)
         root = Path(self.temporary.name)
         scratch, self.directory = root / "scratch", root / "run"
         scratch.mkdir()
-        self.broker, self.cgroup = SyntheticTestBroker(root, durations=durations), Cgroup(scratch)
+        self.broker, self.cgroup = SyntheticTestBroker(root, durations=durations, **broker), Cgroup(scratch)
         self.launches = []
         result = await launch.run_test_session(
             run_id=RUN_ID, run_directory=self.directory, scratch=scratch, prompt="Synthetic test trial.",
@@ -99,23 +99,139 @@ class TestSessionTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["stop_reason"], "REVIEW_COMPLETED")
         answers = self.answers()
         first = json.loads(answers[0][1]["content"][0]["text"])
-        self.assertEqual((first["status"], first["run"]), ("running", "v0001"))
-        self.assertTrue(answers[1][1]["isError"])
-        self.assertIn("v0001 is still running", answers[1][1]["content"][0]["text"])
+        self.assertEqual((first["status"], first["run"], first["running"]), ("running", "v0001", ["v0001"]))
+        # A second verification starts while the first one runs.
+        second = json.loads(answers[1][1]["content"][0]["text"])
+        self.assertEqual((second["status"], second["run"]), ("completed", "v0002"))
         self.assertFalse(answers[2][1]["isError"])
         self.assertFalse(answers[3][1]["isError"])
         statuses = [json.loads(answer["content"][0]["text"])["status"] for _, answer in answers[4:6]]
         self.assertEqual(statuses[-1], "completed")
         self.assertTrue(answers[6][1]["isError"])
-        self.assertEqual(self.broker.started, ["verify_alpha"])
+        self.assertEqual(self.broker.started, ["verify_alpha", "verify_beta"])
         notes = [row["note"] for row in self.events("verification_wait")]
         self.assertEqual(notes, ["about half done", ""])
-        self.assertEqual(len(self.events("verification_finished")), 1)
+        self.assertEqual([row["run"] for row in self.events("verification_finished")], ["v0002", "v0001"])
+        self.assertEqual(self.events("verification_started")[1]["running"], ["v0001", "v0002"])
         self.assertFalse(self.events("verification_time_limit"))
-        rows = self.journal("operations.jsonl")
-        self.assertEqual(rows[1].get("busy_run"), "v0001")
+        self.assertAlmostEqual(result["usage"]["tool_cpu_seconds"], 0.5, delta=0.1)
         self.assertEqual(self.journal("submissions.jsonl")[-1]["current_submission"]["path"],
                          "submission-0002.txt")
+
+    async def test_cancel_stops_one_run_and_leaves_the_others(self):
+        result = await self.run_scenario({"steps": [
+            {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+            {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+            {"call": "verify_beta", "arguments": {"name": "model.c"}},
+            {"call": "verification_status", "arguments": {"run": "v0001"}},
+            {"call": "verification_status", "arguments": {"run": "v0003"}},
+            {"call": "verification_status", "arguments": {"run": "v0009"}},
+            {"call": "cancel_verification", "arguments": {"run": "v0001", "note": "too large"}},
+            {"call": "verification_status", "arguments": {"run": "v0001"}},
+            {"call": "cancel_verification", "arguments": {"run": "v0003", "note": ""}},
+            {"call": "cancel_verification", "arguments": {"run": "v0009", "note": ""}},
+            {"call": "wait_verification", "arguments": {"run": "v0002", "note": ""}},
+            {"call": "wait_verification", "arguments": {"run": "v0002", "note": ""}},
+            {"call": "wait_verification", "arguments": {"run": "v0002", "note": ""}},
+            {"call": "submit", "arguments": {"text": json.dumps(SUBMISSION)}},
+        ]}, durations={"verify_alpha": 1.6}, wait_seconds=0.5)
+        self.assertEqual(result["stop_reason"], "REVIEW_COMPLETED")
+        answers = [(answer["isError"], answer["content"][0]["text"]) for _, answer in self.answers()]
+        text = [None if error else json.loads(body) for error, body in answers]
+        self.assertEqual([(text[i]["status"], text[i]["run"]) for i in (0, 1, 2)],
+                         [("running", "v0001"), ("running", "v0002"), ("completed", "v0003")])
+        # The state of a run is answered at once: running with what is known, or the result of an ended run.
+        self.assertEqual((text[3]["status"], text[3]["run"], text[3]["running"]), ("running", "v0001", ["v0001", "v0002"]))
+        self.assertIn("verification_status", text[3]["next"])
+        self.assertEqual((text[4]["status"], text[4]["run"], text[4]["exit_code"]), ("completed", "v0003", 0))
+        self.assertTrue(answers[5][0])
+        self.assertIn("No verification of this trial has that run identifier", answers[5][1])
+        self.assertLess(self.journal("operations.jsonl")[3]["elapsed_seconds"], 0.2)
+        self.assertEqual([(row["run"], row["running"]) for row in self.events("verification_status")],
+                         [("v0001", True), ("v0003", False), ("v0001", False)])
+        text, answers = text[3:], answers[3:]
+        # The cancelled run returns what it produced; the same route's other run goes on.
+        self.assertEqual((text[3]["status"], text[3]["run"], text[3]["exit_code"], text[3]["log"]),
+                         ("cancelled", "v0001", 137, "verify_alpha ok"))
+        self.assertEqual(text[4]["status"], "cancelled")
+        # Cancelling a run that has ended returns its result unchanged; an unknown run is refused.
+        self.assertEqual((text[5]["status"], text[5]["exit_code"]), ("completed", 0))
+        self.assertTrue(answers[6][0])
+        self.assertEqual((text[-2]["status"], text[-2]["run"], text[-2]["exit_code"]), ("completed", "v0002", 0))
+        cancels = self.events("verification_cancel")
+        self.assertEqual([(row["run"], row["running"], row["note"]) for row in cancels],
+                         [("v0001", True, "too large"), ("v0003", False, "")])
+        finished = {row["run"]: (row["status"], row["budget_trigger"]) for row in self.events("verification_finished")}
+        self.assertEqual(finished, {"v0001": ("cancelled", "cancelled"), "v0002": ("completed", None),
+                                    "v0003": ("completed", None)})
+        self.assertEqual(json.loads((self.directory / "verification-0002.json").read_text())["run"], "v0001")
+        self.assertEqual(result["verification_runs"], 3)
+
+    async def test_the_ceiling_refuses_a_further_run_until_one_ends(self):
+        with mock.patch.object(launch, "MAX_CONCURRENT_VERIFICATIONS", 2):
+            result = await self.run_scenario({"steps": [
+                {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+                {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+                {"call": "verify_beta", "arguments": {"name": "model.c"}},
+                {"call": "cancel_verification", "arguments": {"run": "v0002", "note": ""}},
+                {"call": "verify_beta", "arguments": {"name": "model.c"}},
+                {"call": "submit", "arguments": {"text": json.dumps(SUBMISSION)}},
+            ]}, durations={"verify_alpha": 30.0}, wait_seconds=0.3)
+        answers = self.answers()
+        self.assertTrue(answers[2][1]["isError"])
+        self.assertIn("2 verifications are running (v0001, v0002)", answers[2][1]["content"][0]["text"])
+        self.assertEqual(self.journal("operations.jsonl")[2]["busy_runs"], ["v0001", "v0002"])
+        self.assertEqual(json.loads(answers[4][1]["content"][0]["text"])["run"], "v0003")
+        # The run still going when the agent finished is stopped with the trial and named in the record.
+        self.assertEqual(result["stop_reason"], "REVIEW_COMPLETED")
+        self.assertEqual(self.events("verification_running_at_end")[0]["runs"], ["v0001"])
+        self.assertLess(result["usage"]["elapsed_seconds"], 20)
+        # A run the end of the trial stopped is recorded as stopped, not as cancelled by the agent or completed.
+        finished = {row["run"]: row["status"] for row in self.events("verification_finished")}
+        self.assertEqual(finished, {"v0001": "stopped", "v0002": "cancelled", "v0003": "completed"})
+
+    async def test_a_stop_that_meets_the_end_of_the_run_does_not_fail_the_trial(self):
+        result = await self.run_scenario({"steps": [
+            {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+            {"call": "verify_alpha", "arguments": {"name": "model.c"}},
+            {"call": "cancel_verification", "arguments": {"run": "v0001", "note": ""}},
+            {"call": "wait_verification", "arguments": {"run": "v0001", "note": ""}},
+            {"call": "submit", "arguments": {"text": json.dumps(SUBMISSION)}},
+        ]}, durations={"verify_alpha": 30.0}, wait_seconds=0.3, fail_when_stopped=True)
+        # Both the cancelled run and the one stopped with the trial raised while being stopped.
+        self.assertEqual((result["stop_reason"], result["stop_trigger"]), ("REVIEW_COMPLETED", None))
+        answers = self.answers()
+        self.assertEqual([json.loads(answers[i][1]["content"][0]["text"]) for i in (2, 3)],
+                         [{"status": "cancelled", "run": "v0001"}] * 2)
+        errors = self.events("verification_error")
+        self.assertEqual([(row["run"], row["while_stopping"]) for row in errors], [("v0001", True), ("v0002", True)])
+        self.assertEqual(result["verification_stop_errors"], 2)
+
+    async def test_a_run_that_fails_by_itself_still_ends_the_trial(self):
+        self.addCleanup(mock.patch.stopall)
+        original = SyntheticTestBroker.invoke
+
+        def failing(broker, tool, arguments, view=None):
+            if tool == "verify_beta":
+                raise RuntimeError("synthetic runner failure")
+            return original(broker, tool, arguments, view)
+
+        mock.patch.object(SyntheticTestBroker, "invoke", failing).start()
+        result = await self.run_scenario({"steps": [
+            {"call": "verify_beta", "arguments": {"name": "model.c"}}, {"sleep": 30}]})
+        self.assertEqual((result["stop_reason"], result["stop_trigger"]), ("INFRASTRUCTURE_ERROR", "verification"))
+        self.assertFalse(self.events("verification_error")[0]["while_stopping"])
+
+    async def test_a_write_waits_until_a_starting_run_has_copied_the_work_files(self):
+        await self.run_scenario({"steps": [
+            {"parallel": [{"call": "verify_alpha", "arguments": {"name": "model.c"}},
+                          {"call": "write_work", "arguments": {"name": "model.c", "text": "changed"}}]},
+            {"call": "submit", "arguments": {"text": json.dumps(SUBMISSION)}},
+        ]}, durations={"verify_alpha": 1.0}, copy_seconds=0.4)
+        self.assertEqual(self.broker.timeline, [("copy_start", "verify_alpha"), ("copy_end", "verify_alpha"),
+                                                ("write", "model.c")])
+        # The write was answered while the run was still going: only the copy held it back.
+        self.assertEqual([call for call, _ in self.answers()][:2], ["write_work", "verify_alpha"])
 
     async def test_trial_time_limit_keeps_the_submission_and_stops_the_verifier(self):
         result = await self.run_scenario({"steps": [
@@ -437,7 +553,8 @@ class AssessmentTest(unittest.TestCase):
         asset = directory / "assets/submission-0001.txt"
         asset.write_text(json.dumps(SUBMISSION))
         digest = assessment.sha
-        record = {"assignment": {"assignment_id": "A-1", "case_id": "C-1", "variant": "unchanged", "arm": "skill"},
+        record = {"assignment": {"assignment_id": "A-1", "case_id": "C-1", "variant": "unchanged", "arm": "skill",
+                                 "target_id": "T-1", "distribution": "distribution-weakened"},
                   "files": [{"path": "inputs.json", "sha256": digest(directory / "inputs.json")}],
                   "submission": {"asset": {"path": "submission-0001.txt", "sha256": digest(asset)},
                                  "conclusion": "contract_dependent"}}
@@ -504,6 +621,26 @@ class AssessmentTest(unittest.TestCase):
                        contract_dependent_support="not_settled")
         with self.assertRaisesRegex(ValueError, "only for a holds conclusion"):
             self.check()
+
+    def test_evidence_may_name_the_trial_case_and_its_contract_inspection_only(self):
+        test = self.root / self.assessment.TEST
+
+        def reference(name):
+            path = test / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+            return {"path": f"{self.assessment.TEST}/{name}", "sha256": self.assessment.sha(path)}
+
+        def cite(item):
+            return {"evidence": [dict(self.grade["evidence"][0], files=[item])], "holds_acceptance": None}
+
+        for name in ("distribution-weakened/C-1/source/a.c", "distribution-weakened/manifest.json",
+                     "contract-inspection/T-1.json"):
+            self.check(**cite(reference(name)))
+        for name in ("distribution/C-1/source/a.c", "distribution-weakened/C-2/source/a.c",
+                     "contract-inspection/T-2.json", "weakened-edits.json"):
+            with self.assertRaisesRegex(ValueError, "outside the permitted evidence"):
+                self.check(**cite(reference(name)))
 
 
 if __name__ == "__main__":
