@@ -591,6 +591,74 @@ class DriverTest(unittest.TestCase):
         self.assertEqual((summary["void_runs"], summary["terminal"], summary["needs_review"]),
                          ([identifiers[0]], 1, []))
 
+    def test_withdrawn_arm_is_not_launched_and_the_other_arm_completes_the_test(self):
+        identifiers = run.reserved_runs(self.manifest, self.ledger)
+        with self.assertRaisesRegex(RuntimeError, "no arm 'other'"):
+            amendment.amend(self.root, reason="x", evidence=[], withdrawn_arm="other")
+        with self.assertRaisesRegex(RuntimeError, "One amendment records one decision"):
+            amendment.amend(self.root, reason="x", evidence=[], withdrawn_arm=ARMS[1], acknowledged_run="r")
+        outcome = amendment.amend(self.root, reason="the arm is redesigned", evidence=[], withdrawn_arm=ARMS[1])
+        self.assertEqual(outcome["withdrawn_arm"], {
+            "arm": ARMS[1], "stopped_not_rerun": [], "ended_before": [],
+            "not_started": [{"assignment_id": f"R01-case/{ARMS[1]}", "run_id": identifiers[1]}]})
+        self.reload()
+        self.assertEqual([item["assignment_id"] for item in self.manifest["assignments"]], [f"R01-case/{ARMS[0]}"])
+        self.assertEqual([(item["arm"], item["run_id"], item["amendment"])
+                          for item in self.manifest["withdrawn_assignments"]], [(ARMS[1], identifiers[1], 1)])
+        self.assertEqual(self.manifest["planned_trials"], 2)
+        with self.assertRaisesRegex(RuntimeError, "no trial left to withdraw"):
+            amendment.amend(self.root, reason="again", evidence=[], withdrawn_arm=ARMS[1])
+        state, rows = self.drive()
+        self.assertEqual((state, [row["run_id"] for row in rows]), ("finished", identifiers[:1]))
+        state, rows = self.drive()
+        summary = run.overview(rows, self.manifest)
+        self.assertEqual((state, summary["terminal"], summary["withdrawn"], len(summary["runs"])),
+                         ("complete", 1, [f"R01-case/{ARMS[1]}"], 1))
+        self.assertFalse((self.root / "runs" / identifiers[1]).exists())
+        self.assertIsNone(self.backend.lookup(identifiers[1]))
+        self.assertEqual({row["run_id"]: row["state"] for row in self.ledger.stage_records("test")},
+                         {identifiers[0]: "finished", identifiers[1]: "withdrawn"})
+
+    def test_withdrawing_an_arm_voids_its_operator_stopped_trial_and_refuses_an_undecided_or_accepted_one(self):
+        reconcile(self.ledger, self.backend, self.manifest, "test", QuotaObservation("available"),
+                  new_start_limit=1)
+        with self.assertRaisesRegex(RuntimeError, "accepted or is running"):
+            amendment.amend(self.root, reason="x", evidence=[], withdrawn_arm=ARMS[0])
+        self.scenario = {"steps": [{"call": "list_inputs"}, {"exit": 3}]}
+        self.assertEqual(self.drive()[0], "trial_needs_review")
+        identifiers = run.reserved_runs(self.manifest, self.ledger)
+        with self.assertRaisesRegex(RuntimeError, "ended with INFRASTRUCTURE_ERROR; decide it first"):
+            amendment.amend(self.root, reason="x", evidence=[], withdrawn_arm=ARMS[0])
+        before = (self.root / "registration.json").read_bytes()
+        # The same trial as the operator's stop records it.
+        with closing(connect(self.root / "runs/ledger.sqlite3")) as db, db:
+            result = json.loads(db.execute("SELECT result_json FROM runs WHERE run_id = ?",
+                                           (identifiers[0],)).fetchone()[0])
+            db.execute("UPDATE runs SET result_json = ? WHERE run_id = ?", (json.dumps(
+                result | {"stop_reason": "OPERATOR_STOP", "stop_trigger": "arm withdrawn"}), identifiers[0]))
+        outcome = amendment.amend(self.root, reason="the arm is redesigned", evidence=[], withdrawn_arm=ARMS[0])
+        stopped = {"run_id": identifiers[0], "assignment_id": f"R01-case/{ARMS[0]}", "stop_reason": "OPERATOR_STOP",
+                   "stop_trigger": "arm withdrawn", "amendment": 1, "decision": "withdrawn_not_rerun"}
+        self.assertEqual(outcome["withdrawn_arm"], {"arm": ARMS[0], "stopped_not_rerun": [stopped],
+                                                    "ended_before": [], "not_started": []})
+        self.assertEqual(json.loads((self.root / "operator/registration-before-amendment-01.json").read_text()),
+                         json.loads(before))
+        self.reload()
+        self.assertEqual((self.manifest["void_runs"], self.manifest["withdrawn_assignments"],
+                          len(self.manifest["assignments"])), ([stopped], [], 2))
+        with self.assertRaisesRegex(RuntimeError, "already decided"):
+            amendment.amend(self.root, reason="rerun", evidence=[], replaced_assignment=f"R01-case/{ARMS[0]}")
+        # The stopped trial no longer holds the launch, is not run again, and the other arm goes on.
+        self.scenario = {"steps": [{"call": "submit", "arguments": {"text": json.dumps(SUBMISSION)}}]}
+        state, rows = self.drive()
+        summary = run.overview(rows, self.manifest)
+        self.assertEqual((state, summary["terminal"], summary["void_runs"], summary["needs_review"]),
+                         ("finished", 1, [identifiers[0]], []))
+        self.assertEqual(self.drive()[0], "complete")
+        # Its trial that ended as an outcome stays where it is when the other arm is withdrawn afterwards.
+        with self.assertRaisesRegex(RuntimeError, "no trial left to withdraw"):
+            amendment.amend(self.root, reason="late", evidence=[], withdrawn_arm=ARMS[1])
+
     def test_amendment_takes_over_changed_files_only_when_asked_and_can_be_rebound(self):
         pinned = self.root / "pinned.py"
         pinned.write_text("a = 1\n")

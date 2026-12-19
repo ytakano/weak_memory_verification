@@ -7,13 +7,17 @@ files that changed:
                              replacement, which runs next
   --acknowledge-run RUN_ID   keep a reviewed trial as the outcome of its assignment (a provider safety stop,
                              or a stop that review found not to be a defect)
+  --withdraw-arm ARM         take an arm out of the rest of the test: its trials that have not started are
+                             not launched, and a trial of it that the operator stopped is voided without a
+                             rerun; its trials that already ended keep their records
   --refresh-pins             take over tool files that a host update changed
   --refresh-files            take over changed runner or evaluation files (an adapter repair)
   --rebind                   finish an amendment that was cut off before the ledger was bound to it
 
 The earlier registration is kept under operator/ and the amendment names it by SHA-256. A replaced trial
 stays in the ledger with its originals; reports exclude it through `void_runs`. The cases, contracts,
-skill, documents, operations, prompts, order and limits are never amended here.
+skill, documents, operations, prompts, order and limits are never amended here; a withdrawn arm's trials
+leave the launch order, which is otherwise kept, and are listed under `withdrawn_assignments`.
 """
 
 import argparse
@@ -27,7 +31,7 @@ from . import p3_run
 from .codex_launch import utc_now
 from .p2_inputs import REPO
 from .p3_inputs import load
-from .p4_run import publish
+from .p4_run import P4Backend, publish
 from .recovery import QuotaObservation, connect, json_text, reconcile
 from .restart_01_inputs import file_ref
 from .restart_02_test_cases import TEST_ROOT
@@ -67,9 +71,45 @@ def rebind(root):
         return {"rebound": bound != canonical_sha(manifest)}
 
 
-def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=None, refresh_pins=False,
-          refresh_files=False):
-    if replaced_assignment is not None and acknowledged_run is not None:
+def withdraw(root, manifest, arm, rows, decided, number):
+    """Split the assignments for an arm that leaves the test: what stays, what is not launched, what is voided."""
+    if arm not in manifest["arms"]:
+        raise RuntimeError(f"The registration has no arm {arm!r}")
+    backend = P4Backend(root)
+    kept, withdrawn, stopped, ended = [], [], [], []
+    for assignment in manifest["assignments"]:
+        if assignment["arm"] != arm:
+            kept.append(assignment)
+            continue
+        row = rows.get(assignment["assignment_id"])
+        if row is None:
+            raise RuntimeError(f"{assignment['assignment_id']} has no reserved run")
+        if row["state"] != "finished":
+            if row["state"] in ("accepted", "running") or backend.lookup(row["run_id"]) is not None:
+                raise RuntimeError(f"{assignment['assignment_id']} was accepted or is running; stop it first")
+            withdrawn.append(assignment | {"run_id": row["run_id"], "amendment": number})
+            continue
+        kept.append(assignment)
+        result = json.loads(row["result_json"])
+        ending = {"run_id": row["run_id"], "assignment_id": assignment["assignment_id"],
+                  "stop_reason": result["stop_reason"], "stop_trigger": result.get("stop_trigger")}
+        if is_outcome(result) or row["run_id"] in decided:
+            ended.append(ending)
+        elif result["stop_reason"] == "OPERATOR_STOP":
+            stopped.append(ending | {"amendment": number, "decision": "withdrawn_not_rerun"})
+        else:
+            raise RuntimeError(f"{assignment['assignment_id']} ended with {result['stop_reason']}; decide it first")
+    if not withdrawn and not stopped:
+        raise RuntimeError(f"The arm {arm!r} has no trial left to withdraw")
+    change = {"withdrawn_arm": {
+        "arm": arm, "stopped_not_rerun": stopped, "ended_before": ended,
+        "not_started": [{"assignment_id": item["assignment_id"], "run_id": item["run_id"]} for item in withdrawn]}}
+    return kept, withdrawn, stopped, change
+
+
+def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=None, withdrawn_arm=None,
+          refresh_pins=False, refresh_files=False):
+    if sum(item is not None for item in (replaced_assignment, acknowledged_run, withdrawn_arm)) > 1:
         raise RuntimeError("One amendment records one decision")
     with p3_run.control_lock(root, "controller"), p3_run.control_lock(root, "worker", blocking=False) as idle:
         if not idle:
@@ -78,7 +118,7 @@ def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=
         manifest, old_sha = load(path)
         amendments = manifest.get("amendments", [])
         number = len(amendments) + 1
-        assignments, void, reviewed, change = list(manifest["assignments"]), [], [], {}
+        assignments, void, reviewed, withdrawn, change = list(manifest["assignments"]), [], [], [], {}
         decided = {item["run_id"] for key in ("void_runs", "reviewed_runs") for item in manifest.get(key, [])}
         with closing(connect(root / "runs" / "ledger.sqlite3")) as db:
             if db.execute("SELECT manifest_sha256 FROM binding").fetchone()[0] != canonical_sha(manifest):
@@ -87,6 +127,8 @@ def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=
             row = db.execute("SELECT assignment_id, run_id, state, result_json FROM runs "
                              "WHERE assignment_id = ? OR run_id = ?",
                              (replaced_assignment, acknowledged_run)).fetchone()
+            reserved = {item["assignment_id"]: dict(item) for item in db.execute(
+                "SELECT assignment_id, run_id, state, result_json FROM runs")}
         if replaced_assignment is not None or acknowledged_run is not None:
             if row is None or row["state"] != "finished":
                 raise RuntimeError("The trial must be terminal")
@@ -111,6 +153,8 @@ def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=
         if acknowledged_run is not None:
             reviewed = [decision | {"decision": "kept_as_outcome"}]
             change = {"kept_as_outcome": decision}
+        if withdrawn_arm is not None:
+            assignments, withdrawn, void, change = withdraw(root, manifest, withdrawn_arm, reserved, decided, number)
         tools, support = manifest["tools"], manifest["support_asset_pins"]
         if refresh_pins:
             pins = current_pins()
@@ -140,6 +184,7 @@ def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=
             "tools": tools, "support_asset_pins": support, "scaffold": scaffold, "evaluation": evaluation,
             "assignments": assignments, "void_runs": manifest.get("void_runs", []) + void,
             "reviewed_runs": manifest.get("reviewed_runs", []) + reviewed,
+            "withdrawn_assignments": manifest.get("withdrawn_assignments", []) + withdrawn,
             "amendments": amendments + [{
                 "number": number, "at_utc": utc_now(), "reason": reason,
                 "previous_registration": file_ref(archive, root) | {"registration_sha256": old_sha},
@@ -153,12 +198,16 @@ def amend(root, *, reason, evidence, replaced_assignment=None, acknowledged_run=
         # The registration and the ledger's binding change together; --rebind repairs a cut between them.
         with closing(connect(root / "runs" / "ledger.sqlite3")) as db, db:
             db.execute("UPDATE binding SET manifest_sha256 = ?", (canonical_sha(load(temporary)[0]),))
+            # A note for whoever reads the ledger; the driver goes by the registration's assignments.
+            db.executemany("UPDATE runs SET state = 'withdrawn', last_error = NULL WHERE assignment_id = ? "
+                           "AND state NOT IN ('finished', 'accepted', 'running')",
+                           [(item["assignment_id"],) for item in withdrawn])
             os.replace(temporary, path)
         manifest, new_sha = load(path)
         outcome = {"amendment": number, "previous_registration_sha256": old_sha, "registration_sha256": new_sha,
                    **{key: amended["amendments"][-1].get(key) for key in (
-                       "replacement_assignment_id", "kept_as_outcome", "changed_scaffold", "changed_evaluation",
-                       "asset_pins")}}
+                       "replacement_assignment_id", "kept_as_outcome", "withdrawn_arm", "changed_scaffold",
+                       "changed_evaluation", "asset_pins")}}
         if replaced_assignment is not None:
             outcome["replacement_run_id"] = reserve(root, manifest)[outcome["replacement_assignment_id"]]
         return outcome
@@ -170,6 +219,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--replaced-assignment")
     parser.add_argument("--acknowledge-run")
+    parser.add_argument("--withdraw-arm")
     parser.add_argument("--refresh-pins", action="store_true")
     parser.add_argument("--refresh-files", action="store_true")
     parser.add_argument("--rebind", action="store_true")
@@ -182,6 +232,7 @@ if __name__ == "__main__":
         if not args.reason:
             parser.error("an amendment needs --reason")
         result = amend(TEST_ROOT, replaced_assignment=args.replaced_assignment,
-                       acknowledged_run=args.acknowledge_run, reason=args.reason, evidence=args.evidence,
+                       acknowledged_run=args.acknowledge_run, withdrawn_arm=args.withdraw_arm,
+                       reason=args.reason, evidence=args.evidence,
                        refresh_pins=args.refresh_pins, refresh_files=args.refresh_files)
     print(json.dumps(result, ensure_ascii=False, indent=1))

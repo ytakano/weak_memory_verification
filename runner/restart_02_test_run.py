@@ -569,9 +569,15 @@ def needs_review(rows, manifest):
     return pending
 
 
+def present(rows, manifest):
+    """The ledger rows of the registration's assignments; a withdrawn assignment keeps a row that never runs."""
+    assignments = {item["assignment_id"] for item in manifest["assignments"]}
+    return [row for row in rows if row["assignment_id"] in assignments]
+
+
 def advance(root, backend, ledger, manifest, sha):
     recover(root, backend, ledger)
-    rows = reconcile(ledger, backend, manifest, STAGE, QuotaObservation("unknown"))
+    rows = present(reconcile(ledger, backend, manifest, STAGE, QuotaObservation("unknown")), manifest)
     # Decided from the records each time, so that neither a restart nor `collect` lets the next trial start.
     if needs_review(rows, manifest):
         return "trial_needs_review", rows
@@ -590,7 +596,7 @@ def advance(root, backend, ledger, manifest, sha):
     reconcile(ledger, backend, manifest, STAGE, quota, new_start_limit=1)
     with p3_run.control_lock(root, "worker"):
         status = work(root, backend, ledger, manifest, sha)
-    rows = reconcile(ledger, backend, manifest, STAGE, QuotaObservation("unknown"))
+    rows = present(reconcile(ledger, backend, manifest, STAGE, QuotaObservation("unknown")), manifest)
     if needs_review(rows, manifest):
         return "trial_needs_review", rows
     return status.state if status else "no_accepted_job", rows
@@ -618,7 +624,9 @@ def overview(rows, manifest):
             "terminal": len(terminal), "states": dict(Counter(row["state"] for row in runs)),
             "stop_reasons": dict(Counter(row["stop_reason"] for row in terminal)),
             "submissions": dict(Counter(row["submission_status"] for row in terminal)),
-            "void_runs": void, "needs_review": needs_review(rows, manifest), "runs": runs}
+            "void_runs": void, "needs_review": needs_review(rows, manifest),
+            "withdrawn": [item["assignment_id"] for item in manifest.get("withdrawn_assignments", [])],
+            "runs": runs}
 
 
 def main():
