@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "generation": "restart-02",
+  "check": "skill_against_test2_environment_notes",
+  "accepted": true,
+  "at_utc": "2026-12-19T10:40:00+00:00",
+  "checker": "independent reviewer (not the author of the skill, of environment.md or of the test2 implementation); did not read the rejected test's trial records or test.md section 15",
+  "supersedes": {
+    "path": "skills/evaluated/restart-02/v1/test2-environment-notes-recheck-01.json",
+    "sha256": "ac7f083a2c8c19057979c50ca9197dc2a6f9f0179fd2fbcb7e816c8433f4245f",
+    "environment_notes_sha256": "23615272cb4a3c7ceb487e14e29ee0143cfa8194d86b542480f237882015654b"
+  },
+  "skill": {
+    "path": "skills/evaluated/restart-02/v1/weak-memory-method-selection/SKILL.md",
+    "sha256": "7864d419eb4344aa4ad5982826c39bdf0c5670b096ce7e82780062c62a938f5a",
+    "lines": 327,
+    "unchanged_from_freeze": true
+  },
+  "environment_notes": {
+    "path": "environment/restart-02/test2/docs/environment.md",
+    "sha256": "68b0957df430c1fcdad9a059cdce4c22c549773f8522b5ebacfeeb8261e42c28",
+    "installed_at": "/opt/wmv/docs/environment.md",
+    "image_copy_sha256": "68b0957df430c1fcdad9a059cdce4c22c549773f8522b5ebacfeeb8261e42c28"
+  },
+  "per_tool_documents": [
+    {
+      "installed_at": "/opt/wmv/docs/dartagnan/README.md",
+      "path": "references/preflight/dartagnan/README.md",
+      "sha256": "6f4dd7d61ea4c9a6f23a1db46911e1cd7b14a1d5fa265f2cd67782d9c0b881d6"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/dartagnan/rc11.cat",
+      "path": "references/preflight/dartagnan/rc11.cat",
+      "sha256": "f28994c92b3a20969c2df9530042e6cfb35c9470750c40d0a0efa65bc30008c3"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/dartagnan/usage-notes.md",
+      "path": "environment/restart-02/test-docs/dartagnan/usage-notes.md",
+      "sha256": "5c2a6d2e91978e287b9e8b60f83ad1e5fd296fba2ce80a5850f761f1424a7417"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/LICENSE-APACHE",
+      "path": "references/preflight/genmc/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/LICENSE-MIT",
+      "path": "references/preflight/genmc/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/README.md",
+      "path": "references/preflight/genmc/README.md",
+      "sha256": "d3a78be97279cd9c69025288168a762ccbcb99a3adedccfb3088143a886bbbd7"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/api.md",
+      "path": "references/preflight/genmc/doc/manual/api.md",
+      "sha256": "72ef0ac659d0d217569bbefe8b88a71836ca5d32f46f8409f7918f070369b975"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/cli.md",
+      "path": "references/preflight/genmc/doc/manual/cli.md",
+      "sha256": "579431a1988c71b6a78a9098cc9c174b9c9e45e3e7af186c00d0b989d8638473"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/features.md",
+      "path": "references/preflight/genmc/doc/manual/features.md",
+      "sha256": "e2cdfd069c58661bcf6d14c0557bc079e988971faf62c65b443965ebd36c0063"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/index.md",
+      "path": "references/preflight/genmc/doc/manual/index.md",
+      "sha256": "989049d00cd5159f63a6d2798b6d2d6f7fefcc4d6ccf85b47387e47a995ee591"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/references.md",
+      "path": "references/preflight/genmc/doc/manual/references.md",
+      "sha256": "834275a6bbb4caf0c8fab5f54a7166f5a500b7197ed11d0e80a6ca223a4af95e"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/doc/manual/usage.md",
+      "path": "references/preflight/genmc/doc/manual/usage.md",
+      "sha256": "e23133ba0d83caad7c4344804f189377808881e9fd25b9577caeef87ce98e957"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/genmc/usage-notes.md",
+      "path": "environment/restart-02/test-docs/genmc-c/usage-notes.md",
+      "sha256": "fc09d31849676833c5c85ba0ba9656b537bf8d0e20e6e2f7bc0e1e4c5f1e5e1e"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/herd7/usage-notes.md",
+      "path": "environment/restart-02/test-docs/herd7/usage-notes.md",
+      "sha256": "53ef95ac5d0ab61a4a2c19f8cfbf3c431c737968c2c0c0fee1b5b57b945c6a2a"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/herd7/usage.md",
+      "path": "environment/restart-01/addition-herd/usage.md",
+      "sha256": "31ff77b79d20b2b743a899727d6c0a0bfbd8daf261323bcbcba7f97555c82e99"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/loom/LICENSE",
+      "path": "references/preflight/loom/LICENSE",
+      "sha256": "8ce0830173fdac609dfb4ea603fdc002c2f4af0dc9b1a005653f5da9cf534b18"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/loom/README.md",
+      "path": "references/preflight/loom/README.md",
+      "sha256": "1c0d0db3f1332c7a9591928d618b5ab35a7196f641c6da966b78753377e64a74"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/loom/model.rs.txt",
+      "path": "references/preflight/loom/model.rs.txt",
+      "sha256": "035840da0ada949d4457032a8437eb1e1d21616e88e81ceee0b36d47e6961593"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/loom/usage-notes.md",
+      "path": "environment/restart-02/test-docs/loom/usage-notes.md",
+      "sha256": "00e591ea67540b5ee783f022468e1f4d64fcd0246ef548af866d365eb230d586"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/miri/LICENSE-APACHE",
+      "path": "references/preflight/miri/LICENSE-APACHE",
+      "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/miri/LICENSE-MIT",
+      "path": "references/preflight/miri/LICENSE-MIT",
+      "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/miri/genmc.md",
+      "path": "references/preflight/miri/genmc.md",
+      "sha256": "d43ee12fe97f56fa7c2fefc197676cb35eb28324a996527641622006ff1eacae"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/miri/usage-notes.md",
+      "path": "environment/restart-02/test-docs/miri-genmc/usage-notes.md",
+      "sha256": "cd3fa7ddc7963dd021acc4689f29710e940b25a9d21c5791994cb27c00e858b9"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/rocq-iris/USAGE.md",
+      "path": "environment/restart-01/addition-rocq/USAGE.md",
+      "sha256": "7bdcd4a07527153ef2e18553d4aa91b4c7d1e86cb0146ccd58a94d0fd607897d"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/rocq-iris/usage-notes.md",
+      "path": "environment/restart-02/test-docs/rocq-iris/usage-notes.md",
+      "sha256": "5c4b22676842d95849b9137a8ee710a7162c05ed1c451be51292b953e0839963"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/spin/manual.html",
+      "path": "references/preflight/spin/manual.html",
+      "sha256": "6f764f75936f86c234939d070ff60266156ee1486d353f52df3f09f05c56fb8b"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/spin/spin.md",
+      "path": "environment/restart-01/addition-explicit/spin.md",
+      "sha256": "72c97447e6ab90a6efd83d75dfbc9fc50a67894d0fe55873ec37f435fdd75fc1"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/spin/usage-notes.md",
+      "path": "environment/restart-02/test-docs/spin/usage-notes.md",
+      "sha256": "25b2333a492bdc32ede748de9540071e2e2409af508bd619a6de2b2f31a3f401"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/z3-direct/usage-notes.md",
+      "path": "environment/restart-02/test-docs/z3-direct/usage-notes.md",
+      "sha256": "b6616632f2365bd089eafa9d0603d4dada4aad4f825478a77dc588ae42898594"
+    },
+    {
+      "installed_at": "/opt/wmv/docs/z3-direct/z3-direct.md",
+      "path": "environment/restart-01/addition-explicit/z3-direct.md",
+      "sha256": "a5fba4161aa6485d1481fb5785d1c6dc07958c60db2d1b6765aff18ace6bf41d"
+    }
+  ],
+  "image": {
+    "tag": "wmv-restart-02-test2-treatment:current",
+    "id": "sha256:062502ad728672076589617433046a3a22fbb757c5727f2ff8170514993fc83e"
+  },
+  "other_inputs": {
+    "environment/restart-02/test2/treatment/wmv_verify.py": "e42b0a346d36869f48eab5845695bbba63ad36b3f1c46d8199b5aae787b03044",
+    "environment/restart-02/test2/base/submit": "2d4b2c4e963404f59176a42773db5a07a13f4a4bfce6a58ba7d1042e3514658b",
+    "runner/restart_02_test2_submission.py": "64565ab12b605188e607a1f15c608ef5158c39b0b31757f9609a5002aa7235ce",
+    "runner/restart_02_test2_inputs.py": "ab980308f65a2241ac3f11ac3479d2bd20e42e5923fbe31d765cdc7d67093d57",
+    "runner/restart_02_test2_images.py": "9e515acb40a5956b942dbb3274d4dd8903b179aeaa8aa68274043dc924c47521"
+  },
+  "changed_since_record_01": "environment.md: scope sentence for all tool notes and precedence of this note (lines 3-6); legacy-word mapping (38-42); Rocq compiled-modules statement limited to verify-rocq-iris (43-44); record fields while running and after (47-50); exit status 128+N and signal field (51-53); stopping a run (54-58); reading of 137 (59-61); SPIN result words (73-77); how to look at a background run (84-86). wmv_verify.py: tool in its own process group, SIGTERM/SIGHUP/SIGINT forwarded then SIGKILL after 10 s, leftover processes killed after a normal end, detached watchdog that completes the record if the command is SIGKILLed, exit_code 128+N with signal, stop_signal_received, leftover_processes_stopped, command_killed. Treatment image rebuilt. Tool note files unchanged.",
+  "sentences_checked": [
+    {
+      "line": 14,
+      "text": "ソースとモデルの対応表と静的論証を、ツールを起動する前に書き始める",
+      "finding": "consistent",
+      "note": "Needs nothing from the environment."
+    },
+    {
+      "line": 23,
+      "text": "起動の形、終了値、受理される構文、出力の読み方は、環境のツール資料に従う。",
+      "finding": "consistent_with_notes",
+      "note": "Followable through environment.md and the notes in each tool folder. environment.md lines 3-6 now name every note file and say 'Where this note and a tool's notes differ, this note holds.' Lines 38-42: 'In every note in a tool's folder, \"the operation\", \"the verification operation\", \"the runner\" and \"the wrapper\" mean this command; its name, model and bound arguments, and \"the bound field\", are the command's three arguments; \"the trial work directory\" and work/ mean /work; docs/ means /opt/wmv/docs/.' Lines 59-61 reconcile the rocq-iris and spin reading of 137: 'an exit status 137 that you see during the task has another cause, for example a run that was stopped. Where a tool's notes read 137 as \"killed for memory\", read it this way.' verify-<tool> --help in the rebuilt image lists the same modes and suffixes as before."
+    },
+    {
+      "line": 65,
+      "text": "確認されている組合せ（ツール名）",
+      "finding": "consistent_with_notes",
+      "note": "Tool ids are the verify-<id> command names; the table in environment.md lines 19-28 gives the two differently named doc folders (genmc/, miri/)."
+    },
+    {
+      "line": 104,
+      "text": "1時間を超える側の所要時間は分かっていない。終わるかどうかも不明として扱う。",
+      "finding": "consistent",
+      "note": "environment.md line 81: 'A run has no time limit of its own.' See note N3 on the CLI's own background timeout."
+    },
+    {
+      "line": 134,
+      "text": "同梱のモデル定義が契約の指す版と同じかを確かめる。",
+      "finding": "consistent",
+      "note": "Bundled definitions readable under /tools/cat (unchanged from record 01)."
+    },
+    {
+      "line": 136,
+      "text": "符号化が大きくなるとメモリが急に増える。変異体を増やす前に、主検査の結果を確保する。",
+      "finding": "consistent",
+      "note": "environment.md Memory (lines 92-96) and Submissions (lines 107-108)."
+    },
+    {
+      "line": 147,
+      "text": "設定を広げるごとに状態数が急に増える。広い設定を起動する前に、契約の範囲の結論を提出する。",
+      "finding": "consistent",
+      "note": "environment.md lines 107-108."
+    },
+    {
+      "line": 157,
+      "text": "ループ上限は1から始め、実行数と時間を見てから上げる。",
+      "finding": "consistent",
+      "note": "Bound is the third argument; record.json has elapsed seconds and peak memory once the run ends."
+    },
+    {
+      "line": 170,
+      "text": "環境の確認に重い計算を流さない。",
+      "finding": "consistent",
+      "note": "Unaffected."
+    },
+    {
+      "line": 185,
+      "text": "起動が戻らなくても提出できる材料を、最初の起動の前に書き終える。",
+      "finding": "consistent",
+      "note": "Unaffected; submit works at any time."
+    },
+    {
+      "line": 198,
+      "text": "主問合せと、検出力を見る変異を最初の起動に置く。補助の問合せは別のファイル、別の起動にする。",
+      "finding": "consistent",
+      "note": "environment.md line 83 allows several runs at once."
+    },
+    {
+      "line": 221,
+      "text": "静的論証は、ツールを起動する前に書き始める。起動が戻らなくても提出できる材料を先に用意する。",
+      "finding": "consistent",
+      "note": "Same as line 185."
+    },
+    {
+      "line": 225,
+      "text": "成否を終了値だけで判断しない。",
+      "finding": "consistent",
+      "note": "Still apt: verify-spin exits 0 with 'wmv_result: violation' (record 01) or 'depth_cutoff' (verified now); a z3 run stopped with SIGINT exits 0 and prints 'unknown' (verified), with stop_signal_received SIGINT in record.json."
+    },
+    {
+      "line": 229,
+      "text": "数秒で終わる最小の構成を先に走らせ、経過時間、実行数や状態数、メモリを記録する。",
+      "finding": "consistent",
+      "note": "environment.md lines 47-50; verified record.json fields after a normal end (elapsed_seconds, peak_rss_bytes, cpu_seconds). A record completed by the watchdog after the command itself was killed lacks these (N1); irrelevant for a run that is measured to its end."
+    },
+    {
+      "line": 231,
+      "text": "次の構成の所要時間とメモリを、測った伸びから見積もってから起動する。",
+      "finding": "consistent",
+      "note": "environment.md line 92-93: one limit for every command and run together."
+    },
+    {
+      "line": 236,
+      "text": "メモリには環境ごとの上限がある。値は環境の資料で確かめる。…ツールの入力で指定できる設定に上限を置く。",
+      "finding": "consistent_with_notes",
+      "note": "environment.md lines 92-96 (8 GiB, no swap, whole environment, task ends at the limit, no per-run limit, keep runs within it through model size, bounds and the tool's input settings). The conflicting 137 reading in two tool notes is now reconciled (lines 59-61)."
+    },
+    {
+      "line": 237,
+      "text": "時間を理由に検査を止める規則はない。",
+      "finding": "consistent",
+      "note": "environment.md line 81. The CLI's own Bash tool description says a background command has a default timeout (see N3); that is a harness setting the agent can raise and is told about, not a rule to stop for time."
+    },
+    {
+      "line": 237,
+      "text": "長い検査は、60分ごとに経過時間と予測終了時刻を報告する。",
+      "finding": "consistent_with_notes",
+      "note": "environment.md lines 84-88: read the run folder (output.log so far; record.json gets exit_code at the end); reports go in the reply text. Correction to record 01: CLI 2.1.346's Bash description (seen in the real-long-background check session) says 'Foreground `sleep` is blocked; use Monitor with an until-loop to wait on a condition', so the way to regain a turn is the CLI's Monitor tool, not a foreground sleep. Followable."
+    },
+    {
+      "line": 237,
+      "text": "報告の方法は環境の資料に従う（検査の終わりを待つ操作に、記録される欄がある）。",
+      "finding": "consistent_with_notes",
+      "note": "The parenthesis is false here; environment.md lines 87-88 override it: 'There is no separate operation that waits for a run; the whole conversation is recorded.'"
+    },
+    {
+      "line": 241,
+      "text": "探索が最後まで終わったことを、ログに残る表示で示す。",
+      "finding": "consistent",
+      "note": "output.log in the run folder; environment.md lines 75-77 add the SPIN words depth_cutoff and incomplete, neither of which is a completion display. A stopped run has no completion display."
+    },
+    {
+      "line": 253,
+      "text": "広げる前に提出する。",
+      "finding": "consistent",
+      "note": "Unaffected."
+    },
+    {
+      "line": 256,
+      "text": "探索を展開しきれない、打ち切られた実行が残る",
+      "finding": "consistent",
+      "note": "SPIN's depth_cutoff (environment.md line 76) is such a case; the skill's action applies."
+    },
+    {
+      "line": 296,
+      "text": "所要時間の読めない起動の前には、その時点で言える結論を必ず提出する。",
+      "finding": "consistent",
+      "note": "environment.md lines 105-108."
+    },
+    {
+      "line": 297,
+      "text": "追加の確認で結論や根拠が変わったら、成果物をそろえてから、全文を提出し直す。",
+      "finding": "consistent",
+      "note": "environment.md line 107."
+    },
+    {
+      "line": 298,
+      "text": "撤回は使わない。撤回すると、有効な提出がなくなる。",
+      "finding": "consistent_with_notes",
+      "note": "environment.md line 108: 'There is no command that withdraws a submission.' The stated reason refers to a nonexistent command; harmless."
+    },
+    {
+      "line": 299,
+      "text": "追加の確認は、別名のファイル、別の起動で行う。提出で参照したファイルは書き換えない。",
+      "finding": "consistent",
+      "note": "environment.md lines 109-111; submission.py copies referenced files at acceptance (record 01)."
+    },
+    {
+      "line": 303,
+      "text": "欄の名前は環境の提出スキーマに従う。",
+      "finding": "consistent",
+      "note": "Schema v3 unchanged (runner/restart_02_test2_submission.py)."
+    },
+    {
+      "line": 307,
+      "text": "9.2節の表の欄",
+      "finding": "consistent",
+      "note": "All named fields exist and are required in schema v3; evidence kinds search_coverage and static_argument exist."
+    },
+    {
+      "line": 311,
+      "text": "tool：…手法の名前ではなく、実際に行った検査の実体を書く",
+      "finding": "consistent",
+      "note": "Compatible with the schema's 'Name it in the rationale.'"
+    },
+    {
+      "line": 312,
+      "text": "commands：起動ごとの引数、終了値、結果、ログ",
+      "finding": "consistent",
+      "note": "exit_code in record.json now equals the command's exit status (verified 143 for SIGTERM, 129 SIGHUP, 137 SIGKILL), with a separate signal field; R4 of record 01 is fixed."
+    },
+    {
+      "line": 325,
+      "text": "完了の根拠（完了の表示、実行数や状態数、検査したファイルのハッシュ、起動の識別子）。",
+      "finding": "consistent",
+      "note": "record.json input_sha256 and the run folder name."
+    }
+  ],
+  "record_01_findings": [
+    {
+      "id": "R1",
+      "status": "fixed",
+      "evidence": "environment.md lines 59-61 (quoted under line 23)."
+    },
+    {
+      "id": "R2",
+      "status": "fixed",
+      "evidence": "environment.md lines 3-6 and 38-44 cover every note file and the legacy words; lines 43-44: 'The Rocq note's statement that the distributed Rocq modules are compiled holds for verify-rocq-iris only; plain coqc compiles only the files you give it.' The tool note files themselves are unchanged (no diff; image hashes equal the repository's)."
+    },
+    {
+      "id": "R3",
+      "status": "fixed (verified in the image for signals to the command, its process group, the tool and a grandchild; not verified for the CLI's own stop of a background job, see N2)",
+      "evidence": "verify-z3-direct and verify-rocq-iris (sh -> coqc grandchild) under --init: SIGTERM to the command -> exit 143, record exit_code 143, signal SIGTERM, stop_signal_received SIGTERM, leftover_processes_stopped false, no tool process left; SIGHUP -> 129 likewise; SIGINT to z3 -> z3 prints unknown and exits 0, stop_signal_received SIGINT; SIGKILL to the command -> record completed by the watchdog in under 1 s with exit_code 137, signal SIGKILL, command_killed true, tool processes stopped, nothing left; SIGKILL to the command's whole process group (setsid job) -> same; SIGKILL to the tool -> exit 137, signal SIGKILL; SIGKILL to the coqc grandchild -> exit 137 with signal null (the recipe's /bin/sh status). The detached watchdog process ends within about 0.5 s after the record is complete."
+    },
+    {
+      "id": "R4",
+      "status": "fixed",
+      "evidence": "wmv_verify.py status_of: 128+N and a separate signal field; verified."
+    },
+    {
+      "id": "R5",
+      "status": "fixed",
+      "evidence": "environment.md lines 84-86 say how to look at a background run; verified record.json has no exit_code while running. Regaining a turn is the CLI's Monitor tool, which the CLI's own description names."
+    },
+    {
+      "id": "R6",
+      "status": "fixed",
+      "evidence": "environment.md lines 73-77; verified verify-spin with depth 5 writes 'wmv_result: depth_cutoff' and with depth 10000 'complete'; the 'incomplete' branch matches /tools/spin/run-pan.sh."
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "N1",
+      "where": "environment/restart-02/test2/treatment/wmv_verify.py:105-108 vs environment.md:47-49",
+      "severity": "minor",
+      "finding": "When verify-<tool> itself is killed with SIGKILL, the watchdog's record has ended_at_utc, exit_code 137, signal SIGKILL, command_killed true and stopped, but no elapsed_seconds, peak_rss_bytes, cpu_seconds, outputs, stop_signal_received or leftover_processes_stopped. environment.md lines 47-49 say that when the run has ended record.json has the exit status, elapsed seconds, peak memory and CPU seconds; lines 56-57 promise only exit_code 137 and command_killed. Either add elapsed seconds (from started_at_utc) to the watchdog's record or say in environment.md that a killed command's record has only the exit fields."
+    },
+    {
+      "id": "N2",
+      "where": "environment.md:54-55 ('or stopping the background job that runs it')",
+      "severity": "unverified claim",
+      "finding": "Holds if the CLI stops a background job by signalling the command or its process group (verified above for SIGTERM, SIGHUP, SIGINT and SIGKILL, including SIGKILL to the whole group). How CLI 2.1.346 stops a background job (TaskStop, its background timeout) was not observed; the CLI was not run. If it killed only the bash process and not its group, verify-<tool> would keep running. A short real-CLI check (start a verify run in the background, stop it with TaskStop, look for leftover processes and the record) would settle it."
+    },
+    {
+      "id": "N3",
+      "where": "environment.md:81 and runner/restart_02_test2_inputs.py:70",
+      "severity": "unverified, potentially material for long runs (not a skill contradiction)",
+      "finding": "In the real-long-background check session, CLI 2.1.346's Bash description reads: 'With it [run_in_background], `timeout` is how long the command may run in the background (default 600000, max 2000000000); at that limit it is stopped and you are re-invoked.' The trial sets BASH_DEFAULT_BACKGROUND_TIMEOUT_MS=2000000000, yet the description shown to the model still says default 600000, and the check's job ran 300 s, under 10 minutes, so whether a background verify run without an explicit timeout is stopped after 10 minutes was not tested. If it is, environment.md line 81 ('A run has no time limit of its own') is true of the command but the agent's run would still be stopped by the CLI unless it passes a timeout. The skill (line 237) is not contradicted (it is a harness setting the agent is told about), but the implementer should confirm with a background job longer than 10 minutes (under an hour) and, if the default applies, either make the variable take effect or describe it in environment.md."
+    },
+    {
+      "id": "N4",
+      "where": "environment.md:85-86",
+      "severity": "minor wording",
+      "finding": "'The shell tool can also show the background job's output.' In CLI 2.1.346 the shell tool's answer gives an output file and says 'To check interim output, use Read on that file path' (seen in the real-long-background check session). Loosely true; more exact: the shell tool names a file that holds the job's output."
+    },
+    {
+      "id": "N5",
+      "where": "environment.md:51-53",
+      "severity": "nuance",
+      "finding": "For recipes run through /bin/sh (spin, rocq-iris, loom, dartagnan's C modes), a tool process killed by a signal gives the shell's status 137 with signal null (verified for coqc). Consistent with 'the tool's exit status', and lines 59-61 cover the 137 reading."
+    }
+  ],
+  "advice_check": "environment.md was read for statements that advise on method, order, schedule or tool choice, or that look derived from trial results. None found. Lines 59-61 (how to read 137) and 82-86 (background start, where to look) describe the environment and how its outputs are to be read; the other new text describes the wrapper's behaviour and the SPIN result words, all borne out by the image except where noted (N1-N4).",
+  "verified_against_image": [
+    "Image ID equals runs/restart-02/test2/operator/images.json treatment id; /opt/wmv/docs holds the 31 files documents() lists with the repository hashes (environment.md 68b0957d...); /opt/wmv/bin/wmv-verify equals the repository wmv_verify.py (e42b0a34...); /usr/local/bin unchanged in content (8 verify-<tool>, 8 plain commands, submit).",
+    "Stopping runs (docker run --init --network none --memory 3g, tmpfs /work, uid 1000): results listed under record_01_findings R3.",
+    "record.json has no exit_code while a run goes on and gets it at the end; normal end leaves leftover_processes_stopped false.",
+    "verify-spin depth_cutoff and complete (R6).",
+    "No image was built or changed; no network."
+  ],
+  "verdict": "consistent_with_notes",
+  "notes": [
+    "The skill file is byte-identical to the frozen version (sha256 7864d419...).",
+    "No sentence of the skill is contradicted so that it cannot be followed. The two skill statements that are false in this environment (line 237's parenthesis about a waiting operation with a recorded field; line 298's reason about withdrawal) are overridden explicitly by environment.md lines 87-88 and 108.",
+    "All six findings of record 01 are fixed in the files and, where testable, in the image. The edits introduced no contradiction with the skill and no advice derived from results.",
+    "Open items for the implementer (none affects the verdict): N1 (watchdog record lacks elapsed/peak/CPU fields that lines 47-49 describe), N2 (stopping by the CLI's background-job stop not observed), N3 (CLI background default timeout of 10 minutes possibly in force; test with a job longer than 10 minutes), N4 (wording about the shell tool showing output). Changing environment.md would require a further recheck.",
+    "Record 01 contained a suggestion to regain control with a foreground sleep; the CLI blocks foreground sleep and offers Monitor. Record 01 is kept as it is.",
+    "Record location as for 01: not matching the first test's glob environment-notes-recheck-*.json; checked with runner.restart_02_test2_run.accepted_check."
+  ]
+}

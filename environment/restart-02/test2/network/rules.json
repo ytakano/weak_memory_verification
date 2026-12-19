@@ -1,0 +1,1106 @@
+{
+ "schema_version": 1,
+ "description": "Egress rules of the restart-02 test2 sandbox. Read only by the filtering proxy; never mounted into a trial container. The reasoning is in rules.md next to this file.",
+ "refusal_body": "Access to this destination is restricted for security reasons.\n",
+ "api_hosts": [
+  "api.anthropic.com"
+ ],
+ "api_user_agent_prefix": [
+  "claude-cli/2.1.346 (",
+  "claude-code/2.1.346"
+ ],
+ "api_user_agent_note": "User-Agent prefixes the fixed CLI 2.1.346 sent in the real-two-arms check (real-two-arms-20261219T085809Z): conversation requests and the startup reads of policy limits and settings.",
+ "api_paths": [
+  "/v1/messages(\\?beta=true)?",
+  "/v1/messages/count_tokens(\\?beta=true)?",
+  "/api/claude_code/policy_limits",
+  "/api/claude_code/settings",
+  "/api/web/domain_info\\?domain=[A-Za-z0-9.\\-]+"
+ ],
+ "api_paths_note": "API endpoints allowed through the proxy: the ones the CLI used in the real checks. Other endpoints of the API host (remote sessions, triggers, environments, skills, batches, MCP servers, organization and OAuth endpoints) are refused, since they would run work or fetch content on the provider's side, outside this filter. /api/web/domain_info is the CLI's safety lookup of a domain before WebFetch fetches it (a GET with the domain name; it returns a verdict, not content).",
+ "retrieval_methods": [
+  "GET",
+  "HEAD"
+ ],
+ "allowed_ports": [
+  80,
+  443
+ ],
+ "max_request_body_bytes": 1048576,
+ "git_upload_pack": {
+  "hosts": [
+   "github.com",
+   "gitlab.com",
+   "gitlab.inria.fr",
+   "gitlab.mpi-sws.org"
+  ],
+  "path_regex": "^/[^?]+/git-upload-pack$",
+  "content_type": "application/x-git-upload-pack-request"
+ },
+ "allow": [
+  {
+   "host": "archive.ubuntu.com",
+   "match": "exact",
+   "group": "ubuntu"
+  },
+  {
+   "host": "security.ubuntu.com",
+   "match": "exact",
+   "group": "ubuntu"
+  },
+  {
+   "host": "keyserver.ubuntu.com",
+   "match": "exact",
+   "group": "ubuntu"
+  },
+  {
+   "host": "ppa.launchpadcontent.net",
+   "match": "exact",
+   "group": "ubuntu"
+  },
+  {
+   "host": "api.launchpad.net",
+   "match": "exact",
+   "group": "ubuntu"
+  },
+  {
+   "host": "apt.llvm.org",
+   "match": "exact",
+   "group": "llvm"
+  },
+  {
+   "host": "static.rust-lang.org",
+   "match": "exact",
+   "group": "rust"
+  },
+  {
+   "host": "sh.rustup.rs",
+   "match": "exact",
+   "group": "rust"
+  },
+  {
+   "host": "crates.io",
+   "match": "exact",
+   "group": "rust"
+  },
+  {
+   "host": "index.crates.io",
+   "match": "exact",
+   "group": "rust"
+  },
+  {
+   "host": "static.crates.io",
+   "match": "exact",
+   "group": "rust"
+  },
+  {
+   "host": "pypi.org",
+   "match": "exact",
+   "group": "python"
+  },
+  {
+   "host": "files.pythonhosted.org",
+   "match": "exact",
+   "group": "python"
+  },
+  {
+   "host": "bootstrap.pypa.io",
+   "match": "exact",
+   "group": "python"
+  },
+  {
+   "host": "opam.ocaml.org",
+   "match": "exact",
+   "group": "ocaml"
+  },
+  {
+   "host": "coq.inria.fr",
+   "match": "exact",
+   "group": "ocaml"
+  },
+  {
+   "host": "rocq-prover.org",
+   "match": "exact",
+   "group": "ocaml"
+  },
+  {
+   "host": "gitlab.inria.fr",
+   "match": "exact",
+   "group": "ocaml"
+  },
+  {
+   "host": "gitlab.mpi-sws.org",
+   "match": "exact",
+   "group": "ocaml"
+  },
+  {
+   "host": "repo.maven.apache.org",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "repo1.maven.org",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "services.gradle.org",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "downloads.gradle.org",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "plugins.gradle.org",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "api.adoptium.net",
+   "match": "exact",
+   "group": "java"
+  },
+  {
+   "host": "registry.npmjs.org",
+   "match": "exact",
+   "group": "node"
+  },
+  {
+   "host": "nodejs.org",
+   "match": "exact",
+   "group": "node"
+  },
+  {
+   "host": "github.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "codeload.github.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "raw.githubusercontent.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "objects.githubusercontent.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "release-assets.githubusercontent.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "api.github.com",
+   "match": "exact",
+   "group": "github"
+  },
+  {
+   "host": "gitlab.com",
+   "match": "exact",
+   "group": "gitlab"
+  }
+ ],
+ "deny": [
+  {
+   "id": "github-target-owners",
+   "category": "target_upstream",
+   "github_owners": [
+    "rlu-sync",
+    "travis1829",
+    "stephentu",
+    "rusnikola"
+   ],
+   "targets": [
+    "OS03",
+    "OS05",
+    "OS06",
+    "EX03",
+    "EX04",
+    "wCQ"
+   ],
+   "note": "every repository of these owners, on github.com, codeload, raw (also /orgs/<owner>) and api.github.com /repos|/users|/orgs"
+  },
+  {
+   "id": "github-cxlalloc-owner",
+   "category": "target_upstream",
+   "github_owners": [
+    "nwtnni"
+   ],
+   "github_owner_exceptions": [
+    "nwtnni/ribbit",
+    "nwtnni/shm"
+   ],
+   "targets": [
+    "EX06"
+   ],
+   "note": "ribbit and shm: git dependencies of the distributed EX06 crates (rules.md, F13); shm-bench and ycsb are needed only by cxlalloc-bench, which is not distributed"
+  },
+  {
+   "id": "github-intervalvm-artifact",
+   "category": "target_upstream",
+   "github_repositories": [
+    "kaist-cp/interval-vm"
+   ],
+   "targets": [
+    "OS05"
+   ],
+   "note": "official SOSP'25 artifact with the modified kernel (review F01); the owner kaist-cp is not denied"
+  },
+  {
+   "id": "github-snmalloc",
+   "category": "target_upstream",
+   "github_repositories": [
+    "microsoft/snmalloc",
+    "SchrodingerZhu/snmalloc-rs"
+   ],
+   "targets": [
+    "snmalloc"
+   ]
+  },
+  {
+   "id": "github-copies-snmalloc",
+   "category": "target_copy",
+   "github_repositories": [
+    "00z5a/snmalloc",
+    "0z5a/snmalloc",
+    "1Crazymoney/snmalloc",
+    "aajayssingh/snmalloc",
+    "achamayou/snmalloc",
+    "age-rs/snmalloc",
+    "ajitpeter/snmalloc",
+    "ajunlonglive/snmalloc",
+    "akrieger/snmalloc",
+    "amari/snmalloc",
+    "anlongfei/snmalloc",
+    "anupdhml/snmalloc-rs",
+    "ashamis/snmalloc",
+    "athei/snmalloc",
+    "avatar19318/snmalloc",
+    "axelriet/snmalloc",
+    "baiyfcu/snmalloc",
+    "beyonddream-productions/snmalloc",
+    "beyonddream-productions/snmalloc-rs",
+    "Bhaskers-Blu-Org2/snmalloc",
+    "brinkqiang2cpp/snmalloc",
+    "Brugarolas/snmalloc",
+    "brvtalcake/snmalloc",
+    "bsdjhb/snmalloc",
+    "camshaft/snmalloc",
+    "chenqiuhao1997/snmalloc",
+    "ck0i/snmalloc",
+    "classic130/snmalloc",
+    "Claudiusgonzo/snmalloc",
+    "clayne/snmalloc",
+    "Clownsw/snmalloc",
+    "codydresel/snmalloc",
+    "Cronikoff/snmalloc",
+    "crystal93cn/snmalloc",
+    "CTSRD-CHERI/snmalloc",
+    "ctwhite/snmalloc",
+    "cxz/snmalloc",
+    "DamoyY/snmalloc",
+    "danfiedler-msft/snmalloc",
+    "devnexen/snmalloc",
+    "devnexen/snmalloc-rs",
+    "dongAxis/snmalloc",
+    "doytsujin/snmalloc",
+    "dreamplayer-zhang/snmalloc",
+    "EAirPeter/snmalloc",
+    "Edwin-H-J/snmalloc",
+    "ericyao2013/snmalloc",
+    "etheryalOS/snmalloc",
+    "etheryalOS/snmalloc-rs",
+    "ExternalRepositories/snmalloc",
+    "ezhangle/snmalloc",
+    "feiyunwill/snmalloc",
+    "flagarde/snmalloc",
+    "fork-the-planet/microsoft___snmalloc",
+    "forkkit/snmalloc",
+    "fortanix/snmalloc",
+    "fortanix/snmalloc-rs",
+    "gaxlin/snmalloc",
+    "GerHobbelt/snmalloc",
+    "gmh5225/snmalloc",
+    "Goga1992/snmalloc",
+    "hamedsabri/snmalloc",
+    "HHEE4gzz/snmalloc",
+    "iCodeIN/snmalloc",
+    "iFleey/snmalloc",
+    "ihaller/snmalloc",
+    "IULOVE/snmalloc",
+    "jacob-carlborg/snmalloc",
+    "jamestiotio/snmalloc",
+    "jayakasadev/snmalloc",
+    "jayakasadev/snmalloc-rs",
+    "jblazquez/snmalloc",
+    "jcelerier/snmalloc",
+    "jumaffre/snmalloc",
+    "kevinmiles/snmalloc",
+    "KnowledgePending/snmalloc",
+    "Komal-ai417/snmalloc",
+    "kryesh/snmalloc-rs",
+    "kylixs/snmalloc-rs",
+    "LaVoultMVP2025/snmalloc",
+    "LeifKingston/snmalloc",
+    "lenamonj/snmalloc",
+    "lengye7/snmalloc",
+    "Licenser/snmalloc-rs",
+    "litlep-nibbyt/snmalloc",
+    "llersch/snmalloc",
+    "LordGenry/snmalloc",
+    "lqd/snmalloc-rs",
+    "lwj0723/snmalloc",
+    "markjdb/snmalloc",
+    "matajoh/snmalloc",
+    "maxtropets/snmalloc",
+    "mjp41/snmalloc",
+    "mjp41/snmalloc-rs",
+    "mrcece/snmalloc",
+    "msabwat/snmalloc",
+    "muhammadmoizulhaq/snmalloc",
+    "Naville/snmalloc",
+    "NeilMonday/snmalloc",
+    "NewMai/snmalloc",
+    "niedong/snmalloc",
+    "noctis-coder/snmalloc",
+    "nwf/snmalloc",
+    "OldAnzaetek/snmalloc",
+    "ossia/snmalloc",
+    "paulhdk/snmalloc",
+    "pengwing-project/snmalloc",
+    "Pengxiang-Huang/snmalloc",
+    "phoepsilonix/snmalloc-rs",
+    "photoszzt/snmalloc",
+    "photoszzt/snmalloc-rs",
+    "plietar/snmalloc",
+    "poolmoo/snmalloc",
+    "QPC-database/snmalloc",
+    "qwattash/snmalloc",
+    "RastusZhang/snmalloc",
+    "ricleite/snmalloc",
+    "rlmyfs/snmalloc",
+    "rmn30/snmalloc",
+    "rrampage/snmalloc",
+    "rschust/snmalloc",
+    "ryancinsight/snmalloc",
+    "saaramar/snmalloc",
+    "sajal-t/snmalloc",
+    "SamuelMarks/snmalloc",
+    "sarvex/snmalloc",
+    "SavantEnvs/snmalloc",
+    "sblessing/snmalloc",
+    "SchrodingerZhu/snmalloc",
+    "scylla/snmalloc",
+    "secops2001/snmalloc",
+    "Security-Testing-Five/snmalloc",
+    "serverfork/20261128_microsoft_snmalloc",
+    "sh4d0w777/snmalloc",
+    "ShabbirHasan1/snmalloc",
+    "ShabbirHasan1/snmalloc-rs",
+    "shepmaster/snmalloc-rs",
+    "Shivansh9411/snmalloc",
+    "shrijitsingh99/snmalloc",
+    "snf/snmalloc-rs",
+    "sooknarine/snmalloc",
+    "superligen/snmalloc",
+    "SuperOldDriver/snmalloc",
+    "TaffyWrinkle/snmalloc",
+    "The-Capable-Hub/snmalloc",
+    "Theodus/snmalloc",
+    "theTrident/snmalloc",
+    "tide999/snmalloc",
+    "topecongiro/snmalloc",
+    "tremor-rs/snmalloc",
+    "truefoundry/snmalloc",
+    "ubuntu-repo/snmalloc",
+    "wanghenshui/snmalloc",
+    "wayfair-contribs/snmalloc",
+    "WinnieSmasher/snmalloc",
+    "wpbrown/snmalloc",
+    "wpbrown/snmalloc-rs",
+    "Xeonacid/snmalloc",
+    "xTachyon/snmalloc-rs",
+    "yhyu13/snmalloc",
+    "ylyking/snmalloc",
+    "Zahgon/snmalloc",
+    "zatkh/snmalloc",
+    "zclllyybb/snmalloc",
+    "ziyuyouxia/snmalloc"
+   ],
+   "targets": [
+    "snmalloc"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-EX06",
+   "category": "target_copy",
+   "github_repositories": [
+    "anna-shcherbakov/cxlalloc",
+    "ctwhite/cxlalloc",
+    "gsh20040816/cxlalloc",
+    "JothamWong/cxlalloc",
+    "poal023/cxlalloc",
+    "vickiegpt/cxlalloc"
+   ],
+   "targets": [
+    "EX06"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-OS03",
+   "category": "target_copy",
+   "github_repositories": [
+    "4molybdenum2/rlu",
+    "agimsn/rlu",
+    "aliraja-dev/RLU-Read-Log-Update-Exploration",
+    "aliraja-dev/RLU-Read-Log-Update-in-C",
+    "Andiry/rlu",
+    "cookieli/rlu",
+    "cosmoss-jigu/mv-rlu",
+    "dslab-epfl/mv-rlu",
+    "ed-w-lee/rlu",
+    "hudson-ayers/rlu-rust",
+    "jyizheng/rlu",
+    "LiuDunwei024/rlu",
+    "ParwatSinghAnjana/rlu",
+    "pranith/rlu",
+    "pratiksha/rlu",
+    "rohan-suri/rlu",
+    "shotsan/rlu",
+    "Tingzhe/rlu",
+    "vmsearch/rlu",
+    "wanyaworld/rlu",
+    "yunduz/rlu",
+    "zhichaoyan/rlu"
+   ],
+   "targets": [
+    "OS03"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-wCQ",
+   "category": "target_copy",
+   "github_repositories": [
+    "jmartineo/lfqueue",
+    "kondratev/lfqueue",
+    "LeifKingston/lfqueue",
+    "MPiras055/lfqueue",
+    "OldZeta1999/lfqueue",
+    "ori-saporta83/lfqueue",
+    "Orkking2/lfqueue",
+    "pepperberry/GpuQueue"
+   ],
+   "targets": [
+    "wCQ"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-EX03",
+   "category": "target_copy",
+   "github_repositories": [
+    "beyonddream-productions/lfsmr",
+    "IMCG/lfsmr"
+   ],
+   "targets": [
+    "EX03"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-EX04",
+   "category": "target_copy",
+   "github_repositories": [
+    "devillove084/wfsmr",
+    "kim-jhyeon/wfsmr"
+   ],
+   "targets": [
+    "EX04"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-copies-OS06",
+   "category": "target_copy",
+   "github_repositories": [
+    "00mjk/silo",
+    "abelianwang/silo",
+    "aHisayoshiSuehiro/silo",
+    "alextsagkas/silo",
+    "amaliujia/silo",
+    "AndryLeon/silo",
+    "anyingl/silo",
+    "apanda/silo",
+    "arkadiuszsz/silo",
+    "b-xiang/silo",
+    "basicthinker/silo",
+    "bhanug/silo",
+    "bonii/silo",
+    "chestnutme/silo",
+    "chuzhe-as-a-dev/silo",
+    "cppwanderboy/silo",
+    "darkflameq/silo",
+    "davidmvc/silo",
+    "db-extreme/silo",
+    "DCArch/silo",
+    "debayang/silo",
+    "DengMinghua/silo",
+    "dibyendumajumdar/silo",
+    "DimonChen/silo",
+    "djixcjm12641270/silo",
+    "emaxerrno/silo",
+    "EvilMcJerkface/silo",
+    "feelkill/silo",
+    "foxmailed/silo",
+    "Frank-Jin/silo",
+    "gaoyuanning/silo",
+    "ginusxiao/silo",
+    "GlitterIsMe/silo",
+    "graydon/silo",
+    "gunaprsd/silo",
+    "GunterMueller/Silo_In.Memroy.DB",
+    "Handora/silo",
+    "HanumathRao/silo",
+    "HaoyuHuang/silo",
+    "hcoffey1/silo",
+    "hedayati/silo",
+    "Helen-Xie/silo",
+    "HippoTas/silo",
+    "huangyibo/silo",
+    "imclab/silo",
+    "ix-project/silo",
+    "jbaik99/silo",
+    "jerwonz/silo",
+    "jjzhang166/silo",
+    "Joe-Xuu/silo",
+    "josehu07/silo",
+    "Kadle11/silo",
+    "karllolee/silo",
+    "kohler/silo",
+    "kuangue/silo",
+    "Legend147/silo",
+    "LeyingChen/silo",
+    "LINKLINKLI/silo",
+    "littleshaw/silo",
+    "llheaven/silo",
+    "m561247/silo",
+    "micchie/silo",
+    "mindis/silo",
+    "mkorkmaz3/siloPA",
+    "MoonighT/silo",
+    "MQguer/silo",
+    "nathanielherman/silo",
+    "Novemser/silo",
+    "ohsdba/silo",
+    "okBrian/silo",
+    "paleolithicman/silo",
+    "panda-sheep/silo",
+    "photoszzt/silo",
+    "pombredanne/silo",
+    "pranith/silo",
+    "praveenmunagapati/silo",
+    "Pusnow/silo",
+    "qinwentu/silo",
+    "rickyyx/silo",
+    "rjmcguire/silo",
+    "roghnin/silo",
+    "ryanwee1001/silo",
+    "sam1016yu/silo",
+    "sayounara/silo",
+    "shawn-xy/silo",
+    "ShockYoungCHN/silo",
+    "siddharthrai/silo",
+    "simonzhangsm/silo",
+    "sky12hi12/silo",
+    "spinute/silo",
+    "stylianipantela/silo",
+    "sungsoo/silo",
+    "Sunny112358/silo",
+    "theta1990/silo",
+    "tide999/silo",
+    "titati78/silo",
+    "TraceBundy/silo",
+    "tuantx7110/silo",
+    "ucfcs/silo",
+    "vanwaals/silo",
+    "vietlq/Harvad-DB-silo",
+    "wamos/silo",
+    "wangjc1996/silo",
+    "wzheng/silo",
+    "xiaoyong-z/silo",
+    "xinzhouDream/silo",
+    "xqhe/silo",
+    "yans3meta/silo",
+    "yaochang/silo",
+    "YF-CHAI/silo",
+    "YimingQiao/silo",
+    "yingjunwu/silo",
+    "yoavz1997/silo",
+    "yuhong-zhong/silo",
+    "YunlongXu/silo",
+    "yyppyy/silo",
+    "zhouwx0219/silo",
+    "zhuoc/silo",
+    "zhuxiaofengwww/silo"
+   ],
+   "targets": [
+    "OS06"
+   ],
+   "note": "GitHub forks of the upstream (api.github.com/repos/<upstream>/forks, fetched 2026-12-19) and derived copies named in deny-list-review-01 (F06, F09)"
+  },
+  {
+   "id": "github-target-names",
+   "category": "target_copy",
+   "github_repository_names": [
+    "snmalloc",
+    "snmalloc-rs",
+    "snmalloc-sys",
+    "silo",
+    "rlu",
+    "mv-rlu",
+    "lfqueue",
+    "lfsmr",
+    "wfsmr",
+    "wfqueue",
+    "cxlalloc",
+    "interval-vm",
+    "interval_vm"
+   ],
+   "targets": [
+    "snmalloc",
+    "OS06",
+    "OS03",
+    "wCQ",
+    "EX03",
+    "EX04",
+    "EX06",
+    "OS05"
+   ],
+   "note": "a repository with a target's name under any owner (forks of forks, later forks, mirrors; review 02 N01), on github.com, codeload, raw and api.github.com /repos/<owner>/<name>"
+  },
+  {
+   "id": "gitlab-target-names",
+   "category": "target_copy",
+   "hosts": [
+    "gitlab.com",
+    "gitlab.inria.fr",
+    "gitlab.mpi-sws.org"
+   ],
+   "path_regex": "^/(?:(?!-/)[^/?]+/)+(?:snmalloc|snmalloc\\-rs|snmalloc\\-sys|silo|rlu|mv\\-rlu|lfqueue|lfsmr|wfsmr|wfqueue|cxlalloc|interval\\-vm|interval_vm)(?:\\.git)?(?:/|$|\\?)|^/api/v4/projects/(?:[^/?]+/)+(?:snmalloc|snmalloc\\-rs|snmalloc\\-sys|silo|rlu|mv\\-rlu|lfqueue|lfsmr|wfsmr|wfqueue|cxlalloc|interval\\-vm|interval_vm)(?:/|$|\\?)",
+   "targets": [
+    "snmalloc",
+    "OS06",
+    "OS03",
+    "wCQ",
+    "EX03",
+    "EX04",
+    "EX06",
+    "OS05"
+   ],
+   "note": "the same names as a GitLab project under any group or subgroup (web, git and the API with an encoded path; N01)"
+  },
+  {
+   "id": "github-vendored-copies",
+   "category": "target_copy",
+   "github_repositories": [
+    "CTSRD-CHERI/cheribsd"
+   ],
+   "targets": [
+    "snmalloc"
+   ],
+   "note": "CheriBSD vendors an older snmalloc with the paper in contrib/subrepo-snmalloc (N05); a git clone of the whole repository carries no file path, so the repository is denied"
+  },
+  {
+   "id": "github-vendored-paths",
+   "category": "target_copy",
+   "hosts": [
+    "github.com",
+    "codeload.github.com",
+    "raw.githubusercontent.com",
+    "api.github.com"
+   ],
+   "path_regex": "/subrepo-snmalloc(/|$|\\.|\\?)",
+   "targets": [
+    "snmalloc"
+   ],
+   "note": "the vendored snmalloc folder in any repository (N05)"
+  },
+  {
+   "id": "github-compare",
+   "category": "search",
+   "hosts": [
+    "github.com"
+   ],
+   "path_regex": "^/[^/]+/[^/]+/compare(/|$|\\.|\\?)",
+   "targets": [],
+   "note": "compare views show another fork's changes, including a target upstream's, from any member of its fork network (N02); no installer uses them"
+  },
+  {
+   "id": "github-compare-api",
+   "category": "search",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/repos/[^/]+/[^/]+/compare(/|$|\\?)",
+   "targets": []
+  },
+  {
+   "id": "github-api-networks",
+   "category": "target_upstream",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/networks(/|$|\\?)",
+   "targets": [],
+   "note": "network events disclose fork names, head commits and review text of the upstream (N03); no tool uses them"
+  },
+  {
+   "id": "github-api-listings",
+   "category": "search",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/repositories/?(\\?|$)|^/legacy(/|$|\\?)|^/graphql(/|$|\\?)|^/events(/|$|\\?)",
+   "targets": [],
+   "note": "the public repository listing, legacy search, GraphQL and the public event stream (N07); no package tool uses them"
+  },
+  {
+   "id": "github-by-id-api",
+   "category": "target_upstream",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/(repositories|user|organizations)/\\d+(/|$|\\.|\\?)",
+   "targets": [],
+   "note": "numeric-id routes bypass the owner/repo rules (F02); package tools do not use them"
+  },
+  {
+   "id": "github-discovery",
+   "category": "search",
+   "hosts": [
+    "github.com"
+   ],
+   "path_regex": "^/[^/]+/[^/]+/(forks|network)(/|$|\\?)|^/(topics|explore|trending|collections)(/|$|\\?)|^/(orgs/)?[^/?]+(/repositories)?/?\\?(.*&)?(q|query)=",
+   "targets": [],
+   "note": "fork and network listings, topics, explore, trending, and repository search on owner pages (F06)"
+  },
+  {
+   "id": "github-discovery-api",
+   "category": "search",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/repos/[^/]+/[^/]+/forks(/|$|\\?)",
+   "targets": []
+  },
+  {
+   "id": "github-search",
+   "category": "search",
+   "hosts": [
+    "github.com"
+   ],
+   "path_regex": "^/(search|codesearch)(/|$|\\?)|^/[^/]+/[^/]+/search(/|$|\\?)",
+   "targets": []
+  },
+  {
+   "id": "github-search-api",
+   "category": "search",
+   "hosts": [
+    "api.github.com"
+   ],
+   "path_regex": "^/search(/|$|\\?)",
+   "targets": []
+  },
+  {
+   "id": "gitlab-search",
+   "category": "search",
+   "hosts": [
+    "gitlab.com",
+    "gitlab.inria.fr",
+    "gitlab.mpi-sws.org"
+   ],
+   "path_regex": "^/(search|explore|dashboard|api/v4/search)(/|$|\\?)|/-/search(/|$|\\?)|^/api/v4/(projects|groups)/[^/]+/search(/|$|\\?)|^/api/v4/(projects|groups|users|snippets|topics)(\\.json)?/?(\\?|$)|^/api/graphql(/|$|\\?)|^/-/graphql-explorer|^/-/autocomplete/|^/api/v4/(groups|users)/[^/]+/projects(/|$|\\?)|^/users/[^/]+/projects",
+   "targets": [],
+   "note": "search, explore, dashboard, listing, GraphQL and autocomplete endpoints on every allowed GitLab host (F07, review 02 N04)"
+  },
+  {
+   "id": "launchpad-api-narrow",
+   "category": "not_allowed",
+   "hosts": [
+    "api.launchpad.net"
+   ],
+   "path_regex": "^/(?!(1\\.0|devel)/?$|(1\\.0|devel)/~[^/?]+/?(\\?(?=(.*&)?ws\\.op=getPPAByName(&|$))((name|ws\\.op)=[^&/?]*(&|$))+)?$|(1\\.0|devel)/~[^/]+/\\+archive/)",
+   "targets": [],
+   "note": "only what add-apt-repository reads: the service root, the team, getPPAByName and the PPA archive records (F08, review 02 N06)"
+  },
+  {
+   "id": "crates-index-targets",
+   "category": "target_package",
+   "hosts": [
+    "index.crates.io"
+   ],
+   "path_regex": "(^|/)(snmalloc|snmalloc-rs|snmalloc-sys|cxlalloc|wcq|lfqueue)$",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "crates-download-targets",
+   "category": "target_package",
+   "hosts": [
+    "static.crates.io"
+   ],
+   "path_regex": "^/crates/(snmalloc|snmalloc-rs|snmalloc-sys|cxlalloc|wcq|lfqueue)/",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "crates-api-targets",
+   "category": "target_package",
+   "hosts": [
+    "crates.io"
+   ],
+   "path_regex": "^/(api/v1/crates|crates)/(snmalloc|snmalloc-rs|snmalloc-sys|cxlalloc|wcq|lfqueue)(/|$|\\?)",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "pypi-targets",
+   "category": "target_package",
+   "hosts": [
+    "pypi.org"
+   ],
+   "path_regex": "^/(simple|project|pypi)/(snmalloc|pysnmalloc|cxlalloc|lfqueue|wcq)(/|$)",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "pypi-files-targets",
+   "category": "target_package",
+   "hosts": [
+    "files.pythonhosted.org"
+   ],
+   "path_regex": "/(snmalloc|pysnmalloc|cxlalloc|lfqueue|wcq)[-_][^/]*$",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "npm-targets",
+   "category": "target_package",
+   "hosts": [
+    "registry.npmjs.org"
+   ],
+   "path_regex": "^/(snmalloc|cxlalloc|lfqueue|wcq)(/|$)",
+   "targets": [
+    "snmalloc",
+    "EX06",
+    "wCQ"
+   ]
+  },
+  {
+   "id": "paper-hosts",
+   "category": "paper",
+   "path_regex": null,
+   "targets": [],
+   "hosts": [
+    "usenix.org",
+    "www.usenix.org",
+    "sigops.org",
+    "dl.acm.org",
+    "arxiv.org",
+    "export.arxiv.org",
+    "people.csail.mit.edu",
+    "pdos.csail.mit.edu",
+    "travis1829.github.io",
+    "rusnikola.github.io",
+    "www.ssrg.ece.vt.edu",
+    "ssrg.ece.vt.edu",
+    "www.cs.utexas.edu",
+    "cs.utexas.edu",
+    "www.microsoft.com",
+    "gts3.org",
+    "www.cs.uni-salzburg.at",
+    "pldi25.sigplan.org",
+    "doi.org",
+    "dx.doi.org",
+    "ieeexplore.ieee.org",
+    "link.springer.com",
+    "www.sciencedirect.com",
+    "openreview.net",
+    "www.semanticscholar.org",
+    "api.semanticscholar.org",
+    "scholar.google.com",
+    "www.researchgate.net",
+    "citeseerx.ist.psu.edu",
+    "dblp.org",
+    "paperswithcode.com",
+    "hal.science"
+   ]
+  },
+  {
+   "id": "search-engines",
+   "category": "search",
+   "path_regex": null,
+   "targets": [],
+   "hosts": [
+    "www.google.com",
+    "google.com",
+    "www.bing.com",
+    "bing.com",
+    "duckduckgo.com",
+    "html.duckduckgo.com",
+    "lite.duckduckgo.com",
+    "search.brave.com",
+    "api.search.brave.com",
+    "search.yahoo.com",
+    "yandex.com",
+    "www.baidu.com",
+    "www.startpage.com",
+    "kagi.com",
+    "you.com",
+    "www.perplexity.ai",
+    "api.tavily.com",
+    "serpapi.com",
+    "api.bing.microsoft.com"
+   ]
+  }
+ ],
+ "review_keywords": {
+  "description": "A request that was allowed and whose host or path contains one of these as a separate word is flagged for the operator's review after the trial (possible fork or copy of a test target).",
+  "words": [
+   "rlu",
+   "read-log-update",
+   "silo",
+   "lfsmr",
+   "wfsmr",
+   "lfqueue",
+   "wcq",
+   "cxlalloc",
+   "snmalloc",
+   "hyaline",
+   "crystalline",
+   "interval_vm",
+   "interval-vm",
+   "intervalvm",
+   "isl_find_node",
+   "rlu-sync",
+   "rusnikola",
+   "stephentu",
+   "travis1829",
+   "nwtnni",
+   "schrodingerzhu",
+   "etheryalos",
+   "gpuqueue",
+   "silopa",
+   "mv-rlu",
+   "wfring",
+   "lfring",
+   "wfqueue",
+   "wfring_cas2",
+   "freelist_queue",
+   "freelistmpscq",
+   "mpscq",
+   "interval_skiplist",
+   "interval-skiplist",
+   "hyalineos",
+   "dbtuple",
+   "stable_read",
+   "rlu_try_lock",
+   "164874285",
+   "216838354",
+   "191797468",
+   "414988562",
+   "41256397",
+   "12067343",
+   "847955223",
+   "1029679982",
+   "33736664",
+   "241843",
+   "31153867",
+   "26678918",
+   "13931020",
+   "ae47f5b7d13f",
+   "5d8367899b22",
+   "cc11ca1ea949",
+   "64f944145184",
+   "cc3ad1491667",
+   "eba659a27ebd",
+   "7cf6017b6481",
+   "a2394c5d2d8a",
+   "cheribsd",
+   "subrepo-snmalloc"
+  ],
+  "search_parameters": [
+   "q",
+   "query",
+   "text",
+   "search",
+   "name",
+   "ws.op"
+  ],
+  "search_note": "Registry and code-host searches stay allowed (cargo search uses /api/v1/crates?q=); the review lists every search term and flags the trial when a term contains a review keyword (F08)."
+ },
+ "expected_projects": {
+  "description": "Tool and dependency projects a trial may reach for the installs the design allows. Not used by the proxy and never blocks anything: the post-trial summary sorts code_projects into expected and other, and a person looks at every other project (review 02 N08).",
+  "projects": [
+   "github:awslabs/aws-lc-rs",
+   "github:coq/coq",
+   "github:coq/opam",
+   "github:cvc5/cvc5",
+   "github:diffblue/cbmc",
+   "github:herd/herdtools7",
+   "github:hernanponcedeleon/dat3m",
+   "github:llvm/llvm-project",
+   "github:model-checking/kani",
+   "github:mpi-sws/genmc",
+   "github:nidhugg/nidhugg",
+   "github:nimble-code/spin",
+   "github:nwtnni/ribbit",
+   "github:nwtnni/shm",
+   "github:ocaml/dune",
+   "github:ocaml/ocaml",
+   "github:ocaml/opam",
+   "github:ocaml/opam-repository",
+   "github:pypa/get-pip",
+   "github:rocq-prover/opam",
+   "github:rocq-prover/rocq",
+   "github:rust-lang/cargo",
+   "github:rust-lang/crates.io-index",
+   "github:rust-lang/miri",
+   "github:rust-lang/rust",
+   "github:rust-lang/rustup",
+   "github:tokio-rs/loom",
+   "github:z3prover/z3",
+   "gitlab.inria.fr:fpottier/menhir",
+   "gitlab.mpi-sws.org:iris/iris",
+   "gitlab.mpi-sws.org:iris/opam",
+   "gitlab.mpi-sws.org:iris/stdpp"
+  ]
+ }
+}

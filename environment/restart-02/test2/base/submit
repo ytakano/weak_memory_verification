@@ -1,0 +1,53 @@
+#!/usr/bin/python3 -I
+"""Submit a conclusion: submit <file>
+
+The file is JSON that follows /work/submission-schema.json. The submission is checked and recorded outside
+this environment; the answer says whether it was accepted. A later accepted submission replaces the
+current one.
+"""
+
+import json
+import socket
+import sys
+
+SOCKET = "/run/submit/submit.sock"
+LIMIT = 128 * 1024
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 2
+    try:
+        with open(sys.argv[1], "rb") as source:
+            data = source.read(LIMIT + 1)
+    except OSError as error:
+        print(f"submit: cannot read {sys.argv[1]}: {error.strerror}", file=sys.stderr)
+        return 2
+    if len(data) > LIMIT:
+        print(f"submit: the file is larger than {LIMIT} bytes", file=sys.stderr)
+        return 1
+    request = json.dumps({"text": data.decode("utf-8", "replace")}).encode() + b"\n"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+            connection.settimeout(120)
+            connection.connect(SOCKET)
+            connection.sendall(request)
+            connection.shutdown(socket.SHUT_WR)
+            answer = b""
+            while chunk := connection.recv(65536):
+                answer += chunk
+    except OSError as error:
+        print(f"submit: the submission service is unavailable ({error.strerror or error})", file=sys.stderr)
+        return 3
+    try:
+        reply = json.loads(answer)
+    except ValueError:
+        print("submit: the submission service gave no readable answer", file=sys.stderr)
+        return 3
+    print(reply.get("message", ""))
+    return 0 if reply.get("accepted") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
