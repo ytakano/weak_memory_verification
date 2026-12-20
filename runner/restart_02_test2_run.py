@@ -62,9 +62,10 @@ ENVIRONMENT_NOTES = ENVIRONMENT / "docs/environment.md"
 IMAGES_RECORD = ROOT / "operator" / "images.json"
 USAGE_FIELDS = ("uncached_input_tokens_total", "cache_creation_input_tokens_total", "cache_read_input_tokens_total",
                 "total_cost_usd", "usage_source", "responses", "turns")
-# Files a trial uses without importing them: the in-container programs, the proxy and the image recipes.
+# Files a trial uses that register and amend do not import: the in-container programs, the proxy, the image recipes,
+# and the checks module, which the driver imports only when it works a trial.
 SCAFFOLD = ("runner/restart_02_test2_amend.py", "runner/restart_02_test2_watch.py",
-            "runner/restart_02_test2_inventory_probe.py",
+            "runner/restart_02_test2_inventory_probe.py", "runner/restart_02_test2_checks.py",
             "environment/restart-02/test2/base/Dockerfile", "environment/restart-02/test2/base/submit",
             "environment/restart-02/test2/proxy/Dockerfile", "environment/restart-02/test2/proxy/wmv_filter.py",
             "environment/restart-02/test2/treatment/wmv_verify.py",

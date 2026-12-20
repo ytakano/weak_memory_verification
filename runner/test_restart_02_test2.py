@@ -1126,6 +1126,28 @@ class RegisterEndToEndTests(unittest.TestCase):
             self.assertEqual(run.validate_registration(root, check_scaffold=True)[1], sha)
 
 
+class ScaffoldTests(unittest.TestCase):
+    """admit() holds a trial when loaded_modules() names a file the registration does not pin, so every module the
+    driver imports lazily while it works a trial must already be in scaffold_files() when register or amend runs."""
+
+    def test_trial_imports_are_pinned(self):
+        import subprocess
+
+        # In a fresh interpreter (this process has already imported many modules, which would hide a missing pin):
+        # the pins as registration() takes them, after its own lazy imports, then the lazy imports of work() and
+        # open_trial_slice().
+        script = ("import json\n"
+                  "from runner import restart_02_test2_run as run\n"
+                  "from runner import restart_02_inputs, restart_02_test_cases, restart_02_test2_launch\n"
+                  "pinned = set(run.scaffold_files())\n"
+                  "from runner import restart_02_test2_checks, restart_02_test2_launch, restart_02_test_launch\n"
+                  "from runner import restart_02_test2_sandbox\n"
+                  "print(json.dumps(sorted(run.loaded_modules() - pinned)))\n")
+        result = subprocess.run([sys.executable, "-B", "-c", script], cwd=REPO, capture_output=True, text=True,
+                                timeout=60, check=True)
+        self.assertEqual(json.loads(result.stdout), [])
+
+
 class LongRunsCheckTests(unittest.TestCase):
     """§23: registration needs a long-runs record that shows runs past 10 minutes under the present settings."""
 

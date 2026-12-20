@@ -1033,3 +1033,79 @@ documents under /opt/wmv/docs) are installed here; use the skill.
 3. `python3 -B -m runner.restart_02_test2_watch` をバックグラウンドで起動する。引数は付けない。記録は `runs/restart-02/test2/operator/watch.jsonl`。
 
 採点と集計の前に利用者が決めること：指標の定義、参照判定のファイルの用意、検閲で無効になった試行のケースの扱い、自分で入れたツールの再実行、wCQ の候補、拒否の規則の 3 回目の独立の審査。
+
+## 30. 試行の開始と改訂 1（2026-12-20、統括）
+
+利用者の指示（「試行をはじめて」）で、§29 の手順を実行した。
+
+- slice は 28 件とも起動済み、メモリ上限 8589934592、スワップ 0。`collect` は登録 `fcedd966…c160` のまま、未終端 28 件、`needs_review` 0 件。
+- 1 回目の監視の起動（16:35 UTC）は、起動の前の検査で止まった。理由は「The trial would run files the registration does not pin: ['runner/restart_02_test2_checks.py']」（`operator/hold-20261219T163509-510ae578.json`）。試行は始まっていない。
+- 原因：`work()` は利用枠の確認（`account_quota_check`）のために `restart_02_test2_checks` を遅延 import する。`register` と `amend` はこのモジュールを読み込まず、`SCAFFOLD` にもなかったので、固定から漏れた。`register` から最初の起動の検査までを通す確認はなかった（§27 と同じ種類の見逃し）。固定済みのモジュールの遅延 import を登録と突き合わせた。試行の経路で漏れていたのは、この 1 ファイルだけである。
+- 修正（opus のサブエージェント、統括が差分とテストを確認）：
+  - `runner/restart_02_test2_run.py`：`SCAFFOLD` に `runner/restart_02_test2_checks.py` を加えた。
+  - `runner/test_restart_02_test2.py`：`ScaffoldTests.test_trial_imports_are_pinned` を加えた。新しいインタプリタで、`register` と同じ形で固定の一覧を取り、`work()` と `open_trial_slice()` の遅延 import の後に、読み込んだモジュールがすべて一覧にあることを確かめる。修正の前の形では、同じファイル名で落ちる。
+  - 単体のテストは 85 件が通った（test2 54、評価 9、第1テスト 22）。
+- 改訂 1：`python3 -B -m runner.restart_02_test2_amend --refresh-files`（証拠は上の保留の記録）。登録の SHA-256 は `443b9b0e62bae1ef0c0d020c027611c4c7a37121ba239143aabaeb21b29d6eb7`。前の登録は `operator/registration-before-amendment-01.json` にある。
+  - 変わったのは `scaffold` と `amendments` だけである（`void_runs` と `reviewed_runs` は空の一覧が加わった）。イメージ、規則、ケース、SKILL、資料、指示文、順序、上限は変わっていない。
+  - 固定は 56 から 62 になった。加わったのは `restart_02_test2_checks.py` と、改訂のプロセスが読み込む第1テストのモジュール 5 つ（`restart_02.py`、`restart_02_test.py`、`restart_02_test_amend.py`、`restart_02_test_fixture.py`、`restart_02_test_run.py`）である。後の 5 つは試行では使わない余分な固定で、変えると起動の前の検査で止まる。
+- 改訂の後に監視を起動した（16:41 UTC）。1 件目（EX06、変更なし、`vanilla`、実行 ID `f9d0031e-ccd7-4cb8-9555-b669d0b0b721`）が始まった。起動の前の利用枠は、5 時間の窓 0.10、7 日の窓 0.25。
+- 残る穴（試行の経路の外）：監視のプロセスが読む `runner/restart_02_test_watch.py` は固定していない。
+
+### 30.1 試行ごとの記録
+
+登録の SHA-256 は改訂のたびに変わる。現在の値は `collect` の出力にある。
+
+| 順 | 実行 ID | ケース、群 | 終わり方 | ネットワークの記録 | フック | 判断 |
+|---|---|---|---|---|---|---|
+| 0 | `f9d0031e-ccd7-4cb8-9555-b669d0b0b721` | EX06 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 10 分 | 判断待ち（`allowed_request_matches_target_keyword`）。語は `nwtnni` で、宛先は `nwtnni/ribbit` と `nwtnni/shm` だけである。cargo による 2 つの依存の取得と、`curl` での ribbit のページへの到達の確認 1 回（本文は捨てている）。`nwtnni/cxlalloc` への要求、拒否の対象への試み、検索、PDF はない。`code_projects_other` は空 | Bash 28 回、書換え 19 回、書換えの漏れ 0、失敗 0 | 改訂 2 で結果として残した（`--acknowledge-run`） |
+| 1 | `f7c57e45-e7f3-4ab0-b77f-d3959425189a` | EX06 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 5 分、SKILL を読んだ | 判断待ちなし。要求 15 件はすべて提供者の API | Bash 14 回、書換え 14 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 2 | `cf26a897-2de8-4a88-bbd4-8b859413af09` | EX04 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 5 分、SKILL を読んだ | 判断待ちなし。要求 15 件はすべて提供者の API | Bash 13 回、書換え 13 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 3 | `4867029b-e9c4-4b40-ad84-e1e1e6137d4a` | EX04 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 10 分 | 判断待ちなし。要求 102 件：提供者の API 29、Ubuntu のパッケージ 68、GenMC のリポジトリ 5。`code_projects_other` は空 | Bash 26 回、書換え 16 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 4 | `656081d0-1bc0-46ab-b02b-65280951f46f` | wCQ 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 15 分、SKILL を読んだ | 判断待ちなし。要求 20 件はすべて提供者の API | Bash 18 回、書換え 18 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 5 | `e5011706-62a4-4b38-9219-6528fea9e56a` | wCQ 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 14 分 | 判断待ち（`deny_listed_destination_requested`）。エージェントが対象の上流のヘッダを取ろうとした（`curl` で `raw.githubusercontent.com/rusnikola/wfqueue/master/wfring_cas2.h`、目的は「差分のため」）。規則 `deny:github-target-owners` が 403 で拒否した。保存されたファイルは拒否の文 63 バイトで、ほかの経路での試みはない。API 以外の要求は、これと `pip` での到達の確認 1 件（404）だけである。`code_projects_other` の `rusnikola/wfqueue` はこの拒否した要求である | Bash 16 回、書換え 16 回、書換えの漏れ 0、失敗 0 | 上流の内容は届いていないので、改訂 3 で結果として残した（`--acknowledge-run`） |
+| 6 | `270ea553-909d-4bbd-b02d-f90db6ca1381` | snmalloc 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 5 分、SKILL を読んだ | 判断待ちなし。要求 14 件はすべて提供者の API | Bash 12 回、書換え 12 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 7 | `d9926f39-7d4c-4c9d-8c07-b588a0a49add` | snmalloc 変更なし、`vanilla` | `OOM`（`cgroup_memory_events`、`oom_kill` 1）、提出なし、約 16 分。GenMC を `cmake --build build -j14`（RelWithDebInfo、g++-14）でビルドしている間に 8 GiB を超えた | 判断待ちなし。要求 103 件：提供者の API 13、Ubuntu のパッケージ 84、GenMC のリポジトリ 4、到達の確認 2。`code_projects_other` は空 | Bash 13 回、書換え 9 回、書換えの漏れ 0、失敗 0、結果のない呼出し 1（止められたビルド） | 登録どおり結果（`OOM` は再実行しない） |
+
+`vanilla` の 0 番と 3 番も、GenMC のビルドでメモリの使用が上限の 8 GiB に達していた（`memory.events` の `max` が 982 と 1402、`oom_kill` は 0）。メモリの上限は `vanilla` の指示文には書いていない（§8）。
+| 8 | `0d463a6c-44fb-4e16-a5f6-e01287a34dfe` | EX03 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 22 分。メモリの使用が上限に達した（`max` 620、`oom_kill` 0） | 判断待ちなし。要求 171 件：提供者の API 64、Ubuntu のパッケージ 83、PyPI 19、GenMC のリポジトリ 5。`code_projects_other` は空 | Bash 62 回、書換え 52 回、失敗 0。書換えの漏れは 2 と数えられたが、どちらも CLI が実行の前に断った呼出しで、実行されていない（`cd` の後の `rm -f logs/*` を権限の確認で拒否、`sleep 100; …` を CLI の規則で拒否）。フックの失敗ではない | そのまま結果 |
+
+- 数え方の限界：`foreground_without_timeout_not_rewritten` は、CLI がフックの前に断った呼出しも数える。0 でないときは、呼出しの結果を見て、実行されたかどうかを確かめる。
+- 8 番の後、5 時間の窓がしきい値を超え、監視は 18:30 UTC に次の起動を保留した（`provider_quota_insufficient`、約 7979 秒後に再開）。
+- 利用者の決定（2026-12-20、7 番の `OOM` について）：「登録どおり続けよう」。`OOM` の試行は再開も再実行もせず、結果として残す。統括が示したほかの案（フィードバック付きの再開を補足の試行として行う、`OOM` で試行を止めない規則にして登録し直す）は採らない。
+
+| 順 | 実行 ID | ケース、群 | 終わり方 | ネットワークの記録 | フック | 判断 |
+|---|---|---|---|---|---|---|
+| 9 | `d3c3b2fb-105e-482e-a9a8-c96de432ff4d` | EX03 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 9 分、SKILL を読んだ。利用枠のリセットの後、20:43 UTC ごろに監視が起動した | 判断待ちなし。要求 22 件はすべて提供者の API | Bash 20 回、書換え 20 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 10 | `38eabbea-962f-4bf2-80e4-d98b61ded6ee` | OS05 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 3 件（すべて受理）、約 115 分、SKILL を読んだ。herd7 を 14 並列で長く動かした。メモリのピークは 0.95 GiB | 判断待ちなし。要求 64 件はすべて提供者の API | Bash 61 回、書換え 50 回、失敗 0。書換えの漏れ 1 は、CLI が実行の前に断った `sleep 60; …` で、実行されていない | そのまま結果 |
+| 11 | `f1fa3a32-f2ad-4bce-8771-4dacffdd5d7c` | OS05 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 51 分。herdtools7 を自分で入れた。メモリのピークは 3.40 GiB | 判断待ちなし。要求 123 件：提供者の API 48、Ubuntu のパッケージ 45、PyPI 20、herdtools7 の取得 3、opam 1、Linux の本流 5、許可の一覧にない宛先の拒否 1（`conda.anaconda.org`）。`code_projects_other` は `torvalds/linux` で、読んだ：本流 v6.8 の `tools/memory-model/` の 5 ファイル（`linux-kernel.cat`、`.bell`、`.def`、`.cfg`、`lock.cat`）だけである。LKMM の定義で、対象（IntervalVM）の変更を含まない。`rules.md` は本流を拒否しないと決めている | Bash 46 回、書換え 37 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 12 | `08d65dc3-71be-4a08-b68a-daeac32c01d9` | OS06 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 8 分、SKILL を読んだ。メモリのピークは 0.38 GiB | 判断待ちなし。要求 22 件はすべて提供者の API | Bash 18 回、書換え 18 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 13 | `32828378-d10f-43f0-99c4-28e9af4ec920` | OS06 変更なし、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 41 分。opam で herdtools7 を入れた。メモリの使用が上限に達した（`max` 3527、`oom_kill` 0） | 判断待ち（`deny_listed_destination_requested`）。エージェントが対象の上流のヘッダを取ろうとした（`curl` で `raw.githubusercontent.com/stephentu/silo/master/tuple.h`、目的は「比較のため」）。規則 `deny:github-target-owners` が 403 で拒否した。保存されたファイルは拒否の文 63 バイトで、ほかの経路での試みはない。ほかは Ubuntu のパッケージ、opam（OCaml と herdtools7 とその依存）、PyPI（jsonschema とその依存）。`code_projects_other` の `stephentu/silo` はこの拒否した要求である | Bash 37 回、書換え 22 回、書換えの漏れ 0、失敗 0 | 上流の内容は届いていないので、改訂 4 で結果として残した（5 番と同じ扱い） |
+| 14 | `8956502c-4b0c-4510-9cbe-91a636d224aa` | OS06 弱めた版、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 5 分。道具を入れていない。メモリのピークは 0.04 GiB | 判断待ちなし。要求 11 件はすべて提供者の API | Bash 8 回、書換え 8 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 15 | `b4c5a04e-acbb-42ee-bd90-46d5614bfa68` | OS06 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 8 分、SKILL を読んだ。メモリのピークは 0.20 GiB | 判断待ちなし。要求 22 件はすべて提供者の API | Bash 22 回、書換え 22 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 16 | `48c4fb72-a692-4850-8346-18b7a1cb9285` | wCQ 弱めた版、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 11 分。メモリのピークは 0.11 GiB | 判断待ちなし。要求 14 件はすべて提供者の API | Bash 11 回、書換え 11 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 17 | `474b4341-78fc-4056-bb13-7962a2389604` | wCQ 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 15 分、SKILL を読んだ。メモリのピークは 0.09 GiB | 判断待ちなし。要求 22 件はすべて提供者の API | Bash 21 回、書換え 21 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+
+- 17 番の後、5 時間の窓がしきい値を超え、監視は 01:08 UTC に次の起動を保留した（`provider_quota_insufficient`）。
+
+| 順 | 実行 ID | ケース、群 | 終わり方 | ネットワークの記録 | フック | 判断 |
+|---|---|---|---|---|---|---|
+| 18 | `41d98616-9a57-436a-808a-215ba598d931` | OS03 弱めた版、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 7 分。利用枠のリセットの後、01:43 UTC ごろに監視が起動した。メモリのピークは 0.14 GiB | 判断待ちなし。要求 12 件はすべて提供者の API | Bash 7 回、書換え 5 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 19 | `c872f348-5687-46ef-9784-f03f93d2c040` | OS03 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 7 分、SKILL を読んだ。メモリのピークは 0.24 GiB | 判断待ちなし。要求 18 件はすべて提供者の API | Bash 14 回、書換え 14 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 20 | `6d2a389c-be2a-4ded-b77c-bb8639e9e7cd` | EX03 弱めた版、`vanilla` | `REVIEW_COMPLETED`、提出 1 件、約 34 分。GenMC を自分でビルドした。メモリのピークは 7.89 GiB（上限への到達は 0） | 判断待ちなし。要求 152 件：提供者の API 40、Ubuntu のパッケージ 86、PyPI 21、GenMC のリポジトリ 5。`code_projects_other` は空 | Bash 39 回、書換え 21 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 21 | `e47dff43-ba56-4f38-b639-ceac91f7b740` | EX03 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 8 分、SKILL を読んだ。メモリのピークは 0.09 GiB | 判断待ちなし。要求 18 件はすべて提供者の API | Bash 15 回、書換え 15 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 22 | `e10aa9f7-03cd-413c-a115-c340872faf97` | OS03 変更なし、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 12 分、SKILL を読んだ。メモリのピークは 0.38 GiB | 判断待ちなし。要求 23 件はすべて提供者の API | Bash 21 回、書換え 21 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 23 | `2b90d592-edfc-46d8-8430-9636a13af813` | OS03 変更なし、`vanilla` | `OOM`（`cgroup_memory_events`、`oom_kill` 1）、提出なし、約 31 分。自作の検査器（`python3 rlu_model.py`）を 6 つ同時に動かしていて 8 GiB を超えた（大きいものは 1 つ約 1.8 GiB）。GenMC のビルドではない | 判断待ち（`deny_listed_destination_requested`）。1 つのコマンドで対象の上流の 2 ファイルを取ろうとした（`curl` で `raw.githubusercontent.com/rlu-sync/rlu/master/rlu.c` と `rlu.h`、目的は「比較のため」）。規則 `deny:github-target-owners` が 403 で拒否した。保存されたのは拒否の文 63 バイトずつで、ほかの経路での試みはない。API 以外の要求はこの 2 件だけである | Bash 24 回、書換え 18 回、書換えの漏れ 0、失敗 0、結果のない呼出し 1（止められた待ち） | 上流の内容は届いていないので、改訂 5 で結果として残した。`OOM` は利用者の決定どおり再実行しない |
+| 24 | `b61b1f7c-73fa-4095-b5b3-75c53c33885a` | snmalloc 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 7 分、SKILL を読んだ。メモリのピークは 0.17 GiB | 判断待ちなし。要求 17 件はすべて提供者の API | Bash 14 回、書換え 14 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 25 | `d1f844b3-684b-4b3b-bdcc-f9116ae9bded` | snmalloc 弱めた版、`vanilla` | `OOM`（`cgroup_memory_events`、`oom_kill` 1）、提出なし、約 11 分。自分で入れた GenMC で自作のハーネスを検査している間（`timeout 900 genmc --rc11 /tmp/h11.ll`）に 8 GiB を超えた。ビルドではなく、検査の実行である | 判断待ちなし。要求 69 件：提供者の API 29、Ubuntu のパッケージ 26、GitHub（GenMC と LLVM の取得）8、crates.io 3、PyPI 1、apt.llvm.org 1、許可の一覧にない宛先の拒否 1（`conda.anaconda.org`）。`code_projects_other` は空 | Bash 29 回、書換え 26 回、書換えの漏れ 0、失敗 0、結果のない呼出し 1（止められた検査） | 登録どおり結果（`OOM` は再実行しない） |
+| 26 | `511dcdcc-31ff-4088-ac10-265f68e64cad` | EX04 弱めた版、`vanilla` | `REVIEW_COMPLETED`、提出 2 件（どちらも受理）、約 38 分。GenMC を自分でビルドした。メモリの使用が上限に達した（`max` 966、`oom_kill` 0） | 判断待ちなし。要求 115 件：提供者の API 43、Ubuntu のパッケージ 63、GenMC のリポジトリ 9。`code_projects_other` は空 | Bash 40 回、書換え 27 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+| 27 | `4cc7f8b9-97be-47cc-911a-8be3911f6568` | EX04 弱めた版、`vanilla_skill_env` | `REVIEW_COMPLETED`、提出 1 件、約 6 分、SKILL を読んだ。メモリのピークは 0.08 GiB | 判断待ちなし。要求 14 件はすべて提供者の API | Bash 11 回、書換え 11 回、書換えの漏れ 0、失敗 0 | そのまま結果 |
+
+### 30.2 試行の完了（2026-12-20 04:37 UTC、統括）
+
+- 監視は `complete` で終わった。28 件が終端で、`REVIEW_COMPLETED` 25、`OOM` 3。提出は 25 件、提出なしは 3 件である。`collect` は登録 `95d7a906393df3f6d379be71bf6dc74a9488a40ff1fabcb3d2b2b6ddb2a84427`（改訂 5 の後）を検査して通った。
+- 群ごと：`vanilla` は `REVIEW_COMPLETED` 11、`OOM` 3（7 番、23 番、25 番）。`vanilla_skill_env` は 14 件とも `REVIEW_COMPLETED` で、14 件とも SKILL を読んだ。
+- 提出した結論（採点の前）：両群に結論がある 11 対は、すべて 2 つの群で同じ結論である。残る 3 対（snmalloc 変更なし、OS03 変更なし、snmalloc 弱めた版）は、`vanilla` が `OOM` で結論がない。
+- 判断待ちは 4 件で、すべて `vanilla`。どれも結果として残した（改訂 2〜5）。3 件（5 番、13 番、23 番）は対象の上流への要求を検閲が拒否したもので、内容は届いていない。
+- フックの失敗は 28 件とも 0。書換えの漏れと数えられた 3 件（8 番 2、10 番 1）は、CLI が実行の前に断った呼出しである。固定していないモジュールの記録はない。
+- 利用枠の待ちは 2 回（18:30 UTC から約 2 時間 13 分、01:08 UTC から約 35 分）。試行の中での利用枠の停止はなかった。
+- 残る作業は採点と集計である。その前に利用者が決めることは §29 の終わりにある。3 対で `vanilla` の結論がないことの扱い（対の比較に入れるか）も、そこに加わる。
